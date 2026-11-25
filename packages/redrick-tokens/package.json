@@ -1,0 +1,34 @@
+{
+  "name": "@patricktabar/redrick-tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./dist/tokens.css",
+    "./themes/*": "./dist/themes/*",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tokens",
+    "presets"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.10",
+    "style-dictionary": "5.8.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
