@@ -3,5 +3,16 @@ packages:
   - 'apps/*'
 
 # pnpm 10+ blocks postinstall scripts by default; esbuild needs its binary link.
+minimumReleaseAgeExclude:
+  - '@types/node@26.6.10'
+  - '@vitest/mocker@5.1.2'
+  - '@vitest/spy@5.1.2'
+  - vitest@5.1.2
+  - '@types/react@19.3.2'
+  - '@storybook/addon-a11y@10.6.9'
+  - '@storybook/addon-docs@10.6.9'
+  - '@storybook/react-dom-shim@10.6.9'
+  - storybook@10.6.9
+
 onlyBuiltDependencies:
   - esbuild
