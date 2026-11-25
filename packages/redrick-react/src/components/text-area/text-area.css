@@ -1,0 +1,16 @@
+@layer rdk.components {
+  .rdk-field__control--multiline {
+    --rdk-textarea-min-height: calc(80px * var(--rdk-scale-space));
+
+    block-size: auto;
+    min-block-size: var(--rdk-textarea-min-height);
+    padding-block: var(--rdk-space-150);
+    padding-inline: var(--rdk-space-200);
+    line-height: var(--rdk-line-height-body-md);
+    resize: vertical;
+  }
+
+  .rdk-field--textarea[data-resize='none'] .rdk-field__control--multiline {
+    resize: none;
+  }
+}

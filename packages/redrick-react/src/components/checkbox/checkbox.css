@@ -1,0 +1,87 @@
+@layer rdk.components {
+  .rdk-checkbox {
+    --rdk-checkbox-size: calc(16px * var(--rdk-scale-space));
+    --rdk-checkbox-radius: var(--rdk-radius-sm);
+    --rdk-checkbox-border: var(--rdk-color-border-strong);
+    --rdk-checkbox-bg: var(--rdk-color-bg-surface);
+    --rdk-checkbox-bg-on: var(--rdk-tone-accent-solid);
+    --rdk-checkbox-mark: var(--rdk-tone-accent-on-solid);
+
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--rdk-space-200);
+    font-family: var(--rdk-font-family-body-md);
+    font-size: var(--rdk-font-size-body-md);
+    line-height: var(--rdk-line-height-body-md);
+    color: var(--rdk-color-fg-default);
+    cursor: pointer;
+  }
+
+  .rdk-checkbox__box {
+    position: relative;
+    flex: none;
+    inline-size: var(--rdk-checkbox-size);
+    block-size: var(--rdk-checkbox-size);
+    margin-block-start: 2px;
+    border: 1px solid var(--rdk-checkbox-border);
+    border-radius: var(--rdk-checkbox-radius);
+    background: var(--rdk-checkbox-bg);
+    transition:
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      border-color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-checkbox[data-selected] .rdk-checkbox__box,
+  .rdk-checkbox[data-indeterminate] .rdk-checkbox__box {
+    background: var(--rdk-checkbox-bg-on);
+    border-color: var(--rdk-checkbox-bg-on);
+  }
+
+  .rdk-checkbox[data-selected] .rdk-checkbox__box::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-start: 5px;
+    inline-size: 4px;
+    block-size: 8px;
+    border: solid var(--rdk-checkbox-mark);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+
+  .rdk-checkbox[data-indeterminate] .rdk-checkbox__box::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 3px;
+    block-size: 2px;
+    translate: 0 -50%;
+    background: var(--rdk-checkbox-mark);
+  }
+
+  .rdk-checkbox[data-focus-visible] .rdk-checkbox__box {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-checkbox[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .rdk-checkbox[data-size='sm'] {
+    --rdk-checkbox-size: calc(14px * var(--rdk-scale-space));
+  }
+
+  .rdk-checkbox-group {
+    display: grid;
+    gap: var(--rdk-space-200);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-checkbox__box {
+      transition: none;
+    }
+  }
+}

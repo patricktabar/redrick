@@ -1,0 +1,17 @@
+@layer rdk.components {
+  .rdk-toggle[data-selected] {
+    --rdk-button-bg: var(--rdk-t-subtle);
+    --rdk-button-bg-hover: var(--rdk-t-subtle-hover);
+    --rdk-button-fg: var(--rdk-t-text);
+    --rdk-button-border: var(--rdk-t-border);
+  }
+
+  .rdk-toggle-group {
+    display: inline-flex;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-toggle-group[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+}

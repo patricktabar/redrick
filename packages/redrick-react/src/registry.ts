@@ -74,6 +74,15 @@ const shipped: Record<string, string[]> = {
   typography: ['--rdk-font-size-body-md', '--rdk-line-height-body-md', '--rdk-font-weight-body-md'],
   link: ['--rdk-link-fg', '--rdk-link-bg', '--rdk-link-border', '--rdk-link-decoration'],
   'text-field': ['--rdk-field-border', '--rdk-field-radius', '--rdk-field-height'],
+  'text-area': ['--rdk-textarea-min-height'],
+  switch: ['--rdk-switch-track-w', '--rdk-switch-thumb', '--rdk-switch-bg-on'],
+  checkbox: ['--rdk-checkbox-size', '--rdk-checkbox-radius', '--rdk-checkbox-bg-on'],
+  radio: ['--rdk-radio-size', '--rdk-radio-border', '--rdk-radio-on'],
+  'number-field': ['--rdk-number__group', '--rdk-number__stepper'],
+  'search-field': ['--rdk-search__input', '--rdk-search__clear'],
+  'toggle-button': ['--rdk-button-bg', '--rdk-button-fg'],
+  slider: ['--rdk-slider-track-h', '--rdk-slider-thumb', '--rdk-slider-fill'],
+  banner: ['--rdk-banner-bg', '--rdk-banner-border', '--rdk-banner-fg', '--rdk-banner-padding'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

@@ -4,3 +4,12 @@ export { Button, type ButtonProps, type Emphasis, type Tone, type Size } from '.
 export { Heading, Text, type HeadingProps, type TextProps, type TextRole, type TextTone } from './components/typography/index.ts';
 export { Link, type LinkProps, type LinkEmphasis } from './components/link/index.ts';
 export { TextField, type TextFieldProps } from './components/text-field/index.ts';
+export { TextArea, type TextAreaRootProps } from './components/text-area/index.ts';
+export { Switch, type SwitchProps } from './components/switch/index.ts';
+export { Checkbox, CheckboxGroup, type CheckboxProps } from './components/checkbox/index.ts';
+export { Radio, RadioGroup, type RadioProps } from './components/radio/index.ts';
+export { NumberField, type NumberFieldProps } from './components/number-field/index.ts';
+export { SearchField, type SearchFieldProps } from './components/search-field/index.ts';
+export { ToggleButton, ToggleButtonGroup, type ToggleButtonProps } from './components/toggle-button/index.ts';
+export { Slider, type SliderProps } from './components/slider/index.ts';
+export { Banner, type BannerProps, type BannerTone } from './components/banner/index.ts';

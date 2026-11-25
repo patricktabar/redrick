@@ -1,0 +1,71 @@
+@layer rdk.components {
+  .rdk-switch {
+    --rdk-switch-track-w: calc(36px * var(--rdk-scale-space));
+    --rdk-switch-track-h: calc(20px * var(--rdk-scale-space));
+    --rdk-switch-thumb: calc(16px * var(--rdk-scale-space));
+    --rdk-switch-bg: var(--rdk-color-bg-inset);
+    --rdk-switch-bg-on: var(--rdk-tone-accent-solid);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    font-family: var(--rdk-font-family-label-lg);
+    font-size: var(--rdk-font-size-label-lg);
+    line-height: var(--rdk-line-height-label-lg);
+    color: var(--rdk-color-fg-default);
+    cursor: pointer;
+  }
+
+  .rdk-switch__track {
+    position: relative;
+    flex: none;
+    inline-size: var(--rdk-switch-track-w);
+    block-size: var(--rdk-switch-track-h);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-switch-bg);
+    transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-switch__thumb {
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    inline-size: var(--rdk-switch-thumb);
+    block-size: var(--rdk-switch-thumb);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    box-shadow: var(--rdk-elevation-inset-ring);
+    transition: translate var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-switch[data-selected] .rdk-switch__track {
+    background: var(--rdk-switch-bg-on);
+  }
+
+  .rdk-switch[data-selected] .rdk-switch__thumb {
+    translate: calc(var(--rdk-switch-track-w) - var(--rdk-switch-thumb) - 4px) 0;
+  }
+
+  .rdk-switch[data-focus-visible] .rdk-switch__track {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-switch[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .rdk-switch[data-size='sm'] {
+    --rdk-switch-track-w: calc(28px * var(--rdk-scale-space));
+    --rdk-switch-track-h: calc(16px * var(--rdk-scale-space));
+    --rdk-switch-thumb: calc(12px * var(--rdk-scale-space));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-switch__track,
+    .rdk-switch__thumb {
+      transition: none;
+    }
+  }
+}
