@@ -1,3 +1,102 @@
 # Redrick
 
-The Redrick design system. Agent charter: `redrick-soul.md`.
+A generalist, token-driven design system for React — built on React Aria, plain CSS and CSS custom properties.
+
+> **Status: early.** Tokens and the theme engine are built and tested; the React layer has one family
+> (`Button`) of a planned 46. Nothing is published to npm yet.
+
+## What makes it generalist
+
+- **Every component is a thin layer over [React Aria](https://react-spectrum.adobe.com/react-aria/)** — behaviour,
+  focus management, keyboard and i18n come from RAC; Redrick owns the visuals.
+- **The stylesheet is the API.** Components are styled by CSS variables and `data-*` attributes, so any consumer
+  can retheme or extend without forking.
+- **Four override levels**, from coarse to surgical: theme attribute → semantic variable → component variable →
+  `className`.
+- **Every family is a conformance unit** — same parts convention, same axes, same test harness, enforced by a
+  coverage gate that fails when React Aria ships something we have not styled.
+
+## Packages
+
+| Package                              | Purpose                                                       | State   |
+| ------------------------------------ | ------------------------------------------------------------- | ------- |
+| `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built   |
+| `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built   |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 1 of 46 |
+| `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | planned |
+| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | planned |
+| `apps/docs`                          | Storybook 10 on Rsbuild                                       | running |
+| `apps/studio`                        | Theme studio (authoring + validation)                         | planned |
+
+## Quick start
+
+```bash
+pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens
+```
+
+```tsx
+import '@patricktabar/redrick-tokens/tokens.css';
+import { Button } from '@patricktabar/redrick-react/button';
+import '@patricktabar/redrick-react/button/styles.css';
+
+<Button onPress={save}>Save</Button>
+<Button emphasis="outline" tone="neutral">Cancel</Button>
+```
+
+Themes are attribute-scoped and need no JavaScript:
+
+```html
+<html data-rdk-theme="redrick-dark"></html>
+```
+
+Or pick a scheme and let a theme provide the variant:
+
+```html
+<html data-rdk-palette="redrick" data-rdk-scheme="dark"></html>
+```
+
+Override anything, in this order of preference:
+
+```css
+/* 1. semantic token — re-themes every component */
+[data-rdk-theme='light'] {
+  --rdk-color-accent-bg: #0f766e;
+}
+
+/* 2. component token — one family only */
+.checkout .rdk-button {
+  --rdk-button-radius: 999px;
+}
+```
+
+## Repository layout
+
+```
+packages/redrick-tokens      token source (DTCG JSON) + Style Dictionary build
+packages/redrick-themes      palette synthesis, audit, theme emitter
+packages/redrick-react       components, registry, conformance tests
+apps/docs                    Storybook (rsbuild)
+tools/                       coverage gate, scaffold, docs checks
+```
+
+## Development
+
+```bash
+pnpm install
+pnpm build            # tokens first, then every package (turbo)
+pnpm check            # typecheck + tests + coverage gate
+pnpm docs             # Storybook on http://localhost:6006
+pnpm format
+```
+
+Requires Node ≥ 26 and pnpm 12.
+
+## Documentation
+
+- Storybook (`pnpm docs`) — component pages, foundation pages, guides.
+- `AGENTS.md` — the working rules an agent (or a new contributor) must follow.
+- `CONTRIBUTING.md` — how to add a component.
+
+## License
+
+Not decided yet. Do not publish before it is.
