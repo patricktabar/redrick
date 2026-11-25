@@ -6,7 +6,8 @@ import './link.css';
 
 export type LinkEmphasis = Emphasis | 'inline';
 
-export interface LinkProps extends RACLinkProps {
+export interface LinkProps extends Omit<RACLinkProps, 'children'> {
+  children?: ReactNode;
   /** `inline` is body text with an underline affordance; the rest mirror Button. */
   emphasis?: LinkEmphasis;
   tone?: Tone;
