@@ -10,6 +10,8 @@
     "./typography/styles.css": "./src/components/typography/typography.css",
     "./link": "./src/components/link/index.ts",
     "./link/styles.css": "./src/components/link/link.css",
+    "./text-field": "./src/components/text-field/index.ts",
+    "./text-field/styles.css": "./src/components/text-field/text-field.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },

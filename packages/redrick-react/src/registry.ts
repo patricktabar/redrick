@@ -73,6 +73,7 @@ const shipped: Record<string, string[]> = {
   button: ['--rdk-button-bg', '--rdk-button-fg', '--rdk-button-radius', '--rdk-button-height'],
   typography: ['--rdk-font-size-body-md', '--rdk-line-height-body-md', '--rdk-font-weight-body-md'],
   link: ['--rdk-link-fg', '--rdk-link-bg', '--rdk-link-border', '--rdk-link-decoration'],
+  'text-field': ['--rdk-field-border', '--rdk-field-radius', '--rdk-field-height'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

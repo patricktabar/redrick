@@ -1,0 +1,76 @@
+@layer rdk.components {
+  .rdk-field {
+    --rdk-field-gap: var(--rdk-space-field-gap);
+    --rdk-field-control-bg: var(--rdk-color-bg-surface);
+    --rdk-field-border: var(--rdk-color-border-default);
+    --rdk-field-radius: var(--rdk-radius-control);
+    --rdk-field-height: calc(32px * var(--rdk-scale-space));
+    --rdk-field-padding-x: var(--rdk-space-200);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--rdk-field-gap);
+    font-family: var(--rdk-font-family-label-lg);
+  }
+
+  .rdk-field__label {
+    font-size: var(--rdk-font-size-label-md);
+    line-height: var(--rdk-line-height-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+    letter-spacing: var(--rdk-letter-spacing-label-md);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-field__control {
+    block-size: var(--rdk-field-height);
+    padding-inline: var(--rdk-field-padding-x);
+    border: 1px solid var(--rdk-field-border);
+    border-radius: var(--rdk-field-radius);
+    background: var(--rdk-field-control-bg);
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-body-md);
+    line-height: var(--rdk-line-height-body-md);
+  }
+
+  .rdk-field__control::placeholder {
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-field__control[data-hovered] {
+    border-color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-field__control[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-field__control[data-invalid] {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-field__control[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .rdk-field__hint {
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-field__error {
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+    color: var(--rdk-color-fg-danger);
+  }
+
+  .rdk-field[data-size='sm'] {
+    --rdk-field-height: calc(28px * var(--rdk-scale-space));
+  }
+
+  .rdk-field[data-size='lg'] {
+    --rdk-field-height: calc(40px * var(--rdk-scale-space));
+  }
+}
