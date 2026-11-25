@@ -31,7 +31,7 @@ const rows: Row[] = [
   ['switch', 'Switch', 'A', ['Switch', 'SwitchField', 'SwitchButton'], ['Root', 'Track', 'Thumb'], { size: false, variant: false, tone: false }],
   ['slider', 'Slider', 'A', ['Slider', 'SliderTrack', 'SliderThumb', 'SliderFill', 'SliderOutput'], ['Root', 'Track', 'Fill', 'Thumb', 'Output'], { size: true, variant: false, tone: false }],
   ['form', 'Form', 'A', ['Form', 'FieldError'], ['Root', 'Error'], { size: false, variant: false, tone: false }],
-  ['file-trigger', 'FileTrigger', 'A', ['FileTrigger', 'DropZone'], ['Root', 'Trigger', 'DropTarget'], { size: false, variant: false, tone: false }],
+  ['file-trigger', 'FileTrigger', 'A', ['FileTrigger', 'DropZone', 'DropIndicator'], ['Root', 'Trigger', 'DropTarget'], { size: false, variant: false, tone: false }],
   ['banner', 'Banner', 'A', [], ['Root', 'Title', 'Action', 'Dismiss'], { size: false, variant: true, tone: true }],
   ['dialog', 'Dialog', 'B', ['Dialog', 'DialogTrigger', 'Modal', 'ModalOverlay', 'Heading'], ['Root', 'Trigger', 'Overlay', 'Content', 'Title', 'Close'], { size: true, variant: true, tone: true }],
   ['sheet', 'Sheet', 'B', ['Sheet', 'SheetTrigger', 'SheetOverlay', 'SheetBackdrop', 'SheetContent'], ['Root', 'Trigger', 'Overlay', 'Content'], { size: true, variant: false, tone: false }],
@@ -42,7 +42,7 @@ const rows: Row[] = [
   ['combo-box', 'ComboBox', 'B', ['ComboBox', 'ComboBoxValue', 'Autocomplete'], ['Root', 'Input', 'Toggle', 'Popover', 'Item'], { size: false, variant: false, tone: false }],
   ['tabs', 'Tabs', 'B', ['Tabs', 'TabList', 'Tab', 'TabPanel', 'TabPanels'], ['Root', 'List', 'Tab', 'Panel'], { size: true, variant: false, tone: false }],
   ['disclosure', 'Disclosure', 'B', ['Disclosure', 'DisclosureGroup', 'DisclosurePanel'], ['Root', 'Trigger', 'Panel', 'Group'], { size: false, variant: false, tone: false }],
-  ['toast', 'Toast', 'B', ['UNSTABLE_Toast', 'UNSTABLE_ToastRegion', 'UNSTABLE_ToastContent'], ['Region', 'Root', 'Title', 'Description', 'Close'], { size: false, variant: false, tone: false }],
+  ['toast', 'Toast', 'B', ['UNSTABLE_Toast', 'UNSTABLE_ToastRegion', 'UNSTABLE_ToastContent', 'UNSTABLE_ToastList'], ['Region', 'Root', 'Title', 'Description', 'Close'], { size: false, variant: false, tone: false }],
   ['toolbar', 'Toolbar', 'B', ['Toolbar'], ['Root', 'Group'], { size: false, variant: false, tone: false }],
   ['breadcrumbs', 'Breadcrumbs', 'B', ['Breadcrumbs', 'Breadcrumb'], ['Root', 'Item', 'Separator'], { size: false, variant: false, tone: false }],
   ['color-picker', 'ColorPicker', 'B', ['ColorPicker', 'ColorArea', 'ColorSlider', 'ColorField', 'ColorThumb', 'ColorSwatch', 'ColorSwatchPicker', 'ColorSwatchPickerItem', 'ColorWheel', 'ColorWheelTrack'], ['Root', 'Trigger', 'Popover', 'Area', 'Slider', 'Field', 'Swatch', 'Wheel'], { size: true, variant: false, tone: false }],
@@ -67,15 +67,14 @@ const rows: Row[] = [
   ['date-range-picker', 'DateRangePicker', 'D', ['DateRangePicker'], ['Root', 'Group', 'Button', 'Popover', 'RangeCalendar'], { size: true, variant: false, tone: false }],
 ];
 
-export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => ({
-  id,
-  name,
-  tier,
-  rac,
-  parts,
-  axes,
-  vars: [],
-  status: 'planned',
-}));
+/** Families that have shipped: documented component variables, status set to tested. */
+const shipped: Record<string, string[]> = {
+  button: ['--rdk-button-bg', '--rdk-button-fg', '--rdk-button-radius', '--rdk-button-height'],
+};
+
+export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {
+  const vars = shipped[id] ?? [];
+  return { id, name, tier, rac, parts, axes, vars, status: vars.length ? 'tested' : 'planned' };
+});
 
 export const familiesInTier = (tier: Tier) => registry.filter((family) => family.tier === tier);

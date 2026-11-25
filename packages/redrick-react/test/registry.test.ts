@@ -16,6 +16,12 @@ describe('registry', () => {
     expect(registry).toHaveLength(46);
   });
 
+  it('marks shipped families as tested with documented vars', () => {
+    const button = registry.find((family) => family.id === 'button');
+    expect(button?.status).toBe('tested');
+    expect(button?.vars).toContain('--rdk-button-bg');
+  });
+
   it('only declares exports that react-aria-components actually has', () => {
     const real = new Set(Object.keys(RAC));
     const bogus = registry.flatMap((family) =>
