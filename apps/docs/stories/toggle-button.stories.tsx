@@ -1,0 +1,41 @@
+import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta = {
+  title: 'Components/ToggleButton',
+  component: ToggleButton,
+  args: { children: 'Bold', emphasis: 'outline', tone: 'neutral', size: 'md' },
+  argTypes: {
+    emphasis: { control: 'inline-radio', options: ['solid', 'soft', 'surface', 'outline', 'ghost'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    isDisabled: { control: 'boolean' },
+  },
+} satisfies Meta<typeof ToggleButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Selected: Story = { args: { defaultSelected: true } };
+
+export const Group: Story = {
+  render: (args) => (
+    <ToggleButtonGroup selectionMode="single" aria-label="Text alignment" defaultSelectedKeys={['left']}>
+      <ToggleButton {...args} id="left">Left</ToggleButton>
+      <ToggleButton {...args} id="center">Center</ToggleButton>
+      <ToggleButton {...args} id="right">Right</ToggleButton>
+    </ToggleButtonGroup>
+  ),
+};
+
+export const Multi: Story = {
+  render: (args) => (
+    <ToggleButtonGroup selectionMode="multiple" aria-label="Formatting">
+      <ToggleButton {...args} id="b" defaultSelected>Bold</ToggleButton>
+      <ToggleButton {...args} id="i">Italic</ToggleButton>
+    </ToggleButtonGroup>
+  ),
+};
+
+export const Disabled: Story = { args: { isDisabled: true } };
