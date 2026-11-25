@@ -6,6 +6,8 @@
     ".": "./src/index.ts",
     "./button": "./src/components/button/index.ts",
     "./button/styles.css": "./src/components/button/button.css",
+    "./typography": "./src/components/typography/index.ts",
+    "./typography/styles.css": "./src/components/typography/typography.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },

@@ -71,6 +71,7 @@ const rows: Row[] = [
 /** Families that have shipped: documented component variables, status set to tested. */
 const shipped: Record<string, string[]> = {
   button: ['--rdk-button-bg', '--rdk-button-fg', '--rdk-button-radius', '--rdk-button-height'],
+  typography: ['--rdk-font-size-body-md', '--rdk-line-height-body-md', '--rdk-font-weight-body-md'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {
