@@ -8,6 +8,8 @@
     "./button/styles.css": "./src/components/button/button.css",
     "./typography": "./src/components/typography/index.ts",
     "./typography/styles.css": "./src/components/typography/typography.css",
+    "./link": "./src/components/link/index.ts",
+    "./link/styles.css": "./src/components/link/link.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },
