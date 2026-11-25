@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.turbo/
+storybook-static/
+coverage/
+*.log
+.DS_Store
+.hermes/
+font-lab/

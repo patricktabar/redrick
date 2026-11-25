@@ -1,0 +1,23 @@
+{
+  "name": "redrick",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "check": "turbo run typecheck test --continue",
+    "dev": "turbo run dev",
+    "format": "prettier --write \"**/*.{ts,tsx,css,md,mdx,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,css,md,mdx,json}\""
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2"
+  }
+}
