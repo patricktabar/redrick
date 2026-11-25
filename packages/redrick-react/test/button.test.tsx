@@ -1,0 +1,56 @@
+import userEvent from '@testing-library/user-event';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { Button } from '../src/components/button/button.tsx';
+import { expectConformant } from './conformance.tsx';
+
+describe('Button', () => {
+  it('meets the shared contract', () => {
+    expectConformant(<Button>Save</Button>, {
+      role: 'button',
+      name: 'Save',
+      extra: (el) => {
+        expect(el).toHaveAttribute('data-emphasis', 'solid');
+        expect(el).toHaveAttribute('data-tone', 'accent');
+        expect(el).toHaveAttribute('type', 'button');
+      },
+    });
+  });
+
+  it('fires onPress once per click', async () => {
+    const onPress = vi.fn();
+    render(<Button onPress={onPress}>Go</Button>);
+    await userEvent.click(screen.getByRole('button', { name: 'Go' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not fire when disabled', async () => {
+    const onPress = vi.fn();
+    render(<Button isDisabled onPress={onPress}>Stop</Button>);
+    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('always renders a native button element', () => {
+    render(<Button>Plain</Button>);
+    expect(screen.getByRole('button', { name: 'Plain' }).tagName).toBe('BUTTON');
+  });
+
+  it('accepts variant as an alias of emphasis', () => {
+    render(<Button variant="outline">Alias</Button>);
+    expect(screen.getByRole('button', { name: 'Alias' })).toHaveAttribute('data-emphasis', 'outline');
+  });
+
+  it('keeps the consumer className last', () => {
+    render(<Button className="mine">x</Button>);
+    expect(screen.getByRole('button', { name: 'x' }).className).toMatch(/mine$/);
+  });
+
+  it('publishes tone and size as attributes', () => {
+    render(<Button tone="danger" size="sm">Del</Button>);
+    const el = screen.getByRole('button', { name: 'Del' });
+    expect(el).toHaveAttribute('data-tone', 'danger');
+    expect(el).toHaveAttribute('data-size', 'sm');
+    expect(el.className).toContain('rdk-button--sm');
+  });
+});
