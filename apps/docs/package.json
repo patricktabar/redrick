@@ -1,0 +1,25 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@patricktabar/redrick-react": "workspace:*",
+    "@patricktabar/redrick-tokens": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "2.3.4",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "remark-gfm": "^4.0.1",
+    "storybook": "10.6.9",
+    "storybook-react-rsbuild": "3.6.4",
+    "typescript": "7.0.2"
+  }
+}

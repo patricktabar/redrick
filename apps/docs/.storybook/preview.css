@@ -1,0 +1,7 @@
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: var(--rdk-font-family-body);
+  font-size: var(--rdk-font-size-body);
+  line-height: var(--rdk-line-height-body);
+}
