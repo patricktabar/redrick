@@ -1,0 +1,19 @@
+{
+  "families": [
+    {
+      "id": "redrick",
+      "name": "Redrick",
+      "defaults": {
+        "dark": "redrick-dark"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "redrick-dark",
+      "family": "redrick",
+      "scheme": "dark",
+      "file": "redrick/dark.json"
+    }
+  ]
+}
