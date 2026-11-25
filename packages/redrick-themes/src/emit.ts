@@ -1,0 +1,124 @@
+import { auditTheme, type AuditResult } from './audit.ts';
+import { ensureContrast, synthesizeScale, type Scheme } from './palette.ts';
+import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
+
+const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
+type Tone = (typeof TONES)[number];
+
+/** Steps that back each tone role, per the 12-step contract. */
+const ROLE_STEP = {
+  subtle: 3,
+  'subtle-hover': 4,
+  border: 7,
+  solid: 9,
+  'solid-hover': 10,
+  text: 11,
+} as const;
+
+const DEFAULT_SEEDS: Record<Exclude<Tone, 'neutral' | 'accent'>, string> = {
+  danger: '#e5484d',
+  success: '#2f9e44',
+  warning: '#f08c00',
+};
+
+export interface GeneratedTheme {
+  facets: ThemeFacets;
+  /** flat token map: `color.neutral.1` → `#fcfcfc` */
+  tokens: Record<string, string>;
+  audit: AuditResult;
+  css: string;
+}
+
+/** Resolves facets into concrete colours, then audits them. */
+export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
+  const facets = facetsSchema.parse(input);
+  const scheme: Scheme = facets.scheme;
+
+  const ramps: Record<Tone, string[]> = {
+    neutral: synthesizeScale(facets.palette.neutral, scheme),
+    accent: synthesizeScale(facets.palette.accent, scheme),
+    danger: synthesizeScale(facets.palette.danger ?? DEFAULT_SEEDS.danger, scheme),
+    success: synthesizeScale(facets.palette.success ?? DEFAULT_SEEDS.success, scheme),
+    warning: synthesizeScale(facets.palette.warning ?? DEFAULT_SEEDS.warning, scheme),
+  };
+
+  const tokens: Record<string, string> = {};
+  for (const tone of TONES) {
+    ramps[tone].forEach((hex, i) => {
+      tokens[`color.${tone}.${i + 1}`] = hex;
+    });
+  }
+
+  const at = (tone: Tone, step: number): string => ramps[tone][step - 1] ?? ramps[tone][0]!;
+  const canvas = at('neutral', 1);
+
+  const semantics: Record<string, string> = {
+    'color.bg.canvas': canvas,
+    'color.bg.surface': at('neutral', 1),
+    'color.bg.subtle': at('neutral', 2),
+    'color.bg.inset': at('neutral', 3),
+    'color.bg.hover': at('neutral', 4),
+    'color.bg.active': at('neutral', 5),
+    'color.fg.default': ensureContrast(at('neutral', 12), canvas, 7),
+    'color.fg.muted': ensureContrast(at('neutral', 11), canvas, 4.5),
+    'color.fg.subtle': ensureContrast(at('neutral', 10), canvas, 4.5),
+    'color.fg.accent': ensureContrast(at('accent', 11), canvas, 4.5),
+    'color.fg.danger': ensureContrast(at('danger', 11), canvas, 4.5),
+    'color.border.subtle': at('neutral', 5),
+    'color.border.default': at('neutral', 6),
+    'color.border.strong': at('neutral', 8),
+    'color.accent.bg': at('accent', 9),
+    'color.accent.bg-hover': at('accent', 10),
+    'color.accent.fg': ensureContrast(at('neutral', 1), at('accent', 9), 4.5),
+    'color.focus.ring': ensureContrast(at('accent', 8), canvas, 3),
+  };
+
+  for (const tone of TONES) {
+    for (const [role, step] of Object.entries(ROLE_STEP)) {
+      semantics[`tone.${tone}.${role}`] = at(tone, step);
+    }
+    semantics[`tone.${tone}.on-solid`] = ensureContrast(at('neutral', 1), at(tone, 9), 4.5);
+  }
+
+  const merged = { ...tokens, ...semantics };
+  const audit = auditTheme((path) => merged[path]);
+
+  return { facets, tokens: merged, audit, css: toCss(facets, merged, tokens) };
+}
+
+function cssDecls(map: Record<string, string>): string {
+  return Object.entries(map)
+    .map(([path, value]) => `  --rdk-${path.replace(/\./g, '-')}: ${value};`)
+    .join('\n');
+}
+
+function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Record<string, string>): string {
+  const semantic = Object.fromEntries(
+    Object.entries(all).filter(([path]) => !(path in primitives)),
+  );
+  const referenced = Object.fromEntries(
+    Object.entries(semantic).map(([path, value]) => [path, value]),
+  );
+  return [
+    `/* Redrick theme: ${facets.name} (${facets.id}, ${facets.scheme}) */`,
+    `@layer rdk.theme.variant {`,
+    `[data-rdk-theme="${facets.id}"] {`,
+    cssDecls(primitives),
+    cssDecls(referenced),
+    `  --rdk-scale-space: ${facets.scale};`,
+    `  --rdk-scale-radius: ${facets.radiusScale};`,
+    `  --rdk-scale-font: ${facets.fontScale};`,
+    `  --rdk-font-family-sans: ${facets.typography.sans};`,
+    `  --rdk-font-family-mono: ${facets.typography.mono};`,
+    `  color-scheme: ${facets.scheme};`,
+    `}`,
+    `}`,
+    ``,
+  ].join('\n');
+}
+
+/** Validates without emitting CSS errors; used by the studio's export gate. */
+export function validateTheme(input: ThemeFacetsInput): { parsed: ThemeFacets; audit: AuditResult } {
+  const theme = generateTheme(input);
+  return { parsed: theme.facets, audit: theme.audit };
+}
