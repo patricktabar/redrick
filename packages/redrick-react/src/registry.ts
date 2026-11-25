@@ -33,6 +33,7 @@ const rows: Row[] = [
   ['form', 'Form', 'A', ['Form', 'FieldError'], ['Root', 'Error'], { size: false, variant: false, tone: false }],
   ['file-trigger', 'FileTrigger', 'A', ['FileTrigger', 'DropZone', 'DropIndicator'], ['Root', 'Trigger', 'DropTarget'], { size: false, variant: false, tone: false }],
   ['banner', 'Banner', 'A', [], ['Root', 'Title', 'Action', 'Dismiss'], { size: false, variant: true, tone: true }],
+  ['typography', 'Typography', 'A', ['Heading', 'Text', 'Header', 'Label'], ['Heading', 'Text', 'Header'], { size: true, variant: false, tone: true }],
   ['dialog', 'Dialog', 'B', ['Dialog', 'DialogTrigger', 'Modal', 'ModalOverlay', 'Heading'], ['Root', 'Trigger', 'Overlay', 'Content', 'Title', 'Close'], { size: true, variant: true, tone: true }],
   ['sheet', 'Sheet', 'B', ['Sheet', 'SheetTrigger', 'SheetOverlay', 'SheetBackdrop', 'SheetContent'], ['Root', 'Trigger', 'Overlay', 'Content'], { size: true, variant: false, tone: false }],
   ['popover', 'Popover', 'B', ['Popover', 'OverlayArrow'], ['Root', 'Arrow'], { size: false, variant: false, tone: false }],

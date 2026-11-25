@@ -9,11 +9,11 @@ describe('registry', () => {
   });
 
   it('covers every tier', () => {
-    expect(registry.filter((f) => f.tier === 'A')).toHaveLength(14);
+    expect(registry.filter((f) => f.tier === 'A')).toHaveLength(15);
     expect(registry.filter((f) => f.tier === 'B')).toHaveLength(13);
     expect(registry.filter((f) => f.tier === 'C')).toHaveLength(13);
     expect(registry.filter((f) => f.tier === 'D')).toHaveLength(6);
-    expect(registry).toHaveLength(46);
+    expect(registry).toHaveLength(47);
   });
 
   it('marks shipped families as tested with documented vars', () => {
