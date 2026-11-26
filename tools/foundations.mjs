@@ -147,7 +147,7 @@ ${table(
 ## Rules
 
 - Line-height is unitless so it scales with whatever font size is applied; never set a px line-height.
-- A heading level is not a size: \`<Heading level={2} size="sm">\` is legal and keeps the document outline honest.
+- A heading level is not a size: \`Heading\` takes \`level\` and \`size\` as separate props, so the outline stays honest.
 - Without a loaded webfont the stack falls back to system UI, which changes metrics — always check the fallback in Storybook.
 `;
 }
