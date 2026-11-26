@@ -1,0 +1,54 @@
+@layer rdk.components {
+  .rdk-tooltip {
+    --rdk-tooltip-bg: var(--rdk-color-bg-inverse);
+    --rdk-tooltip-fg: var(--rdk-color-fg-inverse);
+
+    z-index: var(--rdk-z-index-tooltip);
+    max-inline-size: calc(280px * var(--rdk-scale-space));
+    padding: var(--rdk-space-150) var(--rdk-space-200);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-tooltip-bg);
+    color: var(--rdk-tooltip-fg);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+    box-shadow: var(--rdk-elevation-overlay);
+  }
+
+  .rdk-tooltip[data-entering] {
+    animation: rdk-tooltip-in 120ms var(--rdk-motion-ease);
+  }
+
+  .rdk-tooltip[data-placement='top'] { --rdk-tooltip-origin: bottom; }
+  .rdk-tooltip[data-placement='bottom'] { --rdk-tooltip-origin: top; }
+  .rdk-tooltip[data-placement='left'] { --rdk-tooltip-origin: right; }
+  .rdk-tooltip[data-placement='right'] { --rdk-tooltip-origin: left; }
+
+  .rdk-tooltip__arrow {
+    display: block;
+    translate: var(--rdk-tooltip-arrow-x, 0) var(--rdk-tooltip-arrow-y, 0);
+  }
+
+  .rdk-tooltip__arrow svg {
+    display: block;
+    rotate: var(--rdk-tooltip-arrow-rotate, 0deg);
+    fill: var(--rdk-tooltip-bg);
+  }
+
+  @keyframes rdk-tooltip-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-tooltip[data-entering] {
+      animation: none;
+    }
+  }
+}

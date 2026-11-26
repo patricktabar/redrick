@@ -83,6 +83,10 @@ const shipped: Record<string, string[]> = {
   'toggle-button': ['--rdk-button-bg', '--rdk-button-fg'],
   slider: ['--rdk-slider-track-h', '--rdk-slider-thumb', '--rdk-slider-fill'],
   banner: ['--rdk-banner-bg', '--rdk-banner-border', '--rdk-banner-fg', '--rdk-banner-padding'],
+  form: ['--rdk-form__actions', '--rdk-form__error'],
+  dialog: ['--rdk-dialog__overlay', '--rdk-dialog__panel'],
+  tooltip: ['--rdk-tooltip-bg', '--rdk-tooltip-fg'],
+  popover: ['--rdk-popover__panel'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

@@ -1,0 +1,45 @@
+import {
+  Dialog as RACDialog,
+  Heading as RACHeading,
+  OverlayArrow as RACArrow,
+  Popover as RACPopover,
+  DialogTrigger as RACDialogTrigger,
+  Text as RACText,
+  type DialogProps,
+  type HeadingProps,
+  type PopoverProps,
+  type TextProps,
+} from 'react-aria-components';
+import { forwardRef } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './popover.css';
+
+const Trigger = RACDialogTrigger;
+
+const Root = forwardRef<HTMLDivElement, PopoverProps>(function PopoverRoot({ className, ...props }, ref) {
+  return (
+    <RACPopover
+      ref={ref}
+      className={(renderProps) =>
+        cx('rdk-popover', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    />
+  );
+});
+
+const Arrow = () => <RACArrow className="rdk-popover__arrow" />;
+
+const Panel = forwardRef<HTMLDivElement, DialogProps>(function PopoverPanel({ className, ...props }, ref) {
+  return <RACDialog ref={ref} className={cx('rdk-popover__panel', className)} {...props} />;
+});
+
+const Title = forwardRef<HTMLHeadingElement, HeadingProps>(function PopoverTitle({ className, ...props }, ref) {
+  return <RACHeading ref={ref} slot="title" className={cx('rdk-popover__title', className)} {...props} />;
+});
+
+const Description = forwardRef<HTMLElement, TextProps>(function PopoverDescription({ className, ...props }, ref) {
+  return <RACText ref={ref} slot="description" className={cx('rdk-popover__description', className)} {...props} />;
+});
+
+export const Popover = { Trigger, Root, Arrow, Panel, Title, Description };

@@ -1,0 +1,23 @@
+@layer rdk.components {
+  .rdk-form {
+    display: grid;
+    gap: var(--rdk-space-400);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-form__actions {
+    display: flex;
+    gap: var(--rdk-space-200);
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .rdk-form__error {
+    padding: var(--rdk-space-300);
+    border: 1px solid var(--rdk-tone-danger-border);
+    border-radius: var(--rdk-radius-surface);
+    background: var(--rdk-tone-danger-subtle);
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-body-md);
+  }
+}
