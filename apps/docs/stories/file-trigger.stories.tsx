@@ -11,7 +11,7 @@ export const Playground: Story = {
     <FileTrigger
       acceptedFileTypes={['image/*']}
       allowsMultiple
-      onSelect={(files) => console.log(files?.length ?? 0)}
+      onSelect={() => {}}
     >
       <Button>Choose images</Button>
     </FileTrigger>
@@ -21,10 +21,10 @@ export const Playground: Story = {
 export const DropZoneStory: Story = {
   render: () => (
     <div style={{ maxWidth: 420 }}>
-      <DropZone.Root onDrop={async (e) => console.log(e.items.length)}>
+      <DropZone.Root onDrop={() => {}}>
         <DropZone.Label>Drop files here</DropZone.Label>
         <span>or use the button below</span>
-        <FileTrigger onSelect={(f) => console.log(f?.length ?? 0)}>
+        <FileTrigger onSelect={() => {}}>
           <Button emphasis='outline'>Browse files</Button>
         </FileTrigger>
       </DropZone.Root>

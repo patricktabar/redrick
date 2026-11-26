@@ -10,7 +10,6 @@ import {
   ColorThumb as RACColorThumb,
   Input as RACInput,
   Label as RACLabel,
-  Popover as RACPopover,
   SliderTrack as RACSliderTrack,
   type ButtonProps,
   type ColorAreaProps,
