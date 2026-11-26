@@ -10,7 +10,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && node tools/release-check.mjs",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && node tools/release-check.mjs",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -42,5 +42,12 @@
     "typescript": "6.0.3",
     "typescript-eslint": "^8.74.0"
   },
-  "prettier": "@patricktabar/prettier-config"
+  "prettier": "@patricktabar/prettier-config",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11",
+      "onFail": "warn"
+    }
+  }
 }
