@@ -90,6 +90,12 @@
     "./range-calendar/styles.css": "./src/components/range-calendar/range-calendar.css",
     "./date-range-picker": "./src/components/date-range-picker/index.ts",
     "./date-range-picker/styles.css": "./src/components/date-range-picker/date-range-picker.css",
+    "./file-trigger": "./src/components/file-trigger/index.ts",
+    "./file-trigger/styles.css": "./src/components/file-trigger/file-trigger.css",
+    "./token-field": "./src/components/token-field/index.ts",
+    "./token-field/styles.css": "./src/components/token-field/token-field.css",
+    "./navigation-tree": "./src/components/navigation-tree/index.ts",
+    "./navigation-tree/styles.css": "./src/components/navigation-tree/navigation-tree.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },

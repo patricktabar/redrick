@@ -1,0 +1,43 @@
+@layer rdk.components {
+  .rdk-file-trigger {
+    display: inline-flex;
+  }
+
+  .rdk-dropzone {
+    display: grid;
+    place-items: center;
+    gap: var(--rdk-space-150);
+    min-block-size: calc(120px * var(--rdk-scale-space));
+    padding: var(--rdk-space-400);
+    border: 1px dashed var(--rdk-color-border-strong);
+    border-radius: var(--rdk-radius-surface);
+    background: var(--rdk-color-bg-inset);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-md);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .rdk-dropzone[data-hovered] {
+    border-color: var(--rdk-tone-accent-border);
+    background: var(--rdk-tone-accent-subtle);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-dropzone[data-drop-target] {
+    border-color: var(--rdk-tone-accent-solid);
+    background: var(--rdk-tone-accent-subtle);
+    color: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-dropzone[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-dropzone__label {
+    font-size: var(--rdk-font-size-label-lg);
+    font-weight: var(--rdk-font-weight-label-lg);
+    color: var(--rdk-color-fg-default);
+  }
+}
