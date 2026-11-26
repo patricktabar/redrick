@@ -25,11 +25,24 @@ expected to forward a subset of npm: when one lags, `pnpm install` resolves stal
 find the pinned pnpm at all, which is a bootstrap failure rather than a dependency problem. Override per machine
 with `pnpm config set registry … --location project` if you must, but do not commit it.
 
+### If a script looks stuck
+
+Run `node tools/doctor.mjs`. It prints node, pnpm, registry, lockfile and TypeScript with a timing per step, so a
+hang turns into a named step. Two very different failures hide behind "pnpm is stuck":
+
+- **`pnpm --version` itself hangs** — the package manager bootstrap. There is no `packageManager` pin in this repo
+  any more (see below), so this means Corepack is still configured globally, or a `packageManager` field was added
+  back. `unset COREPACK_HOME` or `COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack disable` gets you unstuck.
+- **`pnpm --version` is instant but a script hangs** — a long-running task, not a hang: `pnpm dev` prints nothing
+  until Storybook finishes its first build (30-90 s on a cold cache), and turbo buffers output until then.
+  `pnpm dev:studio` is the faster one to sanity-check the toolchain.
+
 ### When Corepack cannot find the pinned pnpm
 
-`packageManager` in the root `package.json` makes Corepack resolve that exact pnpm version from the registry it
-is configured with. Behind a Nexus or Artifactory proxy that does not mirror the `pnpm` package, `pnpm dev` fails
-with:
+This repository deliberately does **not** pin `packageManager`: a pin makes every first command download that pnpm
+version, which behind a slow or incomplete proxy looks like a hang. `engines.pnpm` states the supported range
+instead. If you do add a pin, Corepack resolves it from the configured registry, and behind a Nexus or Artifactory
+proxy that does not mirror the `pnpm` package it fails with:
 
 ```
 [ERROR] No matching version found for pnpm@12.23.0 while fetching it from <proxy>
