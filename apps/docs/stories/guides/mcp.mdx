@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/Agent integration (MCP)' />
+
+# Agent integration (MCP)
+
+`@patricktabar/redrick-mcp` is a Model Context Protocol server over stdio. It exists so an agent can
+answer "what does this system ship, how do I import it, which token should I use" without reading
+the repository.
+
+## Tools
+
+| Tool             | Answers                                                            | Typical question                   |
+| ---------------- | ------------------------------------------------------------------ | ---------------------------------- |
+| `list_families`  | every family with tier, status, parts and import                   | "what components exist for dates?" |
+| `get_family`     | one family's parts, React Aria exports, axes and CSS variables     | "how do I compose a Select?"       |
+| `list_tokens`    | CSS custom properties and their values, filterable by prefix       | "what spacing tokens are there?"   |
+| `generate_theme` | OKLCH ramps, contrast audit and a CSS block from two brand colours | "give me a theme from #4f46e5"     |
+
+## Wiring it
+
+```json
+{
+  "mcpServers": {
+    "redrick": {
+      "command": "node",
+      "args": ["./node_modules/@patricktabar/redrick-mcp/dist/bin.js"]
+    }
+  }
+}
+```
+
+The server reads the same artifacts the system builds — the family registry the coverage gate uses
+and the token stylesheet — so its answers cannot drift from what consumers install. It reads from
+disk on first call and caches; restart it after a token rebuild.
+
+## Why not a search index
+
+A design system is small and structured. Four exact tools over the registry and the token sheet are
+more reliable than embeddings over prose, and they fail loudly ("unknown family: datepicker") instead
+of returning a plausible paragraph.
+
+## Rules for agents using it
+
+- Ask `get_family` before writing a component: the parts list is the API, and inventing a part that
+  does not exist is the most common integration bug.
+- Ask `list_tokens` with a prefix rather than guessing a variable name.
+- Treat `generate_theme`'s `ok: false` as a hard stop: the returned CSS failed a contrast pair.

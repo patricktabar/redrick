@@ -1,0 +1,45 @@
+# @patricktabar/redrick-mcp
+
+Model Context Protocol server for the Redrick design system. Runs over stdio and answers questions
+about tokens, component families and theme generation.
+
+```json
+{
+  "mcpServers": {
+    "redrick": {
+      "command": "node",
+      "args": ["./node_modules/@patricktabar/redrick-mcp/dist/bin.js"]
+    }
+  }
+}
+```
+
+## Tools
+
+| Tool             | Input               | Returns                                                                         |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------- |
+| `list_families`  | `tier?`, `status?`  | every family with parts, status and import specifier                            |
+| `get_family`     | `id`                | parts, React Aria exports, styling axes, documented CSS variables, import paths |
+| `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                    |
+| `generate_theme` | `neutral`, `accent` | OKLCH ramps, contrast audit result and a CSS block                              |
+
+## Data sources
+
+The server reads the artifacts the other packages build:
+
+- `@patricktabar/redrick-react/registry` — the same inventory the coverage gate checks.
+- `@patricktabar/redrick-tokens/dist/tokens.css` — parsed on first use and cached.
+- `@patricktabar/redrick-themes` — `generateTheme`, including its contrast audit.
+
+Nothing is duplicated, so the answers track the system. Rebuild the tokens or restart the server
+after a token change; the parse cache lives for the process lifetime.
+
+## Development
+
+```bash
+pnpm --filter @patricktabar/redrick-mcp test    # handlers, no transport
+pnpm --filter @patricktabar/redrick-mcp build   # dist/ for the bin entry
+```
+
+Tool handlers live in `src/tools.ts` and are transport-free by design: the tests call them directly,
+which is why they can assert on payload shapes without spawning a process.

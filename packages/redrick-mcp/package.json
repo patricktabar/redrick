@@ -1,0 +1,38 @@
+{
+  "name": "@patricktabar/redrick-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Model Context Protocol server exposing Redrick tokens, families and theme generation.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "redrick-mcp": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@patricktabar/redrick-react": "workspace:^",
+    "@patricktabar/redrick-themes": "workspace:^",
+    "@patricktabar/redrick-tokens": "workspace:^",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "@types/node": "26.6.10"
+  }
+}

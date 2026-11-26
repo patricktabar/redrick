@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./registry": "./src/registry.ts",
     "./button": "./src/components/button/index.ts",
     "./button/styles.css": "./src/components/button/button.css",
     "./typography": "./src/components/typography/index.ts",
