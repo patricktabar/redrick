@@ -70,6 +70,10 @@
     "./tag-group/styles.css": "./src/components/tag-group/tag-group.css",
     "./toast": "./src/components/toast/index.ts",
     "./toast/styles.css": "./src/components/toast/toast.css",
+    "./table": "./src/components/table/index.ts",
+    "./table/styles.css": "./src/components/table/table.css",
+    "./list-box": "./src/components/list-box/index.ts",
+    "./list-box/styles.css": "./src/components/list-box/list-box.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },

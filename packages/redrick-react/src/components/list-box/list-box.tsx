@@ -1,0 +1,96 @@
+import {
+  Header as RACHeader,
+  ListBox as RACListBox,
+  ListBoxItem as RACListBoxItem,
+  ListBoxSection as RACListBoxSection,
+  Separator as RACSeparator,
+  type ListBoxItemProps,
+  type ListBoxProps,
+  type ListBoxSectionProps,
+} from 'react-aria-components';
+import { forwardRef } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './list-box.css';
+
+const Root = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ListBoxRoot({ className, ...props }, ref) {
+  return (
+    <RACListBox
+      ref={ref}
+      className={(renderProps) =>
+        cx('rdk-listbox', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    />
+  );
+});
+
+const Item = forwardRef<HTMLDivElement, ListBoxItemProps<object>>(function ListBoxItem(
+  { className, children, ...props },
+  ref,
+) {
+  return (
+    <RACListBoxItem
+      ref={ref}
+      className={(renderProps) =>
+        cx('rdk-listbox__item', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    >
+      {(renderProps) => (
+        <>
+          <span className='rdk-listbox__label'>
+            {typeof children === 'function' ? children(renderProps) : children}
+          </span>
+          {renderProps.isSelected ? (
+            <span
+              className='rdk-listbox__check'
+              aria-hidden='true'
+            >
+              ✓
+            </span>
+          ) : null}
+        </>
+      )}
+    </RACListBoxItem>
+  );
+});
+
+const Section = forwardRef<HTMLDivElement, ListBoxSectionProps<object>>(function ListBoxSection(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACListBoxSection
+      ref={ref}
+      className={cx('rdk-listbox__section', className)}
+      {...props}
+    />
+  );
+});
+
+const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: React.ReactNode }>(
+  function ListBoxSectionHeader({ className, ...props }, ref) {
+    return (
+      <RACHeader
+        ref={ref}
+        className={cx('rdk-listbox__section-header', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+const Separator = forwardRef<HTMLDivElement, { className?: string }>(function ListBoxSeparator(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACSeparator
+      ref={ref}
+      className={cx('rdk-listbox__separator', className)}
+      {...props}
+    />
+  );
+});
+
+export const ListBox = { Root, Item, Section, SectionHeader, Separator };

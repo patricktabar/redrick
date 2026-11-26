@@ -1,0 +1,82 @@
+@layer rdk.components {
+  .rdk-table {
+    --rdk-table-row-height: calc(40px * var(--rdk-scale-space));
+    --rdk-table-cell-padding: var(--rdk-space-250);
+
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-family: var(--rdk-font-family-body-md);
+    font-size: var(--rdk-font-size-body-md);
+    color: var(--rdk-color-fg-default);
+    outline: none;
+  }
+
+  .rdk-table__resizer-wrap {
+    overflow: auto;
+  }
+
+  .rdk-table__header {
+    border-block-end: 1px solid var(--rdk-color-border-default);
+  }
+
+  .rdk-table__column {
+    padding: var(--rdk-space-200) var(--rdk-table-cell-padding);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    text-align: start;
+    white-space: nowrap;
+    outline: none;
+  }
+
+  .rdk-table__column[data-sort-direction] {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-table__resizer {
+    display: block;
+    inline-size: 4px;
+    block-size: 100%;
+    translate: 2px 0;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .rdk-table__resizer[data-resizing] {
+    background: var(--rdk-color-focus-ring);
+  }
+
+  .rdk-table__row {
+    outline: none;
+  }
+
+  .rdk-table__row[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-table__row[data-selected] {
+    background: var(--rdk-tone-accent-subtle);
+  }
+
+  .rdk-table__row[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .rdk-table__cell {
+    min-block-size: var(--rdk-table-row-height);
+    padding: var(--rdk-space-150) var(--rdk-table-cell-padding);
+    vertical-align: middle;
+    outline: none;
+  }
+
+  .rdk-table__body .rdk-table__row + .rdk-table__row .rdk-table__cell {
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-table__footer {
+    border-block-start: 1px solid var(--rdk-color-border-default);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+}

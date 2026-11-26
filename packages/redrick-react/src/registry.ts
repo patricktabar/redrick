@@ -400,6 +400,8 @@ const shipped: Record<string, string[]> = {
   'scroll-area': ['--rdk-scrollbar-size'],
   'tag-group': ['--rdk-tag', '--rdk-tag__remove'],
   toast: ['--rdk-toast__region', '--rdk-toast'],
+  table: ['--rdk-table-row-height', '--rdk-table-cell-padding'],
+  'list-box': ['--rdk-listbox__item'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {
