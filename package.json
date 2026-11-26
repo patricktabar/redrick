@@ -26,7 +26,9 @@
     "check:release": "node tools/release-check.mjs",
     "dev:docs": "pnpm --filter docs dev",
     "dev:studio": "pnpm --filter @patricktabar/redrick-theme-studio dev",
-    "doctor": "node tools/doctor.mjs"
+    "doctor": "node tools/doctor.mjs",
+    "clean": "node tools/clean.mjs",
+    "reinstall": "node tools/clean.mjs --yes && pnpm install"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

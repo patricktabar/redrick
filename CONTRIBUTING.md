@@ -44,8 +44,15 @@ with:
 [EACCES] EACCES: permission denied, open '...\node_modules\typescript\package.json'
 ```
 
-Pick one side and delete `node_modules` (all of them, including each workspace package) before switching. Plain
-`pnpm install` from the chosen side recreates the links in the format that side can use.
+Pick one side, delete `node_modules` everywhere, and install from that side:
+
+```bash
+pnpm clean            # lists the 8 trees it would remove
+pnpm reinstall        # removes them and installs, cross-platform
+```
+
+Plain `rm -rf node_modules` is not enough on Windows — a junction there can be walked *through*, emptying the
+target — which is why the clean step is a script using `fs.rm` with retries.
 
 ### If a script looks stuck
 
