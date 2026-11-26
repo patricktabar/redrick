@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+/**
+ * Builds redrick-react: declarations and JS through tsc, stylesheets copied alongside them.
+ *
+ * tsc does not emit CSS, but every component imports its stylesheet relatively, so the compiled
+ * output needs the same tree: `dist/components/<family>/<family>.css`. The exports map is generated
+ * from the same directory scan, which is why adding a family never means hand-editing 100 lines.
+ */
+import { execFileSync } from 'node:child_process';
+import { cpSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pkgPath = join(here, 'package.json');
+const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
+
+execFileSync('pnpm', ['exec', 'tsc', '-p', 'tsconfig.build.json'], { cwd: here, stdio: 'inherit' });
+
+/** Copy every stylesheet into the compiled tree, keeping the component folder structure. */
+function copyCss(dir) {
+  for (const entry of readdirSync(join(here, 'src', dir), { withFileTypes: true })) {
+    const relative = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      copyCss(relative);
+      continue;
+    }
+    if (!entry.name.endsWith('.css')) continue;
+    const target = join(here, 'dist', relative);
+    cpSync(join(here, 'src', relative), target);
+  }
+}
+copyCss('.');
+
+const families = readdirSync(join(here, 'src/components'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+
+pkg.exports = {
+  '.': { types: './dist/index.d.ts', import: './dist/index.js' },
+  './registry': { types: './dist/registry.d.ts', import: './dist/registry.js' },
+  './styles.css': './dist/styles.css',
+};
+for (const family of families) {
+  pkg.exports[`./${family}`] = {
+    types: `./dist/components/${family}/index.d.ts`,
+    import: `./dist/components/${family}/index.js`,
+  };
+  pkg.exports[`./${family}/styles.css`] = `./dist/components/${family}/${family}.css`;
+}
+
+pkg.files = ['dist'];
+pkg.main = './dist/index.js';
+pkg.types = './dist/index.d.ts';
+
+writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
+console.log(`redrick-react: built ${families.length} families, ${Object.keys(pkg.exports).length} export entries`);

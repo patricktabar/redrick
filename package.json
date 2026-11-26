@@ -10,7 +10,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && node tools/release-check.mjs",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -19,9 +19,14 @@
     "lint:fix": "eslint . --fix",
     "docs:tokens": "node tools/foundations.mjs",
     "docs:build": "pnpm --filter docs build-storybook",
-    "studio": "pnpm --filter @patricktabar/redrick-theme-studio dev"
+    "studio": "pnpm --filter @patricktabar/redrick-theme-studio dev",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm build && changeset publish",
+    "check:release": "node tools/release-check.mjs"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",
     "@patricktabar/prettier-config": "^1.3.6",
     "eslint": "^10.15.0",

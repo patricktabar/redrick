@@ -6,9 +6,10 @@ Redrick is developed locally: no Jira, no hosted CI. The gates below are the con
 
 ```bash
 pnpm install
-pnpm build
-pnpm check        # must be green before and after your change
-pnpm docs         # Storybook on :6006
+pnpm build          # tokens CSS, react dist, charts, themes, mcp
+pnpm check          # must be green before and after your change
+pnpm docs:build     # Storybook build (pnpm --filter docs storybook for the dev server on :6006)
+pnpm studio         # theme studio on :3000
 ```
 
 Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
@@ -42,20 +43,23 @@ pnpm --filter @patricktabar/redrick-react test   # baseline
 
 ## Gates
 
-| Gate     | Command                              | Fails when                                                           |
-| -------- | ------------------------------------ | -------------------------------------------------------------------- |
-| Types    | `pnpm typecheck`                     | any TS error                                                         |
-| Tests    | `pnpm test`                          | any failing test                                                     |
-| Coverage | `pnpm check:coverage`                | a React Aria export is neither wrapped nor allowlisted with a reason |
-| Tokens   | `pnpm build`                         | a reference does not resolve, or a theme file fails to emit          |
-| Docs     | `pnpm --filter docs build-storybook` | a story or MDX page fails to compile                                 |
+| Gate     | Command               | Fails when                                                           |
+| -------- | --------------------- | -------------------------------------------------------------------- |
+| Types    | `pnpm typecheck`      | any TS error                                                         |
+| Tests    | `pnpm test`           | any failing test                                                     |
+| Coverage | `pnpm check:coverage` | a React Aria export is neither wrapped nor allowlisted with a reason |
+| Tokens   | `pnpm build`          | a reference does not resolve, or a theme file fails to emit          |
+| Docs     | `pnpm docs:build`     | a story or MDX page fails to compile                                 |
+| Release  | `pnpm check:release`  | a published package lacks `files`, `types`, or a built `dist`        |
 
 Never allowlist a real component to make the coverage gate pass. Allowlist entries are for contexts, providers
 and RAC internals, each with a one-line reason in `tools/coverage.allowlist.json`.
 
 ## Style
 
-- Prettier decides formatting (`pnpm format`); `tsc` decides correctness. There is no ESLint yet, deliberately.
+- Prettier decides formatting from `@patricktabar/prettier-config` (`pnpm format`); ESLint 10 flat config
+  decides style (`pnpm lint`); `tsc` decides correctness. TypeScript is pinned to 6.x because typescript-eslint
+  does not support the 7 native port.
 - TypeScript strict, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`; import `.ts`/`.tsx` extensions.
 - CSS: logical properties, `@layer`, custom properties, no nesting, no `!important`.
 
@@ -69,6 +73,25 @@ every commit so a bisect is meaningful.
 
 WCAG 2.2 AA, keyboard-complete, visible focus on everything interactive, no colour-only signalling. If RAC
 already provides the behaviour, test it rather than reimplementing it.
+
+## Releases
+
+The five published packages are **fixed** in changesets: one version, one changelog, released together,
+because `redrick-react` and `redrick-react-charts` read tokens `redrick-tokens` writes.
+
+```bash
+pnpm changeset          # describe the change, pick the bump
+pnpm version-packages   # apply bumps and rewrite changelogs
+pnpm release            # build everything, then changeset publish
+```
+
+`docs` and the theme studio are private and ignored by changesets. `1.0.0` is the contract freeze; before
+that, breaking changes are allowed but must be named in the changeset body.
+
+`redrick-react` publishes compiled output: `pnpm --filter @patricktabar/redrick-react build` runs `tsc` and
+copies each family's stylesheet into `dist`, then regenerates the `exports` map from the component folders.
+Adding a family never means hand-editing the map — but it does mean rebuilding before Storybook or a
+consumer sees it.
 
 ## Reporting work
 

@@ -3,108 +3,253 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./registry": "./src/registry.ts",
-    "./button": "./src/components/button/index.ts",
-    "./button/styles.css": "./src/components/button/button.css",
-    "./typography": "./src/components/typography/index.ts",
-    "./typography/styles.css": "./src/components/typography/typography.css",
-    "./link": "./src/components/link/index.ts",
-    "./link/styles.css": "./src/components/link/link.css",
-    "./text-field": "./src/components/text-field/index.ts",
-    "./text-field/styles.css": "./src/components/text-field/text-field.css",
-    "./text-area": "./src/components/text-area/index.ts",
-    "./text-area/styles.css": "./src/components/text-area/text-area.css",
-    "./switch": "./src/components/switch/index.ts",
-    "./switch/styles.css": "./src/components/switch/switch.css",
-    "./checkbox": "./src/components/checkbox/index.ts",
-    "./checkbox/styles.css": "./src/components/checkbox/checkbox.css",
-    "./radio": "./src/components/radio/index.ts",
-    "./radio/styles.css": "./src/components/radio/radio.css",
-    "./number-field": "./src/components/number-field/index.ts",
-    "./number-field/styles.css": "./src/components/number-field/number-field.css",
-    "./search-field": "./src/components/search-field/index.ts",
-    "./search-field/styles.css": "./src/components/search-field/search-field.css",
-    "./toggle-button": "./src/components/toggle-button/index.ts",
-    "./toggle-button/styles.css": "./src/components/toggle-button/toggle-button.css",
-    "./slider": "./src/components/slider/index.ts",
-    "./slider/styles.css": "./src/components/slider/slider.css",
-    "./banner": "./src/components/banner/index.ts",
-    "./banner/styles.css": "./src/components/banner/banner.css",
-    "./form": "./src/components/form/index.ts",
-    "./form/styles.css": "./src/components/form/form.css",
-    "./dialog": "./src/components/dialog/index.ts",
-    "./dialog/styles.css": "./src/components/dialog/dialog.css",
-    "./tooltip": "./src/components/tooltip/index.ts",
-    "./tooltip/styles.css": "./src/components/tooltip/tooltip.css",
-    "./popover": "./src/components/popover/index.ts",
-    "./popover/styles.css": "./src/components/popover/popover.css",
-    "./select": "./src/components/select/index.ts",
-    "./select/styles.css": "./src/components/select/select.css",
-    "./menu": "./src/components/menu/index.ts",
-    "./menu/styles.css": "./src/components/menu/menu.css",
-    "./combo-box": "./src/components/combo-box/index.ts",
-    "./combo-box/styles.css": "./src/components/combo-box/combo-box.css",
-    "./tabs": "./src/components/tabs/index.ts",
-    "./tabs/styles.css": "./src/components/tabs/tabs.css",
-    "./disclosure": "./src/components/disclosure/index.ts",
-    "./disclosure/styles.css": "./src/components/disclosure/disclosure.css",
-    "./toolbar": "./src/components/toolbar/index.ts",
-    "./toolbar/styles.css": "./src/components/toolbar/toolbar.css",
-    "./breadcrumbs": "./src/components/breadcrumbs/index.ts",
-    "./breadcrumbs/styles.css": "./src/components/breadcrumbs/breadcrumbs.css",
-    "./separator": "./src/components/separator/index.ts",
-    "./separator/styles.css": "./src/components/separator/separator.css",
-    "./progress-bar": "./src/components/progress-bar/index.ts",
-    "./progress-bar/styles.css": "./src/components/progress-bar/progress-bar.css",
-    "./meter": "./src/components/meter/index.ts",
-    "./meter/styles.css": "./src/components/meter/meter.css",
-    "./skeleton": "./src/components/skeleton/index.ts",
-    "./skeleton/styles.css": "./src/components/skeleton/skeleton.css",
-    "./keyboard": "./src/components/keyboard/index.ts",
-    "./keyboard/styles.css": "./src/components/keyboard/keyboard.css",
-    "./sheet": "./src/components/sheet/index.ts",
-    "./sheet/styles.css": "./src/components/sheet/sheet.css",
-    "./scroll-area": "./src/components/scroll-area/index.ts",
-    "./scroll-area/styles.css": "./src/components/scroll-area/scroll-area.css",
-    "./tag-group": "./src/components/tag-group/index.ts",
-    "./tag-group/styles.css": "./src/components/tag-group/tag-group.css",
-    "./toast": "./src/components/toast/index.ts",
-    "./toast/styles.css": "./src/components/toast/toast.css",
-    "./table": "./src/components/table/index.ts",
-    "./table/styles.css": "./src/components/table/table.css",
-    "./list-box": "./src/components/list-box/index.ts",
-    "./list-box/styles.css": "./src/components/list-box/list-box.css",
-    "./grid-list": "./src/components/grid-list/index.ts",
-    "./grid-list/styles.css": "./src/components/grid-list/grid-list.css",
-    "./tree": "./src/components/tree/index.ts",
-    "./tree/styles.css": "./src/components/tree/tree.css",
-    "./date-field": "./src/components/date-field/index.ts",
-    "./date-field/styles.css": "./src/components/date-field/date-field.css",
-    "./time-field": "./src/components/time-field/index.ts",
-    "./time-field/styles.css": "./src/components/date-field/date-field.css",
-    "./calendar": "./src/components/calendar/index.ts",
-    "./calendar/styles.css": "./src/components/calendar/calendar.css",
-    "./date-picker": "./src/components/date-picker/index.ts",
-    "./date-picker/styles.css": "./src/components/date-picker/date-picker.css",
-    "./range-calendar": "./src/components/range-calendar/index.ts",
-    "./range-calendar/styles.css": "./src/components/range-calendar/range-calendar.css",
-    "./date-range-picker": "./src/components/date-range-picker/index.ts",
-    "./date-range-picker/styles.css": "./src/components/date-range-picker/date-range-picker.css",
-    "./file-trigger": "./src/components/file-trigger/index.ts",
-    "./file-trigger/styles.css": "./src/components/file-trigger/file-trigger.css",
-    "./token-field": "./src/components/token-field/index.ts",
-    "./token-field/styles.css": "./src/components/token-field/token-field.css",
-    "./navigation-tree": "./src/components/navigation-tree/index.ts",
-    "./navigation-tree/styles.css": "./src/components/navigation-tree/navigation-tree.css",
-    "./color-picker": "./src/components/color-picker/index.ts",
-    "./color-picker/styles.css": "./src/components/color-picker/color-picker.css",
-    "./styles.css": "./src/styles.css",
-    "./registry.json": "./src/registry.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry.d.ts",
+      "import": "./dist/registry.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./banner": {
+      "types": "./dist/components/banner/index.d.ts",
+      "import": "./dist/components/banner/index.js"
+    },
+    "./banner/styles.css": "./dist/components/banner/banner.css",
+    "./breadcrumbs": {
+      "types": "./dist/components/breadcrumbs/index.d.ts",
+      "import": "./dist/components/breadcrumbs/index.js"
+    },
+    "./breadcrumbs/styles.css": "./dist/components/breadcrumbs/breadcrumbs.css",
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "import": "./dist/components/button/index.js"
+    },
+    "./button/styles.css": "./dist/components/button/button.css",
+    "./calendar": {
+      "types": "./dist/components/calendar/index.d.ts",
+      "import": "./dist/components/calendar/index.js"
+    },
+    "./calendar/styles.css": "./dist/components/calendar/calendar.css",
+    "./checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "import": "./dist/components/checkbox/index.js"
+    },
+    "./checkbox/styles.css": "./dist/components/checkbox/checkbox.css",
+    "./color-picker": {
+      "types": "./dist/components/color-picker/index.d.ts",
+      "import": "./dist/components/color-picker/index.js"
+    },
+    "./color-picker/styles.css": "./dist/components/color-picker/color-picker.css",
+    "./combo-box": {
+      "types": "./dist/components/combo-box/index.d.ts",
+      "import": "./dist/components/combo-box/index.js"
+    },
+    "./combo-box/styles.css": "./dist/components/combo-box/combo-box.css",
+    "./date-field": {
+      "types": "./dist/components/date-field/index.d.ts",
+      "import": "./dist/components/date-field/index.js"
+    },
+    "./date-field/styles.css": "./dist/components/date-field/date-field.css",
+    "./date-picker": {
+      "types": "./dist/components/date-picker/index.d.ts",
+      "import": "./dist/components/date-picker/index.js"
+    },
+    "./date-picker/styles.css": "./dist/components/date-picker/date-picker.css",
+    "./date-range-picker": {
+      "types": "./dist/components/date-range-picker/index.d.ts",
+      "import": "./dist/components/date-range-picker/index.js"
+    },
+    "./date-range-picker/styles.css": "./dist/components/date-range-picker/date-range-picker.css",
+    "./dialog": {
+      "types": "./dist/components/dialog/index.d.ts",
+      "import": "./dist/components/dialog/index.js"
+    },
+    "./dialog/styles.css": "./dist/components/dialog/dialog.css",
+    "./disclosure": {
+      "types": "./dist/components/disclosure/index.d.ts",
+      "import": "./dist/components/disclosure/index.js"
+    },
+    "./disclosure/styles.css": "./dist/components/disclosure/disclosure.css",
+    "./file-trigger": {
+      "types": "./dist/components/file-trigger/index.d.ts",
+      "import": "./dist/components/file-trigger/index.js"
+    },
+    "./file-trigger/styles.css": "./dist/components/file-trigger/file-trigger.css",
+    "./form": {
+      "types": "./dist/components/form/index.d.ts",
+      "import": "./dist/components/form/index.js"
+    },
+    "./form/styles.css": "./dist/components/form/form.css",
+    "./grid-list": {
+      "types": "./dist/components/grid-list/index.d.ts",
+      "import": "./dist/components/grid-list/index.js"
+    },
+    "./grid-list/styles.css": "./dist/components/grid-list/grid-list.css",
+    "./keyboard": {
+      "types": "./dist/components/keyboard/index.d.ts",
+      "import": "./dist/components/keyboard/index.js"
+    },
+    "./keyboard/styles.css": "./dist/components/keyboard/keyboard.css",
+    "./link": {
+      "types": "./dist/components/link/index.d.ts",
+      "import": "./dist/components/link/index.js"
+    },
+    "./link/styles.css": "./dist/components/link/link.css",
+    "./list-box": {
+      "types": "./dist/components/list-box/index.d.ts",
+      "import": "./dist/components/list-box/index.js"
+    },
+    "./list-box/styles.css": "./dist/components/list-box/list-box.css",
+    "./menu": {
+      "types": "./dist/components/menu/index.d.ts",
+      "import": "./dist/components/menu/index.js"
+    },
+    "./menu/styles.css": "./dist/components/menu/menu.css",
+    "./meter": {
+      "types": "./dist/components/meter/index.d.ts",
+      "import": "./dist/components/meter/index.js"
+    },
+    "./meter/styles.css": "./dist/components/meter/meter.css",
+    "./navigation-tree": {
+      "types": "./dist/components/navigation-tree/index.d.ts",
+      "import": "./dist/components/navigation-tree/index.js"
+    },
+    "./navigation-tree/styles.css": "./dist/components/navigation-tree/navigation-tree.css",
+    "./number-field": {
+      "types": "./dist/components/number-field/index.d.ts",
+      "import": "./dist/components/number-field/index.js"
+    },
+    "./number-field/styles.css": "./dist/components/number-field/number-field.css",
+    "./popover": {
+      "types": "./dist/components/popover/index.d.ts",
+      "import": "./dist/components/popover/index.js"
+    },
+    "./popover/styles.css": "./dist/components/popover/popover.css",
+    "./progress-bar": {
+      "types": "./dist/components/progress-bar/index.d.ts",
+      "import": "./dist/components/progress-bar/index.js"
+    },
+    "./progress-bar/styles.css": "./dist/components/progress-bar/progress-bar.css",
+    "./radio": {
+      "types": "./dist/components/radio/index.d.ts",
+      "import": "./dist/components/radio/index.js"
+    },
+    "./radio/styles.css": "./dist/components/radio/radio.css",
+    "./range-calendar": {
+      "types": "./dist/components/range-calendar/index.d.ts",
+      "import": "./dist/components/range-calendar/index.js"
+    },
+    "./range-calendar/styles.css": "./dist/components/range-calendar/range-calendar.css",
+    "./scroll-area": {
+      "types": "./dist/components/scroll-area/index.d.ts",
+      "import": "./dist/components/scroll-area/index.js"
+    },
+    "./scroll-area/styles.css": "./dist/components/scroll-area/scroll-area.css",
+    "./search-field": {
+      "types": "./dist/components/search-field/index.d.ts",
+      "import": "./dist/components/search-field/index.js"
+    },
+    "./search-field/styles.css": "./dist/components/search-field/search-field.css",
+    "./select": {
+      "types": "./dist/components/select/index.d.ts",
+      "import": "./dist/components/select/index.js"
+    },
+    "./select/styles.css": "./dist/components/select/select.css",
+    "./separator": {
+      "types": "./dist/components/separator/index.d.ts",
+      "import": "./dist/components/separator/index.js"
+    },
+    "./separator/styles.css": "./dist/components/separator/separator.css",
+    "./sheet": {
+      "types": "./dist/components/sheet/index.d.ts",
+      "import": "./dist/components/sheet/index.js"
+    },
+    "./sheet/styles.css": "./dist/components/sheet/sheet.css",
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "import": "./dist/components/skeleton/index.js"
+    },
+    "./skeleton/styles.css": "./dist/components/skeleton/skeleton.css",
+    "./slider": {
+      "types": "./dist/components/slider/index.d.ts",
+      "import": "./dist/components/slider/index.js"
+    },
+    "./slider/styles.css": "./dist/components/slider/slider.css",
+    "./switch": {
+      "types": "./dist/components/switch/index.d.ts",
+      "import": "./dist/components/switch/index.js"
+    },
+    "./switch/styles.css": "./dist/components/switch/switch.css",
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/components/table/index.js"
+    },
+    "./table/styles.css": "./dist/components/table/table.css",
+    "./tabs": {
+      "types": "./dist/components/tabs/index.d.ts",
+      "import": "./dist/components/tabs/index.js"
+    },
+    "./tabs/styles.css": "./dist/components/tabs/tabs.css",
+    "./tag-group": {
+      "types": "./dist/components/tag-group/index.d.ts",
+      "import": "./dist/components/tag-group/index.js"
+    },
+    "./tag-group/styles.css": "./dist/components/tag-group/tag-group.css",
+    "./text-area": {
+      "types": "./dist/components/text-area/index.d.ts",
+      "import": "./dist/components/text-area/index.js"
+    },
+    "./text-area/styles.css": "./dist/components/text-area/text-area.css",
+    "./text-field": {
+      "types": "./dist/components/text-field/index.d.ts",
+      "import": "./dist/components/text-field/index.js"
+    },
+    "./text-field/styles.css": "./dist/components/text-field/text-field.css",
+    "./time-field": {
+      "types": "./dist/components/time-field/index.d.ts",
+      "import": "./dist/components/time-field/index.js"
+    },
+    "./time-field/styles.css": "./dist/components/time-field/time-field.css",
+    "./toast": {
+      "types": "./dist/components/toast/index.d.ts",
+      "import": "./dist/components/toast/index.js"
+    },
+    "./toast/styles.css": "./dist/components/toast/toast.css",
+    "./toggle-button": {
+      "types": "./dist/components/toggle-button/index.d.ts",
+      "import": "./dist/components/toggle-button/index.js"
+    },
+    "./toggle-button/styles.css": "./dist/components/toggle-button/toggle-button.css",
+    "./token-field": {
+      "types": "./dist/components/token-field/index.d.ts",
+      "import": "./dist/components/token-field/index.js"
+    },
+    "./token-field/styles.css": "./dist/components/token-field/token-field.css",
+    "./toolbar": {
+      "types": "./dist/components/toolbar/index.d.ts",
+      "import": "./dist/components/toolbar/index.js"
+    },
+    "./toolbar/styles.css": "./dist/components/toolbar/toolbar.css",
+    "./tooltip": {
+      "types": "./dist/components/tooltip/index.d.ts",
+      "import": "./dist/components/tooltip/index.js"
+    },
+    "./tooltip/styles.css": "./dist/components/tooltip/tooltip.css",
+    "./tree": {
+      "types": "./dist/components/tree/index.d.ts",
+      "import": "./dist/components/tree/index.js"
+    },
+    "./tree/styles.css": "./dist/components/tree/tree.css",
+    "./typography": {
+      "types": "./dist/components/typography/index.d.ts",
+      "import": "./dist/components/typography/index.js"
+    },
+    "./typography/styles.css": "./dist/components/typography/typography.css"
   },
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
   "sideEffects": [
     "**/*.css"
@@ -114,7 +259,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "node build.mjs"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
@@ -140,5 +286,7 @@
     "react-dom": "19.3.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
-  }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
 }
