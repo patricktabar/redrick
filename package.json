@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "check:coverage": "node tools/coverage.ts",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "docs:tokens": "node tools/foundations.mjs",
+    "docs:build": "pnpm --filter docs build-storybook"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

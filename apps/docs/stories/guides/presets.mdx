@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/Presets' />
+
+# Presets
+
+A preset is a theme plus the decisions around it: radius, density, glass, motion. It is the thing a product picks once, not a per-screen choice.
+
+| Preset          | Character                                       | When                      |
+| --------------- | ----------------------------------------------- | ------------------------- |
+| `redrick-light` | neutral grey, indigo accent, medium radius      | default product UI        |
+| `redrick-dark`  | same ramps re-pointed, deeper surfaces          | dark UI, OLED             |
+| `glass`         | translucent surfaces, larger blur, thin borders | marketing, media overlays |
+
+## What a preset may change
+
+- palette (neutral + accent + status tones), radius scale, density scale, glass blur, motion duration.
+
+## What a preset must not change
+
+- token names, component variable names, the part structure of any component, z-index roles.
+
+That boundary is what lets a consumer drop a preset in without reading our source, and what keeps a component's documentation true across presets.
+
+## Adding a preset
+
+1. Add the token source under `packages/redrick-tokens/presets/<name>/`.
+2. Generate and commit the CSS block; the build copies it next to `tokens.css`.
+3. Add a Storybook toolbar entry and a `Foundations/Presets` row.
+4. Audit contrast in both schemes and record the result in the preset's README.

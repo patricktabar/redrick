@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/Forms' />
+
+# Forms
+
+Forms are the part of the system where the wiring matters more than the looks: one id per control, one described-by chain, one place that decides what "invalid" means.
+
+## Composition
+
+```tsx
+<Form.Root onSubmit={save}>
+  <TextField.Root
+    name='email'
+    type='email'
+    isRequired
+  >
+    <TextField.Label>Email</TextField.Label>
+    <TextField.Control />
+    <TextField.Description>Used for receipts only.</TextField.Description>
+    <TextField.Error>Enter a valid address.</TextField.Error>
+  </TextField.Root>
+  <Form.Actions>
+    <Button type='submit'>Save</Button>
+  </Form.Actions>
+</Form.Root>
+```
+
+## Validation
+
+| Behaviour      | Prop                                    | What the user sees                                |
+| -------------- | --------------------------------------- | ------------------------------------------------- |
+| Browser native | `validationBehavior="native"` (default) | the browser bubble, submit blocked                |
+| Inline, styled | `validationBehavior="aria"`             | our error slot, focus moved to the first offender |
+| Server failure | `<Form.Error>`                          | one `role="alert"` at the top of the form         |
+
+Pick one per form and keep it. Mixing them means two different error presentations in one screen.
+
+## Rules
+
+- One `Form.Root` per submit surface. Nested forms are invalid HTML.
+- A description persists; an error replaces it. Do not stack both.
+- Submit buttons are real `type="submit"` buttons so Enter in a text field submits.
+- Disable the button _and_ guard the handler while a request is in flight; the disabled state alone is not a lock.
+- Group related fields with `fieldset`/`legend` when the group needs a name — RAC's `CheckboxGroup`/`RadioGroup` already do this.

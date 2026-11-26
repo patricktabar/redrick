@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/Motion' />
+
+# Motion
+
+Motion explains a change of state. If a user cannot say what moved, the animation is decoration and should be deleted.
+
+## Tokens
+
+| Token                   | Value                      | Use                            |
+| ----------------------- | -------------------------- | ------------------------------ |
+| `--rdk-duration-fast`   | 0.12s                      | hover, focus, colour changes   |
+| `--rdk-duration-base`   | 0.18s                      | default; the one you reach for |
+| `--rdk-duration-slow`   | 0.26s                      | overlays entering              |
+| `--rdk-easing-standard` | cubic-bezier(0.2, 0, 0, 1) | most transitions               |
+| `--rdk-easing-enter`    | cubic-bezier(0, 0, 0.2, 1) | things appearing               |
+| `--rdk-easing-exit`     | cubic-bezier(0.4, 0, 1, 1) | things leaving                 |
+
+## Rules
+
+- Animate `opacity`, `translate`, `scale`, `inline-size`. Never `all`, never `width`, never `height` (use `inline-size`/`block-size` if you must).
+- Exit faster than you enter: a closing dialog that lingers reads as lag.
+- Reduced motion removes the transition, not the state change — the element must still end where it belongs.
+- Do not animate on scroll in product UI; it competes with the user's own motion.
+- A skeleton shimmer is the only looping animation we ship; everything else stops.
