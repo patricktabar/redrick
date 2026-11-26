@@ -59,11 +59,11 @@
       },
       "default": {
         "$type": "color",
-        "$value": "{color.neutral.6}"
+        "$value": "{color.neutral.8}"
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.neutral.8}"
+        "$value": "{color.neutral.9}"
       }
     },
     "accent": {
@@ -99,7 +99,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.neutral.7}"
+        "$value": "{color.neutral.8}"
       },
       "solid": {
         "$type": "color",
@@ -129,7 +129,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.accent.7}"
+        "$value": "{color.accent.8}"
       },
       "solid": {
         "$type": "color",
@@ -159,7 +159,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.danger.7}"
+        "$value": "{color.danger.8}"
       },
       "solid": {
         "$type": "color",
@@ -189,7 +189,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.success.7}"
+        "$value": "{color.success.8}"
       },
       "solid": {
         "$type": "color",
@@ -219,7 +219,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.warning.7}"
+        "$value": "{color.warning.8}"
       },
       "solid": {
         "$type": "color",

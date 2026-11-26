@@ -9,7 +9,7 @@ const theme = (overrides: Record<string, string> = {}) => {
     'color.bg.surface': '#ffffff',
     'color.accent.bg': '#4f46e5',
     'color.accent.fg': '#ffffff',
-    'color.border.default': '#c1c1c4',
+    'color.border.default': '#858589',
     'color.focus.ring': '#5a5ce4',
   };
   return (path: string) => ({ ...base, ...overrides })[path];
@@ -21,6 +21,13 @@ describe('auditTheme', () => {
     expect(result.failures).toEqual([]);
     expect(result.ok).toBe(true);
     expect(result.pairs.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('rejects a border below the 3:1 non-text requirement', () => {
+    // The pre-2026 border step (neutral-6) measured 1.79:1 and was accepted; it must not be again.
+    const result = auditTheme(theme({ 'color.border.default': '#c1c1c4' }));
+    expect(result.ok).toBe(false);
+    expect(result.failures.map((f) => f.label)).toContain('control border on canvas');
   });
 
   it('names the failing pair', () => {

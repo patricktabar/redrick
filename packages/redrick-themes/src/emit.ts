@@ -9,7 +9,7 @@ type Tone = (typeof TONES)[number];
 const ROLE_STEP = {
   subtle: 3,
   'subtle-hover': 4,
-  border: 7,
+  border: 8,
   solid: 9,
   'solid-hover': 10,
   text: 11,
@@ -65,8 +65,9 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     'color.fg.accent': ensureContrast(at('accent', 11), canvas, 4.5),
     'color.fg.danger': ensureContrast(at('danger', 11), canvas, 4.5),
     'color.border.subtle': at('neutral', 5),
-    'color.border.default': at('neutral', 6),
-    'color.border.strong': at('neutral', 8),
+    // WCAG 1.4.11: a control boundary needs 3:1, so the generator nudges the step until it holds.
+    'color.border.default': ensureContrast(at('neutral', 8), canvas, 3),
+    'color.border.strong': ensureContrast(at('neutral', 9), canvas, 4.5),
     'color.accent.bg': at('accent', 9),
     'color.accent.bg-hover': at('accent', 10),
     'color.accent.fg': ensureContrast(at('neutral', 1), at('accent', 9), 4.5),
