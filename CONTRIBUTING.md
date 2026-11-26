@@ -44,15 +44,15 @@ with:
 [EACCES] EACCES: permission denied, open '...\node_modules\typescript\package.json'
 ```
 
-Pick one side, delete `node_modules` everywhere, and install from that side:
+Pick one side, then use pnpm's own commands — do not hand-roll this:
 
 ```bash
-pnpm clean            # lists the 8 trees it would remove
-pnpm reinstall        # removes them and installs, cross-platform
+pnpm clean      # removes node_modules in every workspace project, without following NTFS junctions
+pnpm ci         # pnpm clean + pnpm install --frozen-lockfile, in one step
 ```
 
-Plain `rm -rf node_modules` is not enough on Windows — a junction there can be walked *through*, emptying the
-target — which is why the clean step is a script using `fs.rm` with retries.
+`pnpm clean` exists in pnpm 12 and is junction-safe by design, which is exactly why a local `rm -rf` is the wrong
+tool on Windows. It takes `--lockfile` when the lockfile itself is suspect and `--yes` for scripts.
 
 ### If a script looks stuck
 
