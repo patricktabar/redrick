@@ -411,6 +411,7 @@ const shipped: Record<string, string[]> = {
   'date-range-picker': ['--rdk-datepicker__group'],
   'file-trigger': ['--rdk-dropzone', '--rdk-dropzone__label'],
   'token-field': ['--rdk-token-field__input', '--rdk-token-field__token'],
+  'color-picker': ['--rdk-color__swatch', '--rdk-color__area', '--rdk-color__thumb'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

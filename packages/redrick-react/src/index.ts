@@ -53,3 +53,4 @@ export { DateRangePicker } from './components/date-range-picker/index.ts';
 export { FileTrigger, DropZone, type RedrickFileTriggerProps } from './components/file-trigger/index.ts';
 export { TokenField } from './components/token-field/index.ts';
 export { NavigationTree } from './components/navigation-tree/index.ts';
+export { ColorPicker, type Color } from './components/color-picker/index.ts';

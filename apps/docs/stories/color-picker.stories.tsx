@@ -1,0 +1,61 @@
+import { parseColor } from 'react-aria-components';
+import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta = { title: 'Components/ColorPicker', component: ColorPicker.Root } satisfies Meta<typeof ColorPicker.Root>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  render: () => (
+    <div style={{ maxWidth: 260 }}>
+      <ColorPicker.Root defaultValue={parseColor('#4f46e5')}>
+        <ColorPicker.Label>Accent</ColorPicker.Label>
+        <ColorPicker.Trigger>
+          <ColorPicker.Swatch />
+          <span>#4F46E5</span>
+        </ColorPicker.Trigger>
+        <ColorPicker.Popover>
+          <ColorPicker.Area
+            xChannel='saturation'
+            yChannel='lightness'
+          >
+            <ColorPicker.Thumb />
+          </ColorPicker.Area>
+          <ColorPicker.Slider
+            channel='hue'
+            aria-label='Hue'
+          >
+            <ColorPicker.SliderTrack>
+              <ColorPicker.Thumb />
+            </ColorPicker.SliderTrack>
+          </ColorPicker.Slider>
+          <ColorPicker.Field>
+            <ColorPicker.FieldInput />
+          </ColorPicker.Field>
+          <ColorPicker.SwatchPicker aria-label='Presets'>
+            <ColorPicker.SwatchPickerItem color='#4f46e5' />
+            <ColorPicker.SwatchPickerItem color='#0ea5e9' />
+            <ColorPicker.SwatchPickerItem color='#ef4444' />
+          </ColorPicker.SwatchPicker>
+        </ColorPicker.Popover>
+      </ColorPicker.Root>
+    </div>
+  ),
+};
+
+export const SwatchesOnly: Story = {
+  render: () => (
+    <div style={{ maxWidth: 260 }}>
+      <ColorPicker.Root defaultValue={parseColor('#0ea5e9')}>
+        <ColorPicker.Label>Status colour</ColorPicker.Label>
+        <ColorPicker.SwatchPicker aria-label='Status colours'>
+          <ColorPicker.SwatchPickerItem color='#0ea5e9' />
+          <ColorPicker.SwatchPickerItem color='#22c55e' />
+          <ColorPicker.SwatchPickerItem color='#eab308' />
+          <ColorPicker.SwatchPickerItem color='#ef4444' />
+        </ColorPicker.SwatchPicker>
+      </ColorPicker.Root>
+    </div>
+  ),
+};

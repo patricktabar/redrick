@@ -96,6 +96,8 @@
     "./token-field/styles.css": "./src/components/token-field/token-field.css",
     "./navigation-tree": "./src/components/navigation-tree/index.ts",
     "./navigation-tree/styles.css": "./src/components/navigation-tree/navigation-tree.css",
+    "./color-picker": "./src/components/color-picker/index.ts",
+    "./color-picker/styles.css": "./src/components/color-picker/color-picker.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },
