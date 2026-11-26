@@ -750,5 +750,71 @@
       "$type": "dimension",
       "$value": "{letterSpacing.title-lg}"
     }
+  },
+  "chart": {
+    "1": {
+      "$type": "color",
+      "$value": "{chart.categorical.1}"
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{chart.categorical.2}"
+    },
+    "3": {
+      "$type": "color",
+      "$value": "{chart.categorical.3}"
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{chart.categorical.4}"
+    },
+    "5": {
+      "$type": "color",
+      "$value": "{chart.categorical.5}"
+    },
+    "6": {
+      "$type": "color",
+      "$value": "{chart.categorical.6}"
+    },
+    "7": {
+      "$type": "color",
+      "$value": "{chart.categorical.7}"
+    },
+    "8": {
+      "$type": "color",
+      "$value": "{chart.categorical.8}"
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{color.neutral.4}"
+    },
+    "axis": {
+      "$type": "color",
+      "$value": "{color.neutral.8}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.neutral.11}"
+    },
+    "sequential-1": {
+      "$type": "color",
+      "$value": "{color.accent.3}"
+    },
+    "sequential-2": {
+      "$type": "color",
+      "$value": "{color.accent.5}"
+    },
+    "sequential-3": {
+      "$type": "color",
+      "$value": "{color.accent.7}"
+    },
+    "sequential-4": {
+      "$type": "color",
+      "$value": "{color.accent.9}"
+    },
+    "sequential-5": {
+      "$type": "color",
+      "$value": "{color.accent.11}"
+    }
   }
 }

@@ -590,5 +590,49 @@
       "$type": "dimension",
       "$value": "0px"
     }
+  },
+  "chart": {
+    "categorical": {
+      "1": {
+        "$type": "color",
+        "$value": "#4f46e5",
+        "$description": "oklch(0.511 0.2301 277.0)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#0ea5e9",
+        "$description": "oklch(0.685 0.1479 237.3)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#059669",
+        "$description": "oklch(0.596 0.1274 163.2)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#d97706",
+        "$description": "oklch(0.666 0.1574 58.3)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#e11d48",
+        "$description": "oklch(0.586 0.2220 17.6)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#7c3aed",
+        "$description": "oklch(0.541 0.2466 293.0)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#0891b2",
+        "$description": "oklch(0.609 0.1109 221.7)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#65a30d",
+        "$description": "oklch(0.648 0.1754 131.7)"
+      }
+    }
   }
 }

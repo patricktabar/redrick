@@ -88,6 +88,24 @@ ${table(
   toneHeads.map((head) => [`\`${head}\``, family(`tone-${head}-`).length + ' variables']),
 )}
 
+## Chart palette
+
+Categorical series read chart.1–8 in order; a sequence (heatmap, ordered buckets) uses the accent ramp.
+
+${table(
+  ['Token', 'Value', 'Sample'],
+  family('chart-')
+    .filter((t) => /-\d+$/.test(t.name))
+    .map((t) => [`\`${t.name}\``, `\`${t.value}\``, swatch(t.name)]),
+)}
+
+${table(
+  ['Token', 'Points at'],
+  family('chart-')
+    .filter((t) => !/-\d+$/.test(t.name))
+    .map((t) => [`\`${t.name}\``, `\`${t.value}\``]),
+)}
+
 ## Rules
 
 - A component never names a ramp step. If a component needs a new colour, add a semantic alias first.
