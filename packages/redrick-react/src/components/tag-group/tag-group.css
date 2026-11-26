@@ -1,0 +1,93 @@
+@layer rdk.components {
+  .rdk-tag-group {
+    display: grid;
+    gap: var(--rdk-space-150);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-tag-group__label {
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-tag-group__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    max-inline-size: 100%;
+    padding: var(--rdk-space-50) var(--rdk-space-150) var(--rdk-space-50) var(--rdk-space-200);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
+    cursor: default;
+    outline: none;
+  }
+
+  .rdk-tag[data-tone='accent'] {
+    background: var(--rdk-tone-accent-subtle);
+    border-color: var(--rdk-tone-accent-border);
+  }
+  .rdk-tag[data-tone='success'] {
+    background: var(--rdk-tone-success-subtle);
+    border-color: var(--rdk-tone-success-border);
+  }
+  .rdk-tag[data-tone='warning'] {
+    background: var(--rdk-tone-warning-subtle);
+    border-color: var(--rdk-tone-warning-border);
+  }
+  .rdk-tag[data-tone='danger'] {
+    background: var(--rdk-tone-danger-subtle);
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-tag[data-selected] {
+    background: var(--rdk-tone-accent-solid);
+    border-color: var(--rdk-tone-accent-solid);
+    color: var(--rdk-tone-accent-on-solid);
+  }
+
+  .rdk-tag[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-tag[data-disabled] {
+    opacity: 0.5;
+  }
+
+  .rdk-tag__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-tag__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(16px * var(--rdk-scale-space));
+    block-size: calc(16px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+  }
+
+  .rdk-tag__remove[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+    opacity: 1;
+  }
+}

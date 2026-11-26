@@ -1,0 +1,81 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './meter.stories';
+
+<Meta of={Stories} />
+
+## Meter
+
+## Purpose
+
+A quantity measured against a known range: storage used, password strength, a score. It never implies completion, and it does not animate towards a goal.
+
+## Anatomy
+
+| Part    | RAC export | Responsibility                                        |
+| ------- | ---------- | ----------------------------------------------------- |
+| `Meter` | `Meter`    | value, `role=meter`, thresholds drive the fill colour |
+
+## Usage
+
+```tsx
+import { Meter } from '@patricktabar/redrick-react/meter';
+import '@patricktabar/redrick-react/meter/styles.css';
+
+<Meter
+  label='Storage'
+  value={62}
+  maxValue={100}
+  showValue
+/>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## Thresholds
+
+Below 25% the fill turns warning, above 90% danger.
+
+<Canvas of={Stories.Thresholds} />
+
+## Tokens
+
+| Variable             | Default                 |
+| -------------------- | ----------------------- |
+| `--rdk-meter-fill`   | --rdk-tone-accent-solid |
+| `--rdk-meter-height` | 8px (4px for sm)        |
+
+## Accessibility
+
+- Role is `meter`, not `progressbar`; screen readers announce the value within its range.
+- Colour alone never carries the threshold — keep the numeric readout visible.
+- Meters are read-only; there is nothing to focus or operate.
+
+## Composition recipes
+
+**Storage usage**
+
+````tsx
+<Meter label="Storage" value={62} maxValue={100} showValue />```
+
+**Password strength**
+
+```tsx
+<Meter label="Strength" value={3} maxValue={4} />```
+
+**Satisfaction score**
+
+```tsx
+<Meter label="CSAT" value={4.2} maxValue={5} />```
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Use it for ranges | Use it for task completion |
+| Keep the value visible | Rely on colour for the threshold |
+| Label the unit | Show a bare bar |
+
+## Related
+
+Components/ProgressBar · guides/color
+````

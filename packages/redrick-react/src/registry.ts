@@ -396,6 +396,10 @@ const shipped: Record<string, string[]> = {
   meter: ['--rdk-meter-fill', '--rdk-meter-height'],
   skeleton: ['--rdk-skeleton__line'],
   keyboard: ['--rdk-kbd'],
+  sheet: ['--rdk-sheet__panel', '--rdk-sheet__overlay'],
+  'scroll-area': ['--rdk-scrollbar-size'],
+  'tag-group': ['--rdk-tag', '--rdk-tag__remove'],
+  toast: ['--rdk-toast__region', '--rdk-toast'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

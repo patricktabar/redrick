@@ -36,3 +36,7 @@ export { ProgressBar, type ProgressBarProps, type ProgressTone } from './compone
 export { Meter, type MeterProps } from './components/meter/index.ts';
 export { Skeleton, type SkeletonProps } from './components/skeleton/index.ts';
 export { Keyboard, type RedrickKeyboardProps } from './components/keyboard/index.ts';
+export { Sheet, type SheetSide } from './components/sheet/index.ts';
+export { ScrollArea, type ScrollAreaProps } from './components/scroll-area/index.ts';
+export { TagGroup, type RedrickTagProps } from './components/tag-group/index.ts';
+export { Toast, ToastQueue, type ToastContent, type ToastProps } from './components/toast/index.ts';

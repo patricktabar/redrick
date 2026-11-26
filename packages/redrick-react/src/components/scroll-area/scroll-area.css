@@ -1,0 +1,46 @@
+@layer rdk.components {
+  .rdk-scroll-area {
+    --rdk-scrollbar-size: calc(8px * var(--rdk-scale-space));
+
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rdk-scroll-area__viewport {
+    max-block-size: inherit;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rdk-color-border-strong) transparent;
+    overscroll-behavior: contain;
+  }
+
+  .rdk-scroll-area[data-orientation='vertical'] .rdk-scroll-area__viewport {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .rdk-scroll-area[data-orientation='horizontal'] .rdk-scroll-area__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .rdk-scroll-area__viewport::-webkit-scrollbar {
+    inline-size: var(--rdk-scrollbar-size);
+    block-size: var(--rdk-scrollbar-size);
+  }
+
+  .rdk-scroll-area__viewport::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--rdk-radius-pill);
+    background-clip: content-box;
+    background-color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-scroll-area__viewport::-webkit-scrollbar-thumb:hover {
+    background-color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-scroll-area__viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

@@ -1,4 +1,4 @@
-import { Meter as RACMeter, type MeterProps as RACMeterProps } from 'react-aria-components';
+import { Label as RACLabel, Meter as RACMeter, type MeterProps as RACMeterProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './meter.css';
@@ -27,7 +27,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
       {({ percentage, valueText }) => (
         <>
           <div className='rdk-meter__meta'>
-            {label ? <span className='rdk-meter__label'>{label}</span> : null}
+            {label ? <RACLabel className='rdk-meter__label'>{label}</RACLabel> : null}
             {showValue ? <span className='rdk-meter__value'>{valueText}</span> : null}
           </div>
           <div className='rdk-meter__track'>

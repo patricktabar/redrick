@@ -1,0 +1,95 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './tag-group.stories';
+
+<Meta of={Stories} />
+
+## TagGroup
+
+## Purpose
+
+A short, wrapping collection of categorical labels. Tags carry keywords or status; if the user picks one value from many, use a Select or Radio instead.
+
+## Anatomy
+
+| Part             | RAC export | Responsibility                                                              |
+| ---------------- | ---------- | --------------------------------------------------------------------------- |
+| `TagGroup.Root`  | `TagGroup` | selection mode, `onRemove`, orientation                                     |
+| `TagGroup.Label` | `Label`    | names the group                                                             |
+| `TagGroup.List`  | `TagList`  | wrapping row, keyboard navigation                                           |
+| `TagGroup.Tag`   | `Tag`      | one tag; `tone` colours it, removal button appears when the group allows it |
+
+## Usage
+
+```tsx
+import { TagGroup } from '@patricktabar/redrick-react/tag-group';
+import '@patricktabar/redrick-react/tag-group/styles.css';
+
+<TagGroup.Root
+  aria-label='Labels'
+  onRemove={(keys) => remove([...keys])}
+>
+  <TagGroup.Label>Labels</TagGroup.Label>
+  <TagGroup.List>
+    <TagGroup.Tag id='design'>design</TagGroup.Tag>
+    <TagGroup.Tag id='a11y'>a11y</TagGroup.Tag>
+  </TagGroup.List>
+</TagGroup.Root>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## Selectable
+
+`selectionMode="multiple"` turns tags into a filter set; the selected tag inverts to the accent solid.
+
+<Canvas of={Stories.Selectable} />
+
+## Tones
+
+<Canvas of={Stories.Tones} />
+
+## Tokens
+
+| Variable            | Default               |
+| ------------------- | --------------------- |
+| `--rdk-tag`         | padding, radius, type |
+| `--rdk-tag__remove` | 16px remove button    |
+| `--rdk-radius-pill` | tag shape             |
+
+## Accessibility
+
+- Tags are a list with arrow-key navigation; removal needs `onRemove` on the group.
+- The remove button is a real button labelled "Remove" inside each tag.
+- Never put essential actions only in a tag — they are small targets.
+
+## Composition recipes
+
+**Labels on a project**
+
+````tsx
+<TagGroup.Root aria-label="Labels">
+  <TagGroup.List><TagGroup.Tag id="a">design</TagGroup.Tag></TagGroup.List>
+</TagGroup.Root>```
+
+**Status column**
+
+```tsx
+<TagGroup.Tag tone="success">Paid</TagGroup.Tag>```
+
+**Filter chips**
+
+```tsx
+<TagGroup.Root aria-label="Status" selectionMode="multiple"><TagGroup.List>…</TagGroup.List></TagGroup.Root>```
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Use tags for labels | Use them for navigation |
+| Keep labels to 1–3 words | Put sentences in a tag |
+| Pair colour with the word | Rely on colour alone for status |
+
+## Related
+
+Components/Checkbox · Components/Select · guides/color
+````

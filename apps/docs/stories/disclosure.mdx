@@ -1,0 +1,98 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './disclosure.stories';
+
+<Meta of={Stories} />
+
+## Disclosure
+
+## Purpose
+
+Shows or hides one block of related content in place. Use it for FAQs, advanced settings andanything that is useful but not needed on first read; never hide required form fields behind it.
+
+## Anatomy
+
+| Part                 | RAC export            | Responsibility                                 |
+| -------------------- | --------------------- | ---------------------------------------------- |
+| `Disclosure.Root`    | `Disclosure`          | expanded state                                 |
+| `Disclosure.Group`   | `DisclosureGroup`     | one or many expanded panels                    |
+| `Disclosure.Heading` | `Heading`             | keeps the trigger in the heading outline       |
+| `Disclosure.Trigger` | `Button slot=trigger` | `aria-expanded`, arrow rotates                 |
+| `Disclosure.Panel`   | `DisclosurePanel`     | the content; RAC keeps it mounted and hides it |
+
+## Usage
+
+```tsx
+import { Disclosure } from '@patricktabar/redrick-react/disclosure';
+import '@patricktabar/redrick-react/disclosure/styles.css';
+
+<Disclosure.Root>
+  <Disclosure.Heading>
+    <Disclosure.Trigger>How is shipping calculated?</Disclosure.Trigger>
+  </Disclosure.Heading>
+  <Disclosure.Panel>Flat rate below 50 units, then by weight.</Disclosure.Panel>
+</Disclosure.Root>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## Groups
+
+`allowsMultipleExpanded` defaults to true; pass false for an accordion.
+
+<Canvas of={Stories.Group} />
+
+## Tokens
+
+| Variable                    | Default                  |
+| --------------------------- | ------------------------ |
+| `--rdk-disclosure__trigger` | trigger padding and type |
+| `--rdk-disclosure__panel`   | bottom padding           |
+| `--rdk-color-border-subtle` | divider                  |
+
+## Accessibility
+
+- The trigger is a button with `aria-expanded` and `aria-controls`; the panel is a region, not removed from the DOM.
+- Collapsed panels are hidden, so tests must assert visibility rather than presence.
+- Keep the trigger inside a heading so the page outline still describes the content.
+
+## Composition recipes
+
+**FAQ**
+
+```tsx
+<Disclosure.Root>
+  <Disclosure.Heading>
+    <Disclosure.Trigger>…</Disclosure.Trigger>
+  </Disclosure.Heading>
+  <Disclosure.Panel>…</Disclosure.Panel>
+</Disclosure.Root>
+```
+
+**Accordion**
+
+```tsx
+<Disclosure.Group allowsMultipleExpanded={false}>…</Disclosure.Group>
+```
+
+**Advanced settings**
+
+```tsx
+<Disclosure.Root defaultExpanded>
+  <Disclosure.Heading>
+    <Disclosure.Trigger>Advanced</Disclosure.Trigger>
+  </Disclosure.Heading>
+  <Disclosure.Panel>…</Disclosure.Panel>
+</Disclosure.Root>
+```
+
+## Do / Don't
+
+| Do                             | Don't                                             |
+| ------------------------------ | ------------------------------------------------- |
+| Use it for optional detail     | Hide required fields                              |
+| Group with an accordion policy | Let every section open at once in a settings page |
+| Keep the label a question      | Use it as a second navigation bar                 |
+
+## Related
+
+Components/Tabs · Components/Accordion (same group) · guides/forms

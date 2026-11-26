@@ -1,0 +1,89 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './toast.stories';
+
+<Meta of={Stories} />
+
+## Toast
+
+## Purpose
+
+A transient confirmation that floats above the page and disappears. A Banner is in-flow and persistent; a Dialog demands a decision. Use a toast only when the user does not need to act.
+
+## Anatomy
+
+| Part                                | RAC export             | Responsibility                                                 |
+| ----------------------------------- | ---------------------- | -------------------------------------------------------------- |
+| `Toast`                             | `UNSTABLE_ToastRegion` | fixed region rendering the queue; mount once                   |
+| `ToastQueue`                        | `UNSTABLE_ToastQueue`  | `add(content, { timeout })`; `maxVisibleToasts` caps the stack |
+| `__content / .Title / .Description` | `ToastContent / Text`  | body copy                                                      |
+| `__close`                           | `Button slot=close`    | dismisses the toast                                            |
+
+## Usage
+
+```tsx
+import { Toast, ToastQueue } from '@patricktabar/redrick-react/toast';
+import '@patricktabar/redrick-react/toast/styles.css';
+
+const queue = new ToastQueue({ maxVisibleToasts: 3 });
+
+export function App() {
+  return (
+    <>
+      <Toast queue={queue} />
+      <button onClick={() => queue.add({ title: 'Saved', tone: 'success' }, { timeout: 4000 })}>Save</button>
+    </>
+  );
+}
+```
+
+<Canvas of={Stories.Playground} />
+
+## With a timeout
+
+`timeout` in milliseconds; omit it for a toast the user must dismiss.
+
+<Canvas of={Stories.WithTimeout} />
+
+## Tokens
+
+| Variable                  | Default                |
+| ------------------------- | ---------------------- |
+| `--rdk-toast__region`     | fixed offset and width |
+| `--rdk-z-index-toast`     | top of the stack       |
+| `--rdk-elevation-overlay` | shadow                 |
+
+## Accessibility
+
+- The region is a labelled live region; toasts are announced once, politely.
+- Hovering or focusing the region pauses auto-dismiss — RAC handles the timer.
+- Actions inside a toast are optional and must also be reachable elsewhere.
+
+## Composition recipes
+
+**Save confirmation**
+
+````tsx
+queue.add({ title: 'Saved', tone: 'success' }, { timeout: 4000 })```
+
+**Undo affordance**
+
+```tsx
+queue.add({ title: 'Moved to trash', description: 'Undo in the inbox' })```
+
+**Failure that needs action**
+
+```tsx
+queue.add({ title: 'Upload failed', tone: 'danger' })```
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Mount the region once | Mount it per page |
+| Keep the message one line | Put a paragraph in a toast |
+| Use it for confirmations | Use it for errors the user must fix — that is a Banner |
+
+## Related
+
+Components/Banner · Components/Dialog · guides/feedback
+````

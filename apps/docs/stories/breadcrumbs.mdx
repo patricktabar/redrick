@@ -1,0 +1,99 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './breadcrumbs.stories';
+
+<Meta of={Stories} />
+
+## Breadcrumbs
+
+## Purpose
+
+Shows where the current page sits in the hierarchy and offers one-click access to ancestors. It reflects structure, not history.
+
+## Anatomy
+
+| Part               | RAC export    | Responsibility                                 |
+| ------------------ | ------------- | ---------------------------------------------- |
+| `Breadcrumbs.Root` | `Breadcrumbs` | renders an `<ol>` with the collection's label  |
+| `Breadcrumbs.Item` | `Breadcrumb`  | one level; the last item gets `data-current`   |
+| `Breadcrumbs.Link` | `Link`        | the ancestor link; the last item is plain text |
+
+## Usage
+
+```tsx
+import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
+import '@patricktabar/redrick-react/breadcrumbs/styles.css';
+
+<nav aria-label='Breadcrumb'>
+  <Breadcrumbs.Root>
+    <Breadcrumbs.Item>
+      <Breadcrumbs.Link href='/'>Home</Breadcrumbs.Link>
+    </Breadcrumbs.Item>
+    <Breadcrumbs.Item>
+      <Breadcrumbs.Link>Apollo</Breadcrumbs.Link>
+    </Breadcrumbs.Item>
+  </Breadcrumbs.Root>
+</nav>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## Deep hierarchies
+
+Separators are drawn with CSS so they stay decorative and out of the accessibility tree.
+
+<Canvas of={Stories.Long} />
+
+## Tokens
+
+| Variable                    | Default               |
+| --------------------------- | --------------------- |
+| `--rdk-breadcrumbs__link`   | link colour and hover |
+| `--rdk-color-border-strong` | separator colour      |
+
+## Accessibility
+
+- React Aria 1.22 renders an ordered list, not a `nav` element: wrap it in `<nav aria-label="Breadcrumb">` yourself for the landmark.
+- The last item is marked `data-current` and rendered without `href`.
+- Keep labels to the page name; the hierarchy is already implied by position.
+
+## Composition recipes
+
+**Project page**
+
+```tsx
+<nav aria-label='Breadcrumb'>
+  <Breadcrumbs.Root>
+    <Breadcrumbs.Item>
+      <Breadcrumbs.Link href='/'>Home</Breadcrumbs.Link>
+    </Breadcrumbs.Item>
+  </Breadcrumbs.Root>
+</nav>
+```
+
+**Invoice detail**
+
+```tsx
+<Breadcrumbs.Item>
+  <Breadcrumbs.Link href='/invoices'>Invoices</Breadcrumbs.Link>
+</Breadcrumbs.Item>
+```
+
+**Truncated middle**
+
+```tsx
+<Breadcrumbs.Item>
+  <Breadcrumbs.Link href='#'>…</Breadcrumbs.Link>
+</Breadcrumbs.Item>
+```
+
+## Do / Don't
+
+| Do                               | Don't                           |
+| -------------------------------- | ------------------------------- |
+| Wrap it in a nav landmark        | Assume RAC creates the landmark |
+| Link every level except the last | Link the current page to itself |
+| Put it above the page title      | Put it in the footer            |
+
+## Related
+
+Components/Tabs · Components/Link · guides/navigation

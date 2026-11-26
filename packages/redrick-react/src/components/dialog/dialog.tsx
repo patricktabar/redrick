@@ -66,6 +66,7 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function DialogClose({ 
   return (
     <RACButton
       ref={ref}
+      slot='close'
       className={(renderProps) =>
         cx('rdk-dialog__close', typeof className === 'function' ? className(renderProps) : className)
       }

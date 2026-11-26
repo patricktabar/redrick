@@ -1,0 +1,97 @@
+@layer rdk.components {
+  .rdk-toast__region {
+    position: fixed;
+    inset-block-end: var(--rdk-space-400);
+    inset-inline-end: var(--rdk-space-400);
+    z-index: var(--rdk-z-index-toast);
+    display: grid;
+    gap: var(--rdk-space-200);
+    inline-size: min(360px, calc(100vw - 2 * var(--rdk-space-400)));
+    outline: none;
+  }
+
+  .rdk-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rdk-space-200);
+    padding: var(--rdk-space-300);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-surface);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    box-shadow: var(--rdk-elevation-overlay);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-toast[data-tone='success'] {
+    border-color: var(--rdk-tone-success-border);
+  }
+  .rdk-toast[data-tone='warning'] {
+    border-color: var(--rdk-tone-warning-border);
+  }
+  .rdk-toast[data-tone='danger'] {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-toast[data-animation='entering'] {
+    animation: rdk-toast-in var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-toast[data-animation='exiting'] {
+    animation: rdk-toast-in var(--rdk-motion-duration) var(--rdk-motion-ease) reverse;
+  }
+
+  .rdk-toast__content {
+    display: grid;
+    gap: var(--rdk-space-50);
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .rdk-toast__title {
+    font-weight: var(--rdk-font-weight-label-lg);
+    font-size: var(--rdk-font-size-label-lg);
+  }
+
+  .rdk-toast__description {
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-toast__close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(20px * var(--rdk-scale-space));
+    block-size: calc(20px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-toast__close[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  @keyframes rdk-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-toast[data-animation] {
+      animation: none;
+    }
+  }
+}
