@@ -17,3 +17,7 @@ export { Form, type FormProps } from './components/form/index.ts';
 export { Dialog, type DialogTriggerProps } from './components/dialog/index.ts';
 export { Tooltip, type TooltipTriggerComponentProps } from './components/tooltip/index.ts';
 export { Popover } from './components/popover/index.ts';
+export { Select, type SelectProps } from './components/select/index.ts';
+export { Menu, type MenuTriggerProps } from './components/menu/index.ts';
+export { ComboBox, type ComboBoxProps } from './components/combo-box/index.ts';
+export { Tabs, type TabsProps } from './components/tabs/index.ts';

@@ -1,0 +1,92 @@
+@layer rdk.components {
+  .rdk-combobox {
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-combobox__label {
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-combobox__group {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    block-size: calc(36px * var(--rdk-scale-space));
+    padding-inline: var(--rdk-space-250) var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-combobox__group[data-focus-within] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-combobox__group[data-invalid] {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-combobox__input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-body-md);
+  }
+
+  .rdk-combobox__input:focus {
+    outline: none;
+  }
+
+  .rdk-combobox__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(24px * var(--rdk-scale-space));
+    block-size: calc(24px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-combobox__toggle[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-combobox__popover {
+    min-inline-size: var(--trigger-width);
+  }
+
+  .rdk-combobox__list {
+    max-block-size: calc(280px * var(--rdk-scale-space));
+    overflow: auto;
+    padding: var(--rdk-space-100);
+    outline: none;
+  }
+
+  .rdk-combobox__item {
+    padding: var(--rdk-space-150) var(--rdk-space-200);
+    border-radius: var(--rdk-radius-sm);
+    font-size: var(--rdk-font-size-body-md);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .rdk-combobox__item[data-focused] {
+    background: var(--rdk-tone-accent-subtle);
+  }
+
+  .rdk-combobox__item[data-selected] {
+    font-weight: var(--rdk-font-weight-label-md);
+  }
+}
