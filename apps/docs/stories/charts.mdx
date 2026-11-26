@@ -1,0 +1,142 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './charts.stories';
+
+<Meta of={Stories} />
+
+## Charts
+
+## Purpose
+
+Recharts, wrapped so a chart cannot invent a colour. Every series reads `--rdk-chart-1…8` in order, chrome reads `chart.grid` / `chart.axis` / `chart.label`, and every chart ships a data-table fallback because a picture is not data.
+
+## Anatomy
+
+| Part                                   | RAC export   | Responsibility                                    |
+| -------------------------------------- | ------------ | ------------------------------------------------- |
+| `LineChart` / `BarChart` / `AreaChart` | — (Recharts) | the plot: grid, axes, tooltip, series             |
+| `ChartFrame`                           | —            | title, description, legend and the table fallback |
+| `ChartTable`                           | —            | the numbers, inside a `<details>` disclosure      |
+| `ChartTooltip`                         | —            | tokenised tooltip body rendered by Recharts       |
+
+## Usage
+
+```tsx
+import { LineChart } from '@patricktabar/redrick-react-charts';
+import '@patricktabar/redrick-react-charts/styles.css';
+
+<LineChart
+  title='Revenue vs costs'
+  description='Last six months, in USD'
+  data={monthly}
+  series={[
+    { key: 'revenue', label: 'Revenue', format: (v) => `$${v}` },
+    { key: 'costs', label: 'Costs', format: (v) => `$${v}` },
+  ]}
+  xKey='month'
+  xLabel='Month'
+/>;
+```
+
+<Canvas of={Stories.Line} />
+
+## Palette
+
+Series colour comes from position, not from the data: the first series is always `chart-1`. Nine series restart the cycle, which is a signal to split the chart rather than a feature.
+
+| Role            | Token                             |
+| --------------- | --------------------------------- |
+| Series          | `--rdk-chart-1` … `--rdk-chart-8` |
+| Grid            | `--rdk-chart-grid`                |
+| Axis            | `--rdk-chart-axis`                |
+| Tick labels     | `--rdk-chart-label`               |
+| Ordered buckets | `--rdk-chart-sequential-1…5`      |
+
+<Canvas of={Stories.Bars} />
+
+<Canvas of={Stories.Stacked} />
+
+<Canvas of={Stories.Area} />
+
+## Sizes
+
+`height` sets the plot box; the frame, legend and table flow around it.
+
+<Canvas of={Stories.SingleSeries} />
+
+## States
+
+| State         | Behaviour                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| hover         | tooltip with the series name and the formatted value                                     |
+| no data       | the frame still renders its title; the plot is empty and the table shows the header only |
+| hidden legend | `showLegend={false}` for sparkline-sized charts                                          |
+| hidden grid   | `showGrid={false}` when the chart sits on a tinted surface                               |
+
+## Tokens
+
+| Variable                          | Default                          |
+| --------------------------------- | -------------------------------- |
+| `--rdk-chart-1` … `--rdk-chart-8` | categorical seeds, OKLCH-derived |
+| `--rdk-chart-grid`                | `--rdk-color-neutral-4`          |
+| `--rdk-chart-axis`                | `--rdk-color-neutral-8`          |
+| `--rdk-chart-label`               | `--rdk-color-neutral-11`         |
+| `--rdk-chart-sequential-1…5`      | accent ramp 3, 5, 7, 9, 11       |
+
+## Accessibility
+
+- The plot is `role="img"` with the chart title as its accessible name, and the table below is the real content.
+- `ChartTable` renders one row per data point and one column per series, with a row header on the category.
+- The legend repeats the series names as text, so colour is never the only carrier of identity.
+- The tooltip is a supplementary view: nothing in it is required to understand the chart.
+
+## Composition recipes
+
+**In a dashboard card**
+
+```tsx
+<section className='card'>
+  <LineChart
+    title='Revenue'
+    data={rows}
+    series={series}
+    xKey='month'
+    height={200}
+    showLegend={false}
+  />
+</section>
+```
+
+**Ordered buckets**
+
+```tsx
+<BarChart
+  title='Users by plan'
+  data={plans}
+  series={[{ key: 'users', label: 'Users' }]}
+  xKey='plan'
+/>
+```
+
+**Two series, formatted money**
+
+```tsx
+<AreaChart
+  title='Spend'
+  data={rows}
+  series={moneySeries}
+  xKey='month'
+  stacked
+/>
+```
+
+## Do / Don't
+
+| Do                                     | Don't                                    |
+| -------------------------------------- | ---------------------------------------- |
+| Keep series order stable across charts | Reorder series so colours change meaning |
+| Let the table carry the numbers        | Encode values only in bar length         |
+| Cap a chart at ~6 series               | Plot 12 lines and call it a palette      |
+
+## Related
+
+Foundations/Color · Guides/Data display · Components/Table

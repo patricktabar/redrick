@@ -1,0 +1,46 @@
+{
+  "name": "@patricktabar/redrick-react-charts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Recharts wrappers coloured exclusively through Redrick chart tokens, with a table fallback per chart.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/charts.css"
+  },
+  "files": [
+    "dist",
+    "src/charts.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@patricktabar/redrick-tokens": "workspace:^",
+    "react-is": "^19.3.1",
+    "recharts": "3.11.1"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.2.2",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "@testing-library/jest-dom": "6.10.0"
+  }
+}
