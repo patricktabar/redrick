@@ -18,7 +18,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "docs:tokens": "node tools/foundations.mjs",
-    "docs:build": "pnpm --filter docs build-storybook"
+    "docs:build": "pnpm --filter docs build-storybook",
+    "studio": "pnpm --filter @patricktabar/redrick-theme-studio dev"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

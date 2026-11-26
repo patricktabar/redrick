@@ -199,6 +199,9 @@ importers:
       '@patricktabar/redrick-react':
         specifier: workspace:*
         version: link:../../packages/redrick-react
+      '@patricktabar/redrick-theme-studio':
+        specifier: workspace:^
+        version: link:../theme-studio
       '@patricktabar/redrick-tokens':
         specifier: workspace:*
         version: link:../../packages/redrick-tokens
@@ -234,6 +237,52 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  apps/theme-studio:
+    dependencies:
+      '@patricktabar/redrick-react':
+        specifier: workspace:^
+        version: link:../../packages/redrick-react
+      '@patricktabar/redrick-themes':
+        specifier: workspace:^
+        version: link:../../packages/redrick-themes
+      '@patricktabar/redrick-tokens':
+        specifier: workspace:^
+        version: link:../../packages/redrick-tokens
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@rsbuild/core':
+        specifier: 2.3.4
+        version: 2.3.4
+      '@rsbuild/plugin-react':
+        specifier: 2.1.1
+        version: 2.1.1(@rsbuild/core@2.3.4)(@rspack/core@2.3.4(@swc/helpers@0.5.24))
+      '@testing-library/react':
+        specifier: 16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.2(@types/react@19.3.2))(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: 26.6.10
+        version: 26.6.10
+      '@types/react':
+        specifier: 19.3.2
+        version: 19.3.2
+      '@types/react-dom':
+        specifier: 19.2.2
+        version: 19.2.2(@types/react@19.3.2)
+      jsdom:
+        specifier: 31.0.1
+        version: 31.0.1
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(terser@5.51.4))
+
   packages/redrick-mcp:
     dependencies:
       '@modelcontextprotocol/sdk':
@@ -267,6 +316,9 @@ importers:
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
+      '@patricktabar/redrick-tokens':
+        specifier: workspace:^
+        version: link:../redrick-tokens
       '@radix-ui/react-slot':
         specifier: 1.5.0
         version: 1.5.0(@types/react@19.3.2)(react@19.3.1)
@@ -1692,6 +1744,11 @@ packages:
 
   '@types/node@26.6.10':
     resolution: {integrity: sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg==}
+
+  '@types/react-dom@19.2.2':
+    resolution: {integrity: sha512-9KQPoO6mZCi7jcIStSnlOWn2nEF3mNmyr3rIAsGnAbQKYbRLyqmeSc39EVgtxXVia+LMT8j3knZLAZAh+xLmrw==}
+    peerDependencies:
+      '@types/react': ^19.2.0
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -5294,6 +5351,16 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.10)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.6.10)(esbuild@0.28.2)(terser@5.51.4))
 
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.2(@types/react@19.3.2))(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.15
+      '@testing-library/dom': 10.4.2
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.2
+      '@types/react-dom': 19.2.2(@types/react@19.3.2)
+
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.2))(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.15
@@ -5390,6 +5457,10 @@ snapshots:
   '@types/node@26.6.10':
     dependencies:
       undici-types: 8.9.0
+
+  '@types/react-dom@19.2.2(@types/react@19.3.2)':
+    dependencies:
+      '@types/react': 19.3.2
 
   '@types/react-dom@19.3.0(@types/react@19.3.2)':
     dependencies:

@@ -10,7 +10,8 @@
     "@patricktabar/redrick-react": "workspace:*",
     "@patricktabar/redrick-tokens": "workspace:*",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@patricktabar/redrick-theme-studio": "workspace:^"
   },
   "devDependencies": {
     "@rsbuild/core": "2.3.4",

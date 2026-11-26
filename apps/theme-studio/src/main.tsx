@@ -1,0 +1,15 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@patricktabar/redrick-tokens/tokens.css';
+import '@patricktabar/redrick-react/styles.css';
+import './studio.css';
+import { ThemeStudio } from './studio.tsx';
+
+const container = document.getElementById('root');
+if (!container) throw new Error('#root missing');
+
+createRoot(container).render(
+  <StrictMode>
+    <ThemeStudio />
+  </StrictMode>,
+);
