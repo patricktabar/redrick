@@ -18,6 +18,13 @@ needs its binary.
 `pnpm dev` runs Storybook on :6006 and the theme studio on :3000; `pnpm dev:docs` and `pnpm dev:studio` start
 one of them.
 
+### Registry
+
+The repo pins the **public** registry in `.npmrc` (`https://registry.npmjs.org/`). Corporate mirrors are
+expected to forward a subset of npm: when one lags, `pnpm install` resolves stale metadata and Corepack cannot
+find the pinned pnpm at all, which is a bootstrap failure rather than a dependency problem. Override per machine
+with `pnpm config set registry … --location project` if you must, but do not commit it.
+
 ### When Corepack cannot find the pinned pnpm
 
 `packageManager` in the root `package.json` makes Corepack resolve that exact pnpm version from the registry it
@@ -37,6 +44,9 @@ npm view pnpm versions --registry https://<your-proxy>/repository/npm-group | ta
 # or bypass the proxy for the tool itself
 COREPACK_NPM_REGISTRY=https://registry.npmjs.org/ pnpm dev
 ```
+
+With `.npmrc` pointing at npmjs, pnpm's own manager-version handling fetches the pinned pnpm from there, so the
+two settings reinforce each other.
 
 If the mirror carries a different pnpm, set `packageManager` to that version rather than removing the pin — an
 unpinned toolchain is how lockfile churn starts.
