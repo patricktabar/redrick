@@ -403,6 +403,12 @@ const shipped: Record<string, string[]> = {
   table: ['--rdk-table-row-height', '--rdk-table-cell-padding'],
   'list-box': ['--rdk-listbox__item'],
   'grid-list': ['--rdk-grid-list__item'],
+  'date-field': ['--rdk-date__input', '--rdk-date__segment'],
+  'time-field': ['--rdk-date__input'],
+  calendar: ['--rdk-calendar-cell'],
+  'date-picker': ['--rdk-datepicker__group'],
+  'range-calendar': ['--rdk-calendar-cell'],
+  'date-range-picker': ['--rdk-datepicker__group'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

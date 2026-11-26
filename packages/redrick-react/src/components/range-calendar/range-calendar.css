@@ -1,0 +1,23 @@
+@layer rdk.components {
+  .rdk-range-calendar .rdk-calendar__cell[data-selected] > div {
+    border-radius: 0;
+    background: var(--rdk-tone-accent-subtle);
+    color: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-range-calendar .rdk-calendar__cell[data-selection-start] > div,
+  .rdk-range-calendar .rdk-calendar__cell[data-selection-end] > div {
+    background: var(--rdk-tone-accent-solid);
+    color: var(--rdk-tone-accent-on-solid);
+  }
+
+  .rdk-range-calendar .rdk-calendar__cell[data-selection-start] > div {
+    border-start-start-radius: var(--rdk-radius-sm);
+    border-end-start-radius: var(--rdk-radius-sm);
+  }
+
+  .rdk-range-calendar .rdk-calendar__cell[data-selection-end] > div {
+    border-start-end-radius: var(--rdk-radius-sm);
+    border-end-end-radius: var(--rdk-radius-sm);
+  }
+}

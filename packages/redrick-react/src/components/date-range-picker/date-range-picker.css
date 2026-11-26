@@ -1,0 +1,9 @@
+@layer rdk.components {
+  .rdk-daterange__separator {
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-daterange .rdk-datepicker__popover {
+    padding: 0;
+  }
+}

@@ -78,6 +78,18 @@
     "./grid-list/styles.css": "./src/components/grid-list/grid-list.css",
     "./tree": "./src/components/tree/index.ts",
     "./tree/styles.css": "./src/components/tree/tree.css",
+    "./date-field": "./src/components/date-field/index.ts",
+    "./date-field/styles.css": "./src/components/date-field/date-field.css",
+    "./time-field": "./src/components/time-field/index.ts",
+    "./time-field/styles.css": "./src/components/date-field/date-field.css",
+    "./calendar": "./src/components/calendar/index.ts",
+    "./calendar/styles.css": "./src/components/calendar/calendar.css",
+    "./date-picker": "./src/components/date-picker/index.ts",
+    "./date-picker/styles.css": "./src/components/date-picker/date-picker.css",
+    "./range-calendar": "./src/components/range-calendar/index.ts",
+    "./range-calendar/styles.css": "./src/components/range-calendar/range-calendar.css",
+    "./date-range-picker": "./src/components/date-range-picker/index.ts",
+    "./date-range-picker/styles.css": "./src/components/date-range-picker/date-range-picker.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },
@@ -96,6 +108,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@radix-ui/react-slot": "1.5.0",
     "class-variance-authority": "0.7.1",
     "react-aria-components": "1.22.1"

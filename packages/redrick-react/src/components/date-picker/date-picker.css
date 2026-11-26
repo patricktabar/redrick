@@ -1,0 +1,49 @@
+@layer rdk.components {
+  .rdk-datepicker {
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-datepicker__group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    padding-inline-end: var(--rdk-space-100);
+  }
+
+  .rdk-datepicker__input {
+    border: 0;
+    background: transparent;
+    block-size: auto;
+    padding-inline: 0;
+  }
+
+  .rdk-datepicker__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(26px * var(--rdk-scale-space));
+    block-size: calc(26px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-datepicker__button[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-datepicker__button[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-datepicker__popover {
+    padding: 0;
+  }
+}
