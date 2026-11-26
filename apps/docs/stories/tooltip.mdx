@@ -1,0 +1,98 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './tooltip.stories';
+
+<Meta of={Stories} />
+
+## Tooltip
+
+## Purpose
+
+A short label that appears on hover or focus for controls whose meaning is carried by an icon. It is not a substitute for a visible label, and it never holds interactive content.
+
+## Anatomy
+
+| Part | RAC export | Responsibility |
+| --- | --- | --- |
+| `Tooltip.Trigger` | `TooltipTrigger` | hover/focus state; **its child must be a React Aria Button** |
+| `Tooltip.Root` | `Tooltip` | the floating bubble, portalled to `document.body` |
+| `Tooltip.Arrow` | `OverlayArrow` | optional caret aligned with the trigger edge |
+
+## Usage
+
+```tsx
+import { Tooltip } from '@patricktabar/redrick-react/tooltip';
+import { Button } from '@patricktabar/redrick-react/button';
+import '@patricktabar/redrick-react/tooltip/styles.css';
+
+<Tooltip.Trigger delay={400}>
+  <Button aria-label="Copy link">⧉</Button>
+  <Tooltip.Root>Copies the share link</Tooltip.Root>
+</Tooltip.Trigger>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## With an arrow
+
+The arrow reads its rotation from the placement RAC computes.
+
+<Canvas of={Stories.WithArrow} />
+
+## Placements
+
+<Canvas of={Stories.Placements} />
+
+## Tokens
+
+| Variable | Default |
+| --- | --- |
+| `--rdk-tooltip-bg` | --rdk-color-bg-inverse |
+| `--rdk-tooltip-fg` | --rdk-color-fg-inverse |
+| `--rdk-z-index-tooltip` | above popovers |
+
+## Accessibility
+
+- Opens on hover and on keyboard focus, and wires `aria-describedby` to the trigger.
+- Timing comes from the trigger: `delay` before showing, `closeDelay` before hiding. Use 400–700 ms, not 0.
+- A tooltip is not focusable and must never contain a link or button.
+
+## Composition recipes
+
+**Icon-only toolbar button**
+
+```tsx
+<Tooltip.Trigger delay={400}>
+  <Button aria-label="Bold"><BoldIcon /></Button>
+  <Tooltip.Root>Bold</Tooltip.Root>
+</Tooltip.Trigger>
+```
+
+**Explaining a disabled control**
+
+```tsx
+<Tooltip.Trigger>
+  <Button isDisabled>Archive</Button>
+  <Tooltip.Root>Archive is unavailable while syncing</Tooltip.Root>
+</Tooltip.Trigger>
+```
+
+**Truncated text**
+
+```tsx
+<Tooltip.Trigger>
+  <span tabIndex={0}>Long project name that truncates…</span>
+  <Tooltip.Root>Long project name that truncates in the sidebar</Tooltip.Root>
+</Tooltip.Trigger>
+```
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Keep it to a phrase | Put paragraphs or forms in a tooltip |
+| Pair it with an accessible name | Use the tooltip as the only label |
+| Use it for icon-only controls | Tooltip on a button that already says the same words |
+
+## Related
+
+Components/Popover · Components/Button · guides/accessibility
