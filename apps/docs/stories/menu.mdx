@@ -1,0 +1,115 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './menu.stories';
+
+<Meta of={Stories} />
+
+## Menu
+
+## Purpose
+
+A list of commands attached to a trigger. It is not navigation and not a form control: items perform actions, and the menu closes after one is chosen.
+
+## Anatomy
+
+| Part | RAC export | Responsibility |
+| --- | --- | --- |
+| `Menu.Trigger` | `MenuTrigger` | owns open state; child must be a React Aria Button |
+| `Menu.Popover` | `Popover` | anchored surface |
+| `Menu.Root` | `Menu` | the menu; `onAction(key)` fires per item |
+| `Menu.Section / .SectionHeader` | `MenuSection / Header` | grouping with a label |
+| `Menu.Item` | `MenuItem` | one command; `id` is the action key |
+| `Menu.ItemDescription` | `Text slot=description` | secondary line under the label |
+| `Menu.Shortcut` | `Keyboard` | renders a keyboard hint |
+| `Menu.Separator` | `Separator` | divider between groups |
+| `Menu.Submenu` | `SubmenuTrigger` | nested menu |
+
+## Usage
+
+```tsx
+import { Menu } from '@patricktabar/redrick-react/menu';
+import { Button } from '@patricktabar/redrick-react/button';
+import '@patricktabar/redrick-react/menu/styles.css';
+
+<Menu.Trigger>
+  <Button>Actions</Button>
+  <Menu.Popover>
+    <Menu.Root onAction={(key) => run(key)}>
+      <Menu.Item id="rename">Rename</Menu.Item>
+      <Menu.Item id="duplicate">Duplicate</Menu.Item>
+      <Menu.Separator />
+      <Menu.Item id="delete">Delete</Menu.Item>
+    </Menu.Root>
+  </Menu.Popover>
+</Menu.Trigger>;
+```
+
+<Canvas of={Stories.Playground} />
+
+## Shortcuts
+
+Shortcuts are hints, not bindings: keep the real handler on the page's keydown listener and render the same string here.
+
+<Canvas of={Stories.WithShortcuts} />
+
+## Sections
+
+<Canvas of={Stories.Sections} />
+
+## Tokens
+
+| Variable | Default |
+| --- | --- |
+| `--rdk-menu__item` | item padding and radius |
+| `--rdk-menu__popover` | minimum width |
+| `--rdk-tone-accent-subtle` | focused row |
+
+## Accessibility
+
+- Role is `menu` with `menuitem` children; arrow keys move, Enter activates, Escape closes.
+- `onAction(key, value)` receives the item key first — assert on that, not the whole call.
+- Destructive items sit last, below a separator, and use the danger tone.
+
+## Composition recipes
+
+**Row actions**
+
+```tsx
+<Menu.Trigger>
+  <Button emphasis="ghost" aria-label="Row actions">⋯</Button>
+  <Menu.Popover><Menu.Root>
+    <Menu.Item id="edit">Edit</Menu.Item>
+    <Menu.Item id="delete">Delete</Menu.Item>
+  </Menu.Root></Menu.Popover>
+</Menu.Trigger>
+```
+
+**Command palette entry**
+
+```tsx
+<Menu.Item id="export" textValue="Export">
+  Export <Menu.Shortcut>⌘E</Menu.Shortcut>
+</Menu.Item>
+```
+
+**Nested menu**
+
+```tsx
+<Menu.SubmenuTrigger>
+  <Menu.Item id="share">Share</Menu.Item>
+  <Menu.Popover><Menu.Root>
+    <Menu.Item id="link">Copy link</Menu.Item>
+  </Menu.Root></Menu.Popover>
+</Menu.SubmenuTrigger>
+```
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Use Menu for commands | Use it for navigation between pages |
+| Put destructive items last | Mix Delete between Rename and Duplicate |
+| Give the trigger an accessible name | Leave an icon-only trigger unlabelled |
+
+## Related
+
+Components/Select · Components/Popover · Components/Toolbar (next)
