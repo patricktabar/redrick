@@ -402,6 +402,7 @@ const shipped: Record<string, string[]> = {
   toast: ['--rdk-toast__region', '--rdk-toast'],
   table: ['--rdk-table-row-height', '--rdk-table-cell-padding'],
   'list-box': ['--rdk-listbox__item'],
+  'grid-list': ['--rdk-grid-list__item'],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

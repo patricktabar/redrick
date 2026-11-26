@@ -42,3 +42,5 @@ export { TagGroup, type RedrickTagProps } from './components/tag-group/index.ts'
 export { Toast, ToastQueue, type ToastContent, type ToastProps } from './components/toast/index.ts';
 export { Table } from './components/table/index.ts';
 export { ListBox } from './components/list-box/index.ts';
+export { GridList } from './components/grid-list/index.ts';
+export { Tree } from './components/tree/index.ts';

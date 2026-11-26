@@ -74,6 +74,10 @@
     "./table/styles.css": "./src/components/table/table.css",
     "./list-box": "./src/components/list-box/index.ts",
     "./list-box/styles.css": "./src/components/list-box/list-box.css",
+    "./grid-list": "./src/components/grid-list/index.ts",
+    "./grid-list/styles.css": "./src/components/grid-list/grid-list.css",
+    "./tree": "./src/components/tree/index.ts",
+    "./tree/styles.css": "./src/components/tree/tree.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },
