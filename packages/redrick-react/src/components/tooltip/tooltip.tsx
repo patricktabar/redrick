@@ -25,7 +25,7 @@ const Root = forwardRef<HTMLDivElement, TooltipProps>(function TooltipRoot({ cla
 
 /** Caret that tracks the trigger edge; RAC positions it through a CSS variable. */
 const Arrow = ({ children }: { children?: ReactNode }) => (
-  <RACArrow className="rdk-tooltip__arrow">{children}</RACArrow>
+  <RACArrow className='rdk-tooltip__arrow'>{children}</RACArrow>
 );
 
 export const Tooltip = { Trigger, Root, Arrow };

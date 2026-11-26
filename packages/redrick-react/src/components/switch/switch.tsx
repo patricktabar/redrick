@@ -21,10 +21,13 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
       }
       {...props}
     >
-      <span className="rdk-switch__track" aria-hidden="true">
-        <span className="rdk-switch__thumb" />
+      <span
+        className='rdk-switch__track'
+        aria-hidden='true'
+      >
+        <span className='rdk-switch__thumb' />
       </span>
-      {children ? <span className="rdk-switch__label">{children}</span> : null}
+      {children ? <span className='rdk-switch__label'>{children}</span> : null}
     </RACSwitch>
   );
 });

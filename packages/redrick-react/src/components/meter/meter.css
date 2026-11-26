@@ -1,0 +1,53 @@
+@layer rdk.components {
+  .rdk-meter {
+    --rdk-meter-height: calc(8px * var(--rdk-scale-space));
+    --rdk-meter-fill: var(--rdk-tone-accent-solid);
+
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-sm);
+  }
+
+  .rdk-meter[data-size='sm'] {
+    --rdk-meter-height: calc(4px * var(--rdk-scale-space));
+  }
+
+  .rdk-meter__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--rdk-space-200);
+  }
+
+  .rdk-meter__label {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+  }
+
+  .rdk-meter__value {
+    color: var(--rdk-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-meter__track {
+    overflow: hidden;
+    block-size: var(--rdk-meter-height);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-inset);
+  }
+
+  .rdk-meter__fill {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--rdk-meter-fill);
+  }
+
+  .rdk-meter__fill[data-high] {
+    --rdk-meter-fill: var(--rdk-tone-danger-solid);
+  }
+
+  .rdk-meter__fill[data-low] {
+    --rdk-meter-fill: var(--rdk-tone-warning-solid);
+  }
+}

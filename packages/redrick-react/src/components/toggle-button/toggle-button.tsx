@@ -41,7 +41,10 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
       {...props}
     >
       {startIcon ? (
-        <span className="rdk-button__icon" aria-hidden="true">
+        <span
+          className='rdk-button__icon'
+          aria-hidden='true'
+        >
           {startIcon}
         </span>
       ) : null}
@@ -54,18 +57,19 @@ export interface ToggleButtonGroupProps2 extends ToggleButtonGroupProps {
   children?: ReactNode;
 }
 
-export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupProps2>(
-  function ToggleButtonGroup({ className, children, ...props }, ref) {
-    return (
-      <RACToggleButtonGroup
-        ref={ref}
-        className={(renderProps) =>
-          cx('rdk-toggle-group', typeof className === 'function' ? className(renderProps) : className)
-        }
-        {...props}
-      >
-        {children}
-      </RACToggleButtonGroup>
-    );
-  },
-);
+export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupProps2>(function ToggleButtonGroup(
+  { className, children, ...props },
+  ref,
+) {
+  return (
+    <RACToggleButtonGroup
+      ref={ref}
+      className={(renderProps) =>
+        cx('rdk-toggle-group', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    >
+      {children}
+    </RACToggleButtonGroup>
+  );
+});

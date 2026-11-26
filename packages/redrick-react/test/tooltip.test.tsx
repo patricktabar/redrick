@@ -10,7 +10,10 @@ import { Tooltip } from '../src/components/tooltip/tooltip.tsx';
  */
 const renderTooltip = () =>
   render(
-    <Tooltip.Trigger delay={0} closeDelay={0}>
+    <Tooltip.Trigger
+      delay={0}
+      closeDelay={0}
+    >
       <Button>Copy link</Button>
       <Tooltip.Root>Copies the share link to the clipboard</Tooltip.Root>
     </Tooltip.Trigger>,

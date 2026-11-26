@@ -18,8 +18,14 @@ export const WithValue: Story = { args: { defaultValue: 'acme' } };
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 12 }}>
-      <SearchField {...args} size="sm" />
-      <SearchField {...args} size="md" />
+      <SearchField
+        {...args}
+        size='sm'
+      />
+      <SearchField
+        {...args}
+        size='md'
+      />
     </div>
   ),
 };
@@ -28,8 +34,8 @@ export const InToolbar: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
       <SearchField {...args} />
-      <button type="button">Filter</button>
-      <button type="button">Export</button>
+      <button type='button'>Filter</button>
+      <button type='button'>Export</button>
     </div>
   ),
 };

@@ -9,11 +9,22 @@ const meta = {
     size: {
       control: 'select',
       options: [
-        'display-lg', 'display-md', 'display-sm',
-        'headline-lg', 'headline-md', 'headline-sm',
-        'title-lg', 'title-md', 'title-sm',
-        'body-lg', 'body-md', 'body-sm',
-        'label-lg', 'label-md', 'label-sm', 'code',
+        'display-lg',
+        'display-md',
+        'display-sm',
+        'headline-lg',
+        'headline-md',
+        'headline-sm',
+        'title-lg',
+        'title-md',
+        'title-sm',
+        'body-lg',
+        'body-md',
+        'body-sm',
+        'label-lg',
+        'label-md',
+        'label-sm',
+        'code',
       ],
     },
     tone: { control: 'inline-radio', options: ['default', 'muted', 'subtle', 'accent', 'danger', 'inverse'] },
@@ -27,11 +38,22 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 const ROLES: TextRole[] = [
-  'display-lg', 'display-md', 'display-sm',
-  'headline-lg', 'headline-md', 'headline-sm',
-  'title-lg', 'title-md', 'title-sm',
-  'body-lg', 'body-md', 'body-sm',
-  'label-lg', 'label-md', 'label-sm', 'code',
+  'display-lg',
+  'display-md',
+  'display-sm',
+  'headline-lg',
+  'headline-md',
+  'headline-sm',
+  'title-lg',
+  'title-md',
+  'title-sm',
+  'body-lg',
+  'body-md',
+  'body-sm',
+  'label-lg',
+  'label-md',
+  'label-sm',
+  'code',
 ];
 
 /** The whole Material 3 scale, in order, at real sizes. */
@@ -39,9 +61,22 @@ export const Roles: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 10 }}>
       {ROLES.map((role) => (
-        <div key={role} style={{ display: 'grid', gridTemplateColumns: '128px 1fr', gap: 16, alignItems: 'baseline' }}>
-          <Text size="label-md" tone="muted">{role}</Text>
-          <Text {...args} size={role}>Redrick 0123 — Handgloves</Text>
+        <div
+          key={role}
+          style={{ display: 'grid', gridTemplateColumns: '128px 1fr', gap: 16, alignItems: 'baseline' }}
+        >
+          <Text
+            size='label-md'
+            tone='muted'
+          >
+            {role}
+          </Text>
+          <Text
+            {...args}
+            size={role}
+          >
+            Redrick 0123 — Handgloves
+          </Text>
         </div>
       ))}
     </div>
@@ -66,7 +101,13 @@ export const Tones: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 6 }}>
       {(['default', 'muted', 'subtle', 'accent', 'danger'] as const).map((tone) => (
-        <Text {...args} key={tone} tone={tone}>{tone} — status and emphasis</Text>
+        <Text
+          {...args}
+          key={tone}
+          tone={tone}
+        >
+          {tone} — status and emphasis
+        </Text>
       ))}
     </div>
   ),
@@ -75,9 +116,26 @@ export const Tones: Story = {
 export const Numbers: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 6 }}>
-      <Text {...args} numeric size="title-lg">€ 1,248.00</Text>
-      <Text {...args} numeric size="title-lg">€ 11,004.00</Text>
-      <Text {...args} size="body-md">Proportional: 1,248.00 / 11,004.00</Text>
+      <Text
+        {...args}
+        numeric
+        size='title-lg'
+      >
+        € 1,248.00
+      </Text>
+      <Text
+        {...args}
+        numeric
+        size='title-lg'
+      >
+        € 11,004.00
+      </Text>
+      <Text
+        {...args}
+        size='body-md'
+      >
+        Proportional: 1,248.00 / 11,004.00
+      </Text>
     </div>
   ),
 };

@@ -3,7 +3,6 @@ import {
   Label as RACLabel,
   ListBox as RACListBox,
   ListBoxItem as RACListBoxItem,
-  Popover as RACPopover,
   Select as RACSelect,
   SelectValue as RACSelectValue,
   Separator as RACSeparator,
@@ -38,7 +37,13 @@ const Root = forwardRef<HTMLDivElement, SelectProps<object> & { size?: SelectSiz
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function SelectLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-select__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-select__label', className)}
+      {...props}
+    />
+  );
 });
 
 const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigger(
@@ -56,9 +61,23 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
       {(renderProps) => (
         <>
           {typeof children === 'function' ? children(renderProps) : children}
-          <span className="rdk-select__caret" aria-hidden="true">
-            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <span
+            className='rdk-select__caret'
+            aria-hidden='true'
+          >
+            <svg
+              viewBox='0 0 12 12'
+              width='10'
+              height='10'
+              fill='none'
+              stroke='currentColor'
+              strokeWidth='1.5'
+            >
+              <path
+                d='M2.5 4.5 6 8l3.5-3.5'
+                strokeLinecap='round'
+                strokeLinejoin='round'
+              />
             </svg>
           </span>
         </>
@@ -71,7 +90,13 @@ const Value = forwardRef<HTMLSpanElement, { className?: string; children?: React
   { className, ...props },
   ref,
 ) {
-  return <RACSelectValue ref={ref} className={cx('rdk-select__value', className)} {...props} />;
+  return (
+    <RACSelectValue
+      ref={ref}
+      className={cx('rdk-select__value', className)}
+      {...props}
+    />
+  );
 });
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(function SelectPopover({ className, ...props }, ref) {
@@ -115,7 +140,13 @@ const SectionSeparator = forwardRef<HTMLDivElement, { className?: string }>(func
   { className, ...props },
   ref,
 ) {
-  return <RACSeparator ref={ref} className={cx('rdk-select__separator', className)} {...props} />;
+  return (
+    <RACSeparator
+      ref={ref}
+      className={cx('rdk-select__separator', className)}
+      {...props}
+    />
+  );
 });
 
 export const Select = { Root, Label, Trigger, Value, Popover, List, Item, Separator: SectionSeparator };

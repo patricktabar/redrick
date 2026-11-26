@@ -136,12 +136,24 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .rdk-text[data-tone='default'] { color: var(--rdk-color-fg-default); }
-  .rdk-text[data-tone='muted'] { color: var(--rdk-color-fg-muted); }
-  .rdk-text[data-tone='subtle'] { color: var(--rdk-color-fg-subtle); }
-  .rdk-text[data-tone='accent'] { color: var(--rdk-color-fg-accent); }
-  .rdk-text[data-tone='danger'] { color: var(--rdk-color-fg-danger); }
-  .rdk-text[data-tone='inverse'] { color: var(--rdk-color-fg-on-accent); }
+  .rdk-text[data-tone='default'] {
+    color: var(--rdk-color-fg-default);
+  }
+  .rdk-text[data-tone='muted'] {
+    color: var(--rdk-color-fg-muted);
+  }
+  .rdk-text[data-tone='subtle'] {
+    color: var(--rdk-color-fg-subtle);
+  }
+  .rdk-text[data-tone='accent'] {
+    color: var(--rdk-color-fg-accent);
+  }
+  .rdk-text[data-tone='danger'] {
+    color: var(--rdk-color-fg-danger);
+  }
+  .rdk-text[data-tone='inverse'] {
+    color: var(--rdk-color-fg-on-accent);
+  }
 
   .rdk-text {
     margin: 0;

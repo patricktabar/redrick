@@ -29,7 +29,18 @@ const TONE_ROLE: Record<BannerTone, 'accent' | 'success' | 'warning' | 'danger'>
  * document structure — use it for state the user must read before acting.
  */
 export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
-  { tone = 'info', emphasis = 'soft', title, action, dismissible = false, onDismiss, icon, className, children, ...props },
+  {
+    tone = 'info',
+    emphasis = 'soft',
+    title,
+    action,
+    dismissible = false,
+    onDismiss,
+    icon,
+    className,
+    children,
+    ...props
+  },
   ref,
 ) {
   const role = tone === 'warning' || tone === 'danger' ? 'alert' : 'status';
@@ -43,19 +54,36 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       {...props}
     >
       {icon ? (
-        <span className="rdk-banner__icon" aria-hidden="true">
+        <span
+          className='rdk-banner__icon'
+          aria-hidden='true'
+        >
           {icon}
         </span>
       ) : null}
-      <div className="rdk-banner__body">
-        {title ? <p className="rdk-banner__title">{title}</p> : null}
-        {children ? <div className="rdk-banner__content">{children}</div> : null}
+      <div className='rdk-banner__body'>
+        {title ? <p className='rdk-banner__title'>{title}</p> : null}
+        {children ? <div className='rdk-banner__content'>{children}</div> : null}
       </div>
-      {action ? <div className="rdk-banner__action">{action}</div> : null}
+      {action ? <div className='rdk-banner__action'>{action}</div> : null}
       {dismissible ? (
-        <RACButton className="rdk-banner__dismiss" aria-label="Dismiss" onPress={onDismiss}>
-          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
+        <RACButton
+          className='rdk-banner__dismiss'
+          aria-label='Dismiss'
+          onPress={onDismiss}
+        >
+          <svg
+            viewBox='0 0 16 16'
+            width='12'
+            height='12'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='1.5'
+          >
+            <path
+              d='M4 4l8 8M12 4l-8 8'
+              strokeLinecap='round'
+            />
           </svg>
         </RACButton>
       ) : null}

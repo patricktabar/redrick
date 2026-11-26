@@ -13,13 +13,13 @@ required — so consumers cannot forget it. Use `TextArea` for multi-line, `Sear
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `TextField.Root` | `TextField` | context: id, validity, required, disabled |
-| `TextField.Label` | `Label` | `htmlFor` wiring |
-| `TextField.Control` | `Input` | `id`, `aria-describedby`, `aria-invalid`, `aria-required` |
-| `TextField.Description` | `Text slot="description"` | joins `aria-describedby` |
-| `TextField.Error` | `FieldError` | replaces the description when invalid |
+| Part                    | RAC export                | Responsibility                                            |
+| ----------------------- | ------------------------- | --------------------------------------------------------- |
+| `TextField.Root`        | `TextField`               | context: id, validity, required, disabled                 |
+| `TextField.Label`       | `Label`                   | `htmlFor` wiring                                          |
+| `TextField.Control`     | `Input`                   | `id`, `aria-describedby`, `aria-invalid`, `aria-required` |
+| `TextField.Description` | `Text slot="description"` | joins `aria-describedby`                                  |
+| `TextField.Error`       | `FieldError`              | replaces the description when invalid                     |
 
 ## Usage
 
@@ -29,7 +29,7 @@ import '@patricktabar/redrick-react/text-field/styles.css';
 
 <TextField.Root>
   <TextField.Label>Email</TextField.Label>
-  <TextField.Control type="email" />
+  <TextField.Control type='email' />
   <TextField.Description>We never share it.</TextField.Description>
 </TextField.Root>;
 ```
@@ -47,7 +47,7 @@ A description is persistent help; an error replaces it while the field is invali
 
 ## Required
 
-`isRequired` sets the native `required` attribute *and* `aria-required`, so both native validation and AT agree.
+`isRequired` sets the native `required` attribute _and_ `aria-required`, so both native validation and AT agree.
 
 <Canvas of={Stories.Required} />
 
@@ -59,25 +59,25 @@ A description is persistent help; an error replaces it while the field is invali
 
 ## States
 
-| State | Attribute | Result |
-| --- | --- | --- |
-| hover | `data-hovered` | border → `border-strong` |
-| focus-visible | `data-focus-visible` | 2px ring, 1px offset |
-| invalid | `data-invalid` | danger border, error text |
-| disabled | `data-disabled` | 50% opacity, not focusable |
+| State         | Attribute            | Result                     |
+| ------------- | -------------------- | -------------------------- |
+| hover         | `data-hovered`       | border → `border-strong`   |
+| focus-visible | `data-focus-visible` | 2px ring, 1px offset       |
+| invalid       | `data-invalid`       | danger border, error text  |
+| disabled      | `data-disabled`      | 50% opacity, not focusable |
 
 <Canvas of={Stories.Disabled} />
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-field-border` | `--rdk-color-border-default` |
-| `--rdk-field-radius` | `--rdk-radius-control` |
-| `--rdk-field-height` | `32px × --rdk-scale-space` |
-| `--rdk-field-padding-x` | `--rdk-space-200` |
-| `--rdk-field-control-bg` | `--rdk-color-bg-surface` |
-| `--rdk-field-gap` | `--rdk-space-field-gap` |
+| Variable                 | Default                      |
+| ------------------------ | ---------------------------- |
+| `--rdk-field-border`     | `--rdk-color-border-default` |
+| `--rdk-field-radius`     | `--rdk-radius-control`       |
+| `--rdk-field-height`     | `32px × --rdk-scale-space`   |
+| `--rdk-field-padding-x`  | `--rdk-space-200`            |
+| `--rdk-field-control-bg` | `--rdk-color-bg-surface`     |
+| `--rdk-field-gap`        | `--rdk-space-field-gap`      |
 
 ## Accessibility
 
@@ -92,8 +92,14 @@ A description is persistent help; an error replaces it while the field is invali
 
 ```tsx
 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-  <TextField.Root><TextField.Label>First name</TextField.Label><TextField.Control /></TextField.Root>
-  <TextField.Root><TextField.Label>Last name</TextField.Label><TextField.Control /></TextField.Root>
+  <TextField.Root>
+    <TextField.Label>First name</TextField.Label>
+    <TextField.Control />
+  </TextField.Root>
+  <TextField.Root>
+    <TextField.Label>Last name</TextField.Label>
+    <TextField.Control />
+  </TextField.Root>
 </div>
 ```
 
@@ -102,7 +108,7 @@ A description is persistent help; an error replaces it while the field is invali
 ```tsx
 <TextField.Root>
   <TextField.Label>Invoice ID</TextField.Label>
-  <TextField.Control placeholder="INV-1042" />
+  <TextField.Control placeholder='INV-1042' />
   <TextField.Description>Case sensitive.</TextField.Description>
 </TextField.Root>
 ```
@@ -110,21 +116,24 @@ A description is persistent help; an error replaces it while the field is invali
 **Validation summary in a form**
 
 ```tsx
-<TextField.Root isInvalid isRequired>
+<TextField.Root
+  isInvalid
+  isRequired
+>
   <TextField.Label>Email</TextField.Label>
-  <TextField.Control type="email" />
+  <TextField.Control type='email' />
   <TextField.Error>We need a valid address to send receipts.</TextField.Error>
 </TextField.Root>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Always render a `Label` | Use a placeholder as the label |
-| Use `Description` for help | Put the hint inside the placeholder |
+| Do                               | Don't                                   |
+| -------------------------------- | --------------------------------------- |
+| Always render a `Label`          | Use a placeholder as the label          |
+| Use `Description` for help       | Put the hint inside the placeholder     |
 | Show errors after blur or submit | Shout `isInvalid` before the user types |
-| One control per field | Stuff two inputs into one Root |
+| One control per field            | Stuff two inputs into one Root          |
 
 ## Related
 

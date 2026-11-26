@@ -10,13 +10,16 @@ const renderCombo = (onSelectionChange?: (k: unknown) => void) =>
     <ComboBox.Root onSelectionChange={onSelectionChange}>
       <ComboBox.Label>City</ComboBox.Label>
       <ComboBox.Group>
-        <ComboBox.Input placeholder="Start typing" />
+        <ComboBox.Input placeholder='Start typing' />
         <ComboBox.Toggle />
       </ComboBox.Group>
       <ComboBox.Popover>
         <ComboBox.List>
           {items.map((city) => (
-            <ComboBox.Item key={city} id={city}>
+            <ComboBox.Item
+              key={city}
+              id={city}
+            >
               {city}
             </ComboBox.Item>
           ))}

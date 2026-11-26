@@ -20,7 +20,13 @@ const Root = forwardRef<HTMLFormElement, FormProps>(function FormRoot(
 /** Footer for submit/reset actions; keeps the gap and alignment out of every consumer. */
 const Actions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { children?: ReactNode }>(
   function FormActions({ className, ...props }, ref) {
-    return <div ref={ref} className={cx('rdk-form__actions', className)} {...props} />;
+    return (
+      <div
+        ref={ref}
+        className={cx('rdk-form__actions', className)}
+        {...props}
+      />
+    );
   },
 );
 
@@ -32,7 +38,14 @@ const Error = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
   { className, ...props },
   ref,
 ) {
-  return <div ref={ref} role="alert" className={cx('rdk-form__error', className)} {...props} />;
+  return (
+    <div
+      ref={ref}
+      role='alert'
+      className={cx('rdk-form__error', className)}
+      {...props}
+    />
+  );
 });
 
 export const Form = { Root, Actions, Error };

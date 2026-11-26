@@ -18,10 +18,7 @@ import './dialog.css';
 
 const Trigger = RACDialogTrigger;
 
-const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps>(function DialogOverlay(
-  { className, ...props },
-  ref,
-) {
+const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps>(function DialogOverlay({ className, ...props }, ref) {
   return (
     <RACModal
       ref={ref}
@@ -35,16 +32,34 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps>(function DialogOve
 
 const Panel = forwardRef<HTMLDivElement, DialogProps>(function DialogPanel({ className, ...props }, ref) {
   return (
-    <RACDialog ref={ref} className={cx('rdk-dialog__panel', className)} {...props} />
+    <RACDialog
+      ref={ref}
+      className={cx('rdk-dialog__panel', className)}
+      {...props}
+    />
   );
 });
 
 const Title = forwardRef<HTMLHeadingElement, HeadingProps>(function DialogTitle({ className, ...props }, ref) {
-  return <RACHeading ref={ref} slot="title" className={cx('rdk-dialog__title', className)} {...props} />;
+  return (
+    <RACHeading
+      ref={ref}
+      slot='title'
+      className={cx('rdk-dialog__title', className)}
+      {...props}
+    />
+  );
 });
 
 const Description = forwardRef<HTMLElement, TextProps>(function DialogDescription({ className, ...props }, ref) {
-  return <RACText ref={ref} slot="description" className={cx('rdk-dialog__description', className)} {...props} />;
+  return (
+    <RACText
+      ref={ref}
+      slot='description'
+      className={cx('rdk-dialog__description', className)}
+      {...props}
+    />
+  );
 });
 
 const Close = forwardRef<HTMLButtonElement, ButtonProps>(function DialogClose({ className, ...props }, ref) {
@@ -64,7 +79,13 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   { className, ...props },
   ref,
 ) {
-  return <div ref={ref} className={cx('rdk-dialog__footer', className)} {...props} />;
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-dialog__footer', className)}
+      {...props}
+    />
+  );
 });
 
 export const Dialog = { Trigger, Overlay, Panel, Title, Description, Close, Footer };

@@ -30,8 +30,6 @@ describe('auditTheme', () => {
   });
 
   it('throws on a missing token', () => {
-    expect(() => auditTheme((path) => (path === 'color.bg.canvas' ? undefined : '#000'))).toThrow(
-      /missing token/,
-    );
+    expect(() => auditTheme((path) => (path === 'color.bg.canvas' ? undefined : '#000'))).toThrow(/missing token/);
   });
 });

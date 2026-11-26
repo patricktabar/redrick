@@ -9,7 +9,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: () => (
     <Tooltip.Trigger>
-      <Button emphasis="outline">Copy link</Button>
+      <Button emphasis='outline'>Copy link</Button>
       <Tooltip.Root>Copies the share link to the clipboard</Tooltip.Root>
     </Tooltip.Trigger>
   ),
@@ -18,10 +18,16 @@ export const Playground: Story = {
 export const WithArrow: Story = {
   render: () => (
     <Tooltip.Trigger>
-      <Button emphasis="outline">Cut</Button>
+      <Button emphasis='outline'>Cut</Button>
       <Tooltip.Root>
         <Tooltip.Arrow>
-          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M0 0 L4 4 L8 0 Z" /></svg>
+          <svg
+            width='8'
+            height='8'
+            viewBox='0 0 8 8'
+          >
+            <path d='M0 0 L4 4 L8 0 Z' />
+          </svg>
         </Tooltip.Arrow>
         Removes the selection
       </Tooltip.Root>
@@ -34,7 +40,7 @@ export const Placements: Story = {
     <div style={{ display: 'flex', gap: 12 }}>
       {(['top', 'bottom', 'left', 'right'] as const).map((placement) => (
         <Tooltip.Trigger key={placement}>
-          <Button emphasis="ghost">{placement}</Button>
+          <Button emphasis='ghost'>{placement}</Button>
           <Tooltip.Root placement={placement}>Shown on {placement}</Tooltip.Root>
         </Tooltip.Trigger>
       ))}

@@ -21,19 +21,52 @@ export const Selected: Story = { args: { defaultSelected: true } };
 
 export const Group: Story = {
   render: (args) => (
-    <ToggleButtonGroup selectionMode="single" aria-label="Text alignment" defaultSelectedKeys={['left']}>
-      <ToggleButton {...args} id="left">Left</ToggleButton>
-      <ToggleButton {...args} id="center">Center</ToggleButton>
-      <ToggleButton {...args} id="right">Right</ToggleButton>
+    <ToggleButtonGroup
+      selectionMode='single'
+      aria-label='Text alignment'
+      defaultSelectedKeys={['left']}
+    >
+      <ToggleButton
+        {...args}
+        id='left'
+      >
+        Left
+      </ToggleButton>
+      <ToggleButton
+        {...args}
+        id='center'
+      >
+        Center
+      </ToggleButton>
+      <ToggleButton
+        {...args}
+        id='right'
+      >
+        Right
+      </ToggleButton>
     </ToggleButtonGroup>
   ),
 };
 
 export const Multi: Story = {
   render: (args) => (
-    <ToggleButtonGroup selectionMode="multiple" aria-label="Formatting">
-      <ToggleButton {...args} id="b" defaultSelected>Bold</ToggleButton>
-      <ToggleButton {...args} id="i">Italic</ToggleButton>
+    <ToggleButtonGroup
+      selectionMode='multiple'
+      aria-label='Formatting'
+    >
+      <ToggleButton
+        {...args}
+        id='b'
+        defaultSelected
+      >
+        Bold
+      </ToggleButton>
+      <ToggleButton
+        {...args}
+        id='i'
+      >
+        Italic
+      </ToggleButton>
     </ToggleButtonGroup>
   ),
 };

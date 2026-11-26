@@ -3,6 +3,9 @@ packages:
   - 'apps/*'
 
 # pnpm 10+ blocks postinstall scripts by default; esbuild needs its binary link.
+allowBuilds:
+  esbuild: true
+
 minimumReleaseAgeExclude:
   - '@types/node@26.6.10'
   - '@vitest/mocker@5.1.2'

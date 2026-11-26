@@ -25,7 +25,13 @@ export const Emphases: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       {EMPHASES.map((emphasis) => (
-        <Link {...args} key={emphasis} emphasis={emphasis}>{emphasis}</Link>
+        <Link
+          {...args}
+          key={emphasis}
+          emphasis={emphasis}
+        >
+          {emphasis}
+        </Link>
       ))}
     </div>
   ),
@@ -33,7 +39,10 @@ export const Emphases: Story = {
 
 export const InlineInProse: Story = {
   render: (args) => (
-    <Text as="p" size="body-lg">
+    <Text
+      as='p'
+      size='body-lg'
+    >
       Tokens are documented in <Link {...args}>Foundations/Tokens</Link>, and the coverage gate lives in{' '}
       <Link {...args}>tools/coverage.ts</Link>.
     </Text>
@@ -53,9 +62,27 @@ export const External: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      <Link {...args} size="sm" emphasis="solid">Small</Link>
-      <Link {...args} size="md" emphasis="solid">Medium</Link>
-      <Link {...args} size="lg" emphasis="solid">Large</Link>
+      <Link
+        {...args}
+        size='sm'
+        emphasis='solid'
+      >
+        Small
+      </Link>
+      <Link
+        {...args}
+        size='md'
+        emphasis='solid'
+      >
+        Medium
+      </Link>
+      <Link
+        {...args}
+        size='lg'
+        emphasis='solid'
+      >
+        Large
+      </Link>
     </div>
   ),
 };

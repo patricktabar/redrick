@@ -26,7 +26,14 @@ describe('Button', () => {
 
   it('does not fire when disabled', async () => {
     const onPress = vi.fn();
-    render(<Button isDisabled onPress={onPress}>Stop</Button>);
+    render(
+      <Button
+        isDisabled
+        onPress={onPress}
+      >
+        Stop
+      </Button>,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
     expect(onPress).not.toHaveBeenCalled();
   });
@@ -37,17 +44,24 @@ describe('Button', () => {
   });
 
   it('accepts variant as an alias of emphasis', () => {
-    render(<Button variant="outline">Alias</Button>);
+    render(<Button variant='outline'>Alias</Button>);
     expect(screen.getByRole('button', { name: 'Alias' })).toHaveAttribute('data-emphasis', 'outline');
   });
 
   it('keeps the consumer className last', () => {
-    render(<Button className="mine">x</Button>);
+    render(<Button className='mine'>x</Button>);
     expect(screen.getByRole('button', { name: 'x' }).className).toMatch(/mine$/);
   });
 
   it('publishes tone and size as attributes', () => {
-    render(<Button tone="danger" size="sm">Del</Button>);
+    render(
+      <Button
+        tone='danger'
+        size='sm'
+      >
+        Del
+      </Button>,
+    );
     const el = screen.getByRole('button', { name: 'Del' });
     expect(el).toHaveAttribute('data-tone', 'danger');
     expect(el).toHaveAttribute('data-size', 'sm');

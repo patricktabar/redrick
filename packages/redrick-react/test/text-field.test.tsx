@@ -8,7 +8,7 @@ describe('TextField', () => {
     render(
       <TextField.Root>
         <TextField.Label>Email</TextField.Label>
-        <TextField.Control type="email" />
+        <TextField.Control type='email' />
       </TextField.Root>,
     );
     expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email');
@@ -54,7 +54,10 @@ describe('TextField', () => {
   it('can be controlled', async () => {
     const onChange = vi.fn();
     render(
-      <TextField.Root value="Rio" onChange={onChange}>
+      <TextField.Root
+        value='Rio'
+        onChange={onChange}
+      >
         <TextField.Label>City</TextField.Label>
         <TextField.Control />
       </TextField.Root>,
@@ -68,7 +71,7 @@ describe('TextField', () => {
     render(
       <TextField.Root>
         <TextField.Label>X</TextField.Label>
-        <TextField.Control className="mine" />
+        <TextField.Control className='mine' />
       </TextField.Root>,
     );
     expect(screen.getByLabelText('X').className).toMatch(/mine$/);

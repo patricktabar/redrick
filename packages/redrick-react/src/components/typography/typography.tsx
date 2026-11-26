@@ -4,11 +4,21 @@ import { cx } from '../../lib/cx.ts';
 import './typography.css';
 
 export type TextRole =
-  | 'display-lg' | 'display-md' | 'display-sm'
-  | 'headline-lg' | 'headline-md' | 'headline-sm'
-  | 'title-lg' | 'title-md' | 'title-sm'
-  | 'body-lg' | 'body-md' | 'body-sm'
-  | 'label-lg' | 'label-md' | 'label-sm'
+  | 'display-lg'
+  | 'display-md'
+  | 'display-sm'
+  | 'headline-lg'
+  | 'headline-md'
+  | 'headline-sm'
+  | 'title-lg'
+  | 'title-md'
+  | 'title-sm'
+  | 'body-lg'
+  | 'body-md'
+  | 'body-sm'
+  | 'label-lg'
+  | 'label-md'
+  | 'label-sm'
   | 'code';
 
 export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'danger' | 'inverse';

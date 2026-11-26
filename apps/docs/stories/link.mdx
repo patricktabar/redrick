@@ -14,10 +14,10 @@ Use `Button` when the result happens on this page; use `Link` when the browser c
 
 ## Anatomy
 
-| Part | Element | Notes |
-| --- | --- | --- |
-| root | `<a>` | `data-emphasis`, `data-tone`, `data-size`, RAC state attributes |
-| `__icon` | `<span aria-hidden>` | `startIcon` / `endIcon` |
+| Part     | Element              | Notes                                                           |
+| -------- | -------------------- | --------------------------------------------------------------- |
+| root     | `<a>`                | `data-emphasis`, `data-tone`, `data-size`, RAC state attributes |
+| `__icon` | `<span aria-hidden>` | `startIcon` / `endIcon`                                         |
 
 ## Usage
 
@@ -25,7 +25,7 @@ Use `Button` when the result happens on this page; use `Link` when the browser c
 import { Link } from '@patricktabar/redrick-react/link';
 import '@patricktabar/redrick-react/link/styles.css';
 
-<Link href="/billing">Billing</Link>;
+<Link href='/billing'>Billing</Link>;
 ```
 
 <Canvas of={Stories.Playground} />
@@ -56,24 +56,24 @@ new tab the user did not expect is a trap.
 
 ## States
 
-| State | Attribute | Result |
-| --- | --- | --- |
-| hover | `data-hovered` | underline (inline) or `bg-hover` (boxed) |
-| focus-visible | `data-focus-visible` | 2px ring, 2px offset |
-| disabled | `data-disabled` | 50% opacity, press prevented |
-| current page | `aria-current="page"` | add `data-emphasis="surface"` for a nav item |
+| State         | Attribute             | Result                                       |
+| ------------- | --------------------- | -------------------------------------------- |
+| hover         | `data-hovered`        | underline (inline) or `bg-hover` (boxed)     |
+| focus-visible | `data-focus-visible`  | 2px ring, 2px offset                         |
+| disabled      | `data-disabled`       | 50% opacity, press prevented                 |
+| current page  | `aria-current="page"` | add `data-emphasis="surface"` for a nav item |
 
 <Canvas of={Stories.Disabled} />
 
 ## Tokens
 
-| Variable | Default | Notes |
-| --- | --- | --- |
-| `--rdk-link-fg` | `--rdk-t-text` | tone text step |
-| `--rdk-link-bg` / `--rdk-link-bg-hover` | transparent | boxed emphases fill it |
-| `--rdk-link-border` | transparent | outline emphasis |
-| `--rdk-link-decoration` | `underline` / `none` (inline) | — |
-| `--rdk-link-decoration-offset` | `0.15em` | keeps the rule off descenders |
+| Variable                                | Default                       | Notes                         |
+| --------------------------------------- | ----------------------------- | ----------------------------- |
+| `--rdk-link-fg`                         | `--rdk-t-text`                | tone text step                |
+| `--rdk-link-bg` / `--rdk-link-bg-hover` | transparent                   | boxed emphases fill it        |
+| `--rdk-link-border`                     | transparent                   | outline emphasis              |
+| `--rdk-link-decoration`                 | `underline` / `none` (inline) | —                             |
+| `--rdk-link-decoration-offset`          | `0.15em`                      | keeps the rule off descenders |
 
 ## Accessibility
 
@@ -95,24 +95,35 @@ new tab the user did not expect is a trap.
 **Action-shaped link in a toolbar**
 
 ```tsx
-<Link href="/invoices/new" emphasis="solid" startIcon={<PlusIcon />}>New invoice</Link>
+<Link
+  href='/invoices/new'
+  emphasis='solid'
+  startIcon={<PlusIcon />}
+>
+  New invoice
+</Link>
 ```
 
 **Inline reference with an external marker**
 
 ```tsx
-<Link href="https://example.com" target="_blank" rel="noreferrer noopener" endIcon={<span aria-hidden>↗</span>}>
+<Link
+  href='https://example.com'
+  target='_blank'
+  rel='noreferrer noopener'
+  endIcon={<span aria-hidden>↗</span>}
+>
   Design tokens (opens in a new tab)
 </Link>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Use `Link` for navigation | Put `href` on `Button` |
-| Keep inline links underlined on hover | Remove the focus ring |
-| Announce external targets in the label | Open a new tab silently |
+| Do                                     | Don't                       |
+| -------------------------------------- | --------------------------- |
+| Use `Link` for navigation              | Put `href` on `Button`      |
+| Keep inline links underlined on hover  | Remove the focus ring       |
+| Announce external targets in the label | Open a new tab silently     |
 | Use `aria-current` for the active page | Colour the active item only |
 
 ## Related

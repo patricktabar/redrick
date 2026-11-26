@@ -13,7 +13,16 @@ export async function loadTokens(): Promise<TokenRecord[]> {
 }
 
 const SEMANTIC_HEADS = new Set([
-  'bg', 'fg', 'border', 'accent', 'focus', 'tone', 'shadow', 'duration', 'easing', 'blur',
+  'bg',
+  'fg',
+  'border',
+  'accent',
+  'focus',
+  'tone',
+  'shadow',
+  'duration',
+  'easing',
+  'blur',
 ]);
 
 /** True for semantic/tone paths, false for raw ramp steps and the scale family. */

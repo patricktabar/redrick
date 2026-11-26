@@ -11,11 +11,11 @@ A short label that appears on hover or focus for controls whose meaning is carri
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
+| Part              | RAC export       | Responsibility                                               |
+| ----------------- | ---------------- | ------------------------------------------------------------ |
 | `Tooltip.Trigger` | `TooltipTrigger` | hover/focus state; **its child must be a React Aria Button** |
-| `Tooltip.Root` | `Tooltip` | the floating bubble, portalled to `document.body` |
-| `Tooltip.Arrow` | `OverlayArrow` | optional caret aligned with the trigger edge |
+| `Tooltip.Root`    | `Tooltip`        | the floating bubble, portalled to `document.body`            |
+| `Tooltip.Arrow`   | `OverlayArrow`   | optional caret aligned with the trigger edge                 |
 
 ## Usage
 
@@ -25,7 +25,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import '@patricktabar/redrick-react/tooltip/styles.css';
 
 <Tooltip.Trigger delay={400}>
-  <Button aria-label="Copy link">⧉</Button>
+  <Button aria-label='Copy link'>⧉</Button>
   <Tooltip.Root>Copies the share link</Tooltip.Root>
 </Tooltip.Trigger>;
 ```
@@ -44,11 +44,11 @@ The arrow reads its rotation from the placement RAC computes.
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-tooltip-bg` | --rdk-color-bg-inverse |
-| `--rdk-tooltip-fg` | --rdk-color-fg-inverse |
-| `--rdk-z-index-tooltip` | above popovers |
+| Variable                | Default                |
+| ----------------------- | ---------------------- |
+| `--rdk-tooltip-bg`      | --rdk-color-bg-inverse |
+| `--rdk-tooltip-fg`      | --rdk-color-fg-inverse |
+| `--rdk-z-index-tooltip` | above popovers         |
 
 ## Accessibility
 
@@ -62,7 +62,9 @@ The arrow reads its rotation from the placement RAC computes.
 
 ```tsx
 <Tooltip.Trigger delay={400}>
-  <Button aria-label="Bold"><BoldIcon /></Button>
+  <Button aria-label='Bold'>
+    <BoldIcon />
+  </Button>
   <Tooltip.Root>Bold</Tooltip.Root>
 </Tooltip.Trigger>
 ```
@@ -87,11 +89,11 @@ The arrow reads its rotation from the placement RAC computes.
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Keep it to a phrase | Put paragraphs or forms in a tooltip |
-| Pair it with an accessible name | Use the tooltip as the only label |
-| Use it for icon-only controls | Tooltip on a button that already says the same words |
+| Do                              | Don't                                                |
+| ------------------------------- | ---------------------------------------------------- |
+| Keep it to a phrase             | Put paragraphs or forms in a tooltip                 |
+| Pair it with an accessible name | Use the tooltip as the only label                    |
+| Use it for icon-only controls   | Tooltip on a button that already says the same words |
 
 ## Related
 

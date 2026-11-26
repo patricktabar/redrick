@@ -8,7 +8,11 @@ import { Slider } from '../src/components/slider/slider.tsx';
  */
 const renderSlider = (props: { defaultValue?: number; isDisabled?: boolean } = {}) =>
   render(
-    <Slider.Root aria-label="Volume" defaultValue={40} {...props}>
+    <Slider.Root
+      aria-label='Volume'
+      defaultValue={40}
+      {...props}
+    >
       <Slider.Label>Volume</Slider.Label>
       <Slider.Output />
       <Slider.Track>

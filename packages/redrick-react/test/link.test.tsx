@@ -6,7 +6,7 @@ import { expectConformant } from './conformance.tsx';
 
 describe('Link', () => {
   it('meets the shared contract and renders an anchor', () => {
-    expectConformant(<Link href="/docs">Docs</Link>, {
+    expectConformant(<Link href='/docs'>Docs</Link>, {
       role: 'link',
       name: 'Docs',
       extra: (el) => {
@@ -18,7 +18,7 @@ describe('Link', () => {
   });
 
   it('defaults to inline emphasis with the accent tone', () => {
-    render(<Link href="/x">x</Link>);
+    render(<Link href='/x'>x</Link>);
     const el = screen.getByRole('link', { name: 'x' });
     expect(el.className).toContain('rdk-link--inline');
     expect(el).toHaveAttribute('data-tone', 'accent');
@@ -26,7 +26,11 @@ describe('Link', () => {
 
   it('supports button-like emphasis for standalone links', () => {
     render(
-      <Link href="/x" emphasis="outline" tone="neutral">
+      <Link
+        href='/x'
+        emphasis='outline'
+        tone='neutral'
+      >
         Standalone
       </Link>,
     );
@@ -38,7 +42,10 @@ describe('Link', () => {
   it('fires onPress on click', async () => {
     const onPress = vi.fn();
     render(
-      <Link href="/x" onPress={onPress}>
+      <Link
+        href='/x'
+        onPress={onPress}
+      >
         Go
       </Link>,
     );
@@ -49,7 +56,11 @@ describe('Link', () => {
   it('does not fire when disabled', async () => {
     const onPress = vi.fn();
     render(
-      <Link href="/x" isDisabled onPress={onPress}>
+      <Link
+        href='/x'
+        isDisabled
+        onPress={onPress}
+      >
         Nope
       </Link>,
     );
@@ -59,7 +70,11 @@ describe('Link', () => {
 
   it('forwards target and rel for external links', () => {
     render(
-      <Link href="https://example.com" target="_blank" rel="noreferrer noopener">
+      <Link
+        href='https://example.com'
+        target='_blank'
+        rel='noreferrer noopener'
+      >
         External
       </Link>,
     );
@@ -69,7 +84,14 @@ describe('Link', () => {
   });
 
   it('keeps the consumer className last', () => {
-    render(<Link href="/x" className="mine">x</Link>);
+    render(
+      <Link
+        href='/x'
+        className='mine'
+      >
+        x
+      </Link>,
+    );
     expect(screen.getByRole('link', { name: 'x' }).className).toMatch(/mine$/);
   });
 });

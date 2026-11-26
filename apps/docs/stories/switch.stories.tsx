@@ -16,8 +16,18 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 12 }}>
-      <Switch {...args} size="sm">Small</Switch>
-      <Switch {...args} size="md">Medium</Switch>
+      <Switch
+        {...args}
+        size='sm'
+      >
+        Small
+      </Switch>
+      <Switch
+        {...args}
+        size='md'
+      >
+        Medium
+      </Switch>
     </div>
   ),
 };
@@ -30,7 +40,10 @@ export const InSettingsRow: Story = {
   render: (args) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: 420 }}>
       <span>Two-factor authentication</span>
-      <Switch {...args} aria-label="Two-factor authentication" />
+      <Switch
+        {...args}
+        aria-label='Two-factor authentication'
+      />
     </div>
   ),
 };

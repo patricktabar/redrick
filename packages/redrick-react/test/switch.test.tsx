@@ -24,13 +24,20 @@ describe('Switch', () => {
 
   it('respects isDisabled', async () => {
     const onChange = vi.fn();
-    render(<Switch isDisabled onChange={onChange}>Off</Switch>);
+    render(
+      <Switch
+        isDisabled
+        onChange={onChange}
+      >
+        Off
+      </Switch>,
+    );
     await userEvent.click(screen.getByRole('switch', { name: 'Off' }));
     expect(onChange).not.toHaveBeenCalled();
   });
 
   it('publishes size on the label wrapper', () => {
-    render(<Switch size="sm">Small</Switch>);
+    render(<Switch size='sm'>Small</Switch>);
     expect(screen.getByRole('switch', { name: 'Small' }).closest('label')).toHaveAttribute('data-size', 'sm');
   });
 });

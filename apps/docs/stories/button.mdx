@@ -14,10 +14,10 @@ correct semantics and modifier-key behaviour. Use a Button when the result happe
 
 A single element — `Button` wraps RAC's `Button`. Everything inside is your content:
 
-| Part | Element | Notes |
-| --- | --- | --- |
-| root | `<button>` | carries `data-emphasis`, `data-tone`, `data-size` and RAC's state attributes |
-| `__icon` | `<span aria-hidden>` | only when `startIcon` / `endIcon` is passed |
+| Part     | Element              | Notes                                                                        |
+| -------- | -------------------- | ---------------------------------------------------------------------------- |
+| root     | `<button>`           | carries `data-emphasis`, `data-tone`, `data-size` and RAC's state attributes |
+| `__icon` | `<span aria-hidden>` | only when `startIcon` / `endIcon` is passed                                  |
 
 ## Usage
 
@@ -52,28 +52,28 @@ Font roles follow: `label` → `control` → `body`.
 
 ## States
 
-| State | Attribute | Result |
-| --- | --- | --- |
-| hover | `data-hovered` | `bg-hover` (one step on the same scale) |
-| pressed | `data-pressed` | 1px translate, still same colour |
-| focus-visible | `data-focus-visible` | 2px ring, `--rdk-color-focus-ring`, 2px offset |
-| disabled | `data-disabled` | 50% opacity, no pointer events |
-| pending | `data-pending` | RAC's pending state; keep the label, replace the icon with a spinner |
+| State         | Attribute            | Result                                                               |
+| ------------- | -------------------- | -------------------------------------------------------------------- |
+| hover         | `data-hovered`       | `bg-hover` (one step on the same scale)                              |
+| pressed       | `data-pressed`       | 1px translate, still same colour                                     |
+| focus-visible | `data-focus-visible` | 2px ring, `--rdk-color-focus-ring`, 2px offset                       |
+| disabled      | `data-disabled`      | 50% opacity, no pointer events                                       |
+| pending       | `data-pending`       | RAC's pending state; keep the label, replace the icon with a spinner |
 
 <Canvas of={Stories.States} />
 
 ## Tokens
 
-| Variable | Default | Maps to |
-| --- | --- | --- |
-| `--rdk-button-bg` | `--rdk-t-fill` | tone solid (step 9) |
-| `--rdk-button-bg-hover` | `--rdk-t-fill-hover` | tone step 10 |
-| `--rdk-button-fg` | `--rdk-t-on-fill` | contrast-checked on step 9 |
-| `--rdk-button-border` | `transparent` | tone border (step 7) for outline |
-| `--rdk-button-radius` | `--rdk-radius-control` | theme `radiusScale` |
-| `--rdk-button-height` | `32px × --rdk-scale-space` | density |
-| `--rdk-button-padding-x` | `--rdk-space-control-x` | — |
-| `--rdk-button-font-size` | `--rdk-font-size-control` | type role |
+| Variable                 | Default                    | Maps to                          |
+| ------------------------ | -------------------------- | -------------------------------- |
+| `--rdk-button-bg`        | `--rdk-t-fill`             | tone solid (step 9)              |
+| `--rdk-button-bg-hover`  | `--rdk-t-fill-hover`       | tone step 10                     |
+| `--rdk-button-fg`        | `--rdk-t-on-fill`          | contrast-checked on step 9       |
+| `--rdk-button-border`    | `transparent`              | tone border (step 7) for outline |
+| `--rdk-button-radius`    | `--rdk-radius-control`     | theme `radiusScale`              |
+| `--rdk-button-height`    | `32px × --rdk-scale-space` | density                          |
+| `--rdk-button-padding-x` | `--rdk-space-control-x`    | —                                |
+| `--rdk-button-font-size` | `--rdk-font-size-control`  | type role                        |
 
 ## Accessibility
 
@@ -91,9 +91,13 @@ Font roles follow: `label` → `control` → `body`.
 <Canvas of={Stories.InContext} />
 
 ```tsx
-<div role="group" aria-label="Form footer" style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-  <Button emphasis="ghost">Cancel</Button>
-  <Button emphasis="outline">Save draft</Button>
+<div
+  role='group'
+  aria-label='Form footer'
+  style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}
+>
+  <Button emphasis='ghost'>Cancel</Button>
+  <Button emphasis='outline'>Save draft</Button>
   <Button>Publish</Button>
 </div>
 ```
@@ -114,13 +118,13 @@ Font roles follow: `label` → `control` → `body`.
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| One `solid` accent action per view | Two competing primary buttons |
-| Use `outline` for the secondary action next to it | Use `ghost` on top of an image |
-| Keep the label in pending state | Replace the label with a spinner (layout jump) |
-| Use `tone="danger"` for destructive actions | Use a red solid for "Continue" |
-| Reach for `Link` when the result is a navigation | Put `href` on `Button` |
+| Do                                                | Don't                                          |
+| ------------------------------------------------- | ---------------------------------------------- |
+| One `solid` accent action per view                | Two competing primary buttons                  |
+| Use `outline` for the secondary action next to it | Use `ghost` on top of an image                 |
+| Keep the label in pending state                   | Replace the label with a spinner (layout jump) |
+| Use `tone="danger"` for destructive actions       | Use a red solid for "Continue"                 |
+| Reach for `Link` when the result is a navigation  | Put `href` on `Button`                         |
 
 ## Related
 

@@ -24,10 +24,30 @@ export const WithTitle: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 10, maxWidth: 520 }}>
-      <Banner {...args} tone="info">Scheduled maintenance on Sunday 02:00 UTC.</Banner>
-      <Banner {...args} tone="success">Your export is ready to download.</Banner>
-      <Banner {...args} tone="warning">You are using 90% of your storage.</Banner>
-      <Banner {...args} tone="danger">Payment failed — update your card.</Banner>
+      <Banner
+        {...args}
+        tone='info'
+      >
+        Scheduled maintenance on Sunday 02:00 UTC.
+      </Banner>
+      <Banner
+        {...args}
+        tone='success'
+      >
+        Your export is ready to download.
+      </Banner>
+      <Banner
+        {...args}
+        tone='warning'
+      >
+        You are using 90% of your storage.
+      </Banner>
+      <Banner
+        {...args}
+        tone='danger'
+      >
+        Payment failed — update your card.
+      </Banner>
     </div>
   ),
 };

@@ -31,7 +31,13 @@ const Root = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberFieldRo
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-field__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-field__label', className)}
+      {...props}
+    />
+  );
 });
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({ className, ...props }, ref) {
@@ -58,10 +64,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
   );
 });
 
-const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper(
-  { className, ...props },
-  ref,
-) {
+const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper({ className, ...props }, ref) {
   return (
     <RACButton
       ref={ref}
@@ -73,11 +76,15 @@ const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldS
   );
 });
 
-const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescription(
-  { className, ...props },
-  ref,
-) {
-  return <RACText ref={ref} slot="description" className={cx('rdk-field__hint', className)} {...props} />;
+const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescription({ className, ...props }, ref) {
+  return (
+    <RACText
+      ref={ref}
+      slot='description'
+      className={cx('rdk-field__hint', className)}
+      {...props}
+    />
+  );
 });
 
 const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldError({ className, ...props }, ref) {

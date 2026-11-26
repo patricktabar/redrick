@@ -28,18 +28,25 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextAreaRoot({ 
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-field__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-field__label', className)}
+      {...props}
+    />
+  );
 });
 
-const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl(
-  { className, ...props },
-  ref,
-) {
+const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl({ className, ...props }, ref) {
   return (
     <RACTextArea
       ref={ref}
       className={(renderProps) =>
-        cx('rdk-field__control', 'rdk-field__control--multiline', typeof className === 'function' ? className(renderProps) : className)
+        cx(
+          'rdk-field__control',
+          'rdk-field__control--multiline',
+          typeof className === 'function' ? className(renderProps) : className,
+        )
       }
       {...props}
     />
@@ -47,7 +54,14 @@ const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea
 });
 
 const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescription({ className, ...props }, ref) {
-  return <RACText ref={ref} slot="description" className={cx('rdk-field__hint', className)} {...props} />;
+  return (
+    <RACText
+      ref={ref}
+      slot='description'
+      className={cx('rdk-field__hint', className)}
+      {...props}
+    />
+  );
 });
 
 const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError({ className, ...props }, ref) {

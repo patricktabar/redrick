@@ -11,12 +11,12 @@ Filters a visible collection. It differs from TextField in three ways: the acces
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `SearchField` | `SearchField` | root; provides `state` and `isEmpty` to the render props |
-| `__icon` | `—` | magnifier, `aria-hidden` |
-| `__input` | `Input` | `role=searchbox` |
-| `__clear` | `Button` | real button, labelled "Clear search", calls `state.setValue('')` |
+| Part          | RAC export    | Responsibility                                                   |
+| ------------- | ------------- | ---------------------------------------------------------------- |
+| `SearchField` | `SearchField` | root; provides `state` and `isEmpty` to the render props         |
+| `__icon`      | `—`           | magnifier, `aria-hidden`                                         |
+| `__input`     | `Input`       | `role=searchbox`                                                 |
+| `__clear`     | `Button`      | real button, labelled "Clear search", calls `state.setValue('')` |
 
 ## Usage
 
@@ -24,7 +24,11 @@ Filters a visible collection. It differs from TextField in three ways: the acces
 import { SearchField } from '@patricktabar/redrick-react/search-field';
 import '@patricktabar/redrick-react/search-field/styles.css';
 
-<SearchField label="Search invoices" placeholder="Invoice ID or customer" onInput={filter} />;
+<SearchField
+  label='Search invoices'
+  placeholder='Invoice ID or customer'
+  onInput={filter}
+/>;
 ```
 
 <Canvas of={Stories.Playground} />
@@ -41,11 +45,11 @@ The clear affordance is a button, not an icon with a click handler, so it is rea
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
+| Variable              | Default                                   |
+| --------------------- | ----------------------------------------- |
 | `--rdk-search__input` | transparent input inside the bordered box |
-| `--rdk-search__clear` | 20px square hit area |
-| `--rdk-search` | 240px default width × scale |
+| `--rdk-search__clear` | 20px square hit area                      |
+| `--rdk-search`        | 240px default width × scale               |
 
 ## Accessibility
 
@@ -66,24 +70,31 @@ The clear affordance is a button, not an icon with a click handler, so it is rea
 
 ```tsx
 <div style={{ display: 'flex', gap: 8 }}>
-  <SearchField label="Search" size="sm" />
-  <Button emphasis="outline">Filter</Button>
+  <SearchField
+    label='Search'
+    size='sm'
+  />
+  <Button emphasis='outline'>Filter</Button>
 </div>
 ```
 
 **Clearing on navigation**
 
 ```tsx
-<SearchField key={route} label="Search" defaultValue="" />
+<SearchField
+  key={route}
+  label='Search'
+  defaultValue=''
+/>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Keep the search scoped: label it | Use the placeholder as the only name |
+| Do                               | Don't                                     |
+| -------------------------------- | ----------------------------------------- |
+| Keep the search scoped: label it | Use the placeholder as the only name      |
 | Hide the clear button when empty | Show a clear button with nothing to clear |
-| Debounce remote queries | Query on every keystroke |
+| Debounce remote queries          | Query on every keystroke                  |
 
 ## Related
 

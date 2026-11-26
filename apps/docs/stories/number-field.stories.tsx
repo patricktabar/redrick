@@ -16,9 +16,9 @@ export const Playground: Story = {
     <NumberField.Root {...args}>
       <NumberField.Label>Quantity</NumberField.Label>
       <NumberField.Group>
-        <NumberField.Decrement slot="decrement">−</NumberField.Decrement>
+        <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
         <NumberField.Input />
-        <NumberField.Increment slot="increment">+</NumberField.Increment>
+        <NumberField.Increment slot='increment'>+</NumberField.Increment>
       </NumberField.Group>
     </NumberField.Root>
   ),
@@ -29,9 +29,9 @@ export const WithDescription: Story = {
     <NumberField.Root {...args}>
       <NumberField.Label>Seats</NumberField.Label>
       <NumberField.Group>
-        <NumberField.Decrement slot="decrement">−</NumberField.Decrement>
+        <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
         <NumberField.Input />
-        <NumberField.Increment slot="increment">+</NumberField.Increment>
+        <NumberField.Increment slot='increment'>+</NumberField.Increment>
       </NumberField.Group>
       <NumberField.Description>Billed monthly per seat.</NumberField.Description>
     </NumberField.Root>

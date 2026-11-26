@@ -27,13 +27,16 @@ const Root = forwardRef<HTMLDivElement, SliderProps>(function SliderRoot({ class
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function SliderLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-slider__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-slider__label', className)}
+      {...props}
+    />
+  );
 });
 
-const Track = forwardRef<HTMLDivElement, SliderTrackProps>(function SliderTrackInner(
-  { className, ...props },
-  ref,
-) {
+const Track = forwardRef<HTMLDivElement, SliderTrackProps>(function SliderTrackInner({ className, ...props }, ref) {
   return (
     <RACTrack
       ref={ref}
@@ -49,13 +52,16 @@ const Fill = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function
   { className, ...props },
   ref,
 ) {
-  return <RACFill ref={ref} className={cx('rdk-slider__fill', className)} {...props} />;
+  return (
+    <RACFill
+      ref={ref}
+      className={cx('rdk-slider__fill', className)}
+      {...props}
+    />
+  );
 });
 
-const Thumb = forwardRef<HTMLDivElement, SliderThumbProps>(function SliderThumbInner(
-  { className, ...props },
-  ref,
-) {
+const Thumb = forwardRef<HTMLDivElement, SliderThumbProps>(function SliderThumbInner({ className, ...props }, ref) {
   return (
     <RACThumb
       ref={ref}
@@ -67,11 +73,17 @@ const Thumb = forwardRef<HTMLDivElement, SliderThumbProps>(function SliderThumbI
   );
 });
 
-const Output = forwardRef<HTMLOutputElement, HTMLAttributes<HTMLOutputElement>>(function SliderOutput({
-  className,
-  ...props
-}, ref) {
-  return <RACOutput ref={ref} className={cx('rdk-slider__output', className)} {...props} />;
+const Output = forwardRef<HTMLOutputElement, HTMLAttributes<HTMLOutputElement>>(function SliderOutput(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACOutput
+      ref={ref}
+      className={cx('rdk-slider__output', className)}
+      {...props}
+    />
+  );
 });
 
 export const Slider = { Root, Label, Track, Fill, Thumb, Output };

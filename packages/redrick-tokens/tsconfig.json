@@ -1,14 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "src/**/*.ts",
-    "test/**/*.ts",
-    "build.mjs",
-    "formats.mjs"
-  ]
+  "include": ["src/**/*.ts", "test/**/*.ts", "build.mjs", "formats.mjs"]
 }

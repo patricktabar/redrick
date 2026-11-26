@@ -11,8 +11,8 @@ An in-flow message that stays until the condition changes. A Toast is transient 
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
+| Part     | RAC export          | Responsibility                                                      |
+| -------- | ------------------- | ------------------------------------------------------------------- |
 | `Banner` | `— (own component)` | tone, emphasis, optional title/action/dismiss; role depends on tone |
 
 ## Usage
@@ -21,7 +21,10 @@ An in-flow message that stays until the condition changes. A Toast is transient 
 import { Banner } from '@patricktabar/redrick-react/banner';
 import '@patricktabar/redrick-react/banner/styles.css';
 
-<Banner tone="warning" title="Storage almost full">
+<Banner
+  tone='warning'
+  title='Storage almost full'
+>
   You are using 90% of your quota.
 </Banner>;
 ```
@@ -50,12 +53,12 @@ Dismissal is opt-in; when the message can come back, persist the decision or it 
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-banner-bg` | --rdk-t-subtle |
-| `--rdk-banner-border` | --rdk-t-border |
-| `--rdk-banner-padding` | --rdk-space-300 |
-| `--rdk-banner-fg` | --rdk-color-fg-default |
+| Variable               | Default                |
+| ---------------------- | ---------------------- |
+| `--rdk-banner-bg`      | --rdk-t-subtle         |
+| `--rdk-banner-border`  | --rdk-t-border         |
+| `--rdk-banner-padding` | --rdk-space-300        |
+| `--rdk-banner-fg`      | --rdk-color-fg-default |
 
 ## Accessibility
 
@@ -68,7 +71,10 @@ Dismissal is opt-in; when the message can come back, persist the decision or it 
 **Trial expiring**
 
 ```tsx
-<Banner tone="warning" title="Trial ends in 5 days">
+<Banner
+  tone='warning'
+  title='Trial ends in 5 days'
+>
   Add a payment method to keep your data.
 </Banner>
 ```
@@ -76,24 +82,29 @@ Dismissal is opt-in; when the message can come back, persist the decision or it 
 **Post-save confirmation**
 
 ```tsx
-<Banner tone="success">Invoice INV-1042 was sent.</Banner>
+<Banner tone='success'>Invoice INV-1042 was sent.</Banner>
 ```
 
 **Blocking error above a form**
 
 ```tsx
-<Banner tone="danger" title="We could not save" dismissible onDismiss={clear}>
+<Banner
+  tone='danger'
+  title='We could not save'
+  dismissible
+  onDismiss={clear}
+>
   Check the highlighted fields.
 </Banner>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Keep it in the flow of the page | Float it over content like a toast |
-| Use danger only for actionable failures | Use danger for decoration |
-| Give a title when the body is more than one line | Bury the point in a paragraph |
+| Do                                               | Don't                              |
+| ------------------------------------------------ | ---------------------------------- |
+| Keep it in the flow of the page                  | Float it over content like a toast |
+| Use danger only for actionable failures          | Use danger for decoration          |
+| Give a title when the body is more than one line | Bury the point in a paragraph      |
 
 ## Related
 

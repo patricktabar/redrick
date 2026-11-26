@@ -11,15 +11,15 @@ Picks one option from a list the user does not need to search. For more than ~15
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `Select.Root` | `Select` | selection state, name, placeholder |
-| `Select.Label` | `Label` | `htmlFor` wiring |
-| `Select.Trigger` | `Button` | opens the list; `aria-haspopup="listbox"` |
-| `Select.Value` | `SelectValue` | renders the selected option's text |
-| `Select.Popover` | `Popover` | anchored surface, `min-inline-size: var(--trigger-width)` |
-| `Select.List` | `ListBox` | keyboard-navigable options |
-| `Select.Item` | `ListBoxItem` | one option; `id` is the value |
+| Part             | RAC export    | Responsibility                                            |
+| ---------------- | ------------- | --------------------------------------------------------- |
+| `Select.Root`    | `Select`      | selection state, name, placeholder                        |
+| `Select.Label`   | `Label`       | `htmlFor` wiring                                          |
+| `Select.Trigger` | `Button`      | opens the list; `aria-haspopup="listbox"`                 |
+| `Select.Value`   | `SelectValue` | renders the selected option's text                        |
+| `Select.Popover` | `Popover`     | anchored surface, `min-inline-size: var(--trigger-width)` |
+| `Select.List`    | `ListBox`     | keyboard-navigable options                                |
+| `Select.Item`    | `ListBoxItem` | one option; `id` is the value                             |
 
 ## Usage
 
@@ -29,11 +29,13 @@ import '@patricktabar/redrick-react/select/styles.css';
 
 <Select.Root>
   <Select.Label>Plan</Select.Label>
-  <Select.Trigger><Select.Value /></Select.Trigger>
+  <Select.Trigger>
+    <Select.Value />
+  </Select.Trigger>
   <Select.Popover>
     <Select.List>
-      <Select.Item id="solo">Solo</Select.Item>
-      <Select.Item id="team">Team</Select.Item>
+      <Select.Item id='solo'>Solo</Select.Item>
+      <Select.Item id='team'>Team</Select.Item>
     </Select.List>
   </Select.Popover>
 </Select.Root>;
@@ -53,11 +55,11 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-select__trigger` | height, padding, border |
-| `--rdk-select__item` | option padding and radius |
-| `--rdk-radius-control` | trigger radius |
+| Variable                | Default                   |
+| ----------------------- | ------------------------- |
+| `--rdk-select__trigger` | height, padding, border   |
+| `--rdk-select__item`    | option padding and radius |
+| `--rdk-radius-control`  | trigger radius            |
 
 ## Accessibility
 
@@ -70,12 +72,16 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 **Settings choice**
 
 ```tsx
-<Select.Root defaultValue="eu">
+<Select.Root defaultValue='eu'>
   <Select.Label>Region</Select.Label>
-  <Select.Trigger><Select.Value /></Select.Trigger>
-  <Select.Popover><Select.List>
-    <Select.Item id="eu">Europe</Select.Item>
-  </Select.List></Select.Popover>
+  <Select.Trigger>
+    <Select.Value />
+  </Select.Trigger>
+  <Select.Popover>
+    <Select.List>
+      <Select.Item id='eu'>Europe</Select.Item>
+    </Select.List>
+  </Select.Popover>
 </Select.Root>
 ```
 
@@ -85,7 +91,7 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 <Select.List>
   <Select.Section>
     <Select.SectionHeader>Personal</Select.SectionHeader>
-    <Select.Item id="me">My invoices</Select.Item>
+    <Select.Item id='me'>My invoices</Select.Item>
   </Select.Section>
 </Select.List>
 ```
@@ -93,19 +99,24 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 **Required field in a form**
 
 ```tsx
-<Select.Root name="plan" isRequired>
+<Select.Root
+  name='plan'
+  isRequired
+>
   <Select.Label>Plan</Select.Label>
-  <Select.Trigger><Select.Value /></Select.Trigger>
+  <Select.Trigger>
+    <Select.Value />
+  </Select.Trigger>
 </Select.Root>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Use Select for known, short lists | Use it for 100 remote records |
-| Always render a Label | Use the placeholder as the only name |
-| Set `id` to the value you want in state | Map ids back to values on submit |
+| Do                                      | Don't                                |
+| --------------------------------------- | ------------------------------------ |
+| Use Select for known, short lists       | Use it for 100 remote records        |
+| Always render a Label                   | Use the placeholder as the only name |
+| Set `id` to the value you want in state | Map ids back to values on submit     |
 
 ## Related
 

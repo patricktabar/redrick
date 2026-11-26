@@ -18,9 +18,7 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function TabsRoot({ className
   return (
     <RACTabs
       ref={ref}
-      className={(renderProps) =>
-        cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     />
   );
@@ -63,7 +61,13 @@ const Panel = forwardRef<HTMLDivElement, TabPanelProps>(function TabsPanel({ cla
 });
 
 const Panels = forwardRef<HTMLDivElement, TabPanelsProps<object>>(function TabsPanels({ className, ...props }, ref) {
-  return <RACTabPanels ref={ref} className={cx('rdk-tabs__panels', className)} {...props} />;
+  return (
+    <RACTabPanels
+      ref={ref}
+      className={cx('rdk-tabs__panels', className)}
+      {...props}
+    />
+  );
 });
 
 export const Tabs = { Root, List, Tab, Panel, Panels };

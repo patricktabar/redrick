@@ -22,14 +22,15 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
     <RACRadio
       ref={ref}
       data-size={size}
-      className={(renderProps) =>
-        cx('rdk-radio', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => cx('rdk-radio', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
       {(renderProps) => (
         <>
-          <span className="rdk-radio__circle" aria-hidden="true" />
+          <span
+            className='rdk-radio__circle'
+            aria-hidden='true'
+          />
           {typeof children === 'function' ? children(renderProps) : children}
         </>
       )}

@@ -6,7 +6,6 @@ import {
   Label as RACLabel,
   ListBox as RACListBox,
   ListBoxItem as RACListBoxItem,
-  Popover as RACPopover,
   type ButtonProps,
   type ComboBoxProps,
   type GroupProps,
@@ -35,7 +34,13 @@ const Root = forwardRef<HTMLDivElement, ComboBoxProps<object>>(function ComboBox
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-combobox__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-combobox__label', className)}
+      {...props}
+    />
+  );
 });
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ className, ...props }, ref) {
@@ -71,8 +76,20 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
       }
       {...props}
     >
-      <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-        <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox='0 0 12 12'
+        width='10'
+        height='10'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='1.5'
+        aria-hidden='true'
+      >
+        <path
+          d='M2.5 4.5 6 8l3.5-3.5'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+        />
       </svg>
     </RACButton>
   );

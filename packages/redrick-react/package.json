@@ -46,6 +46,22 @@
     "./combo-box/styles.css": "./src/components/combo-box/combo-box.css",
     "./tabs": "./src/components/tabs/index.ts",
     "./tabs/styles.css": "./src/components/tabs/tabs.css",
+    "./disclosure": "./src/components/disclosure/index.ts",
+    "./disclosure/styles.css": "./src/components/disclosure/disclosure.css",
+    "./toolbar": "./src/components/toolbar/index.ts",
+    "./toolbar/styles.css": "./src/components/toolbar/toolbar.css",
+    "./breadcrumbs": "./src/components/breadcrumbs/index.ts",
+    "./breadcrumbs/styles.css": "./src/components/breadcrumbs/breadcrumbs.css",
+    "./separator": "./src/components/separator/index.ts",
+    "./separator/styles.css": "./src/components/separator/separator.css",
+    "./progress-bar": "./src/components/progress-bar/index.ts",
+    "./progress-bar/styles.css": "./src/components/progress-bar/progress-bar.css",
+    "./meter": "./src/components/meter/index.ts",
+    "./meter/styles.css": "./src/components/meter/meter.css",
+    "./skeleton": "./src/components/skeleton/index.ts",
+    "./skeleton/styles.css": "./src/components/skeleton/skeleton.css",
+    "./keyboard": "./src/components/keyboard/index.ts",
+    "./keyboard/styles.css": "./src/components/keyboard/keyboard.css",
     "./styles.css": "./src/styles.css",
     "./registry.json": "./src/registry.ts"
   },
@@ -83,7 +99,7 @@
     "jsdom": "31.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "vitest": "5.1.2"
   }
 }

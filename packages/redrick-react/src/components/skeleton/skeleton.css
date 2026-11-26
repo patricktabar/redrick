@@ -1,0 +1,49 @@
+@layer rdk.components {
+  .rdk-skeleton {
+    display: grid;
+    gap: var(--rdk-space-150);
+    inline-size: 100%;
+  }
+
+  .rdk-skeleton__line {
+    block-size: calc(12px * var(--rdk-scale-space));
+    border-radius: var(--rdk-radius-sm);
+    background: linear-gradient(
+      90deg,
+      var(--rdk-color-bg-inset) 0%,
+      var(--rdk-color-bg-hover) 50%,
+      var(--rdk-color-bg-inset) 100%
+    );
+    background-size: 200% 100%;
+    animation: rdk-skeleton-shimmer 1.6s linear infinite;
+  }
+
+  .rdk-skeleton__line[data-last] {
+    inline-size: 60%;
+  }
+
+  .rdk-skeleton[data-radius='md'] .rdk-skeleton__line {
+    border-radius: var(--rdk-radius-md);
+  }
+  .rdk-skeleton[data-radius='surface'] .rdk-skeleton__line {
+    border-radius: var(--rdk-radius-surface);
+  }
+  .rdk-skeleton[data-radius='pill'] .rdk-skeleton__line {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  @keyframes rdk-skeleton-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-skeleton__line {
+      animation: none;
+    }
+  }
+}

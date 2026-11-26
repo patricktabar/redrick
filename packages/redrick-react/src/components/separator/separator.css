@@ -1,0 +1,23 @@
+@layer rdk.components {
+  .rdk-separator {
+    border: 0;
+    background: var(--rdk-color-border-subtle);
+  }
+
+  .rdk-separator[data-orientation='horizontal'] {
+    block-size: 1px;
+    inline-size: 100%;
+    margin-block: var(--rdk-space-300);
+  }
+
+  .rdk-separator[data-orientation='vertical'] {
+    inline-size: 1px;
+    block-size: 100%;
+    align-self: stretch;
+    margin-inline: var(--rdk-space-300);
+  }
+
+  .rdk-separator[data-variant='strong'] {
+    background: var(--rdk-color-border-default);
+  }
+}

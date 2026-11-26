@@ -13,12 +13,19 @@ export const Playground: Story = {
       <ComboBox.Root>
         <ComboBox.Label>City</ComboBox.Label>
         <ComboBox.Group>
-          <ComboBox.Input placeholder="Start typing" />
+          <ComboBox.Input placeholder='Start typing' />
           <ComboBox.Toggle />
         </ComboBox.Group>
         <ComboBox.Popover>
           <ComboBox.List>
-            {cities.map((c) => <ComboBox.Item key={c} id={c}>{c}</ComboBox.Item>)}
+            {cities.map((c) => (
+              <ComboBox.Item
+                key={c}
+                id={c}
+              >
+                {c}
+              </ComboBox.Item>
+            ))}
           </ComboBox.List>
         </ComboBox.Popover>
       </ComboBox.Root>
@@ -29,7 +36,7 @@ export const Playground: Story = {
 export const Selected: Story = {
   render: () => (
     <div style={{ maxWidth: 320 }}>
-      <ComboBox.Root defaultSelectedKey="Berlin">
+      <ComboBox.Root defaultSelectedKey='Berlin'>
         <ComboBox.Label>City</ComboBox.Label>
         <ComboBox.Group>
           <ComboBox.Input />
@@ -37,7 +44,14 @@ export const Selected: Story = {
         </ComboBox.Group>
         <ComboBox.Popover>
           <ComboBox.List>
-            {cities.map((c) => <ComboBox.Item key={c} id={c}>{c}</ComboBox.Item>)}
+            {cities.map((c) => (
+              <ComboBox.Item
+                key={c}
+                id={c}
+              >
+                {c}
+              </ComboBox.Item>
+            ))}
           </ComboBox.List>
         </ComboBox.Popover>
       </ComboBox.Root>
@@ -48,14 +62,19 @@ export const Selected: Story = {
 export const Disabled: Story = {
   render: () => (
     <div style={{ maxWidth: 320 }}>
-      <ComboBox.Root isDisabled defaultSelectedKey="Rome">
+      <ComboBox.Root
+        isDisabled
+        defaultSelectedKey='Rome'
+      >
         <ComboBox.Label>City</ComboBox.Label>
         <ComboBox.Group>
           <ComboBox.Input />
           <ComboBox.Toggle />
         </ComboBox.Group>
         <ComboBox.Popover>
-          <ComboBox.List><ComboBox.Item id="Rome">Rome</ComboBox.Item></ComboBox.List>
+          <ComboBox.List>
+            <ComboBox.Item id='Rome'>Rome</ComboBox.Item>
+          </ComboBox.List>
         </ComboBox.Popover>
       </ComboBox.Root>
     </div>

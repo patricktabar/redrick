@@ -11,11 +11,11 @@ Validation and submission context. `Form.Root` is React Aria's `Form`: it owns v
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `Form.Root` | `Form` | validation behaviour, submit, reset |
-| `Form.Actions` | `—` | footer row for submit/reset |
-| `Form.Error` | `—` | form-level `role="alert"` for failures that belong to the whole submission |
+| Part           | RAC export | Responsibility                                                             |
+| -------------- | ---------- | -------------------------------------------------------------------------- |
+| `Form.Root`    | `Form`     | validation behaviour, submit, reset                                        |
+| `Form.Actions` | `—`        | footer row for submit/reset                                                |
+| `Form.Error`   | `—`        | form-level `role="alert"` for failures that belong to the whole submission |
 
 ## Usage
 
@@ -26,12 +26,16 @@ import { Button } from '@patricktabar/redrick-react/button';
 import '@patricktabar/redrick-react/form/styles.css';
 
 <Form.Root onSubmit={save}>
-  <TextField.Root name="email" type="email" isRequired>
+  <TextField.Root
+    name='email'
+    type='email'
+    isRequired
+  >
     <TextField.Label>Email</TextField.Label>
     <TextField.Control />
   </TextField.Root>
   <Form.Actions>
-    <Button type="submit">Save</Button>
+    <Button type='submit'>Save</Button>
   </Form.Actions>
 </Form.Root>;
 ```
@@ -50,10 +54,10 @@ Field errors belong to fields. Use `Form.Error` for network and server-side fail
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-form__actions` | footer gap and alignment |
-| `--rdk-form__error` | danger subtle surface + border |
+| Variable              | Default                        |
+| --------------------- | ------------------------------ |
+| `--rdk-form__actions` | footer gap and alignment       |
+| `--rdk-form__error`   | danger subtle surface + border |
 
 ## Accessibility
 
@@ -67,11 +71,16 @@ Field errors belong to fields. Use `Form.Error` for network and server-side fail
 
 ```tsx
 <Form.Root onSubmit={save}>
-  <TextField.Root name="name" isRequired>
+  <TextField.Root
+    name='name'
+    isRequired
+  >
     <TextField.Label>Name</TextField.Label>
     <TextField.Control />
   </TextField.Root>
-  <Form.Actions><Button type="submit">Save</Button></Form.Actions>
+  <Form.Actions>
+    <Button type='submit'>Save</Button>
+  </Form.Actions>
 </Form.Root>
 ```
 
@@ -79,10 +88,18 @@ Field errors belong to fields. Use `Form.Error` for network and server-side fail
 
 ```tsx
 <Form.Root onReset={clear}>
-  <SearchField label="Query" name="q" />
+  <SearchField
+    label='Query'
+    name='q'
+  />
   <Form.Actions>
-    <Button type="reset" emphasis="ghost">Reset</Button>
-    <Button type="submit">Apply</Button>
+    <Button
+      type='reset'
+      emphasis='ghost'
+    >
+      Reset
+    </Button>
+    <Button type='submit'>Apply</Button>
   </Form.Actions>
 </Form.Root>
 ```
@@ -92,17 +109,19 @@ Field errors belong to fields. Use `Form.Error` for network and server-side fail
 ```tsx
 <Form.Root onSubmit={save}>
   <Form.Error>We could not reach the server.</Form.Error>
-  <Form.Actions><Button type="submit">Retry</Button></Form.Actions>
+  <Form.Actions>
+    <Button type='submit'>Retry</Button>
+  </Form.Actions>
 </Form.Root>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Let the form own validation | Validate in each field's onBlur and duplicate it |
-| Put server errors in Form.Error | Attach a network error to the email field |
-| Keep Actions right-aligned | Mix primary and destructive buttons without spacing |
+| Do                              | Don't                                               |
+| ------------------------------- | --------------------------------------------------- |
+| Let the form own validation     | Validate in each field's onBlur and duplicate it    |
+| Put server errors in Form.Error | Attach a network error to the email field           |
+| Keep Actions right-aligned      | Mix primary and destructive buttons without spacing |
 
 ## Related
 

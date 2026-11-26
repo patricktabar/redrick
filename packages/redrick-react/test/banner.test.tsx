@@ -5,12 +5,19 @@ import { Banner } from '../src/components/banner/banner.tsx';
 
 describe('Banner', () => {
   it('renders as a status region for informational tones', () => {
-    render(<Banner tone="info">Your trial ends in 5 days.</Banner>);
+    render(<Banner tone='info'>Your trial ends in 5 days.</Banner>);
     expect(screen.getByRole('status')).toHaveTextContent('Your trial ends in 5 days.');
   });
 
   it('escalates to alert for warning and danger', () => {
-    render(<Banner tone="danger" title="Payment failed">Update your card.</Banner>);
+    render(
+      <Banner
+        tone='danger'
+        title='Payment failed'
+      >
+        Update your card.
+      </Banner>,
+    );
     const el = screen.getByRole('alert');
     expect(el).toHaveTextContent('Payment failed');
     expect(el).toHaveTextContent('Update your card.');
@@ -21,7 +28,10 @@ describe('Banner', () => {
     const { rerender } = render(<Banner>Quiet</Banner>);
     expect(screen.queryByRole('button', { name: 'Dismiss' })).not.toBeInTheDocument();
     rerender(
-      <Banner dismissible onDismiss={onDismiss}>
+      <Banner
+        dismissible
+        onDismiss={onDismiss}
+      >
         Dismissable
       </Banner>,
     );
@@ -31,7 +41,10 @@ describe('Banner', () => {
 
   it('exposes tone and emphasis as attributes', () => {
     render(
-      <Banner tone="success" emphasis="outline">
+      <Banner
+        tone='success'
+        emphasis='outline'
+      >
         Saved
       </Banner>,
     );

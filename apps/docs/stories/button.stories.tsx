@@ -21,9 +21,24 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      <Button {...args} size="sm">Small</Button>
-      <Button {...args} size="md">Medium</Button>
-      <Button {...args} size="lg">Large</Button>
+      <Button
+        {...args}
+        size='sm'
+      >
+        Small
+      </Button>
+      <Button
+        {...args}
+        size='md'
+      >
+        Medium
+      </Button>
+      <Button
+        {...args}
+        size='lg'
+      >
+        Large
+      </Button>
     </div>
   ),
 };
@@ -38,7 +53,12 @@ export const EmphasisMatrix: Story = {
         <tr>
           <th />
           {TONES.map((tone) => (
-            <th key={tone} style={{ padding: '6px 10px', fontSize: 11, textAlign: 'left', opacity: 0.7 }}>{tone}</th>
+            <th
+              key={tone}
+              style={{ padding: '6px 10px', fontSize: 11, textAlign: 'left', opacity: 0.7 }}
+            >
+              {tone}
+            </th>
           ))}
         </tr>
       </thead>
@@ -47,8 +67,17 @@ export const EmphasisMatrix: Story = {
           <tr key={emphasis}>
             <th style={{ padding: '6px 10px', fontSize: 11, textAlign: 'left', opacity: 0.7 }}>{emphasis}</th>
             {TONES.map((tone) => (
-              <td key={tone} style={{ padding: 6 }}>
-                <Button {...args} emphasis={emphasis} tone={tone}>{emphasis}</Button>
+              <td
+                key={tone}
+                style={{ padding: 6 }}
+              >
+                <Button
+                  {...args}
+                  emphasis={emphasis}
+                  tone={tone}
+                >
+                  {emphasis}
+                </Button>
               </td>
             ))}
           </tr>
@@ -61,24 +90,54 @@ export const EmphasisMatrix: Story = {
 /** The same matrix with colour removed — emphasis must survive greyscale. */
 export const EmphasisMatrixGreyscale: Story = {
   ...EmphasisMatrix,
-  decorators: [(Story) => <div style={{ filter: 'grayscale(1)' }}><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div style={{ filter: 'grayscale(1)' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export const States: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 12 }}>
       <Button {...args}>Default</Button>
-      <Button {...args} isDisabled>Disabled</Button>
-      <Button {...args} isPending>Pending</Button>
+      <Button
+        {...args}
+        isDisabled
+      >
+        Disabled
+      </Button>
+      <Button
+        {...args}
+        isPending
+      >
+        Pending
+      </Button>
     </div>
   ),
 };
 
 export const InContext: Story = {
   render: (args) => (
-    <div role="group" aria-label="Form footer" style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-      <Button {...args} emphasis="ghost">Cancel</Button>
-      <Button {...args} emphasis="outline">Save draft</Button>
+    <div
+      role='group'
+      aria-label='Form footer'
+      style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}
+    >
+      <Button
+        {...args}
+        emphasis='ghost'
+      >
+        Cancel
+      </Button>
+      <Button
+        {...args}
+        emphasis='outline'
+      >
+        Save draft
+      </Button>
       <Button {...args}>Publish</Button>
     </div>
   ),

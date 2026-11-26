@@ -23,7 +23,10 @@ export const Indeterminate: Story = { args: { isIndeterminate: true, children: '
 
 export const Group: Story = {
   render: () => (
-    <CheckboxGroup aria-label="Notification channels" style={{ display: 'grid', gap: 8 }}>
+    <CheckboxGroup
+      aria-label='Notification channels'
+      style={{ display: 'grid', gap: 8 }}
+    >
       <Checkbox defaultSelected>Email</Checkbox>
       <Checkbox>SMS</Checkbox>
       <Checkbox>Push</Checkbox>

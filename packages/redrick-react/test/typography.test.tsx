@@ -18,7 +18,10 @@ describe('Heading', () => {
 
   it('decouples visual size from document level', () => {
     render(
-      <Heading level={2} size="title-sm">
+      <Heading
+        level={2}
+        size='title-sm'
+      >
         Sidebar
       </Heading>,
     );
@@ -28,7 +31,7 @@ describe('Heading', () => {
   });
 
   it('keeps the consumer className', () => {
-    render(<Heading className="mine">x</Heading>);
+    render(<Heading className='mine'>x</Heading>);
     expect(screen.getByRole('heading', { name: 'x' }).className).toMatch(/mine$/);
   });
 });
@@ -43,13 +46,17 @@ describe('Text', () => {
   });
 
   it('renders the requested element', () => {
-    render(<Text as="p">para</Text>);
+    render(<Text as='p'>para</Text>);
     expect(screen.getByText('para').tagName).toBe('P');
   });
 
   it('exposes tone, size and numeric hints as data attributes', () => {
     render(
-      <Text size="title-lg" tone="danger" numeric>
+      <Text
+        size='title-lg'
+        tone='danger'
+        numeric
+      >
         1,248.00
       </Text>,
     );
@@ -60,7 +67,7 @@ describe('Text', () => {
   });
 
   it('does not clobber the aria role attribute', () => {
-    render(<Text role="note">aside</Text>);
+    render(<Text role='note'>aside</Text>);
     expect(screen.getByRole('note')).toHaveTextContent('aside');
   });
 });

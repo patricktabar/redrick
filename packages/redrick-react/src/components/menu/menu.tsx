@@ -6,7 +6,6 @@ import {
   MenuItem as RACMenuItem,
   MenuSection as RACMenuSection,
   MenuTrigger as RACMenuTrigger,
-  Popover as RACPopover,
   Separator as RACSeparator,
   SubmenuTrigger as RACSubmenuTrigger,
   Text as RACText,
@@ -31,9 +30,7 @@ const Root = forwardRef<HTMLDivElement, MenuProps<object>>(function MenuRoot({ c
   return (
     <RACMenu
       ref={ref}
-      className={(renderProps) =>
-        cx('rdk-menu', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => cx('rdk-menu', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     />
   );
@@ -57,13 +54,23 @@ const Section = forwardRef<HTMLDivElement, MenuSectionProps<object>>(function Me
   ref,
 ) {
   return (
-    <RACMenuSection ref={ref} className={cx('rdk-menu__section', className)} {...props} />
+    <RACMenuSection
+      ref={ref}
+      className={cx('rdk-menu__section', className)}
+      {...props}
+    />
   );
 });
 
 const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: React.ReactNode }>(
   function MenuSectionHeader({ className, ...props }, ref) {
-    return <RACHeader ref={ref} className={cx('rdk-menu__section-header', className)} {...props} />;
+    return (
+      <RACHeader
+        ref={ref}
+        className={cx('rdk-menu__section-header', className)}
+        {...props}
+      />
+    );
   },
 );
 
@@ -83,9 +90,12 @@ const Item = forwardRef<HTMLDivElement, MenuItemProps<object>>(function MenuItem
         const content = typeof children === 'function' ? children(renderProps) : children;
         return (
           <>
-            <span className="rdk-menu__item-label">{content}</span>
+            <span className='rdk-menu__item-label'>{content}</span>
             {renderProps.hasSubmenu ? (
-              <span className="rdk-menu__item-caret" aria-hidden="true">
+              <span
+                className='rdk-menu__item-caret'
+                aria-hidden='true'
+              >
                 ›
               </span>
             ) : null}
@@ -96,23 +106,44 @@ const Item = forwardRef<HTMLDivElement, MenuItemProps<object>>(function MenuItem
   );
 });
 
-const ItemDescription = forwardRef<HTMLElement, TextProps & { className?: string }>(
-  function MenuItemDescription({ className, ...props }, ref) {
-    return <RACText ref={ref} slot="description" className={cx('rdk-menu__item-description', className)} {...props} />;
-  },
-);
+const ItemDescription = forwardRef<HTMLElement, TextProps & { className?: string }>(function MenuItemDescription(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACText
+      ref={ref}
+      slot='description'
+      className={cx('rdk-menu__item-description', className)}
+      {...props}
+    />
+  );
+});
 
-const Shortcut = forwardRef<HTMLElement, { className?: string; children?: React.ReactNode }>(
-  function MenuShortcut({ className, ...props }, ref) {
-    return <RACKeyboard ref={ref} className={cx('rdk-menu__shortcut', className)} {...props} />;
-  },
-);
+const Shortcut = forwardRef<HTMLElement, { className?: string; children?: React.ReactNode }>(function MenuShortcut(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACKeyboard
+      ref={ref}
+      className={cx('rdk-menu__shortcut', className)}
+      {...props}
+    />
+  );
+});
 
 const Separator = forwardRef<HTMLDivElement, { className?: string }>(function MenuSeparator(
   { className, ...props },
   ref,
 ) {
-  return <RACSeparator ref={ref} className={cx('rdk-menu__separator', className)} {...props} />;
+  return (
+    <RACSeparator
+      ref={ref}
+      className={cx('rdk-menu__separator', className)}
+      {...props}
+    />
+  );
 });
 
 export const Menu = {
@@ -127,7 +158,12 @@ export const Menu = {
   Separator,
   Submenu,
   Button: forwardRef<HTMLButtonElement, ButtonProps>(function MenuButton(props, ref) {
-    return <RACButton {...props} ref={ref} />;
+    return (
+      <RACButton
+        {...props}
+        ref={ref}
+      />
+    );
   }),
 };
 export type { MenuTriggerProps };

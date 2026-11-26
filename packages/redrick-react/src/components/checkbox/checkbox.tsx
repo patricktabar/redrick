@@ -14,7 +14,12 @@ export interface CheckboxProps extends Omit<RACCheckboxProps, 'children'> {
   size?: 'sm' | 'md';
 }
 
-const Box = () => <span className="rdk-checkbox__box" aria-hidden="true" />;
+const Box = () => (
+  <span
+    className='rdk-checkbox__box'
+    aria-hidden='true'
+  />
+);
 
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox(
   { className, children, size = 'md', ...props },

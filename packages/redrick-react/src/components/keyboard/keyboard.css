@@ -1,0 +1,24 @@
+@layer rdk.components {
+  .rdk-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: calc(20px * var(--rdk-scale-space));
+    block-size: calc(20px * var(--rdk-scale-space));
+    padding-inline: var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-default);
+    border-block-end-width: 2px;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-label-sm);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .rdk-kbd[data-size='md'] {
+    min-inline-size: calc(24px * var(--rdk-scale-space));
+    block-size: calc(24px * var(--rdk-scale-space));
+  }
+}

@@ -9,7 +9,7 @@ describe('Form', () => {
     const { container } = render(
       <Form.Root>
         <Form.Actions>
-          <button type="submit">Save</button>
+          <button type='submit'>Save</button>
         </Form.Actions>
       </Form.Root>,
     );
@@ -21,12 +21,16 @@ describe('Form', () => {
     const onSubmit = vi.fn((e) => e.preventDefault());
     render(
       <Form.Root onSubmit={onSubmit}>
-        <TextField.Root name="email" type="email" defaultValue="a@b.co">
+        <TextField.Root
+          name='email'
+          type='email'
+          defaultValue='a@b.co'
+        >
           <TextField.Label>Email</TextField.Label>
           <TextField.Control />
         </TextField.Root>
         <Form.Actions>
-          <button type="submit">Save</button>
+          <button type='submit'>Save</button>
         </Form.Actions>
       </Form.Root>,
     );
@@ -38,12 +42,15 @@ describe('Form', () => {
     const onSubmit = vi.fn((e) => e.preventDefault());
     render(
       <Form.Root onSubmit={onSubmit}>
-        <TextField.Root name="email" isRequired>
+        <TextField.Root
+          name='email'
+          isRequired
+        >
           <TextField.Label>Email</TextField.Label>
           <TextField.Control />
         </TextField.Root>
         <Form.Actions>
-          <button type="submit">Save</button>
+          <button type='submit'>Save</button>
         </Form.Actions>
       </Form.Root>,
     );
@@ -54,7 +61,11 @@ describe('Form', () => {
   });
 
   it('announces a form-level error', () => {
-    render(<Form.Root><Form.Error>Network unreachable</Form.Error></Form.Root>);
+    render(
+      <Form.Root>
+        <Form.Error>Network unreachable</Form.Error>
+      </Form.Root>,
+    );
     expect(screen.getByRole('alert')).toHaveTextContent('Network unreachable');
   });
 });

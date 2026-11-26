@@ -10,12 +10,17 @@ import { NumberField } from '../src/components/number-field/number-field.tsx';
  */
 const renderField = (onChange?: (v: number) => void) => {
   const utils = render(
-    <NumberField.Root defaultValue={2} minValue={0} maxValue={10} onChange={onChange}>
+    <NumberField.Root
+      defaultValue={2}
+      minValue={0}
+      maxValue={10}
+      onChange={onChange}
+    >
       <NumberField.Label>Quantity</NumberField.Label>
       <NumberField.Group>
-        <NumberField.Decrement slot="decrement">−</NumberField.Decrement>
+        <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
         <NumberField.Input />
-        <NumberField.Increment slot="increment">+</NumberField.Increment>
+        <NumberField.Increment slot='increment'>+</NumberField.Increment>
       </NumberField.Group>
     </NumberField.Root>,
   );

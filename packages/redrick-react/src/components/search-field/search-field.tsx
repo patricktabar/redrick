@@ -8,8 +8,10 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './search-field.css';
 
-export interface SearchFieldProps
-  extends Omit<RACSearchFieldProps, 'children' | 'className' | 'label' | 'placeholder'> {
+export interface SearchFieldProps extends Omit<
+  RACSearchFieldProps,
+  'children' | 'className' | 'label' | 'placeholder'
+> {
   /** Accessible name; there is no visible label by default. */
   label?: string;
   placeholder?: string;
@@ -34,17 +36,51 @@ export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function
     >
       {({ state, isEmpty }) => (
         <>
-          <span className="rdk-search__icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <circle cx="7" cy="7" r="4.5" />
-              <path d="M10.5 10.5 14 14" strokeLinecap="round" />
+          <span
+            className='rdk-search__icon'
+            aria-hidden='true'
+          >
+            <svg
+              viewBox='0 0 16 16'
+              width='14'
+              height='14'
+              fill='none'
+              stroke='currentColor'
+              strokeWidth='1.5'
+            >
+              <circle
+                cx='7'
+                cy='7'
+                r='4.5'
+              />
+              <path
+                d='M10.5 10.5 14 14'
+                strokeLinecap='round'
+              />
             </svg>
           </span>
-          <RACInput className="rdk-search__input" placeholder={placeholder} />
+          <RACInput
+            className='rdk-search__input'
+            placeholder={placeholder}
+          />
           {!isEmpty ? (
-            <RACButton className="rdk-search__clear" aria-label="Clear search" onPress={() => state.setValue('')}>
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
+            <RACButton
+              className='rdk-search__clear'
+              aria-label='Clear search'
+              onPress={() => state.setValue('')}
+            >
+              <svg
+                viewBox='0 0 16 16'
+                width='12'
+                height='12'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='1.5'
+              >
+                <path
+                  d='M4 4l8 8M12 4l-8 8'
+                  strokeLinecap='round'
+                />
               </svg>
             </RACButton>
           ) : null}

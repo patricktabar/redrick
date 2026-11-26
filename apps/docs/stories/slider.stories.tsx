@@ -14,7 +14,10 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <Slider.Root {...args} aria-label="Volume">
+      <Slider.Root
+        {...args}
+        aria-label='Volume'
+      >
         <Slider.Label>Volume</Slider.Label>
         <Slider.Output />
         <Slider.Track>
@@ -29,7 +32,14 @@ export const Playground: Story = {
 export const Range: Story = {
   render: (args) => (
     <div style={{ maxWidth: 360 }}>
-      <Slider.Root {...args} aria-label="Price" minValue={0} maxValue={500} step={10} defaultValue={[100, 320]}>
+      <Slider.Root
+        {...args}
+        aria-label='Price'
+        minValue={0}
+        maxValue={500}
+        step={10}
+        defaultValue={[100, 320]}
+      >
         <Slider.Label>Price range</Slider.Label>
         <Slider.Output />
         <Slider.Track>

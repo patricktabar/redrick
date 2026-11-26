@@ -11,11 +11,11 @@ Chooses exactly one option from a short, visible list. If the list is longer tha
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `Radio` | `Radio` | label wrapper + `role=radio`, publishes `data-selected` |
-| `__circle` | `—` | 16px circle; the selected state is a thick border, not a drawn dot |
-| `RadioGroup` | `RadioGroup` | keeps one value, provides the group name and orientation |
+| Part         | RAC export   | Responsibility                                                     |
+| ------------ | ------------ | ------------------------------------------------------------------ |
+| `Radio`      | `Radio`      | label wrapper + `role=radio`, publishes `data-selected`            |
+| `__circle`   | `—`          | 16px circle; the selected state is a thick border, not a drawn dot |
+| `RadioGroup` | `RadioGroup` | keeps one value, provides the group name and orientation           |
 
 ## Usage
 
@@ -23,9 +23,12 @@ Chooses exactly one option from a short, visible list. If the list is longer tha
 import { Radio, RadioGroup } from '@patricktabar/redrick-react/radio';
 import '@patricktabar/redrick-react/radio/styles.css';
 
-<RadioGroup aria-label="Billing period" defaultValue="monthly">
-  <Radio value="monthly">Monthly</Radio>
-  <Radio value="yearly">Yearly</Radio>
+<RadioGroup
+  aria-label='Billing period'
+  defaultValue='monthly'
+>
+  <Radio value='monthly'>Monthly</Radio>
+  <Radio value='yearly'>Yearly</Radio>
 </RadioGroup>;
 ```
 
@@ -33,11 +36,11 @@ import '@patricktabar/redrick-react/radio/styles.css';
 
 ## States
 
-| State | Attribute | Result |
-| --- | --- | --- |
-| selected | `data-selected` | accent border, 5px thickness |
-| focus-visible | `data-focus-visible` | ring around the circle |
-| disabled | `data-disabled` | 50% opacity (group or item) |
+| State         | Attribute            | Result                       |
+| ------------- | -------------------- | ---------------------------- |
+| selected      | `data-selected`      | accent border, 5px thickness |
+| focus-visible | `data-focus-visible` | ring around the circle       |
+| disabled      | `data-disabled`      | 50% opacity (group or item)  |
 
 <Canvas of={Stories.Selected} />
 
@@ -51,10 +54,10 @@ When the whole card is the target, the card supplies the border and the radio on
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-radio-size` | 16px × --rdk-scale-space |
-| `--rdk-radio-on` | --rdk-tone-accent-solid |
+| Variable             | Default                   |
+| -------------------- | ------------------------- |
+| `--rdk-radio-size`   | 16px × --rdk-scale-space  |
+| `--rdk-radio-on`     | --rdk-tone-accent-solid   |
 | `--rdk-radio-border` | --rdk-color-border-strong |
 
 ## Accessibility
@@ -68,37 +71,48 @@ When the whole card is the target, the card supplies the border and the radio on
 **Billing period**
 
 ```tsx
-<RadioGroup aria-label="Billing" defaultValue="monthly">
-  <Radio value="monthly">Monthly</Radio>
-  <Radio value="yearly">Yearly (save 20%)</Radio>
+<RadioGroup
+  aria-label='Billing'
+  defaultValue='monthly'
+>
+  <Radio value='monthly'>Monthly</Radio>
+  <Radio value='yearly'>Yearly (save 20%)</Radio>
 </RadioGroup>
 ```
 
 **Plan cards**
 
 ```tsx
-<RadioGroup aria-label="Plan">
-  <Radio value="solo">Solo — 1 seat</Radio>
-  <Radio value="team">Team — 5 seats</Radio>
+<RadioGroup aria-label='Plan'>
+  <Radio value='solo'>Solo — 1 seat</Radio>
+  <Radio value='team'>Team — 5 seats</Radio>
 </RadioGroup>
 ```
 
 **Disabled option with explanation**
 
 ```tsx
-<RadioGroup aria-label="Region" defaultValue="eu">
-  <Radio value="eu">Europe</Radio>
-  <Radio value="us" isDisabled>United States (not available)</Radio>
+<RadioGroup
+  aria-label='Region'
+  defaultValue='eu'
+>
+  <Radio value='eu'>Europe</Radio>
+  <Radio
+    value='us'
+    isDisabled
+  >
+    United States (not available)
+  </Radio>
 </RadioGroup>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Keep options visible | Hide choices behind a select for 3 items |
-| Use the group name for the question | Name each radio after the question |
-| Preselect the safe default | Preselect consent |
+| Do                                  | Don't                                    |
+| ----------------------------------- | ---------------------------------------- |
+| Keep options visible                | Hide choices behind a select for 3 items |
+| Use the group name for the question | Name each radio after the question       |
+| Preselect the safe default          | Preselect consent                        |
 
 ## Related
 

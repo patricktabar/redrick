@@ -42,13 +42,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...props}
     >
       {startIcon ? (
-        <span className="rdk-button__icon" aria-hidden="true">
+        <span
+          className='rdk-button__icon'
+          aria-hidden='true'
+        >
           {startIcon}
         </span>
       ) : null}
       {children}
       {endIcon ? (
-        <span className="rdk-button__icon" aria-hidden="true">
+        <span
+          className='rdk-button__icon'
+          aria-hidden='true'
+        >
           {endIcon}
         </span>
       ) : null}

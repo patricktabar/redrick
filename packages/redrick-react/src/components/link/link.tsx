@@ -37,13 +37,19 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       {...props}
     >
       {startIcon ? (
-        <span className="rdk-link__icon" aria-hidden="true">
+        <span
+          className='rdk-link__icon'
+          aria-hidden='true'
+        >
           {startIcon}
         </span>
       ) : null}
       {children}
       {endIcon ? (
-        <span className="rdk-link__icon" aria-hidden="true">
+        <span
+          className='rdk-link__icon'
+          aria-hidden='true'
+        >
           {endIcon}
         </span>
       ) : null}

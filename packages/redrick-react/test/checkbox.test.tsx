@@ -31,7 +31,7 @@ describe('Checkbox', () => {
 
   it('groups checkboxes with a group label', () => {
     render(
-      <CheckboxGroup aria-label="Channels">
+      <CheckboxGroup aria-label='Channels'>
         <Checkbox>Email</Checkbox>
         <Checkbox>SMS</Checkbox>
       </CheckboxGroup>,
@@ -42,7 +42,14 @@ describe('Checkbox', () => {
 
   it('respects isDisabled', async () => {
     const onChange = vi.fn();
-    render(<Checkbox isDisabled onChange={onChange}>Off</Checkbox>);
+    render(
+      <Checkbox
+        isDisabled
+        onChange={onChange}
+      >
+        Off
+      </Checkbox>,
+    );
     await userEvent.click(screen.getByRole('checkbox', { name: 'Off' }));
     expect(onChange).not.toHaveBeenCalled();
   });

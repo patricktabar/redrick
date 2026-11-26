@@ -52,7 +52,10 @@ Themes are attribute-scoped and need no JavaScript:
 Or pick a scheme and let a theme provide the variant:
 
 ```html
-<html data-rdk-palette="redrick" data-rdk-scheme="dark"></html>
+<html
+  data-rdk-palette="redrick"
+  data-rdk-scheme="dark"
+></html>
 ```
 
 Override anything, in this order of preference:

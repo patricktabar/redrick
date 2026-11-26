@@ -11,15 +11,15 @@ A text input that filters a list as you type. Use it when the option set is long
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `ComboBox.Root` | `ComboBox` | query, selection, filtering |
-| `ComboBox.Label` | `Label` | names the input |
-| `ComboBox.Group` | `Group` | the bordered row; `data-focus-within` |
-| `ComboBox.Input` | `Input` | `role=combobox`; typing opens the list |
-| `ComboBox.Toggle` | `Button` | opens the full list without typing |
-| `ComboBox.Popover` | `Popover` | anchored list, `min-inline-size: var(--trigger-width)` |
-| `ComboBox.List / .Item` | `ListBox / ListBoxItem` | filtered options |
+| Part                    | RAC export              | Responsibility                                         |
+| ----------------------- | ----------------------- | ------------------------------------------------------ |
+| `ComboBox.Root`         | `ComboBox`              | query, selection, filtering                            |
+| `ComboBox.Label`        | `Label`                 | names the input                                        |
+| `ComboBox.Group`        | `Group`                 | the bordered row; `data-focus-within`                  |
+| `ComboBox.Input`        | `Input`                 | `role=combobox`; typing opens the list                 |
+| `ComboBox.Toggle`       | `Button`                | opens the full list without typing                     |
+| `ComboBox.Popover`      | `Popover`               | anchored list, `min-inline-size: var(--trigger-width)` |
+| `ComboBox.List / .Item` | `ListBox / ListBoxItem` | filtered options                                       |
 
 ## Usage
 
@@ -30,12 +30,12 @@ import '@patricktabar/redrick-react/combo-box/styles.css';
 <ComboBox.Root>
   <ComboBox.Label>City</ComboBox.Label>
   <ComboBox.Group>
-    <ComboBox.Input placeholder="Start typing" />
+    <ComboBox.Input placeholder='Start typing' />
     <ComboBox.Toggle />
   </ComboBox.Group>
   <ComboBox.Popover>
     <ComboBox.List>
-      <ComboBox.Item id="berlin">Berlin</ComboBox.Item>
+      <ComboBox.Item id='berlin'>Berlin</ComboBox.Item>
     </ComboBox.List>
   </ComboBox.Popover>
 </ComboBox.Root>;
@@ -55,11 +55,11 @@ The input text becomes the selected label; `data-selected` marks the option in t
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-combobox__group` | height, border, radius |
-| `--rdk-combobox__input` | transparent input |
-| `--rdk-combobox__toggle` | 24px chevron button |
+| Variable                 | Default                |
+| ------------------------ | ---------------------- |
+| `--rdk-combobox__group`  | height, border, radius |
+| `--rdk-combobox__input`  | transparent input      |
+| `--rdk-combobox__toggle` | 24px chevron button    |
 
 ## Accessibility
 
@@ -74,10 +74,15 @@ The input text becomes the selected label; `data-selected` marks the option in t
 ```tsx
 <ComboBox.Root>
   <ComboBox.Label>Country</ComboBox.Label>
-  <ComboBox.Group><ComboBox.Input /><ComboBox.Toggle /></ComboBox.Group>
-  <ComboBox.Popover><ComboBox.List>
-    <ComboBox.Item id="pt">Portugal</ComboBox.Item>
-  </ComboBox.List></ComboBox.Popover>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+  <ComboBox.Popover>
+    <ComboBox.List>
+      <ComboBox.Item id='pt'>Portugal</ComboBox.Item>
+    </ComboBox.List>
+  </ComboBox.Popover>
 </ComboBox.Root>
 ```
 
@@ -86,29 +91,47 @@ The input text becomes the selected label; `data-selected` marks the option in t
 ```tsx
 <ComboBox.Root onInputChange={search}>
   <ComboBox.Label>Customer</ComboBox.Label>
-  <ComboBox.Group><ComboBox.Input /><ComboBox.Toggle /></ComboBox.Group>
-  <ComboBox.Popover><ComboBox.List>{results.map((r) => (
-    <ComboBox.Item key={r.id} id={r.id}>{r.name}</ComboBox.Item>
-  ))}</ComboBox.List></ComboBox.Popover>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+  <ComboBox.Popover>
+    <ComboBox.List>
+      {results.map((r) => (
+        <ComboBox.Item
+          key={r.id}
+          id={r.id}
+        >
+          {r.name}
+        </ComboBox.Item>
+      ))}
+    </ComboBox.List>
+  </ComboBox.Popover>
 </ComboBox.Root>
 ```
 
 **Allows custom value**
 
 ```tsx
-<ComboBox.Root allowsCustomValue menuTrigger="focus">
+<ComboBox.Root
+  allowsCustomValue
+  menuTrigger='focus'
+>
   <ComboBox.Label>Tag</ComboBox.Label>
-  <ComboBox.Group><ComboBox.Input /><ComboBox.Toggle /></ComboBox.Group>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
 </ComboBox.Root>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Use ComboBox for long or remote lists | Use it for 3 fixed options |
-| Debounce `onInputChange` for remote data | Query on every keystroke |
-| Keep `id` stable and semantic | Use array indices as ids |
+| Do                                       | Don't                      |
+| ---------------------------------------- | -------------------------- |
+| Use ComboBox for long or remote lists    | Use it for 3 fixed options |
+| Debounce `onInputChange` for remote data | Query on every keystroke   |
+| Keep `id` stable and semantic            | Use array indices as ids   |
 
 ## Related
 

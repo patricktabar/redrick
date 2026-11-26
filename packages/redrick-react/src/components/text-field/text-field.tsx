@@ -14,23 +14,24 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './text-field.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextFieldRoot(
-  { className, ...props },
-  ref,
-) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextFieldRoot({ className, ...props }, ref) {
   return (
     <RACTextField
       ref={ref}
-      className={(renderProps) =>
-        cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     />
   );
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({ className, ...props }, ref) {
-  return <RACLabel ref={ref} className={cx('rdk-field__label', className)} {...props} />;
+  return (
+    <RACLabel
+      ref={ref}
+      className={cx('rdk-field__label', className)}
+      {...props}
+    />
+  );
 });
 
 const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, ...props }, ref) {
@@ -46,11 +47,15 @@ const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput
 });
 
 /** Description slot: RAC wires `aria-describedby` for us. */
-const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescription(
-  { className, ...props },
-  ref,
-) {
-  return <RACText ref={ref} slot="description" className={cx('rdk-field__hint', className)} {...props} />;
+const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescription({ className, ...props }, ref) {
+  return (
+    <RACText
+      ref={ref}
+      slot='description'
+      className={cx('rdk-field__hint', className)}
+      {...props}
+    />
+  );
 });
 
 const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldError({ className, ...props }, ref) {

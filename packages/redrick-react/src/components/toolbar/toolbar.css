@@ -1,0 +1,33 @@
+@layer rdk.components {
+  .rdk-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    padding: var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-toolbar[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rdk-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-toolbar__group[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+
+  .rdk-toolbar__separator {
+    align-self: stretch;
+    inline-size: 1px;
+    margin-inline: var(--rdk-space-100);
+    background: var(--rdk-color-border-subtle);
+  }
+}

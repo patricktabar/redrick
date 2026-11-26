@@ -6,8 +6,8 @@ import { Radio, RadioGroup } from '../src/components/radio/radio.tsx';
 describe('Radio', () => {
   it('renders a labelled radio', () => {
     render(
-      <RadioGroup aria-label="Plan">
-        <Radio value="monthly">Monthly</Radio>
+      <RadioGroup aria-label='Plan'>
+        <Radio value='monthly'>Monthly</Radio>
       </RadioGroup>,
     );
     expect(screen.getByRole('radio', { name: 'Monthly' })).not.toBeChecked();
@@ -16,9 +16,12 @@ describe('Radio', () => {
   it('selects on click and reports the value', async () => {
     const onChange = vi.fn();
     render(
-      <RadioGroup aria-label="Plan" onChange={onChange}>
-        <Radio value="monthly">Monthly</Radio>
-        <Radio value="yearly">Yearly</Radio>
+      <RadioGroup
+        aria-label='Plan'
+        onChange={onChange}
+      >
+        <Radio value='monthly'>Monthly</Radio>
+        <Radio value='yearly'>Yearly</Radio>
       </RadioGroup>,
     );
     await userEvent.click(screen.getByRole('radio', { name: 'Yearly' }));
@@ -28,9 +31,12 @@ describe('Radio', () => {
 
   it('keeps a single selection in the group', async () => {
     render(
-      <RadioGroup aria-label="Plan" defaultValue="monthly">
-        <Radio value="monthly">Monthly</Radio>
-        <Radio value="yearly">Yearly</Radio>
+      <RadioGroup
+        aria-label='Plan'
+        defaultValue='monthly'
+      >
+        <Radio value='monthly'>Monthly</Radio>
+        <Radio value='yearly'>Yearly</Radio>
       </RadioGroup>,
     );
     await userEvent.click(screen.getByRole('radio', { name: 'Yearly' }));
@@ -41,8 +47,12 @@ describe('Radio', () => {
   it('respects isDisabled on the group', async () => {
     const onChange = vi.fn();
     render(
-      <RadioGroup aria-label="Plan" isDisabled onChange={onChange}>
-        <Radio value="monthly">Monthly</Radio>
+      <RadioGroup
+        aria-label='Plan'
+        isDisabled
+        onChange={onChange}
+      >
+        <Radio value='monthly'>Monthly</Radio>
       </RadioGroup>,
     );
     await userEvent.click(screen.getByRole('radio', { name: 'Monthly' }));

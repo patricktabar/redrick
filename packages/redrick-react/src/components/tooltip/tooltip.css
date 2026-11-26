@@ -19,10 +19,18 @@
     animation: rdk-tooltip-in 120ms var(--rdk-motion-ease);
   }
 
-  .rdk-tooltip[data-placement='top'] { --rdk-tooltip-origin: bottom; }
-  .rdk-tooltip[data-placement='bottom'] { --rdk-tooltip-origin: top; }
-  .rdk-tooltip[data-placement='left'] { --rdk-tooltip-origin: right; }
-  .rdk-tooltip[data-placement='right'] { --rdk-tooltip-origin: left; }
+  .rdk-tooltip[data-placement='top'] {
+    --rdk-tooltip-origin: bottom;
+  }
+  .rdk-tooltip[data-placement='bottom'] {
+    --rdk-tooltip-origin: top;
+  }
+  .rdk-tooltip[data-placement='left'] {
+    --rdk-tooltip-origin: right;
+  }
+  .rdk-tooltip[data-placement='right'] {
+    --rdk-tooltip-origin: left;
+  }
 
   .rdk-tooltip__arrow {
     display: block;

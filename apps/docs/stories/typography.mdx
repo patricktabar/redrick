@@ -14,10 +14,10 @@ family together — never set `font-size` alone in a component, or you inherit a
 
 ## Anatomy
 
-| Part | Element | Notes |
-| --- | --- | --- |
-| `Heading` | `<h1>`…`<h6>` | `level` sets the element, `size` overrides the visual role |
-| `Text` | `<span>` by default | `as` accepts `span` `p` `div` `label` `strong` `em` `small` `code` |
+| Part      | Element             | Notes                                                              |
+| --------- | ------------------- | ------------------------------------------------------------------ |
+| `Heading` | `<h1>`…`<h6>`       | `level` sets the element, `size` overrides the visual role         |
+| `Text`    | `<span>` by default | `as` accepts `span` `p` `div` `label` `strong` `em` `small` `code` |
 
 Both publish `data-role` (the M3 role) and `data-tone` (colour intent).
 
@@ -64,14 +64,14 @@ cells — never for prose.
 
 ## Tokens
 
-| Variable | Source |
-| --- | --- |
-| `--rdk-font-size-<role>` | `calc(<rem> × --rdk-scale-font)` |
-| `--rdk-line-height-<role>` | unitless ratio (e.g. `1.429`) |
-| `--rdk-font-weight-<role>` | 400 / 500 |
-| `--rdk-letter-spacing-<role>` | em (e.g. `0.007em`) |
-| `--rdk-font-family-<role>` | sans, or mono for `code` |
-| `--rdk-color-fg-*` | tone → colour |
+| Variable                      | Source                           |
+| ----------------------------- | -------------------------------- |
+| `--rdk-font-size-<role>`      | `calc(<rem> × --rdk-scale-font)` |
+| `--rdk-line-height-<role>`    | unitless ratio (e.g. `1.429`)    |
+| `--rdk-font-weight-<role>`    | 400 / 500                        |
+| `--rdk-letter-spacing-<role>` | em (e.g. `0.007em`)              |
+| `--rdk-font-family-<role>`    | sans, or mono for `code`         |
+| `--rdk-color-fg-*`            | tone → colour                    |
 
 ## Accessibility
 
@@ -88,7 +88,12 @@ cells — never for prose.
 ```tsx
 <header>
   <Heading level={1}>Billing</Heading>
-  <Text size="body-md" tone="muted">Invoices, credits and payment history.</Text>
+  <Text
+    size='body-md'
+    tone='muted'
+  >
+    Invoices, credits and payment history.
+  </Text>
 </header>
 ```
 
@@ -96,28 +101,53 @@ cells — never for prose.
 
 ```tsx
 <div>
-  <Text size="label-md" tone="muted">Monthly revenue</Text>
-  <Text size="title-lg" numeric>€ 48,120.00</Text>
-  <Text size="label-sm" tone="accent">+12.4% vs last month</Text>
+  <Text
+    size='label-md'
+    tone='muted'
+  >
+    Monthly revenue
+  </Text>
+  <Text
+    size='title-lg'
+    numeric
+  >
+    € 48,120.00
+  </Text>
+  <Text
+    size='label-sm'
+    tone='accent'
+  >
+    +12.4% vs last month
+  </Text>
 </div>
 ```
 
 **Inline code inside prose**
 
 ```tsx
-<Text as="p" size="body-lg">
-  Set the variable to <Text as="code" size="code">--rdk-color-accent-bg</Text> before first paint.
+<Text
+  as='p'
+  size='body-lg'
+>
+  Set the variable to{' '}
+  <Text
+    as='code'
+    size='code'
+  >
+    --rdk-color-accent-bg
+  </Text>{' '}
+  before first paint.
 </Text>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
-| Pick a role (`body-md`) | Set `font-size` + `line-height` by hand |
-| Use `size` to make a heading visually smaller | Use `level={4}` for an `h2` |
-| Use `numeric` for aligned figures | Use monospace for numbers in prose |
-| Keep one `h1` per page | Use headings for visual weight without structure |
+| Do                                            | Don't                                            |
+| --------------------------------------------- | ------------------------------------------------ |
+| Pick a role (`body-md`)                       | Set `font-size` + `line-height` by hand          |
+| Use `size` to make a heading visually smaller | Use `level={4}` for an `h2`                      |
+| Use `numeric` for aligned figures             | Use monospace for numbers in prose               |
+| Keep one `h1` per page                        | Use headings for visual weight without structure |
 
 ## Related
 

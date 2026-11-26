@@ -93,12 +93,8 @@ function cssDecls(map: Record<string, string>): string {
 }
 
 function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Record<string, string>): string {
-  const semantic = Object.fromEntries(
-    Object.entries(all).filter(([path]) => !(path in primitives)),
-  );
-  const referenced = Object.fromEntries(
-    Object.entries(semantic).map(([path, value]) => [path, value]),
-  );
+  const semantic = Object.fromEntries(Object.entries(all).filter(([path]) => !(path in primitives)));
+  const referenced = Object.fromEntries(Object.entries(semantic).map(([path, value]) => [path, value]));
   return [
     `/* Redrick theme: ${facets.name} (${facets.id}, ${facets.scheme}) */`,
     `@layer rdk.theme.variant {`,

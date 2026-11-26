@@ -5,16 +5,19 @@ import { Select } from '../src/components/select/select.tsx';
 
 const renderSelect = (onChange?: (k: unknown) => void) =>
   render(
-    <Select.Root aria-label="Plan" onChange={onChange}>
+    <Select.Root
+      aria-label='Plan'
+      onChange={onChange}
+    >
       <Select.Label>Plan</Select.Label>
       <Select.Trigger>
         <Select.Value />
       </Select.Trigger>
       <Select.Popover>
         <Select.List>
-          <Select.Item id="solo">Solo</Select.Item>
-          <Select.Item id="team">Team</Select.Item>
-          <Select.Item id="enterprise">Enterprise</Select.Item>
+          <Select.Item id='solo'>Solo</Select.Item>
+          <Select.Item id='team'>Team</Select.Item>
+          <Select.Item id='enterprise'>Enterprise</Select.Item>
         </Select.List>
       </Select.Popover>
     </Select.Root>,

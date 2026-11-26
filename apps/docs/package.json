@@ -20,6 +20,6 @@
     "remark-gfm": "^4.0.1",
     "storybook": "10.6.9",
     "storybook-react-rsbuild": "3.6.4",
-    "typescript": "7.0.2"
+    "typescript": "6.0.3"
   }
 }

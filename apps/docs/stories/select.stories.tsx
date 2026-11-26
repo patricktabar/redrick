@@ -16,10 +16,19 @@ export const Playground: Story = {
     <div style={{ maxWidth: 320 }}>
       <Select.Root>
         <Select.Label>Plan</Select.Label>
-        <Select.Trigger><Select.Value /></Select.Trigger>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
         <Select.Popover>
           <Select.List>
-            {options.map((o) => <Select.Item key={o.id} id={o.id}>{o.label}</Select.Item>)}
+            {options.map((o) => (
+              <Select.Item
+                key={o.id}
+                id={o.id}
+              >
+                {o.label}
+              </Select.Item>
+            ))}
           </Select.List>
         </Select.Popover>
       </Select.Root>
@@ -30,13 +39,15 @@ export const Playground: Story = {
 export const WithPlaceholder: Story = {
   render: () => (
     <div style={{ maxWidth: 320 }}>
-      <Select.Root placeholder="Choose a region">
+      <Select.Root placeholder='Choose a region'>
         <Select.Label>Region</Select.Label>
-        <Select.Trigger><Select.Value /></Select.Trigger>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
         <Select.Popover>
           <Select.List>
-            <Select.Item id="eu">Europe</Select.Item>
-            <Select.Item id="us">United States</Select.Item>
+            <Select.Item id='eu'>Europe</Select.Item>
+            <Select.Item id='us'>United States</Select.Item>
           </Select.List>
         </Select.Popover>
       </Select.Root>
@@ -47,10 +58,19 @@ export const WithPlaceholder: Story = {
 export const Disabled: Story = {
   render: () => (
     <div style={{ maxWidth: 320 }}>
-      <Select.Root isDisabled defaultValue="solo">
+      <Select.Root
+        isDisabled
+        defaultValue='solo'
+      >
         <Select.Label>Plan</Select.Label>
-        <Select.Trigger><Select.Value /></Select.Trigger>
-        <Select.Popover><Select.List><Select.Item id="solo">Solo</Select.Item></Select.List></Select.Popover>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='solo'>Solo</Select.Item>
+          </Select.List>
+        </Select.Popover>
       </Select.Root>
     </div>
   ),

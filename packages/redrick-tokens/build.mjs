@@ -12,7 +12,11 @@ const manifest = JSON.parse(readFileSync(new URL('./presets/manifest.json', impo
 
 // 1. base tokens: primitives + semantic defaults on :root
 await new StyleDictionary(
-  config({ source: ['tokens/**/*.json'], destination: 'tokens.css', blocks: [{ selector: ':root', layer: 'rdk.tokens' }] }),
+  config({
+    source: ['tokens/**/*.json'],
+    destination: 'tokens.css',
+    blocks: [{ selector: ':root', layer: 'rdk.tokens' }],
+  }),
 ).buildAllPlatforms();
 
 // 2. machine-readable artifact (MCP, coverage, studio)

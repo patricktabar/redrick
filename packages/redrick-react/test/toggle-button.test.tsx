@@ -23,9 +23,13 @@ describe('ToggleButton', () => {
 
   it('single-select groups expose radio semantics', async () => {
     render(
-      <ToggleButtonGroup selectionMode="single" aria-label="Alignment" defaultSelectedKeys={['left']}>
-        <ToggleButton id="left">Left</ToggleButton>
-        <ToggleButton id="center">Center</ToggleButton>
+      <ToggleButtonGroup
+        selectionMode='single'
+        aria-label='Alignment'
+        defaultSelectedKeys={['left']}
+      >
+        <ToggleButton id='left'>Left</ToggleButton>
+        <ToggleButton id='center'>Center</ToggleButton>
       </ToggleButtonGroup>,
     );
     expect(screen.getByRole('radiogroup', { name: 'Alignment' })).toBeInTheDocument();
@@ -36,9 +40,12 @@ describe('ToggleButton', () => {
 
   it('multi-select groups keep button semantics', () => {
     render(
-      <ToggleButtonGroup selectionMode="multiple" aria-label="Formatting">
-        <ToggleButton id="b">Bold</ToggleButton>
-        <ToggleButton id="i">Italic</ToggleButton>
+      <ToggleButtonGroup
+        selectionMode='multiple'
+        aria-label='Formatting'
+      >
+        <ToggleButton id='b'>Bold</ToggleButton>
+        <ToggleButton id='i'>Italic</ToggleButton>
       </ToggleButtonGroup>,
     );
     expect(screen.getAllByRole('button')).toHaveLength(2);

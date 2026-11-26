@@ -10,10 +10,10 @@ const renderMenu = (onAction?: (k: string) => void) =>
       <Button>Actions</Button>
       <Menu.Popover>
         <Menu.Root onAction={onAction as never}>
-          <Menu.Item id="rename">Rename</Menu.Item>
-          <Menu.Item id="duplicate">Duplicate</Menu.Item>
+          <Menu.Item id='rename'>Rename</Menu.Item>
+          <Menu.Item id='duplicate'>Duplicate</Menu.Item>
           <Menu.Separator />
-          <Menu.Item id="delete">Delete</Menu.Item>
+          <Menu.Item id='delete'>Delete</Menu.Item>
         </Menu.Root>
       </Menu.Popover>
     </Menu.Trigger>,

@@ -1,14 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "jsx": "react-jsx"
   },
-  "include": [
-    ".storybook/**/*.ts",
-    "stories/**/*.ts",
-    "stories/**/*.tsx"
-  ]
+  "include": [".storybook/**/*.ts", "stories/**/*.ts", "stories/**/*.tsx"]
 }

@@ -5,15 +5,20 @@ import { Tabs } from '../src/components/tabs/tabs.tsx';
 
 const renderTabs = () =>
   render(
-    <Tabs.Root defaultSelectedKey="overview">
-      <Tabs.List aria-label="Project sections">
-        <Tabs.Tab id="overview">Overview</Tabs.Tab>
-        <Tabs.Tab id="activity">Activity</Tabs.Tab>
-        <Tabs.Tab id="settings" isDisabled>Settings</Tabs.Tab>
+    <Tabs.Root defaultSelectedKey='overview'>
+      <Tabs.List aria-label='Project sections'>
+        <Tabs.Tab id='overview'>Overview</Tabs.Tab>
+        <Tabs.Tab id='activity'>Activity</Tabs.Tab>
+        <Tabs.Tab
+          id='settings'
+          isDisabled
+        >
+          Settings
+        </Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel id="overview">Overview panel</Tabs.Panel>
-      <Tabs.Panel id="activity">Activity panel</Tabs.Panel>
-      <Tabs.Panel id="settings">Settings panel</Tabs.Panel>
+      <Tabs.Panel id='overview'>Overview panel</Tabs.Panel>
+      <Tabs.Panel id='activity'>Activity panel</Tabs.Panel>
+      <Tabs.Panel id='settings'>Settings panel</Tabs.Panel>
     </Tabs.Root>,
   );
 

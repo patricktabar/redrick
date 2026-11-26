@@ -10,7 +10,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: () => (
     <Popover.Trigger>
-      <Button emphasis="outline">Filters</Button>
+      <Button emphasis='outline'>Filters</Button>
       <Popover.Root>
         <Popover.Panel>
           <Popover.Title>Filters</Popover.Title>
@@ -27,7 +27,7 @@ export const Playground: Story = {
 export const WithArrow: Story = {
   render: () => (
     <Popover.Trigger>
-      <Button emphasis="ghost">Details</Button>
+      <Button emphasis='ghost'>Details</Button>
       <Popover.Root>
         <Popover.Arrow />
         <Popover.Panel>

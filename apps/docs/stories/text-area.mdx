@@ -11,13 +11,13 @@ Multi-line text input. Same parts and aria wiring as `TextField`, with a resizab
 
 ## Anatomy
 
-| Part | RAC export | Responsibility |
-| --- | --- | --- |
-| `TextArea.Root` | `TextField` | context: id, validity, required |
-| `TextArea.Label` | `Label` | htmlFor wiring |
-| `TextArea.Control` | `TextArea` | id, aria-describedby, aria-invalid, aria-required |
-| `TextArea.Description` | `Text slot=description` | help text |
-| `TextArea.Error` | `FieldError` | replaces the description when invalid |
+| Part                   | RAC export              | Responsibility                                    |
+| ---------------------- | ----------------------- | ------------------------------------------------- |
+| `TextArea.Root`        | `TextField`             | context: id, validity, required                   |
+| `TextArea.Label`       | `Label`                 | htmlFor wiring                                    |
+| `TextArea.Control`     | `TextArea`              | id, aria-describedby, aria-invalid, aria-required |
+| `TextArea.Description` | `Text slot=description` | help text                                         |
+| `TextArea.Error`       | `FieldError`            | replaces the description when invalid             |
 
 ## Usage
 
@@ -44,21 +44,21 @@ Same rule as TextField: help text persists, errors replace it, both are referenc
 
 ## States
 
-| State | Attribute | Result |
-| --- | --- | --- |
-| focus-visible | `data-focus-visible` | 2px ring |
-| invalid | `data-invalid` | danger border |
-| disabled | `data-disabled` | 50% opacity |
+| State         | Attribute            | Result        |
+| ------------- | -------------------- | ------------- |
+| focus-visible | `data-focus-visible` | 2px ring      |
+| invalid       | `data-invalid`       | danger border |
+| disabled      | `data-disabled`      | 50% opacity   |
 
 <Canvas of={Stories.Disabled} />
 
 ## Tokens
 
-| Variable | Default |
-| --- | --- |
-| `--rdk-textarea-min-height` | 80px × --rdk-scale-space |
-| `--rdk-field-control-bg` | --rdk-color-bg-surface |
-| `--rdk-field-border` | --rdk-color-border-default |
+| Variable                    | Default                    |
+| --------------------------- | -------------------------- |
+| `--rdk-textarea-min-height` | 80px × --rdk-scale-space   |
+| `--rdk-field-control-bg`    | --rdk-color-bg-surface     |
+| `--rdk-field-border`        | --rdk-color-border-default |
 
 ## Accessibility
 
@@ -73,7 +73,10 @@ Same rule as TextField: help text persists, errors replace it, both are referenc
 ```tsx
 <TextArea.Root>
   <TextArea.Label>Comment</TextArea.Label>
-  <TextArea.Control rows={4} placeholder="Add a note…" />
+  <TextArea.Control
+    rows={4}
+    placeholder='Add a note…'
+  />
   <TextArea.Description>Markdown is not supported.</TextArea.Description>
 </TextArea.Root>
 ```
@@ -93,17 +96,20 @@ Same rule as TextField: help text persists, errors replace it, both are referenc
 ```tsx
 <TextArea.Root isDisabled>
   <TextArea.Label>Resolution</TextArea.Label>
-  <TextArea.Control rows={3} defaultValue="Refunded on 12 May." />
+  <TextArea.Control
+    rows={3}
+    defaultValue='Refunded on 12 May.'
+  />
 </TextArea.Root>
 ```
 
 ## Do / Don't
 
-| Do | Don't |
-| --- | --- |
+| Do                                     | Don't                              |
+| -------------------------------------- | ---------------------------------- |
 | Use `rows` to set a comfortable height | Let it grow unbounded with content |
-| Resize vertically | Allow horizontal resize |
-| Keep the label visible above the box | Use the placeholder as the label |
+| Resize vertically                      | Allow horizontal resize            |
+| Keep the label visible above the box   | Use the placeholder as the label   |
 
 ## Related
 

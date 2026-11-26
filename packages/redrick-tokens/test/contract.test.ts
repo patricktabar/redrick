@@ -68,9 +68,22 @@ describe('semantic contract', () => {
   it('maps every legacy alias onto an M3 role', () => {
     const aliases = ['control', 'label', 'body', 'body-sm', 'title', 'title-lg', 'display', 'metric'];
     const roles = new Set([
-      'display-lg', 'display-md', 'display-sm', 'headline-lg', 'headline-md', 'headline-sm',
-      'title-lg', 'title-md', 'title-sm', 'body-lg', 'body-md', 'body-sm',
-      'label-lg', 'label-md', 'label-sm', 'code',
+      'display-lg',
+      'display-md',
+      'display-sm',
+      'headline-lg',
+      'headline-md',
+      'headline-sm',
+      'title-lg',
+      'title-md',
+      'title-sm',
+      'body-lg',
+      'body-md',
+      'body-sm',
+      'label-lg',
+      'label-md',
+      'label-sm',
+      'code',
     ]);
     for (const alias of aliases) {
       const ref = REF.exec(semantic.fontSize[alias].$value)?.[1] ?? '';
