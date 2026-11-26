@@ -20,19 +20,30 @@ one of them.
 
 ### Registry
 
-The repo pins the **public** registry in `.npmrc` (`https://registry.npmjs.org/`). Corporate mirrors are
-expected to forward a subset of npm: when one lags, `pnpm install` resolves stale metadata and Corepack cannot
-find the pinned pnpm at all, which is a bootstrap failure rather than a dependency problem. Override per machine
-with `pnpm config set registry … --location project` if you must, but do not commit it.
+The repo deliberately does **not** pin a registry. A committed `registry=` line is either wrong for a machine
+that can only reach a corporate mirror, or wrong for everyone else; either way the failure is a spinner, not an
+error. Check what your machine uses and leave it alone:
+
+```bash
+pnpm config get registry
+```
+
+Set it per machine, never in the repo:
+
+```bash
+pnpm config set registry https://registry.npmjs.org/ --location user
+```
 
 ### If a script looks stuck
 
 Run `node tools/doctor.mjs`. It prints node, pnpm, registry, lockfile and TypeScript with a timing per step, so a
 hang turns into a named step. Two very different failures hide behind "pnpm is stuck":
 
-- **`pnpm --version` itself hangs** — the package manager bootstrap. There is no `packageManager` pin in this repo
-  any more (see below), so this means Corepack is still configured globally, or a `packageManager` field was added
-  back. `unset COREPACK_HOME` or `COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack disable` gets you unstuck.
+- **`pnpm --version` itself hangs** — the package manager bootstrap is trying to download something. Nothing in
+  this repo asks for that any more: Corepack is still enabled globally, or a `packageManager` field was added back.
+  `corepack disable` (and `unset COREPACK_HOME`) gets you unstuck.
+- **A spinner with no progress during `pnpm install`** — the registry is unreachable from that machine. Run
+  `pnpm config get registry`; if it points at npmjs and your network only reaches a mirror, that is the hang.
 - **`pnpm --version` is instant but a script hangs** — a long-running task, not a hang: `pnpm dev` prints nothing
   until Storybook finishes its first build (30-90 s on a cold cache), and turbo buffers output until then.
   `pnpm dev:studio` is the faster one to sanity-check the toolchain.
