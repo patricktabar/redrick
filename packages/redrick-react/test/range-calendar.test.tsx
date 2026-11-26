@@ -1,5 +1,5 @@
 import { parseDate } from '@internationalized/date';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { RangeCalendar } from '../src/components/range-calendar/range-calendar.tsx';
@@ -50,7 +50,7 @@ describe('RangeCalendar', () => {
     const day = (n: string) =>
       Array.from(document.querySelectorAll('.rdk-calendar__cell'))
         .filter((c) => c.textContent?.trim() === n)
-        .map((c) => (c.firstElementChild ?? c) as HTMLElement)[0];
+        .map((c) => (c.firstElementChild ?? c) as HTMLElement)[0] as HTMLElement;
     // The pressable element is the cell's inner button; onChange fires once the end is chosen.
     await userEvent.click(day('20'));
     await userEvent.click(day('24'));

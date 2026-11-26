@@ -1,12 +1,13 @@
 import { parseDate } from '@internationalized/date';
 import { Calendar } from '@patricktabar/redrick-react/calendar';
+import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Calendar', component: Calendar.Root } satisfies Meta<typeof Calendar.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Full = (props: { defaultValue?: any; isDisabled?: boolean }) => (
+const Full = (props: { defaultValue?: DateValue; isDisabled?: boolean }) => (
   <Calendar.Root
     aria-label='Due date'
     {...props}

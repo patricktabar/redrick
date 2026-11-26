@@ -1,13 +1,14 @@
 import { parseDate } from '@internationalized/date';
 import { Calendar } from '@patricktabar/redrick-react/calendar';
 import { DatePicker } from '@patricktabar/redrick-react/date-picker';
+import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/DatePicker', component: DatePicker.Root } satisfies Meta<typeof DatePicker.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Picker = (props: { defaultValue?: any; isDisabled?: boolean }) => (
+const Picker = (props: { defaultValue?: DateValue; isDisabled?: boolean }) => (
   <div style={{ maxWidth: 240 }}>
     <DatePicker.Root {...props}>
       <DatePicker.Label>Due date</DatePicker.Label>

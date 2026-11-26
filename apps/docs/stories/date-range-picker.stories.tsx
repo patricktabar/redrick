@@ -9,7 +9,7 @@ const meta = { title: 'Components/DateRangePicker', component: DateRangePicker.R
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Picker = (props: { defaultValue?: any }) => (
+const Picker = (props: { defaultValue?: DateRange }) => (
   <div style={{ maxWidth: 380 }}>
     <DateRangePicker.Root {...props}>
       <DateRangePicker.Label>Stay</DateRangePicker.Label>

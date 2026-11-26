@@ -9,7 +9,7 @@ export const Playground: Story = {
   render: () => (
     <TagGroup.Root
       aria-label='Labels'
-      onRemove={(keys) => console.log([...keys])}
+      onRemove={() => {}}
     >
       <TagGroup.Label>Labels</TagGroup.Label>
       <TagGroup.List>
