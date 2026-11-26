@@ -34,6 +34,19 @@ Set it per machine, never in the repo:
 pnpm config set registry https://registry.npmjs.org/ --location user
 ```
 
+### One toolchain per checkout
+
+Do not install with pnpm inside WSL and then run pnpm on Windows (or the reverse) against the same folder. WSL
+creates real symlinks in `node_modules`; Windows pnpm meets them as reparse points it cannot replace and fails
+with:
+
+```
+[EACCES] EACCES: permission denied, open '...\node_modules\typescript\package.json'
+```
+
+Pick one side and delete `node_modules` (all of them, including each workspace package) before switching. Plain
+`pnpm install` from the chosen side recreates the links in the format that side can use.
+
 ### If a script looks stuck
 
 Run `node tools/doctor.mjs`. It prints node, pnpm, registry, lockfile and TypeScript with a timing per step, so a
