@@ -39,9 +39,24 @@ hang turns into a named step. Two very different failures hide behind "pnpm is s
 
 ### When Corepack cannot find the pinned pnpm
 
-This repository deliberately does **not** pin `packageManager`: a pin makes every first command download that pnpm
-version, which behind a slow or incomplete proxy looks like a hang. `engines.pnpm` states the supported range
-instead. If you do add a pin, Corepack resolves it from the configured registry, and behind a Nexus or Artifactory
+The root `package.json` pins **pnpm 12.24.0** and `engines.pnpm` is `>=12 <13`. pnpm 11 cannot run this workspace:
+the lockfile, the workspace protocol and `catalogs` all assume 12.
+
+If `pnpm -v` prints 11.x, one of these is true:
+
+```bash
+# a) let pnpm fetch the pinned version itself (manage-package-manager-versions is on in .npmrc)
+pnpm -v          # prints 12.24.0 after a one-off download
+
+# b) install it globally once, so nothing is downloaded per command
+npm i -g pnpm@12.24.0
+```
+
+Note that `latest` on npm is 12.23.0 — 12.24.0 is published under the `next-12` tag, so an unqualified
+`npm i -g pnpm` will _not_ give you the pinned version. `engine-strict=true` in `.npmrc` makes the wrong version
+fail immediately instead of half-working.
+
+If Corepack is in the path, it resolves the pin from the configured registry, and behind a Nexus or Artifactory
 proxy that does not mirror the `pnpm` package it fails with:
 
 ```
