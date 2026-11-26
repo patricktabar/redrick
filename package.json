@@ -10,7 +10,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && node tools/release-check.mjs",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -28,7 +28,8 @@
     "dev:studio": "pnpm --filter @patricktabar/redrick-theme-studio dev",
     "doctor": "node tools/doctor.mjs",
     "clean": "node tools/clean.mjs",
-    "reinstall": "node tools/clean.mjs --yes && pnpm install"
+    "reinstall": "node tools/clean.mjs --yes && pnpm install",
+    "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

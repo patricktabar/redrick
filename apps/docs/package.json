@@ -4,16 +4,17 @@
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "dev": "storybook dev -p 6006"
+    "build-storybook": "node bin/storybook.mjs build",
+    "dev": "node bin/storybook.mjs dev -p 6006"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@patricktabar/redrick-react": "workspace:*",
+    "@patricktabar/redrick-react-charts": "workspace:^",
+    "@patricktabar/redrick-theme-studio": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:*",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@patricktabar/redrick-theme-studio": "workspace:^",
-    "@patricktabar/redrick-react-charts": "workspace:^"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@rsbuild/core": "2.3.4",

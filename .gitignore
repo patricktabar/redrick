@@ -8,3 +8,4 @@ coverage/
 .hermes/
 font-lab/
 node_modules.stale/
+.cache/
