@@ -15,6 +15,32 @@ pnpm studio         # theme studio on :3000
 Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
 needs its binary.
 
+`pnpm dev` runs Storybook on :6006 and the theme studio on :3000; `pnpm dev:docs` and `pnpm dev:studio` start
+one of them.
+
+### When Corepack cannot find the pinned pnpm
+
+`packageManager` in the root `package.json` makes Corepack resolve that exact pnpm version from the registry it
+is configured with. Behind a Nexus or Artifactory proxy that does not mirror the `pnpm` package, `pnpm dev` fails
+with:
+
+```
+[ERROR] No matching version found for pnpm@12.23.0 while fetching it from <proxy>
+```
+
+The version exists upstream, so the mirror is the problem. Either:
+
+```bash
+# ask the registry what it actually has
+npm view pnpm versions --registry https://<your-proxy>/repository/npm-group | tail -5
+
+# or bypass the proxy for the tool itself
+COREPACK_NPM_REGISTRY=https://registry.npmjs.org/ pnpm dev
+```
+
+If the mirror carries a different pnpm, set `packageManager` to that version rather than removing the pin — an
+unpinned toolchain is how lockfile churn starts.
+
 ## The one workflow that matters: adding a family
 
 A "family" is one component namespace (`button`, `dialog`, `table`). Every family is the same shape, which is
