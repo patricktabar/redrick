@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Control borders — decision sheet</title>
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/themes/redrick-dark.css" />
+    <link rel="stylesheet" href="../packages/redrick-react/dist/styles.css" />
+    <link rel="stylesheet" href="../packages/redrick-react/dist/components/button/button.css" />
+    <link rel="stylesheet" href="../packages/redrick-react/dist/components/text-field/text-field.css" />
+    <link rel="stylesheet" href="../packages/redrick-react/dist/components/checkbox/checkbox.css" />
+    <style>
+      body { margin: 0; padding: 26px 30px; background: #fff; color: #111; font-family: ui-sans-serif, system-ui, sans-serif; }
+      h1 { font-size: 19px; margin: 0 0 4px; }
+      .lede { margin: 0 0 18px; color: #555; font-size: 12.5px; max-width: 92ch; line-height: 1.5; }
+      .scheme { margin-block-end: 24px; }
+      .scheme > h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: #666; margin: 0 0 9px; }
+      .row { display: grid; grid-template-columns: repeat(3, minmax(290px, 1fr)); gap: 14px; align-items: start; }
+      .card { border: 1px solid var(--rdk-color-border-default); border-radius: 10px; padding: 14px; background: var(--rdk-color-bg-canvas); }
+      .card > h3 { margin: 0 0 6px; font-size: 12.5px; }
+      .card > [data-role='caption'] { font-size: 11px; color: #666; margin: 0 0 10px; line-height: 1.45; }
+      table.ratios { inline-size: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; margin-block-end: 12px; }
+      table.ratios td { padding: 2px 0; }
+      table.ratios td:last-child { text-align: end; }
+      .no { color: #b42318; }
+      .si { color: #087443; }
+      .stack { display: grid; gap: 11px; }
+      .divider { block-size: 1px; background: var(--rdk-color-border-subtle); }
+      .theme { padding: 16px; border-radius: 10px; }
+      .theme[data-rdk-theme='redrick-dark'] { background: var(--rdk-color-bg-canvas); color: var(--rdk-color-fg-default); }
+      .theme[data-rdk-theme='redrick-dark'] .card > [data-role='caption'] { color: var(--rdk-color-fg-muted); }
+      .theme[data-rdk-theme='redrick-dark'] table.ratios .no { color: #ff8f88; }
+      .theme[data-rdk-theme='redrick-dark'] table.ratios .si { color: #6ee7a8; }
+
+      /* B — bump the two global border tokens */
+      [data-option='b'] { --rdk-color-border-default: var(--rdk-color-neutral-8); --rdk-tone-neutral-border: var(--rdk-color-neutral-8); }
+      /* C — one border-control value, only interactive controls read it */
+      [data-option='c'] .rdk-field { --rdk-field-border: var(--rdk-color-neutral-8); }
+      [data-option='c'] .rdk-button--outline { --rdk-button-border: var(--rdk-color-neutral-8); }
+      [data-option='c'] .rdk-checkbox { --rdk-checkbox-border: var(--rdk-color-neutral-8); }
+    </style>
+  </head>
+  <body>
+    <h1>Control borders, measured</h1>
+    <p class="lede">
+      WCAG 2.2 · 1.4.11 wants 3:1 between a control's boundary and what sits behind it. Measured against
+      <code>--rdk-color-bg-canvas</code>. Today the three controls do not even agree: the field reads
+      <code>border-default</code> (neutral-6), the outline button reads <code>tone-border</code> (neutral-7), the
+      checkbox reads <code>border-strong</code> (neutral-8).
+    </p>
+
+    <div class="scheme">
+      <h2>Light</h2>
+      <div class="row">
+        <div class="card" data-option="a">
+          <h3>A · today</h3>
+          <p data-role="caption">Three controls, three border tokens, two fail.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-6)</td><td class="no">1.75 : 1</td></tr>
+            <tr><td>outline button (neutral-7)</td><td class="no">2.45 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, quiet on purpose</div>
+          </div>
+        </div>
+
+        <div class="card" data-option="b">
+          <h3>B · bump the global tokens</h3>
+          <p data-role="caption">Every control passes; so does every card, which now shouts.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+            <tr><td>outline button (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, now as heavy as an input</div>
+          </div>
+        </div>
+
+        <div class="card" data-option="c">
+          <h3>C · one border-control token</h3>
+          <p data-role="caption">Controls reach 3:1 together; surfaces and dividers stay quiet.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+            <tr><td>outline button (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.58 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, quiet on purpose</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scheme theme" data-rdk-theme="redrick-dark">
+      <h2>Dark</h2>
+      <div class="row">
+        <div class="card" data-option="a">
+          <h3>A · today</h3>
+          <p data-role="caption">The same disagreement, on inverted ramps.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-6)</td><td class="no">1.91 : 1</td></tr>
+            <tr><td>outline button (neutral-7)</td><td class="no">2.46 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, quiet on purpose</div>
+          </div>
+        </div>
+
+        <div class="card" data-option="b">
+          <h3>B · bump the global tokens</h3>
+          <p data-role="caption">Passes everywhere; surfaces get loud.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+            <tr><td>outline button (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, now as heavy as an input</div>
+          </div>
+        </div>
+
+        <div class="card" data-option="c">
+          <h3>C · one border-control token</h3>
+          <p data-role="caption">Both schemes pass with one new token.</p>
+          <table class="ratios">
+            <tr><td>field (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+            <tr><td>outline button (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+            <tr><td>checkbox (neutral-8)</td><td class="si">3.45 : 1</td></tr>
+          </table>
+          <div class="stack">
+            <div class="rdk-field"><label class="rdk-field__label">Email</label><input class="rdk-field__control" value="ada@example.com" readonly /></div>
+            <button class="rdk-button rdk-button--outline rdk-button--md" data-emphasis="outline" data-tone="neutral" data-size="md" type="button">Outline button</button>
+            <label class="rdk-checkbox"><span class="rdk-checkbox__box"></span>Remember me</label>
+            <div class="divider"></div>
+            <div class="card">A card, quiet on purpose</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
