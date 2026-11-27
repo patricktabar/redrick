@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-search {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: var(--rdk-space-150);
     block-size: var(--rdk-space-control-height);
@@ -9,7 +9,9 @@
     border-radius: var(--rdk-radius-control);
     background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-muted);
-    inline-size: calc(240px * var(--rdk-scale-space));
+    /* A field fills its form like every other control; the fixed 240px floor clipped placeholders. */
+    inline-size: 100%;
+    min-inline-size: calc(240px * var(--rdk-scale-space));
   }
 
   .rdk-search[data-focus-within] {

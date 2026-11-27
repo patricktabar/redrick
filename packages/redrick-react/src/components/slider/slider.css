@@ -40,7 +40,7 @@
     inset-block-start: 50%;
     inline-size: var(--rdk-slider-thumb);
     block-size: var(--rdk-slider-thumb);
-    translate: -50% -50%;
+    /* RAC already writes transform: translate(-50%,-50%) inline; adding `translate` here doubles it. */
     border: 1px solid var(--rdk-color-border-strong);
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-color-bg-surface);
