@@ -642,6 +642,28 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
           <Text as='div'>Body — the quick brown fox jumps over the lazy dog.</Text>
           <Text
             as='div'
+            size='body-lg'
+            family='serif'
+          >
+            Serif for prose — longer descriptions read better with real serifs.
+          </Text>
+          <Text
+            as='div'
+            size='body-sm'
+            family='mono'
+          >
+            Mono for identifiers — apl-8f3c2 · feat/radius
+          </Text>
+          <div className='example-inline'>
+            <Text tone='accent'>accent</Text>
+            <Text tone='success'>success</Text>
+            <Text tone='warning'>warning</Text>
+            <Text tone='danger'>danger</Text>
+            <Text tone='muted'>muted</Text>
+            <Text tone='subtle'>subtle</Text>
+          </div>
+          <Text
+            as='div'
             size='body-sm'
             tone='muted'
           >

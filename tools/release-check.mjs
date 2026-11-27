@@ -36,8 +36,8 @@ for (const dir of dirs) {
     if (!Array.isArray(pkg.files) || pkg.files.length === 0) fail('files whitelist is missing');
 
     for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
-      // Stylesheets and JSON artifacts are data, not modules: they never carry types.
-      const isData = /\.(css|json)$/.test(subpath) || subpath === './styles.css' || subpath.startsWith('./themes/');
+      // Stylesheets, JSON artifacts and font files are data, not modules: they never carry types.
+      const isData = /\.(css|json|woff2?|txt)$/.test(subpath) || subpath === './styles.css' || subpath.startsWith('./themes/');
       if (typeof target === 'string') {
         if (!isData) fail(`export "${subpath}" is a bare string and needs a types condition`);
         continue;

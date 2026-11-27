@@ -21,7 +21,9 @@ export type TextRole =
   | 'label-sm'
   | 'code';
 
-export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'danger' | 'inverse';
+export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse';
+/** Which of the three orchestrated families to use: sans for UI, serif for prose, mono for identifiers. */
+export type TextFamily = 'sans' | 'serif' | 'mono';
 
 /** Material 3 heading levels map to roles; `size` overrides the visual size only. */
 const LEVEL_ROLE: Record<number, TextRole> = {
@@ -67,12 +69,14 @@ export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
   /** Visual role from the Material 3 scale. */
   size?: TextRole;
   tone?: TextTone;
+  /** Defaults to sans except for the `code` role, which is always mono. */
+  family?: TextFamily;
   numeric?: boolean;
   children?: ReactNode;
 }
 
 export const Text = forwardRef<HTMLElement, TextProps>(function Text(
-  { as: Tag = 'span', size = 'body-md', tone = 'default', numeric, className, children, ...props },
+  { as: Tag = 'span', size = 'body-md', tone = 'default', family, numeric, className, children, ...props },
   ref,
 ) {
   return (
@@ -80,6 +84,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
       ref={ref as never}
       data-role={size}
       data-tone={tone}
+      data-family={family}
       data-numeric={numeric ? '' : undefined}
       className={cx('rdk-text', className)}
       {...props}

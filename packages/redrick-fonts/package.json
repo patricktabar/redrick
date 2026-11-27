@@ -1,0 +1,25 @@
+{
+  "name": "@patricktabar/redrick-fonts",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./inter.css": "./dist/inter.css",
+    "./serif.css": "./dist/serif.css",
+    "./mono.css": "./dist/mono.css",
+    "./inter-latin-wght.woff2": "./dist/inter-latin-wght.woff2",
+    "./source-serif-4-latin-wght.woff2": "./dist/source-serif-4-latin-wght.woff2",
+    "./jetbrains-mono-latin-wght.woff2": "./dist/jetbrains-mono-latin-wght.woff2"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

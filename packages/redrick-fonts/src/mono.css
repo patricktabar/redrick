@@ -1,0 +1,8 @@
+/** JetBrains Mono, variable weight, latin subset. SIL Open Font License — see OFL-jetbrains-mono.txt. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./jetbrains-mono-latin-wght.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

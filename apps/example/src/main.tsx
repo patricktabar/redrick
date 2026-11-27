@@ -1,5 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@patricktabar/redrick-fonts/inter.css';
+import '@patricktabar/redrick-fonts/serif.css';
+import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-tokens/tokens.css';
 import '@patricktabar/redrick-tokens/themes/redrick-dark.css';
 import '@patricktabar/redrick-react/styles.css';

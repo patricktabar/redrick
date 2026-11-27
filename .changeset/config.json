@@ -8,7 +8,8 @@
       "@patricktabar/redrick-themes",
       "@patricktabar/redrick-react",
       "@patricktabar/redrick-react-charts",
-      "@patricktabar/redrick-mcp"
+      "@patricktabar/redrick-mcp",
+      "@patricktabar/redrick-fonts"
     ]
   ],
   "linked": [],

@@ -151,6 +151,32 @@
   .rdk-text[data-tone='danger'] {
     color: var(--rdk-color-fg-danger);
   }
+
+  .rdk-text[data-tone='success'] {
+    color: var(--rdk-color-fg-success);
+  }
+
+  .rdk-text[data-tone='warning'] {
+    color: var(--rdk-color-fg-warning);
+  }
+
+  .rdk-text[data-family='serif'] {
+    font-family: var(--rdk-font-family-serif);
+  }
+
+  .rdk-text[data-family='mono'] {
+    font-family: var(--rdk-font-family-mono);
+  }
+
+  /* Prose wraps to avoid widows; headings stay balanced (see .rdk-heading). */
+  .rdk-text[data-role^='body'] {
+    text-wrap: pretty;
+  }
+
+  /* Emphasis is 600 everywhere: 700 reads as shouting next to a 600 heading. */
+  .rdk-text :where(strong, b) {
+    font-weight: var(--rdk-font-weight-semibold);
+  }
   .rdk-text[data-tone='inverse'] {
     color: var(--rdk-color-fg-on-accent);
   }

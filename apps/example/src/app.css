@@ -325,6 +325,13 @@ body {
   gap: var(--rdk-space-25);
 }
 
+.example-side {
+  display: grid;
+  gap: var(--rdk-space-400);
+  align-content: start;
+  min-inline-size: 0;
+}
+
 .example-card-head {
   display: flex;
   align-items: center;

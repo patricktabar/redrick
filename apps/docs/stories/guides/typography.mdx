@@ -10,8 +10,9 @@ Type is role-based: a component asks for `body-md` or `label-lg`, never for 14px
 
 | Token | Stack |
 | --- | --- |
-| `--rdk-font-family-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif` |
-| `--rdk-font-family-mono` | `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` |
+| `--rdk-font-family-sans` | `'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif` |
+| `--rdk-font-family-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` |
+| `--rdk-font-family-serif` | `'Source Serif 4', Georgia, 'Times New Roman', serif` |
 | `--rdk-font-family-display-lg` | `var(--rdk-font-family-sans)` |
 | `--rdk-font-family-display-md` | `var(--rdk-font-family-sans)` |
 | `--rdk-font-family-display-sm` | `var(--rdk-font-family-sans)` |
@@ -39,12 +40,12 @@ Type is role-based: a component asks for `body-md` or `label-lg`, never for 14px
 
 | Role | Size | Line height | Weight |
 | --- | --- | --- | --- |
-| `display-lg` | `var(--rdk-font-size-8xl)` | `1.123` | `var(--rdk-font-weight-regular)` |
-| `display-md` | `var(--rdk-font-size-7xl)` | `1.156` | `var(--rdk-font-weight-regular)` |
-| `display-sm` | `var(--rdk-font-size-6xl)` | `1.222` | `var(--rdk-font-weight-regular)` |
-| `headline-lg` | `var(--rdk-font-size-5xl)` | `1.25` | `var(--rdk-font-weight-regular)` |
-| `headline-md` | `var(--rdk-font-size-4xl)` | `1.286` | `var(--rdk-font-weight-regular)` |
-| `headline-sm` | `var(--rdk-font-size-3xl)` | `1.333` | `var(--rdk-font-weight-regular)` |
+| `display-lg` | `var(--rdk-font-size-8xl)` | `1.123` | `var(--rdk-font-weight-semibold)` |
+| `display-md` | `var(--rdk-font-size-7xl)` | `1.156` | `var(--rdk-font-weight-semibold)` |
+| `display-sm` | `var(--rdk-font-size-6xl)` | `1.222` | `var(--rdk-font-weight-semibold)` |
+| `headline-lg` | `var(--rdk-font-size-5xl)` | `1.25` | `var(--rdk-font-weight-semibold)` |
+| `headline-md` | `var(--rdk-font-size-4xl)` | `1.286` | `var(--rdk-font-weight-semibold)` |
+| `headline-sm` | `var(--rdk-font-size-3xl)` | `1.333` | `var(--rdk-font-weight-semibold)` |
 | `title-md` | `var(--rdk-font-size-lg)` | `1.5` | `var(--rdk-font-weight-medium)` |
 | `title-sm` | `var(--rdk-font-size-md)` | `1.429` | `var(--rdk-font-weight-medium)` |
 | `body-lg` | `var(--rdk-font-size-lg)` | `1.5` | `var(--rdk-font-weight-regular)` |
@@ -88,12 +89,12 @@ Type is role-based: a component asks for `body-md` or `label-lg`, never for 14px
 | `--rdk-font-weight-medium` | 500 |
 | `--rdk-font-weight-semibold` | 600 |
 | `--rdk-font-weight-bold` | 700 |
-| `--rdk-font-weight-display-lg` | var(--rdk-font-weight-regular) |
-| `--rdk-font-weight-display-md` | var(--rdk-font-weight-regular) |
-| `--rdk-font-weight-display-sm` | var(--rdk-font-weight-regular) |
-| `--rdk-font-weight-headline-lg` | var(--rdk-font-weight-regular) |
-| `--rdk-font-weight-headline-md` | var(--rdk-font-weight-regular) |
-| `--rdk-font-weight-headline-sm` | var(--rdk-font-weight-regular) |
+| `--rdk-font-weight-display-lg` | var(--rdk-font-weight-semibold) |
+| `--rdk-font-weight-display-md` | var(--rdk-font-weight-semibold) |
+| `--rdk-font-weight-display-sm` | var(--rdk-font-weight-semibold) |
+| `--rdk-font-weight-headline-lg` | var(--rdk-font-weight-semibold) |
+| `--rdk-font-weight-headline-md` | var(--rdk-font-weight-semibold) |
+| `--rdk-font-weight-headline-sm` | var(--rdk-font-weight-semibold) |
 | `--rdk-font-weight-title-md` | var(--rdk-font-weight-medium) |
 | `--rdk-font-weight-title-sm` | var(--rdk-font-weight-medium) |
 | `--rdk-font-weight-body-lg` | var(--rdk-font-weight-regular) |

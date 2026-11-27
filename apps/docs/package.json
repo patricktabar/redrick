@@ -14,7 +14,8 @@
     "@patricktabar/redrick-theme-studio": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:*",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@patricktabar/redrick-fonts": "workspace:^"
   },
   "devDependencies": {
     "@rsbuild/core": "2.3.4",

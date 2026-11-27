@@ -122,56 +122,80 @@ export function OverviewPage() {
             xLabel='Month'
           />
         </div>
-        <div className='example-card'>
-          <div className='example-card-head'>
+        <div className='example-side'>
+          <div className='example-card'>
             <Text
-              size='label-lg'
-              as='strong'
+              size='label-md'
+              tone='muted'
             >
-              Team
+              About Apollo
             </Text>
-            <AvatarGroup ids={['ada', 'grace', 'emily']} />
+            <Text
+              as='p'
+              size='body-lg'
+              family='serif'
+            >
+              Apollo is the deployment console for Redrick itself. It follows every branch from the first preview build
+              to production, and it is where the design system argues with itself.
+            </Text>
             <Text
               size='body-sm'
               tone='muted'
             >
-              +1
+              Ada · 4 people · since 21 Nov
             </Text>
           </div>
-          <ul className='example-people'>
-            {[people.ada!, people.grace!, people.emily!, people.danilo!].map((person) => (
-              <li key={person.id}>
-                <Avatar person={person} />
-                <div>
-                  <Text
-                    size='label-md'
-                    as='strong'
-                  >
-                    {person.name}
-                  </Text>
+          <div className='example-card'>
+            <div className='example-card-head'>
+              <Text
+                size='title-md'
+                as='strong'
+              >
+                Team
+              </Text>
+              <AvatarGroup ids={['ada', 'grace', 'emily']} />
+              <Text
+                size='body-sm'
+                tone='muted'
+              >
+                +1
+              </Text>
+            </div>
+            <ul className='example-people'>
+              {[people.ada!, people.grace!, people.emily!, people.danilo!].map((person) => (
+                <li key={person.id}>
+                  <Avatar person={person} />
+                  <div>
+                    <Text
+                      size='label-md'
+                      as='strong'
+                    >
+                      {person.name}
+                    </Text>
+                    <Text
+                      size='body-sm'
+                      tone='muted'
+                    >
+                      {person.email}
+                    </Text>
+                  </div>
                   <Text
                     size='body-sm'
                     tone='muted'
                   >
-                    {person.email}
+                    {person.role}
                   </Text>
-                </div>
-                <Text
-                  size='body-sm'
-                  tone='muted'
-                >
-                  {person.role}
-                </Text>
-              </li>
-            ))}
-          </ul>
-          <Button
-            emphasis='outline'
-            size='sm'
-            onPress={() => queue.add({ title: 'Invite link copied', tone: 'success' })}
-          >
-            Invite a teammate
-          </Button>
+                </li>
+              ))}
+            </ul>
+            <Button
+              emphasis='outline'
+              size='sm'
+              onPress={() => queue.add({ title: 'Invite link copied', tone: 'success' })}
+            >
+              Invite a teammate
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -188,7 +212,7 @@ export function OverviewPage() {
         </div>
         <div className='example-card'>
           <Text
-            size='label-lg'
+            size='title-md'
             as='strong'
           >
             Recent activity
@@ -201,7 +225,8 @@ export function OverviewPage() {
                   size='sm'
                 />
                 <Text size='body-sm'>
-                  <strong>{event.person.name}</strong> {event.action} <strong>{event.target}</strong>
+                  <strong>{event.person.name}</strong> {event.action}{' '}
+                  <span className='example-target'>{event.target}</span>
                 </Text>
                 <Text
                   size='body-sm'

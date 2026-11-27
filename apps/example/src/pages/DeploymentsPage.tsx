@@ -196,7 +196,19 @@ function DeploymentsPanel() {
                       size='body-sm'
                       tone='muted'
                     >
-                      {deployment.id} · {deployment.branch} · {deployment.age} ago
+                      <Text
+                        size='body-sm'
+                        tone='muted'
+                        family='mono'
+                      >
+                        {deployment.id}
+                      </Text>
+                      <Text
+                        size='body-sm'
+                        tone='muted'
+                      >
+                        {deployment.branch} · {deployment.age} ago
+                      </Text>
                     </Text>
                   </div>
                 </Table.Cell>

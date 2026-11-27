@@ -16,6 +16,7 @@ export {
   type TextProps,
   type TextRole,
   type TextTone,
+  type TextFamily,
 } from './components/typography/index.ts';
 export { Link, type LinkProps, type LinkEmphasis } from './components/link/index.ts';
 export { TextField, type TextFieldProps } from './components/text-field/index.ts';

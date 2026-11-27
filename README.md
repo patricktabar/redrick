@@ -21,8 +21,9 @@ A generalist, token-driven design system for React — built on React Aria, plai
 | Package                              | Purpose                                                       | State       |
 | ------------------------------------ | ------------------------------------------------------------- | ----------- |
 | `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built       |
+| `@patricktabar/redrick-fonts`        | Inter, Source Serif 4, JetBrains Mono (self-hosted, OFL)      | built       |
 | `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built       |
-| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 47 families |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 48 families |
 | `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | built       |
 | `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 4 tools     |
 | `apps/docs`                          | Storybook 10 on Rsbuild                                       | running     |

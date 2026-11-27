@@ -1,3 +1,6 @@
+import '@patricktabar/redrick-fonts/inter.css';
+import '@patricktabar/redrick-fonts/serif.css';
+import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-react/styles.css';
 import '@patricktabar/redrick-tokens/themes/redrick-dark.css';
 import './preview.css';

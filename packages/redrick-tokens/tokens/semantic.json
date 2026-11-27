@@ -50,6 +50,14 @@
       "danger": {
         "$type": "color",
         "$value": "{color.danger.11}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.success.11}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.warning.11}"
       }
     },
     "border": {
@@ -464,27 +472,27 @@
   "fontWeight": {
     "display-lg": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "display-md": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "display-sm": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "headline-lg": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "headline-md": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "headline-sm": {
       "$type": "number",
-      "$value": "{fontWeight.regular}"
+      "$value": "{fontWeight.semibold}"
     },
     "title-lg": {
       "$type": "number",
