@@ -12,6 +12,11 @@
       "import": "./dist/registry.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./avatar": {
+      "types": "./dist/components/avatar/index.d.ts",
+      "import": "./dist/components/avatar/index.js"
+    },
+    "./avatar/styles.css": "./dist/components/avatar/avatar.css",
     "./banner": {
       "types": "./dist/components/banner/index.d.ts",
       "import": "./dist/components/banner/index.js"

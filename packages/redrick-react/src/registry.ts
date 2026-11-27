@@ -19,6 +19,7 @@ type Row = [string, string, Tier, string[], string[], FamilyEntry['axes']];
 
 /** Inventory of every family Redrick ships. Status is the progress bar, not the plan. */
 const rows: Row[] = [
+  ['avatar', 'Avatar', 'A', [], ['Root', 'Image', 'Fallback', 'Group'], { size: true, variant: false, tone: false }],
   ['button', 'Button', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: true }],
   [
     'toggle-button',
@@ -367,6 +368,7 @@ const rows: Row[] = [
 
 /** Families that have shipped: documented component variables, status set to tested. */
 const shipped: Record<string, string[]> = {
+  avatar: ['--rdk-avatar-size', '--rdk-avatar-bg', '--rdk-avatar-fg', '--rdk-avatar-ring'],
   button: ['--rdk-button-bg', '--rdk-button-fg', '--rdk-button-radius', '--rdk-button-height'],
   typography: ['--rdk-font-size-body-md', '--rdk-line-height-body-md', '--rdk-font-weight-body-md'],
   link: ['--rdk-link-fg', '--rdk-link-bg', '--rdk-link-border', '--rdk-link-decoration'],

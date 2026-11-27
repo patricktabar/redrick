@@ -283,46 +283,7 @@ body {
   align-items: center;
 }
 
-/* --- people and avatars --- */
-.example-avatar {
-  display: inline-block;
-  flex: none;
-  overflow: hidden;
-  inline-size: var(--rdk-space-800);
-  block-size: var(--rdk-space-800);
-  border-radius: var(--rdk-radius-pill);
-  box-shadow: var(--rdk-elevation-inset-ring);
-}
-
-.example-avatar[data-size='sm'] {
-  inline-size: var(--rdk-space-600);
-  block-size: var(--rdk-space-600);
-}
-
-.example-avatar[data-size='lg'] {
-  inline-size: calc(var(--rdk-space-800) * 1.25);
-  block-size: calc(var(--rdk-space-800) * 1.25);
-}
-
-.example-avatar img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.example-avatar-group {
-  display: inline-flex;
-}
-
-.example-avatar-group .example-avatar {
-  border: 2px solid var(--rdk-color-bg-surface);
-}
-
-.example-avatar-group .example-avatar + .example-avatar {
-  margin-inline-start: calc(-1 * var(--rdk-space-200));
-}
-
+/* --- people and feeds (avatars come from @patricktabar/redrick-react/avatar) --- */
 .example-people,
 .example-feed,
 .example-timeline {

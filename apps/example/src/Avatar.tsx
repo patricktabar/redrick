@@ -1,27 +1,31 @@
+import { Avatar as RdkAvatar } from '@patricktabar/redrick-react/avatar';
 import { people, type Person } from './people.ts';
 
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+
 /**
- * App-level avatar. Redrick has no Avatar family yet; when it gets one this file is the only place
- * that changes. Sizes follow the same sm/md/lg roles the controls use.
+ * The library Avatar, fed with the console's fake people. `alt=''` because every place an avatar
+ * appears also prints the person's name as text.
  */
 export function Avatar({ person, size = 'md' }: { person: Person; size?: 'sm' | 'md' | 'lg' }) {
   return (
-    <span
-      className='example-avatar'
-      data-size={size}
-    >
-      <img
+    <RdkAvatar.Root size={size}>
+      <RdkAvatar.Image
         src={person.avatar}
-        alt={person.name}
-        loading='lazy'
+        alt=''
       />
-    </span>
+      <RdkAvatar.Fallback>{initials(person.name)}</RdkAvatar.Fallback>
+    </RdkAvatar.Root>
   );
 }
 
 export function AvatarGroup({ ids, size = 'md' }: { ids: string[]; size?: 'sm' | 'md' | 'lg' }) {
   return (
-    <span className='example-avatar-group'>
+    <RdkAvatar.Group aria-label='Team members'>
       {ids.map((id) => (
         <Avatar
           key={id}
@@ -29,6 +33,6 @@ export function AvatarGroup({ ids, size = 'md' }: { ids: string[]; size?: 'sm' |
           size={size}
         />
       ))}
-    </span>
+    </RdkAvatar.Group>
   );
 }
