@@ -273,6 +273,9 @@ importers:
       '@patricktabar/redrick-react':
         specifier: workspace:^
         version: link:../../packages/redrick-react
+      '@patricktabar/redrick-react-charts':
+        specifier: workspace:^
+        version: link:../../packages/redrick-react-charts
       '@patricktabar/redrick-tokens':
         specifier: workspace:^
         version: link:../../packages/redrick-tokens

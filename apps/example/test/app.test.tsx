@@ -31,4 +31,15 @@ describe('example console', () => {
     expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('Apollo');
     expect(screen.getByRole('button', { name: 'Delete project' })).toBeInTheDocument();
   });
+
+  it('renders the component gallery with its sections and charts', async () => {
+    render(<App />);
+    await userEvent.click(screen.getByRole('radio', { name: 'Gallery' }));
+    for (const section of ['Forms', 'Choices', 'Charts', 'Feedback', 'Overlays', 'Typography and content']) {
+      expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument();
+    }
+    expect(screen.getByRole('button', { name: 'Create account' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Full name' })).toBeInTheDocument();
+    expect(screen.getAllByText('Show data table').length).toBeGreaterThanOrEqual(3);
+  });
 });

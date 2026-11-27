@@ -22,6 +22,7 @@ import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/tog
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
 import { Heading, Text } from '@patricktabar/redrick-react/typography';
 import { NewDeploymentDialog, type DeploymentRequest } from './NewDeploymentDialog.tsx';
+import { Gallery } from './Gallery.tsx';
 import { deployments, regions, statusTone } from './data.ts';
 
 const queue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
@@ -397,6 +398,7 @@ function SettingsPanel() {
 
 export function App() {
   const [scheme, setScheme] = useState('light');
+  const [view, setView] = useState<'console' | 'gallery'>('console');
 
   useEffect(() => {
     if (scheme === 'dark') document.documentElement.dataset.rdkTheme = 'redrick-dark';
@@ -436,6 +438,15 @@ export function App() {
             </Text>
           </div>
         </div>
+        <ToggleButtonGroup
+          selectionMode='single'
+          aria-label='Preview surface'
+          selectedKeys={[view]}
+          onSelectionChange={(keys) => setView(([...keys][0] ?? 'console') as typeof view)}
+        >
+          <ToggleButton id='console'>Console</ToggleButton>
+          <ToggleButton id='gallery'>Gallery</ToggleButton>
+        </ToggleButtonGroup>
         <nav aria-label='Console'>
           <ul className='example-nav'>
             {NAV.map((item) => (
@@ -486,64 +497,70 @@ export function App() {
         </header>
 
         <main className='example-content'>
-          <nav aria-label='Breadcrumb'>
-            <Breadcrumbs.Root>
-              <Breadcrumbs.Item>
-                <Breadcrumbs.Link href='#'>Console</Breadcrumbs.Link>
-              </Breadcrumbs.Item>
-              <Breadcrumbs.Item>
-                <Breadcrumbs.Link href='#'>Projects</Breadcrumbs.Link>
-              </Breadcrumbs.Item>
-              <Breadcrumbs.Item>
-                <Breadcrumbs.Link>Apollo</Breadcrumbs.Link>
-              </Breadcrumbs.Item>
-            </Breadcrumbs.Root>
-          </nav>
+          {view === 'gallery' ? (
+            <Gallery queue={queue} />
+          ) : (
+            <>
+              <nav aria-label='Breadcrumb'>
+                <Breadcrumbs.Root>
+                  <Breadcrumbs.Item>
+                    <Breadcrumbs.Link href='#'>Console</Breadcrumbs.Link>
+                  </Breadcrumbs.Item>
+                  <Breadcrumbs.Item>
+                    <Breadcrumbs.Link href='#'>Projects</Breadcrumbs.Link>
+                  </Breadcrumbs.Item>
+                  <Breadcrumbs.Item>
+                    <Breadcrumbs.Link>Apollo</Breadcrumbs.Link>
+                  </Breadcrumbs.Item>
+                </Breadcrumbs.Root>
+              </nav>
 
-          <div className='example-pagehead'>
-            <div className='example-pagehead-title'>
-              <Heading level={1}>Apollo</Heading>
-              <TagGroup.Root aria-label='Project health'>
-                <TagGroup.List>
-                  <TagGroup.Tag tone='success'>Healthy</TagGroup.Tag>
-                  <TagGroup.Tag tone='neutral'>Team plan</TagGroup.Tag>
-                </TagGroup.List>
-              </TagGroup.Root>
-            </div>
-            <div className='example-inline'>
-              <Button
-                emphasis='outline'
-                onPress={() => queue.add({ title: 'Invite link copied', tone: 'success' })}
-              >
-                Invite
-              </Button>
-              <Menu.Trigger>
-                <Button emphasis='outline'>More</Button>
-                <Menu.Popover>
-                  <Menu.Root aria-label='Project actions'>
-                    <Menu.Item id='rename'>Rename project</Menu.Item>
-                    <Menu.Item id='duplicate'>Duplicate settings</Menu.Item>
-                    <Menu.Item id='transfer'>Transfer workspace</Menu.Item>
-                    <Menu.Separator />
-                    <Menu.Item id='archive'>Archive</Menu.Item>
-                  </Menu.Root>
-                </Menu.Popover>
-              </Menu.Trigger>
-            </div>
-          </div>
+              <div className='example-pagehead'>
+                <div className='example-pagehead-title'>
+                  <Heading level={1}>Apollo</Heading>
+                  <TagGroup.Root aria-label='Project health'>
+                    <TagGroup.List>
+                      <TagGroup.Tag tone='success'>Healthy</TagGroup.Tag>
+                      <TagGroup.Tag tone='neutral'>Team plan</TagGroup.Tag>
+                    </TagGroup.List>
+                  </TagGroup.Root>
+                </div>
+                <div className='example-inline'>
+                  <Button
+                    emphasis='outline'
+                    onPress={() => queue.add({ title: 'Invite link copied', tone: 'success' })}
+                  >
+                    Invite
+                  </Button>
+                  <Menu.Trigger>
+                    <Button emphasis='outline'>More</Button>
+                    <Menu.Popover>
+                      <Menu.Root aria-label='Project actions'>
+                        <Menu.Item id='rename'>Rename project</Menu.Item>
+                        <Menu.Item id='duplicate'>Duplicate settings</Menu.Item>
+                        <Menu.Item id='transfer'>Transfer workspace</Menu.Item>
+                        <Menu.Separator />
+                        <Menu.Item id='archive'>Archive</Menu.Item>
+                      </Menu.Root>
+                    </Menu.Popover>
+                  </Menu.Trigger>
+                </div>
+              </div>
 
-          <Tabs.Root defaultSelectedKey='deployments'>
-            <Tabs.List aria-label='Project sections'>
-              <Tabs.Tab id='deployments'>Deployments</Tabs.Tab>
-              <Tabs.Tab id='settings'>Settings</Tabs.Tab>
-            </Tabs.List>
-            <Tabs.Panel id='deployments'>
-              <DeploymentsPanel />
-            </Tabs.Panel>
-            <Tabs.Panel id='settings'>
-              <SettingsPanel />
-            </Tabs.Panel>
-          </Tabs.Root>
+              <Tabs.Root defaultSelectedKey='deployments'>
+                <Tabs.List aria-label='Project sections'>
+                  <Tabs.Tab id='deployments'>Deployments</Tabs.Tab>
+                  <Tabs.Tab id='settings'>Settings</Tabs.Tab>
+                </Tabs.List>
+                <Tabs.Panel id='deployments'>
+                  <DeploymentsPanel />
+                </Tabs.Panel>
+                <Tabs.Panel id='settings'>
+                  <SettingsPanel />
+                </Tabs.Panel>
+              </Tabs.Root>
+            </>
+          )}
         </main>
       </div>
       <Toast queue={queue} />

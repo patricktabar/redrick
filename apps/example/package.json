@@ -13,6 +13,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@patricktabar/redrick-react": "workspace:^",
+    "@patricktabar/redrick-react-charts": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:^",
     "react": "19.3.1",
     "react-dom": "19.3.1"
