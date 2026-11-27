@@ -15,8 +15,9 @@ pnpm studio         # theme studio on :3000
 Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
 needs its binary.
 
-`pnpm dev` runs Storybook on :6006 and the theme studio on :3000; `pnpm dev:docs` and `pnpm dev:studio` start
-one of them.
+`pnpm dev` runs Storybook on :6006 and the theme studio on :3000; `pnpm dev:docs`, `pnpm dev:studio` and
+`pnpm dev:example` start them individually. `apps/example` is the consumer console used as the visual canvas
+for the system — run it when you change component CSS, not just Storybook.
 
 ### Registry
 

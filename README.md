@@ -2,8 +2,8 @@
 
 A generalist, token-driven design system for React — built on React Aria, plain CSS and CSS custom properties.
 
-> **Status: early.** Tokens and the theme engine are built and tested; the React layer has one family
-> (`Button`) of a planned 46. Nothing is published to npm yet.
+> **Status: early.** Tokens, the theme engine and all 47 component families are built and tested, and the
+> docs, theme studio, example app and MCP server run. Nothing is published to npm yet.
 
 ## What makes it generalist
 
@@ -18,15 +18,16 @@ A generalist, token-driven design system for React — built on React Aria, plai
 
 ## Packages
 
-| Package                              | Purpose                                                       | State   |
-| ------------------------------------ | ------------------------------------------------------------- | ------- |
-| `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built   |
-| `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built   |
-| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 1 of 46 |
-| `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | planned |
-| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | planned |
-| `apps/docs`                          | Storybook 10 on Rsbuild                                       | running |
-| `apps/studio`                        | Theme studio (authoring + validation)                         | planned |
+| Package                              | Purpose                                                       | State       |
+| ------------------------------------ | ------------------------------------------------------------- | ----------- |
+| `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built       |
+| `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built       |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 47 families |
+| `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | built       |
+| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 4 tools     |
+| `apps/docs`                          | Storybook 10 on Rsbuild                                       | running     |
+| `apps/theme-studio`                  | Theme studio (authoring + validation)                         | running     |
+| `apps/example`                       | Consumer console: table, form, dialog, both schemes           | running     |
 
 ## Quick start
 
