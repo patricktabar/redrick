@@ -562,27 +562,27 @@
   "fontFamily": {
     "display-lg": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "display-md": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "display-sm": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "headline-lg": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "headline-md": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "headline-sm": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.sans}"
+      "$value": "{fontFamily.serif}"
     },
     "title-lg": {
       "$type": "fontFamily",

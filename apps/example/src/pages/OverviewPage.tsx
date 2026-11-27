@@ -3,7 +3,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { Meter } from '@patricktabar/redrick-react/meter';
 import { ProgressBar } from '@patricktabar/redrick-react/progress-bar';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
-import { Heading, Text } from '@patricktabar/redrick-react/typography';
+import { Text } from '@patricktabar/redrick-react/typography';
 import { Avatar, AvatarGroup } from '../Avatar.tsx';
 import { PageHead } from '../PageHead.tsx';
 import { people } from '../people.ts';
@@ -96,12 +96,13 @@ export function OverviewPage() {
           >
             Median deploy time
           </Text>
-          <Heading
-            level={3}
+          <Text
             size='headline-md'
+            family='sans'
+            numeric
           >
             41s
-          </Heading>
+          </Text>
           <Text
             size='body-sm'
             tone='muted'
@@ -125,15 +126,14 @@ export function OverviewPage() {
         <div className='example-side'>
           <div className='example-card'>
             <Text
-              size='label-md'
-              tone='muted'
+              size='title-md'
+              as='strong'
             >
               About Apollo
             </Text>
             <Text
               as='p'
               size='body-lg'
-              family='serif'
             >
               Apollo is the deployment console for Redrick itself. It follows every branch from the first preview build
               to production, and it is where the design system argues with itself.

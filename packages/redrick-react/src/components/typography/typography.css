@@ -160,6 +160,10 @@
     color: var(--rdk-color-fg-warning);
   }
 
+  .rdk-text[data-family='sans'] {
+    font-family: var(--rdk-font-family-sans);
+  }
+
   .rdk-text[data-family='serif'] {
     font-family: var(--rdk-font-family-serif);
   }

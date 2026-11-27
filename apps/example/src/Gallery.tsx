@@ -642,10 +642,9 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
           <Text as='div'>Body — the quick brown fox jumps over the lazy dog.</Text>
           <Text
             as='div'
-            size='body-lg'
-            family='serif'
+            size='headline-sm'
           >
-            Serif for prose — longer descriptions read better with real serifs.
+            Serif for headlines — display and headline roles.
           </Text>
           <Text
             as='div'

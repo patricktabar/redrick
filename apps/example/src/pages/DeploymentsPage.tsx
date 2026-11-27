@@ -8,7 +8,7 @@ import { Table } from '@patricktabar/redrick-react/table';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
-import { Heading, Text } from '@patricktabar/redrick-react/typography';
+import { Text } from '@patricktabar/redrick-react/typography';
 import { PageHead } from '../PageHead.tsx';
 import { Avatar } from '../Avatar.tsx';
 import { byName } from '../people.ts';
@@ -106,12 +106,13 @@ function DeploymentsPanel() {
           >
             Median deploy time
           </Text>
-          <Heading
-            level={3}
+          <Text
             size='headline-md'
+            family='sans'
+            numeric
           >
             41s
-          </Heading>
+          </Text>
           <Text
             size='body-sm'
             tone='muted'
