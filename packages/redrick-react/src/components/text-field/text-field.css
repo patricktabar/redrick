@@ -4,7 +4,7 @@
     --rdk-field-control-bg: var(--rdk-color-bg-surface);
     --rdk-field-border: var(--rdk-color-border-default);
     --rdk-field-radius: var(--rdk-radius-control);
-    --rdk-field-height: calc(32px * var(--rdk-scale-space));
+    --rdk-field-height: var(--rdk-space-control-height);
     --rdk-field-padding-x: var(--rdk-space-200);
 
     display: flex;

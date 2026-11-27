@@ -42,11 +42,8 @@ export const Destructive: Story = {
   render: () => (
     <Dialog.Trigger>
       <Button tone='danger'>Delete project</Button>
-      <Dialog.Overlay
-        isDismissable
-        role='alertdialog'
-      >
-        <Dialog.Panel>
+      <Dialog.Overlay isDismissable>
+        <Dialog.Panel role='alertdialog'>
           {({ close }) => (
             <>
               <Dialog.Title>Delete project?</Dialog.Title>

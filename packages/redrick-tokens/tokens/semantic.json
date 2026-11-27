@@ -85,6 +85,11 @@
         "$type": "color",
         "$value": "{color.accent.8}"
       }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.12} 40%, transparent)",
+      "$description": "Modal scrim. Derived translucency from the neutral ramp so every theme inherits it."
     }
   },
   "tone": {
@@ -269,6 +274,11 @@
     "section": {
       "$type": "dimension",
       "$value": "{space.600}"
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": "{space.800}",
+      "$description": "Default block-size shared by every single-line control: field, select, combo box, date field, button."
     }
   },
   "fontSize": {

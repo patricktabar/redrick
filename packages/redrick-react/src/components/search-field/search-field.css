@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--rdk-space-150);
-    block-size: calc(32px * var(--rdk-scale-space));
+    block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-200);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);

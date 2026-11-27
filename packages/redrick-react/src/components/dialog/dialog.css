@@ -7,7 +7,8 @@
     align-items: center;
     justify-content: center;
     padding: var(--rdk-space-400);
-    background: var(--rdk-color-overlay);
+    --rdk-dialog__overlay: var(--rdk-color-overlay);
+    background: var(--rdk-dialog__overlay);
     backdrop-filter: blur(var(--rdk-glass-blur));
   }
 

@@ -249,6 +249,10 @@
         "$type": "color",
         "$value": "#ffdcae"
       }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.1} 60%, transparent)"
     }
   },
   "shadow": {
