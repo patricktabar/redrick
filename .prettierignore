@@ -7,3 +7,6 @@ storybook-static
 .hermes
 font-lab
 CHANGELOG.md
+.cache
+node_modules.win
+.cache.win

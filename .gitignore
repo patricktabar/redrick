@@ -9,3 +9,5 @@ coverage/
 font-lab/
 node_modules.stale/
 .cache/
+node_modules.win/
+.cache.win
