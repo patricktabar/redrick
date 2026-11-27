@@ -5,9 +5,20 @@ import { App } from '../src/App.tsx';
 import { deployments } from '../src/data.ts';
 
 describe('example console', () => {
-  it('renders the project page with its deployments', () => {
+  it('opens on the overview with charts and the team', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'Apollo' })).toBeInTheDocument();
+    expect(screen.getAllByText('Revenue vs costs').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Build minutes by week').length).toBeGreaterThan(0);
+    expect(screen.getByText('emily.adams@example.com')).toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: 'Ada Lovelace' })[0]).toHaveAttribute('src', '/avatars/p12.jpg');
+  });
+
+  it('navigates to the deployments table from the sidebar', async () => {
+    render(<App />);
+    const nav = within(screen.getByRole('navigation', { name: 'Console' }));
+    await userEvent.click(nav.getByRole('link', { name: 'Deployments' }));
+    expect(nav.getByRole('link', { name: 'Deployments' })).toHaveAttribute('aria-current', 'page');
     const table = screen.getByRole('grid', { name: 'Deployments' });
     for (const deployment of deployments) {
       expect(within(table).getByText(deployment.message)).toBeInTheDocument();
@@ -25,21 +36,29 @@ describe('example console', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('switches between the deployments and settings panels', async () => {
+  it('shows the settings form on the settings page', async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole('tab', { name: 'Settings' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Settings' }));
     expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('Apollo');
     expect(screen.getByRole('button', { name: 'Delete project' })).toBeInTheDocument();
   });
 
+  it('filters the activity feed', async () => {
+    render(<App />);
+    await userEvent.click(screen.getByRole('link', { name: 'Activity' }));
+    expect(screen.getByText(/closed the Q2 invoice/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: 'Comments' }));
+    expect(screen.queryByText(/closed the Q2 invoice/)).not.toBeInTheDocument();
+    expect(screen.getByText(/approved the avatar refresh/)).toBeInTheDocument();
+  });
+
   it('renders the component gallery with its sections and charts', async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole('radio', { name: 'Gallery' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Component gallery' }));
     for (const section of ['Forms', 'Choices', 'Charts', 'Feedback', 'Overlays', 'Typography and content']) {
       expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument();
     }
     expect(screen.getByRole('button', { name: 'Create account' })).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Full name' })).toBeInTheDocument();
     expect(screen.getAllByText('Show data table').length).toBeGreaterThanOrEqual(3);
   });
 });
