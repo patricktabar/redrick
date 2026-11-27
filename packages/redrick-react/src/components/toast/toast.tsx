@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
+import { IconX } from '../../lib/icons.tsx';
 
 export interface ToastContent {
   title: ReactNode;
@@ -64,19 +65,7 @@ export function Toast({ queue, className, 'aria-label': ariaLabel = 'Notificatio
             className='rdk-toast__close'
             aria-label='Dismiss'
           >
-            <svg
-              viewBox='0 0 16 16'
-              width='12'
-              height='12'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='1.5'
-            >
-              <path
-                d='M4 4l8 8M12 4l-8 8'
-                strokeLinecap='round'
-              />
-            </svg>
+<IconX />
           </RACButton>
         </RACToast>
       )}

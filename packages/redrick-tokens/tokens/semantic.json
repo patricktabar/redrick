@@ -834,5 +834,26 @@
       "$type": "color",
       "$value": "{color.accent.11}"
     }
+  },
+  "icon": {
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "calc(12px * var(--rdk-scale-space))"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "calc(16px * var(--rdk-scale-space))",
+        "$description": "Default icon size: matches the control height scale."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "calc(20px * var(--rdk-scale-space))"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "calc(24px * var(--rdk-scale-space))"
+      }
+    }
   }
 }

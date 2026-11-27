@@ -2,6 +2,7 @@ import { Button as RACButton } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './banner.css';
+import { IconX } from '../../lib/icons.tsx';
 
 export type BannerTone = 'info' | 'success' | 'warning' | 'danger';
 export type BannerEmphasis = 'soft' | 'outline';
@@ -72,19 +73,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
           aria-label='Dismiss'
           onPress={onDismiss}
         >
-          <svg
-            viewBox='0 0 16 16'
-            width='12'
-            height='12'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='1.5'
-          >
-            <path
-              d='M4 4l8 8M12 4l-8 8'
-              strokeLinecap='round'
-            />
-          </svg>
+<IconX />
         </RACButton>
       ) : null}
     </div>

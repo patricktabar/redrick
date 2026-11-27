@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { parseDate } from '@internationalized/date';
+import { CalendarDays, ChevronDown, Minus, Plus, Search, X } from 'lucide-react';
 import { AreaChart, BarChart, LineChart } from '@patricktabar/redrick-react-charts';
 import { Banner } from '@patricktabar/redrick-react/banner';
 import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
@@ -141,9 +142,13 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
           >
             <NumberField.Label>Seats</NumberField.Label>
             <NumberField.Group>
-              <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
+              <NumberField.Decrement slot='decrement'>
+                <Minus className='rdk-icon' />
+              </NumberField.Decrement>
               <NumberField.Input />
-              <NumberField.Increment slot='increment'>+</NumberField.Increment>
+              <NumberField.Increment slot='increment'>
+                <Plus className='rdk-icon' />
+              </NumberField.Increment>
             </NumberField.Group>
             <NumberField.Description>Billed monthly per seat.</NumberField.Description>
           </NumberField.Root>
@@ -613,6 +618,64 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
               Linus Jensen
             </GridList.Item>
           </GridList.Root>
+        </Card>
+      </Section>
+
+      <Section
+        title='Icons'
+        description='Lucide through three size roles, coloured by the text they sit in.'
+      >
+        <Card title='Sizes'>
+          <div className='example-icon-row'>
+            <Search
+              className='rdk-icon'
+              data-size='sm'
+            />
+            <Search className='rdk-icon' />
+            <Search
+              className='rdk-icon'
+              data-size='lg'
+            />
+            <Search
+              className='rdk-icon'
+              data-size='xl'
+            />
+          </div>
+          <Text
+            size='body-sm'
+            tone='muted'
+          >
+            12 · 16 · 20 · 24 px
+          </Text>
+        </Card>
+        <Card title='Colour follows the text'>
+          <div className='example-icon-row'>
+            <ChevronDown className='rdk-icon' />
+            <X className='rdk-icon' />
+            <CalendarDays className='rdk-icon' />
+            <Plus className='rdk-icon' />
+            <Minus className='rdk-icon' />
+          </div>
+          <div className='example-icon-row'>
+            <Text tone='accent'>
+              <Search className='rdk-icon' />
+            </Text>
+            <Text tone='success'>
+              <Search className='rdk-icon' />
+            </Text>
+            <Text tone='warning'>
+              <Search className='rdk-icon' />
+            </Text>
+            <Text tone='danger'>
+              <Search className='rdk-icon' />
+            </Text>
+          </div>
+          <Text
+            size='body-sm'
+            tone='muted'
+          >
+            Icons use currentColor, so a tone on the parent is the whole API.
+          </Text>
         </Card>
       </Section>
 

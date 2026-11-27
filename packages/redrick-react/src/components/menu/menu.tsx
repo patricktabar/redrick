@@ -22,6 +22,7 @@ import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './menu.css';
+import { IconChevronRight } from '../../lib/icons.tsx';
 
 const Trigger = RACMenuTrigger;
 const Submenu = RACSubmenuTrigger;
@@ -96,7 +97,7 @@ const Item = forwardRef<HTMLDivElement, MenuItemProps<object>>(function MenuItem
                 className='rdk-menu__item-caret'
                 aria-hidden='true'
               >
-                ›
+                <IconChevronRight />
               </span>
             ) : null}
           </>

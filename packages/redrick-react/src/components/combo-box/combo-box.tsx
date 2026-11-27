@@ -20,6 +20,7 @@ import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './combo-box.css';
+import { IconChevronDown } from '../../lib/icons.tsx';
 
 const Root = forwardRef<HTMLDivElement, ComboBoxProps<object>>(function ComboBoxRoot({ className, ...props }, ref) {
   return (
@@ -76,21 +77,7 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
       }
       {...props}
     >
-      <svg
-        viewBox='0 0 12 12'
-        width='10'
-        height='10'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='1.5'
-        aria-hidden='true'
-      >
-        <path
-          d='M2.5 4.5 6 8l3.5-3.5'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-        />
-      </svg>
+<IconChevronDown />
     </RACButton>
   );
 });

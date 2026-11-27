@@ -18,6 +18,7 @@ import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './select.css';
+import { IconChevronDown } from '../../lib/icons.tsx';
 
 export type SelectSize = 'sm' | 'md';
 
@@ -65,20 +66,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
             className='rdk-select__caret'
             aria-hidden='true'
           >
-            <svg
-              viewBox='0 0 12 12'
-              width='10'
-              height='10'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='1.5'
-            >
-              <path
-                d='M2.5 4.5 6 8l3.5-3.5'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-              />
-            </svg>
+<IconChevronDown />
           </span>
         </>
       )}

@@ -13,4 +13,27 @@
   [hidden] {
     display: none !important;
   }
+
+  /* Icons: one class, four role sizes, always currentColor. */
+  .rdk-icon {
+    flex: none;
+    inline-size: var(--rdk-icon-size-md);
+    block-size: var(--rdk-icon-size-md);
+    stroke-width: 1.75;
+  }
+
+  .rdk-icon[data-size='sm'] {
+    inline-size: var(--rdk-icon-size-sm);
+    block-size: var(--rdk-icon-size-sm);
+  }
+
+  .rdk-icon[data-size='lg'] {
+    inline-size: var(--rdk-icon-size-lg);
+    block-size: var(--rdk-icon-size-lg);
+  }
+
+  .rdk-icon[data-size='xl'] {
+    inline-size: var(--rdk-icon-size-xl);
+    block-size: var(--rdk-icon-size-xl);
+  }
 }

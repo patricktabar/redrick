@@ -25,6 +25,7 @@ import '../popover/popover.css';
 import '../date-field/date-field.css';
 import '../date-picker/date-picker.css';
 import './date-range-picker.css';
+import { IconCalendar } from '../../lib/icons.tsx';
 
 const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue>>(function DateRangePickerRoot(
   { className, ...props },
@@ -131,27 +132,7 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DateRange
       }
       {...props}
     >
-      <svg
-        viewBox='0 0 16 16'
-        width='14'
-        height='14'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='1.4'
-        aria-hidden='true'
-      >
-        <rect
-          x='2.5'
-          y='3.5'
-          width='11'
-          height='10'
-          rx='1.5'
-        />
-        <path
-          d='M2.5 7h11M5.5 2v3M10.5 2v3'
-          strokeLinecap='round'
-        />
-      </svg>
+<IconCalendar />
     </RACButton>
   );
 });

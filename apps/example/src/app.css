@@ -63,7 +63,9 @@ body {
 }
 
 .example-nav-item {
-  display: block;
+  display: flex;
+  gap: var(--rdk-space-200);
+  align-items: center;
   padding: var(--rdk-space-150) var(--rdk-space-300);
   border-radius: var(--rdk-radius-control);
   color: var(--rdk-color-fg-muted);
@@ -275,6 +277,12 @@ body {
 .example-stack {
   display: grid;
   gap: var(--rdk-space-200);
+}
+
+.example-icon-row {
+  display: flex;
+  gap: var(--rdk-space-400);
+  align-items: center;
 }
 
 .example-profile {

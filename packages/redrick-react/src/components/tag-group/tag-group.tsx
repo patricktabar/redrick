@@ -13,6 +13,7 @@ import {
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tag-group.css';
+import { IconX } from '../../lib/icons.tsx';
 
 const Root = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroupRoot({ className, ...props }, ref) {
   return (
@@ -72,19 +73,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
               className='rdk-tag__remove'
               aria-label='Remove'
             >
-              <svg
-                viewBox='0 0 16 16'
-                width='10'
-                height='10'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='1.5'
-              >
-                <path
-                  d='M4 4l8 8M12 4l-8 8'
-                  strokeLinecap='round'
-                />
-              </svg>
+<IconX />
             </RACButton>
           ) : null}
         </>

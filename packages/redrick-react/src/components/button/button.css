@@ -87,7 +87,14 @@
 
   .rdk-button__icon {
     display: inline-flex;
+    flex: none;
     align-items: center;
+  }
+
+  .rdk-button__icon > svg {
+    inline-size: var(--rdk-icon-size-md);
+    block-size: var(--rdk-icon-size-md);
+    stroke-width: 1.75;
   }
 
   @media (prefers-reduced-motion: reduce) {

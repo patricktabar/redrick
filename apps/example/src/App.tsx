@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Activity, Globe, Home, Rocket, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@patricktabar/redrick-react/button';
 import { Meter } from '@patricktabar/redrick-react/meter';
 import { SearchField } from '@patricktabar/redrick-react/search-field';
@@ -15,11 +16,11 @@ import { SettingsPage } from './pages/SettingsPage.tsx';
 import { queue } from './queue.ts';
 
 const NAV = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'deployments', label: 'Deployments' },
-  { id: 'activity', label: 'Activity' },
-  { id: 'domains', label: 'Domains' },
-  { id: 'settings', label: 'Settings' },
+  { id: 'overview', label: 'Overview', icon: Home },
+  { id: 'deployments', label: 'Deployments', icon: Rocket },
+  { id: 'activity', label: 'Activity', icon: Activity },
+  { id: 'domains', label: 'Domains', icon: Globe },
+  { id: 'settings', label: 'Settings', icon: SettingsIcon },
 ] as const;
 
 type Page = (typeof NAV)[number]['id'] | 'components';
@@ -79,6 +80,7 @@ export function App() {
                     setPage(item.id);
                   }}
                 >
+                  <item.icon className='rdk-icon' />
                   {item.label}
                 </a>
               </li>

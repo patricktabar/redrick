@@ -6,6 +6,7 @@ import { SearchField } from '@patricktabar/redrick-react/search-field';
 import { Table } from '@patricktabar/redrick-react/table';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { Text } from '@patricktabar/redrick-react/typography';
+import { MoreHorizontal } from 'lucide-react';
 import { PageHead } from '../PageHead.tsx';
 import { queue } from '../queue.ts';
 
@@ -118,7 +119,7 @@ export function DomainsPage() {
                       size='sm'
                       aria-label={`Actions for ${domain.name}`}
                     >
-                      ⋯
+                      <MoreHorizontal className='rdk-icon' />
                     </Button>
                     <Menu.Popover>
                       <Menu.Root

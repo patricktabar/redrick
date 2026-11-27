@@ -18,6 +18,7 @@ import type { DateValue } from '@internationalized/date';
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './calendar.css';
+import { IconChevronLeft, IconChevronRight } from '../../lib/icons.tsx';
 
 const Root = forwardRef<HTMLDivElement, CalendarProps<DateValue>>(function CalendarRoot({ className, ...props }, ref) {
   return (
@@ -68,7 +69,9 @@ const NavButton = forwardRef<HTMLButtonElement, ButtonProps & { direction: 'prev
         }
         {...props}
       >
-        <span aria-hidden='true'>{direction === 'previous' ? '‹' : '›'}</span>
+        <span aria-hidden='true'>
+          {direction === 'previous' ? <IconChevronLeft /> : <IconChevronRight />}
+        </span>
       </RACButton>
     );
   },

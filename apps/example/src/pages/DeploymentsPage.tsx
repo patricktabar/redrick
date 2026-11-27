@@ -9,6 +9,7 @@ import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
 import { Text } from '@patricktabar/redrick-react/typography';
+import { MoreHorizontal } from 'lucide-react';
 import { PageHead } from '../PageHead.tsx';
 import { Avatar } from '../Avatar.tsx';
 import { byName } from '../people.ts';
@@ -240,7 +241,7 @@ function DeploymentsPanel() {
                       size='sm'
                       aria-label={`Actions for ${deployment.id}`}
                     >
-                      ⋯
+                      <MoreHorizontal className='rdk-icon' />
                     </Button>
                     <Menu.Popover>
                       <Menu.Root
