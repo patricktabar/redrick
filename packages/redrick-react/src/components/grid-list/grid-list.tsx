@@ -24,12 +24,13 @@ const Root = forwardRef<HTMLDivElement, GridListProps<object>>(function GridList
 });
 
 const Item = forwardRef<HTMLDivElement, GridListItemProps<object>>(function GridListItem(
-  { className, children, ...props },
+  { className, children, textValue, ...props },
   ref,
 ) {
   return (
     <RACGridListItem
       ref={ref}
+      textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={(renderProps) =>
         cx('rdk-grid-list__item', typeof className === 'function' ? className(renderProps) : className)
       }

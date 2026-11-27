@@ -25,12 +25,13 @@ const Root = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ListBoxRo
 });
 
 const Item = forwardRef<HTMLDivElement, ListBoxItemProps<object>>(function ListBoxItem(
-  { className, children, ...props },
+  { className, children, textValue, ...props },
   ref,
 ) {
   return (
     <RACListBoxItem
       ref={ref}
+      textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={(renderProps) =>
         cx('rdk-listbox__item', typeof className === 'function' ? className(renderProps) : className)
       }

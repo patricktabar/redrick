@@ -52,13 +52,14 @@ export interface RedrickTagProps extends Omit<TagProps, 'children'> {
 }
 
 const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
-  { className, children, tone = 'neutral', ...props },
+  { className, children, tone = 'neutral', textValue, ...props },
   ref,
 ) {
   return (
     <RACTag
       ref={ref}
       data-tone={tone}
+      textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
