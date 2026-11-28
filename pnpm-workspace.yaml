@@ -33,6 +33,7 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.win32-arm64@12.24.0'
   - '@pnpm/exe.win32-x64@12.24.0'
   - pnpm@12.24.0
+  - lucide-react@1.82.0
 
 onlyBuiltDependencies:
   - esbuild
