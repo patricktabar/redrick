@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { AreaChart, BarChart, LineChart } from '../src/charts.tsx';
+import { AreaChart, BarChart, LineChart, axisLayout } from '../src/charts.tsx';
 import { ChartTable } from '../src/chart-table.tsx';
 import { SERIES_TOKENS, sequentialColor, seriesColor } from '../src/series.ts';
 
@@ -114,5 +114,19 @@ describe('chart wrappers', () => {
       />,
     );
     expect(container.querySelector('.rdk-chart__legend')).toBeNull();
+  });
+});
+describe('rtl layout', () => {
+  it('mirrors both axes as a unit', () => {
+    const ltr = axisLayout(false);
+    const rtl = axisLayout(true);
+    expect(ltr).toEqual({ margin: { top: 8, right: 12, bottom: 8, left: 0 }, xReversed: false, yOrientation: 'left' });
+    expect(rtl).toEqual({ margin: { top: 8, right: 0, bottom: 8, left: 12 }, xReversed: true, yOrientation: 'right' });
+  });
+
+  it('keeps the value axis the same width either way', () => {
+    expect(axisLayout(true).margin.right + axisLayout(true).margin.left).toBe(
+      axisLayout(false).margin.right + axisLayout(false).margin.left,
+    );
   });
 });

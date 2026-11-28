@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useEffect, useState } from 'react';
 import { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 import { ChartTooltip } from './chart-tooltip.tsx';
 import { CHART_CHROME, seriesColor, type SeriesSpec } from './series.ts';
@@ -27,10 +28,47 @@ const axisProps = {
   axisLine: { stroke: CHART_CHROME.axis },
 } as const;
 
-const margin = { top: 8, right: 12, bottom: 8, left: 0 } as const;
+const MARGIN = { top: 8, right: 12, bottom: 8, left: 0 } as const;
+const MARGIN_RTL = { top: 8, right: 0, bottom: 8, left: 12 } as const;
+
+/**
+ * Charts read direction from the document, not from props: a chart inside an `<html dir="rtl">`
+ * app cannot be laid out left-to-right without lying about the reading order. A `dir` set on an
+ * inner element only is out of scope.
+ */
+function useRtl(): boolean {
+  const [rtl, setRtl] = useState(false);
+  useEffect(() => {
+    const read = () => setRtl(document.documentElement.dir === 'rtl');
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+    return () => observer.disconnect();
+  }, []);
+  return rtl;
+}
+
+/** Axes mirror as a unit: time runs right-to-left and the value axis moves to the right edge. */
+export function axisLayout(rtl: boolean) {
+  return {
+    margin: rtl ? MARGIN_RTL : MARGIN,
+    xReversed: rtl,
+    yOrientation: (rtl ? 'right' : 'left') as 'right' | 'left',
+  };
+}
 
 /** Shared axes, grid and tooltip. Recharts resolves these as children of the concrete chart. */
-function ChartScaffold({ series, xKey, showGrid = true }: { series: SeriesSpec[]; xKey: string; showGrid?: boolean }) {
+function ChartScaffold({
+  series,
+  xKey,
+  showGrid = true,
+  rtl,
+}: {
+  series: SeriesSpec[];
+  xKey: string;
+  showGrid?: boolean;
+  rtl: boolean;
+}) {
   return (
     <>
       {showGrid ? (
@@ -42,9 +80,11 @@ function ChartScaffold({ series, xKey, showGrid = true }: { series: SeriesSpec[]
       ) : null}
       <XAxis
         dataKey={xKey}
+        reversed={rtl}
         {...axisProps}
       />
       <YAxis
+        orientation={rtl ? 'right' : 'left'}
         {...axisProps}
         width={48}
       />
@@ -57,6 +97,8 @@ function ChartScaffold({ series, xKey, showGrid = true }: { series: SeriesSpec[]
 }
 
 export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<ChartProps, 'stacked'>) {
+  const rtl = useRtl();
+  const layout = axisLayout(rtl);
   return (
     <ChartFrame
       data={data}
@@ -70,12 +112,13 @@ export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<Chart
       >
         <RechartsLineChart
           data={data}
-          margin={margin}
+          margin={layout.margin}
         >
           <ChartScaffold
             series={series}
             xKey={xKey}
             showGrid={showGrid}
+            rtl={rtl}
           />
           {series.map((s, index) => (
             <Line
@@ -96,6 +139,8 @@ export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<Chart
 }
 
 export function BarChart({ data, series, xKey, stacked = false, showGrid, ...frame }: ChartProps) {
+  const rtl = useRtl();
+  const layout = axisLayout(rtl);
   return (
     <ChartFrame
       data={data}
@@ -109,12 +154,13 @@ export function BarChart({ data, series, xKey, stacked = false, showGrid, ...fra
       >
         <RechartsBarChart
           data={data}
-          margin={margin}
+          margin={layout.margin}
         >
           <ChartScaffold
             series={series}
             xKey={xKey}
             showGrid={showGrid}
+            rtl={rtl}
           />
           {series.map((s, index) => (
             <Bar
@@ -133,6 +179,8 @@ export function BarChart({ data, series, xKey, stacked = false, showGrid, ...fra
 }
 
 export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...frame }: ChartProps) {
+  const rtl = useRtl();
+  const layout = axisLayout(rtl);
   return (
     <ChartFrame
       data={data}
@@ -146,12 +194,13 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...fr
       >
         <RechartsAreaChart
           data={data}
-          margin={margin}
+          margin={layout.margin}
         >
           <ChartScaffold
             series={series}
             xKey={xKey}
             showGrid={showGrid}
+            rtl={rtl}
           />
           {series.map((s, index) => (
             <Area
