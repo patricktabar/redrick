@@ -3,9 +3,10 @@ import { Activity, Globe, Home, Rocket, Settings as SettingsIcon } from 'lucide-
 import { Button } from '@patricktabar/redrick-react/button';
 import { Meter } from '@patricktabar/redrick-react/meter';
 import { SearchField } from '@patricktabar/redrick-react/search-field';
-import { Switch } from '@patricktabar/redrick-react/switch';
+import { Select } from '@patricktabar/redrick-react/select';
 import { Toast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
+import presets from '@patricktabar/redrick-tokens/presets.json';
 import { NewDeploymentDialog, type DeploymentRequest } from './NewDeploymentDialog.tsx';
 import { Gallery } from './Gallery.tsx';
 import { ActivityPage } from './pages/ActivityPage.tsx';
@@ -25,15 +26,23 @@ const NAV = [
 
 type Page = (typeof NAV)[number]['id'] | 'components';
 
+interface PresetManifest {
+  families: { id: string; name: string; defaults: Record<string, string> }[];
+  variants: { id: string; family: string; scheme: string }[];
+}
+
+const manifest = presets as PresetManifest;
+const familyName = (id: string) => manifest.families.find((family) => family.id === id)?.name ?? id;
+
 export function App() {
-  const [scheme, setScheme] = useState('light');
+  const [themeId, setThemeId] = useState('redrick-light');
   const [page, setPage] = useState<Page>('overview');
 
   useEffect(() => {
-    if (scheme === 'dark') document.documentElement.dataset.rdkTheme = 'redrick-dark';
-    else delete document.documentElement.dataset.rdkTheme;
-    document.documentElement.dataset.rdkScheme = scheme;
-  }, [scheme]);
+    document.documentElement.dataset.rdkTheme = themeId;
+    document.documentElement.dataset.rdkScheme =
+      manifest.variants.find((variant) => variant.id === themeId)?.scheme ?? 'light';
+  }, [themeId]);
 
   const handleDeploy = (request: DeploymentRequest) =>
     queue.add({
@@ -117,13 +126,27 @@ export function App() {
             showValue
             size='sm'
           />
-          <Switch
-            isSelected={scheme === 'dark'}
-            onChange={(selected) => setScheme(selected ? 'dark' : 'light')}
-            size='sm'
+          <Select.Root
+            selectedKey={themeId}
+            onSelectionChange={(key) => setThemeId(String(key))}
           >
-            Dark scheme
-          </Switch>
+            <Select.Label>Theme</Select.Label>
+            <Select.Trigger>
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Popover>
+              <Select.List>
+                {manifest.variants.map((variant) => (
+                  <Select.Item
+                    key={variant.id}
+                    id={variant.id}
+                  >
+                    {familyName(variant.family)} · {variant.scheme}
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popover>
+          </Select.Root>
         </div>
       </aside>
 

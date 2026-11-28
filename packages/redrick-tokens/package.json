@@ -5,7 +5,9 @@
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./themes/*": "./dist/themes/*",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./themes/index.css": "./dist/themes/index.css",
+    "./presets.json": "./dist/presets.json"
   },
   "files": [
     "dist"

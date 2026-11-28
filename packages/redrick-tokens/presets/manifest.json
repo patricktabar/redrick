@@ -4,16 +4,243 @@
       "id": "redrick",
       "name": "Redrick",
       "defaults": {
+        "light": "redrick-light",
         "dark": "redrick-dark"
+      }
+    },
+    {
+      "id": "kanagawa",
+      "name": "Kanagawa",
+      "defaults": {
+        "light": "kanagawa-light",
+        "dark": "kanagawa-dark"
+      }
+    },
+    {
+      "id": "rose-pine",
+      "name": "Rosé Pine",
+      "defaults": {
+        "light": "rose-pine-light",
+        "dark": "rose-pine-dark"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "defaults": {
+        "light": "forest-light",
+        "dark": "forest-dark"
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "defaults": {
+        "light": "ember-light",
+        "dark": "ember-dark"
+      }
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "defaults": {
+        "light": "ocean-light",
+        "dark": "ocean-dark"
+      }
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "defaults": {
+        "light": "plum-light",
+        "dark": "plum-dark"
+      }
+    },
+    {
+      "id": "slate",
+      "name": "Slate",
+      "defaults": {
+        "light": "slate-light",
+        "dark": "slate-dark"
+      }
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "defaults": {
+        "light": "sand-light",
+        "dark": "sand-dark"
+      }
+    },
+    {
+      "id": "crimson",
+      "name": "Crimson",
+      "defaults": {
+        "light": "crimson-light",
+        "dark": "crimson-dark"
+      }
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon",
+      "defaults": {
+        "light": "carbon-light",
+        "dark": "carbon-dark"
+      }
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "defaults": {
+        "light": "violet-light",
+        "dark": "violet-dark"
       }
     }
   ],
   "variants": [
     {
+      "id": "redrick-light",
+      "family": "redrick",
+      "scheme": "light",
+      "file": "redrick/light.json"
+    },
+    {
       "id": "redrick-dark",
       "family": "redrick",
       "scheme": "dark",
       "file": "redrick/dark.json"
+    },
+    {
+      "id": "kanagawa-light",
+      "family": "kanagawa",
+      "scheme": "light",
+      "file": "kanagawa/light.json"
+    },
+    {
+      "id": "kanagawa-dark",
+      "family": "kanagawa",
+      "scheme": "dark",
+      "file": "kanagawa/dark.json"
+    },
+    {
+      "id": "rose-pine-light",
+      "family": "rose-pine",
+      "scheme": "light",
+      "file": "rose-pine/light.json"
+    },
+    {
+      "id": "rose-pine-dark",
+      "family": "rose-pine",
+      "scheme": "dark",
+      "file": "rose-pine/dark.json"
+    },
+    {
+      "id": "forest-light",
+      "family": "forest",
+      "scheme": "light",
+      "file": "forest/light.json"
+    },
+    {
+      "id": "forest-dark",
+      "family": "forest",
+      "scheme": "dark",
+      "file": "forest/dark.json"
+    },
+    {
+      "id": "ember-light",
+      "family": "ember",
+      "scheme": "light",
+      "file": "ember/light.json"
+    },
+    {
+      "id": "ember-dark",
+      "family": "ember",
+      "scheme": "dark",
+      "file": "ember/dark.json"
+    },
+    {
+      "id": "ocean-light",
+      "family": "ocean",
+      "scheme": "light",
+      "file": "ocean/light.json"
+    },
+    {
+      "id": "ocean-dark",
+      "family": "ocean",
+      "scheme": "dark",
+      "file": "ocean/dark.json"
+    },
+    {
+      "id": "plum-light",
+      "family": "plum",
+      "scheme": "light",
+      "file": "plum/light.json"
+    },
+    {
+      "id": "plum-dark",
+      "family": "plum",
+      "scheme": "dark",
+      "file": "plum/dark.json"
+    },
+    {
+      "id": "slate-light",
+      "family": "slate",
+      "scheme": "light",
+      "file": "slate/light.json"
+    },
+    {
+      "id": "slate-dark",
+      "family": "slate",
+      "scheme": "dark",
+      "file": "slate/dark.json"
+    },
+    {
+      "id": "sand-light",
+      "family": "sand",
+      "scheme": "light",
+      "file": "sand/light.json"
+    },
+    {
+      "id": "sand-dark",
+      "family": "sand",
+      "scheme": "dark",
+      "file": "sand/dark.json"
+    },
+    {
+      "id": "crimson-light",
+      "family": "crimson",
+      "scheme": "light",
+      "file": "crimson/light.json"
+    },
+    {
+      "id": "crimson-dark",
+      "family": "crimson",
+      "scheme": "dark",
+      "file": "crimson/dark.json"
+    },
+    {
+      "id": "carbon-light",
+      "family": "carbon",
+      "scheme": "light",
+      "file": "carbon/light.json"
+    },
+    {
+      "id": "carbon-dark",
+      "family": "carbon",
+      "scheme": "dark",
+      "file": "carbon/dark.json"
+    },
+    {
+      "id": "violet-light",
+      "family": "violet",
+      "scheme": "light",
+      "file": "violet/light.json"
+    },
+    {
+      "id": "violet-dark",
+      "family": "violet",
+      "scheme": "dark",
+      "file": "violet/dark.json"
     }
   ]
 }

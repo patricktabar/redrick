@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { StyleDictionary } from './formats.mjs';
 import { config, jsonConfig, mergeTokens } from './formats.mjs';
 
@@ -41,5 +41,13 @@ for (const variant of manifest.variants) {
   ).buildAllPlatforms();
   console.log(`[tokens] theme ${variant.id}`);
 }
+
+// 4. one import for every variant, so an app can offer a theme switcher without 24 imports
+writeFileSync(
+  new URL('./dist/themes/index.css', import.meta.url),
+  `${manifest.variants.map((variant) => `@import './${variant.id}.css';`).join('\n')}\n`,
+);
+// 5. the manifest ships too: a switcher needs ids, families and schemes, not a copied list
+writeFileSync(new URL('./dist/presets.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
 
 console.log('[tokens] done');

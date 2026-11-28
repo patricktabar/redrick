@@ -34,13 +34,16 @@ export function ensureContrast(fg: string, bg: string, target = 4.5): string {
   const darker = wcagContrast('#000000', bg) >= wcagContrast('#ffffff', bg);
   for (let i = 0; i < 40; i++) {
     const color = oklch(current);
-    if (!color) return current;
+    if (!color) break;
     const l = Math.min(1, Math.max(0, (color.l ?? 0.5) + (darker ? -0.02 : 0.02)));
     const hex = formatHex(clampChroma({ ...color, l }, 'oklch'));
-    if (!hex || hex === current) return current;
+    if (!hex || hex === current) break;
     current = hex;
     if (wcagContrast(current, bg) >= target) return current;
   }
+  // A hue-preserving nudge can stall on saturated backgrounds: fall back to the pure extremes.
+  if (wcagContrast('#000000', bg) >= target) return '#000000';
+  if (wcagContrast('#ffffff', bg) >= target) return '#ffffff';
   return current;
 }
 
