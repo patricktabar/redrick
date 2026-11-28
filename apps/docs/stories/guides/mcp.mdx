@@ -15,7 +15,13 @@ the repository.
 | `list_families`  | every family with tier, status, parts and import                   | "what components exist for dates?" |
 | `get_family`     | one family's parts, React Aria exports, axes and CSS variables     | "how do I compose a Select?"       |
 | `list_tokens`    | CSS custom properties and their values, filterable by prefix       | "what spacing tokens are there?"   |
+| `list_presets`   | the 24 shipped variants with their family and seeds                | "which themes can I offer?"        |
+| `get_preset`     | one variant's overridden tokens and its selector                   | "what does kanagawa-dark change?"  |
+| `check_snippet`  | errors and warnings for a piece of TSX written from memory         | "is this integration correct?"     |
 | `generate_theme` | OKLCH ramps, contrast audit and a CSS block from two brand colours | "give me a theme from #4f46e5"     |
+
+Resources serve the same data as documents for clients that prefer reading over calling:
+`redrick://family/{id}`, `redrick://preset/{id}` and `redrick://tokens/{prefix}`.
 
 ## Wiring it
 
@@ -36,7 +42,7 @@ disk on first call and caches; restart it after a token rebuild.
 
 ## Why not a search index
 
-A design system is small and structured. Four exact tools over the registry and the token sheet are
+A design system is small and structured. Exact tools over the registry, the preset manifest and the token sheet are
 more reliable than embeddings over prose, and they fail loudly ("unknown family: datepicker") instead
 of returning a plausible paragraph.
 
@@ -46,3 +52,4 @@ of returning a plausible paragraph.
   does not exist is the most common integration bug.
 - Ask `list_tokens` with a prefix rather than guessing a variable name.
 - Treat `generate_theme`'s `ok: false` as a hard stop: the returned CSS failed a contrast pair.
+- Run `check_snippet` on anything you are about to hand back: it catches invented families, invented parts and literal colours.

@@ -52,3 +52,47 @@ export function tokensFor(prefix?: string): TokenEntry[] {
   const all = loadTokens();
   return prefix ? all.filter((t) => t.name.startsWith(prefix.startsWith('--') ? prefix : `--rdk-${prefix}`)) : all;
 }
+
+export interface PresetVariant {
+  id: string;
+  family: string;
+  scheme: string;
+  file: string;
+}
+
+export interface PresetManifest {
+  families: { id: string; name: string; defaults: Record<string, string>; palette?: { neutral: string; accent: string } }[];
+  variants: PresetVariant[];
+}
+
+const presetsPath = fileURLToPath(new URL('../../redrick-tokens/presets/manifest.json', import.meta.url));
+
+let presetsCache: PresetManifest | null = null;
+
+export function loadPresets(): PresetManifest {
+  if (!presetsCache) presetsCache = JSON.parse(readFileSync(presetsPath, 'utf8')) as PresetManifest;
+  return presetsCache;
+}
+
+export function findPreset(id: string): PresetVariant | undefined {
+  return loadPresets().variants.find((variant) => variant.id === id);
+}
+
+export function presetTokens(id: string): Record<string, string> {
+  const variant = findPreset(id);
+  if (!variant) return {};
+  const file = fileURLToPath(new URL(`../../redrick-tokens/presets/${variant.file}`, import.meta.url));
+  const tree = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+  const flat: Record<string, string> = {};
+  const walk = (node: unknown, path: string[]) => {
+    if (!node || typeof node !== 'object') return;
+    const record = node as Record<string, unknown>;
+    if (typeof record.$value === 'string') {
+      flat[path.join('.')] = record.$value;
+      return;
+    }
+    for (const [key, value] of Object.entries(record)) walk(value, [...path, key]);
+  };
+  walk(tree, []);
+  return flat;
+}

@@ -49,4 +49,46 @@ describe('redrick-mcp tools', () => {
   it('rejects a theme request with no colours', () => {
     expect(parse(handlers.generate_theme({})).error).toMatch(/required/);
   });
+
+  it('lists 24 presets across 12 families', () => {
+    const out = parse(handlers.list_presets());
+    expect(out.count).toBe(24);
+    expect(out.families).toHaveLength(12);
+    expect(out.families[0].palette.neutral).toMatch(/^#[0-9a-f]{6}$/i);
+  });
+
+  it('returns a preset\'s overrides and selector', () => {
+    const out = parse(handlers.get_preset({ id: 'kanagawa-dark' }));
+    expect(out.selector).toBe('[data-rdk-theme="kanagawa-dark"]');
+    expect(out.tokens['color.accent.9']).toMatch(/^#/);
+    expect(parse(handlers.get_preset({ id: 'nope' })).error).toContain('unknown preset');
+  });
+
+  it('catches the mistakes agents make when writing from memory', () => {
+    const out = parse(
+      handlers.check_snippet({
+        code: `
+          import { Buton } from '@patricktabar/redrick-react/buton';
+          import { Button as RACButton } from 'react-aria-components';
+          const x = <Dialog.Bogus />;
+          const style = { color: '#ff0000' };
+        `,
+      }),
+    );
+    expect(out.ok).toBe(false);
+    expect(out.errors.join(' ')).toContain('unknown family');
+    expect(out.warnings.join(' ')).toContain('react-aria-components');
+    expect(out.warnings.join(' ')).toContain('#ff0000');
+  });
+
+  it('accepts a correct snippet', () => {
+    const out = parse(
+      handlers.check_snippet({
+        code: `import { Button } from '@patricktabar/redrick-react/button';
+               const x = <Button emphasis='outline'>Save</Button>;`,
+      }),
+    );
+    expect(out.ok).toBe(true);
+    expect(out.errors).toEqual([]);
+  });
 });
