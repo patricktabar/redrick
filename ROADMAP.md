@@ -15,10 +15,10 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 | `@patricktabar/redrick-fonts`        | self-hosted variable Inter (UI), Source Serif 4 (display/headline roles), JetBrains Mono (code), OFL licences                  |
 | `@patricktabar/redrick-react`        | 48 families as subpaths, compound parts, `data-*` states, documented component variables                                       |
 | `@patricktabar/redrick-react-charts` | Recharts wrappers with token palettes and a mandatory table fallback                                                           |
-| `@patricktabar/redrick-mcp`          | 7 tools, 3 resources; reads built artifacts only                                                                               |
+| `@patricktabar/redrick-mcp`          | 10 tools, 4 resource kinds, 2 prompts; reads built artifacts only                                                              |
 | `apps/docs`                          | Storybook 10 on Rsbuild; one MDX page per family plus guides                                                                   |
-| `apps/theme-studio`                  | theme authoring, contrast audit, CSS + DTCG export, presets from the published manifest                                        |
-| `apps/example`                       | five-page console + component gallery; the visual canvas, with a theme switcher                                                |
+| `apps/theme-studio`                  | theme authoring, contrast audit, CSS + DTCG export, presets from the manifest, "Open in console" handoff                       |
+| `apps/example`                       | five-page console + component gallery; the visual canvas, preset switcher, imported-theme preview, RTL-checked                 |
 
 ## Non-negotiables
 
@@ -29,18 +29,29 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 5. Contrast is judged per pair: 4.5:1 text, 7:1 default text on canvas, 3:1 for control boundaries and focus rings.
 6. No issue tracker: history is `git log`, decisions are `docs/decisions/`, status is this file.
 
+## Done since the last status
+
+- Accessibility: axe over six pages in both schemes, real-Tab sweep, `:focus-within` rings on grouped
+  fields, `<html lang>` in both apps, and axe now runs inside the example suite.
+- Typography trio (Inter / Source Serif 4 headings / JetBrains Mono), icons via Lucide behind typed
+  slots, Avatar family, control-height and dialog-scrim fixes.
+- Theme preview loop: the studio hands an unsaved theme to the console through the URL hash.
+- Storybook toolbar preset picker over all 24 variants.
+- MCP at 10 tools / 4 resources / 2 prompts, with a snippet fixture corpus.
+- Charts follow document direction under RTL; guides for charts and RTL.
+
 ## Next
 
 1. **Publish 0.2.0.** Six packages in one lockstep release; needs an npm token and `pnpm version-packages && pnpm release`.
-2. **Accessibility sweep.** Keyboard path per family, axe pass on the docs, reduced-motion audit, focus-visible review across both schemes.
-3. **Theme preview loop.** The studio exports CSS; the console switches presets. Joining them (drop an export into the console without a rebuild) closes the authoring loop.
-4. **Chart depth.** More chart types and a documented data-viz colour contract; the palette tokens exist.
-5. **Story coverage of presets.** A Storybook toolbar preset picker reading `presets.json`, so docs are never viewed in one theme.
+2. **Real-browser checks for the two jsdom-hostile families** (`tree`, `navigation-tree`): they are
+   Storybook-verified only (ADR 0006), which is the last uncovered behaviour. A single Playwright spec
+   would close it; the cost is a second test runner in the gate.
+3. **Density profiles** (`data-rdk-density`) — deferred by decision, not by difficulty; `--rdk-scale-*`
+   already carries the mechanics.
+4. **Chart depth.** More types (stacked area, scatter) and the sequential ramp exercised in a real screen.
 
 ## Not doing yet
 
-- Density profiles (`data-rdk-density`) — `--rdk-scale-*` already supports the mechanics.
-- RTL/i18n review beyond logical properties and RAC's own locale handling.
 - A Figma library or any design-tool round trip.
 - Component-level code generation for consumers (the MCP server answers questions instead).
 - Additional icon sets: Lucide is the internal default, slots accept anything.
