@@ -2,24 +2,46 @@ import '@patricktabar/redrick-fonts/inter.css';
 import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-react/styles.css';
-import '@patricktabar/redrick-tokens/themes/redrick-dark.css';
+import '@patricktabar/redrick-tokens/themes/index.css';
+import presets from '@patricktabar/redrick-tokens/presets.json';
 import './preview.css';
 
+interface PresetManifest {
+  families: { id: string; name: string }[];
+  variants: { id: string; family: string; scheme: string }[];
+}
+
+const manifest = presets as PresetManifest;
+const familyName = (id: string) => manifest.families.find((family) => family.id === id)?.name ?? id;
+
+/**
+ * The toolbar lists the presets the packages actually ship, read from the manifest — a story is
+ * never reviewed in one theme by accident, and adding a preset needs no change here.
+ */
 const preview = {
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'redrick-light' },
   globalTypes: {
     theme: {
       name: 'Theme',
-      toolbar: { items: ['light', 'dark'], showName: true, dynamicTitle: true },
+      description: 'Shipped preset variant',
+      toolbar: {
+        icon: 'paintbrush',
+        items: manifest.variants.map((variant) => ({
+          value: variant.id,
+          title: `${familyName(variant.family)} · ${variant.scheme}`,
+        })),
+        showName: true,
+        dynamicTitle: true,
+      },
     },
   },
   decorators: [
     (Story, context) => {
-      const theme = (context.globals.theme as string) ?? 'light';
+      const id = (context.globals.theme as string) ?? 'redrick-light';
+      const scheme = manifest.variants.find((variant) => variant.id === id)?.scheme ?? 'light';
       if (typeof document !== 'undefined') {
-        if (theme === 'dark') document.documentElement.dataset.rdkTheme = 'redrick-dark';
-        else delete document.documentElement.dataset.rdkTheme;
-        document.documentElement.dataset.rdkScheme = theme;
+        document.documentElement.dataset.rdkTheme = id;
+        document.documentElement.dataset.rdkScheme = scheme;
         document.body.style.background = 'var(--rdk-color-bg-canvas)';
         document.body.style.color = 'var(--rdk-color-fg-default)';
       }
