@@ -149,6 +149,8 @@ function Tokens({ tokens }: { tokens: Record<string, string> }) {
   );
 }
 
+const CONSOLE_URL = 'http://localhost:3001';
+
 export function ThemeStudio() {
   const [state, setState] = useState<StudioState>(initialState);
   const [tab, setTab] = useState<Tab>('preview');
@@ -160,6 +162,18 @@ export function ThemeStudio() {
       setState((current) => ({ ...current, [key]: value }));
 
   const applyPreset = (patch: Partial<StudioState>) => setState((current) => ({ ...current, ...patch }));
+
+  /**
+   * The console runs on :3001 (the studio owns :3000). The theme travels in the URL hash as
+   * base64 CSS, so the console can preview an unsaved theme without a server or a rebuild.
+   */
+  const openInConsole = () => {
+    const bytes = new TextEncoder().encode(theme.css);
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    const payload = btoa(binary);
+    window.open(`${CONSOLE_URL}/#theme=${payload}`, '_blank', 'noopener');
+  };
 
   const download = () => {
     const blob = new Blob([theme.css], { type: 'text/css' });
@@ -300,6 +314,13 @@ export function ThemeStudio() {
             }}
           >
             Copy CSS
+          </Button>
+          <Button
+            emphasis='outline'
+            onClick={openInConsole}
+            isDisabled={!theme.ok}
+          >
+            Open in console
           </Button>
         </div>
       </aside>

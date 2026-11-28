@@ -34,15 +34,44 @@ interface PresetManifest {
 const manifest = presets as PresetManifest;
 const familyName = (id: string) => manifest.families.find((family) => family.id === id)?.name ?? id;
 
+/**
+ * A theme handed over by the studio arrives as base64 CSS in the hash. Injecting it is a dev-tool
+ * affordance for a same-machine app, not a production path.
+ */
+function importedTheme(): { id: string; css: string } | null {
+  const encoded = new URLSearchParams(location.hash.slice(1)).get('theme');
+  if (!encoded) return null;
+  try {
+    const binary = atob(encoded);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    return { id: 'studio', css: new TextDecoder().decode(bytes) };
+  } catch {
+    return null;
+  }
+}
+
 export function App() {
-  const [themeId, setThemeId] = useState('redrick-light');
+  const [imported] = useState(importedTheme);
+  const [themeId, setThemeId] = useState(imported ? 'studio' : 'redrick-light');
   const [page, setPage] = useState<Page>('overview');
+
+  const variants = imported
+    ? [{ id: 'studio', family: 'imported', scheme: 'light' }, ...manifest.variants]
+    : manifest.variants;
+
+  useEffect(() => {
+    if (imported) {
+      const style = document.createElement('style');
+      style.id = 'rdk-imported-theme';
+      style.textContent = imported.css;
+      document.head.appendChild(style);
+    }
+  }, [imported]);
 
   useEffect(() => {
     document.documentElement.dataset.rdkTheme = themeId;
-    document.documentElement.dataset.rdkScheme =
-      manifest.variants.find((variant) => variant.id === themeId)?.scheme ?? 'light';
-  }, [themeId]);
+    document.documentElement.dataset.rdkScheme = variants.find((variant) => variant.id === themeId)?.scheme ?? 'light';
+  }, [themeId, variants]);
 
   const handleDeploy = (request: DeploymentRequest) =>
     queue.add({
@@ -136,12 +165,14 @@ export function App() {
             </Select.Trigger>
             <Select.Popover>
               <Select.List>
-                {manifest.variants.map((variant) => (
+                {variants.map((variant) => (
                   <Select.Item
                     key={variant.id}
                     id={variant.id}
                   >
-                    {familyName(variant.family)} · {variant.scheme}
+                    {variant.family === 'imported'
+                      ? 'Imported from the studio'
+                      : `${familyName(variant.family)} · ${variant.scheme}`}
                   </Select.Item>
                 ))}
               </Select.List>
