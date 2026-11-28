@@ -1,4 +1,10 @@
 @layer rdk.components {
+  /* Datepicker classes are shared with date-picker, which this package does not import. */
+  .rdk-datepicker__button[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-daterange__separator {
     color: var(--rdk-color-fg-muted);
   }

@@ -25,7 +25,9 @@
   }
 
   .rdk-date__group[data-focus-within],
-  .rdk-date__input[data-focus-within] {
+  .rdk-date__group:focus-within,
+  .rdk-date__input[data-focus-within],
+  .rdk-date__input:focus-within {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 1px;
   }

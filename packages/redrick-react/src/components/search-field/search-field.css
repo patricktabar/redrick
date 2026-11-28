@@ -14,7 +14,8 @@
     min-inline-size: calc(240px * var(--rdk-scale-space));
   }
 
-  .rdk-search[data-focus-within] {
+  .rdk-search[data-focus-within],
+  .rdk-search:focus-within {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 1px;
   }

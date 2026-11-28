@@ -73,6 +73,11 @@
     cursor: pointer;
   }
 
+  .rdk-toast__close[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-toast__close[data-hovered] {
     background: var(--rdk-color-bg-hover);
     color: var(--rdk-color-fg-default);
