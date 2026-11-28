@@ -1,5 +1,14 @@
 import { generateTheme } from '@patricktabar/redrick-themes';
-import { findFamily, findPreset, importSpecifier, listFamilies, loadPresets, presetTokens, tokensFor } from './data.ts';
+import {
+  docsFor,
+  findFamily,
+  findPreset,
+  importSpecifier,
+  listFamilies,
+  loadPresets,
+  presetTokens,
+  tokensFor,
+} from './data.ts';
 
 export interface ToolResult {
   content: { type: 'text'; text: string }[];
@@ -98,9 +107,40 @@ export const handlers = {
     const errors: string[] = [];
     const warnings: string[] = [];
 
-    for (const match of code.matchAll(/from '@patricktabar\/redrick-react\/([a-z0-9-]+)'/g)) {
-      const id = match[1]!;
-      if (!findFamily(id)) errors.push(`unknown family "redrick-react/${id}" — call list_families`);
+    const aliases: Record<string, string[]> = {
+      toast: ['ToastQueue', 'ToastContent'],
+      'file-trigger': ['DropZone'],
+      checkbox: ['CheckboxGroup'],
+      radio: ['RadioGroup'],
+      'tag-group': ['TagGroup'],
+    };
+    for (const match of code.matchAll(/import\s*\{([^}]+)\}\s*from '@patricktabar\/redrick-react\/([a-z0-9-]+)'/g)) {
+      const names = match[1]!
+        .split(',')
+        .map((part) =>
+          part
+            .trim()
+            .split(/\s+as\s+/)[0]!
+            .trim(),
+        )
+        .filter(Boolean);
+      const id = match[2]!;
+      const family = findFamily(id);
+      if (!family) {
+        errors.push(`unknown family "redrick-react/${id}" — call list_families`);
+        continue;
+      }
+      const allowed = new Set([
+        family.name,
+        ...family.parts.map((part) => `${family.name}${part}`),
+        ...(aliases[id] ?? []),
+      ]);
+      for (const name of names) {
+        if (name.startsWith('type ')) continue;
+        if (!allowed.has(name)) {
+          errors.push(`${name} is not exported by ${family.name}; exported: ${[...allowed].join(', ')}`);
+        }
+      }
     }
 
     if (/from 'react-aria-components'/.test(code)) {
@@ -127,6 +167,36 @@ export const handlers = {
     }
 
     return asText({ ok: errors.length === 0, errors, warnings });
+  },
+  get_token(args: { name: string }) {
+    const name = args.name.startsWith('--') ? args.name : `--rdk-${args.name}`;
+    const token = tokensFor().find((entry) => entry.name === name);
+    return asText(token ?? { error: `unknown token "${name}" — call list_tokens with a prefix` });
+  },
+
+  get_docs(args: { id: string }) {
+    const family = findFamily(args.id);
+    if (!family) return asText({ error: `unknown family "${args.id}" — call list_families` });
+    const mdx = docsFor(family.id);
+    return mdx ? asText({ id: family.id, mdx }) : asText({ error: `no docs page for ${family.id}` });
+  },
+
+  /** Audit-only variant of generate_theme: when the caller already has the colours, not the CSS. */
+  audit_theme(args: { neutral?: string; accent?: string; scheme?: 'light' | 'dark' } = {}) {
+    if (!args.neutral || !args.accent) {
+      return asText({ error: 'neutral and accent are required, e.g. "#71717a" and "#4f46e5"' });
+    }
+    try {
+      const theme = generateTheme({
+        id: 'audit',
+        name: 'Audit',
+        scheme: args.scheme ?? 'light',
+        palette: { neutral: args.neutral, accent: args.accent },
+      });
+      return asText({ ok: theme.audit.ok, failures: theme.audit.failures, pairs: theme.audit.pairs });
+    } catch (error) {
+      return asText({ error: (error as Error).message });
+    }
   },
 };
 

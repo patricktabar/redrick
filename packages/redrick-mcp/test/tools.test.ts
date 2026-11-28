@@ -57,7 +57,7 @@ describe('redrick-mcp tools', () => {
     expect(out.families[0].palette.neutral).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
-  it('returns a preset\'s overrides and selector', () => {
+  it("returns a preset's overrides and selector", () => {
     const out = parse(handlers.get_preset({ id: 'kanagawa-dark' }));
     expect(out.selector).toBe('[data-rdk-theme="kanagawa-dark"]');
     expect(out.tokens['color.accent.9']).toMatch(/^#/);
@@ -90,5 +90,30 @@ describe('redrick-mcp tools', () => {
     );
     expect(out.ok).toBe(true);
     expect(out.errors).toEqual([]);
+  });
+
+  it('flags an import the family does not export', () => {
+    const out = parse(handlers.check_snippet({ code: "import { Buton } from '@patricktabar/redrick-react/button';" }));
+    expect(out.ok).toBe(false);
+    expect(out.errors[0]).toContain('not exported by Button');
+  });
+
+  it('returns one token by exact name', () => {
+    const out = parse(handlers.get_token({ name: 'color-bg-canvas' }));
+    expect(out.name).toBe('--rdk-color-bg-canvas');
+    expect(parse(handlers.get_token({ name: 'nope' })).error).toContain('unknown token');
+  });
+
+  it('serves a family docs page', () => {
+    const out = parse(handlers.get_docs({ id: 'button' }));
+    expect(out.mdx).toContain('# Button');
+    expect(parse(handlers.get_docs({ id: 'nope' })).error).toContain('unknown family');
+  });
+
+  it('audits without emitting css', () => {
+    const out = parse(handlers.audit_theme({ neutral: '#71717a', accent: '#4f46e5' }));
+    expect(out.ok).toBe(true);
+    expect(out.pairs.length).toBeGreaterThan(3);
+    expect(out.css).toBeUndefined();
   });
 });

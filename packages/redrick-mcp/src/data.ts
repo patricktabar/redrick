@@ -61,7 +61,12 @@ export interface PresetVariant {
 }
 
 export interface PresetManifest {
-  families: { id: string; name: string; defaults: Record<string, string>; palette?: { neutral: string; accent: string } }[];
+  families: {
+    id: string;
+    name: string;
+    defaults: Record<string, string>;
+    palette?: { neutral: string; accent: string };
+  }[];
   variants: PresetVariant[];
 }
 
@@ -95,4 +100,23 @@ export function presetTokens(id: string): Record<string, string> {
   };
   walk(tree, []);
   return flat;
+}
+
+/**
+ * Docs pages live in the docs app, which is not part of the published package: the server reads them
+ * from the repo when the docs checkout is next to the packages, and reports absence otherwise.
+ */
+export function docsFor(id: string): string | null {
+  const candidates = [
+    new URL(`../../../apps/docs/stories/${id}.mdx`, import.meta.url),
+    new URL(`../../docs/stories/${id}.mdx`, import.meta.url),
+  ];
+  for (const candidate of candidates) {
+    try {
+      return readFileSync(fileURLToPath(candidate), 'utf8');
+    } catch {
+      continue;
+    }
+  }
+  return null;
 }

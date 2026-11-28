@@ -17,11 +17,16 @@ the repository.
 | `list_tokens`    | CSS custom properties and their values, filterable by prefix       | "what spacing tokens are there?"   |
 | `list_presets`   | the 24 shipped variants with their family and seeds                | "which themes can I offer?"        |
 | `get_preset`     | one variant's overridden tokens and its selector                   | "what does kanagawa-dark change?"  |
+| `get_token`      | one token's exact value by name                                    | "what is --rdk-space-400?"         |
+| `get_docs`       | the MDX page a family ships (purpose, recipes, a11y)               | "how is this used?"                |
+| `audit_theme`    | contrast pairs for two brand colours, without CSS                  | "would #7f5af0 pass?"              |
 | `check_snippet`  | errors and warnings for a piece of TSX written from memory         | "is this integration correct?"     |
 | `generate_theme` | OKLCH ramps, contrast audit and a CSS block from two brand colours | "give me a theme from #4f46e5"     |
 
 Resources serve the same data as documents for clients that prefer reading over calling:
-`redrick://family/{id}`, `redrick://preset/{id}` and `redrick://tokens/{prefix}`.
+`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens/{prefix}` and
+`redrick://docs/{id}`. Two prompts (`build_screen`, `audit_palette`) sequence the tools for the two
+jobs agents get asked for most.
 
 ## Wiring it
 

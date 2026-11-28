@@ -91,7 +91,11 @@ export function createServer() {
   server.registerResource(
     'family',
     new ResourceTemplate('redrick://family/{id}', { list: undefined }),
-    { title: 'Component family', description: 'Parts, axes, variables and import paths for one family.', mimeType: 'application/json' },
+    {
+      title: 'Component family',
+      description: 'Parts, axes, variables and import paths for one family.',
+      mimeType: 'application/json',
+    },
     async (uri, { id }) => ({
       contents: [
         {
@@ -106,7 +110,11 @@ export function createServer() {
   server.registerResource(
     'preset',
     new ResourceTemplate('redrick://preset/{id}', { list: undefined }),
-    { title: 'Theme preset', description: 'Overridden tokens and selector for one preset variant.', mimeType: 'application/json' },
+    {
+      title: 'Theme preset',
+      description: 'Overridden tokens and selector for one preset variant.',
+      mimeType: 'application/json',
+    },
     async (uri, { id }) => ({
       contents: [
         {
@@ -121,13 +129,108 @@ export function createServer() {
   server.registerResource(
     'tokens',
     new ResourceTemplate('redrick://tokens/{prefix}', { list: undefined }),
-    { title: 'Token group', description: 'Built CSS custom properties for one prefix, e.g. color.', mimeType: 'application/json' },
+    {
+      title: 'Token group',
+      description: 'Built CSS custom properties for one prefix, e.g. color.',
+      mimeType: 'application/json',
+    },
     async (uri, { prefix }) => ({
       contents: [
         {
           uri: uri.href,
           mimeType: 'application/json',
           text: text(handlers.list_tokens({ prefix: String(prefix) })),
+        },
+      ],
+    }),
+  );
+
+  server.registerTool(
+    'get_token',
+    {
+      title: 'Read one design token',
+      description:
+        'Returns the exact value of one CSS custom property, e.g. "color-bg-canvas" or "--rdk-space-400". Use it instead of guessing a variable name.',
+      inputSchema: { name: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.get_token(args)) }] }),
+  );
+
+  server.registerTool(
+    'get_docs',
+    {
+      title: "Read a family's documentation",
+      description:
+        'Returns the MDX page a family ships with: purpose, anatomy, usage, recipes and accessibility notes. Better than the parts list when the question is "how is this used".',
+      inputSchema: { id: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.get_docs(args)) }] }),
+  );
+
+  server.registerTool(
+    'audit_theme',
+    {
+      title: 'Audit two brand colours',
+      description:
+        'Runs the contrast engine on a neutral and an accent colour without returning CSS: every pair with its ratio and requirement.',
+      inputSchema: { neutral: z.string(), accent: z.string(), scheme: z.enum(['light', 'dark']).optional() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.audit_theme(args)) }] }),
+  );
+
+  server.registerResource(
+    'docs',
+    new ResourceTemplate('redrick://docs/{id}', { list: undefined }),
+    { title: 'Family documentation', description: 'The MDX page a family ships with.', mimeType: 'text/markdown' },
+    async (uri, { id }) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: 'text/markdown',
+          text: (() => {
+            const result = JSON.parse(text(handlers.get_docs({ id: String(id) })));
+            return result.mdx ?? result.error;
+          })(),
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'build_screen',
+    {
+      title: 'Build a screen with Redrick',
+      description: 'Guides an agent through families, docs, tokens and the snippet check for one screen.',
+      argsSchema: { goal: z.string() },
+    },
+    ({ goal }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: `Build this with Redrick: ${goal}\n\n1. list_families to see what exists. 2. get_docs and get_family for every family you plan to use. 3. list_tokens before naming a variable. 4. check_snippet on the final TSX and fix every error before answering. Import from @patricktabar/redrick-react/<family> and the tokens stylesheet first.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'audit_palette',
+    {
+      title: 'Audit a brand palette',
+      description: "Checks two brand colours against Redrick's contrast contract before a theme is written.",
+      argsSchema: { neutral: z.string(), accent: z.string(), scheme: z.string().optional() },
+    },
+    ({ neutral, accent, scheme }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: `Audit neutral ${neutral} and accent ${accent} (${scheme ?? 'light'}) with audit_theme. If any pair fails, say which and by how much, and call generate_theme only once the seeds pass.`,
+          },
         },
       ],
     }),
