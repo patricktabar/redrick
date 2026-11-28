@@ -3,6 +3,7 @@ import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-react/styles.css';
 import '@patricktabar/redrick-tokens/themes/index.css';
+import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
 import './preview.css';
 
@@ -34,6 +35,16 @@ const preview = {
         dynamicTitle: true,
       },
     },
+    density: {
+      name: 'Density',
+      description: 'Spacing scale; type size stays fixed',
+      toolbar: {
+        icon: 'zoom',
+        items: ['compact', 'comfortable', 'spacious'],
+        showName: true,
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [
     (Story, context) => {
@@ -42,6 +53,7 @@ const preview = {
       if (typeof document !== 'undefined') {
         document.documentElement.dataset.rdkTheme = id;
         document.documentElement.dataset.rdkScheme = scheme;
+        document.documentElement.dataset.rdkDensity = (context.globals.density as string) ?? 'comfortable';
         document.body.style.background = 'var(--rdk-color-bg-canvas)';
         document.body.style.color = 'var(--rdk-color-fg-default)';
       }

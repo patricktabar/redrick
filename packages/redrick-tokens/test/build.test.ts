@@ -6,6 +6,7 @@ const packageRoot = new URL('..', import.meta.url).pathname;
 execFileSync('node', ['build.mjs'], { cwd: packageRoot, stdio: 'pipe' });
 
 const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
+const densityCss = readFileSync(new URL('../dist/density.css', import.meta.url), 'utf8');
 const tokens = JSON.parse(readFileSync(new URL('../dist/tokens.json', import.meta.url), 'utf8')) as Array<{
   path: string;
   name: string;
@@ -47,5 +48,27 @@ describe('token build', () => {
     expect(paths).toContain('color.bg.canvas');
     expect(paths).toContain('tone.accent.solid');
     for (let step = 1; step <= 12; step++) expect(paths).toContain(`color.neutral.${step}`);
+  });
+});
+
+describe('density output', () => {
+  it('emits the three levels with their scale factors', () => {
+    for (const [level, factor] of [
+      ['compact', '0.875'],
+      ['comfortable', '1'],
+      ['spacious', '1.125'],
+    ]) {
+      expect(densityCss).toContain(`[data-rdk-density='${level}']`);
+      expect(densityCss).toContain(`--rdk-scale-space: ${factor};`);
+    }
+  });
+
+  it('stays unlayered so a preset cannot pin the scale back', () => {
+    expect(densityCss).not.toMatch(/^@layer/m);
+  });
+
+  it('touches space only', () => {
+    expect(densityCss).not.toContain('--rdk-scale-font');
+    expect(densityCss).not.toContain('--rdk-scale-radius');
   });
 });

@@ -4,6 +4,7 @@ import '@patricktabar/redrick-fonts/inter.css';
 import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-tokens/tokens.css';
+import '@patricktabar/redrick-tokens/density.css';
 import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-react/styles.css';
 import '@patricktabar/redrick-react-charts/styles.css';

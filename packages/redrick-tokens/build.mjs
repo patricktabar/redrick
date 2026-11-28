@@ -19,10 +19,31 @@ await new StyleDictionary(
   }),
 ).buildAllPlatforms();
 
-// 2. machine-readable artifact (MCP, coverage, studio)
+// 2. density: spacing only, and through it every control height
+const spaceScale = baseTokens.scale.space.$value;
+const densityBlock = (id, factor, controls) =>
+  `[data-rdk-density='${id}'] {\n  --rdk-scale-space: ${spaceScale * factor}; /* ${controls}px controls */\n}`;
+writeFileSync(
+  new URL('./dist/density.css', import.meta.url),
+  [
+    '/**',
+    ' * Density scales space only: control heights, paddings and gaps. Type size and radii stay fixed,',
+    ' * because shrinking text to fit more rows trades density for readability.',
+    ' * Deliberately unlayered: theme presets set --rdk-scale-space inside @layer rdk.theme.variant, and',
+    ' * an unlayered rule outranks every layer, so a preset cannot pin the scale back to 1.',
+    ' * Load after tokens.css. The default (no attribute) is comfortable.',
+    ' */',
+    densityBlock('compact', 0.875, Math.round(32 * spaceScale * 0.875)),
+    densityBlock('comfortable', 1, Math.round(32 * spaceScale)),
+    densityBlock('spacious', 1.125, Math.round(32 * spaceScale * 1.125)),
+    '',
+  ].join('\n'),
+);
+
+// 3. machine-readable artifact (MCP, coverage, studio)
 await new StyleDictionary(jsonConfig({ source: ['tokens/**/*.json'], destination: 'tokens.json' })).buildAllPlatforms();
 
-// 3. one self-contained file per theme variant
+// 4. one self-contained file per theme variant
 const defaults = new Map();
 for (const family of manifest.families) {
   for (const [scheme, id] of Object.entries(family.defaults)) defaults.set(`${family.id}:${scheme}`, id);

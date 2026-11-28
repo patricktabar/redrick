@@ -53,6 +53,7 @@ function importedTheme(): { id: string; css: string } | null {
 export function App() {
   const [imported] = useState(importedTheme);
   const [themeId, setThemeId] = useState(imported ? 'studio' : 'redrick-light');
+  const [density, setDensity] = useState<'compact' | 'comfortable' | 'spacious'>('comfortable');
   const [page, setPage] = useState<Page>('overview');
 
   const variants = imported
@@ -67,6 +68,10 @@ export function App() {
       document.head.appendChild(style);
     }
   }, [imported]);
+
+  useEffect(() => {
+    document.documentElement.dataset.rdkDensity = density;
+  }, [density]);
 
   useEffect(() => {
     document.documentElement.dataset.rdkTheme = themeId;
@@ -173,6 +178,27 @@ export function App() {
                     {variant.family === 'imported'
                       ? 'Imported from the studio'
                       : `${familyName(variant.family)} · ${variant.scheme}`}
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popover>
+          </Select.Root>
+          <Select.Root
+            selectedKey={density}
+            onSelectionChange={(key) => setDensity(key as 'compact' | 'comfortable' | 'spacious')}
+          >
+            <Select.Label>Density</Select.Label>
+            <Select.Trigger>
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Popover>
+              <Select.List>
+                {(['compact', 'comfortable', 'spacious'] as const).map((option) => (
+                  <Select.Item
+                    key={option}
+                    id={option}
+                  >
+                    {option}
                   </Select.Item>
                 ))}
               </Select.List>
