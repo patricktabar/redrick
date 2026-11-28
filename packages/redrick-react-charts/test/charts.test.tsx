@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AreaChart, BarChart, LineChart, axisLayout } from '../src/charts.tsx';
 import { ChartTable } from '../src/chart-table.tsx';
-import { SERIES_TOKENS, sequentialColor, seriesColor } from '../src/series.ts';
+import { SERIES_TOKENS, sequentialColor, sequentialStep, seriesColor } from '../src/series.ts';
 
 const data = [
   { month: 'Jan', revenue: 1200, costs: 800 },
@@ -128,5 +128,13 @@ describe('rtl layout', () => {
     expect(axisLayout(true).margin.right + axisLayout(true).margin.left).toBe(
       axisLayout(false).margin.right + axisLayout(false).margin.left,
     );
+  });
+});
+
+describe('sequential ramp', () => {
+  it('maps an ordered series onto the five steps', () => {
+    expect([0, 1, 2, 3, 4].map((i) => sequentialStep(i, 5))).toEqual([1, 2, 3, 4, 5]);
+    expect(sequentialStep(0, 1)).toBe(3);
+    expect(sequentialStep(9, 10)).toBe(5);
   });
 });

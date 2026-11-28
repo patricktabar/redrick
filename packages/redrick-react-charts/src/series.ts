@@ -31,3 +31,10 @@ export interface SeriesSpec {
   /** Optional formatter used by the table fallback and the tooltip. */
   format?: (value: number) => string;
 }
+
+/** Maps a position in an ordered series onto the five-step ramp, so a bar chart can carry intensity. */
+export function sequentialStep(index: number, total: number): 1 | 2 | 3 | 4 | 5 {
+  if (total <= 1) return 3;
+  const step = Math.round(1 + (index / (total - 1)) * 4);
+  return Math.min(5, Math.max(1, step)) as 1 | 2 | 3 | 4 | 5;
+}

@@ -6,7 +6,10 @@ import {
   CartesianGrid,
   Line,
   LineChart as RechartsLineChart,
+  Cell,
   ResponsiveContainer,
+  Scatter,
+  ScatterChart as RechartsScatterChart,
   Tooltip,
   XAxis,
   YAxis,
@@ -14,7 +17,7 @@ import {
 import { useEffect, useState } from 'react';
 import { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 import { ChartTooltip } from './chart-tooltip.tsx';
-import { CHART_CHROME, seriesColor, type SeriesSpec } from './series.ts';
+import { CHART_CHROME, sequentialColor, sequentialStep, seriesColor, type SeriesSpec } from './series.ts';
 
 export interface ChartProps extends Omit<ChartFrameProps, 'children'> {
   stacked?: boolean;
@@ -138,7 +141,15 @@ export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<Chart
   );
 }
 
-export function BarChart({ data, series, xKey, stacked = false, showGrid, ...frame }: ChartProps) {
+export function BarChart({
+  data,
+  series,
+  xKey,
+  stacked = false,
+  showGrid,
+  sequential = false,
+  ...frame
+}: ChartProps & { sequential?: boolean }) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   return (
@@ -168,9 +179,18 @@ export function BarChart({ data, series, xKey, stacked = false, showGrid, ...fra
               dataKey={s.key}
               name={s.label}
               stackId={stacked ? 'stack' : undefined}
-              fill={seriesColor(index)}
+              fill={sequential ? undefined : seriesColor(index)}
               radius={2}
-            />
+            >
+              {sequential
+                ? data.map((_, point) => (
+                    <Cell
+                      key={point}
+                      fill={sequentialColor(sequentialStep(point, data.length))}
+                    />
+                  ))
+                : null}
+            </Bar>
           ))}
         </RechartsBarChart>
       </ResponsiveContainer>
@@ -216,6 +236,68 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...fr
             />
           ))}
         </RechartsAreaChart>
+      </ResponsiveContainer>
+    </ChartFrame>
+  );
+}
+
+export interface ScatterChartProps extends Omit<ChartFrameProps, 'series' | 'xKey' | 'children'> {
+  xKey: string;
+  yKey: string;
+  series: SeriesSpec[];
+  xLabel?: string;
+  yLabel?: string;
+}
+
+/**
+ * Two measured values against each other. One series only: a scatter with two colours is almost
+ * always a bar chart that lost its categories.
+ */
+export function ScatterChart({ data, series, xKey, yKey, xLabel, yLabel, ...frame }: ScatterChartProps) {
+  const rtl = useRtl();
+  const layout = axisLayout(rtl);
+  return (
+    <ChartFrame
+      data={data}
+      series={series}
+      xKey={xKey}
+      xLabel={xLabel}
+      {...frame}
+    >
+      <ResponsiveContainer
+        width='100%'
+        height='100%'
+      >
+        <RechartsScatterChart margin={layout.margin}>
+          <CartesianGrid
+            stroke={CHART_CHROME.grid}
+            strokeDasharray='3 3'
+          />
+          <XAxis
+            type='number'
+            dataKey={xKey}
+            name={xLabel}
+            reversed={rtl}
+            {...axisProps}
+          />
+          <YAxis
+            type='number'
+            dataKey={yKey}
+            name={yLabel}
+            orientation={layout.yOrientation}
+            width={48}
+            {...axisProps}
+          />
+          <Tooltip
+            cursor={{ stroke: CHART_CHROME.axis, strokeDasharray: '3 3' }}
+            content={<ChartTooltip series={series} />}
+          />
+          <Scatter
+            data={data}
+            fill={seriesColor(0)}
+            fillOpacity={0.85}
+          />
+        </RechartsScatterChart>
       </ResponsiveContainer>
     </ChartFrame>
   );

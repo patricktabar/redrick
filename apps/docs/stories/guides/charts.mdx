@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Charts
 
-`@patricktabar/redrick-react-charts` ships three shapes — line, bar, area — on top of Recharts, with
+`@patricktabar/redrick-react-charts` ships four shapes — line, bar, area, scatter — on top of Recharts, with
 the palette, axes, tooltip, legend and table fallback already solved. The rules below are the ones
 that keep a dashboard readable; none of them is enforced by types.
 
@@ -26,8 +26,9 @@ tempting, the chart is answering two questions.
 - Series take `--rdk-chart-1…8` in fixed order; order is meaning, so do not reorder series between
   charts in one screen.
 - The ramp is categorical, not semantic: red in slot 4 does not mean "bad".
-- For intensity (heat maps, cohort grids) use the sequential ramp `--rdk-chart-sequential-1…6`, and
-  keep the direction of "more" consistent across the page.
+- For intensity (heat maps, cohort grids) use the sequential ramp `--rdk-chart-sequential-1…5` via
+  `sequential` on `BarChart` (or `sequentialColor(sequentialStep(i, n))` yourself), and keep the
+  direction of "more" consistent across the page.
 - Never colour a series to match a status token (`--rdk-color-fg-danger`); the two palettes coexist
   and would be read as the same signal.
 

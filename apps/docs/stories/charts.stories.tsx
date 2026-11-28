@@ -1,4 +1,4 @@
-import { AreaChart, BarChart, LineChart } from '@patricktabar/redrick-react-charts';
+import { AreaChart, BarChart, LineChart, ScatterChart } from '@patricktabar/redrick-react-charts';
 import '@patricktabar/redrick-react-charts/styles.css';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -89,4 +89,48 @@ export const SingleSeries: Story = {
       height={200}
     />
   ),
+};
+
+const durations = [
+  { mb: 1.2, seconds: 34 },
+  { mb: 1.8, seconds: 41 },
+  { mb: 2.4, seconds: 47 },
+  { mb: 2.9, seconds: 44 },
+  { mb: 3.6, seconds: 58 },
+  { mb: 4.1, seconds: 62 },
+  { mb: 5.2, seconds: 71 },
+  { mb: 6.0, seconds: 88 },
+];
+
+export const Scatter: StoryObj<typeof ScatterChart> = {
+  render: () => (
+    <ScatterChart
+      title='Duration vs bundle size'
+      description='Each point is a deployment'
+      data={durations}
+      series={[{ key: 'seconds', label: 'Seconds', format: (value: number) => `${value}s` }]}
+      xKey='mb'
+      yKey='seconds'
+      xLabel='Bundle (MB)'
+      yLabel='Seconds'
+    />
+  ),
+};
+
+export const Sequential: Story = {
+  args: {
+    title: 'Deploys per weekday',
+    description: 'Ordered bars use the sequential ramp',
+    data: [
+      { day: 'Mon', deploys: 12 },
+      { day: 'Tue', deploys: 18 },
+      { day: 'Wed', deploys: 9 },
+      { day: 'Thu', deploys: 21 },
+      { day: 'Fri', deploys: 16 },
+    ],
+    series: [{ key: 'deploys', label: 'Deploys' }],
+    xKey: 'day',
+    xLabel: 'Day',
+    sequential: true,
+  },
 };

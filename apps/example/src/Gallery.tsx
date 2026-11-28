@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { parseDate } from '@internationalized/date';
 import { CalendarDays, ChevronDown, Minus, Plus, Search, X } from 'lucide-react';
-import { AreaChart, BarChart, LineChart } from '@patricktabar/redrick-react-charts';
+import { AreaChart, BarChart, LineChart, ScatterChart } from '@patricktabar/redrick-react-charts';
 import { Banner } from '@patricktabar/redrick-react/banner';
 import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
 import { Button } from '@patricktabar/redrick-react/button';
@@ -78,6 +78,25 @@ const monthly = [
   { month: 'Oct', revenue: 27600, costs: 12100 },
   { month: 'Nov', revenue: 31200, costs: 13400 },
 ];
+const weekdays = [
+  { day: 'Mon', deploys: 12 },
+  { day: 'Tue', deploys: 18 },
+  { day: 'Wed', deploys: 9 },
+  { day: 'Thu', deploys: 21 },
+  { day: 'Fri', deploys: 16 },
+];
+
+const scatter = [
+  { mb: 1.2, seconds: 34 },
+  { mb: 1.8, seconds: 41 },
+  { mb: 2.4, seconds: 47 },
+  { mb: 2.9, seconds: 44 },
+  { mb: 3.6, seconds: 58 },
+  { mb: 4.1, seconds: 62 },
+  { mb: 5.2, seconds: 71 },
+  { mb: 6.0, seconds: 88 },
+];
+
 const series = [
   { key: 'revenue', label: 'Revenue', format: money },
   { key: 'costs', label: 'Costs', format: money },
@@ -318,6 +337,29 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
             xKey='month'
             xLabel='Month'
             stacked
+          />
+        </Card>
+        <Card>
+          <BarChart
+            title='Deploys per weekday'
+            description='Ordered bars use the sequential ramp, not the categorical one'
+            data={weekdays}
+            series={[{ key: 'deploys', label: 'Deploys' }]}
+            xKey='day'
+            xLabel='Day'
+            sequential
+          />
+        </Card>
+        <Card>
+          <ScatterChart
+            title='Duration vs bundle size'
+            description='Each point is a deployment'
+            data={scatter}
+            series={[{ key: 'seconds', label: 'Seconds', format: (v: number) => `${v}s` }]}
+            xKey='mb'
+            yKey='seconds'
+            xLabel='Bundle (MB)'
+            yLabel='Seconds'
           />
         </Card>
       </Section>

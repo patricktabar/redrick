@@ -11,12 +11,12 @@ Recharts, wrapped so a chart cannot invent a colour. Every series reads `--rdk-c
 
 ## Anatomy
 
-| Part                                   | RAC export   | Responsibility                                    |
-| -------------------------------------- | ------------ | ------------------------------------------------- |
-| `LineChart` / `BarChart` / `AreaChart` | — (Recharts) | the plot: grid, axes, tooltip, series             |
-| `ChartFrame`                           | —            | title, description, legend and the table fallback |
-| `ChartTable`                           | —            | the numbers, inside a `<details>` disclosure      |
-| `ChartTooltip`                         | —            | tokenised tooltip body rendered by Recharts       |
+| Part                                                    | RAC export   | Responsibility                                    |
+| ------------------------------------------------------- | ------------ | ------------------------------------------------- |
+| `LineChart` / `BarChart` / `AreaChart` / `ScatterChart` | — (Recharts) | the plot: grid, axes, tooltip, series             |
+| `ChartFrame`                                            | —            | title, description, legend and the table fallback |
+| `ChartTable`                                            | —            | the numbers, inside a `<details>` disclosure      |
+| `ChartTooltip`                                          | —            | tokenised tooltip body rendered by Recharts       |
 
 ## Usage
 
@@ -56,6 +56,14 @@ Series colour comes from position, not from the data: the first series is always
 <Canvas of={Stories.Stacked} />
 
 <Canvas of={Stories.Area} />
+
+<Canvas of={Stories.Scatter} />
+
+Two measured values against each other. Ordered categories (weekdays, buckets) can take the
+sequential ramp with `sequential` on `BarChart` instead of the categorical palette — intensity then
+means "more", the way the colour ramp is designed to be read.
+
+<Canvas of={Stories.Sequential} />
 
 ## Sizes
 
