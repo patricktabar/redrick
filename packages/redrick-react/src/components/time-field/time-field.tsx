@@ -17,7 +17,7 @@ import {
 import type { Time } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
-import '../date-field/date-field.css';
+import './time-field.css';
 
 const Root = forwardRef<HTMLDivElement, TimeFieldProps<Time>>(function TimeFieldRoot({ className, ...props }, ref) {
   return (

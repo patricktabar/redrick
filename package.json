@@ -28,7 +28,8 @@
     "dev:studio": "pnpm --filter @patricktabar/redrick-theme-studio dev",
     "dev:example": "pnpm --filter example dev",
     "doctor": "node tools/doctor.mjs",
-    "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint"
+    "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
+    "release:dry": "pnpm build && node tools/release-check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

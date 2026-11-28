@@ -32,18 +32,29 @@ for (const dir of dirs) {
 
     const fail = (message) => problems.push(`${pkg.name}: ${message}`);
 
+    /** Every export must resolve to a file that exists: a wrong subpath only fails at install time otherwise. */
+    const checkTarget = (subpath, file) => {
+      if (typeof file !== 'string' || file.includes('*')) return; // wildcard patterns resolve at runtime
+      if (!existsSync(join(root, dir, entry, file.replace(/^\.\//, '')))) {
+        fail(`export "${subpath}" points at ${file}, which does not exist — rebuild before publishing`);
+      }
+    };
+
     if (pkg.publishConfig?.access !== 'public') fail('publishConfig.access must be "public"');
     if (!Array.isArray(pkg.files) || pkg.files.length === 0) fail('files whitelist is missing');
 
     for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
       // Stylesheets, JSON artifacts and font files are data, not modules: they never carry types.
-      const isData = /\.(css|json|woff2?|txt)$/.test(subpath) || subpath === './styles.css' || subpath.startsWith('./themes/');
+      const isData =
+        /\.(css|json|woff2?|txt)$/.test(subpath) || subpath === './styles.css' || subpath.startsWith('./themes/');
       if (typeof target === 'string') {
         if (!isData) fail(`export "${subpath}" is a bare string and needs a types condition`);
+        checkTarget(subpath, target);
         continue;
       }
       if (isData) continue;
       if (!target.types) fail(`export "${subpath}" has no types condition`);
+      for (const [condition, file] of Object.entries(target)) checkTarget(`${subpath} (${condition})`, file);
     }
 
     for (const [name, range] of Object.entries(pkg.dependencies ?? {})) {

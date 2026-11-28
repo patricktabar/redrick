@@ -1,0 +1,5 @@
+/**
+ * TimeField reuses the date-field parts (rdk-date__*), so its stylesheet is the date-field one.
+ * The file exists so `@patricktabar/redrick-react/time-field/styles.css` resolves for consumers.
+ */
+@import '../date-field/date-field.css';
