@@ -6,6 +6,10 @@
       "defaults": {
         "light": "redrick-light",
         "dark": "redrick-dark"
+      },
+      "palette": {
+        "neutral": "#71717a",
+        "accent": "#4f46e5"
       }
     },
     {
@@ -14,6 +18,10 @@
       "defaults": {
         "light": "kanagawa-light",
         "dark": "kanagawa-dark"
+      },
+      "palette": {
+        "neutral": "#54546d",
+        "accent": "#7e9cd8"
       }
     },
     {
@@ -22,6 +30,10 @@
       "defaults": {
         "light": "rose-pine-light",
         "dark": "rose-pine-dark"
+      },
+      "palette": {
+        "neutral": "#575279",
+        "accent": "#eb6f92"
       }
     },
     {
@@ -30,6 +42,10 @@
       "defaults": {
         "light": "forest-light",
         "dark": "forest-dark"
+      },
+      "palette": {
+        "neutral": "#5b6660",
+        "accent": "#2f9e44"
       }
     },
     {
@@ -38,6 +54,10 @@
       "defaults": {
         "light": "ember-light",
         "dark": "ember-dark"
+      },
+      "palette": {
+        "neutral": "#6b625c",
+        "accent": "#e8590c"
       }
     },
     {
@@ -46,6 +66,10 @@
       "defaults": {
         "light": "ocean-light",
         "dark": "ocean-dark"
+      },
+      "palette": {
+        "neutral": "#5c6770",
+        "accent": "#0c8599"
       }
     },
     {
@@ -54,6 +78,10 @@
       "defaults": {
         "light": "plum-light",
         "dark": "plum-dark"
+      },
+      "palette": {
+        "neutral": "#6b6470",
+        "accent": "#9c36b5"
       }
     },
     {
@@ -62,6 +90,10 @@
       "defaults": {
         "light": "slate-light",
         "dark": "slate-dark"
+      },
+      "palette": {
+        "neutral": "#64748b",
+        "accent": "#3b5bdb"
       }
     },
     {
@@ -70,6 +102,10 @@
       "defaults": {
         "light": "sand-light",
         "dark": "sand-dark"
+      },
+      "palette": {
+        "neutral": "#78716c",
+        "accent": "#b8860b"
       }
     },
     {
@@ -78,6 +114,10 @@
       "defaults": {
         "light": "crimson-light",
         "dark": "crimson-dark"
+      },
+      "palette": {
+        "neutral": "#6d646c",
+        "accent": "#c2255c"
       }
     },
     {
@@ -86,6 +126,10 @@
       "defaults": {
         "light": "carbon-light",
         "dark": "carbon-dark"
+      },
+      "palette": {
+        "neutral": "#3f4a48",
+        "accent": "#0ca678"
       }
     },
     {
@@ -94,6 +138,10 @@
       "defaults": {
         "light": "violet-light",
         "dark": "violet-dark"
+      },
+      "palette": {
+        "neutral": "#71717a",
+        "accent": "#7048e8"
       }
     }
   ],

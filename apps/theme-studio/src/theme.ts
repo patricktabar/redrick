@@ -1,4 +1,5 @@
 import { generateTheme, type ThemeFacetsInput } from '@patricktabar/redrick-themes';
+import manifest from '@patricktabar/redrick-tokens/presets.json';
 
 export interface StudioState {
   neutral: string;
@@ -24,11 +25,19 @@ export const initialState: StudioState = {
   fontScale: 1,
 };
 
+const families = (manifest as { families: { id: string; name: string; palette: { neutral: string; accent: string } }[] })
+  .families;
+
+/**
+ * Presets come from the published manifest, so the studio cannot drift from what the packages ship.
+ * The three shape/density presets are authoring shortcuts, not themes.
+ */
 export const PRESETS: { id: string; label: string; state: Partial<StudioState> }[] = [
-  { id: 'default', label: 'Default', state: { neutral: '#71717a', accent: '#4f46e5', radiusScale: 1 } },
-  { id: 'slate-cyan', label: 'Slate + Cyan', state: { neutral: '#64748b', accent: '#0891b2' } },
-  { id: 'zinc-emerald', label: 'Zinc + Emerald', state: { neutral: '#71717a', accent: '#059669' } },
-  { id: 'stone-amber', label: 'Stone + Amber', state: { neutral: '#78716c', accent: '#d97706' } },
+  ...families.map((family) => ({
+    id: family.id,
+    label: family.name,
+    state: { neutral: family.palette.neutral, accent: family.palette.accent },
+  })),
   { id: 'sharp', label: 'Sharp corners', state: { radiusScale: 0 } },
   { id: 'round', label: 'Round', state: { radiusScale: 2 } },
   { id: 'compact', label: 'Compact', state: { scale: 0.875, fontScale: 0.95 } },

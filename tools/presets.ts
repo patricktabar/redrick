@@ -46,7 +46,12 @@ const setPath = (root: Node, path: string[], value: { $type: string; $value: str
 const root = new URL('..', import.meta.url).pathname;
 const presetsDir = `${root}packages/redrick-tokens/presets`;
 
-const families: { id: string; name: string; defaults: Record<string, string> }[] = [];
+const families: {
+  id: string;
+  name: string;
+  defaults: Record<string, string>;
+  palette: { neutral: string; accent: string };
+}[] = [];
 const variants: { id: string; family: string; scheme: string; file: string }[] = [];
 const failures: string[] = [];
 
@@ -80,7 +85,12 @@ for (const family of FAMILIES) {
     variants.push({ id, family: family.id, scheme, file: `${family.id}/${scheme}.json` });
     if (!theme.audit.ok) failures.push(id);
   }
-  families.push({ id: family.id, name: family.name, defaults });
+  families.push({
+    id: family.id,
+    name: family.name,
+    defaults,
+    palette: { neutral: family.palette.neutral!, accent: family.palette.accent! },
+  });
 }
 
 writeFileSync(`${presetsDir}/manifest.json`, `${JSON.stringify({ families, variants }, null, 2)}\n`);
