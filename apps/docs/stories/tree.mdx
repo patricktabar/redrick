@@ -13,7 +13,7 @@ A hierarchical collection that expands in place. Use it for file trees, category
 
 | Part                            | RAC export            | Responsibility                                               |
 | ------------------------------- | --------------------- | ------------------------------------------------------------ |
-| `Tree.Root`                     | `Tree`                | collection; nested trees go inside an item                   |
+| `Tree.Root`                     | `Tree`                | collection; nested `Tree.Item`s go inside an item            |
 | `Tree.Item`                     | `TreeItem`            | one branch or leaf; `textValue` names rows with rich content |
 | `Tree.ItemContent`              | `TreeItemContent`     | the row content wrapper                                      |
 | `Tree.ExpandButton`             | `Button slot=chevron` | toggles a branch                                             |
@@ -34,14 +34,25 @@ import '@patricktabar/redrick-react/tree/styles.css';
       <Tree.ExpandButton />
       src
     </Tree.ItemContent>
-    <Tree.Root aria-label='src contents'>
-      <Tree.Item
-        id='index'
-        textValue='index.ts'
-      >
-        <Tree.ItemContent>index.ts</Tree.ItemContent>
-      </Tree.Item>
-    </Tree.Root>
+    {/* the subtree is nested items, not a nested Tree */}
+    <Tree.Item
+      id='index'
+      textValue='index.ts'
+    >
+      <Tree.ItemContent>index.ts</Tree.ItemContent>
+    </Tree.Item>
+    <Tree.Item
+      id='app'
+      textValue='app.tsx'
+    >
+      <Tree.ItemContent>app.tsx</Tree.ItemContent>
+    </Tree.Item>
+  </Tree.Item>
+  <Tree.Item
+    id='readme'
+    textValue='README.md'
+  >
+    <Tree.ItemContent>README.md</Tree.ItemContent>
   </Tree.Item>
 </Tree.Root>;
 ```
@@ -50,7 +61,13 @@ import '@patricktabar/redrick-react/tree/styles.css';
 
 ## Verification note
 
-Tree is the one family not covered by the jsdom test suite: React Aria's shadow-aware focus utilities (`shadowTreeWalker`, `useHasTabbableChild`) need a real layout engine and throw in jsdom. Behaviour is verified here in Storybook; the wrapper's contract — parts, tokens, slot wiring — is what Redrick owns.
+Tree is the one family not covered by the jsdom test suite: React Aria's shadow-aware focus utilities
+(`shadowTreeWalker`, `useHasTabbableChild`) need a real layout engine and throw in jsdom. Behaviour is
+verified by `e2e/tree.spec.ts` in a real browser — arrow-key expand/collapse and roving tabindex — as
+well as in Storybook; the wrapper's contract (parts, tokens, slot wiring) is what Redrick owns.
+
+One trap this caught: a nested `<Tree>` inside a `Tree.Item` is not supported. React Aria's collection
+expects nested `Tree.Item`s; a nested root throws `createTreeWalker` at layout time.
 
 ## Tokens
 

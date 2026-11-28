@@ -11,3 +11,5 @@ node_modules.stale/
 .cache/
 node_modules.win/
 .cache.win
+test-results/
+playwright-report/

@@ -23,3 +23,10 @@ attempted and removed rather than kept as a fragile workaround.
 - If either family regresses, the gate will not catch it — the mitigation is the Storybook story and the fact
   that all behaviour is RAC's, not ours.
 - Revisit if a DOM implementation with real layout (happy-dom, or Playwright component tests) enters the stack.
+
+## Update (2026-11-28)
+
+The revisit condition was met: Playwright is in the gate. `e2e/tree.spec.ts` drives both families in a
+real browser — arrow-key expand/collapse, roving tabindex (one tabbable row), and Enter following a
+navigation link. The families stay out of the _jsdom_ `tested` count, which is still the honest number
+for vitest, but they are no longer unverified: a regression in either fails `pnpm check`.

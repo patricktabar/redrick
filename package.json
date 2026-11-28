@@ -10,7 +10,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs && pnpm test:e2e",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -29,12 +29,14 @@
     "dev:example": "pnpm --filter example dev",
     "doctor": "node tools/doctor.mjs",
     "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
-    "release:dry": "pnpm build && node tools/release-check.mjs"
+    "release:dry": "pnpm build && node tools/release-check.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",
     "@patricktabar/prettier-config": "^1.3.6",
+    "@playwright/test": "^1.65.1",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "prettier": "3.10.1",

@@ -7,13 +7,23 @@ Redrick is developed locally: no Jira, no hosted CI. The gates below are the con
 ```bash
 pnpm install
 pnpm build          # tokens CSS, react dist, charts, themes, mcp
-pnpm check          # must be green before and after your change
+pnpm check          # must be green before and after your change (builds Storybook, then runs Playwright)
 pnpm docs:build     # Storybook build (pnpm --filter docs storybook for the dev server on :6006)
 pnpm studio         # theme studio on :3000
 ```
 
 Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
 needs its binary.
+
+The browser suite needs Chromium once: `pnpm exec playwright install chromium`. If the default install
+path is not writable (a read-only home, a container), point it somewhere writable and export the same
+variable when running the suite:
+
+```bash
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/playwright"
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
 
 `pnpm dev` runs Storybook on :6006 and the theme studio on :3000; `pnpm dev:docs`, `pnpm dev:studio` and
 `pnpm dev:example` start them individually. `apps/example` is the consumer console used as the visual canvas
@@ -147,6 +157,7 @@ pnpm --filter @patricktabar/redrick-react test   # baseline
 | Tokens   | `pnpm build`          | a reference does not resolve, or a theme file fails to emit          |
 | Docs     | `pnpm docs:build`     | a story or MDX page fails to compile                                 |
 | Release  | `pnpm check:release`  | a published package lacks `files`, `types`, or a built `dist`        |
+| Browser  | `pnpm test:e2e`       | tree/navigation-tree keyboard contract, real layout, both viewports  |
 
 Never allowlist a real component to make the coverage gate pass. Allowlist entries are for contexts, providers
 and RAC internals, each with a one-line reason in `tools/coverage.allowlist.json`.

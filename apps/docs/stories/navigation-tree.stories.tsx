@@ -17,22 +17,20 @@ export const Playground: Story = {
           href='/guides'
         >
           <NavigationTree.ItemContent>Guides</NavigationTree.ItemContent>
-          <NavigationTree.Root aria-label='Guides'>
-            <NavigationTree.Item
-              id='layout'
-              textValue='Layout'
-              href='/guides/layout'
-            >
-              <NavigationTree.ItemContent>Layout</NavigationTree.ItemContent>
-            </NavigationTree.Item>
-            <NavigationTree.Item
-              id='color'
-              textValue='Color'
-              href='/guides/color'
-            >
-              <NavigationTree.ItemContent>Color</NavigationTree.ItemContent>
-            </NavigationTree.Item>
-          </NavigationTree.Root>
+          <NavigationTree.Item
+            id='layout'
+            textValue='Layout'
+            href='/guides/layout'
+          >
+            <NavigationTree.ItemContent>Layout</NavigationTree.ItemContent>
+          </NavigationTree.Item>
+          <NavigationTree.Item
+            id='color'
+            textValue='Color'
+            href='/guides/color'
+          >
+            <NavigationTree.ItemContent>Color</NavigationTree.ItemContent>
+          </NavigationTree.Item>
         </NavigationTree.Item>
         <NavigationTree.Item
           id='components'

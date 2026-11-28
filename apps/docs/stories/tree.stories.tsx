@@ -17,20 +17,18 @@ export const Playground: Story = {
             <Tree.ExpandButton />
             src
           </Tree.ItemContent>
-          <Tree.Root aria-label='src contents'>
-            <Tree.Item
-              id='index'
-              textValue='index.ts'
-            >
-              <Tree.ItemContent>index.ts</Tree.ItemContent>
-            </Tree.Item>
-            <Tree.Item
-              id='app'
-              textValue='app.tsx'
-            >
-              <Tree.ItemContent>app.tsx</Tree.ItemContent>
-            </Tree.Item>
-          </Tree.Root>
+          <Tree.Item
+            id='index'
+            textValue='index.ts'
+          >
+            <Tree.ItemContent>index.ts</Tree.ItemContent>
+          </Tree.Item>
+          <Tree.Item
+            id='app'
+            textValue='app.tsx'
+          >
+            <Tree.ItemContent>app.tsx</Tree.ItemContent>
+          </Tree.Item>
         </Tree.Item>
         <Tree.Item
           id='readme'

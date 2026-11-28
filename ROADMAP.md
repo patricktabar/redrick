@@ -43,12 +43,8 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 ## Next
 
 1. **Publish 0.2.0.** Six packages in one lockstep release; needs an npm token and `pnpm version-packages && pnpm release`.
-2. **Real-browser checks for the two jsdom-hostile families** (`tree`, `navigation-tree`): they are
-   Storybook-verified only (ADR 0006), which is the last uncovered behaviour. A single Playwright spec
-   would close it; the cost is a second test runner in the gate.
-3. **Density profiles** (`data-rdk-density`) — deferred by decision, not by difficulty; `--rdk-scale-*`
-   already carries the mechanics.
-4. **Chart depth.** More types (stacked area, scatter) and the sequential ramp exercised in a real screen.
+2. **Nothing queued** beyond the release itself: the two jsdom-hostile families, density and the
+   chart depth items were closed in the same pass.
 
 ## Not doing yet
 
