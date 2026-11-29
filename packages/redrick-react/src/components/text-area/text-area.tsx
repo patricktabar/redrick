@@ -16,7 +16,7 @@ import type { ControlSize } from '../../lib/types.ts';
 import '../text-field/text-field.css';
 import './text-area.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, size = 'md', ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, ...props }, ref) {
   return (
     <RACTextField
       ref={ref}
@@ -29,7 +29,7 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ className, size = 'md', ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ className, ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -39,7 +39,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ 
   );
 });
 
-const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl({ className, size = 'md', ...props }, ref) {
+const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl({ className, ...props }, ref) {
   return (
     <RACTextArea
       ref={ref}
@@ -55,7 +55,7 @@ const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea
   );
 });
 
-const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescription({ className, size = 'md', ...props }, ref) {
+const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescription({ className, ...props }, ref) {
   return (
     <RACText
       ref={ref}
@@ -66,7 +66,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescript
   );
 });
 
-const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError({ className, size = 'md', ...props }, ref) {
+const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError({ className, ...props }, ref) {
   return (
     <RACFieldError
       ref={ref}
