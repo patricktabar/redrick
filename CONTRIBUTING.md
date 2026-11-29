@@ -53,19 +53,25 @@ for the system — run it when you change component CSS, not just Storybook.
 
 ### Registry
 
-The repo deliberately does **not** pin a registry. A committed `registry=` line is either wrong for a machine
-that can only reach a corporate mirror, or wrong for everyone else; either way the failure is a spinner, not an
-error. Check what your machine uses and leave it alone:
+This project resolves from **npmjs**, pinned in `pnpm-workspace.yaml`:
 
-```bash
-pnpm config get registry
+```yaml
+registry: https://registry.npmjs.org/
 ```
 
-Set it per machine, never in the repo:
+The machine-wide configuration points at a Nexus mirror, and that mirror serves stale or blocked
+versions without saying so — a resolved version can differ from the lockfile and the install still
+reports success. Pinning the registry in the workspace file makes every command (`pnpm install`,
+`pnpm add`, `pnpm dlx`, script-triggered installs) bypass Nexus without anyone remembering a flag.
+
+On a network that can only reach a mirror, override it per command — the flag wins over the file:
 
 ```bash
-pnpm config set registry https://registry.npmjs.org/ --location user
+pnpm install --registry https://nexus.example/repository/npm/
 ```
+
+Check what an install actually used with `pnpm config get registry` from the repo root, and
+`node tools/doctor.mjs` for the full picture.
 
 ### One toolchain per checkout
 

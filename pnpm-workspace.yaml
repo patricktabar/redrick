@@ -2,6 +2,11 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
+# This project resolves from npmjs on purpose: the machine-wide registry here is a Nexus mirror,
+# and installing through it silently serves stale or blocked versions. Override per command for a
+# network that can only reach a mirror: pnpm install --registry https://nexus.example/repository/npm/
+registry: https://registry.npmjs.org/
+
 # pnpm's default changes with the platform (Linux 120, Windows 60), so a tree created on one OS
 # cannot be reused on the other — it prompts "modules directory has to be recreated". Pin one value
 # so a checkout behaves the same everywhere, and keep it at the Windows-safe length.

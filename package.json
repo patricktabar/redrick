@@ -30,7 +30,8 @@
     "doctor": "node tools/doctor.mjs",
     "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
     "release:dry": "pnpm build && node tools/release-check.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "install:npm": "pnpm install --registry https://registry.npmjs.org/"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
