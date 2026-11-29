@@ -107,7 +107,11 @@ function scaleDeclarations(facets: ThemeFacets): string[] {
     'var(--rdk-scale-radius)': facets.radiusScale,
     'var(--rdk-scale-font)': facets.fontScale,
   };
-  return BUILT.filter((token) => typeof token.value === 'string' && Object.keys(factors).some((key) => token.value.includes(key)))
+  const keys = Object.keys(factors);
+  return BUILT.filter((token) => {
+    const value = token.value;
+    return typeof value === 'string' && keys.some((key) => value.includes(key));
+  })
     .map((token) => {
       let value = String(token.value);
       for (const [key, factor] of Object.entries(factors)) value = value.split(key).join(String(factor));
