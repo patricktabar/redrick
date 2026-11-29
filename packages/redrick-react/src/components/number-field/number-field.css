@@ -22,7 +22,7 @@
   .rdk-number__input {
     inline-size: calc(72px * var(--rdk-scale-space));
     block-size: var(--rdk-space-control-height);
-    padding-inline: var(--rdk-space-200);
+    padding-inline: var(--rdk-space-control-x);
     border: 0;
     background: transparent;
     color: var(--rdk-color-fg-default);

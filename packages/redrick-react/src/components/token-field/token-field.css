@@ -16,8 +16,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--rdk-space-100);
-    min-block-size: calc(36px * var(--rdk-scale-space));
-    padding: var(--rdk-space-100) var(--rdk-space-150);
+    min-block-size: var(--rdk-space-control-height);
+    padding: var(--rdk-space-control-y) var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
     background: var(--rdk-color-bg-surface);

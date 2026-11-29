@@ -17,7 +17,7 @@
     align-items: center;
     gap: 1px;
     block-size: var(--rdk-space-control-height);
-    padding-inline: var(--rdk-space-200);
+    padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
     background: var(--rdk-color-bg-surface);

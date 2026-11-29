@@ -5,7 +5,7 @@
     block-size: auto;
     min-block-size: var(--rdk-textarea-min-height);
     padding-block: var(--rdk-space-150);
-    padding-inline: var(--rdk-space-200);
+    padding-inline: var(--rdk-space-control-x);
     line-height: var(--rdk-line-height-body-md);
     resize: vertical;
   }

@@ -18,7 +18,7 @@
     gap: var(--rdk-space-200);
     min-inline-size: calc(180px * var(--rdk-scale-space));
     block-size: var(--rdk-space-control-height);
-    padding-inline: var(--rdk-space-250);
+    padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
     background: var(--rdk-color-bg-surface);
