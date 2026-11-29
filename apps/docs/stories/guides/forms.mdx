@@ -36,6 +36,32 @@ Forms are the part of the system where the wiring matters more than the looks: o
 
 Pick one per form and keep it. Mixing them means two different error presentations in one screen.
 
+## Sizes
+
+Every single-line control takes `size`: `sm` 28px, `md` 32px (default), `lg` 40px — the same heights
+the buttons use, so a field and a button share a row without hand-tuning.
+
+| family       | sm  | md  | lg  |
+| ------------ | --- | --- | --- |
+| TextField    | 28  | 32  | 40  |
+| TextArea     | min-height scales, height is content | | |
+| SearchField  | 28  | 32  | 40  |
+| NumberField  | 28  | 32  | 40  |
+| ComboBox     | 28  | 32  | 40  |
+| Select       | 28  | 32  | 40  |
+| DateField    | 28  | 32  | 40  |
+| TokenField   | 28  | 32  | 40  |
+
+```tsx
+<TextField.Root size='sm'>
+  <TextField.Label>Seats</TextField.Label>
+  <TextField.Control />
+</TextField.Root>
+```
+
+Inline padding stays at `--rdk-space-control-x` (12px) at every size: the box grows, the rhythm does
+not. Pick one size per form; mixing sizes in a row is what makes a form look hand-assembled.
+
 ## Rules
 
 - One `Form.Root` per submit surface. Nested forms are invalid HTML.
