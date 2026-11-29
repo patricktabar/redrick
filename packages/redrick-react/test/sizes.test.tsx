@@ -35,7 +35,7 @@ describe('control sizes', () => {
         </TextArea.Root>
       ),
     ],
-    ['search-field', () => <SearchField.Root size='sm' />],
+    ['search-field', () => <SearchField size='sm' />],
     [
       'number-field',
       () => (
@@ -43,11 +43,7 @@ describe('control sizes', () => {
           size='sm'
           aria-label='Seats'
         >
-          <NumberField.Group>
-            <NumberField.Decrement>−</NumberField.Decrement>
-            <NumberField.Input />
-            <NumberField.Increment>+</NumberField.Increment>
-          </NumberField.Group>
+          <NumberField.Input />
         </NumberField.Root>
       ),
     ],
