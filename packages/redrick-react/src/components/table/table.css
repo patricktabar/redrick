@@ -16,6 +16,7 @@
   }
 
   .rdk-table__header {
+    background: var(--rdk-color-bg-sunken);
     border-block-end: 1px solid var(--rdk-color-border-default);
   }
 
