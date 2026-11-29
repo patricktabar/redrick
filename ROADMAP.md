@@ -39,6 +39,8 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 - Storybook toolbar preset picker over all 24 variants.
 - MCP at 10 tools / 4 resources / 2 prompts, with a snippet fixture corpus.
 - Charts follow document direction under RTL; guides for charts and RTL.
+- Theme studio radius, density and type-scale controls had no effect: a theme scoped to a subtree must
+  restate the tokens derived from those scales, which the emitter now does.
 
 ## Next
 
