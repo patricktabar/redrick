@@ -9,6 +9,16 @@
         "$type": "color",
         "$value": "{color.neutral.1}"
       },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.1}",
+        "$description": "Overlay surfaces: dialogs, sheets, popovers, menus. Lighter than surface in dark, same step in light where the shadow carries the distinction."
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.3}",
+        "$description": "Recessed areas: table headers, wells, code blocks, inset panels."
+      },
       "subtle": {
         "$type": "color",
         "$value": "{color.neutral.2}"

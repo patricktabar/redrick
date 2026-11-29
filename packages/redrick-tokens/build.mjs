@@ -49,6 +49,16 @@ for (const family of manifest.families) {
   for (const [scheme, id] of Object.entries(family.defaults)) defaults.set(`${family.id}:${scheme}`, id);
 }
 
+/**
+ * The surface ladder is per scheme, because a ramp ascends away from the page in both: light puts the
+ * page at step 2 and cards at 1, dark puts the page at 1 and lifts surfaces to 2 and overlays to 3.
+ * Dark has no step below the canvas, so a sunken area there is the canvas plus a border.
+ */
+const surfaceLadder = (scheme) =>
+  scheme === 'dark'
+    ? { canvas: '{color.neutral.1}', surface: '{color.neutral.2}', raised: '{color.neutral.3}', sunken: '{color.neutral.1}' }
+    : { canvas: '{color.neutral.2}', surface: '{color.neutral.1}', raised: '{color.neutral.1}', sunken: '{color.neutral.3}' };
+
 for (const variant of manifest.variants) {
   const blocks = [{ selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant' }];
   for (const [key, id] of defaults) {
@@ -57,6 +67,11 @@ for (const variant of manifest.variants) {
     blocks.push({ selector: `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`, layer: 'rdk.theme.family' });
   }
   const themeTokens = mergeTokens(baseTokens, readJson(`./presets/${variant.file}`));
+  const ladder = surfaceLadder(variant.scheme);
+  themeTokens.color.bg = {
+    ...themeTokens.color.bg,
+    ...Object.fromEntries(Object.entries(ladder).map(([role, value]) => [role, { $type: 'color', $value: value }])),
+  };
   await new StyleDictionary(
     config({ tokens: themeTokens, destination: `themes/${variant.id}.css`, blocks }),
   ).buildAllPlatforms();
