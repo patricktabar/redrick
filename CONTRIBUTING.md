@@ -12,8 +12,18 @@ pnpm docs:build     # Storybook build (pnpm --filter docs storybook for the dev 
 pnpm studio         # theme studio on :3000
 ```
 
-Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
+Node ≥ 24 and pnpm 12 (developed on 26; the tools and suites also run on 24.22). If `pnpm install` warns
+about ignored build scripts, allow `esbuild` — the bundler
 needs its binary.
+
+### If pnpm rewrites `node_modules`
+
+`pnpm` prints `The modules directory … has to be recreated. This modules directory was created
+using a different virtual-store-dir-max-length value` when the same checkout is installed from two
+operating systems: the default length is 120 on Linux and 60 on Windows. This repo pins
+`virtualStoreDirMaxLength: 60` in `pnpm-workspace.yaml`, so the tree is portable — but a tree created
+before that pin is not. Let pnpm recreate it once (`pnpm install`, or delete `node_modules` first if
+it refuses), and do not install the same folder from both WSL and Windows afterwards.
 
 ### Several projects on different pnpm majors
 

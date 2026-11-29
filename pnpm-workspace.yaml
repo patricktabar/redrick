@@ -2,6 +2,11 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
+# pnpm's default changes with the platform (Linux 120, Windows 60), so a tree created on one OS
+# cannot be reused on the other — it prompts "modules directory has to be recreated". Pin one value
+# so a checkout behaves the same everywhere, and keep it at the Windows-safe length.
+virtualStoreDirMaxLength: 60
+
 # pnpm 10+ blocks postinstall scripts by default; esbuild needs its binary link.
 allowBuilds:
   esbuild: true

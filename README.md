@@ -94,7 +94,7 @@ pnpm docs             # Storybook on http://localhost:6006
 pnpm format
 ```
 
-Requires Node ≥ 26 and pnpm 12.
+Requires Node ≥ 24 and pnpm 12.
 
 ## Documentation
 
