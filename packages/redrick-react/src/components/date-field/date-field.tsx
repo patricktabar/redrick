@@ -17,6 +17,7 @@ import {
 import type { DateValue } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import './date-field.css';
 
 const Root = forwardRef<HTMLDivElement, DateFieldProps<DateValue> & { size?: ControlSize }>(function DateFieldRoot(

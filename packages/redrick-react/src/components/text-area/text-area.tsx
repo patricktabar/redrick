@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import '../text-field/text-field.css';
 import './text-area.css';
 

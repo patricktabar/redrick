@@ -78,7 +78,7 @@ describe('control sizes', () => {
         >
           <ComboBox.Group>
             <ComboBox.Input />
-            <ComboBox.Button>▾</ComboBox.Button>
+            <ComboBox.Toggle>▾</ComboBox.Toggle>
           </ComboBox.Group>
           <ComboBox.Popover>
             <ComboBox.List>
