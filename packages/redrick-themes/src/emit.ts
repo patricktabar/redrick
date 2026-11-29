@@ -1,3 +1,4 @@
+import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 import { auditTheme, type AuditResult } from './audit.ts';
 import { ensureContrast, synthesizeScale, type Scheme } from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
@@ -87,6 +88,33 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   return { facets, tokens: merged, audit, css: toCss(facets, merged, tokens) };
 }
 
+interface BuiltToken {
+  name: string;
+  value: string | number;
+}
+
+const BUILT = tokensJson as BuiltToken[];
+
+/**
+ * Tokens derived from a scale (`calc(12px * var(--rdk-scale-space))`) are resolved where they are
+ * declared — on `:root`. Overriding the scale alone in a theme block would therefore change nothing
+ * for an element that inherits the already-resolved value, which is why a theme scoped to a subtree
+ * (the studio canvas, a preview pane, a dark section) must restate them with the factor baked in.
+ */
+function scaleDeclarations(facets: ThemeFacets): string[] {
+  const factors: Record<string, number> = {
+    'var(--rdk-scale-space)': facets.scale,
+    'var(--rdk-scale-radius)': facets.radiusScale,
+    'var(--rdk-scale-font)': facets.fontScale,
+  };
+  return BUILT.filter((token) => typeof token.value === 'string' && Object.keys(factors).some((key) => token.value.includes(key)))
+    .map((token) => {
+      let value = String(token.value);
+      for (const [key, factor] of Object.entries(factors)) value = value.split(key).join(String(factor));
+      return `  ${token.name}: ${value};`;
+    });
+}
+
 function cssDecls(map: Record<string, string>): string {
   return Object.entries(map)
     .map(([path, value]) => `  --rdk-${path.replace(/\./g, '-')}: ${value};`)
@@ -102,6 +130,7 @@ function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Rec
     `[data-rdk-theme="${facets.id}"] {`,
     cssDecls(primitives),
     cssDecls(referenced),
+    ...scaleDeclarations(facets),
     `  --rdk-scale-space: ${facets.scale};`,
     `  --rdk-scale-radius: ${facets.radiusScale};`,
     `  --rdk-scale-font: ${facets.fontScale};`,
