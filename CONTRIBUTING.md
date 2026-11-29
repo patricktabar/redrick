@@ -15,6 +15,18 @@ pnpm studio         # theme studio on :3000
 Node ≥ 26 and pnpm 12. If `pnpm install` warns about ignored build scripts, allow `esbuild` — the bundler
 needs its binary.
 
+### Several projects on different pnpm majors
+
+Corepack is not required. pnpm resolves its own version from the project manifest: `packageManager`
+pins one exact version, `devEngines.packageManager` takes a range, and pnpm records the resolved
+version in `pnpm-lock.yaml` under `packageManagerDependencies`. When the running binary does not
+satisfy the pin, the default `pmOnFail: download` fetches and runs a matching pnpm for that project
+only — so a global pnpm 12 can run an older repo pinned to 11, and vice versa.
+
+That switch needs the registry, so a machine behind a mirror-only network can set `onFail: warn`
+(the choice this repo makes) and stay on whatever major it has. For a one-off different version,
+`pnpm with <version> <command>` runs a single command under another release.
+
 The browser suite needs Chromium once: `pnpm exec playwright install chromium`. If the default install
 path is not writable (a read-only home, a container), point it somewhere writable and export the same
 variable when running the suite:

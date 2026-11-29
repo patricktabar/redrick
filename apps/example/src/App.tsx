@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Activity, Globe, Home, Rocket, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@patricktabar/redrick-react/button';
 import { Meter } from '@patricktabar/redrick-react/meter';
@@ -56,9 +56,11 @@ export function App() {
   const [density, setDensity] = useState<'compact' | 'comfortable' | 'spacious'>('comfortable');
   const [page, setPage] = useState<Page>('overview');
 
-  const variants = imported
-    ? [{ id: 'studio', family: 'imported', scheme: 'light' }, ...manifest.variants]
-    : manifest.variants;
+  const variants = useMemo(
+    () =>
+      imported ? [{ id: 'studio', family: 'imported', scheme: 'light' }, ...manifest.variants] : manifest.variants,
+    [imported],
+  );
 
   useEffect(() => {
     if (imported) {
