@@ -16,7 +16,7 @@ import type { ControlSize } from '../../lib/types.ts';
 import '../text-field/text-field.css';
 import './text-area.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACTextField
       ref={ref}

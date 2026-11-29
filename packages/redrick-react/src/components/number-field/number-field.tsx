@@ -19,7 +19,7 @@ import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './number-field.css';
 
-const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACNumberField
       ref={ref}

@@ -13,7 +13,7 @@ import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './token-field.css';
 
-const Root = forwardRef<HTMLDivElement, TokenFieldProps & { size?: ControlSize }>(function TokenFieldRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TokenFieldProps & { size?: ControlSize }>(function TokenFieldRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACTokenField
       ref={ref}

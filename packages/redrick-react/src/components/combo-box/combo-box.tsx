@@ -23,7 +23,7 @@ import '../popover/popover.css';
 import './combo-box.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
 
-const Root = forwardRef<HTMLDivElement, ComboBoxProps<object> & { size?: ControlSize }>(function ComboBoxRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, ComboBoxProps<object> & { size?: ControlSize }>(function ComboBoxRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACComboBox
       ref={ref}
