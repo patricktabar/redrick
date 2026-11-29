@@ -67,3 +67,10 @@
     font-size: var(--rdk-font-size-body-sm);
   }
 }
+
+@layer rdk.components {
+.rdk-date[data-size='sm'] .rdk-date__group,
+  .rdk-date[data-size='sm'] .rdk-date__input { block-size: var(--rdk-space-control-height-sm); }
+  .rdk-date[data-size='lg'] .rdk-date__group,
+  .rdk-date[data-size='lg'] .rdk-date__input { block-size: var(--rdk-space-control-height-lg); }
+}

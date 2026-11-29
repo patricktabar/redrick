@@ -104,3 +104,8 @@
     }
   }
 }
+
+@layer rdk.components {
+.rdk-select[data-size='sm'] .rdk-select__trigger { block-size: var(--rdk-space-control-height-sm); }
+  .rdk-select[data-size='lg'] .rdk-select__trigger { block-size: var(--rdk-space-control-height-lg); }
+}

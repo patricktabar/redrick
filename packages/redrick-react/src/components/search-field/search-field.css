@@ -71,3 +71,8 @@
     block-size: calc(28px * var(--rdk-scale-space));
   }
 }
+
+@layer rdk.components {
+.rdk-search[data-size='sm'] { block-size: var(--rdk-space-control-height-sm); }
+  .rdk-search[data-size='lg'] { block-size: var(--rdk-space-control-height-lg); }
+}

@@ -18,19 +18,20 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './number-field.css';
 
-const Root = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberFieldRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACNumberField
       ref={ref}
       className={(renderProps) =>
         cx('rdk-field', 'rdk-number', typeof className === 'function' ? className(renderProps) : className)
       }
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -40,7 +41,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel
   );
 });
 
-const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({ className, ...props }, ref) {
+const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({ className, size = 'md', ...props }, ref) {
   return (
     <RACGroup
       ref={ref}
@@ -52,7 +53,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({
   );
 });
 
-const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput({ className, ...props }, ref) {
+const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput({ className, size = 'md', ...props }, ref) {
   return (
     <RACInput
       ref={ref}
@@ -64,7 +65,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
   );
 });
 
-const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper({ className, ...props }, ref) {
+const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper({ className, size = 'md', ...props }, ref) {
   return (
     <RACButton
       ref={ref}
@@ -76,7 +77,7 @@ const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldS
   );
 });
 
-const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescription({ className, ...props }, ref) {
+const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescription({ className, size = 'md', ...props }, ref) {
   return (
     <RACText
       ref={ref}
@@ -87,7 +88,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescr
   );
 });
 
-const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldError({ className, ...props }, ref) {
+const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldError({ className, size = 'md', ...props }, ref) {
   return (
     <RACFieldError
       ref={ref}

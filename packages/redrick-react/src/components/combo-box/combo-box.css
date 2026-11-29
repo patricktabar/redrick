@@ -91,3 +91,8 @@
     font-weight: var(--rdk-font-weight-label-md);
   }
 }
+
+@layer rdk.components {
+.rdk-combobox[data-size='sm'] .rdk-combobox__group { block-size: var(--rdk-space-control-height-sm); }
+  .rdk-combobox[data-size='lg'] .rdk-combobox__group { block-size: var(--rdk-space-control-height-lg); }
+}

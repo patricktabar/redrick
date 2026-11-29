@@ -67,10 +67,10 @@
   }
 
   .rdk-field[data-size='sm'] {
-    --rdk-field-height: calc(28px * var(--rdk-scale-space));
+    --rdk-field-height: var(--rdk-space-control-height-sm);
   }
 
   .rdk-field[data-size='lg'] {
-    --rdk-field-height: calc(40px * var(--rdk-scale-space));
+    --rdk-field-height: var(--rdk-space-control-height-lg);
   }
 }

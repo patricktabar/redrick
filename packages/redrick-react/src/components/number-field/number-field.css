@@ -58,3 +58,8 @@
     cursor: not-allowed;
   }
 }
+
+@layer rdk.components {
+.rdk-number[data-size='sm'] .rdk-number__group { block-size: var(--rdk-space-control-height-sm); }
+  .rdk-number[data-size='lg'] .rdk-number__group { block-size: var(--rdk-space-control-height-lg); }
+}

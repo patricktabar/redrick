@@ -14,3 +14,8 @@
     resize: none;
   }
 }
+
+@layer rdk.components {
+.rdk-field--textarea[data-size='sm'] { --rdk-textarea-min-height: calc(56px * var(--rdk-scale-space)); }
+  .rdk-field--textarea[data-size='lg'] { --rdk-textarea-min-height: calc(88px * var(--rdk-scale-space)); }
+}

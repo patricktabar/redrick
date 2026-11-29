@@ -19,20 +19,21 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './date-field.css';
 
-const Root = forwardRef<HTMLDivElement, DateFieldProps<DateValue>>(function DateFieldRoot(
-  { className, ...props },
+const Root = forwardRef<HTMLDivElement, DateFieldProps<DateValue> & { size?: ControlSize }>(function DateFieldRoot(
+  { className, size = 'md', ...props },
   ref,
 ) {
   return (
     <RACDateField
       ref={ref}
       className={(renderProps) => cx('rdk-date', typeof className === 'function' ? className(renderProps) : className)}
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateFieldLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateFieldLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -42,7 +43,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateFieldLabel({
   );
 });
 
-const Input = forwardRef<HTMLDivElement, DateInputProps>(function DateFieldInput({ className, ...props }, ref) {
+const Input = forwardRef<HTMLDivElement, DateInputProps>(function DateFieldInput({ className, size = 'md', ...props }, ref) {
   return (
     <RACDateInput
       ref={ref}
@@ -54,7 +55,7 @@ const Input = forwardRef<HTMLDivElement, DateInputProps>(function DateFieldInput
   );
 });
 
-const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DateFieldSegment({ className, ...props }, ref) {
+const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DateFieldSegment({ className, size = 'md', ...props }, ref) {
   return (
     <RACDateSegment
       ref={ref}
@@ -66,7 +67,7 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DateFieldS
   );
 });
 
-const Group = forwardRef<HTMLDivElement, GroupProps>(function DateFieldGroup({ className, ...props }, ref) {
+const Group = forwardRef<HTMLDivElement, GroupProps>(function DateFieldGroup({ className, size = 'md', ...props }, ref) {
   return (
     <RACGroup
       ref={ref}
@@ -78,7 +79,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function DateFieldGroup({ c
   );
 });
 
-const Description = forwardRef<HTMLElement, TextProps>(function DateFieldDescription({ className, ...props }, ref) {
+const Description = forwardRef<HTMLElement, TextProps>(function DateFieldDescription({ className, size = 'md', ...props }, ref) {
   return (
     <RACText
       ref={ref}
@@ -89,7 +90,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function DateFieldDescrip
   );
 });
 
-const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DateFieldError({ className, ...props }, ref) {
+const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DateFieldError({ className, size = 'md', ...props }, ref) {
   return (
     <RACFieldError
       ref={ref}

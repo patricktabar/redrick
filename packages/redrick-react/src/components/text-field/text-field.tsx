@@ -14,17 +14,18 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './text-field.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextFieldRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextFieldRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACTextField
       ref={ref}
       className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -34,7 +35,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({
   );
 });
 
-const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, ...props }, ref) {
+const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, size = 'md', ...props }, ref) {
   return (
     <RACInput
       ref={ref}
@@ -47,7 +48,7 @@ const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput
 });
 
 /** Description slot: RAC wires `aria-describedby` for us. */
-const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescription({ className, ...props }, ref) {
+const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescription({ className, size = 'md', ...props }, ref) {
   return (
     <RACText
       ref={ref}
@@ -58,7 +59,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescrip
   );
 });
 
-const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldError({ className, ...props }, ref) {
+const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldError({ className, size = 'md', ...props }, ref) {
   return (
     <RACFieldError
       ref={ref}

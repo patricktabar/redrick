@@ -22,19 +22,20 @@ import '../popover/popover.css';
 import './combo-box.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
 
-const Root = forwardRef<HTMLDivElement, ComboBoxProps<object>>(function ComboBoxRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, ComboBoxProps<object> & { size?: ControlSize }>(function ComboBoxRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACComboBox
       ref={ref}
       className={(renderProps) =>
         cx('rdk-combobox', typeof className === 'function' ? className(renderProps) : className)
       }
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -44,7 +45,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ 
   );
 });
 
-const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ className, ...props }, ref) {
+const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ className, size = 'md', ...props }, ref) {
   return (
     <RACGroup
       ref={ref}
@@ -56,7 +57,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ cl
   );
 });
 
-const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ className, ...props }, ref) {
+const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ className, size = 'md', ...props }, ref) {
   return (
     <RACInput
       ref={ref}
@@ -68,7 +69,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ 
   );
 });
 
-const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggle({ className, ...props }, ref) {
+const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggle({ className, size = 'md', ...props }, ref) {
   return (
     <RACButton
       ref={ref}
@@ -82,7 +83,7 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
   );
 });
 
-const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopover({ className, ...props }, ref) {
+const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopover({ className, size = 'md', ...props }, ref) {
   return (
     <RPopover.Root
       ref={ref}
@@ -95,7 +96,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopove
   );
 });
 
-const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ComboBoxList({ className, ...props }, ref) {
+const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ComboBoxList({ className, size = 'md', ...props }, ref) {
   return (
     <RACListBox
       ref={ref}
@@ -107,7 +108,7 @@ const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ComboBoxL
   );
 });
 
-const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function ComboBoxItem({ className, ...props }, ref) {
+const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function ComboBoxItem({ className, size = 'md', ...props }, ref) {
   return (
     <RACListBoxItem
       ref={ref}

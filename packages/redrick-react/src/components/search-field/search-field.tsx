@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import './search-field.css';
 import { IconSearch, IconX } from '../../lib/icons.tsx';
 
@@ -16,7 +17,7 @@ export interface SearchFieldProps extends Omit<
   /** Accessible name; there is no visible label by default. */
   label?: string;
   placeholder?: string;
-  size?: 'sm' | 'md';
+  size?: ControlSize;
 }
 
 /**

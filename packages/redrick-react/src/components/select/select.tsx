@@ -15,15 +15,16 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './select.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
 
-export type SelectSize = 'sm' | 'md';
+export type SelectSize = ControlSize;
 
-const Root = forwardRef<HTMLDivElement, SelectProps<object> & { size?: SelectSize }>(function SelectRoot(
-  { className, ...props },
+const Root = forwardRef<HTMLDivElement, SelectProps<object> & { size?: ControlSize }>(function SelectRoot(
+  { className, size = 'md', ...props },
   ref,
 ) {
   return (
@@ -32,6 +33,7 @@ const Root = forwardRef<HTMLDivElement, SelectProps<object> & { size?: SelectSiz
       className={(renderProps) =>
         cx('rdk-select', typeof className === 'function' ? className(renderProps) : className)
       }
+      data-size={size}
       {...props}
     />
   );

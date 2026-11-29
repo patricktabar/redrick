@@ -12,19 +12,20 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './token-field.css';
 
-const Root = forwardRef<HTMLDivElement, TokenFieldProps>(function TokenFieldRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TokenFieldProps & { size?: ControlSize }>(function TokenFieldRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACTokenField
       ref={ref}
       className={(renderProps) =>
         cx('rdk-token-field', typeof className === 'function' ? className(renderProps) : className)
       }
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function TokenFieldLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function TokenFieldLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -34,7 +35,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TokenFieldLabel(
   );
 });
 
-const Input = forwardRef<HTMLInputElement, TokenInputProps>(function TokenFieldInput({ className, ...props }, ref) {
+const Input = forwardRef<HTMLInputElement, TokenInputProps>(function TokenFieldInput({ className, size = 'md', ...props }, ref) {
   return (
     <RACTokenInput
       ref={ref}
@@ -46,7 +47,7 @@ const Input = forwardRef<HTMLInputElement, TokenInputProps>(function TokenFieldI
   );
 });
 
-const Token = forwardRef<HTMLDivElement, TokenProps>(function TokenFieldToken({ className, ...props }, ref) {
+const Token = forwardRef<HTMLDivElement, TokenProps>(function TokenFieldToken({ className, size = 'md', ...props }, ref) {
   return (
     <RACToken
       ref={ref}

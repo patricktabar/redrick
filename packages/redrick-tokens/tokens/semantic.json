@@ -347,6 +347,16 @@
       "$type": "dimension",
       "$value": "{space.800}",
       "$description": "Default block-size shared by every single-line control: field, select, combo box, date field, button."
+    },
+    "control-height-sm": {
+      "$type": "dimension",
+      "$value": "calc(28px * var(--rdk-scale-space))",
+      "$description": "Small control: 28px, the same height as the sm button."
+    },
+    "control-height-lg": {
+      "$type": "dimension",
+      "$value": "calc(40px * var(--rdk-scale-space))",
+      "$description": "Large control: 40px, the same height as the lg button."
     }
   },
   "fontSize": {

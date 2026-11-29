@@ -15,19 +15,20 @@ import { cx } from '../../lib/cx.ts';
 import '../text-field/text-field.css';
 import './text-area.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextAreaRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, size = 'md', ...props }, ref) {
   return (
     <RACTextField
       ref={ref}
       className={(renderProps) =>
         cx('rdk-field', 'rdk-field--textarea', typeof className === 'function' ? className(renderProps) : className)
       }
+      data-size={size}
       {...props}
     />
   );
 });
 
-const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ className, ...props }, ref) {
+const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ className, size = 'md', ...props }, ref) {
   return (
     <RACLabel
       ref={ref}
@@ -37,7 +38,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ 
   );
 });
 
-const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl({ className, ...props }, ref) {
+const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextAreaControl({ className, size = 'md', ...props }, ref) {
   return (
     <RACTextArea
       ref={ref}
@@ -53,7 +54,7 @@ const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea
   );
 });
 
-const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescription({ className, ...props }, ref) {
+const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescription({ className, size = 'md', ...props }, ref) {
   return (
     <RACText
       ref={ref}
@@ -64,7 +65,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescript
   );
 });
 
-const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError({ className, ...props }, ref) {
+const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError({ className, size = 'md', ...props }, ref) {
   return (
     <RACFieldError
       ref={ref}
