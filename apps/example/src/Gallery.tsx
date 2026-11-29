@@ -111,6 +111,20 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
         title='Forms'
         description='Single-line controls, numeric input and validation on one surface.'
       >
+        <Card title='Sizes'>
+          <Text size='body-sm'>
+            sm / md / lg — 28 / 32 / 40px, the same heights the buttons use.
+          </Text>
+          {(['sm', 'md', 'lg'] as const).map((size) => (
+            <TextField.Root
+              key={size}
+              size={size}
+              aria-label={`${size} field`}
+            >
+              <TextField.Control placeholder={`${size} control`} />
+            </TextField.Root>
+          ))}
+        </Card>
         <Card title='Sign up'>
           <TextField.Root isRequired>
             <TextField.Label>Full name</TextField.Label>
