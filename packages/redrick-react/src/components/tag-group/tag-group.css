@@ -35,19 +35,23 @@
 
   .rdk-tag[data-tone='accent'] {
     background: var(--rdk-tone-accent-subtle);
-    border-color: var(--rdk-tone-accent-border);
+    border-color: var(--rdk-tone-accent-border-quiet);
+    color: var(--rdk-tone-accent-on-subtle);
   }
   .rdk-tag[data-tone='success'] {
     background: var(--rdk-tone-success-subtle);
-    border-color: var(--rdk-tone-success-border);
+    border-color: var(--rdk-tone-success-border-quiet);
+    color: var(--rdk-tone-success-on-subtle);
   }
   .rdk-tag[data-tone='warning'] {
     background: var(--rdk-tone-warning-subtle);
-    border-color: var(--rdk-tone-warning-border);
+    border-color: var(--rdk-tone-warning-border-quiet);
+    color: var(--rdk-tone-warning-on-subtle);
   }
   .rdk-tag[data-tone='danger'] {
     background: var(--rdk-tone-danger-subtle);
-    border-color: var(--rdk-tone-danger-border);
+    border-color: var(--rdk-tone-danger-border-quiet);
+    color: var(--rdk-tone-danger-on-subtle);
   }
 
   .rdk-tag[data-selected] {

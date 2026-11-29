@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-banner {
     --rdk-banner-bg: var(--rdk-t-subtle);
-    --rdk-banner-border: var(--rdk-t-border);
+    --rdk-banner-border: var(--rdk-t-border-quiet);
     --rdk-banner-fg: var(--rdk-color-fg-default);
     --rdk-banner-padding: var(--rdk-space-300);
 
@@ -26,7 +26,7 @@
     display: inline-flex;
     flex: none;
     margin-block-start: 1px;
-    color: var(--rdk-t-text);
+    color: var(--rdk-t-on-subtle);
   }
 
   .rdk-banner__body {

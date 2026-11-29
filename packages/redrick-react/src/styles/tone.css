@@ -6,6 +6,8 @@
     --rdk-t-subtle-hover: var(--rdk-tone-neutral-subtle-hover);
     --rdk-t-border: var(--rdk-tone-neutral-border);
     --rdk-t-text: var(--rdk-tone-neutral-text);
+    --rdk-t-on-subtle: var(--rdk-tone-neutral-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-neutral-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-neutral-on-solid);
   }
 
@@ -16,6 +18,8 @@
     --rdk-t-subtle-hover: var(--rdk-tone-accent-subtle-hover);
     --rdk-t-border: var(--rdk-tone-accent-border);
     --rdk-t-text: var(--rdk-tone-accent-text);
+    --rdk-t-on-subtle: var(--rdk-tone-accent-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-accent-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-accent-on-solid);
   }
 
@@ -26,6 +30,8 @@
     --rdk-t-subtle-hover: var(--rdk-tone-danger-subtle-hover);
     --rdk-t-border: var(--rdk-tone-danger-border);
     --rdk-t-text: var(--rdk-tone-danger-text);
+    --rdk-t-on-subtle: var(--rdk-tone-danger-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-danger-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-danger-on-solid);
   }
 
@@ -36,6 +42,8 @@
     --rdk-t-subtle-hover: var(--rdk-tone-success-subtle-hover);
     --rdk-t-border: var(--rdk-tone-success-border);
     --rdk-t-text: var(--rdk-tone-success-text);
+    --rdk-t-on-subtle: var(--rdk-tone-success-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-success-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-success-on-solid);
   }
 
@@ -46,6 +54,8 @@
     --rdk-t-subtle-hover: var(--rdk-tone-warning-subtle-hover);
     --rdk-t-border: var(--rdk-tone-warning-border);
     --rdk-t-text: var(--rdk-tone-warning-text);
+    --rdk-t-on-subtle: var(--rdk-tone-warning-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-warning-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-warning-on-solid);
   }
 }
