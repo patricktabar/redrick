@@ -27,7 +27,7 @@ body {
   flex-direction: column;
   gap: var(--rdk-space-600);
   padding: var(--rdk-space-600) var(--rdk-space-400);
-  background: var(--rdk-color-bg-subtle);
+  background: var(--rdk-color-bg-sunken);
   border-inline-end: 1px solid var(--rdk-color-border-subtle);
 }
 
