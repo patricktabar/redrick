@@ -78,11 +78,15 @@
   }
 
   .rdk-dialog__panel[data-dividers='true'] .rdk-dialog__header {
+    margin-inline: calc(-1 * var(--rdk-space-400));
+    padding-inline: var(--rdk-space-400);
     padding-block: var(--rdk-space-400) var(--rdk-space-300);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
   }
 
   .rdk-dialog__panel[data-dividers='true'] .rdk-dialog__footer {
+    margin-inline: calc(-1 * var(--rdk-space-400));
+    padding-inline: var(--rdk-space-400);
     padding-block: var(--rdk-space-300) var(--rdk-space-400);
     border-block-start: 1px solid var(--rdk-color-border-subtle);
   }

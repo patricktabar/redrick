@@ -682,7 +682,7 @@
     },
     "title-lg": {
       "$type": "fontFamily",
-      "$value": "{fontFamily.headline-sm}"
+      "$value": "{fontFamily.sans}"
     },
     "title-md": {
       "$type": "fontFamily",

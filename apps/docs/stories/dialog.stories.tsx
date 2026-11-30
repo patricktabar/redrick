@@ -68,7 +68,8 @@ export const Destructive: Story = {
           )}
         </Dialog.Panel>
       </Dialog.Overlay>
-    </Dialog.Trigger>
+      </Dialog.Trigger>
+    </div>
   ),
 };
 
@@ -119,7 +120,15 @@ export const Scrims: Story = {
 /** A glass panel over a blended scrim: the heaviest treatment the system allows. */
 export const GlassPanel: Story = {
   render: () => (
-    <Dialog.Trigger>
+    <div
+      style={{
+        padding: 'var(--rdk-space-600)',
+        borderRadius: 'var(--rdk-radius-surface)',
+        background:
+          'linear-gradient(135deg, var(--rdk-color-accent-4), transparent 60%), repeating-linear-gradient(90deg, var(--rdk-color-neutral-3) 0 12px, transparent 12px 24px)',
+      }}
+    >
+      <Dialog.Trigger>
       <Button emphasis='soft'>Glass dialog</Button>
       <Dialog.Overlay
         isDismissable
@@ -152,6 +161,7 @@ export const GlassPanel: Story = {
           )}
         </Dialog.Panel>
       </Dialog.Overlay>
-    </Dialog.Trigger>
+      </Dialog.Trigger>
+    </div>
   ),
 };
