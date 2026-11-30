@@ -5,7 +5,7 @@ import {
   type RadioProps as RACRadioProps,
   type RadioRenderProps,
 } from 'react-aria-components';
-import { forwardRef, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './radio.css';
@@ -15,14 +15,19 @@ export interface RadioProps extends Omit<RACRadioProps, 'children'> {
   size?: ControlSize;
 }
 
+/** Set by the group so a row of radios does not repeat the size on every option. */
+const RadioSizeContext = createContext<ControlSize | null>(null);
+
 export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
-  { className, children, size = 'md', ...props },
+  { className, children, size, ...props },
   ref,
 ) {
+  const groupSize = useContext(RadioSizeContext);
+  const resolved = size ?? groupSize ?? 'md';
   return (
     <RACRadio
       ref={ref}
-      data-size={size}
+      data-size={resolved}
       className={(renderProps) => cx('rdk-radio', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
@@ -41,21 +46,24 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
 
 export interface RadioGroupWrapperProps extends RadioGroupProps {
   children?: ReactNode;
+  /** Applies to every option in the group; an individual Radio may still override it. */
+  size?: ControlSize;
 }
 
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupWrapperProps>(function RadioGroup(
-  { className, children, ...props },
+  { className, children, size, ...props },
   ref,
 ) {
   return (
     <RACRadioGroup
       ref={ref}
+      data-size={size}
       className={(renderProps) =>
         cx('rdk-radio-group', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     >
-      {children}
+      <RadioSizeContext.Provider value={size ?? null}>{children}</RadioSizeContext.Provider>
     </RACRadioGroup>
   );
 });
