@@ -1,0 +1,143 @@
+import {
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type SortingState,
+  type VisibilityState,
+} from '@tanstack/react-table';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Table } from '@patricktabar/redrick-react/table';
+import type { Key, SortDescriptor } from 'react-aria-components';
+import './data-table.css';
+
+export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
+
+export interface DataTableProps<T> {
+  /** Rows. Everything else is derived from `columns`. */
+  data: T[];
+  /**
+   * TanStack column definitions. Cell renderers are ordinary React; the surface is ours, the model
+   * is TanStack's. Use the helpers exported from this package for the common property types.
+   */
+  columns: ColumnDef<T, never>[];
+  /** Accessible name. Required: a table without one is unusable with a screen reader. */
+  label: string;
+  /** Stable row id. Defaults to TanStack's index, which breaks selection when the list reorders. */
+  getRowId?: (row: T) => string;
+  /** Column whose cells act as row headers, so a screen reader announces the row by that cell. */
+  rowHeaderColumn?: string;
+  selectionMode?: DataTableSelectionMode;
+  selectedKeys?: 'all' | Iterable<Key>;
+  onSelectionChange?: (keys: 'all' | Set<Key>) => void;
+  /** Controlled sort. Leave undefined and the table sorts itself. */
+  sorting?: SortingState;
+  onSortingChange?: (sorting: SortingState) => void;
+  /** Columns to hide, by id. */
+  hiddenColumns?: string[];
+  /** Shown when `data` is empty, replacing the grid body. */
+  emptyState?: ReactNode;
+  /** Pins the first column while the rest scrolls horizontally, as Notion does. */
+  stickyFirstColumn?: boolean;
+  className?: string;
+}
+
+/**
+ * A table whose model is TanStack Table and whose semantics and keyboard behaviour are React Aria's.
+ *
+ * The split is deliberate: TanStack answers *what is shown* (order, sorting, visibility, sizing),
+ * React Aria answers *how it behaves* (grid roles, `aria-sort`, arrow-key navigation, selection
+ * interaction). Neither library is allowed to own both, because two sources of truth is exactly how
+ * a resize or a sort ends up disagreeing with the model.
+ */
+export function DataTable<T>({
+  data,
+  columns,
+  label,
+  getRowId,
+  rowHeaderColumn,
+  selectionMode = 'none',
+  selectedKeys,
+  onSelectionChange,
+  sorting,
+  onSortingChange,
+  hiddenColumns,
+  emptyState,
+  stickyFirstColumn = true,
+  className,
+}: DataTableProps<T>) {
+  const [internalSorting, setInternalSorting] = useState<SortingState>([]);
+  const activeSorting = sorting ?? internalSorting;
+
+  const columnVisibility = useMemo<VisibilityState>(() => {
+    const hidden: VisibilityState = {};
+    for (const id of hiddenColumns ?? []) hidden[id] = false;
+    return hidden;
+  }, [hiddenColumns]);
+
+  const table = useReactTable({
+    data,
+    columns: columns as ColumnDef<T, unknown>[],
+    state: { sorting: activeSorting, columnVisibility },
+    onSortingChange: (updater) => {
+      const next = typeof updater === 'function' ? updater(activeSorting) : updater;
+      if (onSortingChange) onSortingChange(next);
+      else setInternalSorting(next);
+    },
+    getRowId,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    manualSorting: false,
+  });
+
+  const sortDescriptor: SortDescriptor | undefined = activeSorting[0]
+    ? { column: activeSorting[0].id, direction: activeSorting[0].desc ? 'descending' : 'ascending' }
+    : undefined;
+
+  const headers = table.getHeaderGroups()[0]?.headers ?? [];
+  const rows = table.getRowModel().rows;
+
+  return (
+    <div className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}>
+      <Table.Root
+        aria-label={label}
+        selectionMode={selectionMode}
+        selectedKeys={selectedKeys}
+        onSelectionChange={onSelectionChange}
+        sortDescriptor={sortDescriptor}
+        onSortChange={(descriptor) =>
+          table.setSorting(
+            descriptor ? [{ id: String(descriptor.column), desc: descriptor.direction === 'descending' }] : [],
+          )
+        }
+        renderEmptyState={() => emptyState ?? 'Nothing here yet.'}
+      >
+        <Table.Header>
+          {headers.map((header) => (
+            <Table.Column
+              key={header.id}
+              id={String(header.column.id)}
+              isRowHeader={header.column.id === rowHeaderColumn}
+              allowsSorting={header.column.getCanSort()}
+              style={{ inlineSize: header.getSize() === 150 ? undefined : header.getSize() }}
+            >
+              {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+            </Table.Column>
+          ))}
+        </Table.Header>
+        <Table.Body items={rows}>
+          {(row) => (
+            <Table.Row id={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <Table.Cell key={cell.id}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </Table.Cell>
+              ))}
+            </Table.Row>
+          )}
+        </Table.Body>
+      </Table.Root>
+    </div>
+  );
+}
