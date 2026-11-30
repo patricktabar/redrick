@@ -342,7 +342,8 @@
     },
     "field-gap": {
       "$type": "dimension",
-      "$value": "{space.150}"
+      "$value": "{space.200}",
+      "$description": "Gap between a field's label, control, description and error: 8px, the same step as control-y."
     },
     "section": {
       "$type": "dimension",
