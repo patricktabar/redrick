@@ -107,19 +107,18 @@ const BUILT = tokensJson as BuiltToken[];
  * that names a family. Otherwise switching the serif family changes nothing.
  */
 function familyDeclarations(facets: ThemeFacets): string[] {
-  const stacks: Record<string, string> = {
-    'var(--rdk-font-family-sans)': facets.typography.sans,
-    'var(--rdk-font-family-serif)': facets.typography.serif,
-    'var(--rdk-font-family-mono)': facets.typography.mono,
-  };
-  const keys = Object.keys(stacks);
-  return BUILT.filter((token) => {
-    const value = token.value;
-    return typeof value === 'string' && keys.some((key) => value.includes(key));
-  }).map((token) => {
-    let value = String(token.value);
-    for (const [key, stack] of Object.entries(stacks)) value = value.split(key).join(stack);
-    return `  ${token.name}: ${value};`;
+  // tokens.json holds the role tokens with the stack already resolved to a literal, so the match is
+  // against the base stacks rather than a var() reference.
+  const base = Object.fromEntries(
+    ['sans', 'serif', 'mono'].map((role) => [role, String(BUILT.find((token) => token.name === `--rdk-font-family-${role}`)?.value ?? '')]),
+  ) as Record<'sans' | 'serif' | 'mono', string>;
+  const chosen = { sans: facets.typography.sans, serif: facets.typography.serif, mono: facets.typography.mono };
+  const roleOf = (value: string) => (Object.keys(base) as Array<keyof typeof base>).find((role) => base[role] === value);
+
+  return BUILT.flatMap((token) => {
+    if (typeof token.value !== 'string') return [];
+    const role = roleOf(token.value);
+    return role ? [`  ${token.name}: ${chosen[role]};`] : [];
   });
 }
 
