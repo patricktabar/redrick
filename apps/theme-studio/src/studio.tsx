@@ -92,7 +92,7 @@ function TypeSpecimen({ state, onPick }: { state: StudioState; onPick: (serif: s
         </p>
       </section>
       <section className='studio__type-block'>
-        <p className='studio__type-kicker'>Serif candidates, same line</p>
+        <p className='studio__type-kicker'>Serif candidates, same sample</p>
         <ul className='studio__type-list'>
           {FONT_CHOICES.serif.map((family) => (
             <li key={family}>
