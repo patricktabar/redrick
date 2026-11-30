@@ -1,0 +1,21 @@
+/**
+ * Figtree, variable weight 300–900, latin subset. SIL Open Font License 1.1 (OFL-figtree.txt) — keep the licence next to
+ * the font when redistributing.
+ *
+ * Geometric humanist: rounder and friendlier than Inter, used when a theme should read softer.
+ */
+@font-face {
+  font-family: 'Figtree';
+  src: url('./figtree-latin-wght.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('./figtree-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}

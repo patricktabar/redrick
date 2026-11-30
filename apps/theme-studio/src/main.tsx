@@ -1,8 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@patricktabar/redrick-fonts/inter.css';
+import '@patricktabar/redrick-fonts/geist.css';
+import '@patricktabar/redrick-fonts/instrument-sans.css';
+import '@patricktabar/redrick-fonts/figtree.css';
 import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
+import '@patricktabar/redrick-fonts/geist-mono.css';
+import '@patricktabar/redrick-fonts/ibm-plex-mono.css';
 import '@patricktabar/redrick-fonts/newsreader.css';
 import '@patricktabar/redrick-fonts/spectral.css';
 import '@patricktabar/redrick-fonts/literata.css';

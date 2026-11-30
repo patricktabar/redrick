@@ -1,0 +1,13 @@
+/**
+ * Geist Mono, variable weight 100–900, latin subset. SIL Open Font License 1.1 (OFL-geist-mono.txt) — keep the licence next to
+ * the font when redistributing.
+ *
+ * Designed alongside Geist: identifiers and code that sit on the same skeleton as the sans.
+ */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./geist-mono-latin-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

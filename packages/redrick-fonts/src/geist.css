@@ -1,0 +1,14 @@
+/**
+ * Geist, variable weight 100–900, latin subset. SIL Open Font License 1.1 (OFL-geist.txt) — keep the licence next to
+ * the font when redistributing.
+ *
+ * Vercel's UI face: neutral, tight, and the closest shipped alternative to Inter when a theme wants a
+ * different temperament without changing the text colour of the page.
+ */
+@font-face {
+  font-family: 'Geist';
+  src: url('./geist-latin-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

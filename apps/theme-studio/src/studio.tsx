@@ -362,8 +362,8 @@ export function ThemeStudio() {
             </label>
           ))}
           <p className='studio__hint'>
-            Shipped faces render as themselves; the others fall back to what the machine has, so compare
-            with the real font in the specimen before committing to it.
+            Every named family ships with the package; the system entries (system-ui, Helvetica, Georgia,
+            ui-monospace, Menlo) use whatever the machine has, which is the point of having them.
           </p>
         </div>
 
