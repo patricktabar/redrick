@@ -9,7 +9,6 @@ import { SearchField } from '@patricktabar/redrick-react/search-field';
 import { Select } from '@patricktabar/redrick-react/select';
 import { Switch } from '@patricktabar/redrick-react/switch';
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { IconCalendar } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 /**
@@ -130,13 +129,8 @@ export const AllSizes: Story = {
               <DatePicker.Label>Release</DatePicker.Label>
               <DatePicker.Group>
                 <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
-                <DatePicker.Button>
-                  <IconCalendar />
-                </DatePicker.Button>
+                <DatePicker.Button aria-label='Open calendar' />
               </DatePicker.Group>
-              <DatePicker.Popover>
-                <DatePicker.Calendar />
-              </DatePicker.Popover>
             </DatePicker.Root>
           </div>
         )}
@@ -151,14 +145,10 @@ export const AllSizes: Story = {
             <DateRangePicker.Root size={size}>
               <DateRangePicker.Label>Window</DateRangePicker.Label>
               <DateRangePicker.Group>
-                <DateRangePicker.Input>{(segment) => <DateRangePicker.Segment segment={segment} />}</DateRangePicker.Input>
-                <DateRangePicker.Button>
-                  <IconCalendar />
-                </DateRangePicker.Button>
+                <DateRangePicker.StartInput>{(segment) => <DateRangePicker.Segment segment={segment} />}</DateRangePicker.StartInput>
+                <DateRangePicker.EndInput>{(segment) => <DateRangePicker.Segment segment={segment} />}</DateRangePicker.EndInput>
+                <DateRangePicker.Button aria-label='Open calendar' />
               </DateRangePicker.Group>
-              <DateRangePicker.Popover>
-                <DateRangePicker.Calendar />
-              </DateRangePicker.Popover>
             </DateRangePicker.Root>
           </div>
         )}
