@@ -54,6 +54,77 @@
     cursor: not-allowed;
   }
 
+  /*
+   * A group takes over the field chrome when the field carries addons or a clear button: the input
+   * inside then has no border of its own, so there is one border with several things inside it.
+   */
+  .rdk-field__group {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    block-size: var(--rdk-field-height);
+    padding-inline: var(--rdk-field-padding-x);
+    border: 1px solid var(--rdk-field-border);
+    border-radius: var(--rdk-field-radius);
+    background: var(--rdk-field-control-bg);
+  }
+
+  .rdk-field__group:focus-within {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-field__group .rdk-field__control {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+
+  .rdk-field__addon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-50);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+    white-space: nowrap;
+  }
+
+  .rdk-field__addon[data-side='start'] {
+    margin-inline-end: var(--rdk-space-50);
+  }
+
+  .rdk-field__addon[data-side='end'] {
+    margin-inline-start: var(--rdk-space-50);
+  }
+
+  .rdk-field__clear {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rdk-color-bg-inset);
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+    flex: none;
+  }
+
+  .rdk-field__clear:hover {
+    color: var(--rdk-color-fg-default);
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-field__clear:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
   .rdk-field__hint {
     font-size: var(--rdk-font-size-body-sm);
     line-height: var(--rdk-line-height-body-sm);

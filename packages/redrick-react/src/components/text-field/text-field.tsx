@@ -10,19 +10,91 @@ import {
   type TextFieldProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { forwardRef, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
+import { FieldStateProvider, useFieldState } from '../../lib/field-state.tsx';
+import { IconX } from '../../lib/icons.tsx';
 import './text-field.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextFieldRoot({ className, size = 'md', ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextFieldRoot(
+  { className, size = 'md', onChange, value, defaultValue, children, ...props },
+  ref,
+) {
+  // Mirror the value so `TextField.Clear` can appear without reaching into React Aria's state.
+  const [mirrored, setMirrored] = useState(String(defaultValue ?? ''));
+  const filled = String(value ?? mirrored).length > 0;
+  const clear = () => {
+    setMirrored('');
+    onChange?.('');
+  };
+
   return (
-    <RACTextField
+    <FieldStateProvider value={{ filled, clear }}>
+      <RACTextField
+        ref={ref}
+        className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
+        data-size={size}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(next) => {
+          setMirrored(next);
+          onChange?.(next);
+        }}
+        {...props}
+      >
+        {children}
+      </RACTextField>
+    </FieldStateProvider>
+  );
+});
+
+/** Wraps the input when the field carries addons, an icon or a clear button. */
+const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(function TextFieldGroup(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <div
       ref={ref}
-      className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
-      data-size={size}
+      className={cx('rdk-field__group', className)}
       {...props}
     />
+  );
+});
+
+/** A prefix, suffix, unit or icon that lives inside the field's border. */
+const Addon = forwardRef<HTMLSpanElement, { className?: string; side?: 'start' | 'end'; children?: ReactNode }>(
+  function TextFieldAddon({ className, side = 'start', ...props }, ref) {
+    return (
+      <span
+        ref={ref}
+        data-side={side}
+        className={cx('rdk-field__addon', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+/** Empties the field. Renders nothing while the field is empty, so there is never a dead control. */
+const Clear = forwardRef<HTMLButtonElement, { className?: string; label?: string }>(function TextFieldClear(
+  { className, label = 'Clear', ...props },
+  ref,
+) {
+  const { filled, clear } = useFieldState();
+  if (!filled) return null;
+  return (
+    <button
+      ref={ref}
+      type='button'
+      aria-label={label}
+      className={cx('rdk-field__clear', className)}
+      onClick={clear}
+      {...props}
+    >
+      <IconX />
+    </button>
   );
 });
 
@@ -72,5 +144,5 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldErro
   );
 });
 
-export const TextField = { Root, Label, Control, Description, Error };
+export const TextField = { Root, Label, Group, Addon, Control, Clear, Description, Error };
 export type { TextFieldProps };

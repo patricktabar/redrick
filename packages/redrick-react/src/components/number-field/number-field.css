@@ -49,6 +49,15 @@
     cursor: pointer;
   }
 
+  /* The divider belongs between the input and the button, so it appears once per side. */
+  .rdk-number__stepper[slot='decrement'] {
+    border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-number__stepper[slot='increment'] {
+    border-inline-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
   .rdk-number__stepper[data-hovered] {
     background: var(--rdk-color-bg-hover);
   }

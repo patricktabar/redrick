@@ -77,7 +77,10 @@ export const AllSizes: Story = {
               defaultValue='Apollo'
             >
               <TextField.Label>Project</TextField.Label>
-              <TextField.Control />
+              <TextField.Group>
+                <TextField.Control />
+                <TextField.Clear />
+              </TextField.Group>
             </TextField.Root>
           </div>
         )}
@@ -245,6 +248,51 @@ export const States: Story = {
         <Radio value='monthly'>Monthly</Radio>
       </RadioGroup>
       <Switch isDisabled>Disabled switch</Switch>
+    </div>
+  ),
+};
+
+/** Prefixes, suffixes, icons and a clear affordance: the four things a real field needs. */
+export const Affixes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxInlineSize: '24rem' }}>
+      <TextField.Root defaultValue='1200'>
+        <TextField.Label>Budget</TextField.Label>
+        <TextField.Group>
+          <TextField.Addon side='start'>$</TextField.Addon>
+          <TextField.Control />
+          <TextField.Addon side='end'>USD</TextField.Addon>
+          <TextField.Clear />
+        </TextField.Group>
+      </TextField.Root>
+
+      <TextField.Root
+        defaultValue='apollo-console'
+        size='sm'
+      >
+        <TextField.Label>Slug</TextField.Label>
+        <TextField.Group>
+          <TextField.Addon side='start'>acme.dev/</TextField.Addon>
+          <TextField.Control />
+        </TextField.Group>
+      </TextField.Root>
+
+      <TextField.Root defaultValue='Ada Lovelace'>
+        <TextField.Label>Owner</TextField.Label>
+        <TextField.Group>
+          <TextField.Addon side='start'>{'@'}</TextField.Addon>
+          <TextField.Control />
+          <TextField.Clear label='Clear owner' />
+        </TextField.Group>
+      </TextField.Root>
+
+      <TextField.Root placeholder='No value — no clear button'>
+        <TextField.Label>Empty</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+          <TextField.Clear />
+        </TextField.Group>
+      </TextField.Root>
     </div>
   ),
 };
