@@ -16,7 +16,7 @@ the release is a local command you run deliberately.
 
 ```bash
 pnpm install                 # lockfile in sync
-pnpm check                   # typecheck, tests, coverage, lint, build, docs, release check
+pnpm check                   # typecheck, tests, coverage, lint, build, docs, release, consumer, e2e
 pnpm version-packages        # consume changesets → 0.2.0 + CHANGELOGs
 git diff --stat              # review: every package bumped, changelog entries read correctly
 pnpm check                   # the gate again, on the bumped tree

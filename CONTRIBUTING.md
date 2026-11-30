@@ -185,6 +185,7 @@ pnpm --filter @patricktabar/redrick-react test   # baseline
 | Tokens   | `pnpm build`          | a reference does not resolve, or a theme file fails to emit          |
 | Docs     | `pnpm docs:build`     | a story or MDX page fails to compile                                 |
 | Release  | `pnpm check:release`  | a published package lacks `files`, `types`, or a built `dist`        |
+| Consumer | `pnpm check:consumer` | a tarball install fails to resolve a subpath, a type or a stylesheet |
 | Browser  | `pnpm test:e2e`       | tree/navigation-tree keyboard contract, real layout, both viewports  |
 
 Never allowlist a real component to make the coverage gate pass. Allowlist entries are for contexts, providers

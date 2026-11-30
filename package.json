@@ -10,7 +10,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs && pnpm test:e2e",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs && pnpm check:consumer && pnpm test:e2e",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -31,7 +31,8 @@
     "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
     "release:dry": "pnpm build && node tools/release-check.mjs",
     "test:e2e": "playwright test",
-    "install:npm": "pnpm install --registry https://registry.npmjs.org/"
+    "install:npm": "pnpm install --registry https://registry.npmjs.org/",
+    "check:consumer": "node tools/consumer-check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
