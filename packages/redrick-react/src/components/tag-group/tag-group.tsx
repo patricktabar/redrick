@@ -10,18 +10,27 @@ import {
   type TagProps,
   type TagRenderProps,
 } from 'react-aria-components';
-import { forwardRef, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tag-group.css';
-import { IconX } from '../../lib/icons.tsx';
+import type { ControlSize } from '../../lib/types.ts';
+import { CloseButton } from '../close-button/close-button.tsx';
 
-const Root = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroupRoot({ className, ...props }, ref) {
+/** One row of tags is one size: the group sets it, an individual tag may override. */
+const TagSizeContext = createContext<ControlSize | null>(null);
+
+const Root = forwardRef<HTMLDivElement, TagGroupProps & { size?: ControlSize }>(function TagGroupRoot(
+  { className, size, ...props },
+  ref,
+) {
   return (
-    <RACTagGroup
-      ref={ref}
-      className={cx('rdk-tag-group', className)}
-      {...props}
-    />
+    <TagSizeContext.Provider value={size ?? null}>
+      <RACTagGroup
+        ref={ref}
+        className={cx('rdk-tag-group', className)}
+        {...props}
+      />
+    </TagSizeContext.Provider>
   );
 });
 
@@ -50,31 +59,46 @@ const List = forwardRef<HTMLDivElement, TagListProps<object>>(function TagGroupL
 export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   children?: ReactNode | ((renderProps: TagRenderProps) => ReactNode);
   tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+  size?: ControlSize;
+  /** `pill` reads as a status chip; `rounded` reads as a label that belongs to a field. */
+  shape?: 'pill' | 'rounded';
+  /** Leading icon. Tags accept one glyph, never a second action. */
+  icon?: ReactNode;
 }
 
 const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
-  { className, children, tone = 'neutral', textValue, ...props },
+  { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, ...props },
   ref,
 ) {
+  const groupSize = useContext(TagSizeContext);
   return (
     <RACTag
       ref={ref}
       data-tone={tone}
+      data-size={size ?? groupSize ?? 'md'}
+      data-shape={shape}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
       {(renderProps) => (
         <>
+          {icon ? (
+            <span
+              className='rdk-tag__icon'
+              aria-hidden='true'
+            >
+              {icon}
+            </span>
+          ) : null}
           <span className='rdk-tag__label'>{typeof children === 'function' ? children(renderProps) : children}</span>
           {renderProps.allowsRemoving ? (
-            <RACButton
+            <CloseButton
               slot='remove'
+              size='sm'
+              label='Remove'
               className='rdk-tag__remove'
-              aria-label='Remove'
-            >
-<IconX />
-            </RACButton>
+            />
           ) : null}
         </>
       )}

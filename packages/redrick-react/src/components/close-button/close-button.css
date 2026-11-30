@@ -1,0 +1,45 @@
+@layer rdk.components {
+  .rdk-close-button {
+    --rdk-close-size: var(--rdk-space-control-height-sm);
+
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--rdk-close-size);
+    block-size: var(--rdk-close-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .rdk-close-button[data-size='sm'] {
+    --rdk-close-size: calc(20px * var(--rdk-scale-space));
+  }
+
+  .rdk-close-button[data-size='lg'] {
+    --rdk-close-size: calc(32px * var(--rdk-scale-space));
+  }
+
+  .rdk-close-button[data-variant='solid'] {
+    background: var(--rdk-color-bg-raised);
+    border: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-close-button[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-close-button[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-close-button[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

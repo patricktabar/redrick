@@ -33,6 +33,29 @@
     outline: none;
   }
 
+  /* Sizes: 20 / 22 / 26 — the switch ladder, because a tag sits next to one as often as a field. */
+  .rdk-tag[data-size='sm'] {
+    padding-block: 0;
+    block-size: calc(20px * var(--rdk-scale-space));
+  }
+
+  .rdk-tag[data-size='lg'] {
+    block-size: calc(26px * var(--rdk-scale-space));
+    font-size: var(--rdk-font-size-label-md);
+  }
+
+  /* Shape: a pill is a status chip; a rounded tag belongs to a field or a filter bar. */
+  .rdk-tag[data-shape='rounded'] {
+    border-radius: var(--rdk-radius-sm);
+  }
+
+  .rdk-tag__icon {
+    display: inline-flex;
+    flex: none;
+    color: currentColor;
+    opacity: 0.9;
+  }
+
   .rdk-tag[data-tone='accent'] {
     background: var(--rdk-tone-accent-subtle);
     border-color: var(--rdk-tone-accent-border-quiet);
@@ -76,19 +99,9 @@
   }
 
   .rdk-tag__remove {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: calc(20px * var(--rdk-scale-space));
-    block-size: calc(20px * var(--rdk-scale-space));
     margin-inline-end: calc(-1 * var(--rdk-space-50));
-    padding: 0;
-    border: 0;
-    border-radius: var(--rdk-radius-pill);
-    background: transparent;
     color: currentColor;
     opacity: 0.85;
-    cursor: pointer;
   }
 
   .rdk-tag__remove[data-hovered] {
