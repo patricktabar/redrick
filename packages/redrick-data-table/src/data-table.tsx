@@ -77,6 +77,9 @@ export function DataTable<T>({
     return hidden;
   }, [hiddenColumns]);
 
+  // TanStack returns functions that React Compiler cannot memoize safely; the compiler skips this
+  // component, which is the documented trade-off for headless table state.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
     columns: columns as ColumnDef<T, unknown>[],
@@ -100,7 +103,10 @@ export function DataTable<T>({
   const rows = table.getRowModel().rows;
 
   return (
-    <div className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}>
+    <div
+      className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
+      data-sticky-first={stickyFirstColumn ? 'true' : undefined}
+    >
       <Table.Root
         aria-label={label}
         selectionMode={selectionMode}
