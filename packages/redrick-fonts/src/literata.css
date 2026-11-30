@@ -1,0 +1,22 @@
+/**
+ * Literata, variable weight 200–900 with an optical size axis, latin subset, roman and italic.
+ * SIL Open Font License 1.1 (OFL-literata.txt) — keep the licence next to the font when redistributing.
+ *
+ * The reading serif: large x-height and open counters, so it survives being used below display sizes
+ * where the lighter serifs thin out.
+ */
+@font-face {
+  font-family: 'Literata';
+  src: url('./literata-latin-wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Literata';
+  src: url('./literata-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}

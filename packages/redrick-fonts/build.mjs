@@ -6,4 +6,4 @@ const files = readdirSync(new URL('./src/', import.meta.url));
 for (const file of files) {
   copyFileSync(new URL(`./src/${file}`, import.meta.url), new URL(`./dist/${file}`, import.meta.url));
 }
-console.log(`[fonts] copied ${files.length} files (inter, source serif 4, jetbrains mono + licences)`);
+console.log(`[fonts] copied ${files.length} files (inter, source serif 4, jetbrains mono, spectral, literata, crimson pro + licences)`);

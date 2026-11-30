@@ -1,0 +1,22 @@
+/**
+ * Crimson Pro, variable weight 200–900, latin subset, roman and italic.
+ * SIL Open Font License 1.1 (OFL-crimson-pro.txt) — keep the licence next to the font when redistributing.
+ *
+ * The book serif: light in colour and display-leaning. Used sparingly, at large sizes only — its
+ * hairlines thin out at control sizes, which is exactly why it is not the default.
+ */
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('./crimson-pro-latin-wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('./crimson-pro-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}

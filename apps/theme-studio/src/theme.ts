@@ -73,7 +73,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
 /** Families the studio can switch between without downloading anything: shipped, then local stacks. */
 export const FONT_CHOICES = {
   sans: ['Inter', 'Geist', 'Instrument Sans', 'Figtree', 'system-ui', 'Helvetica'],
-  serif: ['Source Serif 4', 'Instrument Serif', 'Newsreader', 'Georgia', 'Times New Roman'],
+  serif: ['Source Serif 4', 'Newsreader', 'Spectral', 'Literata', 'Crimson Pro', 'Georgia'],
   mono: ['JetBrains Mono', 'Geist Mono', 'IBM Plex Mono', 'ui-monospace', 'Menlo'],
 } as const;
 

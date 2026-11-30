@@ -3,12 +3,22 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    "./inter.css": "./dist/inter.css",
-    "./serif.css": "./dist/serif.css",
-    "./mono.css": "./dist/mono.css",
+    "./crimson-pro-latin-wght-italic.woff2": "./dist/crimson-pro-latin-wght-italic.woff2",
+    "./crimson-pro-latin-wght.woff2": "./dist/crimson-pro-latin-wght.woff2",
+    "./crimson-pro.css": "./dist/crimson-pro.css",
     "./inter-latin-wght.woff2": "./dist/inter-latin-wght.woff2",
+    "./inter.css": "./dist/inter.css",
+    "./jetbrains-mono-latin-wght.woff2": "./dist/jetbrains-mono-latin-wght.woff2",
+    "./literata-latin-wght-italic.woff2": "./dist/literata-latin-wght-italic.woff2",
+    "./literata-latin-wght.woff2": "./dist/literata-latin-wght.woff2",
+    "./literata.css": "./dist/literata.css",
+    "./mono.css": "./dist/mono.css",
+    "./serif.css": "./dist/serif.css",
     "./source-serif-4-latin-wght.woff2": "./dist/source-serif-4-latin-wght.woff2",
-    "./jetbrains-mono-latin-wght.woff2": "./dist/jetbrains-mono-latin-wght.woff2"
+    "./spectral-latin-400.woff2": "./dist/spectral-latin-400.woff2",
+    "./spectral-latin-600.woff2": "./dist/spectral-latin-600.woff2",
+    "./spectral-latin-italic-400.woff2": "./dist/spectral-latin-italic-400.woff2",
+    "./spectral.css": "./dist/spectral.css"
   },
   "files": [
     "dist"

@@ -1,0 +1,30 @@
+/**
+ * Spectral, static ital with latin subset: 400, 400 italic, 600.
+ * SIL Open Font License 1.1 (OFL-spectral.txt) — keep the licence next to the font when redistributing.
+ *
+ * The technical serif of the set: low stroke contrast, slightly tight, so a display heading above a
+ * table of identifiers still reads as instrumentation rather than as an article.
+ */
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-italic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
