@@ -1,5 +1,4 @@
 import {
-  Button as RACButton,
   Text as RACText,
   UNSTABLE_Toast as RACToast,
   UNSTABLE_ToastContent as RACToastContent,
