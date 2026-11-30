@@ -78,7 +78,7 @@ describe('DataTable', () => {
       />,
     );
     const grid = screen.getByRole('grid');
-    const firstRow = within(grid).getAllByRole('row')[1];
+    const firstRow = within(grid).getAllByRole('row')[1]!;
     expect(within(firstRow).getAllByRole('checkbox').length).toBeGreaterThan(0);
   });
 });
