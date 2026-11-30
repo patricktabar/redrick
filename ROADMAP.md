@@ -47,8 +47,6 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 
 ## Known gaps
 
-- `apps/docs` typechecks its `.storybook` config only; the 49 story files still carry ~121 type errors
-  and stay out of the gate until those are fixed.
 - Light `raised` and dark `sunken` reuse neighbouring steps (shadow and border carry the distinction);
   closing that needs one extra step at each end of the ramp.
 
