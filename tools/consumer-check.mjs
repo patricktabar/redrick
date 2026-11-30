@@ -20,6 +20,7 @@ const PUBLISHED = [
   'redrick-fonts',
   'redrick-react',
   'redrick-react-charts',
+  'redrick-data-table',
   'redrick-mcp',
 ];
 
