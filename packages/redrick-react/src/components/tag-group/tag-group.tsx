@@ -1,5 +1,4 @@
 import {
-  Button as RACButton,
   Label as RACLabel,
   Tag as RACTag,
   TagGroup as RACTagGroup,

@@ -49,3 +49,41 @@ export const Tones: Story = {
     </TagGroup.Root>
   ),
 };
+
+/** Sizes come from the group; shape is a per-tag decision. Icons lead, never trail. */
+export const SizesAndShapes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', justifyItems: 'start' }}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <TagGroup.Root
+          key={size}
+          size={size}
+          aria-label={`Tags at ${size}`}
+        >
+          <TagGroup.List>
+            <TagGroup.Tag icon={<IconCheck />}>Paid</TagGroup.Tag>
+            <TagGroup.Tag
+              tone='accent'
+              icon={<IconSearch />}
+            >
+              Design
+            </TagGroup.Tag>
+            <TagGroup.Tag
+              tone='warning'
+              icon={<IconCalendar />}
+            >
+              Pending
+            </TagGroup.Tag>
+            <TagGroup.Tag
+              tone='danger'
+              shape='rounded'
+              icon={<IconX />}
+            >
+              Overdue
+            </TagGroup.Tag>
+          </TagGroup.List>
+        </TagGroup.Root>
+      ))}
+    </div>
+  ),
+};
