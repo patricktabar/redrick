@@ -323,10 +323,10 @@ export const Affixes: Story = {
         </TextField.Group>
       </TextField.Root>
 
-      <TextField.Root placeholder='No value — no clear button'>
+      <TextField.Root>
         <TextField.Label>Empty</TextField.Label>
         <TextField.Group>
-          <TextField.Control />
+          <TextField.Control placeholder='No value — no clear button' />
           <TextField.Clear />
         </TextField.Group>
       </TextField.Root>
