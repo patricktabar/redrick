@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — families we handle, by role</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --ink:#101014; --muted:#55555b; --line:#dddde2; --canvas:#f5f5f8; --surface:#fcfcfd; --accent:#5a5ce4; --chip:#ececf0; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:26px 28px 40px; background:var(--canvas); color:var(--ink); font:13px/1.45 'Inter', sans-serif; }
+      header { margin-bottom:20px; }
+      h1 { font-size:18px; margin:0 0 3px; font-weight:600; }
+      header p { margin:0; color:var(--muted); font-size:13px; }
+      .current { margin-top:8px; font-size:12.5px; color:var(--muted); }
+      .current b { color:var(--ink); font-weight:600; }
+
+      .columns { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; align-items:start; }
+      .col { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; }
+      .col-head { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:9px; margin-bottom:12px; border-bottom:1px solid var(--line); }
+      .col-head b { font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+      .col-head span { font-size:11.5px; color:var(--muted); }
+
+      .face { padding:10px 0 12px; border-bottom:1px dashed var(--line); }
+      .face:last-child { border-bottom:0; padding-bottom:0; }
+      .face-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+      .face-name { font-size:12px; font-weight:600; }
+      .face-note { font-size:11px; color:var(--muted); text-align:right; }
+      .sample-xl { font-size:30px; line-height:1.15; letter-spacing:-.01em; margin-bottom:5px; }
+      .sample-head { font-size:19px; line-height:1.25; font-weight:600; margin-bottom:5px; }
+      .sample-body { font-size:13px; line-height:1.45; color:#26262c; margin-bottom:6px; }
+      .sample-nums { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+      .sample-nums b { color:var(--ink); font-weight:600; }
+      .tag { display:inline-block; padding:1px 6px; border-radius:999px; background:var(--chip); font-size:10.5px; color:var(--muted); margin-left:6px; vertical-align:middle; }
+
+      .sans .face { font-family:var(--f), sans-serif; }
+      .serif .face { font-family:var(--f), serif; }
+      .mono .face { font-family:var(--f), monospace; }
+      .serif .sample-body, .sans .sample-body { }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Families Redrick currently handles, by role</h1>
+      <p>Every family the studio can pick, rendered as itself. Shipped packages carry the first row of each column; the rest resolve from the machine or a Google Fonts link.</p>
+      <div class="current"><b>Today's selection:</b> Inter · Source Serif 4 · JetBrains Mono — serif is used for <b>display</b> and <code>headline</code> roles only.</div>
+    </header>
+
+    <div class="columns">
+      <section class="col sans">
+        <div class="col-head"><b>Sans — body, controls, metrics</b><span>6 families</span></div>
+
+        <div class="face" style="--f:'Inter'">
+          <div class="face-top"><span class="face-name">Inter</span><span class="face-note">shipped · current<span class="tag">default</span></span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+
+        <div class="face" style="--f:'Geist'">
+          <div class="face-top"><span class="face-name">Geist</span><span class="face-note">OFL · Vercel</span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+
+        <div class="face" style="--f:'Instrument Sans'">
+          <div class="face-top"><span class="face-name">Instrument Sans</span><span class="face-note">OFL</span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+
+        <div class="face" style="--f:'Figtree'">
+          <div class="face-top"><span class="face-name">Figtree</span><span class="face-note">OFL</span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+
+        <div class="face" style="--f:system-ui">
+          <div class="face-top"><span class="face-name">system-ui</span><span class="face-note">machine · zero bytes</span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+
+        <div class="face" style="--f:Helvetica">
+          <div class="face-top"><span class="face-name">Helvetica</span><span class="face-note">machine</span></div>
+          <div class="sample-xl">Deployment health 41s</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></div>
+        </div>
+      </section>
+
+      <section class="col serif">
+        <div class="col-head"><b>Serif — display, headings</b><span>5 families</span></div>
+
+        <div class="face" style="--f:'Source Serif 4'">
+          <div class="face-top"><span class="face-name">Source Serif 4</span><span class="face-note">shipped · current<span class="tag">default</span></span></div>
+          <div class="sample-xl">Deployment health</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success</div>
+        </div>
+
+        <div class="face" style="--f:'Instrument Serif'">
+          <div class="face-top"><span class="face-name">Instrument Serif</span><span class="face-note">OFL · display only</span></div>
+          <div class="sample-xl">Deployment health</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success</div>
+        </div>
+
+        <div class="face" style="--f:'Newsreader'">
+          <div class="face-top"><span class="face-name">Newsreader</span><span class="face-note">OFL · text serif</span></div>
+          <div class="sample-xl">Deployment health</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success</div>
+        </div>
+
+        <div class="face" style="--f:Georgia">
+          <div class="face-top"><span class="face-name">Georgia</span><span class="face-note">machine</span></div>
+          <div class="sample-xl">Deployment health</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success</div>
+        </div>
+
+        <div class="face" style="--f:'Times New Roman'">
+          <div class="face-top"><span class="face-name">Times New Roman</span><span class="face-note">machine</span></div>
+          <div class="sample-xl">Deployment health</div>
+          <div class="sample-head">Rollbacks are one click</div>
+          <div class="sample-body">Every environment reports here, and the audit trail keeps who did what.</div>
+          <div class="sample-nums"><b>1,284</b> builds · <b>98%</b> success</div>
+        </div>
+      </section>
+
+      <section class="col mono">
+        <div class="col-head"><b>Mono — identifiers, code</b><span>5 families</span></div>
+
+        <div class="face" style="--f:'JetBrains Mono'">
+          <div class="face-top"><span class="face-name">JetBrains Mono</span><span class="face-note">OFL · shipped<span class="tag">default</span></span></div>
+          <div class="sample-xl">apl-8f3c2</div>
+          <div class="sample-head">feat/checkout-v2</div>
+          <div class="sample-body">POST /v1/deployments → 202 accepted</div>
+          <div class="sample-nums"><b>0O</b> <b>1lI</b> <b>{ }</b> <b>!=</b> <b>&&</b></div>
+        </div>
+
+        <div class="face" style="--f:'Geist Mono'">
+          <div class="face-top"><span class="face-name">Geist Mono</span><span class="face-note">OFL</span></div>
+          <div class="sample-xl">apl-8f3c2</div>
+          <div class="sample-head">feat/checkout-v2</div>
+          <div class="sample-body">POST /v1/deployments → 202 accepted</div>
+          <div class="sample-nums"><b>0O</b> <b>1lI</b> <b>{ }</b> <b>!=</b> <b>&&</b></div>
+        </div>
+
+        <div class="face" style="--f:'IBM Plex Mono'">
+          <div class="face-top"><span class="face-name">IBM Plex Mono</span><span class="face-note">OFL</span></div>
+          <div class="sample-xl">apl-8f3c2</div>
+          <div class="sample-head">feat/checkout-v2</div>
+          <div class="sample-body">POST /v1/deployments → 202 accepted</div>
+          <div class="sample-nums"><b>0O</b> <b>1lI</b> <b>{ }</b> <b>!=</b> <b>&&</b></div>
+        </div>
+
+        <div class="face" style="--f:ui-monospace">
+          <div class="face-top"><span class="face-name">ui-monospace</span><span class="face-note">machine</span></div>
+          <div class="sample-xl">apl-8f3c2</div>
+          <div class="sample-head">feat/checkout-v2</div>
+          <div class="sample-body">POST /v1/deployments → 202 accepted</div>
+          <div class="sample-nums"><b>0O</b> <b>1lI</b> <b>{ }</b> <b>!=</b> <b>&&</b></div>
+        </div>
+
+        <div class="face" style="--f:Menlo">
+          <div class="face-top"><span class="face-name">Menlo</span><span class="face-note">machine (macOS)</span></div>
+          <div class="sample-xl">apl-8f3c2</div>
+          <div class="sample-head">feat/checkout-v2</div>
+          <div class="sample-body">POST /v1/deployments → 202 accepted</div>
+          <div class="sample-nums"><b>0O</b> <b>1lI</b> <b>{ }</b> <b>!=</b> <b>&&</b></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
