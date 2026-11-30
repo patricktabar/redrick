@@ -111,7 +111,6 @@ export function DataTable<T>({
             descriptor ? [{ id: String(descriptor.column), desc: descriptor.direction === 'descending' }] : [],
           )
         }
-        renderEmptyState={() => emptyState ?? 'Nothing here yet.'}
       >
         <Table.Header>
           {headers.map((header) => (
@@ -126,16 +125,22 @@ export function DataTable<T>({
             </Table.Column>
           ))}
         </Table.Header>
-        <Table.Body items={rows}>
-          {(row) => (
-            <Table.Row id={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <Table.Cell key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Table.Cell>
-              ))}
-            </Table.Row>
-          )}
+        <Table.Body
+          items={rows as unknown as object[]}
+          renderEmptyState={() => <div className='rdk-data-table__no-rows'>{emptyState ?? 'Nothing here yet.'}</div>}
+        >
+          {(item) => {
+            const row = item as (typeof rows)[number];
+            return (
+              <Table.Row id={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <Table.Cell key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </Table.Cell>
+                ))}
+              </Table.Row>
+            );
+          }}
         </Table.Body>
       </Table.Root>
     </div>
