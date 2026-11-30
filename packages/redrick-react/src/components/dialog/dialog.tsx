@@ -58,7 +58,6 @@ const Panel = forwardRef<
             <CloseButton
               slot='close'
               className='rdk-dialog__close'
-              size='sm'
             />
           ) : null}
         </>
