@@ -6,12 +6,33 @@
     --rdk-button-border: var(--rdk-t-border);
   }
 
+  /* A group is a track with a raised segment: the selected segment is a surface, not a tinted one, so
+     it reads at a glance the way a segmented control is expected to. */
   .rdk-toggle-group {
     display: inline-flex;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-25);
+    padding: var(--rdk-space-25);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-inset);
   }
 
   .rdk-toggle-group[data-orientation='vertical'] {
     flex-direction: column;
+  }
+
+  .rdk-toggle-group .rdk-toggle {
+    --rdk-button-bg: transparent;
+    --rdk-button-bg-hover: transparent;
+    --rdk-button-border: transparent;
+    --rdk-button-fg: var(--rdk-color-fg-muted);
+    --rdk-button-shadow: none;
+  }
+
+  .rdk-toggle-group .rdk-toggle[data-selected] {
+    --rdk-button-bg: var(--rdk-color-bg-surface);
+    --rdk-button-bg-hover: var(--rdk-color-bg-surface);
+    --rdk-button-fg: var(--rdk-color-fg-default);
+    --rdk-button-border: transparent;
+    --rdk-button-shadow: var(--rdk-elevation-surface);
   }
 }

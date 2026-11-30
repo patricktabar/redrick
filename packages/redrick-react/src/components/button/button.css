@@ -4,6 +4,7 @@
     --rdk-button-bg-hover: var(--rdk-t-fill-hover, var(--rdk-color-accent-bg-hover));
     --rdk-button-fg: var(--rdk-t-on-fill, var(--rdk-color-accent-fg));
     --rdk-button-border: transparent;
+    --rdk-button-shadow: none;
     --rdk-button-radius: var(--rdk-radius-control);
     --rdk-button-height: var(--rdk-space-control-height);
     --rdk-button-padding-x: var(--rdk-space-control-x);
@@ -16,6 +17,7 @@
     block-size: var(--rdk-button-height);
     padding-inline: var(--rdk-button-padding-x);
     border: 1px solid var(--rdk-button-border);
+    box-shadow: var(--rdk-button-shadow);
     border-radius: var(--rdk-button-radius);
     background: var(--rdk-button-bg);
     color: var(--rdk-button-fg);
