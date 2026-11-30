@@ -5,7 +5,7 @@ const meta = {
   title: 'Components/Radio',
   component: Radio,
   args: { children: 'Monthly billing', value: 'monthly', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] }, isDisabled: { control: 'boolean' } },
+  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, isDisabled: { control: 'boolean' } },
 } satisfies Meta<typeof Radio>;
 
 export default meta;
@@ -33,7 +33,21 @@ export const Playground: Story = {
   ),
 };
 
-export const Selected: Story = { args: { isSelected: true } };
+export const Selected: Story = {
+  render: (args) => (
+    <RadioGroup
+      aria-label='Billing period'
+      defaultValue='yearly'
+    >
+      <Radio
+        {...args}
+        value='yearly'
+      >
+        Yearly (save 20%)
+      </Radio>
+    </RadioGroup>
+  ),
+};
 
 export const Disabled: Story = { args: { isDisabled: true } };
 

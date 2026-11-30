@@ -26,7 +26,7 @@ const series = [
   { key: 'costs', label: 'Costs', format: money },
 ];
 
-export const Line: Story = {
+export const Line: StoryObj<typeof LineChart> = {
   args: {
     title: 'Revenue vs costs',
     description: 'Last six months, in USD',
@@ -37,7 +37,7 @@ export const Line: Story = {
   },
 };
 
-export const Bars: Story = {
+export const Bars: StoryObj<typeof BarChart> = {
   render: () => (
     <BarChart
       title='Revenue vs costs'
@@ -63,7 +63,7 @@ export const Stacked: Story = {
   ),
 };
 
-export const Area: Story = {
+export const Area: StoryObj<typeof AreaChart> = {
   render: () => (
     <AreaChart
       title='Cumulative revenue'

@@ -1,4 +1,4 @@
-import { parseDate, type DateRange } from '@internationalized/date';
+import { parseDate, type DateValue } from '@internationalized/date';
 import { DateRangePicker } from '@patricktabar/redrick-react/date-range-picker';
 import { RangeCalendar } from '@patricktabar/redrick-react/range-calendar';
 import type { Meta, StoryObj } from '@storybook/react';
@@ -9,7 +9,7 @@ const meta = { title: 'Components/DateRangePicker', component: DateRangePicker.R
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Picker = (props: { defaultValue?: DateRange }) => (
+const Picker = (props: { defaultValue?: { start: DateValue; end: DateValue } }) => (
   <div style={{ maxWidth: 380 }}>
     <DateRangePicker.Root {...props}>
       <DateRangePicker.Label>Stay</DateRangePicker.Label>
