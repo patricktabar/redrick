@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — the shipped serif column</title>
+    <link rel="stylesheet" href="../packages/redrick-fonts/dist/serif.css" />
+    <link rel="stylesheet" href="../packages/redrick-fonts/dist/newsreader.css" />
+    <link rel="stylesheet" href="../packages/redrick-fonts/dist/spectral.css" />
+    <link rel="stylesheet" href="../packages/redrick-fonts/dist/literata.css" />
+    <link rel="stylesheet" href="../packages/redrick-fonts/dist/crimson-pro.css" />
+    <style>
+      :root { --ink:#101014; --muted:#55555b; --line:#dddde2; --canvas:#f5f5f8; --surface:#fcfcfd; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:26px 28px 36px; background:var(--canvas); color:var(--ink); font:13px/1.45 'Inter', system-ui, sans-serif; }
+      h1 { font-size:18px; margin:0 0 3px; font-weight:600; }
+      header p { margin:0 0 4px; color:var(--muted); font-size:13px; }
+      .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; align-items:start; margin-top:18px; }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-family:var(--face); }
+      .card.keep { border-color:#c9c9f0; }
+      .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--line); font-family:system-ui, sans-serif; }
+      .name { font-size:12.5px; font-weight:600; }
+      .note { font-size:11px; color:var(--muted); text-align:right; }
+      .display { font-size:34px; line-height:1.1; letter-spacing:-.01em; margin:0 0 6px; font-weight:600; }
+      .headline { font-size:19px; line-height:1.28; margin:0 0 6px; font-weight:600; }
+      .body { font-size:13.5px; line-height:1.5; margin:0 0 8px; color:#232329; }
+      .nums { font-size:14px; font-variant-numeric:tabular-nums; margin:0 0 8px; }
+      .row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--line); font-size:12.5px; }
+      .meta { font-family:system-ui, sans-serif; font-size:11px; color:var(--muted); margin-top:8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>The shipped serif column</h1>
+      <p>Rendered from <code>@patricktabar/redrick-fonts</code> dist CSS — the files a consumer installs, not a CDN. Source Serif 4 is the default; the other four are selectable in the studio.</p>
+    </header>
+    <div class="grid">
+      <section class="card keep" style="--face:'Source Serif 4'">
+        <div class="top"><span class="name">Source Serif 4</span><span class="note">default · variable</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">OFL · serif.css</div>
+      </section>
+      <section class="card keep" style="--face:'Newsreader'">
+        <div class="top"><span class="name">Newsreader</span><span class="note">text serif · variable</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">OFL · newsreader.css</div>
+      </section>
+      <section class="card" style="--face:Georgia">
+        <div class="top"><span class="name">Georgia</span><span class="note">machine fallback</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">system font · zero bytes</div>
+      </section>
+      <section class="card" style="--face:'Spectral'">
+        <div class="top"><span class="name">Spectral</span><span class="note">new · 400/600 + italic</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">OFL · spectral.css</div>
+      </section>
+      <section class="card" style="--face:'Literata'">
+        <div class="top"><span class="name">Literata</span><span class="note">new · variable 200–900</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">OFL · literata.css</div>
+      </section>
+      <section class="card" style="--face:'Crimson Pro'">
+        <div class="top"><span class="name">Crimson Pro</span><span class="note">new · variable 200–900</span></div>
+        <p class="display">Deployment health</p><p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b></p>
+        <div class="row"><span>apl-8f3c2</span><span>Ready</span></div>
+        <div class="meta">OFL · crimson-pro.css</div>
+      </section>
+    </div>
+  </body>
+</html>
