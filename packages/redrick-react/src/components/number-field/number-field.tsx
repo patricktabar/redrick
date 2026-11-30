@@ -66,17 +66,26 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
   );
 });
 
-const Stepper = forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper({ className, ...props }, ref) {
-  return (
-    <RACButton
-      ref={ref}
-      className={(renderProps) =>
-        cx('rdk-number__stepper', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    />
-  );
-});
+/**
+ * The two steppers are the same button with a different reactor slot. React Aria needs the slot to
+ * know which end it drives; without it the component throws "a slot prop is required".
+ */
+const makeStepper = (slot: 'increment' | 'decrement') =>
+  forwardRef<HTMLButtonElement, Omit<ButtonProps, 'slot'>>(function NumberFieldStepper({ className, ...props }, ref) {
+    return (
+      <RACButton
+        ref={ref}
+        slot={slot}
+        className={(renderProps) =>
+          cx('rdk-number__stepper', typeof className === 'function' ? className(renderProps) : className)
+        }
+        {...props}
+      />
+    );
+  });
+
+const Increment = makeStepper('increment');
+const Decrement = makeStepper('decrement');
 
 const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescription({ className, ...props }, ref) {
   return (
@@ -101,5 +110,5 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldEr
   );
 });
 
-export const NumberField = { Root, Label, Group, Input, Increment: Stepper, Decrement: Stepper, Description, Error };
+export const NumberField = { Root, Label, Group, Input, Increment, Decrement, Description, Error };
 export type { NumberFieldProps };
