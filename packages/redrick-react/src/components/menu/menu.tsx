@@ -17,12 +17,12 @@ import {
   type PopoverProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './menu.css';
-import { IconChevronRight } from '../../lib/icons.tsx';
+import { IconCheck, IconChevronRight } from '../../lib/icons.tsx';
 
 const Trigger = RACMenuTrigger;
 const Submenu = RACSubmenuTrigger;
@@ -75,13 +75,21 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
   },
 );
 
-const Item = forwardRef<HTMLDivElement, MenuItemProps<object>>(function MenuItem(
-  { className, children, ...props },
-  ref,
-) {
+const Item = forwardRef<
+  HTMLDivElement,
+  MenuItemProps<object> & {
+    /** Leading icon. Icons sit left, actions and indicators sit right, in every menu. */
+    icon?: ReactNode;
+    /** Keyboard hint rendered at the trailing edge, before any caret. */
+    shortcut?: ReactNode;
+    /** Destructive actions read in the danger tone and take a danger-tinted hover. */
+    emphasis?: 'default' | 'danger';
+  }
+>(function MenuItem({ className, children, icon, shortcut, emphasis = 'default', ...props }, ref) {
   return (
     <RACMenuItem
       ref={ref}
+      data-danger={emphasis === 'danger' ? 'true' : undefined}
       className={(renderProps) =>
         cx('rdk-menu__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -91,7 +99,24 @@ const Item = forwardRef<HTMLDivElement, MenuItemProps<object>>(function MenuItem
         const content = typeof children === 'function' ? children(renderProps) : children;
         return (
           <>
+            {icon ? (
+              <span
+                className='rdk-menu__item-icon'
+                aria-hidden='true'
+              >
+                {icon}
+              </span>
+            ) : null}
             <span className='rdk-menu__item-label'>{content}</span>
+            {shortcut ? <RACKeyboard className='rdk-menu__shortcut'>{shortcut}</RACKeyboard> : null}
+            {/* One indicator for both roles: CSS decides check vs dot from the role RAC sets. */}
+            <span
+              className='rdk-menu__indicator'
+              aria-hidden='true'
+            >
+              <IconCheck className='rdk-menu__indicator-check' />
+              <span className='rdk-menu__indicator-dot' />
+            </span>
             {renderProps.hasSubmenu ? (
               <span
                 className='rdk-menu__item-caret'

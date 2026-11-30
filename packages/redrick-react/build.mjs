@@ -41,6 +41,7 @@ pkg.exports = {
   '.': { types: './dist/index.d.ts', import: './dist/index.js' },
   './registry': { types: './dist/registry.d.ts', import: './dist/registry.js' },
   './styles.css': './dist/styles.css',
+  './icons': { types: './dist/lib/icons.d.ts', import: './dist/lib/icons.js' },
 };
 for (const family of families) {
   pkg.exports[`./${family}`] = {

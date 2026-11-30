@@ -6,6 +6,7 @@ import {
   ChevronRight,
   MoreHorizontal,
   Search,
+  Check,
   X,
   type LucideProps,
 } from 'lucide-react';
@@ -45,3 +46,4 @@ export const IconChevronRight = makeIcon(ChevronRight, 'sm');
 export const IconMore = makeIcon(MoreHorizontal);
 export const IconSearch = makeIcon(Search);
 export const IconX = makeIcon(X, 'sm');
+export const IconCheck = makeIcon(Check, 'sm');

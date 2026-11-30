@@ -1,6 +1,9 @@
 @layer rdk.components {
   .rdk-menu__popover {
     min-inline-size: calc(200px * var(--rdk-scale-space));
+    /* The highlighted item has to feel cut from the same corner as the surface it sits in. */
+    --rdk-menu-radius: var(--rdk-radius-surface);
+    border-radius: var(--rdk-menu-radius);
   }
 
   .rdk-menu {
@@ -25,14 +28,29 @@
   }
 
   .rdk-menu__item {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
     align-items: center;
-    gap: var(--rdk-space-200);
-    padding: var(--rdk-space-150) var(--rdk-space-200);
-    border-radius: var(--rdk-radius-sm);
+    column-gap: var(--rdk-space-200);
+    min-block-size: var(--rdk-space-control-height);
+    padding-inline: var(--rdk-space-200);
+    padding-block: var(--rdk-space-50);
+    /* Proportional, not fixed: a 4px inset from the surface radius reads as concentric. */
+    border-radius: calc(var(--rdk-menu-radius, var(--rdk-radius-surface)) - var(--rdk-space-100));
     color: var(--rdk-color-fg-default);
     cursor: pointer;
     outline: none;
+    transition: scale var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  /* An item with a leading icon gains that column; everything else keeps the label at the edge. */
+  .rdk-menu__item:has(.rdk-menu__item-icon) {
+    grid-template-columns: auto 1fr auto auto auto;
+  }
+
+  .rdk-menu__item-icon {
+    display: inline-flex;
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-menu__item[data-focus-visible] {
@@ -40,8 +58,20 @@
     outline-offset: -2px;
   }
 
-  .rdk-menu__item[data-focused] {
+  .rdk-menu__item[data-focused],
+  .rdk-menu__item[data-hovered] {
     background: var(--rdk-tone-accent-subtle);
+    color: var(--rdk-tone-accent-on-subtle, var(--rdk-tone-accent-text));
+  }
+
+  .rdk-menu__item[data-focused] .rdk-menu__item-icon,
+  .rdk-menu__item[data-hovered] .rdk-menu__item-icon {
+    color: currentColor;
+  }
+
+  /* A press is acknowledged with a 2% squeeze: enough to feel, small enough not to wobble. */
+  .rdk-menu__item[data-pressed] {
+    scale: 0.98;
   }
 
   .rdk-menu__item[data-disabled] {
@@ -53,31 +83,96 @@
     color: var(--rdk-tone-danger-text);
   }
 
+  .rdk-menu__item[data-danger][data-focused],
+  .rdk-menu__item[data-danger][data-hovered] {
+    background: var(--rdk-tone-danger-subtle);
+    color: var(--rdk-tone-danger-on-subtle, var(--rdk-tone-danger-text));
+  }
+
   .rdk-menu__item-label {
-    flex: 1;
     min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rdk-menu__item-description {
     display: block;
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+    white-space: normal;
   }
 
   .rdk-menu__shortcut {
-    margin-inline-start: auto;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-mono);
     font-size: var(--rdk-font-size-body-sm);
   }
 
   .rdk-menu__item-caret {
+    display: inline-flex;
     color: var(--rdk-color-fg-muted);
+  }
+
+  /* Selection indicator: hidden unless the item is a checkbox or radio item. */
+  .rdk-menu__indicator {
+    display: none;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-xs, 4px);
+    color: var(--rdk-color-accent-fg);
+  }
+
+  .rdk-menu__item[role='menuitemcheckbox'] .rdk-menu__indicator,
+  .rdk-menu__item[role='menuitemradio'] .rdk-menu__indicator {
+    display: grid;
+  }
+
+  .rdk-menu__item[role='menuitemradio'] .rdk-menu__indicator {
+    border-radius: 50%;
+  }
+
+  .rdk-menu__indicator-check,
+  .rdk-menu__indicator-dot {
+    display: none;
+  }
+
+  .rdk-menu__item[role='menuitemcheckbox'][data-selected] .rdk-menu__indicator {
+    border-color: var(--rdk-color-accent-bg);
+    background: var(--rdk-color-accent-bg);
+  }
+
+  .rdk-menu__item[role='menuitemcheckbox'][data-selected] .rdk-menu__indicator-check {
+    display: inline-flex;
+  }
+
+  .rdk-menu__item[role='menuitemradio'][data-selected] .rdk-menu__indicator {
+    border-color: var(--rdk-color-accent-bg);
+  }
+
+  .rdk-menu__item[role='menuitemradio'][data-selected] .rdk-menu__indicator-dot {
+    display: block;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--rdk-color-accent-bg);
   }
 
   .rdk-menu__separator {
     block-size: 1px;
     margin: var(--rdk-space-100) var(--rdk-space-200);
     background: var(--rdk-color-border-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-menu__item {
+      transition: none;
+    }
+
+    .rdk-menu__item[data-pressed] {
+      scale: 1;
+    }
   }
 }
