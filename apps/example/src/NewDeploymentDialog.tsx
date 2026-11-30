@@ -21,7 +21,7 @@ export function NewDeploymentDialog({ onDeploy }: { onDeploy: (request: Deployme
     <Dialog.Trigger>
       <Button>New deployment</Button>
       <Dialog.Overlay isDismissable>
-        <Dialog.Panel>
+        <Dialog.Panel dividers>
           {({ close }) => (
             <Form.Root
               onSubmit={(event) => {
@@ -35,11 +35,13 @@ export function NewDeploymentDialog({ onDeploy }: { onDeploy: (request: Deployme
                 close();
               }}
             >
-              <Dialog.Title>New deployment</Dialog.Title>
-              <Dialog.Description>
+              <Dialog.Header>
+                <Dialog.Title>New deployment</Dialog.Title>
+                <Dialog.Description>
                 Builds from a branch and publishes to the selected environment. Preview deploys never touch production
                 traffic.
-              </Dialog.Description>
+                </Dialog.Description>
+              </Dialog.Header>
               <div className='example-form-grid'>
                 <TextField.Root
                   name='branch'
