@@ -14,7 +14,7 @@ interface Deployment {
 }
 
 const rows: Deployment[] = [
-  { id: 'd1', name: 'Apollo · production', status: 'Ready', branch: 'main', owner: { name: 'Ada Lovelace', meta: 'owner' }, deployed: '2026-11-29T09:12:00Z', duration: 41000, commits: 12 },
+  { id: 'd1', name: 'Apollo · production', status: 'Ready', branch: 'main', owner: { name: 'Ada Lovelace' }, deployed: '2026-11-29T09:12:00Z', duration: 41000, commits: 12 },
   { id: 'd2', name: 'Apollo · preview', status: 'Building', branch: 'feat/radius', owner: { name: 'Grace Hopper' }, deployed: '2026-11-30T07:40:00Z', duration: 18000, commits: 4 },
   { id: 'd3', name: 'Comet · production', status: 'Failed', branch: 'hotfix/checkout', owner: { name: 'Emily Adams' }, deployed: '2026-11-28T16:05:00Z', duration: 92000, commits: 2 },
   { id: 'd4', name: 'Comet · staging', status: 'Ready', branch: 'main', owner: { name: 'Danilo Ferreira' }, deployed: '2026-11-27T11:30:00Z', duration: 37000, commits: 9 },
@@ -30,7 +30,7 @@ const columns: ColumnDef<Deployment, never>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: statusCell,
-    meta: { tone: 'success' },
+    meta: { tone: (value: unknown) => toneFor(value as Deployment['status']) },
     size: 120,
   },
   { accessorKey: 'branch', header: 'Branch', cell: codeCell, size: 180 },

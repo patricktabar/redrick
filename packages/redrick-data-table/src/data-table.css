@@ -75,7 +75,16 @@
   }
 
   .rdk-data-table__title {
+    display: block;
+    overflow: hidden;
     font-weight: var(--rdk-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Numeric columns carry their own alignment, whatever the column width ends up being. */
+  .rdk-data-table .rdk-table td:has(.rdk-data-table__number) {
+    text-align: end;
   }
 
   .rdk-data-table__empty {

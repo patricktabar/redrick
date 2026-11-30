@@ -9,6 +9,7 @@ import {
 } from '@tanstack/react-table';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Table } from '@patricktabar/redrick-react/table';
+import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import type { Key, SortDescriptor } from 'react-aria-components';
 import './data-table.css';
 
@@ -113,6 +114,14 @@ export function DataTable<T>({
         }
       >
         <Table.Header>
+          {selectionMode !== 'none' ? (
+            <Table.Column
+              id='__select'
+              width={44}
+            >
+              <Checkbox slot='selection' />
+            </Table.Column>
+          ) : null}
           {headers.map((header) => (
             <Table.Column
               key={header.id}
@@ -133,6 +142,11 @@ export function DataTable<T>({
             const row = item as (typeof rows)[number];
             return (
               <Table.Row id={row.id}>
+                {selectionMode !== 'none' ? (
+                  <Table.Cell>
+                    <Checkbox slot='selection' />
+                  </Table.Cell>
+                ) : null}
                 {row.getVisibleCells().map((cell) => (
                   <Table.Cell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
