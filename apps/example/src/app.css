@@ -261,7 +261,7 @@ body {
 
 .example-card {
   display: grid;
-  gap: var(--rdk-space-300);
+  gap: var(--rdk-space-400);
   align-content: start;
   min-inline-size: 0;
   padding: var(--rdk-space-400);
