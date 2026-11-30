@@ -103,7 +103,10 @@ Every colour in Redrick is a 12-step ramp in OKLCH, exposed through semantic ali
 
 ## Tones
 
-Each tone exposes six roles, so an emphasis can be tinted without losing contrast:
+Each tone exposes nine roles, so an emphasis can be tinted without losing contrast: `subtle` and
+`subtle-hover` fills, `on-subtle` ink for those fills (step 10, at least 4.5:1), `border` for
+boundaries that must meet 3:1 and `border-quiet` for decorative chip edges, plus `solid`,
+`solid-hover`, `text` and `on-solid` (ADR 0010).
 `subtle`, `subtle-hover`, `border`, `solid`, `solid-hover` and `text`.
 
 | Tone | Roles |
