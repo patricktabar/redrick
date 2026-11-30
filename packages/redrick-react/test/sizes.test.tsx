@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Checkbox } from '../src/components/checkbox/index.ts';
 import { ComboBox } from '../src/components/combo-box/index.ts';
-import { Radio } from '../src/components/radio/index.ts';
+import { Radio, RadioGroup } from '../src/components/radio/index.ts';
 import { Switch } from '../src/components/switch/index.ts';
 import { NumberField } from '../src/components/number-field/index.ts';
 import { SearchField } from '../src/components/search-field/index.ts';
