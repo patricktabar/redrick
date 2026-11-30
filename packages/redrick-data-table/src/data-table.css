@@ -41,7 +41,7 @@
     border-block-end-color: var(--rdk-color-border-default);
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
-    font-size: var(--rdk-font-size-label-sm);
+    font-size: var(--rdk-font-size-body-sm);
     font-weight: var(--rdk-font-weight-medium);
     white-space: nowrap;
   }
@@ -112,13 +112,13 @@
   .rdk-data-table__pill {
     display: inline-flex;
     align-items: center;
-    padding-inline: var(--rdk-space-100);
-    block-size: calc(20px * var(--rdk-scale-space));
+    padding-inline: var(--rdk-space-150);
+    block-size: calc(22px * var(--rdk-scale-space));
     border-radius: var(--rdk-radius-pill);
     border: 1px solid var(--rdk-tone-neutral-border);
     background: var(--rdk-tone-neutral-subtle);
     color: var(--rdk-tone-neutral-on-subtle, var(--rdk-tone-neutral-text));
-    font-size: var(--rdk-font-size-label-sm);
+    font-size: var(--rdk-font-size-body-sm);
     font-weight: var(--rdk-font-weight-medium);
     white-space: nowrap;
   }
@@ -173,8 +173,14 @@
     white-space: nowrap;
   }
 
+  /* A role reads as a separate fact, not as part of the name. */
   .rdk-data-table__person-meta {
     color: var(--rdk-color-fg-subtle);
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-data-table__person-meta::before {
+    content: '·';
+    margin-inline: var(--rdk-space-50);
   }
 }

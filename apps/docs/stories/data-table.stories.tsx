@@ -39,7 +39,7 @@ const deployment = (index: number): Deployment => ({
     name: ['Ada Lovelace', 'Grace Hopper', 'Emily Adams', 'Danilo Ferreira'][index % 4]!,
     meta: index % 4 === 0 ? 'owner' : undefined,
   },
-  deployed: new Date(Date.now() - index * 3_600_000).toISOString(),
+  deployed: new Date(Date.now() - index * 26 * 3_600_000).toISOString(),
   duration: 12_000 + index * 3_000,
   commits: 1 + (index % 12),
   region: ['fra1', 'iad1', 'sfo1'][index % 3]!,
@@ -80,11 +80,13 @@ type Story = StoryObj<typeof meta>;
 /** The default shape: sticky header, pinned first column, sortable, selectable. */
 export const Playground: Story = {
   render: () => (
-    <DataTable
-      {...base}
-      selectionMode='multiple'
-      getRowId={(row: Deployment) => row.id}
-    />
+    <div style={{ maxInlineSize: '68rem' }}>
+      <DataTable
+        {...base}
+        selectionMode='multiple'
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
   ),
 };
 
