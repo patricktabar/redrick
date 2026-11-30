@@ -1,0 +1,48 @@
+@layer rdk.utilities {
+  /*
+   * Shared surface treatments. A dialog, a menu, a sheet and a floating card all need the same
+   * answers to "how does this sit above the page", so the recipe lives here and components compose
+   * it with data attributes instead of redeclaring blur and alpha in every file.
+   */
+
+  /* Frosted: the page shows through as colour and motion, never as readable text. */
+  [data-rdk-surface='glass'] {
+    background: var(--rdk-color-glass);
+    border: 1px solid var(--rdk-color-glass-border);
+    backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.6);
+    box-shadow:
+      var(--rdk-elevation-overlay),
+      inset 0 1px 0 var(--rdk-color-glass-highlight);
+  }
+
+  /* Thin glass for anywhere the surface has to stay cheap: menus, popovers, toolbars. */
+  [data-rdk-surface='glass-thin'] {
+    background: var(--rdk-color-glass);
+    border: 1px solid var(--rdk-color-glass-border);
+    backdrop-filter: blur(var(--rdk-blur-md)) saturate(1.3);
+    box-shadow: var(--rdk-elevation-overlay);
+  }
+
+  /* Scrims: the three ways a modal layer can sit over a page. */
+  [data-rdk-scrim='flat'] {
+    background: var(--rdk-color-overlay);
+  }
+
+  [data-rdk-scrim='blend'] {
+    background: linear-gradient(to bottom, var(--rdk-color-scrim-top), var(--rdk-color-scrim-bottom));
+  }
+
+  [data-rdk-scrim='glass'] {
+    background: var(--rdk-color-scrim-bottom);
+    backdrop-filter: blur(var(--rdk-blur-lg)) saturate(1.4);
+  }
+
+  /* One-off gradient washes, for marketing bands and empty states. */
+  [data-rdk-shade='top'] {
+    background: linear-gradient(to bottom, var(--rdk-color-scrim-top), transparent);
+  }
+
+  [data-rdk-shade='bottom'] {
+    background: linear-gradient(to top, var(--rdk-color-scrim-top), transparent);
+  }
+}
