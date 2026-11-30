@@ -117,12 +117,18 @@ export const AllSizes: Story = {
       <Row title='Search field' name='search-field'>
         {(size) => (
           <div style={cell}>
-            <SearchField.Root size={size}>
-              <SearchField.Label>Search</SearchField.Label>
-              <SearchField.Group>
-                <SearchField.Input placeholder='Deployments' />
-              </SearchField.Group>
-            </SearchField.Root>
+            <div>
+              <SearchField
+                size={size === 'lg' ? 'md' : size}
+                label='Search'
+                placeholder='Deployments'
+              />
+              {size === 'lg' ? (
+                <span style={{ fontSize: 11, color: 'var(--rdk-color-fg-subtle)' }}>
+                  no lg — falls back to md
+                </span>
+              ) : null}
+            </div>
           </div>
         )}
       </Row>
@@ -135,10 +141,9 @@ export const AllSizes: Story = {
               defaultSelectedKey='team'
             >
               <Select.Label>Plan</Select.Label>
-              <Select.Button>
+              <Select.Trigger>
                 <Select.Value />
-                <Select.Indicator />
-              </Select.Button>
+              </Select.Trigger>
               <Select.Popover>
                 <Select.List>
                   <Select.Item id='solo'>Solo</Select.Item>
@@ -160,7 +165,7 @@ export const AllSizes: Story = {
               <ComboBox.Label>City</ComboBox.Label>
               <ComboBox.Group>
                 <ComboBox.Input />
-                <ComboBox.Button />
+                <ComboBox.Toggle />
               </ComboBox.Group>
               <ComboBox.Popover>
                 <ComboBox.List>{(item) => <ComboBox.Item id={item.id}>{item.name}</ComboBox.Item>}</ComboBox.List>
