@@ -29,12 +29,24 @@ const label: React.CSSProperties = {
   color: 'var(--rdk-color-fg-muted)',
 };
 
-function Row({ title, children }: { title: string; children: (size: (typeof sizes)[number]) => React.ReactNode }) {
+function Row({
+  title,
+  name,
+  children,
+}: {
+  title: string;
+  name: string;
+  children: (size: (typeof sizes)[number]) => React.ReactNode;
+}) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '9rem repeat(3, 1fr)', gap: 'var(--rdk-space-400)', alignItems: 'start' }}>
       <div style={{ ...label, paddingBlockStart: 'var(--rdk-space-200)' }}>{title}</div>
       {sizes.map((size) => (
-        <div key={size}>
+        <div
+          key={size}
+          data-control={name}
+          data-size={size}
+        >
           {children(size)}
         </div>
       ))}
@@ -57,7 +69,7 @@ export const AllSizes: Story = {
         ))}
       </div>
 
-      <Row title='Text field'>
+      <Row title='Text field' name='text-field'>
         {(size) => (
           <div style={cell}>
             <TextField.Root
@@ -71,7 +83,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Number field'>
+      <Row title='Number field' name='number-field'>
         {(size) => (
           <div style={cell}>
             <NumberField.Root
@@ -89,7 +101,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Date field'>
+      <Row title='Date field' name='date-field'>
         {(size) => (
           <div style={cell}>
             <DateField.Root size={size}>
@@ -102,7 +114,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Search field'>
+      <Row title='Search field' name='search-field'>
         {(size) => (
           <div style={cell}>
             <SearchField.Root size={size}>
@@ -115,7 +127,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Select'>
+      <Row title='Select' name='select'>
         {(size) => (
           <div style={cell}>
             <Select.Root
@@ -138,7 +150,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Combobox'>
+      <Row title='Combobox' name='combobox'>
         {(size) => (
           <div style={cell}>
             <ComboBox.Root
@@ -158,7 +170,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Checkbox'>
+      <Row title='Checkbox' name='checkbox'>
         {(size) => (
           <Checkbox
             size={size}
@@ -169,7 +181,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Radio'>
+      <Row title='Radio' name='radio'>
         {(size) => (
           <RadioGroup
             size={size}
@@ -182,7 +194,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Switch'>
+      <Row title='Switch' name='switch'>
         {(size) => (
           <Switch
             size={size}
