@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — type sets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #101014;
+        --muted: #55555b;
+        --line: #dddde2;
+        --canvas: #f5f5f8;
+        --surface: #fcfcfd;
+        --accent: #5a5ce4;
+        --success: #2a873b;
+        --mono-bg: #e9e9ed;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px;
+        background: var(--canvas);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      header.page { margin-bottom: 24px; }
+      header.page h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+      header.page p { margin: 0; color: var(--muted); }
+
+      .set {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin-bottom: 18px;
+      }
+      .set-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .set-label b { font-size: 13px; letter-spacing: 0.01em; text-transform: uppercase; color: var(--muted); }
+      .set-label span { font-size: 12px; color: var(--muted); }
+
+      .screen { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+      h2.headline { font-size: 30px; line-height: 1.2; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.005em; }
+      .lede { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+      .metrics { display: flex; gap: 28px; margin-bottom: 16px; }
+      .metric b { display: block; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+      .metric span { font-size: 12px; color: var(--muted); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+      th { color: var(--muted); font-size: 12px; font-weight: 500; }
+      code, .id {
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: var(--mono-bg);
+      }
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        background: #d0f5d2;
+        color: var(--success);
+        border: 1px solid #62bb6c;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        padding: 14px;
+      }
+      .panel h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+      .panel p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* One block per candidate set: each declares the three families it would ship. */
+      .set-a { --sans: 'Inter', sans-serif; --serif: 'Source Serif 4', Georgia, serif; --mono: 'JetBrains Mono', monospace; }
+      .set-b { --sans: 'Geist', sans-serif; --serif: 'Instrument Serif', Georgia, serif; --mono: 'Geist Mono', monospace; }
+      .set-c { --sans: 'Instrument Sans', sans-serif; --serif: 'Newsreader', Georgia, serif; --mono: 'IBM Plex Mono', monospace; }
+      .set-d { --sans: 'Figtree', sans-serif; --serif: 'Source Serif 4', Georgia, serif; --mono: 'IBM Plex Mono', monospace; }
+
+      .set { font-family: var(--sans); }
+      .set h2.headline, .set h3, .set .metric b { font-family: var(--serif); }
+      .set code, .set .id { font-family: var(--mono); }
+      .set .metric b { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <header class="page">
+      <h1>Redrick — type set comparison</h1>
+      <p>Same content, four candidate sets. Serif on display and headings, sans on body, controls and metrics, mono on identifiers.</p>
+    </header>
+
+    <section class="set set-a">
+      <div class="set-label"><b>A · current</b><span>Inter / Source Serif 4 / JetBrains Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel">
+          <h3>Invite a teammate</h3>
+          <p>They get read access to every environment until you say otherwise.</p>
+          <span class="btn">Send invite</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="set set-b">
+      <div class="set-label"><b>B · neutral modern</b><span>Geist / Instrument Serif / Geist Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel">
+          <h3>Invite a teammate</h3>
+          <p>They get read access to every environment until you say otherwise.</p>
+          <span class="btn">Send invite</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="set set-c">
+      <div class="set-label"><b>C · editorial</b><span>Instrument Sans / Newsreader / IBM Plex Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel">
+          <h3>Invite a teammate</h3>
+          <p>They get read access to every environment until you say otherwise.</p>
+          <span class="btn">Send invite</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="set set-d">
+      <div class="set-label"><b>D · humanist</b><span>Figtree / Source Serif 4 / IBM Plex Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel">
+          <h3>Invite a teammate</h3>
+          <p>They get read access to every environment until you say otherwise.</p>
+          <span class="btn">Send invite</span>
+        </aside>
+      </div>
+    </section>
+  </body>
+</html>

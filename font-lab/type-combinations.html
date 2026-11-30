@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — type combinations vs the field</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --ink:#101014; --muted:#55555b; --line:#dddde2; --canvas:#f5f5f8; --surface:#fcfcfd; --accent:#5a5ce4; --success:#2a873b; --chip:#e9e9ed; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:28px 32px 40px; background:var(--canvas); color:var(--ink); font:14px/1.45 'Inter', sans-serif; }
+      h1.page { font-size:19px; margin:0 0 4px; font-weight:600; }
+      p.page { margin:0 0 18px; color:var(--muted); }
+      .survey { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:26px; }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+      .card b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+      .card span { font-size:12.5px; }
+      .set { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+      .set-label { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:9px; margin-bottom:12px; border-bottom:1px solid var(--line); }
+      .set-label b { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+      .set-label span { font-size:12px; color:var(--muted); }
+      .screen { display:grid; grid-template-columns:1.5fr 1fr; gap:22px; align-items:start; }
+      h2.headline { font-size:27px; line-height:1.22; margin:0 0 7px; font-weight:600; letter-spacing:-.006em; }
+      .lede { color:var(--muted); margin:0 0 14px; }
+      .metrics { display:flex; gap:26px; margin-bottom:14px; }
+      .metric b { display:block; font-size:26px; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; }
+      .metric span { font-size:12px; color:var(--muted); }
+      table { width:100%; border-collapse:collapse; }
+      th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); font-size:13px; }
+      th { color:var(--muted); font-size:12px; font-weight:500; }
+      .id { font-size:12px; padding:2px 6px; border-radius:4px; background:var(--chip); }
+      .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#d0f5d2; color:var(--success); border:1px solid #62bb6c; }
+      .panel { border:1px solid var(--line); border-radius:10px; padding:13px; }
+      .panel h3 { margin:0 0 7px; font-size:14px; font-weight:600; }
+      .panel p { margin:0 0 9px; color:var(--muted); font-size:13px; }
+      .btn { display:inline-block; background:var(--accent); color:#fff; border-radius:8px; padding:6px 12px; font-size:13px; font-weight:500; }
+
+      .s1 { --sans:'Inter'; --head:'Source Serif 4'; --mono:'JetBrains Mono'; }
+      .s2 { --sans:'Geist'; --head:'Geist'; --mono:'Geist Mono'; }
+      .s3 { --sans:'Inter'; --head:'Manrope'; --mono:'Source Code Pro'; }
+      .s4 { --sans:'Instrument Sans'; --head:'Newsreader'; --mono:'IBM Plex Mono'; }
+      .s5 { --sans:'Space Grotesk'; --head:'Space Grotesk'; --mono:'IBM Plex Mono'; }
+      .s6 { --sans:'Figtree'; --head:'Instrument Serif'; --mono:'Source Code Pro'; }
+
+      .set { font-family:var(--sans), sans-serif; }
+      .set h2.headline, .set .panel h3 { font-family:var(--head), serif; }
+      .set .id { font-family:var(--mono), monospace; }
+    </style>
+  </head>
+  <body>
+    <h1 class="page">Type combinations, against what shipped products actually use</h1>
+    <p class="page">Stacks read from the live sites (computed style), then six candidate combinations for Redrick. Same content in each.</p>
+
+    <div class="survey">
+      <div class="card"><b>Linear</b><span>Inter Variable · Berkeley Mono</span></div>
+      <div class="card"><b>Vercel</b><span>Geist Sans · Geist Mono</span></div>
+      <div class="card"><b>Stripe</b><span>Söhne (custom) · sans only</span></div>
+      <div class="card"><b>Notion</b><span>NotionInter · Die Grotesk headings</span></div>
+      <div class="card"><b>Raycast</b><span>Inter · sans only</span></div>
+      <div class="card"><b>Cal.com</b><span>Cal Sans · ui-monospace</span></div>
+      <div class="card"><b>Supabase</b><span>Inter · Manrope headings · Source Code Pro</span></div>
+      <div class="card"><b>Tailwind</b><span>Inter · IBM Plex Mono</span></div>
+    </div>
+
+    <section class="set s1">
+      <div class="set-label"><b>1 · current</b><span>Inter / Source Serif 4 / JetBrains Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+
+    <section class="set s2">
+      <div class="set-label"><b>2 · Vercel-like</b><span>Geist / Geist (headings same) / Geist Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+
+    <section class="set s3">
+      <div class="set-label"><b>3 · Supabase-like</b><span>Inter / Manrope / Source Code Pro</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+
+    <section class="set s4">
+      <div class="set-label"><b>4 · editorial serif</b><span>Instrument Sans / Newsreader / IBM Plex Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+
+    <section class="set s5">
+      <div class="set-label"><b>5 · grotesque</b><span>Space Grotesk / Space Grotesk / IBM Plex Mono</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+
+    <section class="set s6">
+      <div class="set-label"><b>6 · warm serif</b><span>Figtree / Instrument Serif / Source Code Pro</span></div>
+      <div class="screen">
+        <div>
+          <h2 class="headline">Deployment health, at a glance</h2>
+          <p class="lede">Every environment reports here. Rollbacks are one click, and the audit trail keeps who did what.</p>
+          <div class="metrics">
+            <div class="metric"><b>41s</b><span>median deploy</span></div>
+            <div class="metric"><b>98%</b><span>success rate</span></div>
+            <div class="metric"><b>187</b><span>deploys this month</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Deployment</th><th>Branch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>apl-8f3c2</td><td><span class="id">feat/radius</span></td><td><span class="tag">Ready</span></td></tr>
+              <tr><td>apl-8f3b9</td><td><span class="id">fix/checkout</span></td><td><span class="tag">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="panel"><h3>Invite a teammate</h3><p>They get read access to every environment until you say otherwise.</p><span class="btn">Send invite</span></aside>
+      </div>
+    </section>
+  </body>
+</html>

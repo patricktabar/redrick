@@ -6,7 +6,8 @@ coverage/
 *.log
 .DS_Store
 .hermes/
-font-lab/
+font-lab/*
+!font-lab/*.html
 node_modules.*/
 .cache/
 node_modules.win/
