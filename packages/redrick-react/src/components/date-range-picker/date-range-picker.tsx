@@ -35,6 +35,7 @@ const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue> & { size
   return (
     <RACDateRangePicker
       ref={ref}
+      data-size={size}
       className={(renderProps) =>
         cx('rdk-datepicker', 'rdk-daterange', typeof className === 'function' ? className(renderProps) : className)
       }
