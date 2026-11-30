@@ -98,7 +98,10 @@
   .rdk-dialog__panel[data-glass='true'] {
     background: var(--rdk-color-glass);
     border-color: var(--rdk-color-glass-border);
-    backdrop-filter: blur(var(--rdk-blur-lg)) saturate(1.3);
+    backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.6);
+    box-shadow:
+      var(--rdk-elevation-overlay),
+      inset 0 1px 0 var(--rdk-color-glass-highlight);
   }
 
   .rdk-dialog__description {

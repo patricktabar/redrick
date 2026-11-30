@@ -116,7 +116,7 @@
     },
     "glass": {
       "$type": "color",
-      "$value": "color-mix(in oklab, {color.neutral.1} 72%, transparent)",
+      "$value": "color-mix(in oklab, {color.neutral.1} 46%, transparent)",
       "$description": "Frosted panel fill. The alpha is what makes blur visible without washing the ink out."
     },
     "glass-border": {
@@ -133,6 +133,11 @@
       "$type": "color",
       "$value": "color-mix(in oklab, {color.neutral.12} 22%, transparent)",
       "$description": "Second stop of the blend. The pair lets a scrim carry direction instead of a flat tint."
+    },
+    "glass-highlight": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.12} 10%, transparent)",
+      "$description": "One-pixel inner edge that makes a frosted surface catch light instead of looking flat."
     }
   },
   "tone": {
