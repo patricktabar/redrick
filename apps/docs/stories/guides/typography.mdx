@@ -13,6 +13,20 @@ Type is role-based: a component asks for `body-md` or `label-lg`, never for 14px
 | `--rdk-font-family-sans` | `'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif` |
 | `--rdk-font-family-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` |
 | `--rdk-font-family-serif` | `'Source Serif 4', Georgia, 'Times New Roman', serif` |
+
+`@patricktabar/redrick-fonts` ships five serif families, all self-hosted and OFL-licensed, so a theme
+can be judged against real faces rather than fallbacks. Import the stylesheet of the one you bind:
+
+| stylesheet | family | axes | use it when |
+| --- | --- | --- | --- |
+| `serif.css` | Source Serif 4 | `wght 200–900`, `opsz`, italic | default — headings that read as product, not as editorial |
+| `newsreader.css` | Newsreader | `wght 200–800`, `opsz`, italic | long-form reading, documentation prose |
+| `spectral.css` | Spectral | `400`, `600`, `400 italic` | technical headings above dense data |
+| `literata.css` | Literata | `wght 200–900`, `opsz`, italic | the sturdiest at small sizes; survives body copy |
+| `crimson-pro.css` | Crimson Pro | `wght 200–900`, italic | display only; hairlines thin out near control sizes |
+
+Georgia stays in the stack as the machine fallback: it costs nothing and covers the case where no
+stylesheet is imported.
 | `--rdk-font-family-display-lg` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-md` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-sm` | `var(--rdk-font-family-serif)` |
