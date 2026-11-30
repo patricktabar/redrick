@@ -72,8 +72,7 @@ export const Glass: Story = {
           </div>
         ))}
       </section>
-    </div>
-  ),
+
       <section style={{ display: 'flex', gap: 'var(--rdk-space-300)', flexWrap: 'wrap' }}>
         {(['accent-soft', 'neutral-soft'] as const).map((wash) => (
           <div
