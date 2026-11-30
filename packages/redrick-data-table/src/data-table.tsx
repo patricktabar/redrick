@@ -117,7 +117,7 @@ export function DataTable<T>({
           {selectionMode !== 'none' ? (
             <Table.Column
               id='__select'
-              width={44}
+              style={{ inlineSize: 44 }}
             >
               <Checkbox slot='selection' />
             </Table.Column>
