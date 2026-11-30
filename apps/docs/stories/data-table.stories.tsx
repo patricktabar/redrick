@@ -71,7 +71,8 @@ export const StatusTones: Story = {
       label='Deployments with tone by value'
       data={rows}
       columns={columns.map((column) =>
-        column.accessorKey === 'status'
+        (column as { id?: string }).id === 'status' ||
+        (column as { accessorKey?: string }).accessorKey === 'status'
           ? { ...column, meta: { tone: (value: unknown) => toneFor(value as Deployment['status']) } }
           : column,
       )}
