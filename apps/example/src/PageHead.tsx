@@ -31,7 +31,12 @@ export function PageHead({
       </nav>
       <div className='example-pagehead'>
         <div className='example-pagehead-title'>
-          <Heading level={1}>{title}</Heading>
+          <Heading
+            level={1}
+            size='display-sm'
+          >
+            {title}
+          </Heading>
           {tags}
         </div>
         {actions ? <div className='example-inline'>{actions}</div> : null}
