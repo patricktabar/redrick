@@ -72,3 +72,18 @@ not. Pick one size per form; mixing sizes in a row is what makes a form look han
 - Submit buttons are real `type="submit"` buttons so Enter in a text field submits.
 - Disable the button _and_ guard the handler while a request is in flight; the disabled state alone is not a lock.
 - Group related fields with `fieldset`/`legend` when the group needs a name — RAC's `CheckboxGroup`/`RadioGroup` already do this.
+
+## Sizes, measured
+
+Every control shares one ladder. The numbers below are measured from `Foundations/Form controls →
+All sizes`, not asserted:
+
+| control | sm | md | lg |
+| --- | --- | --- | --- |
+| text, number, date, search, select, combobox | 28px | 32px | 40px |
+| checkbox, radio | 14px | 16px | 20px |
+| switch | 16×28 | 20×36 | 24×44 |
+
+A group passes its size to its options: `RadioGroup size='lg'` sizes every `Radio` inside, and an
+individual option may still override it. If a control is missing a step, it does not fall back
+silently any more — that is what the grid is for.
