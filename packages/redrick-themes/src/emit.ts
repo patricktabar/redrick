@@ -101,6 +101,28 @@ const BUILT = tokensJson as BuiltToken[];
  * for an element that inherits the already-resolved value, which is why a theme scoped to a subtree
  * (the studio canvas, a preview pane, a dark section) must restate them with the factor baked in.
  */
+/**
+ * Same reasoning as the scale tokens: a role such as `--rdk-font-family-headline-sm` resolves its
+ * `var(--rdk-font-family-serif)` on `:root`, so a theme scoped to a subtree must restate every role
+ * that names a family. Otherwise switching the serif family changes nothing.
+ */
+function familyDeclarations(facets: ThemeFacets): string[] {
+  const stacks: Record<string, string> = {
+    'var(--rdk-font-family-sans)': facets.typography.sans,
+    'var(--rdk-font-family-serif)': facets.typography.serif,
+    'var(--rdk-font-family-mono)': facets.typography.mono,
+  };
+  const keys = Object.keys(stacks);
+  return BUILT.filter((token) => {
+    const value = token.value;
+    return typeof value === 'string' && keys.some((key) => value.includes(key));
+  }).map((token) => {
+    let value = String(token.value);
+    for (const [key, stack] of Object.entries(stacks)) value = value.split(key).join(stack);
+    return `  ${token.name}: ${value};`;
+  });
+}
+
 function scaleDeclarations(facets: ThemeFacets): string[] {
   const factors: Record<string, number> = {
     'var(--rdk-scale-space)': facets.scale,
@@ -135,6 +157,7 @@ function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Rec
     cssDecls(primitives),
     cssDecls(referenced),
     ...scaleDeclarations(facets),
+    ...familyDeclarations(facets),
     `  --rdk-scale-space: ${facets.scale};`,
     `  --rdk-scale-radius: ${facets.radiusScale};`,
     `  --rdk-scale-font: ${facets.fontScale};`,
