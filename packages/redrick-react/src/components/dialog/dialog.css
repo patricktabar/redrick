@@ -12,6 +12,22 @@
     backdrop-filter: blur(var(--rdk-glass-blur));
   }
 
+  /* The scrim carries direction: a single tint cannot say "this is modal" as cheaply as a blend can. */
+  .rdk-dialog__overlay[data-shade='blend'] {
+    --rdk-dialog__overlay: linear-gradient(
+      to bottom,
+      var(--rdk-color-scrim-top),
+      var(--rdk-color-scrim-bottom)
+    );
+    backdrop-filter: none;
+  }
+
+  /* Frosted scrim: the page stays legible as colour and shape, but stops being readable text. */
+  .rdk-dialog__overlay[data-shade='glass'] {
+    --rdk-dialog__overlay: var(--rdk-color-scrim-bottom);
+    backdrop-filter: blur(var(--rdk-blur-lg)) saturate(1.4);
+  }
+
   .rdk-dialog__overlay[data-entering] {
     animation: rdk-fade-in var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
@@ -40,12 +56,45 @@
     animation: rdk-dialog-in var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /* Sans, not serif: a dialog title announces a task, it does not set a scene. */
   .rdk-dialog__title {
     margin: 0;
-    font-family: var(--rdk-font-family-headline-sm);
-    font-size: var(--rdk-font-size-headline-sm);
-    font-weight: var(--rdk-font-weight-headline-sm);
-    line-height: var(--rdk-line-height-headline-sm);
+    font-family: var(--rdk-font-family-title-lg);
+    font-size: var(--rdk-font-size-title-lg);
+    font-weight: var(--rdk-font-weight-semibold);
+    line-height: var(--rdk-line-height-title-lg);
+    letter-spacing: -0.006em;
+  }
+
+  .rdk-dialog__header {
+    display: grid;
+    gap: var(--rdk-space-150);
+  }
+
+  /* Dividers run the full width of the panel: the header and footer pads bleed into the panel gutter. */
+  .rdk-dialog__panel[data-dividers='true'] {
+    padding-block: 0;
+    gap: 0;
+  }
+
+  .rdk-dialog__panel[data-dividers='true'] .rdk-dialog__header {
+    padding-block: var(--rdk-space-400) var(--rdk-space-300);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-dialog__panel[data-dividers='true'] .rdk-dialog__footer {
+    padding-block: var(--rdk-space-300) var(--rdk-space-400);
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-dialog__panel[data-dividers='true'] > :not(.rdk-dialog__header, .rdk-dialog__footer) {
+    margin-block: var(--rdk-space-300);
+  }
+
+  .rdk-dialog__panel[data-glass='true'] {
+    background: var(--rdk-color-glass);
+    border-color: var(--rdk-color-glass-border);
+    backdrop-filter: blur(var(--rdk-blur-lg)) saturate(1.3);
   }
 
   .rdk-dialog__description {

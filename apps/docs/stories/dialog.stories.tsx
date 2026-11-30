@@ -12,11 +12,13 @@ export const Playground: Story = {
     <Dialog.Trigger>
       <Button>Rename project</Button>
       <Dialog.Overlay isDismissable>
-        <Dialog.Panel>
+        <Dialog.Panel dividers>
           {({ close }) => (
             <>
-              <Dialog.Title>Rename project</Dialog.Title>
-              <Dialog.Description>Only the display name changes.</Dialog.Description>
+              <Dialog.Header>
+                <Dialog.Title>Rename project</Dialog.Title>
+                <Dialog.Description>Only the display name changes.</Dialog.Description>
+              </Dialog.Header>
               <TextField.Root defaultValue='Apollo'>
                 <TextField.Label>Project name</TextField.Label>
                 <TextField.Control />
@@ -61,6 +63,90 @@ export const Destructive: Story = {
                 >
                   Delete
                 </Button>
+              </Dialog.Footer>
+            </>
+          )}
+        </Dialog.Panel>
+      </Dialog.Overlay>
+    </Dialog.Trigger>
+  ),
+};
+
+/** The same dialog on each scrim: flat tint, vertical blend, and frosted glass. */
+export const Scrims: Story = {
+  render: () => {
+    const scrims = ['flat', 'blend', 'glass'] as const;
+    return (
+      <div style={{ display: 'flex', gap: 'var(--rdk-space-300)', flexWrap: 'wrap' }}>
+        {scrims.map((shade) => (
+          <Dialog.Trigger key={shade}>
+            <Button emphasis='outline'>{shade}</Button>
+            <Dialog.Overlay
+              isDismissable
+              shade={shade}
+            >
+              <Dialog.Panel dividers>
+                {({ close }) => (
+                  <>
+                    <Dialog.Header>
+                      <Dialog.Title>Rename project</Dialog.Title>
+                      <Dialog.Description>Scrim: {shade}.</Dialog.Description>
+                    </Dialog.Header>
+                    <TextField.Root defaultValue='Apollo'>
+                      <TextField.Label>Project name</TextField.Label>
+                      <TextField.Control />
+                    </TextField.Root>
+                    <Dialog.Footer>
+                      <Button
+                        emphasis='ghost'
+                        onPress={close}
+                      >
+                        Cancel
+                      </Button>
+                      <Button onPress={close}>Save</Button>
+                    </Dialog.Footer>
+                  </>
+                )}
+              </Dialog.Panel>
+            </Dialog.Overlay>
+          </Dialog.Trigger>
+        ))}
+      </div>
+    );
+  },
+};
+
+/** A glass panel over a blended scrim: the heaviest treatment the system allows. */
+export const GlassPanel: Story = {
+  render: () => (
+    <Dialog.Trigger>
+      <Button emphasis='soft'>Glass dialog</Button>
+      <Dialog.Overlay
+        isDismissable
+        shade='glass'
+      >
+        <Dialog.Panel
+          dividers
+          glass
+        >
+          {({ close }) => (
+            <>
+              <Dialog.Header>
+                <Dialog.Title>Invite a teammate</Dialog.Title>
+                <Dialog.Description>They get read access to every environment until you say otherwise.</Dialog.Description>
+              </Dialog.Header>
+              <TextField.Root defaultValue='ada@example.com'>
+                <TextField.Label>Email</TextField.Label>
+                <TextField.Control />
+              </TextField.Root>
+              <Dialog.Footer>
+                <Button
+                  emphasis='ghost'
+                  onPress={close}
+                >
+                  Cancel
+                </Button>
+                <Button onPress={close}>Send invite</Button>
               </Dialog.Footer>
             </>
           )}

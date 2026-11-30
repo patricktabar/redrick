@@ -18,10 +18,16 @@ import './dialog.css';
 
 const Trigger = RACDialogTrigger;
 
-const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps>(function DialogOverlay({ className, ...props }, ref) {
+export type DialogScrim = 'flat' | 'blend' | 'glass';
+
+const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { shade?: DialogScrim }>(function DialogOverlay(
+  { className, shade = 'flat', ...props },
+  ref,
+) {
   return (
     <RACModal
       ref={ref}
+      data-shade={shade}
       className={(renderProps) =>
         cx('rdk-dialog__overlay', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -30,11 +36,29 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps>(function DialogOve
   );
 });
 
-const Panel = forwardRef<HTMLDivElement, DialogProps>(function DialogPanel({ className, ...props }, ref) {
+const Panel = forwardRef<HTMLDivElement, DialogProps & { dividers?: boolean; glass?: boolean }>(
+  function DialogPanel({ className, dividers = false, glass = false, ...props }, ref) {
+    return (
+      <RACDialog
+        ref={ref}
+        data-dividers={dividers ? 'true' : undefined}
+        data-glass={glass ? 'true' : undefined}
+        className={cx('rdk-dialog__panel', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+/** Title and description together, so a divider can sit under both rather than under one of them. */
+const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function DialogHeader(
+  { className, ...props },
+  ref,
+) {
   return (
-    <RACDialog
+    <div
       ref={ref}
-      className={cx('rdk-dialog__panel', className)}
+      className={cx('rdk-dialog__header', className)}
       {...props}
     />
   );
@@ -89,5 +113,6 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   );
 });
 
-export const Dialog = { Trigger, Overlay, Panel, Title, Description, Close, Footer };
+export const Dialog = { Trigger, Overlay, Panel, Header, Title, Description, Close, Footer };
 export type { DialogTriggerProps };
+export type { DialogScrim };

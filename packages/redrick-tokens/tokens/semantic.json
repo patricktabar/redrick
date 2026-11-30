@@ -113,6 +113,26 @@
       "$type": "color",
       "$value": "color-mix(in oklab, {color.neutral.12} 40%, transparent)",
       "$description": "Modal scrim. Derived translucency from the neutral ramp so every theme inherits it."
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.1} 72%, transparent)",
+      "$description": "Frosted panel fill. The alpha is what makes blur visible without washing the ink out."
+    },
+    "glass-border": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.7} 45%, transparent)",
+      "$description": "Edge of a glass surface: a tint of step 7, never a solid border."
+    },
+    "scrim-top": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.12} 58%, transparent)",
+      "$description": "First stop of a vertical scrim blend: heaviest at the edge the eye enters from."
+    },
+    "scrim-bottom": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, {color.neutral.12} 22%, transparent)",
+      "$description": "Second stop of the blend. The pair lets a scrim carry direction instead of a flat tint."
     }
   },
   "tone": {
