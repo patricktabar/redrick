@@ -1,0 +1,80 @@
+# Data tables
+
+A table where the model is TanStack and the semantics are React Aria. Read this before building a
+screen with `DataTable`: it is a composition, not a component, and the rules below are what stop a
+grid from becoming a spreadsheet.
+
+## Why two libraries
+
+| Layer | Owner | Answers |
+| --- | --- | --- |
+| model | TanStack Table | which columns are visible, what order, which sort, which rows |
+| semantics | React Aria `Table` | grid roles, `aria-sort`, arrow-key navigation, selection interaction |
+| surface | Redrick | hairlines, header ink, row height, pills, avatars, sticky edges |
+
+Neither library may own both model and interaction: two sources of truth is how a sort indicator ends
+up disagreeing with the data, or a resize fights the column model.
+
+## The five rules
+
+1. **One hairline per row, no vertical rules.** A grid of boxes competes with the data. A row divider
+   is enough to track across; the eye follows the row, not the cell.
+2. **The header is a label, not a heading.** Muted ink, `label-sm` size, medium weight, no uppercase.
+   A header that shouts competes with the content it describes.
+3. **Numbers right, text left, identifiers mono.** Tabular figures in every numeric column, so digits
+   line up; a branch name or an ID in mono so its shape is distinguishable at a glance.
+4. **Tone belongs to the value, not the column.** A status column maps its own tones
+   (`meta.tone` may be a function of the value). A column painted one colour lies about half its rows.
+5. **Chrome appears on interaction.** No borders on cells, no zebra stripes, no background until hover
+   or selection. Density comes from row height, not from adding visual structure.
+
+## Column types
+
+| Type | Renderer | Notes |
+| --- | --- | --- |
+| title | `titleCell` | the row's identity; single line, ellipsised |
+| status / select | `statusCell` | tinted pill, `on-subtle` ink, quiet border |
+| number | `numberCell` | right-aligned, tabular, optional `meta.format` |
+| date | `dateCell` | `<time dateTime>`; `meta.dateStyle` may be `relative` |
+| person | `personCell` | initials avatar plus name; `meta` for a role |
+| code | `codeCell` | mono, never wrapped |
+
+## Usage
+
+```tsx
+import { DataTable, statusCell, personCell, titleCell, numberCell } from '@patricktabar/redrick-data-table';
+import '@patricktabar/redrick-data-table/styles.css';
+
+const columns = [
+  { accessorKey: 'name', header: 'Deployment', cell: titleCell },
+  { accessorKey: 'status', header: 'Status', cell: statusCell, meta: { tone: (v) => toneFor(v) } },
+  { accessorKey: 'owner', header: 'Owner', cell: personCell },
+  { accessorKey: 'commits', header: 'Commits', cell: numberCell },
+];
+
+<DataTable
+  label='Deployments'
+  data={rows}
+  columns={columns}
+  rowHeaderColumn='name'
+  selectionMode='multiple'
+  getRowId={(row) => row.id}
+/>;
+```
+
+## Rules an agent must not break
+
+- **`label` is required.** A table without an accessible name is unusable with a screen reader.
+- **`getRowId` is required when the list can reorder.** Index ids silently move selection to the wrong
+  row after a sort.
+- **`rowHeaderColumn` marks the identity column**, so a screen reader announces each row by its title
+  instead of by its first cell.
+- **Never encode state in colour alone.** Status pills carry text; selection carries a checkbox.
+- **Never put an interactive control inside a row cell** other than the selection checkbox. It breaks
+  grid keyboard navigation.
+
+## What phase one does not do
+
+Inline editing, row drag, column drag, grouping and footer aggregates are deliberately absent. Each
+one is a state machine, not a style: shipping them as decoration produces a grid that looks editable
+and is not.
