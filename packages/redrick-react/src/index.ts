@@ -1,5 +1,17 @@
 export { cx } from './lib/cx.ts';
 export { Slot } from './lib/slot.tsx';
+export {
+  IconCalendar,
+  IconCheck,
+  IconChevronDown,
+  IconChevronLeft,
+  IconChevronRight,
+  IconMore,
+  IconSearch,
+  IconX,
+  type IconSize,
+  type RdkIconProps,
+} from './lib/icons.tsx';
 export { Button, type ButtonProps, type Emphasis, type Tone, type Size } from './components/button/index.ts';
 export {
   Avatar,

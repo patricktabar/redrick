@@ -1,5 +1,5 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { IconCopy, IconMore, IconSearch, IconX } from '@patricktabar/redrick-react/icons';
+import { IconCopy, IconMore, IconSearch, IconX } from '@patricktabar/redrick-react';
 import { Menu } from '@patricktabar/redrick-react/menu';
 import type { Meta, StoryObj } from '@storybook/react';
 
