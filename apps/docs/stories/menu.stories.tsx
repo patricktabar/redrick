@@ -29,21 +29,6 @@ export const Playground: Story = {
             >
               Duplicate
             </Menu.Item>
-            <Menu.Submenu>
-              <Menu.Item
-                id='share'
-                icon={<IconMore />}
-              >
-                Share
-              </Menu.Item>
-              <Menu.Popover>
-                <Menu.Root>
-                  <Menu.Item id='email'>Email</Menu.Item>
-                  <Menu.Item id='sms'>SMS</Menu.Item>
-                  <Menu.Item id='link'>Copy link</Menu.Item>
-                </Menu.Root>
-              </Menu.Popover>
-            </Menu.Submenu>
           </Menu.Section>
           <Menu.Separator />
           <Menu.Section aria-label='Destructive'>
@@ -187,6 +172,39 @@ export const Sections: Story = {
               Archive
             </Menu.Item>
           </Menu.Section>
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.Trigger>
+  ),
+};
+
+/** A submenu keeps the same geometry: icons left, chevron right, same row height. */
+export const Submenu: Story = {
+  render: () => (
+    <Menu.Trigger>
+      <Button emphasis='outline'>Share</Button>
+      <Menu.Popover>
+        <Menu.Root>
+          <Menu.Item
+            id='copy-link'
+            icon={<IconCopy />}
+          >
+            Copy link
+          </Menu.Item>
+          <Menu.Submenu>
+            <Menu.Item
+              id='share-to'
+              icon={<IconMore />}
+            >
+              Share to…
+            </Menu.Item>
+            <Menu.Popover>
+              <Menu.Root>
+                <Menu.Item id='email'>Email</Menu.Item>
+                <Menu.Item id='sms'>SMS</Menu.Item>
+              </Menu.Root>
+            </Menu.Popover>
+          </Menu.Submenu>
         </Menu.Root>
       </Menu.Popover>
     </Menu.Trigger>
