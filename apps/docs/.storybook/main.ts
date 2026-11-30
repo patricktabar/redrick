@@ -10,6 +10,8 @@ const config: StorybookConfig = {
     },
     '@storybook/addon-a11y',
   ],
+  // review.html lives here: it renders a family in light and dark for approval.
+  staticDirs: ['../public'],
   framework: { name: 'storybook-react-rsbuild', options: {} },
 };
 
