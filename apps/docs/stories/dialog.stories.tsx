@@ -68,8 +68,7 @@ export const Destructive: Story = {
           )}
         </Dialog.Panel>
       </Dialog.Overlay>
-      </Dialog.Trigger>
-    </div>
+    </Dialog.Trigger>
   ),
 };
 
