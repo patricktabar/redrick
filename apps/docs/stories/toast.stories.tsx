@@ -43,3 +43,31 @@ export const WithTimeout: Story = {
     );
   },
 };
+
+/** More toasts than the stack keeps visible: the oldest fold behind a counter and unfold on hover. */
+export const Stacked: Story = {
+  render: () => {
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 8 });
+    const push = (index: number) => {
+      q.add({
+        title: ['Upload complete', 'Saved', 'Invoice sent', 'Deploy queued', 'Sync failed'][index % 5]!,
+        description: index % 2 === 0 ? 'Handled by the queue' : undefined,
+        tone: (['success', 'neutral', 'accent', 'success', 'danger'] as const)[index % 5]!,
+      });
+    };
+    return (
+      <>
+        <button
+          type='button'
+          onClick={() => push(Date.now() % 5)}
+        >
+          Send a toast
+        </button>
+        <Toast
+          queue={q}
+          maxVisible={2}
+        />
+      </>
+    );
+  },
+};
