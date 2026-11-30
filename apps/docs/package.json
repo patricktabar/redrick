@@ -23,12 +23,13 @@
     "@rsbuild/plugin-react": "2.1.1",
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-docs": "10.6.9",
+    "@storybook/react": "10.6.9",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.2.2",
     "remark-gfm": "^4.0.1",
     "storybook": "10.6.9",
     "storybook-react-rsbuild": "3.6.4",
-    "typescript": "6.0.3",
-    "@types/node": "26.6.10",
-    "@types/react": "19.3.2",
-    "@types/react-dom": "19.2.2"
+    "typescript": "6.0.3"
   }
 }
