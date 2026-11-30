@@ -14,7 +14,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
-import { IconX } from '../../lib/icons.tsx';
+import { CloseButton } from '../close-button/close-button.tsx';
 import './dialog.css';
 
 const Trigger = RACDialogTrigger;
@@ -55,13 +55,11 @@ const Panel = forwardRef<
           {typeof children === 'function' ? children(renderProps) : children}
           {closeButton ? (
             // Last in the DOM so the first tab stop stays on the dialog's content, first in the eye.
-            <RACButton
+            <CloseButton
               slot='close'
               className='rdk-dialog__close'
-              aria-label='Close'
-            >
-              <IconX />
-            </RACButton>
+              size='sm'
+            />
           ) : null}
         </>
       )}

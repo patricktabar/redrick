@@ -127,26 +127,6 @@
     position: absolute;
     inset-block-start: var(--rdk-space-300);
     inset-inline-end: var(--rdk-space-300);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: var(--rdk-space-control-height-sm);
-    block-size: var(--rdk-space-control-height-sm);
-    padding: 0;
-    border: 0;
-    border-radius: var(--rdk-radius-sm);
-    background: transparent;
-    color: var(--rdk-color-fg-muted);
-    cursor: pointer;
-  }
-
-  .rdk-dialog__close[data-hovered] {
-    background: var(--rdk-color-bg-hover);
-    color: var(--rdk-color-fg-default);
-  }
-
-  .rdk-dialog__close[data-focus-visible] {
-    outline: 2px solid var(--rdk-color-focus-ring);
   }
 
   @keyframes rdk-fade-in {
