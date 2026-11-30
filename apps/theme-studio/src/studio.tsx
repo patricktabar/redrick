@@ -8,9 +8,9 @@ import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, type StudioState } from './theme.ts';
 import './studio.css';
 
-type Tab = 'preview' | 'tokens' | 'css';
+type Tab = 'preview' | 'type' | 'tokens' | 'css';
 
-const TABS: Tab[] = ['preview', 'tokens', 'css'];
+const TABS: Tab[] = ['preview', 'type', 'tokens', 'css'];
 
 function Control({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
@@ -66,6 +66,55 @@ function Range({
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </label>
+  );
+}
+
+/**
+ * The type view exists because the component preview is sans almost everywhere: changing the serif
+ * family there changed nothing on screen. This renders the theme's own display/headline/body roles
+ * next to every serif candidate, on the same line, so a choice can be made without exporting.
+ */
+function TypeSpecimen({ state, onPick }: { state: StudioState; onPick: (serif: string) => void }) {
+  return (
+    <div className='studio__type'>
+      <section className='studio__type-block'>
+        <p className='studio__type-kicker'>Bound to the theme</p>
+        <p className='studio__type-display'>Deployment health, at a glance</p>
+        <p className='studio__type-headline'>Rollbacks are one click</p>
+        <p className='studio__type-body'>
+          Every environment reports here, and the audit trail keeps who did what. Deploys run in 41
+          seconds on average across the fleet.
+        </p>
+        <p className='studio__type-mono'>apl-8f3c2 · feat/checkout-v2 · 202 accepted</p>
+        <p className='studio__type-caption'>
+          display and headline → <b>{state.serif}</b> · body and controls → <b>{state.sans}</b> ·
+          identifiers → <b>{state.mono}</b>
+        </p>
+      </section>
+      <section className='studio__type-block'>
+        <p className='studio__type-kicker'>Serif candidates, same line</p>
+        <ul className='studio__type-list'>
+          {FONT_CHOICES.serif.map((family) => (
+            <li key={family}>
+              <button
+                type='button'
+                className='studio__type-candidate'
+                data-selected={family === state.serif}
+                onClick={() => onPick(family)}
+              >
+                <span className='studio__type-name'>{family}</span>
+                <span
+                  className='studio__type-line'
+                  style={{ fontFamily: `"${family}", Georgia, serif` }}
+                >
+                  Deployment health
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
 
@@ -384,7 +433,7 @@ export function ThemeStudio() {
               className='studio__tab'
               onClick={() => setTab(name)}
             >
-              {name === 'css' ? 'CSS output' : name === 'tokens' ? 'Tokens' : 'Preview'}
+              {name === 'css' ? 'CSS output' : name === 'tokens' ? 'Tokens' : name === 'type' ? 'Type' : 'Preview'}
             </button>
           ))}
         </div>
@@ -395,6 +444,7 @@ export function ThemeStudio() {
           data-rdk-scheme={state.scheme}
         >
           {tab === 'preview' ? <Preview /> : null}
+          {tab === 'type' ? <TypeSpecimen state={state} onPick={(serif) => set('serif')(serif)} /> : null}
           {tab === 'tokens' ? <Tokens tokens={theme.tokens} /> : null}
           {tab === 'css' ? <pre className='studio__code'>{theme.css}</pre> : null}
         </div>
