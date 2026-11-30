@@ -24,7 +24,7 @@
     padding: var(--rdk-space-200) var(--rdk-table-cell-padding);
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-label-sm);
-    font-weight: var(--rdk-font-weight-label-sm);
+    font-weight: var(--rdk-font-weight-medium);
     text-align: start;
     white-space: nowrap;
     outline: none;

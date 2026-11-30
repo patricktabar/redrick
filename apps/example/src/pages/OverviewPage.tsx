@@ -133,7 +133,7 @@ export function OverviewPage() {
             </Text>
             <Text
               as='p'
-              size='body-lg'
+              size='body-md'
             >
               Apollo is the deployment console for Redrick itself. It follows every branch from the first preview build
               to production, and it is where the design system argues with itself.
