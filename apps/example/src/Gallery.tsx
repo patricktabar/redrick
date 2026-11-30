@@ -5,6 +5,7 @@ import { AreaChart, BarChart, LineChart, ScatterChart } from '@patricktabar/redr
 import { Banner } from '@patricktabar/redrick-react/banner';
 import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
 import { Button } from '@patricktabar/redrick-react/button';
+import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Checkbox, CheckboxGroup } from '@patricktabar/redrick-react/checkbox';
 import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import { DateField } from '@patricktabar/redrick-react/date-field';
@@ -123,6 +124,22 @@ export function Gallery({ queue }: { queue: ToastQueue }) {
             >
               <TextField.Control placeholder={`${size} control`} />
             </TextField.Root>
+          ))}
+          {(['sm', 'md', 'lg'] as const).map((size) => (
+            <Checkbox
+              key={`check-${size}`}
+              size={size}
+            >
+              {`${size} checkbox`}
+            </Checkbox>
+          ))}
+          {(['sm', 'md', 'lg'] as const).map((size) => (
+            <Switch
+              key={`switch-${size}`}
+              size={size}
+            >
+              {`${size} switch`}
+            </Switch>
           ))}
         </Card>
         <Card title='Sign up'>
