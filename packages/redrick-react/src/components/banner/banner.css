@@ -34,7 +34,9 @@
     min-inline-size: 0;
   }
 
+  /* The label carries the tone; body copy stays neutral so a long sentence is still comfortable. */
   .rdk-banner__title {
+    color: var(--rdk-t-on-subtle);
     margin: 0 0 var(--rdk-space-50);
     font-weight: var(--rdk-font-weight-label-lg);
   }
