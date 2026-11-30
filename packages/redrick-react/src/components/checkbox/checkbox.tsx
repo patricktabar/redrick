@@ -12,7 +12,7 @@ import './checkbox.css';
 
 export interface CheckboxProps extends Omit<RACCheckboxProps, 'children'> {
   children?: ReactNode | ((renderProps: CheckboxRenderProps) => ReactNode);
-  size?: 'sm' | 'md';
+  size?: ControlSize;
 }
 
 const Box = () => (
@@ -22,7 +22,7 @@ const Box = () => (
   />
 );
 
-export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps & { size?: ControlSize }>(function Checkbox(
+export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox(
   { className, children, size = 'md', ...props },
   ref,
 ) {

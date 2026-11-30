@@ -6,10 +6,10 @@ import './switch.css';
 
 export interface SwitchProps extends Omit<RACSwitchProps, 'children'> {
   children?: ReactNode;
-  size?: 'sm' | 'md';
+  size?: ControlSize;
 }
 
-export const Switch = forwardRef<HTMLLabelElement, SwitchProps & { size?: ControlSize }>(function Switch(
+export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
   { className, children, size = 'md', ...props },
   ref,
 ) {

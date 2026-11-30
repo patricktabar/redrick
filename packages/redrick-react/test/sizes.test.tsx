@@ -69,7 +69,12 @@ describe('control sizes', () => {
       ),
     ],
     ['checkbox', () => <Checkbox size='lg'>Notify</Checkbox>],
-    ['radio', () => <Radio size='sm'>Daily</Radio>],
+    ['radio', () => <Radio
+          size='sm'
+          value='daily'
+        >
+          Daily
+        </Radio>],
     ['switch', () => <Switch size='lg'>Two-factor</Switch>],
     [
       'combo-box',

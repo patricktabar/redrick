@@ -12,10 +12,10 @@ import './radio.css';
 
 export interface RadioProps extends Omit<RACRadioProps, 'children'> {
   children?: ReactNode | ((renderProps: RadioRenderProps) => ReactNode);
-  size?: 'sm' | 'md';
+  size?: ControlSize;
 }
 
-export const Radio = forwardRef<HTMLLabelElement, RadioProps & { size?: ControlSize }>(function Radio(
+export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
   { className, children, size = 'md', ...props },
   ref,
 ) {
