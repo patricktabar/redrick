@@ -30,6 +30,8 @@ export interface DataTableProps<T> {
   /** Column whose cells act as row headers, so a screen reader announces the row by that cell. */
   rowHeaderColumn?: string;
   selectionMode?: DataTableSelectionMode;
+  /** Uncontrolled initial selection. Use `selectedKeys` when the app owns the state. */
+  defaultSelectedKeys?: 'all' | Iterable<Key>;
   selectedKeys?: 'all' | Iterable<Key>;
   onSelectionChange?: (keys: 'all' | Set<Key>) => void;
   /** Controlled sort. Leave undefined and the table sorts itself. */
@@ -59,6 +61,7 @@ export function DataTable<T>({
   getRowId,
   rowHeaderColumn,
   selectionMode = 'none',
+  defaultSelectedKeys,
   selectedKeys,
   onSelectionChange,
   sorting,
@@ -110,6 +113,7 @@ export function DataTable<T>({
       <Table.Root
         aria-label={label}
         selectionMode={selectionMode}
+        defaultSelectedKeys={defaultSelectedKeys}
         selectedKeys={selectedKeys}
         onSelectionChange={onSelectionChange}
         sortDescriptor={sortDescriptor}

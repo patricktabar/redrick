@@ -1,3 +1,4 @@
+import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Table } from '@patricktabar/redrick-react/table';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -15,6 +16,9 @@ export const Playground: Story = {
   render: () => (
     <Table.Root aria-label='Projects'>
       <Table.Header>
+        <Table.Column>
+          <Checkbox slot='selection' />
+        </Table.Column>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column>Owner</Table.Column>
         <Table.Column>Status</Table.Column>
@@ -25,6 +29,9 @@ export const Playground: Story = {
             key={p.id}
             id={p.id}
           >
+            <Table.Cell>
+              <Checkbox slot='selection' />
+            </Table.Cell>
             <Table.Cell>{p.name}</Table.Cell>
             <Table.Cell>{p.owner}</Table.Cell>
             <Table.Cell>{p.status}</Table.Cell>
@@ -42,6 +49,9 @@ export const Selectable: Story = {
       selectionMode='multiple'
     >
       <Table.Header>
+        <Table.Column>
+          <Checkbox slot='selection' />
+        </Table.Column>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column>Status</Table.Column>
       </Table.Header>
@@ -51,6 +61,9 @@ export const Selectable: Story = {
             key={p.id}
             id={p.id}
           >
+            <Table.Cell>
+              <Checkbox slot='selection' />
+            </Table.Cell>
             <Table.Cell>{p.name}</Table.Cell>
             <Table.Cell>{p.status}</Table.Cell>
           </Table.Row>
@@ -64,6 +77,9 @@ export const Empty: Story = {
   render: () => (
     <Table.Root aria-label='Projects'>
       <Table.Header>
+        <Table.Column>
+          <Checkbox slot='selection' />
+        </Table.Column>
         <Table.Column isRowHeader>Name</Table.Column>
       </Table.Header>
       <Table.Body renderEmptyState={() => <p style={{ padding: 16 }}>No projects yet.</p>}>{[]}</Table.Body>

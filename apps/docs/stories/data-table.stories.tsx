@@ -1,4 +1,14 @@
-import { DataTable, codeCell, dateCell, numberCell, personCell, statusCell, titleCell } from '@patricktabar/redrick-data-table';
+import { Button } from '@patricktabar/redrick-react/button';
+import {
+  DataTable,
+  codeCell,
+  dateCell,
+  numberCell,
+  personCell,
+  statusCell,
+  titleCell,
+  type CellTone,
+} from '@patricktabar/redrick-data-table';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -11,21 +21,36 @@ interface Deployment {
   deployed: string;
   duration: number;
   commits: number;
+  region: string;
+  note?: string;
 }
 
-const rows: Deployment[] = [
-  { id: 'd1', name: 'Apollo · production', status: 'Ready', branch: 'main', owner: { name: 'Ada Lovelace' }, deployed: '2026-11-29T09:12:00Z', duration: 41000, commits: 12 },
-  { id: 'd2', name: 'Apollo · preview', status: 'Building', branch: 'feat/radius', owner: { name: 'Grace Hopper' }, deployed: '2026-11-30T07:40:00Z', duration: 18000, commits: 4 },
-  { id: 'd3', name: 'Comet · production', status: 'Failed', branch: 'hotfix/checkout', owner: { name: 'Emily Adams' }, deployed: '2026-11-28T16:05:00Z', duration: 92000, commits: 2 },
-  { id: 'd4', name: 'Comet · staging', status: 'Ready', branch: 'main', owner: { name: 'Danilo Ferreira' }, deployed: '2026-11-27T11:30:00Z', duration: 37000, commits: 9 },
-  { id: 'd5', name: 'Docs · preview', status: 'Queued', branch: 'docs/stories', owner: { name: 'Ada Lovelace' }, deployed: '2026-11-30T08:02:00Z', duration: 0, commits: 1 },
-];
+const statuses: Deployment['status'][] = ['Ready', 'Building', 'Failed', 'Queued'];
 
-const toneFor = (status: Deployment['status']) =>
+const toneFor = (status: Deployment['status']): CellTone =>
   status === 'Ready' ? 'success' : status === 'Failed' ? 'danger' : status === 'Building' ? 'accent' : 'neutral';
 
+const deployment = (index: number): Deployment => ({
+  id: `d${index}`,
+  name: `${['Apollo', 'Comet', 'Docs', 'Atlas'][index % 4]} · ${['production', 'preview', 'staging'][index % 3]}`,
+  status: statuses[index % 4]!,
+  branch: ['main', 'feat/radius', 'fix/checkout', 'docs/stories'][index % 4]!,
+  owner: {
+    name: ['Ada Lovelace', 'Grace Hopper', 'Emily Adams', 'Danilo Ferreira'][index % 4]!,
+    meta: index % 4 === 0 ? 'owner' : undefined,
+  },
+  deployed: new Date(Date.now() - index * 3_600_000).toISOString(),
+  duration: 12_000 + index * 3_000,
+  commits: 1 + (index % 12),
+  region: ['fra1', 'iad1', 'sfo1'][index % 3]!,
+  note: index % 5 === 0 ? 'Waiting on the design review before promoting this build to production.' : undefined,
+});
+
+const rows: Deployment[] = Array.from({ length: 8 }, (_, index) => deployment(index));
+const manyRows: Deployment[] = Array.from({ length: 60 }, (_, index) => deployment(index));
+
 const columns: ColumnDef<Deployment, never>[] = [
-  { accessorKey: 'name', header: 'Deployment', cell: titleCell, size: 260 },
+  { accessorKey: 'name', header: 'Deployment', cell: titleCell, size: 240 },
   {
     accessorKey: 'status',
     header: 'Status',
@@ -33,50 +58,155 @@ const columns: ColumnDef<Deployment, never>[] = [
     meta: { tone: (value: unknown) => toneFor(value as Deployment['status']) },
     size: 120,
   },
-  { accessorKey: 'branch', header: 'Branch', cell: codeCell, size: 180 },
+  { accessorKey: 'branch', header: 'Branch', cell: codeCell, size: 160 },
   { accessorKey: 'owner', header: 'Owner', cell: personCell, size: 200 },
   { accessorKey: 'commits', header: 'Commits', cell: numberCell, size: 100 },
   {
     accessorKey: 'duration',
     header: 'Duration',
     cell: numberCell,
-    meta: { format: (value: number) => (value ? `${Math.round(value / 1000)}s` : '—') },
+    meta: { format: (value: number) => `${Math.round(value / 1000)}s` },
     size: 110,
   },
   { accessorKey: 'deployed', header: 'Deployed', cell: dateCell, meta: { dateStyle: 'relative' }, size: 140 },
 ];
 
+const base = { label: 'Deployments', data: rows, columns, rowHeaderColumn: 'name' } as const;
+
 const meta = { title: 'Components/DataTable' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Read-only grid: sticky header, pinned first column, sortable, selectable. */
+/** The default shape: sticky header, pinned first column, sortable, selectable. */
 export const Playground: Story = {
   render: () => (
     <DataTable
-      label='Deployments'
-      data={rows}
-      columns={columns}
-      rowHeaderColumn='name'
+      {...base}
       selectionMode='multiple'
       getRowId={(row: Deployment) => row.id}
     />
   ),
 };
 
-/** Tone can be a function of the value: one status column, four tones, no per-row branching in the story. */
-export const StatusTones: Story = {
+/** Selection is a checkbox column with a tri-state header; the bulk bar is the app's composition. */
+export const SelectionWithBulkActions: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-150) var(--rdk-space-200)',
+          borderRadius: 'var(--rdk-radius-sm)',
+          background: 'var(--rdk-tone-accent-subtle)',
+          color: 'var(--rdk-tone-accent-on-subtle)',
+          fontSize: 'var(--rdk-font-size-body-sm)',
+        }}
+      >
+        <strong>2 selected</strong>
+        <span>Promote, archive or delete without opening a row.</span>
+        <span style={{ marginInlineStart: 'auto', display: 'flex', gap: 'var(--rdk-space-100)' }}>
+          <Button size='sm'>Promote</Button>
+          <Button
+            size='sm'
+            emphasis='outline'
+          >
+            Archive
+          </Button>
+        </span>
+      </div>
+      <DataTable
+        {...base}
+        selectionMode='multiple'
+        defaultSelectedKeys={['d0', 'd1']}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** A sorted table announces its order through `aria-sort`; the caret is a consequence of that state. */
+export const Sorted: Story = {
   render: () => (
     <DataTable
-      label='Deployments with tone by value'
-      data={rows}
-      columns={columns.map((column) =>
-        (column as { id?: string }).id === 'status' ||
-        (column as { accessorKey?: string }).accessorKey === 'status'
-          ? { ...column, meta: { tone: (value: unknown) => toneFor(value as Deployment['status']) } }
-          : column,
-      )}
-      rowHeaderColumn='name'
+      {...base}
+      sorting={[{ id: 'duration', desc: true }]}
+      getRowId={(row: Deployment) => row.id}
+    />
+  ),
+};
+
+/** Rows follow the density scale, so a compact screen does not need a second table component. */
+export const Compact: Story = {
+  render: () => (
+    <div data-rdk-density='compact'>
+      <DataTable
+        {...base}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** More columns than fit: the first stays pinned while the rest scrolls sideways. */
+export const WideWithPinnedColumn: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: '46rem' }}>
+      <DataTable
+        {...base}
+        columns={[
+          ...columns,
+          { accessorKey: 'region', header: 'Region', cell: codeCell, size: 110 },
+          {
+            accessorKey: 'note',
+            header: 'Note',
+            cell: (context) => (
+              <span style={{ color: 'var(--rdk-color-fg-muted)' }}>{String(context.getValue() ?? '—')}</span>
+            ),
+            size: 260,
+          },
+        ]}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** Long values truncate in one line; the full value stays in the DOM for assistive tech. */
+export const LongValues: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: '34rem' }}>
+      <DataTable
+        {...base}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** Sixty rows: the header stays put while the body scrolls, which is why it is sticky. */
+export const ManyRows: Story = {
+  render: () => (
+    <div style={{ maxBlockSize: '20rem' }}>
+      <DataTable
+        label='Deployments, sixty rows'
+        data={manyRows}
+        columns={columns}
+        rowHeaderColumn='name'
+        selectionMode='multiple'
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** Column visibility is data, not a rebuild: hide by id and the model omits them everywhere. */
+export const HiddenColumns: Story = {
+  render: () => (
+    <DataTable
+      {...base}
+      hiddenColumns={['commits', 'deployed']}
       getRowId={(row: Deployment) => row.id}
     />
   ),
