@@ -64,7 +64,7 @@ export const Playground: Story = {
   ),
 };
 
-/** Tone is per column, not per row: a status column that changes tone per value maps its own tones. */
+/** Tone can be a function of the value: one status column, four tones, no per-row branching in the story. */
 export const StatusTones: Story = {
   render: () => (
     <DataTable
@@ -72,10 +72,7 @@ export const StatusTones: Story = {
       data={rows}
       columns={columns.map((column) =>
         column.accessorKey === 'status'
-          ? {
-              ...column,
-              cell: (context: Parameters<typeof statusCell>[0]) => statusCell({ ...context, column: { ...context.column, columnDef: { ...context.column.columnDef, meta: { tone: toneFor(context.getValue() as Deployment['status']) } } } } as never),
-            }
+          ? { ...column, meta: { tone: (value: unknown) => toneFor(value as Deployment['status']) } }
           : column,
       )}
       rowHeaderColumn='name'

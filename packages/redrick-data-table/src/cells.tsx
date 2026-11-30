@@ -12,7 +12,10 @@ export type CellTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 export function statusCell<T>(context: CellContext<T, unknown>) {
   const value = context.getValue();
   if (value == null || value === '') return <span className='rdk-data-table__empty'>—</span>;
-  const tone = (context.column.columnDef.meta as { tone?: CellTone } | undefined)?.tone ?? 'neutral';
+  const meta = context.column.columnDef.meta as
+    | { tone?: CellTone | ((value: unknown) => CellTone) }
+    | undefined;
+  const tone = (typeof meta?.tone === 'function' ? meta.tone(value) : meta?.tone) ?? 'neutral';
   return (
     <span
       className='rdk-data-table__pill'
