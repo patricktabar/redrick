@@ -5,7 +5,7 @@ import {
   UNSTABLE_ToastQueue as RACToastQueue,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
@@ -41,7 +41,9 @@ export function Toast({
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
   const [expanded, setExpanded] = useState(false);
-  const visible = queue.visibleToasts;
+  // The queue is an event emitter, not React state: subscribe so the counter follows it.
+  const [visible, setVisible] = useState(() => [...queue.visibleToasts]);
+  useEffect(() => queue.subscribe(() => setVisible([...queue.visibleToasts])), [queue]);
   const folded = visible.length > maxVisible;
   const hiddenCount = folded ? visible.length - maxVisible : 0;
   const isOpen = expanded || !folded;
