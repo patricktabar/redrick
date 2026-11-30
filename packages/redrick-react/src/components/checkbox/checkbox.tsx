@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import './checkbox.css';
 
 export interface CheckboxProps extends Omit<RACCheckboxProps, 'children'> {
@@ -21,7 +22,7 @@ const Box = () => (
   />
 );
 
-export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox(
+export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps & { size?: ControlSize }>(function Checkbox(
   { className, children, size = 'md', ...props },
   ref,
 ) {

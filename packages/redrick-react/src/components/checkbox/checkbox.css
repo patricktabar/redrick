@@ -73,6 +73,10 @@
     --rdk-checkbox-size: calc(14px * var(--rdk-scale-space));
   }
 
+  .rdk-checkbox[data-size='lg'] {
+    --rdk-checkbox-size: calc(20px * var(--rdk-scale-space));
+  }
+
   .rdk-checkbox-group {
     display: grid;
     gap: var(--rdk-space-200);

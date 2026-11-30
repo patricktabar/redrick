@@ -47,6 +47,10 @@
     --rdk-radio-size: calc(14px * var(--rdk-scale-space));
   }
 
+  .rdk-radio[data-size='lg'] {
+    --rdk-radio-size: calc(20px * var(--rdk-scale-space));
+  }
+
   .rdk-radio-group {
     display: grid;
     gap: var(--rdk-space-200);

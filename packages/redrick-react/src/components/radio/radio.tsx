@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import './radio.css';
 
 export interface RadioProps extends Omit<RACRadioProps, 'children'> {
@@ -14,7 +15,7 @@ export interface RadioProps extends Omit<RACRadioProps, 'children'> {
   size?: 'sm' | 'md';
 }
 
-export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
+export const Radio = forwardRef<HTMLLabelElement, RadioProps & { size?: ControlSize }>(function Radio(
   { className, children, size = 'md', ...props },
   ref,
 ) {

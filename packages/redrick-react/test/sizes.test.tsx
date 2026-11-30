@@ -1,6 +1,9 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { Checkbox } from '../src/components/checkbox/index.ts';
 import { ComboBox } from '../src/components/combo-box/index.ts';
+import { Radio } from '../src/components/radio/index.ts';
+import { Switch } from '../src/components/switch/index.ts';
 import { NumberField } from '../src/components/number-field/index.ts';
 import { SearchField } from '../src/components/search-field/index.ts';
 import { Select } from '../src/components/select/index.ts';
@@ -65,6 +68,9 @@ describe('control sizes', () => {
         </Select.Root>
       ),
     ],
+    ['checkbox', () => <Checkbox size='lg'>Notify</Checkbox>],
+    ['radio', () => <Radio size='sm'>Daily</Radio>],
+    ['switch', () => <Switch size='lg'>Two-factor</Switch>],
     [
       'combo-box',
       () => (

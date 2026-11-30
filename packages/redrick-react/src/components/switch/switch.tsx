@@ -1,6 +1,7 @@
 import { Switch as RACSwitch, type SwitchProps as RACSwitchProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import type { ControlSize } from '../../lib/types.ts';
 import './switch.css';
 
 export interface SwitchProps extends Omit<RACSwitchProps, 'children'> {
@@ -8,7 +9,7 @@ export interface SwitchProps extends Omit<RACSwitchProps, 'children'> {
   size?: 'sm' | 'md';
 }
 
-export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
+export const Switch = forwardRef<HTMLLabelElement, SwitchProps & { size?: ControlSize }>(function Switch(
   { className, children, size = 'md', ...props },
   ref,
 ) {

@@ -64,6 +64,12 @@
     --rdk-switch-thumb: calc(12px * var(--rdk-scale-space));
   }
 
+  .rdk-switch[data-size='lg'] {
+    --rdk-switch-track-w: calc(44px * var(--rdk-scale-space));
+    --rdk-switch-track-h: calc(24px * var(--rdk-scale-space));
+    --rdk-switch-thumb: calc(20px * var(--rdk-scale-space));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .rdk-switch__track,
     .rdk-switch__thumb {
