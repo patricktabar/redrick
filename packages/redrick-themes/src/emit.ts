@@ -139,6 +139,7 @@ function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Rec
     `  --rdk-scale-radius: ${facets.radiusScale};`,
     `  --rdk-scale-font: ${facets.fontScale};`,
     `  --rdk-font-family-sans: ${facets.typography.sans};`,
+    `  --rdk-font-family-serif: ${facets.typography.serif};`,
     `  --rdk-font-family-mono: ${facets.typography.mono};`,
     `  color-scheme: ${facets.scheme};`,
     `}`,

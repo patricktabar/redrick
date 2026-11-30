@@ -23,10 +23,13 @@ export const facetsSchema = z.object({
   scale: z.number().min(0.75).max(1.5).default(1),
   radiusScale: z.number().min(0).max(2).default(1),
   fontScale: z.number().min(0.8).max(1.4).default(1),
-  typography: z.object({ sans: z.string().min(1), mono: z.string().min(1) }).default({
-    sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-  }),
+  typography: z
+    .object({ sans: z.string().min(1), serif: z.string().min(1), mono: z.string().min(1) })
+    .default({
+      sans: '"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      serif: '"Source Serif 4", Georgia, "Times New Roman", serif',
+      mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    }),
 });
 
 export type ThemeFacets = z.infer<typeof facetsSchema>;

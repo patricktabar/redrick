@@ -11,6 +11,9 @@ export interface StudioState {
   scale: number;
   radiusScale: number;
   fontScale: number;
+  sans: string;
+  serif: string;
+  mono: string;
 }
 
 export const initialState: StudioState = {
@@ -23,6 +26,9 @@ export const initialState: StudioState = {
   scale: 1,
   radiusScale: 1,
   fontScale: 1,
+  sans: 'Inter',
+  serif: 'Source Serif 4',
+  mono: 'JetBrains Mono',
 };
 
 const families = (manifest as { families: { id: string; name: string; palette: { neutral: string; accent: string } }[] })
@@ -57,7 +63,19 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   scale: state.scale,
   radiusScale: state.radiusScale,
   fontScale: state.fontScale,
+  typography: {
+    sans: `"${state.sans}", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`,
+    serif: `"${state.serif}", Georgia, "Times New Roman", serif`,
+    mono: `"${state.mono}", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`,
+  },
 });
+
+/** Families the studio can switch between without downloading anything: shipped, then local stacks. */
+export const FONT_CHOICES = {
+  sans: ['Inter', 'Geist', 'Instrument Sans', 'Figtree', 'system-ui', 'Helvetica'],
+  serif: ['Source Serif 4', 'Instrument Serif', 'Newsreader', 'Georgia', 'Times New Roman'],
+  mono: ['JetBrains Mono', 'Geist Mono', 'IBM Plex Mono', 'ui-monospace', 'Menlo'],
+} as const;
 
 /** Runs the generator and keeps the audit alongside the CSS, so the UI can refuse to export a bad theme. */
 export function buildTheme(state: StudioState) {

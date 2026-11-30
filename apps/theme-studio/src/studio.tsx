@@ -4,7 +4,7 @@ import { TextField } from '@patricktabar/redrick-react/text-field';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Switch } from '@patricktabar/redrick-react/switch';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
-import { buildTheme, initialState, PRESETS, type StudioState } from './theme.ts';
+import { buildTheme, FONT_CHOICES, initialState, PRESETS, type StudioState } from './theme.ts';
 import './studio.css';
 
 type Tab = 'preview' | 'tokens' | 'css';
@@ -275,6 +275,35 @@ export function ThemeStudio() {
             step={0.05}
             onChange={set('fontScale')}
           />
+        </div>
+
+        <div className='studio__fieldset'>
+          {(['sans', 'serif', 'mono'] as const).map((role) => (
+            <label
+              key={role}
+              className='studio__control'
+            >
+              <span className='studio__control-label'>{role}</span>
+              <select
+                className='studio__select'
+                value={state[role]}
+                onChange={(event) => set(role)(event.target.value)}
+              >
+                {FONT_CHOICES[role].map((family) => (
+                  <option
+                    key={family}
+                    value={family}
+                  >
+                    {family}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <p className='studio__hint'>
+            Shipped faces render as themselves; the others fall back to what the machine has, so compare
+            with the real font in the specimen before committing to it.
+          </p>
         </div>
 
         <section
