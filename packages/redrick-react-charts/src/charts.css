@@ -171,3 +171,16 @@
 .rdk-chart__table td {
   text-align: end;
 }
+
+/* Column labels match the table family: small, medium weight, muted — not the browser's bold th. */
+.rdk-chart__table th {
+  font-family: var(--rdk-font-family-label-sm);
+  font-size: var(--rdk-font-size-label-sm);
+  font-weight: var(--rdk-font-weight-medium);
+  color: var(--rdk-color-fg-muted);
+  text-align: end;
+}
+
+.rdk-chart__table th:first-child {
+  text-align: start;
+}
