@@ -107,10 +107,40 @@
 }
 
 .rdk-chart__table-wrap summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdk-space-100);
   cursor: pointer;
   inline-size: fit-content;
   border-radius: var(--rdk-radius-sm);
   padding: var(--rdk-space-50) var(--rdk-space-100);
+  list-style: none;
+}
+
+.rdk-chart__table-wrap summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The disclosure arrow is drawn, not a text glyph: it inherits colour, size and direction. */
+.rdk-chart__table-wrap summary::before {
+  content: '';
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  rotate: -45deg;
+  transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
+}
+
+.rdk-chart__table-wrap[open] summary::before {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdk-chart__table-wrap summary::before {
+    transition: none;
+  }
 }
 
 .rdk-chart__table-wrap summary:hover {

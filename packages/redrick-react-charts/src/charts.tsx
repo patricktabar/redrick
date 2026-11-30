@@ -61,6 +61,9 @@ export function axisLayout(rtl: boolean) {
 }
 
 /** Shared axes, grid and tooltip. Recharts resolves these as children of the concrete chart. */
+/** Thousands separators by default: `32000` on an axis is a readability bug, not a style choice. */
+const defaultNumber = new Intl.NumberFormat('en').format;
+
 function ChartScaffold({
   series,
   xKey,
@@ -90,6 +93,7 @@ function ChartScaffold({
         orientation={rtl ? 'right' : 'left'}
         {...axisProps}
         width={48}
+        tickFormatter={(value: number) => (series[0]?.format ? series[0].format(Number(value)) : defaultNumber(Number(value)))}
       />
       <Tooltip
         content={<ChartTooltip series={series} />}
