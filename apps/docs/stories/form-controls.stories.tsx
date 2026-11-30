@@ -117,18 +117,11 @@ export const AllSizes: Story = {
       <Row title='Search field' name='search-field'>
         {(size) => (
           <div style={cell}>
-            <div>
-              <SearchField
-                size={size === 'lg' ? 'md' : size}
-                label='Search'
-                placeholder='Deployments'
-              />
-              {size === 'lg' ? (
-                <span style={{ fontSize: 11, color: 'var(--rdk-color-fg-subtle)' }}>
-                  no lg — falls back to md
-                </span>
-              ) : null}
-            </div>
+            <SearchField
+              size={size}
+              label='Search'
+              placeholder='Deployments'
+            />
           </div>
         )}
       </Row>
