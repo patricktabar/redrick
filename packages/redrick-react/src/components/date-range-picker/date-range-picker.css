@@ -14,11 +14,11 @@
   }
 
   /* Same ladder as every other control: 28 / 32 / 40. */
-  .rdk-daterange[data-size='sm'] .rdk-daterange__group {
+  .rdk-daterange[data-size='sm'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-sm);
   }
 
-  .rdk-daterange[data-size='lg'] .rdk-daterange__group {
+  .rdk-daterange[data-size='lg'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-lg);
   }
 }

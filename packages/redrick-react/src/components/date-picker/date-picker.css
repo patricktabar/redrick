@@ -48,11 +48,11 @@
   }
 
   /* Same ladder as every other control: 28 / 32 / 40. */
-  .rdk-datepicker[data-size='sm'] .rdk-datepicker__group {
+  .rdk-datepicker[data-size='sm'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-sm);
   }
 
-  .rdk-datepicker[data-size='lg'] .rdk-datepicker__group {
+  .rdk-datepicker[data-size='lg'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-lg);
   }
 }
