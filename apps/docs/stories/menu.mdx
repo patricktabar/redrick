@@ -17,7 +17,7 @@ A list of commands attached to a trigger. It is not navigation and not a form co
 | `Menu.Popover`                  | `Popover`               | anchored surface                                   |
 | `Menu.Root`                     | `Menu`                  | the menu; `onAction(key)` fires per item           |
 | `Menu.Section / .SectionHeader` | `MenuSection / Header`  | grouping with a label                              |
-| `Menu.Item`                     | `MenuItem`              | one command; `id` is the action key                |
+| `Menu.Item`                     | `MenuItem`              | one command; `id` is the action key; takes `icon`, `shortcut` and `emphasis` |
 | `Menu.ItemDescription`          | `Text slot=description` | secondary line under the label                     |
 | `Menu.Shortcut`                 | `Keyboard`              | renders a keyboard hint                            |
 | `Menu.Separator`                | `Separator`             | divider between groups                             |
@@ -45,6 +45,58 @@ import '@patricktabar/redrick-react/menu/styles.css';
 
 <Canvas of={Stories.Playground} />
 
+## Reading order inside a row
+
+One rule covers menus, fields and list rows: **icons on the left, actions and indicators on the right.**
+The leading slot holds meaning (what this is), the trailing slots hold commitment (the shortcut, the
+submenu caret, the selection indicator). Never put an icon on the right and text on the left — the eye
+scans the icon column first and needs it in the same place on every row.
+
+```tsx
+<Menu.Item
+  id='duplicate'
+  icon={<IconCopy />}
+  shortcut='⌘D'
+>
+  Duplicate
+</Menu.Item>
+```
+
+## Selection
+
+`selectionMode='multiple'` gives checkbox items, `selectionMode='single'` gives radio items. The
+indicator is drawn at the trailing edge and its shape follows the role React Aria assigns, so one
+component covers both.
+
+<Canvas of={Stories.Selection} />
+
+## Titles and descriptions
+
+Use `Menu.ItemDescription` when the label alone cannot carry the decision — publishing targets,
+permission levels, destructive scope.
+
+<Canvas of={Stories.WithDescriptions} />
+
+## Destructive actions
+
+Red text is not enough on its own. Put destructive items **last, in their own section, below a
+separator**, and pass `emphasis='danger'` so the hover is a danger tint rather than the accent.
+
+```tsx
+<Menu.Section aria-label='Destructive'>
+  <Menu.Item id='delete' icon={<IconX />} emphasis='danger' shortcut='⌘⌫'>
+    Delete…
+  </Menu.Item>
+</Menu.Section>
+```
+
+## Density and geometry
+
+Rows are `--rdk-space-control-height` tall, so the density switch reaches menus the same way it reaches
+inputs. The row radius is **derived** from the surface radius minus the menu padding
+(`calc(var(--rdk-radius-surface) - var(--rdk-space-100))`): a highlight that kept a fixed 4px radius
+inside a 12px surface reads as a different material.
+
 ## Shortcuts
 
 Shortcuts are hints, not bindings: keep the real handler on the page's keydown listener and render the same string here.
@@ -54,6 +106,10 @@ Shortcuts are hints, not bindings: keep the real handler on the page's keydown l
 ## Sections
 
 <Canvas of={Stories.Sections} />
+
+## Submenus
+
+<Canvas of={Stories.Submenu} />
 
 ## Tokens
 

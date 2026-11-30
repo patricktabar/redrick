@@ -74,4 +74,19 @@ export const Glass: Story = {
       </section>
     </div>
   ),
+      <section style={{ display: 'flex', gap: 'var(--rdk-space-300)', flexWrap: 'wrap' }}>
+        {(['accent-soft', 'neutral-soft'] as const).map((wash) => (
+          <div
+            key={wash}
+            data-rdk-gradient={wash}
+            data-rdk-texture='grain'
+            style={{ ...card, background: 'var(--rdk-color-bg-surface)', flex: 1, minInlineSize: '12rem' }}
+          >
+            <strong>{wash}</strong>
+            <span>Soft radial wash with the grain overlay at 16%.</span>
+          </div>
+        ))}
+      </section>
+    </div>
+  ),
 };
