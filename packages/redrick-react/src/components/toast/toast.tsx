@@ -5,7 +5,7 @@ import {
   UNSTABLE_ToastQueue as RACToastQueue,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
@@ -25,63 +25,93 @@ export interface ToastProps {
   queue: RACToastQueue<ToastContent>;
   'aria-label'?: string;
   className?: string;
+  /** How many toasts stay visible before the rest fold behind a counter. */
+  maxVisible?: number;
 }
 
 /**
  * Fixed-position region that renders whatever is in the queue. Mount it once, near the app root:
  * two regions means two live regions and every toast is announced twice.
  */
-export function Toast({ queue, className, 'aria-label': ariaLabel = 'Notifications' }: ToastProps) {
+export function Toast({
+  queue,
+  className,
+  maxVisible = 3,
+  'aria-label': ariaLabel = 'Notifications',
+}: ToastProps) {
+  // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
+  const [expanded, setExpanded] = useState(false);
+  const visible = queue.visibleToasts;
+  const folded = visible.length > maxVisible;
+  const hiddenCount = folded ? visible.length - maxVisible : 0;
+  const isOpen = expanded || !folded;
+
   return (
-    <RACToastRegion
-      queue={queue}
-      aria-label={ariaLabel}
-      className={cx('rdk-toast__region', className)}
+    <div
+      className={cx('rdk-toast__stack', className)}
+      data-expanded={isOpen ? 'true' : undefined}
+      onPointerEnter={() => setExpanded(true)}
+      onPointerLeave={() => setExpanded(false)}
+      onFocus={() => setExpanded(true)}
+      onBlur={() => setExpanded(false)}
     >
-      {({ toast }) => (
-        <RACToast
-          toast={toast}
-          className='rdk-toast'
-          data-tone={toast.content.tone ?? 'neutral'}
-        >
-          <span
-            className='rdk-toast__icon'
-            aria-hidden='true'
-          >
-            {toast.content.tone === 'success' ? (
-              <IconCheck />
-            ) : toast.content.tone === 'warning' ? (
-              <IconAlert />
-            ) : toast.content.tone === 'danger' ? (
-              <IconAlert />
-            ) : (
-              <IconInfo />
-            )}
-          </span>
-          <RACToastContent className='rdk-toast__content'>
-            <RACText
-              slot='title'
-              className='rdk-toast__title'
+      <RACToastRegion
+        queue={queue}
+        aria-label={ariaLabel}
+        className='rdk-toast__region'
+      >
+        {({ toast }) => {
+          const index = visible.findIndex((queued) => queued.key === toast.key);
+          const hidden = folded && !expanded && index < hiddenCount;
+          return (
+            <RACToast
+              toast={toast}
+              className='rdk-toast'
+              data-tone={toast.content.tone ?? 'neutral'}
+              data-hidden={hidden ? 'true' : undefined}
             >
-              {toast.content.title}
-            </RACText>
-            {toast.content.description ? (
-              <RACText
-                slot='description'
-                className='rdk-toast__description'
+              <span
+                className='rdk-toast__icon'
+                aria-hidden='true'
               >
-                {toast.content.description}
-              </RACText>
-            ) : null}
-          </RACToastContent>
-          <CloseButton
-            slot='close'
-            size='sm'
-            label='Dismiss'
-            className='rdk-toast__close'
-          />
-        </RACToast>
-      )}
-    </RACToastRegion>
+                {toast.content.tone === 'success' ? <IconCheck /> : toast.content.tone === 'danger' || toast.content.tone === 'warning' ? <IconAlert /> : <IconInfo />}
+              </span>
+              <RACToastContent className='rdk-toast__content'>
+                <RACText
+                  slot='title'
+                  className='rdk-toast__title'
+                >
+                  {toast.content.title}
+                </RACText>
+                {toast.content.description ? (
+                  <RACText
+                    slot='description'
+                    className='rdk-toast__description'
+                  >
+                    {toast.content.description}
+                  </RACText>
+                ) : null}
+              </RACToastContent>
+              <CloseButton
+                slot='close'
+                size='sm'
+                label='Dismiss'
+                className='rdk-toast__close'
+              />
+            </RACToast>
+          );
+        }}
+      </RACToastRegion>
+
+      {hiddenCount > 0 && !expanded ? (
+        <button
+          type='button'
+          className='rdk-toast__fold'
+          onClick={() => setExpanded(true)}
+        >
+          +{hiddenCount} more
+        </button>
+      ) : null}
+    </div>
   );
 }

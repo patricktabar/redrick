@@ -1,13 +1,48 @@
 @layer rdk.components {
-  .rdk-toast__region {
+  /* The stack owns the position so the fold counter can sit above the newest toast. */
+  .rdk-toast__stack {
     position: fixed;
     inset-block-end: var(--rdk-space-400);
     inset-inline-end: var(--rdk-space-400);
     z-index: var(--rdk-z-index-toast);
     display: grid;
-    gap: var(--rdk-space-300);
+    gap: var(--rdk-space-200);
+    justify-items: end;
     inline-size: min(360px, calc(100vw - 2 * var(--rdk-space-400)));
+  }
+
+  .rdk-toast__region {
+    display: grid;
+    gap: var(--rdk-space-300);
+    inline-size: 100%;
     outline: none;
+  }
+
+  /* Folded toasts are hidden, not unmounted: their timers keep running. */
+  .rdk-toast[data-hidden='true'] {
+    display: none;
+  }
+
+  .rdk-toast__fold {
+    padding: var(--rdk-space-50) var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-raised);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-xs);
+    cursor: pointer;
+    box-shadow: var(--rdk-elevation-overlay);
+  }
+
+  .rdk-toast__fold:hover {
+    color: var(--rdk-color-fg-default);
+    border-color: var(--rdk-color-border-default);
+  }
+
+  .rdk-toast__fold:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
   }
 
   .rdk-toast {
