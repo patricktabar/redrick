@@ -286,3 +286,10 @@
     border-block-end: 1px solid var(--rdk-color-border-default);
   }
 }
+
+.studio__hint {
+  margin: 0;
+  color: var(--rdk-color-fg-muted);
+  font-size: var(--rdk-font-size-body-sm);
+  line-height: var(--rdk-line-height-body-sm);
+}
