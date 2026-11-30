@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — serif candidates, replacing Times and Instrument Serif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Spectral:ital,wght@0,400;0,600;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --ink:#101014; --muted:#55555b; --line:#dddde2; --canvas:#f5f5f8; --surface:#fcfcfd; --accent:#5a5ce4; --success:#2a873b; --chip:#ececf0; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:26px 28px 36px; background:var(--canvas); color:var(--ink); font:13px/1.45 'Inter', system-ui, sans-serif; }
+      h1 { font-size:18px; margin:0 0 3px; font-weight:600; }
+      header p { margin:0 0 4px; color:var(--muted); font-size:13px; }
+      .legend { font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+      .legend b { color:var(--ink); }
+
+      .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; align-items:start; }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+      .card.keep { border-color:#c9c9f0; }
+      .card.new { border-color:#b9dfc0; }
+      .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+      .name { font-size:12.5px; font-weight:600; font-family:'Inter', sans-serif; }
+      .note { font-size:11px; color:var(--muted); font-family:'Inter', sans-serif; text-align:right; }
+      .pill { display:inline-block; padding:1px 6px; border-radius:999px; font-size:10.5px; font-family:'Inter', sans-serif; }
+      .pill.keep { background:#e9e9fb; color:#4449a3; }
+      .pill.new { background:#e3f6e7; color:#2a7a3b; }
+      .pill.out { background:#f3e6e6; color:#8d3435; }
+
+      .display { font-size:34px; line-height:1.1; letter-spacing:-.01em; margin:0 0 6px; font-weight:600; }
+      .headline { font-size:19px; line-height:1.28; margin:0 0 6px; font-weight:600; }
+      .body { font-size:13.5px; line-height:1.5; margin:0 0 8px; color:#232329; }
+      .small { font-size:12px; line-height:1.45; margin:0 0 8px; color:var(--muted); }
+      .nums { font-size:14px; font-variant-numeric:tabular-nums; margin:0 0 8px; }
+      .nums b { font-weight:600; }
+      .row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--line); font-size:12.5px; }
+      .meta { font-family:'Inter', sans-serif; font-size:11px; color:var(--muted); margin-top:8px; }
+
+      .f-ss4 { font-family:'Source Serif 4', serif; }
+      .f-news { font-family:'Newsreader', serif; }
+      .f-georgia { font-family:Georgia, serif; }
+      .f-spectral { font-family:'Spectral', serif; }
+      .f-literata { font-family:'Literata', serif; }
+      .f-crimson { font-family:'Crimson Pro', serif; }
+      .card { font-family:var(--face, serif); }
+      .card .name, .card .note, .card .meta, .card .pill { font-family:'Inter', system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Serif column: keeping three, replacing two</h1>
+      <p>Dropping <b>Times New Roman</b> (too classic) and <b>Instrument Serif</b> (too condensed). Three candidates below, same content, for the two empty slots.</p>
+      <div class="legend"><b>Today's binding:</b> serif drives <code>display-*</code> and <code>headline-*</code> only — page titles and dialog titles stay sans.</div>
+    </header>
+
+    <div class="grid">
+      <section class="card keep" style="--face:'Source Serif 4'">
+        <div class="top"><span class="name">Source Serif 4</span><span class="note"><span class="pill keep">keep</span> shipped · default</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">Variable · 4 weights incl. italic · OFL</div>
+      </section>
+
+      <section class="card keep" style="--face:'Newsreader'">
+        <div class="top"><span class="name">Newsreader</span><span class="note"><span class="pill keep">keep</span> text serif</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">Variable optical size · italic · OFL</div>
+      </section>
+
+      <section class="card keep" style="--face:Georgia">
+        <div class="top"><span class="name">Georgia</span><span class="note"><span class="pill keep">keep</span> machine fallback</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">System · zero bytes · no italic guarantee</div>
+      </section>
+
+      <section class="card new" style="--face:'Spectral'">
+        <div class="top"><span class="name">Spectral</span><span class="note"><span class="pill new">candidate</span> technical editorial</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">Low contrast · slightly condensed · italic · OFL</div>
+      </section>
+
+      <section class="card new" style="--face:'Literata'">
+        <div class="top"><span class="name">Literata</span><span class="note"><span class="pill new">candidate</span> reading serif</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">Large x-height · optical size · italic · OFL</div>
+      </section>
+
+      <section class="card new" style="--face:'Crimson Pro'">
+        <div class="top"><span class="name">Crimson Pro</span><span class="note"><span class="pill new">candidate</span> book serif</span></div>
+        <p class="display">Deployment health</p>
+        <p class="headline">Rollbacks are one click</p>
+        <p class="body">Every environment reports here, and the audit trail keeps who did what. Deploys run in 41 seconds on average across the fleet.</p>
+        <p class="small">Helper text sits under a control at 12px, where a serif either holds or falls apart.</p>
+        <p class="nums"><b>1,284</b> builds · <b>98%</b> success · <b>04:12</b> elapsed</p>
+        <div class="row"><span>apl-8f3c2 · feat/radius</span><span>Ready</span></div>
+        <div class="meta">Light colour · display-leaning · italic · OFL</div>
+      </section>
+    </div>
+  </body>
+</html>
