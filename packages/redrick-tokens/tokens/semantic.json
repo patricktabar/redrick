@@ -14,6 +14,11 @@
         "$value": "{color.neutral.1}",
         "$description": "Overlay surfaces: dialogs, sheets, popovers, menus. Lighter than surface in dark, same step in light where the shadow carries the distinction."
       },
+      "field": {
+        "$type": "color",
+        "$value": "{color.neutral.2}",
+        "$description": "Fill for single-line controls: one step off the surface they sit on, so an input is visible before it is focused."
+      },
       "sunken": {
         "$type": "color",
         "$value": "{color.neutral.3}",

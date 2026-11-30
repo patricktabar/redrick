@@ -19,7 +19,7 @@
     padding-inline: var(--rdk-space-control-x) var(--rdk-space-100);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
-    background: var(--rdk-color-bg-raised);
+    background: var(--rdk-color-bg-field);
   }
 
   .rdk-combobox__group[data-focus-within],

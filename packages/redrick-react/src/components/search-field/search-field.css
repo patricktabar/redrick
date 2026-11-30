@@ -7,7 +7,7 @@
     padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
-    background: var(--rdk-color-bg-surface);
+    background: var(--rdk-color-bg-field);
     color: var(--rdk-color-fg-muted);
     /* A field fills its form like every other control; the fixed 240px floor clipped placeholders. */
     inline-size: 100%;

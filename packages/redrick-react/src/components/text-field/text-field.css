@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-field {
     --rdk-field-gap: var(--rdk-space-field-gap);
-    --rdk-field-control-bg: var(--rdk-color-bg-surface);
+    --rdk-field-control-bg: var(--rdk-color-bg-field);
     --rdk-field-border: var(--rdk-color-border-default);
     --rdk-field-radius: var(--rdk-radius-control);
     --rdk-field-height: var(--rdk-space-control-height);

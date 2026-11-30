@@ -20,7 +20,7 @@
     padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-control);
-    background: var(--rdk-color-bg-surface);
+    background: var(--rdk-color-bg-field);
     font-variant-numeric: tabular-nums;
   }
 

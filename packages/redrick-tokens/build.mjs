@@ -56,8 +56,20 @@ for (const family of manifest.families) {
  */
 const surfaceLadder = (scheme) =>
   scheme === 'dark'
-    ? { canvas: '{color.neutral.1}', surface: '{color.neutral.2}', raised: '{color.neutral.3}', sunken: '{color.neutral.1}' }
-    : { canvas: '{color.neutral.2}', surface: '{color.neutral.1}', raised: '{color.neutral.1}', sunken: '{color.neutral.3}' };
+    ? {
+        canvas: '{color.neutral.1}',
+        surface: '{color.neutral.2}',
+        raised: '{color.neutral.3}',
+        sunken: '{color.neutral.1}',
+        field: '{color.neutral.3}',
+      }
+    : {
+        canvas: '{color.neutral.2}',
+        surface: '{color.neutral.1}',
+        raised: '{color.neutral.1}',
+        sunken: '{color.neutral.3}',
+        field: '{color.neutral.2}',
+      };
 
 for (const variant of manifest.variants) {
   const blocks = [{ selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant' }];
