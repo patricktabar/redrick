@@ -24,6 +24,20 @@ can be judged against real faces rather than fallbacks. Import the stylesheet of
 | `spectral.css` | Spectral | `400`, `600`, `400 italic` | technical headings above dense data |
 | `literata.css` | Literata | `wght 200–900`, `opsz`, italic | the sturdiest at small sizes; survives body copy |
 | `crimson-pro.css` | Crimson Pro | `wght 200–900`, italic | display only; hairlines thin out near control sizes |
+Sans and mono ship the same way — one stylesheet per family, imported only when selected:
+
+| stylesheet | family | axes |
+| --- | --- | --- |
+| `inter.css` | Inter (default) | `wght 100–900` |
+| `geist.css` | Geist | `wght 100–900` |
+| `instrument-sans.css` | Instrument Sans | `wght 400–700`, italic |
+| `figtree.css` | Figtree | `wght 300–900`, italic |
+| `mono.css` | JetBrains Mono (default) | `wght 100–800` |
+| `geist-mono.css` | Geist Mono | `wght 100–900` |
+| `ibm-plex-mono.css` | IBM Plex Mono | 400, 500, 600, 400 italic |
+
+Individually exported lookups (`inter-latin-wght.woff2` and friends) exist for bundlers that rewrite
+`url()` themselves; most projects import the CSS and let the bundler follow it.
 
 Georgia stays in the stack as the machine fallback: it costs nothing and covers the case where no
 stylesheet is imported.
