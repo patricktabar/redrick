@@ -161,7 +161,12 @@ export const AllSizes: Story = {
                 <ComboBox.Toggle />
               </ComboBox.Group>
               <ComboBox.Popover>
-                <ComboBox.List>{(item) => <ComboBox.Item id={item.id}>{item.name}</ComboBox.Item>}</ComboBox.List>
+                <ComboBox.List>
+                  {(item) => {
+                    const city = item as { id: string; name: string };
+                    return <ComboBox.Item id={city.id}>{city.name}</ComboBox.Item>;
+                  }}
+                </ComboBox.List>
               </ComboBox.Popover>
             </ComboBox.Root>
           </div>
