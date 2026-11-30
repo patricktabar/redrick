@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Copy, Download, ExternalLink, Moon, Sun } from 'lucide-react';
 import { Button } from '@patricktabar/redrick-react/button';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
@@ -203,6 +204,11 @@ export function ThemeStudio() {
               className='studio__preset'
               onClick={() => applyPreset(preset.state)}
             >
+              <span
+                className='studio__preset-swatch'
+                aria-hidden='true'
+                style={{ background: preset.state.accent ?? state.accent }}
+              />
               {preset.label}
             </button>
           ))}
@@ -240,17 +246,23 @@ export function ThemeStudio() {
         </div>
 
         <div className='studio__fieldset'>
-          <label className='studio__control'>
+          <div className='studio__control'>
             <span className='studio__control-label'>Scheme</span>
-            <select
-              className='studio__select'
-              value={state.scheme}
-              onChange={(event) => set('scheme')(event.target.value as StudioState['scheme'])}
-            >
-              <option value='light'>Light</option>
-              <option value='dark'>Dark</option>
-            </select>
-          </label>
+            <div className='studio__scheme'>
+              {(['light', 'dark'] as const).map((scheme) => (
+                <Button
+                  key={scheme}
+                  size='sm'
+                  emphasis={state.scheme === scheme ? 'soft' : 'outline'}
+                  aria-pressed={state.scheme === scheme}
+                  onClick={() => set('scheme')(scheme)}
+                  startIcon={scheme === 'light' ? <Sun size={14} /> : <Moon size={14} />}
+                >
+                  {scheme === 'light' ? 'Light' : 'Dark'}
+                </Button>
+              ))}
+            </div>
+          </div>
           <Range
             label='Density'
             value={state.scale}
@@ -333,6 +345,7 @@ export function ThemeStudio() {
           <Button
             onClick={download}
             isDisabled={!theme.ok}
+            startIcon={<Download size={16} />}
           >
             Download CSS
           </Button>
@@ -341,6 +354,7 @@ export function ThemeStudio() {
             onClick={() => {
               void navigator.clipboard?.writeText(theme.css);
             }}
+            startIcon={<Copy size={16} />}
           >
             Copy CSS
           </Button>
@@ -348,6 +362,7 @@ export function ThemeStudio() {
             emphasis='outline'
             onClick={openInConsole}
             isDisabled={!theme.ok}
+            startIcon={<ExternalLink size={16} />}
           >
             Open in console
           </Button>

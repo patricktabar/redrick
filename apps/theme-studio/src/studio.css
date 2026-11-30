@@ -293,3 +293,16 @@
   font-size: var(--rdk-font-size-body-sm);
   line-height: var(--rdk-line-height-body-sm);
 }
+
+.studio__scheme {
+  display: flex;
+  gap: var(--rdk-space-100);
+}
+
+.studio__preset-swatch {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: var(--rdk-radius-pill);
+  border: 1px solid var(--rdk-color-border-subtle);
+  flex: none;
+}

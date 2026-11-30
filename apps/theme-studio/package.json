@@ -18,6 +18,7 @@
     "@patricktabar/redrick-react": "workspace:^",
     "@patricktabar/redrick-themes": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:^",
+    "lucide-react": "^1.84.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
