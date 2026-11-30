@@ -71,11 +71,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
  * know which end it drives; without it the component throws "a slot prop is required".
  */
 const makeStepper = (slot: 'increment' | 'decrement') =>
-  forwardRef<HTMLButtonElement, Omit<ButtonProps, 'slot'>>(function NumberFieldStepper({ className, ...props }, ref) {
+  forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper(
+    { className, slot: slotProp, ...props },
+    ref,
+  ) {
     return (
       <RACButton
         ref={ref}
-        slot={slot}
+        slot={slotProp ?? slot}
         className={(renderProps) =>
           cx('rdk-number__stepper', typeof className === 'function' ? className(renderProps) : className)
         }
