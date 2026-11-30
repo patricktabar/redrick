@@ -211,20 +211,3 @@ export const Submenu: Story = {
   ),
 };
 
-export const ProbeNoIcons: Story = {
-  render: () => (
-    <Menu.Trigger>
-      <Button emphasis='outline'>Probe</Button>
-      <Menu.Popover>
-        <Menu.Root>
-          <Menu.Item id='a' shortcut='⌘A'>
-            Alpha
-          </Menu.Item>
-          <Menu.Item id='b' emphasis='danger'>
-            Beta
-          </Menu.Item>
-        </Menu.Root>
-      </Menu.Popover>
-    </Menu.Trigger>
-  ),
-};

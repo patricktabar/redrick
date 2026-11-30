@@ -3,6 +3,7 @@ export { Slot } from './lib/slot.tsx';
 export {
   IconCalendar,
   IconCheck,
+  IconCopy,
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
