@@ -138,7 +138,10 @@ export function DataTable<T>({
               id={String(header.column.id)}
               isRowHeader={header.column.id === rowHeaderColumn}
               allowsSorting={header.column.getCanSort()}
-              style={{ inlineSize: header.getSize() === 150 ? undefined : header.getSize() }}
+              style={{
+                inlineSize: header.getSize() === 150 ? undefined : header.getSize(),
+                textAlign: (header.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
+              }}
             >
               {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
             </Table.Column>
@@ -158,7 +161,12 @@ export function DataTable<T>({
                   </Table.Cell>
                 ) : null}
                 {row.getVisibleCells().map((cell) => (
-                  <Table.Cell key={cell.id}>
+                  <Table.Cell
+                    key={cell.id}
+                    style={{
+                      textAlign: (cell.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
+                    }}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </Table.Cell>
                 ))}

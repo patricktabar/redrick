@@ -21,7 +21,8 @@ up disagreeing with the data, or a resize fights the column model.
    is enough to track across; the eye follows the row, not the cell.
 2. **The header is a label, not a heading.** Muted ink, `label-sm` size, medium weight, no uppercase.
    A header that shouts competes with the content it describes.
-3. **Numbers right, text left, identifiers mono.** Tabular figures in every numeric column, so digits
+3. **Numbers right, text left, identifiers mono — header included.** A header left-aligned over a
+   right-aligned column points at the wrong edge; `meta.align: 'end'` moves both. Tabular figures in every numeric column, so digits
    line up; a branch name or an ID in mono so its shape is distinguishable at a glance.
 4. **Tone belongs to the value, not the column.** A status column maps its own tones
    (`meta.tone` may be a function of the value). A column painted one colour lies about half its rows.
@@ -34,7 +35,7 @@ up disagreeing with the data, or a resize fights the column model.
 | --- | --- | --- |
 | title | `titleCell` | the row's identity; single line, ellipsised |
 | status / select | `statusCell` | tinted pill, `on-subtle` ink, quiet border |
-| number | `numberCell` | right-aligned, tabular, optional `meta.format` |
+| number | `numberCell` | `meta.align: 'end'` (header follows), tabular, optional `meta.format` |
 | date | `dateCell` | `<time dateTime>`; `meta.dateStyle` may be `relative` |
 | person | `personCell` | initials avatar plus name; `meta` for a role |
 | code | `codeCell` | mono, never wrapped |
