@@ -19,6 +19,7 @@ import {
 } from 'react-aria-components';
 import type { DateValue } from '@internationalized/date';
 import { forwardRef } from 'react';
+import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
@@ -27,8 +28,8 @@ import '../date-picker/date-picker.css';
 import './date-range-picker.css';
 import { IconCalendar } from '../../lib/icons.tsx';
 
-const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue>>(function DateRangePickerRoot(
-  { className, ...props },
+const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue> & { size?: ControlSize }>(function DateRangePickerRoot(
+  { className, size = 'md', ...props },
   ref,
 ) {
   return (

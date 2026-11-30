@@ -46,4 +46,13 @@
   .rdk-datepicker__popover {
     padding: 0;
   }
+
+  /* Same ladder as every other control: 28 / 32 / 40. */
+  .rdk-datepicker[data-size='sm'] .rdk-datepicker__group {
+    block-size: var(--rdk-space-control-height-sm);
+  }
+
+  .rdk-datepicker[data-size='lg'] .rdk-datepicker__group {
+    block-size: var(--rdk-space-control-height-lg);
+  }
 }
