@@ -5,6 +5,7 @@ import '@patricktabar/redrick-react/styles.css';
 import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
+import type { Decorator } from '@storybook/react';
 import './preview.css';
 
 interface PresetManifest {
@@ -47,7 +48,7 @@ const preview = {
     },
   },
   decorators: [
-    (Story, context) => {
+    ((Story, context) => {
       const id = (context.globals.theme as string) ?? 'redrick-light';
       const scheme = manifest.variants.find((variant) => variant.id === id)?.scheme ?? 'light';
       if (typeof document !== 'undefined') {
@@ -58,7 +59,7 @@ const preview = {
         document.body.style.color = 'var(--rdk-color-fg-default)';
       }
       return <Story />;
-    },
+    }) as Decorator,
   ],
   parameters: { controls: { expanded: true } },
 };

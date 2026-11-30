@@ -5,7 +5,8 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "node bin/storybook.mjs build",
-    "dev": "node bin/storybook.mjs dev -p 6006"
+    "dev": "node bin/storybook.mjs dev -p 6006",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
@@ -25,6 +26,9 @@
     "remark-gfm": "^4.0.1",
     "storybook": "10.6.9",
     "storybook-react-rsbuild": "3.6.4",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.2.2"
   }
 }
