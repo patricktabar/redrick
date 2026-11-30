@@ -211,3 +211,42 @@ export const Submenu: Story = {
   ),
 };
 
+/**
+ * The position is a default, not a rule: a product that puts selection first can move the indicator
+ * without forking the row. Same for the icon.
+ */
+export const AlternateSlots: Story = {
+  render: () => (
+    <Menu.Trigger>
+      <Button emphasis='outline'>Selection first</Button>
+      <Menu.Popover>
+        <Menu.Root
+          selectionMode='single'
+          defaultSelectedKeys={['compact']}
+        >
+          <Menu.Item
+            id='comfortable'
+            indicatorSide='start'
+          >
+            Comfortable
+          </Menu.Item>
+          <Menu.Item
+            id='compact'
+            indicatorSide='start'
+          >
+            Compact
+          </Menu.Item>
+          <Menu.Separator />
+          <Menu.Item
+            id='reset'
+            icon={<IconX />}
+            iconSide='end'
+          >
+            Reset to default
+          </Menu.Item>
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.Trigger>
+  ),
+};
+

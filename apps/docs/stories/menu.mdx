@@ -47,7 +47,9 @@ import '@patricktabar/redrick-react/menu/styles.css';
 
 ## Reading order inside a row
 
-One rule covers menus, fields and list rows: **icons on the left, actions and indicators on the right.**
+The house convention is **icons on the left, actions and indicators on the right** — a guideline, not a
+constraint. Position is a prop: `iconSide` and `indicatorSide` accept `start` or `end`, so a product
+whose own convention differs moves the slot without forking the component.
 The leading slot holds meaning (what this is), the trailing slots hold commitment (the shortcut, the
 submenu caret, the selection indicator). Never put an icon on the right and text on the left — the eye
 scans the icon column first and needs it in the same place on every row.
@@ -69,6 +71,10 @@ indicator is drawn at the trailing edge and its shape follows the role React Ari
 component covers both.
 
 <Canvas of={Stories.Selection} />
+
+Slots can be mirrored where a product needs it — the row keeps its geometry, the order changes:
+
+<Canvas of={Stories.AlternateSlots} />
 
 ## Titles and descriptions
 

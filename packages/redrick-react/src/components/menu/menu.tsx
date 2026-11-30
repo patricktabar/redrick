@@ -84,12 +84,24 @@ const Item = forwardRef<
     shortcut?: ReactNode;
     /** Destructive actions read in the danger tone and take a danger-tinted hover. */
     emphasis?: 'default' | 'danger';
+    /**
+     * Where the leading icon sits. `start` is the house default — the guideline says icons left,
+     * actions right — but a product with its own convention can move it without forking the row.
+     */
+    iconSide?: 'start' | 'end';
+    /** Where the selection indicator sits. Default `end`, same reasoning. */
+    indicatorSide?: 'start' | 'end';
   }
->(function MenuItem({ className, children, icon, shortcut, emphasis = 'default', ...props }, ref) {
+>(function MenuItem(
+  { className, children, icon, shortcut, emphasis = 'default', iconSide = 'start', indicatorSide = 'end', ...props },
+  ref,
+) {
   return (
     <RACMenuItem
       ref={ref}
       data-danger={emphasis === 'danger' ? 'true' : undefined}
+      data-icon-side={iconSide}
+      data-indicator-side={indicatorSide}
       className={(renderProps) =>
         cx('rdk-menu__item', typeof className === 'function' ? className(renderProps) : className)
       }

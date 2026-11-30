@@ -27,11 +27,14 @@
     letter-spacing: 0.06em;
   }
 
+  /*
+   * Flex plus explicit order, not a fixed grid: the guideline puts icons left and actions right, but
+   * that is a house style, so the slots carry an order rather than a position.
+   */
   .rdk-menu__item {
-    display: grid;
-    grid-template-columns: 1fr auto auto auto;
+    display: flex;
     align-items: center;
-    column-gap: var(--rdk-space-200);
+    gap: var(--rdk-space-200);
     min-block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-200);
     padding-block: var(--rdk-space-50);
@@ -43,14 +46,35 @@
     transition: scale var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
-  /* An item with a leading icon gains that column; everything else keeps the label at the edge. */
-  .rdk-menu__item:has(.rdk-menu__item-icon) {
-    grid-template-columns: auto 1fr auto auto auto;
-  }
-
   .rdk-menu__item-icon {
     display: inline-flex;
+    order: 1;
     color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-menu__item[data-icon-side='end'] .rdk-menu__item-icon {
+    order: 6;
+  }
+
+  .rdk-menu__item-label {
+    order: 2;
+    flex: 1;
+  }
+
+  .rdk-menu__shortcut {
+    order: 3;
+  }
+
+  .rdk-menu__indicator {
+    order: 4;
+  }
+
+  .rdk-menu__item[data-indicator-side='start'] .rdk-menu__indicator {
+    order: 0;
+  }
+
+  .rdk-menu__item-caret {
+    order: 5;
   }
 
   .rdk-menu__item[data-focus-visible] {
