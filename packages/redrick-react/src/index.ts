@@ -1,9 +1,11 @@
 export { cx } from './lib/cx.ts';
 export { Slot } from './lib/slot.tsx';
 export {
+  IconAlert,
   IconCalendar,
   IconCheck,
   IconCopy,
+  IconInfo,
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,

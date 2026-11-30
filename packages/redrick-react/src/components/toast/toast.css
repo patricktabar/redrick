@@ -5,7 +5,7 @@
     inset-inline-end: var(--rdk-space-400);
     z-index: var(--rdk-z-index-toast);
     display: grid;
-    gap: var(--rdk-space-200);
+    gap: var(--rdk-space-300);
     inline-size: min(360px, calc(100vw - 2 * var(--rdk-space-400)));
     outline: none;
   }
@@ -23,14 +23,49 @@
     font-family: var(--rdk-font-family-body-md);
   }
 
+  /*
+   * A toast is a banner that floats: same ink rule, same fill role. A 1px border alone carried the
+   * tone before, which is invisible to anyone who is not looking for it.
+   */
+  .rdk-toast__icon {
+    display: inline-flex;
+    flex: none;
+    margin-block-start: 1px;
+    color: var(--rdk-color-fg-muted);
+  }
+
   .rdk-toast[data-tone='success'] {
-    border-color: var(--rdk-tone-success-border);
+    --rdk-toast-bg: var(--rdk-tone-success-subtle);
+    --rdk-toast-border: var(--rdk-tone-success-border-quiet);
+    --rdk-toast-ink: var(--rdk-tone-success-on-subtle);
   }
+
   .rdk-toast[data-tone='warning'] {
-    border-color: var(--rdk-tone-warning-border);
+    --rdk-toast-bg: var(--rdk-tone-warning-subtle);
+    --rdk-toast-border: var(--rdk-tone-warning-border-quiet);
+    --rdk-toast-ink: var(--rdk-tone-warning-on-subtle);
   }
+
   .rdk-toast[data-tone='danger'] {
-    border-color: var(--rdk-tone-danger-border);
+    --rdk-toast-bg: var(--rdk-tone-danger-subtle);
+    --rdk-toast-border: var(--rdk-tone-danger-border-quiet);
+    --rdk-toast-ink: var(--rdk-tone-danger-on-subtle);
+  }
+
+  .rdk-toast[data-tone='accent'] {
+    --rdk-toast-bg: var(--rdk-tone-accent-subtle);
+    --rdk-toast-border: var(--rdk-tone-accent-border-quiet);
+    --rdk-toast-ink: var(--rdk-tone-accent-on-subtle);
+  }
+
+  .rdk-toast[data-tone]:not([data-tone='neutral']) {
+    background: var(--rdk-toast-bg);
+    border-color: var(--rdk-toast-border);
+  }
+
+  .rdk-toast[data-tone]:not([data-tone='neutral']) .rdk-toast__icon,
+  .rdk-toast[data-tone]:not([data-tone='neutral']) .rdk-toast__title {
+    color: var(--rdk-toast-ink);
   }
 
   .rdk-toast[data-animation='entering'] {

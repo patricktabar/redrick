@@ -9,7 +9,8 @@ import {
 import type { ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
-import { IconX } from '../../lib/icons.tsx';
+import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
+import { CloseButton } from '../close-button/close-button.tsx';
 
 export interface ToastContent {
   title: ReactNode;
@@ -44,6 +45,20 @@ export function Toast({ queue, className, 'aria-label': ariaLabel = 'Notificatio
           className='rdk-toast'
           data-tone={toast.content.tone ?? 'neutral'}
         >
+          <span
+            className='rdk-toast__icon'
+            aria-hidden='true'
+          >
+            {toast.content.tone === 'success' ? (
+              <IconCheck />
+            ) : toast.content.tone === 'warning' ? (
+              <IconAlert />
+            ) : toast.content.tone === 'danger' ? (
+              <IconAlert />
+            ) : (
+              <IconInfo />
+            )}
+          </span>
           <RACToastContent className='rdk-toast__content'>
             <RACText
               slot='title'
@@ -60,13 +75,12 @@ export function Toast({ queue, className, 'aria-label': ariaLabel = 'Notificatio
               </RACText>
             ) : null}
           </RACToastContent>
-          <RACButton
+          <CloseButton
             slot='close'
+            size='sm'
+            label='Dismiss'
             className='rdk-toast__close'
-            aria-label='Dismiss'
-          >
-<IconX />
-          </RACButton>
+          />
         </RACToast>
       )}
     </RACToastRegion>
