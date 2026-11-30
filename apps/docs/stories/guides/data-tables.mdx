@@ -78,3 +78,53 @@ const columns = [
 Inline editing, row drag, column drag, grouping and footer aggregates are deliberately absent. Each
 one is a state machine, not a style: shipping them as decoration produces a grid that looks editable
 and is not.
+
+## Scrolling and the pinned column
+
+A table with more columns than width does not shrink its content until it is unreadable: the body
+scrolls sideways and the **first column stays pinned**, so the row's identity never leaves the screen.
+The pinned column carries the hairline shadow that tells you content is passing underneath it. The
+header is sticky vertically for the same reason: after the twentieth row, "what does this column
+mean" must still be answerable without scrolling up.
+
+## Selection and bulk actions
+
+Selection is a checkbox column with a tri-state header. The table owns the mechanism; the **bulk
+action bar is the app's composition** — count, actions, and a way to clear — placed above the table
+and tinted with the accent `subtle` fill so it does not read as part of the grid. Never put per-row
+actions in cells: they break grid keyboard navigation.
+
+Selected rows take a quiet tint, not an accent wash: at ten selected rows an accent wash turns the
+table into a colour block and the data stops being readable.
+
+## Density
+
+Rows are `calc(36px * --rdk-scale-space)`, so switching a screen to compact compacts the table with
+everything else. Type does not shrink with it — a denser table that also shrinks its type trades
+readability for row count, and the user cannot undo that.
+
+## Long values
+
+One line, ellipsised, full value in the DOM. Wrapping is a deliberate opt-in per column, not a global
+setting: a table where one column wraps and the rest do not has rows of uneven height, which destroys
+the scan.
+
+## Column visibility
+
+Visibility is model state: `hiddenColumns={['commits', 'deployed']}` removes them from the header, the
+body model and the accessibility tree at once. Hiding with CSS only leaves a screen reader announcing
+columns nobody can see.
+
+## The stories, and what each one is for
+
+| Story | Answers |
+| --- | --- |
+| `Playground` | the default shape: sticky header, pinned first column, sortable, selectable |
+| `SelectionWithBulkActions` | selection plus the bulk bar composition, with a tri-state header |
+| `Sorted` | what `aria-sort` looks like when the model already has a sort |
+| `Compact` | density applied to the table through the shared scale |
+| `WideWithPinnedColumn` | horizontal scroll with the identity column pinned |
+| `LongValues` | truncation under a narrow container |
+| `ManyRows` | the sticky header doing its job after sixty rows |
+| `HiddenColumns` | visibility as model state |
+| `Empty` | the empty state replacing the body |
