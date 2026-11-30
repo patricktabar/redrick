@@ -115,4 +115,3 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
 
 export const Dialog = { Trigger, Overlay, Panel, Header, Title, Description, Close, Footer };
 export type { DialogTriggerProps };
-export type { DialogScrim };

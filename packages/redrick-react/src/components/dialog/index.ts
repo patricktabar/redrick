@@ -1,1 +1,1 @@
-export { Dialog, type DialogTriggerProps } from './dialog.tsx';
+export { Dialog, type DialogScrim, type DialogTriggerProps } from './dialog.tsx';
