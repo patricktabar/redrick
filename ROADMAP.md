@@ -41,6 +41,16 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 - Charts follow document direction under RTL; guides for charts and RTL.
 - Theme studio radius, density and type-scale controls had no effect: a theme scoped to a subtree must
   restate the tokens derived from those scales, which the emitter now does.
+- Refinement pass: four-role surface ladder (ADR 0009), on-subtle ink and quiet borders for tinted
+  surfaces (ADR 0010), one inline padding and one height per control, and a `sm/md/lg` size axis across
+  every form family and the toggles.
+
+## Known gaps
+
+- `apps/docs` typechecks its `.storybook` config only; the 49 story files still carry ~121 type errors
+  and stay out of the gate until those are fixed.
+- Light `raised` and dark `sunken` reuse neighbouring steps (shadow and border carry the distinction);
+  closing that needs one extra step at each end of the ramp.
 
 ## Next
 
