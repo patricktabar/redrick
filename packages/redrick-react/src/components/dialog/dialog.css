@@ -123,6 +123,12 @@
     justify-content: flex-end;
   }
 
+  /* The panel can hold focus when it has no interactive child; it needs a ring of its own. */
+  .rdk-dialog__panel:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-dialog__close {
     position: absolute;
     inset-block-start: var(--rdk-space-300);
