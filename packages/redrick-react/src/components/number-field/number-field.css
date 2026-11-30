@@ -42,7 +42,6 @@
     justify-content: center;
     inline-size: calc(32px * var(--rdk-scale-space));
     border: 0;
-    border-inline-start: 1px solid var(--rdk-color-border-subtle);
     background: transparent;
     color: var(--rdk-color-fg-default);
     font-size: var(--rdk-font-size-label-lg);

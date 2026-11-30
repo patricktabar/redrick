@@ -1,12 +1,15 @@
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import { DateField } from '@patricktabar/redrick-react/date-field';
+import { DatePicker } from '@patricktabar/redrick-react/date-picker';
+import { DateRangePicker } from '@patricktabar/redrick-react/date-range-picker';
 import { NumberField } from '@patricktabar/redrick-react/number-field';
 import { Radio, RadioGroup } from '@patricktabar/redrick-react/radio';
 import { SearchField } from '@patricktabar/redrick-react/search-field';
 import { Select } from '@patricktabar/redrick-react/select';
 import { Switch } from '@patricktabar/redrick-react/switch';
 import { TextField } from '@patricktabar/redrick-react/text-field';
+import { IconCalendar } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 /**
@@ -113,6 +116,50 @@ export const AllSizes: Story = {
                 <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
               </DateField.Group>
             </DateField.Root>
+          </div>
+        )}
+      </Row>
+
+      <Row
+        title='Date picker'
+        name='date-picker'
+      >
+        {(size) => (
+          <div style={cell}>
+            <DatePicker.Root size={size}>
+              <DatePicker.Label>Release</DatePicker.Label>
+              <DatePicker.Group>
+                <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
+                <DatePicker.Button>
+                  <IconCalendar />
+                </DatePicker.Button>
+              </DatePicker.Group>
+              <DatePicker.Popover>
+                <DatePicker.Calendar />
+              </DatePicker.Popover>
+            </DatePicker.Root>
+          </div>
+        )}
+      </Row>
+
+      <Row
+        title='Date range'
+        name='date-range'
+      >
+        {(size) => (
+          <div style={cell}>
+            <DateRangePicker.Root size={size}>
+              <DateRangePicker.Label>Window</DateRangePicker.Label>
+              <DateRangePicker.Group>
+                <DateRangePicker.Input>{(segment) => <DateRangePicker.Segment segment={segment} />}</DateRangePicker.Input>
+                <DateRangePicker.Button>
+                  <IconCalendar />
+                </DateRangePicker.Button>
+              </DateRangePicker.Group>
+              <DateRangePicker.Popover>
+                <DateRangePicker.Calendar />
+              </DateRangePicker.Popover>
+            </DateRangePicker.Root>
           </div>
         )}
       </Row>
