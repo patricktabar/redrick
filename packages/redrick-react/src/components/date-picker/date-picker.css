@@ -23,8 +23,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(26px * var(--rdk-scale-space));
-    block-size: calc(26px * var(--rdk-scale-space));
+    inline-size: var(--rdk-space-control-height-sm);
+    block-size: var(--rdk-space-control-height-sm);
     padding: 0;
     border: 0;
     border-radius: var(--rdk-radius-sm);

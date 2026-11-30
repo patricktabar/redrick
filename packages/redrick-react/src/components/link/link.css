@@ -38,7 +38,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--rdk-space-100);
-    block-size: calc(32px * var(--rdk-scale-space));
+    block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-control-x);
     text-decoration-line: none;
     font-weight: var(--rdk-font-weight-medium);
@@ -89,12 +89,12 @@
   }
 
   .rdk-link--sm {
-    --rdk-link-height: calc(28px * var(--rdk-scale-space));
+    --rdk-link-height: var(--rdk-space-control-height-sm);
     font-size: var(--rdk-font-size-label-md);
   }
 
   .rdk-link--lg {
-    --rdk-link-height: calc(40px * var(--rdk-scale-space));
+    --rdk-link-height: var(--rdk-space-control-height-lg);
     font-size: var(--rdk-font-size-body-lg);
   }
 

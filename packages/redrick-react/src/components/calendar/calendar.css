@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-calendar {
-    --rdk-calendar-cell: calc(32px * var(--rdk-scale-space));
+    --rdk-calendar-cell: var(--rdk-space-control-height);
 
     display: grid;
     gap: var(--rdk-space-200);

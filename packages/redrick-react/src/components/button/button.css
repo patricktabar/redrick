@@ -5,7 +5,7 @@
     --rdk-button-fg: var(--rdk-t-on-fill, var(--rdk-color-accent-fg));
     --rdk-button-border: transparent;
     --rdk-button-radius: var(--rdk-radius-control);
-    --rdk-button-height: calc(32px * var(--rdk-scale-space));
+    --rdk-button-height: var(--rdk-space-control-height);
     --rdk-button-padding-x: var(--rdk-space-control-x);
     --rdk-button-font-size: var(--rdk-font-size-control);
 
@@ -76,12 +76,12 @@
   }
 
   .rdk-button--sm {
-    --rdk-button-height: calc(28px * var(--rdk-scale-space));
+    --rdk-button-height: var(--rdk-space-control-height-sm);
     --rdk-button-font-size: var(--rdk-font-size-label);
   }
 
   .rdk-button--lg {
-    --rdk-button-height: calc(40px * var(--rdk-scale-space));
+    --rdk-button-height: var(--rdk-space-control-height-lg);
     --rdk-button-font-size: var(--rdk-font-size-body);
   }
 
