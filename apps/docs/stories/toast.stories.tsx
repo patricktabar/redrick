@@ -1,12 +1,12 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { Toast, ToastQueue } from '@patricktabar/redrick-react/toast';
+import { Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/Toast', component: Toast } satisfies Meta<typeof Toast>;
+const meta = { title: 'Components/Toast' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const queue = new ToastQueue({ maxVisibleToasts: 3 });
+const queue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
 
 export const Playground: Story = {
   render: () => (
@@ -34,7 +34,7 @@ export const Playground: Story = {
 
 export const WithTimeout: Story = {
   render: () => {
-    const q = new ToastQueue({ maxVisibleToasts: 2 });
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 2 });
     return (
       <>
         <Toast queue={q} />

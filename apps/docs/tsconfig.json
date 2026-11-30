@@ -9,7 +9,9 @@
   },
   "include": [
     ".storybook/**/*.ts",
+    ".storybook/**/*.tsx",
     "stories/**/*.ts",
-    "stories/**/*.tsx"
+    "stories/**/*.tsx",
+    "css.d.ts"
   ]
 }

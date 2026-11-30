@@ -4,9 +4,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
   title: 'Components/Charts',
-  component: LineChart,
   parameters: { layout: 'padded' },
-} satisfies Meta<typeof LineChart>;
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -117,7 +116,7 @@ export const Scatter: StoryObj<typeof ScatterChart> = {
   ),
 };
 
-export const Sequential: Story = {
+export const Sequential: StoryObj<typeof BarChart> = {
   args: {
     title: 'Deploys per weekday',
     description: 'Ordered bars use the sequential ramp',

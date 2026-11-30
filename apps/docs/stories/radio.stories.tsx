@@ -33,7 +33,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Selected: Story = { args: { defaultSelected: true } };
+export const Selected: Story = { args: { isSelected: true } };
 
 export const Disabled: Story = { args: { isDisabled: true } };
 

@@ -2,7 +2,7 @@ import { parseColor } from 'react-aria-components';
 import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/ColorPicker', component: ColorPicker.Root } satisfies Meta<typeof ColorPicker.Root>;
+const meta = { title: 'Components/ColorPicker' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

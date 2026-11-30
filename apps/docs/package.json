@@ -6,7 +6,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "node bin/storybook.mjs build",
     "dev": "node bin/storybook.mjs dev -p 6006",
-    "typecheck": "tsc -p tsconfig.check.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",

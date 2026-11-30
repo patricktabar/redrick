@@ -1,4 +1,4 @@
-import { parseDate } from '@internationalized/date';
+import { parseDate, type DateRange } from '@internationalized/date';
 import { DateRangePicker } from '@patricktabar/redrick-react/date-range-picker';
 import { RangeCalendar } from '@patricktabar/redrick-react/range-calendar';
 import type { Meta, StoryObj } from '@storybook/react';
