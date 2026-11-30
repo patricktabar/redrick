@@ -95,6 +95,11 @@
     margin-block: var(--rdk-space-300);
   }
 
+  /* Leave the corner free for the close button instead of letting it overlap the description. */
+  .rdk-dialog__panel[data-close='true'] .rdk-dialog__header {
+    padding-inline-end: var(--rdk-space-800);
+  }
+
   .rdk-dialog__panel[data-glass='true'] {
     background: var(--rdk-color-glass);
     border-color: var(--rdk-color-glass-border);

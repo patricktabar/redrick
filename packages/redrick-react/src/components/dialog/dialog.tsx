@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { IconX } from '../../lib/icons.tsx';
 import './dialog.css';
 
 const Trigger = RACDialogTrigger;
@@ -36,19 +37,37 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { shade?: DialogS
   );
 });
 
-const Panel = forwardRef<HTMLDivElement, DialogProps & { dividers?: boolean; glass?: boolean }>(
-  function DialogPanel({ className, dividers = false, glass = false, ...props }, ref) {
-    return (
-      <RACDialog
-        ref={ref}
-        data-dividers={dividers ? 'true' : undefined}
-        data-glass={glass ? 'true' : undefined}
-        className={cx('rdk-dialog__panel', className)}
-        {...props}
-      />
-    );
-  },
-);
+const Panel = forwardRef<
+  HTMLDivElement,
+  DialogProps & { dividers?: boolean; glass?: boolean; closeButton?: boolean }
+>(function DialogPanel({ className, dividers = false, glass = false, closeButton = true, children, ...props }, ref) {
+  return (
+    <RACDialog
+      ref={ref}
+      data-dividers={dividers ? 'true' : undefined}
+      data-glass={glass ? 'true' : undefined}
+      data-close={closeButton ? 'true' : 'false'}
+      className={cx('rdk-dialog__panel', className)}
+      {...props}
+    >
+      {(renderProps) => (
+        <>
+          {typeof children === 'function' ? children(renderProps) : children}
+          {closeButton ? (
+            // Last in the DOM so the first tab stop stays on the dialog's content, first in the eye.
+            <RACButton
+              slot='close'
+              className='rdk-dialog__close'
+              aria-label='Close'
+            >
+              <IconX />
+            </RACButton>
+          ) : null}
+        </>
+      )}
+    </RACDialog>
+  );
+});
 
 /** Title and description together, so a divider can sit under both rather than under one of them. */
 const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function DialogHeader(
