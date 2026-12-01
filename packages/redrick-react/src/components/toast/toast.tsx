@@ -27,6 +27,11 @@ export interface ToastProps {
   className?: string;
   /** How many toasts stay visible before the rest fold behind a counter. */
   maxVisible?: number;
+  /**
+   * `solid` for app chrome, `glass` when the toast floats over content the user should still sense —
+   * the tone tint stays, the surface becomes translucent and blurs what is behind it.
+   */
+  variant?: 'solid' | 'glass';
 }
 
 /**
@@ -37,6 +42,7 @@ export function Toast({
   queue,
   className,
   maxVisible = 3,
+  variant = 'solid',
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
@@ -70,6 +76,7 @@ export function Toast({
               toast={toast}
               className='rdk-toast'
               data-tone={toast.content.tone ?? 'neutral'}
+              data-variant={variant}
               data-hidden={hidden ? 'true' : undefined}
             >
               <span

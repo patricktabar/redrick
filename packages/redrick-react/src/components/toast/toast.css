@@ -103,6 +103,19 @@
     color: var(--rdk-toast-ink);
   }
 
+  /*
+   * Glass toast: the tone tint survives as a translucent wash, the blur carries the "floating over
+   * your work" cue, and the inner highlight keeps the edge from dissolving into the backdrop.
+   */
+  .rdk-toast[data-variant='glass'] {
+    background: color-mix(in oklab, var(--rdk-toast-bg, var(--rdk-color-bg-raised)) 62%, transparent);
+    border-color: var(--rdk-toast-border, var(--rdk-color-glass-border));
+    backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.5);
+    box-shadow:
+      var(--rdk-elevation-overlay),
+      inset 0 1px 0 var(--rdk-color-glass-highlight);
+  }
+
   .rdk-toast[data-animation='entering'] {
     animation: rdk-toast-in var(--rdk-motion-duration) var(--rdk-motion-ease);
   }

@@ -71,3 +71,49 @@ export const Stacked: Story = {
     );
   },
 };
+
+/** Glass toasts over content: the tone survives as a tint, the page stays visible behind the blur. */
+export const Glass: Story = {
+  render: () => {
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 6 });
+    const push = (tone: ToastContent['tone'], title: string, description?: string) =>
+      q.add({ title, description, tone });
+    return (
+      <div
+        style={{
+          position: 'relative',
+          minBlockSize: '16rem',
+          padding: 'var(--rdk-space-500)',
+          borderRadius: 'var(--rdk-radius-surface)',
+          background:
+            'linear-gradient(135deg, var(--rdk-color-accent-4), transparent 55%), repeating-linear-gradient(90deg, var(--rdk-color-neutral-3) 0 14px, transparent 14px 28px)',
+        }}
+      >
+        <div style={{ display: 'flex', gap: 'var(--rdk-space-200)', flexWrap: 'wrap' }}>
+          <button
+            type='button'
+            onClick={() => push('success', 'Upload complete', '3 files · 12 MB')}
+          >
+            Success
+          </button>
+          <button
+            type='button'
+            onClick={() => push('danger', 'Deploy failed', 'Build exited with code 1')}
+          >
+            Failure
+          </button>
+          <button
+            type='button'
+            onClick={() => push('neutral', 'Invoice sent', 'INV-1042')}
+          >
+            Neutral
+          </button>
+        </div>
+        <Toast
+          queue={q}
+          variant='glass'
+        />
+      </div>
+    );
+  },
+};
