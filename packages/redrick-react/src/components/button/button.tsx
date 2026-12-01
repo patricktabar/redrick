@@ -27,6 +27,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   return (
     <RACButton
       ref={ref}
+      isPending={isPending}
       data-emphasis={resolved}
       // A gradient fill is a surface, not a state: it takes the tone's two ramp stops from the
       // shared utility, so a theme that moves the accent moves the button with it.
