@@ -215,7 +215,7 @@ export function BarChart({
             showGrid={showGrid}
             rtl={rtl}
           />
-          {series.map((s, index) => (
+          {series.map((s) => (
             <Bar
               key={s.key}
               dataKey={s.key}
