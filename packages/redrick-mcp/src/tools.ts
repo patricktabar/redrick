@@ -170,34 +170,29 @@ export const handlers = {
       if (seen.has(name)) continue;
       seen.add(name);
       if (known.has(name)) continue;
-      // Suggest by the longest matching prefix first, then fall back to a short edit distance, so a
-      // typo like --rdk-color-fgg-default still lands on --rdk-color-fg-default.
+      // Suggest the closest name by edit distance, with a nudge towards the same token group:
+      // a typo inside --rdk-color-* should offer another colour, not a spacing token.
       const segments = name.split('-');
-      let near: string[] = [];
-      for (let depth = segments.length - 1; depth >= 2 && near.length === 0; depth -= 1) {
-        const prefix = segments.slice(0, depth).join('-');
-        near = [...known].filter((candidate) => candidate.startsWith(prefix)).slice(0, 3);
-      }
-      if (near.length === 0) {
-        const distance = (a: string, b: string) => {
-          const row = Array.from({ length: b.length + 1 }, (_, i) => i);
-          for (let i = 1; i <= a.length; i += 1) {
-            let prev = row[0]!;
-            row[0] = i;
-            for (let j = 1; j <= b.length; j += 1) {
-              const temp = row[j]!;
-              row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-              prev = temp;
-            }
+      const group = segments.slice(0, 3).join('-');
+      const distance = (a: string, b: string) => {
+        const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+        for (let i = 1; i <= a.length; i += 1) {
+          let prev = row[0]!;
+          row[0] = i;
+          for (let j = 1; j <= b.length; j += 1) {
+            const temp = row[j]!;
+            row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+            prev = temp;
           }
-          return row[b.length]!;
-        };
-        near = [...known]
-          .map((candidate) => ({ candidate, d: distance(name, candidate) }))
-          .sort((x, y) => x.d - y.d)
-          .slice(0, 2)
-          .map((entry) => entry.candidate);
-      }
+        }
+        return row[b.length]!;
+      };
+      const pool = [...known].filter((candidate) => candidate.startsWith(group));
+      const near = (pool.length >= 2 ? pool : [...known])
+        .map((candidate) => ({ candidate, d: distance(name, candidate) }))
+        .sort((x, y) => x.d - y.d)
+        .slice(0, 2)
+        .map((entry) => entry.candidate);
       warnings.push(
         `unknown token ${name}${near.length ? `; did you mean ${near.join(', ')}?` : ' — call list_tokens'}`,
       );
