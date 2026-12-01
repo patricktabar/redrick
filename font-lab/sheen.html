@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — sheen variants</title>
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/themes/index.css" />
+    <style>
+      :root {
+        --sheet: #ffffff;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #fff;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #111;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      p.lead {
+        margin: 0 0 20px;
+        font-size: 13px;
+        color: #555;
+        max-width: 78ch;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 120px 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .row-label {
+        font-size: 12px;
+        font-weight: 600;
+        padding-top: 6px;
+      }
+      .row-label small {
+        display: block;
+        font-weight: 400;
+        color: #666;
+        margin-top: 2px;
+      }
+      .scheme {
+        padding: 16px;
+        border: 1px solid #e4e4e7;
+        border-radius: 10px;
+        background: var(--rdk-color-bg-canvas);
+        color: var(--rdk-color-fg-default);
+      }
+      .scheme-title {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--rdk-color-fg-subtle);
+        margin-bottom: 10px;
+      }
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+      /* The three surfaces a sheen lands on: a filled action, a field, a raised panel. */
+      .swatch {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        font-size: 13px;
+        border-radius: var(--rdk-radius-sm);
+      }
+      .swatch--button {
+        block-size: 32px;
+        inline-size: 104px;
+        color: var(--rdk-color-accent-on-solid);
+        background-color: var(--rdk-color-accent-solid);
+        border: 0;
+        font-weight: 560;
+      }
+      .swatch--field {
+        block-size: 32px;
+        color: var(--rdk-color-fg-default);
+        background-color: var(--rdk-color-bg-raised);
+        border: 1px solid var(--rdk-color-border-default);
+      }
+      .swatch--panel {
+        block-size: 56px;
+        align-items: flex-start;
+        padding-top: 8px;
+        color: var(--rdk-color-fg-default);
+        background-color: var(--rdk-color-bg-raised);
+        border: 1px solid var(--rdk-color-border-subtle);
+        border-radius: var(--rdk-radius-surface);
+        box-shadow: var(--rdk-elevation-raised);
+      }
+      .caption {
+        font-size: 11px;
+        color: var(--rdk-color-fg-subtle);
+        margin-top: 6px;
+      }
+
+      /* v-a: today */
+      .v-a .swatch {
+        background-image: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 5%, transparent) 0%, transparent 65%);
+      }
+      /* v-b */
+      .v-b .swatch {
+        background-image: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 10%, transparent) 0%, transparent 70%);
+      }
+      /* v-c */
+      .v-c .swatch {
+        background-image: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 14%, transparent) 0%, transparent 75%);
+      }
+      /* v-d: light and dark diverge — dark surfaces read flatter, so they get more tint */
+      .v-d.scheme[data-rdk-theme='redrick-light'] .swatch {
+        background-image: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 10%, transparent) 0%, transparent 70%);
+      }
+      .v-d.scheme[data-rdk-theme='redrick-dark'] .swatch {
+        background-image: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 12%, transparent) 0%, transparent 72%);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sheen variants</h1>
+    <p class="lead">
+      The same three surfaces — filled button, field, raised panel — with four strengths of the vertical sheen. The tint is the ink
+      at N% fading out; everything else is identical. Each variant is shown on the light and the dark theme.
+    </p>
+    <div class="grid">
+      <div></div>
+      <div class="scheme-title">Light</div>
+      <div class="scheme-title">Dark</div>
+
+      <div class="row-label">A — today<small>5% → 65%</small></div>
+      <div class="scheme v-a" data-rdk-theme="redrick-light">
+        <div class="stack">
+          <div class="swatch swatch--button" id="a-l-button">Deploy</div>
+          <div class="swatch swatch--field" id="a-l-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="a-l-panel">Panel</div>
+        </div>
+      </div>
+      <div class="scheme v-a" data-rdk-theme="redrick-dark">
+        <div class="stack">
+          <div class="swatch swatch--button" id="a-d-button">Deploy</div>
+          <div class="swatch swatch--field" id="a-d-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="a-d-panel">Panel</div>
+        </div>
+      </div>
+
+      <div class="row-label">B<small>10% → 70%</small></div>
+      <div class="scheme v-b" data-rdk-theme="redrick-light">
+        <div class="stack">
+          <div class="swatch swatch--button" id="b-l-button">Deploy</div>
+          <div class="swatch swatch--field" id="b-l-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="b-l-panel">Panel</div>
+        </div>
+      </div>
+      <div class="scheme v-b" data-rdk-theme="redrick-dark">
+        <div class="stack">
+          <div class="swatch swatch--button" id="b-d-button">Deploy</div>
+          <div class="swatch swatch--field" id="b-d-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="b-d-panel">Panel</div>
+        </div>
+      </div>
+
+      <div class="row-label">C<small>14% → 75%</small></div>
+      <div class="scheme v-c" data-rdk-theme="redrick-light">
+        <div class="stack">
+          <div class="swatch swatch--button" id="c-l-button">Deploy</div>
+          <div class="swatch swatch--field" id="c-l-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="c-l-panel">Panel</div>
+        </div>
+      </div>
+      <div class="scheme v-c" data-rdk-theme="redrick-dark">
+        <div class="stack">
+          <div class="swatch swatch--button" id="c-d-button">Deploy</div>
+          <div class="swatch swatch--field" id="c-d-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="c-d-panel">Panel</div>
+        </div>
+      </div>
+
+      <div class="row-label">D — split<small>light 10% / dark 12%</small></div>
+      <div class="scheme v-d" data-rdk-theme="redrick-light">
+        <div class="stack">
+          <div class="swatch swatch--button" id="d-l-button">Deploy</div>
+          <div class="swatch swatch--field" id="d-l-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="d-l-panel">Panel</div>
+        </div>
+      </div>
+      <div class="scheme v-d" data-rdk-theme="redrick-dark">
+        <div class="stack">
+          <div class="swatch swatch--button" id="d-d-button">Deploy</div>
+          <div class="swatch swatch--field" id="d-d-field">jane@acme.com</div>
+          <div class="swatch swatch--panel" id="d-d-panel">Panel</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">
+      A is what ships today. D is the only variant where light and dark use different strengths: the dark surface absorbs less of an
+      ink tint, so it takes more to be seen.
+    </p>
+  </body>
+</html>
