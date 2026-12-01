@@ -83,6 +83,16 @@ queue.add({ title: 'Upload failed', tone: 'danger' })```
 | Keep the message one line | Put a paragraph in a toast |
 | Use it for confirmations | Use it for errors the user must fix — that is a Banner |
 
+## Not yet
+
+- **Actions.** `ToastContent` carries title, description and tone; there is no action slot, so
+  "Undo" is not available yet.
+- **Promise toasts.** A toast that moves from loading to success or error is not modelled.
+- **Pause on hover.** Timers keep running while the pointer is inside the stack. The stack unfolds
+  on hover, but a toast will still dismiss under the pointer.
+- **Placement.** The region is fixed to the bottom end; the other five corners are a CSS change, not
+  a prop.
+
 ## Related
 
 Components/Banner · Components/Dialog · guides/feedback

@@ -40,7 +40,7 @@ The verdict column is the decision this analysis asks for: **adopt** (we should 
 | Feature | Documented by | Redrick | Evidence | Verdict |
 | --- | --- | --- | --- | --- |
 | Modal + non-modal | R, A | **partial** | `isDismissable` reaches React Aria via props, no story, no doc | document |
-| Alert dialog semantics (`role="alertdialog"`) | R, A, M | **none** | no `role` passthrough in `dialog.tsx` | adopt |
+| Alert dialog semantics (`role="alertdialog"`) | R, A, M | **have** | `role='alertdialog'` in the `Destructive` story; measured in the browser: role present, `aria-labelledby` wired | — |
 | Title / description wired to `aria-labelledby` | all six | **have** | `Dialog.Title`, `Dialog.Description` | — |
 | Close button | R, M, N | **have** | `closeButton` prop, shared `CloseButton` at 28px | — |
 | Full-screen / sheet placements | M (`fullScreen`), N (`centered`) | **partial** | separate `sheet` family rather than a dialog prop | deliberate |
@@ -50,8 +50,11 @@ The verdict column is the decision this analysis asks for: **adopt** (we should 
 | Outside click / escape control | R (`onInteractOutside`), M (`disableEscapeKeyDown`) | **partial** | `isDismissable`, `isKeyboardDismissDisabled` pass through | document |
 | Glass panel, scrim shades | — (nobody else ships this) | **have** | `glass`, `data-rdk-scrim`, `data-rdk-shade` | — |
 
-The gap that matters is **alertdialog**: a destructive confirmation announced as a plain dialog is
-an accessibility defect, not a missing nicety.
+**Correction, same day.** The first draft of this table listed `role="alertdialog"` as missing; the
+`Destructive` story already sets it and the browser reports `role=alertdialog` with
+`aria-labelledby` wired. The row above was wrong, not the component. The general lesson holds and
+was applied to the rest of the file: a status of *none* means the family source was read and the
+attribute is absent, not that the word did not appear in a grep.
 
 ## 2. Menu
 
@@ -214,21 +217,20 @@ story, MDX, MCP), not a sprint commitment.
 
 | # | Gap | Family | Why it ranks here | Cost |
 | --- | --- | --- | --- | --- |
-| 1 | `role="alertdialog"` | dialog | accessibility defect on destructive confirmations | S |
-| 2 | `isPending` on buttons | button | every form in the console fakes it with disabled | S |
-| 3 | Toast actions / undo | toast | the most-requested toast feature across products | S |
-| 4 | Character count on fields | forms | accessibility-adjacent, trivially expected | S |
-| 5 | Vertical tabs + overflow "More" | tabs | every product nav eventually needs it | M |
-| 6 | Breadcrumb collapse | breadcrumbs | long paths are the normal case, not the edge | M |
-| 7 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
-| 8 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
-| 9 | Toast promise + pause on hover | toast | table stakes against sonner | M |
-| 10 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
-| 11 | Tag avatar and `+N` overflow | tags | identity and density | S |
-| 12 | Skeleton circle | skeleton | avatar placeholders | S |
-| 13 | Dialog sizes | dialog | composition today, prop tomorrow | S |
-| 14 | Accordion single-open group | disclosure | FAQ and settings panels | S |
-| 15 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
+| 1 | `isPending` on buttons | button | every form in the console fakes it with `isDisabled` | S |
+| 2 | Toast actions / undo | toast | the most-requested toast feature across products | S |
+| 3 | Character count on fields | forms | expected by every user who has typed into a form | S |
+| 4 | Vertical tabs + overflow "More" | tabs | every product nav eventually needs it | M |
+| 5 | Breadcrumb collapse | breadcrumbs | long paths are the normal case, not the edge | M |
+| 6 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
+| 7 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
+| 8 | Toast promise + pause on hover | toast | table stakes against sonner | M |
+| 9 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
+| 10 | Tag avatar and `+N` overflow | tags | identity and density | S |
+| 11 | Skeleton circle | skeleton | avatar placeholders | S |
+| 12 | Dialog sizes | dialog | composition today, prop tomorrow | S |
+| 13 | Accordion single-open group | disclosure | FAQ and settings panels | S |
+| 14 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
 
 ## What we deliberately do not do
 

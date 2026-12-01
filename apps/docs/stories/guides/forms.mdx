@@ -87,3 +87,14 @@ All sizes`, not asserted:
 A group passes its size to its options: `RadioGroup size='lg'` sizes every `Radio` inside, and an
 individual option may still override it. If a control is missing a step, it does not fall back
 silently any more — that is what the grid is for.
+
+## What forms do not do yet
+
+- **Character count.** No `TextField.Count`; `maxLength` exists but nothing reads it back.
+- **Password reveal.** No password field.
+- **Pending fields.** Validation that runs against a server has no busy state.
+- **Date presets.** A range picker ships without a "Last 7 days" rail.
+- **Number formatting.** Steppers and addons exist; `formatter` / `parser` do not, so currencies are
+  formatted by the caller.
+
+These are catalogued with the systems that document them in `Guides/Parity with other systems`.

@@ -126,6 +126,17 @@ Font roles follow: `label` → `control` → `body`.
 | Use `tone="danger"` for destructive actions       | Use a red solid for "Continue"                 |
 | Reach for `Link` when the result is a navigation  | Put `href` on `Button`                         |
 
+## Not yet
+
+- **Pending state.** There is no `isPending`: a submit button today is disabled by hand, which loses
+  the label and the width. Until it ships, keep the label and swap the icon for a spinner.
+- **Icon-only shape.** Sizing supports an icon-only button; a circle or square shape variant is not a
+  prop yet.
+- **Split button.** An action with a menu attached is composed from `Button` and `Menu.Trigger`
+  today, with no shared part.
+
+`href` is deliberately absent: navigate with `Link`, style it as a button.
+
 ## Related
 
 `Link` · `IconButton` (planned) · Foundations/Appearance · Foundations/Color

@@ -97,6 +97,14 @@ Disabled tabs stay in the tab order for arrow navigation but cannot be selected.
 | Use tabs for sibling views            | Use them as the primary site navigation                 |
 | Name the list                         | Leave `aria-label` off when there is no visible heading |
 
+## Not yet
+
+- **Vertical orientation.** React Aria supports it; the family does not pass `orientation` through.
+- **Overflow.** Long tab lists scroll horizontally. A "More" menu that absorbs the overflowing tabs
+  is not built yet.
+- **Lazy panels.** Every panel renders; deferring the content of an unselected tab is left to the
+  consumer.
+
 ## Related
 
 Components/Disclosure · Components/Link · guides/navigation
