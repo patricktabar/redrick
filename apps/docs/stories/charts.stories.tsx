@@ -8,7 +8,7 @@ const meta = {
   // story overrides it with the chart it actually draws.
   component: LineChart,
   parameters: { layout: 'padded' },
-} satisfies Meta<typeof LineChart>;
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -30,8 +30,6 @@ const series = [
 ];
 
 export const Line: StoryObj<typeof LineChart> = {
-  // Args-only story: without the component annotation Storybook has nothing to render the args with.
-  component: LineChart,
   args: {
     title: 'Revenue vs costs',
     description: 'Last six months, in USD',
