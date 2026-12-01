@@ -5,6 +5,7 @@ import {
   NavigationTreeItem as RACNavigationTreeItem,
   NavigationTreeItemContent as RACNavigationTreeItemContent,
   NavigationTreeSection as RACNavigationTreeSection,
+  type ButtonProps,
   type NavigationTreeItemProps,
   type NavigationTreeProps,
   type NavigationTreeSectionProps,
