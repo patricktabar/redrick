@@ -55,7 +55,7 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
     success: (title, description, extra) => push('success', title, description, extra),
     warning: (title, description, extra) => push('warning', title, description, extra),
     error: (title, description, extra) => push('danger', title, description, extra),
-    dismiss: (key) => queue.close(key),
+    dismiss: (key) => queue.close(String(key)),
     dismissAll: () => queue.clear(),
   };
 }

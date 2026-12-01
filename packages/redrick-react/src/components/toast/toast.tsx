@@ -83,10 +83,9 @@ export function Toast({
   const [visible, setVisible] = useState(() => [...queue.visibleToasts]);
   useEffect(() => queue.subscribe(() => setVisible([...queue.visibleToasts])), [queue]);
   useEffect(() => {
-    // `process` is not defined in a browser bundle: guard, then look.
-    const isProduction =
-      typeof process !== 'undefined' && (process as { env?: Record<string, string> }).env?.NODE_ENV === 'production';
-    if (isProduction) return;
+    // A browser bundle has no `process`: read it off globalThis and treat absence as development.
+    const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+    if (env?.NODE_ENV === 'production') return;
     if (mountedQueues.has(queue)) {
       console.warn(
         'Redrick: this ToastQueue is mounted in more than one <Toast>. One region per queue, or every toast is announced twice.',
