@@ -118,20 +118,26 @@ export const Glass: Story = {
   },
 };
 
+/**
+ * The queue lives at module scope: a queue created inside render is a new queue on every render, so a
+ * click adds to a queue the mounted region is not listening to and nothing appears.
+ */
+const undoQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+let deleted = 0;
+const actionOnlyQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+
 /** Undo is an action whose handler reverses the change; the toast still dismisses itself on its own. */
 export const Undo: Story = {
   render: () => {
-    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
-    let deleted = 0;
     return (
       <>
-        <Toast queue={q} />
+        <Toast queue={undoQueue} />
         <div style={{ display: 'flex', gap: 8 }}>
           <Button
             tone='danger'
             onClick={() => {
               deleted += 1;
-              showToast(q, {
+              showToast(undoQueue, {
                 title: `Deleted ${deleted} invoice${deleted === 1 ? '' : 's'}`,
                 tone: 'danger',
                 action: { label: 'Undo', onAction: () => (deleted -= 1) },
@@ -143,7 +149,7 @@ export const Undo: Story = {
           <Button
             emphasis='outline'
             onClick={() =>
-              showToast(q, {
+              showToast(undoQueue, {
                 title: 'Sync paused',
                 description: 'Resumes when the connection returns',
                 tone: 'warning',
@@ -162,17 +168,16 @@ export const Undo: Story = {
 /** `closeButton={false}` leaves the action as the only exit: use it for decisions, not for news. */
 export const ActionOnly: Story = {
   render: () => {
-    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
     return (
       <>
         <Toast
-          queue={q}
+          queue={actionOnlyQueue}
           closeButton={false}
         />
         <Button
           onClick={() =>
             showToast(
-              q,
+              actionOnlyQueue,
               {
                 title: 'New version available',
                 description: 'Reload to get the update',
