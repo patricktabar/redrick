@@ -39,22 +39,22 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { shade?: DialogS
 
 const Panel = forwardRef<
   HTMLDivElement,
-  DialogProps & { dividers?: boolean; glass?: boolean; closeButton?: boolean }
->(function DialogPanel({ className, dividers = false, glass = false, closeButton = true, children, ...props }, ref) {
+  DialogProps & { dividers?: boolean; glass?: boolean; hideCloseButton?: boolean }
+>(function DialogPanel({ className, dividers = false, glass = false, hideCloseButton = false, children, ...props }, ref) {
   return (
     <RACDialog
       ref={ref}
       data-dividers={dividers ? 'true' : undefined}
       data-glass={glass ? 'true' : undefined}
       data-rdk-sheen={glass ? undefined : 'true'}
-      data-close={closeButton ? 'true' : 'false'}
+      data-close={hideCloseButton ? 'false' : 'true'}
       className={cx('rdk-dialog__panel', className)}
       {...props}
     >
       {(renderProps) => (
         <>
           {typeof children === 'function' ? children(renderProps) : children}
-          {closeButton ? (
+          {hideCloseButton ? null : (
             // Last in the DOM so the first tab stop stays on the dialog's content, first in the eye.
             <CloseButton
               slot='close'

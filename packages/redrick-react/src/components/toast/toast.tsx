@@ -56,8 +56,11 @@ export interface ToastProps {
    * the tone tint stays, the surface becomes translucent and blurs what is behind it.
    */
   variant?: 'solid' | 'glass';
-  /** The dismiss control. A toast with an action still offers both exits unless you say otherwise. */
-  closeButton?: boolean;
+  /**
+   * Hide the dismiss control. Present by default: a toast with an action still offers both exits —
+   * hiding it is a decision, so it reads as a hide flag rather than a boolean to switch on.
+   */
+  hideCloseButton?: boolean;
 }
 
 /**
@@ -69,7 +72,7 @@ export function Toast({
   className,
   maxVisible = 3,
   variant = 'solid',
-  closeButton = true,
+  hideCloseButton = false,
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
@@ -141,14 +144,14 @@ export function Toast({
                   {toast.content.action.label}
                 </button>
               ) : null}
-              {closeButton ? (
+              {hideCloseButton ? null : (
                 <CloseButton
                   slot='close'
                   size='sm'
                   label='Dismiss'
                   className='rdk-toast__close'
                 />
-              ) : null}
+              )}
             </RACToast>
           );
         }}

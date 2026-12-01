@@ -165,14 +165,14 @@ export const Undo: Story = {
   },
 };
 
-/** `closeButton={false}` leaves the action as the only exit: use it for decisions, not for news. */
+/** `hideCloseButton` leaves the action as the only exit: use it for decisions, not for news. */
 export const ActionOnly: Story = {
   render: () => {
     return (
       <>
         <Toast
           queue={actionOnlyQueue}
-          closeButton={false}
+          hideCloseButton
         />
         <Button
           onClick={() =>

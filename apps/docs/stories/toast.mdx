@@ -54,7 +54,7 @@ Acting dismisses the toast; the action is not a second close button, it is the e
 something. `showToast` applies the system timeout (5s) so the number lives in one place; pass
 `{ timeout: 8000 }` for a longer read, or `{ timeout: null }` for a toast that waits for the user.
 
-`closeButton={false}` on `<Toast>` leaves the action as the only exit. Use it for decisions — "new
+`hideCloseButton` on `<Toast>` leaves the action as the only exit. Use it for decisions — "new
 version, reload" — never for news: a notification you cannot dismiss is a notification that traps
 someone who does not want to act.
 
