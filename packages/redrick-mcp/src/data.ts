@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { registry, type FamilyEntry } from '@patricktabar/redrick-react/registry';
 
@@ -106,17 +106,106 @@ export function presetTokens(id: string): Record<string, string> {
  * Docs pages live in the docs app, which is not part of the published package: the server reads them
  * from the repo when the docs checkout is next to the packages, and reports absence otherwise.
  */
-export function docsFor(id: string): string | null {
-  const candidates = [
-    new URL(`../../../apps/docs/stories/${id}.mdx`, import.meta.url),
-    new URL(`../../docs/stories/${id}.mdx`, import.meta.url),
-  ];
-  for (const candidate of candidates) {
+const docsDirs = [
+  new URL('../../../apps/docs/stories/', import.meta.url),
+  new URL('../../docs/stories/', import.meta.url),
+];
+
+const analysisDirs = [
+  new URL('../../../docs/analysis/', import.meta.url),
+  new URL('../../docs/analysis/', import.meta.url),
+];
+
+function readFirst(dirs: URL[], file: string): string | null {
+  for (const dir of dirs) {
     try {
-      return readFileSync(fileURLToPath(candidate), 'utf8');
+      return readFileSync(fileURLToPath(new URL(file, dir)), 'utf8');
     } catch {
       continue;
     }
   }
   return null;
+}
+
+export function docsFor(id: string): string | null {
+  return readFirst(docsDirs, `${id}.mdx`);
+}
+
+export function guideFor(id: string): string | null {
+  return readFirst(docsDirs, `guides/${id}.mdx`);
+}
+
+export function parityFor(): string | null {
+  return readFirst(analysisDirs, 'component-parity.md');
+}
+
+export interface GuideEntry {
+  id: string;
+  title: string;
+}
+
+/** Guides are the cross-family pages; their title is the first heading, not the filename. */
+export function listGuides(): GuideEntry[] {
+  for (const dir of docsDirs) {
+    try {
+      const folder = fileURLToPath(new URL('guides/', dir));
+      return readdirSync(folder)
+        .filter((file) => file.endsWith('.mdx'))
+        .map((file) => {
+          const id = file.replace(/\.mdx$/, '');
+          const text = readFileSync(`${folder}/${file}`, 'utf8');
+          const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? id;
+          return { id, title };
+        })
+        .sort((a, b) => a.id.localeCompare(b.id));
+    } catch {
+      continue;
+    }
+  }
+  return [];
+}
+
+export interface DocSection {
+  source: 'component' | 'guide' | 'analysis';
+  id: string;
+  title: string;
+  heading: string;
+  text: string;
+}
+
+/**
+ * A flat, section-level index rather than whole files: an agent asking "how do I show a busy button"
+ * should get the paragraph, not eight pages to read. Built once, then searched in memory.
+ */
+let sectionsCache: DocSection[] | null = null;
+
+export function loadDocsIndex(): DocSection[] {
+  if (sectionsCache) return sectionsCache;
+  const sections: DocSection[] = [];
+  const collect = (dirs: URL[], source: DocSection['source'], sub = '') => {
+    for (const dir of dirs) {
+      try {
+        const folder = fileURLToPath(new URL(sub, dir));
+        for (const file of readdirSync(folder)) {
+          if (!file.endsWith('.mdx') && !file.endsWith('.md')) continue;
+          const id = file.replace(/\.mdx$/, '').replace(/\.md$/, '');
+          const text = readFileSync(`${folder}/${file}`, 'utf8');
+          const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? id;
+          const parts = text.split(/\n(?=##\s)/);
+          for (const part of parts) {
+            const heading = /^#{1,2}\s+(.+)$/m.exec(part)?.[1]?.trim() ?? title;
+            sections.push({ source, id, title, heading, text: part.trim() });
+          }
+        }
+        break;
+      } catch {
+        continue;
+      }
+    }
+  };
+  collect(docsDirs, 'component');
+  collect(docsDirs, 'guide', 'guides/');
+  collect(analysisDirs, 'analysis');
+  sectionsCache = sections;
+  return sections;
 }

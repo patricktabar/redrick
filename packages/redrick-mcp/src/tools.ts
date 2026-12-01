@@ -2,6 +2,10 @@ import { generateTheme } from '@patricktabar/redrick-themes';
 import {
   docsFor,
   findFamily,
+  guideFor,
+  listGuides,
+  loadDocsIndex,
+  parityFor,
   findPreset,
   importSpecifier,
   listFamilies,
@@ -159,6 +163,20 @@ export const handlers = {
       }
     }
 
+    const known = new Set(tokensFor().map((entry) => entry.name));
+    const seen = new Set<string>();
+    for (const match of code.matchAll(/var\((--rdk-[a-z0-9-]+)/g)) {
+      const name = match[1]!;
+      if (seen.has(name)) continue;
+      seen.add(name);
+      if (known.has(name)) continue;
+      const prefix = name.replace(/-[^-]+$/, '');
+      const near = [...known].filter((candidate) => candidate.startsWith(prefix)).slice(0, 3);
+      warnings.push(
+        `unknown token ${name}${near.length ? `; did you mean ${near.join(', ')}?` : ' — call list_tokens'}`,
+      );
+    }
+
     for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
       warnings.push(`literal colour ${match[0]}; use a --rdk-* token or a theme variable`);
     }
@@ -168,6 +186,73 @@ export const handlers = {
 
     return asText({ ok: errors.length === 0, errors, warnings });
   },
+  /**
+   * Section-level search over the component pages, the guides and the parity analysis. The whole
+   * corpus is a few hundred kilobytes, so it is scanned in memory: no index to go stale, and the
+   * ranking is explainable (heading hits weigh more than body hits).
+   */
+  search_docs(args: { query?: string; limit?: number } = {}) {
+    const query = (args.query ?? '').trim().toLowerCase();
+    if (!query) return asText({ error: 'query is required, e.g. "focus ring" or "busy button"' });
+    const limit = Math.min(Math.max(args.limit ?? 5, 1), 20);
+    const terms = query.split(/\s+/).filter(Boolean);
+
+    const hits = loadDocsIndex()
+      .map((section) => {
+        const body = section.text.toLowerCase();
+        const heading = section.heading.toLowerCase();
+        let score = 0;
+        for (const term of terms) {
+          const inBody = body.split(term).length - 1;
+          score += inBody + (heading.includes(term) ? 4 : 0);
+        }
+        if (score === 0) return null;
+        const line =
+          section.text
+            .split('\n')
+            .find((candidate) => terms.some((term) => candidate.toLowerCase().includes(term))) ?? '';
+        return {
+          source: section.source,
+          id: section.id,
+          title: section.title,
+          heading: section.heading,
+          score,
+          snippet: line.replace(/\s+/g, ' ').trim().slice(0, 240),
+        };
+      })
+      .filter((hit): hit is NonNullable<typeof hit> => hit !== null)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+
+    return asText({ query, count: hits.length, hits });
+  },
+
+  list_guides() {
+    const guides = listGuides();
+    return asText({ count: guides.length, guides });
+  },
+
+  get_guide(args: { id?: string } = {}) {
+    if (!args.id) return asText({ error: 'id is required, e.g. "forms" or "data-tables"' });
+    const mdx = guideFor(args.id);
+    return mdx
+      ? asText({ id: args.id, mdx })
+      : asText({ error: `no guide "${args.id}" — call list_guides`, guides: listGuides().map((g) => g.id) });
+  },
+
+  /** The parity analysis, whole or per family section: what other systems do that we do not. */
+  get_parity(args: { family?: string; scope?: string } = {}) {
+    const md = parityFor();
+    if (!md) return asText({ error: 'the parity analysis is not in this checkout (docs/analysis/component-parity.md)' });
+    const key = (args.family ?? args.scope ?? '').trim().toLowerCase();
+    if (!key) return asText({ md });
+    const sections = md.split(/\n(?=##\s)/);
+    const match = sections.find((section) => section.toLowerCase().startsWith(`## ${key}`) || section.toLowerCase().includes(`## ${key}`));
+    return match
+      ? asText({ family: key, md: match })
+      : asText({ error: `no section for "${key}"`, sections: sections.filter((s) => s.startsWith('## ')).map((s) => s.split('\n')[0]) });
+  },
+
   get_token(args: { name: string }) {
     const name = args.name.startsWith('--') ? args.name : `--rdk-${args.name}`;
     const token = tokensFor().find((entry) => entry.name === name);

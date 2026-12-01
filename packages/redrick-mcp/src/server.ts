@@ -88,6 +88,50 @@ export function createServer() {
     async (args) => ({ content: [{ type: 'text', text: text(handlers.check_snippet(args)) }] }),
   );
 
+  server.registerTool(
+    'search_docs',
+    {
+      title: 'Search the documentation',
+      description:
+        'Searches every component page, guide and the parity analysis for a phrase and returns the matching sections with a snippet. Use it before inventing an API: "focus ring", "busy button", "pinned column".',
+      inputSchema: { query: z.string(), limit: z.number().optional() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.search_docs(args)) }] }),
+  );
+
+  server.registerTool(
+    'list_guides',
+    {
+      title: 'List the cross-family guides',
+      description:
+        'Lists the guides that explain how families work together: forms, data tables, accessibility, theming, density and the rest.',
+      inputSchema: {},
+    },
+    async () => ({ content: [{ type: 'text', text: text(handlers.list_guides()) }] }),
+  );
+
+  server.registerTool(
+    'get_guide',
+    {
+      title: 'Read one guide',
+      description:
+        'Returns the MDX of one guide by id (e.g. "forms", "data-tables"). Guides carry the rules that span families; component pages carry the parts.',
+      inputSchema: { id: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.get_guide(args)) }] }),
+  );
+
+  server.registerTool(
+    'get_parity',
+    {
+      title: 'What other systems do that Redrick does not',
+      description:
+        'Returns the parity analysis: per family, the features other design systems document, whether Redrick has them, and the verdict. Pass a family to get one section ("dialog", "menu", "table"). Check it before promising a feature.',
+      inputSchema: { family: z.string().optional() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.get_parity(args)) }] }),
+  );
+
   server.registerResource(
     'family',
     new ResourceTemplate('redrick://family/{id}', { list: undefined }),
