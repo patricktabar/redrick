@@ -143,7 +143,7 @@ export function parityFor(): string | null {
 export function notYetFor(id: string): string[] {
   const mdx = docsFor(id);
   if (!mdx) return [];
-  const section = /^##\s+Not yet\s*$([\s\S]*?)(?=^##\s|\Z)/m.exec(mdx)?.[1] ?? '';
+  const section = /^##\s+Not yet\s*$([\s\S]*?)(?=^##\s|$(?![\s\S]))/m.exec(mdx)?.[1] ?? '';
   const bullets: string[] = [];
   for (const line of section.split('\n')) {
     if (line.trim().startsWith('-')) bullets.push(line.replace(/^\s*-\s*/, '').trim());
