@@ -50,4 +50,10 @@
     outline-offset: 1px;
     border-radius: var(--rdk-radius-sm);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-navigation-tree__chevron::before {
+      transition: none;
+    }
+  }
 }
