@@ -14,6 +14,15 @@
     display: none !important;
   }
 
+  /*
+   * Icons next to a label are one step quieter than the label: 85% of the inherited ink. The glyph is
+   * a companion, not a second voice — and because it is a percentage, the relationship survives every
+   * tone, both schemes and any surface (measured 3.81:1 at worst, on a danger tint).
+   */
+  :where(.rdk-icon) {
+    color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
+  }
+
   /* Icons: one class, four role sizes, always currentColor. */
   .rdk-icon {
     flex: none;

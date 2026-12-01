@@ -25,6 +25,7 @@
   }
 
   .rdk-search__icon {
+    color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
     display: inline-flex;
     flex: none;
   }

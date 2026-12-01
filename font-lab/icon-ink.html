@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — icon ink next to label ink</title>
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/themes/index.css" />
+    <style>
+      body { margin: 0; padding: 22px; background: #fff; font-family: 'Inter', system-ui, sans-serif; color: #111; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 16px; font-size: 13px; color: #555; max-width: 96ch; }
+      .schemes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .scheme { padding: 14px; border: 1px solid #e4e4e7; border-radius: 10px; background: var(--rdk-color-bg-canvas); color: var(--rdk-color-fg-default); }
+      .hd { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--rdk-color-fg-subtle); margin-bottom: 10px; }
+      .row { display: grid; grid-template-columns: 84px 1fr 1fr 1fr 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rdk-color-border-subtle); }
+      .row:first-of-type { border-top: 0; }
+      .which { font-size: 10px; color: var(--rdk-color-fg-subtle); }
+      .cell { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 520; }
+      .glyph { inline-size: 16px; block-size: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; flex: none; }
+
+      /* A — same ink (today) */
+      .a .glyph { color: inherit; }
+      /* B — 85% of the ink */
+      .b .glyph { color: color-mix(in oklab, currentColor 85%, transparent); }
+      /* C — 72% of the ink */
+      .c .glyph { color: color-mix(in oklab, currentColor 72%, transparent); }
+      /* D — the muted ink step, same hue family */
+      .d .glyph { color: var(--rdk-color-fg-muted); }
+      .d.on-fill .glyph { color: color-mix(in oklab, currentColor 76%, transparent); }
+
+      /* surfaces */
+      .surface { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; }
+      .on-canvas { }
+      .on-raised { background: var(--rdk-color-bg-raised); border: 1px solid var(--rdk-color-border-default); }
+      .on-accent { background: var(--rdk-color-accent-bg); color: var(--rdk-color-accent-fg); }
+      .on-danger { background: var(--rdk-tone-danger-subtle); color: var(--rdk-tone-danger-on-subtle); }
+      .caption { font-size: 10px; color: var(--rdk-color-fg-subtle); margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Icon ink next to label ink</h1>
+    <p class="lead">
+      Four pairings on four surfaces. A is what ships today: the glyph and the label share one ink. B and C
+      dim the glyph by percentage of the ink, so the relationship survives every tone. D uses the muted ramp
+      step on neutral surfaces and a percentage on fills.
+    </p>
+    <div class="schemes">
+      <div class="scheme" data-rdk-theme="redrick-light">
+        <div class="hd">Light</div>
+        <div class="row"><span class="which"></span><span class="which">A · same</span><span class="which">B · 85%</span><span class="which">C · 72%</span><span class="which">D · muted step</span></div>
+
+        <div class="row">
+          <span class="which">canvas</span>
+          <span class="surface on-canvas a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas d"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+        </div>
+
+        <div class="row">
+          <span class="which">raised</span>
+          <span class="surface on-raised a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised d"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+        </div>
+
+        <div class="row">
+          <span class="which">accent fill</span>
+          <span class="surface on-accent a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent d on-fill"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+        </div>
+
+        <div class="row">
+          <span class="which">danger tint</span>
+          <span class="surface on-danger a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger d on-fill"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+        </div>
+        <div class="caption">A = today · B/C = percentage of the ink · D = muted ramp step on neutrals, percentage on fills</div>
+      </div>
+
+      <div class="scheme" data-rdk-theme="redrick-dark">
+        <div class="hd">Dark</div>
+        <div class="row"><span class="which"></span><span class="which">A · same</span><span class="which">B · 85%</span><span class="which">C · 72%</span><span class="which">D · muted step</span></div>
+        <div class="row">
+          <span class="which">canvas</span>
+          <span class="surface on-canvas a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+          <span class="surface on-canvas d"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Overview</span></span>
+        </div>
+        <div class="row">
+          <span class="which">raised</span>
+          <span class="surface on-raised a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+          <span class="surface on-raised d"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Menu item</span></span>
+        </div>
+        <div class="row">
+          <span class="which">accent fill</span>
+          <span class="surface on-accent a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+          <span class="surface on-accent d on-fill"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Deploy</span></span>
+        </div>
+        <div class="row">
+          <span class="which">danger tint</span>
+          <span class="surface on-danger a"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger b"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger c"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+          <span class="surface on-danger d on-fill"><svg class="glyph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg><span>Failed</span></span>
+        </div>
+        <div class="caption">Same four on the dark theme.</div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -46,7 +46,9 @@
     transition: scale var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /* The item's glyph is a companion to the label, one step quieter. */
   .rdk-menu__item-icon {
+    color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
     display: inline-flex;
     order: 1;
     color: var(--rdk-color-fg-muted);
