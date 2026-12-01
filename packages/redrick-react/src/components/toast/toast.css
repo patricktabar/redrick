@@ -176,18 +176,6 @@
     outline-offset: 1px;
   }
 
-  /*
-   * The dismiss takes the toast's own ink, not the page's muted one: on a tinted toast a grey X reads
-   * as a second, unrelated control. Neutral toasts fall back to the muted ink.
-   */
-  .rdk-toast__close {
-    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
-  }
-
-  .rdk-toast__close[data-hovered] {
-    color: var(--rdk-toast-ink, var(--rdk-color-fg-default));
-  }
-
   .rdk-toast__close {
     display: inline-flex;
     flex: none;
@@ -199,7 +187,8 @@
     border: 0;
     border-radius: var(--rdk-radius-sm);
     background: transparent;
-    color: var(--rdk-color-fg-muted);
+    /* The toast's own ink: a grey X on a tinted toast reads as a second, unrelated control. */
+    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
     cursor: pointer;
   }
 
@@ -210,7 +199,7 @@
 
   .rdk-toast__close[data-hovered] {
     background: var(--rdk-color-bg-hover);
-    color: var(--rdk-color-fg-default);
+    color: var(--rdk-toast-ink, var(--rdk-color-fg-default));
   }
 
   @keyframes rdk-toast-in {
