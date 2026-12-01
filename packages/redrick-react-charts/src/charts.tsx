@@ -261,6 +261,8 @@ export interface ScatterChartProps extends Omit<ChartFrameProps, 'series' | 'xKe
   xKey: string;
   yKey: string;
   series: SeriesSpec[];
+  /** Any Recharts child, rendered after the points. */
+  children?: ReactNode;
   xLabel?: string;
   yLabel?: string;
 }
