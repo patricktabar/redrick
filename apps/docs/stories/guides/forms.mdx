@@ -88,6 +88,18 @@ A group passes its size to its options: `RadioGroup size='lg'` sizes every `Radi
 individual option may still override it. If a control is missing a step, it does not fall back
 silently any more — that is what the grid is for.
 
+## Read-only versus disabled
+
+Two different states, two different jobs, and only one of them leaves the value in the form:
+
+- **Read-only** (`isReadOnly`) keeps the value visible, keeps it in the submitted form, and removes
+  it from the tab order for edits. Use it for a field the current role may see but not change.
+- **Disabled** (`isDisabled`) removes the value from the form and from the accessibility tree. Use it
+  only when the field is not part of this task at all.
+
+Styling follows: read-only keeps `fg-default` ink on a quiet surface, disabled drops to
+`fg-disabled`. A disabled field that the form still needs is the most common form bug there is.
+
 ## What forms do not do yet
 
 - **Character count.** No `TextField.Count`; `maxLength` exists but nothing reads it back.

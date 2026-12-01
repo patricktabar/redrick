@@ -97,6 +97,22 @@ Disabled tabs stay in the tab order for arrow navigation but cannot be selected.
 | Use tabs for sibling views            | Use them as the primary site navigation                 |
 | Name the list                         | Leave `aria-label` off when there is no visible heading |
 
+## Activation
+
+Tabs follow the WAI-ARIA pattern: arrow keys move focus, and the panel follows focus
+(`keyboardActivation='automatic'`, React Aria's default). When selecting a tab is expensive — it
+fetches, it writes, it starts a job — pass `keyboardActivation='manual'` on `Tabs.Root`: arrows move
+focus, Enter or Space selects. The prop reaches React Aria untouched.
+
+```tsx
+<Tabs.Root keyboardActivation='manual'>
+  <Tabs.List aria-label='Billing'>
+    <Tabs.Tab id='usage'>Usage</Tabs.Tab>
+    <Tabs.Tab id='invoices'>Invoices</Tabs.Tab>
+  </Tabs.List>
+</Tabs.Root>
+```
+
 ## Not yet
 
 - **Vertical orientation.** React Aria supports it; the family does not pass `orientation` through.

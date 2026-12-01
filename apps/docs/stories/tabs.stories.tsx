@@ -39,3 +39,22 @@ export const WithDisabled: Story = {
     </Tabs.Root>
   ),
 };
+
+/** Arrow keys move focus; Enter selects. For tabs whose panel does work when it opens. */
+export const ManualActivation: Story = {
+  render: () => (
+    <Tabs.Root
+      defaultSelectedKey='usage'
+      keyboardActivation='manual'
+    >
+      <Tabs.List aria-label='Billing'>
+        <Tabs.Tab id='usage'>Usage</Tabs.Tab>
+        <Tabs.Tab id='invoices'>Invoices</Tabs.Tab>
+        <Tabs.Tab id='payment'>Payment method</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel id='usage'>Requests this month.</Tabs.Panel>
+      <Tabs.Panel id='invoices'>Invoices and receipts.</Tabs.Panel>
+      <Tabs.Panel id='payment'>Card on file.</Tabs.Panel>
+    </Tabs.Root>
+  ),
+};

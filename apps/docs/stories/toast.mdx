@@ -83,6 +83,20 @@ queue.add({ title: 'Upload failed', tone: 'danger' })```
 | Keep the message one line | Put a paragraph in a toast |
 | Use it for confirmations | Use it for errors the user must fix — that is a Banner |
 
+## Glass
+
+`variant='glass'` makes the toast translucent over the tone: the fill is the tone's subtle colour at
+46% with `backdrop-filter: blur(24px) saturate(1.5)`, and the description switches to full ink
+because there is no opaque floor under it. Use it when the toast floats over content the reader
+should still sense — a canvas, a document, a video. Keep solid for application chrome.
+
+```tsx
+<Toast
+  queue={queue}
+  variant='glass'
+/>
+```
+
 ## Not yet
 
 - **Actions.** `ToastContent` carries title, description and tone; there is no action slot, so

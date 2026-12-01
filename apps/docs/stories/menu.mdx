@@ -184,6 +184,18 @@ Shortcuts are hints, not bindings: keep the real handler on the page's keydown l
 | Put destructive items last          | Mix Delete between Rename and Duplicate |
 | Give the trigger an accessible name | Leave an icon-only trigger unlabelled   |
 
+## Placement
+
+`Menu.Popover` is a React Aria popover, so `placement` and `offset` work as they do on `Popover`:
+
+```tsx
+<Menu.Popover placement='bottom start' offset={4}>
+```
+
+Collision is handled by the overlay: a menu near the bottom of the viewport flips above the trigger
+rather than being clipped. Do not compute the side yourself — the trigger's position is state the
+menu already knows.
+
 ## Not yet
 
 - **Async loading.** No spinner row and no "load more" item.
