@@ -51,13 +51,15 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 - Component parity: `docs/analysis/component-parity.md` compares the reviewed families with Radix,
   React Aria, MUI, Ant Design, Carbon, shadcn and three product patterns, with a status per feature and
   a ranked gap list; every family page now ends with "Not yet".
+- Motion contract (keyframes, loop durations, reduced-motion), a Spinner family with mono and duo tones,
+  a pending button whose spinner replaces label and icons, and theme-aware gradients for surfaces and
+  type. Toast actions with undo, a 5s default timeout and an optional close button.
 - MCP at 14 tools: section-level `search_docs`, `list_guides` / `get_guide`, `get_parity`,
   `get_family` returning the not-yet list, and `check_snippet` catching undefined `--rdk-*` names.
 
 ## Known gaps
 
-- Parity gaps ranked in `docs/analysis/component-parity.md`: button pending state, toast actions and
-  undo, field character count, vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
+- Parity gaps ranked in `docs/analysis/component-parity.md`: field character count, vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
   and checkboxes, menu loading/links/empty, toast promise and pause-on-hover, field loading and
   password reveal, tag avatar and overflow, skeleton circle, dialog sizes, accordion group, and the
   data-table phases 2–3.

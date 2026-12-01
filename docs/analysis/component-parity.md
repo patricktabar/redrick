@@ -135,7 +135,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Tones with icon + tonal title | C (kinds), A | **have** | `tone`, tonal title and icon | — |
 | Stacking with a fold counter | sonner (`expand`), A | **have** | `maxVisible`, `data-hidden`, fold counter | — |
 | Glass surface | — | **have** | `variant='glass'` | — |
-| Action / undo button | sonner (`action`), C, N | **none** | no action slot in `ToastContent` | adopt |
+| Action / undo button | sonner (`action`), C, N | **have** | `ToastContent.action` + `showToast` (5s default), `closeButton` prop | — |
 | Promise toast (`loading → success/error`) | sonner | **none** | — | adopt |
 | Pause on hover / focus | sonner (`duration`), A | **none** | timers keep running on hover | adopt |
 | Position (6 placements) | sonner, N | **partial** | fixed to bottom-end by CSS | later |
@@ -239,19 +239,18 @@ story, MDX, MCP), not a sprint commitment.
 | # | Gap | Family | Why it ranks here | Cost |
 | --- | --- | --- | --- | --- |
 | 1 | `isPending` on buttons | button | every form in the console fakes it with `isDisabled` | S |
-| 2 | Toast actions / undo | toast | the most-requested toast feature across products | S |
-| 3 | Character count on fields | forms | expected by every user who has typed into a form | S |
-| 4 | Vertical tabs + overflow "More" | tabs | every product nav eventually needs it | M |
-| 5 | Breadcrumb collapse | breadcrumbs | long paths are the normal case, not the edge | M |
-| 6 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
-| 7 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
-| 8 | Toast promise + pause on hover | toast | table stakes against sonner | M |
-| 9 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
-| 10 | Tag avatar and `+N` overflow | tags | identity and density | S |
-| 11 | Skeleton circle | skeleton | avatar placeholders | S |
-| 12 | Dialog sizes | dialog | composition today, prop tomorrow | S |
-| 13 | Accordion single-open group | disclosure | FAQ and settings panels | S |
-| 14 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
+| 2 | Character count on fields | forms | expected by every user who has typed into a form | S |
+| 3 | Vertical tabs + overflow "More" | tabs | every product nav eventually needs it | M |
+| 4 | Breadcrumb collapse | breadcrumbs | long paths are the normal case, not the edge | M |
+| 5 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
+| 6 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
+| 7 | Toast promise + pause on hover | toast | table stakes against sonner | M |
+| 8 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
+| 9 | Tag avatar and `+N` overflow | tags | identity and density | S |
+| 10 | Skeleton circle | skeleton | avatar placeholders | S |
+| 11 | Dialog sizes | dialog | composition today, prop tomorrow | S |
+| 12 | Accordion single-open group | disclosure | FAQ and settings panels | S |
+| 13 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
 
 ## What we deliberately do not do
 
