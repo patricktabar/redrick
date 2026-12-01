@@ -4,9 +4,6 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
   title: 'Components/Charts',
-  // Storybook needs a component on the default export before an args-only story can render; each
-  // story overrides it with the chart it actually draws.
-  component: LineChart,
   parameters: { layout: 'padded' },
 } satisfies Meta;
 
@@ -30,6 +27,9 @@ const series = [
 ];
 
 export const Line: StoryObj<typeof LineChart> = {
+  // Args-only stories need a component annotation to render; passing the args through a render
+  // function keeps the story typed and avoids annotating the whole file with one chart.
+  render: (args) => <LineChart {...args} />,
   args: {
     title: 'Revenue vs costs',
     description: 'Last six months, in USD',
