@@ -247,7 +247,9 @@ export const handlers = {
     const key = (args.family ?? args.scope ?? '').trim().toLowerCase();
     if (!key) return asText({ md });
     const sections = md.split(/\n(?=##\s)/);
-    const match = sections.find((section) => section.toLowerCase().startsWith(`## ${key}`) || section.toLowerCase().includes(`## ${key}`));
+    const headingOf = (section: string) =>
+      (/^##\s+(?:\d+\.\s*)?(.+)$/m.exec(section)?.[1] ?? '').toLowerCase();
+    const match = sections.find((section) => headingOf(section).includes(key));
     return match
       ? asText({ family: key, md: match })
       : asText({ error: `no section for "${key}"`, sections: sections.filter((s) => s.startsWith('## ')).map((s) => s.split('\n')[0]) });

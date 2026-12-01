@@ -131,7 +131,7 @@ describe('redrick-mcp tools', () => {
     expect(ids).toContain('forms');
     expect(ids).toContain('data-tables');
     const guide = parse(handlers.get_guide({ id: 'forms' }));
-    expect(guide.mdx).toMatch(/^#/);
+    expect(guide.mdx).toContain('# Forms');
     expect(parse(handlers.get_guide({ id: 'nope' })).error).toMatch(/no guide/);
   });
 
