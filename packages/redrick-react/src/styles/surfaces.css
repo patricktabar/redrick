@@ -41,6 +41,46 @@
     );
   }
 
+  /*
+   * Theme-aware gradients. The stops are semantic tokens, so a theme or a density preset that moves
+   * the accent ramp moves these with it — no component knows a hex value.
+   *
+   * `data-rdk-gradient` fills a surface; `data-rdk-gradient-text` paints type by clipping the same
+   * gradient to the glyphs. Both read the same two tokens.
+   */
+  [data-rdk-gradient] {
+    --rdk-gradient-from: var(--rdk-gradient-accent-from);
+    --rdk-gradient-to: var(--rdk-gradient-accent-to);
+    background-image: linear-gradient(135deg, var(--rdk-gradient-from), var(--rdk-gradient-to));
+  }
+
+  [data-rdk-gradient='danger'] {
+    --rdk-gradient-from: var(--rdk-gradient-danger-from);
+    --rdk-gradient-to: var(--rdk-gradient-danger-to);
+  }
+
+  [data-rdk-gradient='success'] {
+    --rdk-gradient-from: var(--rdk-gradient-success-from);
+    --rdk-gradient-to: var(--rdk-gradient-success-to);
+  }
+
+  [data-rdk-gradient='warning'] {
+    --rdk-gradient-from: var(--rdk-gradient-warning-from);
+    --rdk-gradient-to: var(--rdk-gradient-warning-to);
+  }
+
+  /* Type keeps its own stops: a gradient headline must clear the same contrast floor as a solid one. */
+  [data-rdk-gradient-text] {
+    background-image: linear-gradient(
+      120deg,
+      var(--rdk-gradient-text-accent-from),
+      var(--rdk-gradient-text-accent-to)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
   /* Frosted: the page shows through as colour and motion, never as readable text. */
   [data-rdk-surface='glass'] {
     background: var(--rdk-color-glass);

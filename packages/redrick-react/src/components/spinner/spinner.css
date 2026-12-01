@@ -1,0 +1,128 @@
+@layer rdk.components {
+  /*
+   * Loaders. One size axis, four shapes, currentColor throughout: a spinner dropped inside a button, a
+   * cell or a paragraph takes that context's ink without a prop.
+   */
+  .rdk-spinner {
+    --rdk-spinner-size: 20px;
+    --rdk-spinner-thickness: 2.5px;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--rdk-spinner-size);
+    block-size: var(--rdk-spinner-size);
+    color: currentColor;
+    vertical-align: -0.15em;
+  }
+
+  .rdk-spinner[data-size='sm'] {
+    --rdk-spinner-size: 14px;
+    --rdk-spinner-thickness: 2px;
+  }
+
+  .rdk-spinner[data-size='lg'] {
+    --rdk-spinner-size: 28px;
+    --rdk-spinner-thickness: 3px;
+  }
+
+  /* 1. Arc: a ring with a quarter cut out. The default, and what a pending button shows. */
+  .rdk-spinner--arc {
+    border-radius: 50%;
+    background: conic-gradient(from 90deg, transparent 0 25%, currentColor 100%);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--rdk-spinner-thickness)),
+      #000 calc(100% - var(--rdk-spinner-thickness))
+    );
+    animation: rdk-spin var(--rdk-motion-loop-fast) linear infinite;
+  }
+
+  /* 2. Dots: three beats, for a sentence or a dense row. */
+  .rdk-spinner--dots .rdk-spinner__parts {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--rdk-spinner-size) * 0.18);
+    block-size: 100%;
+  }
+
+  .rdk-spinner--dots .rdk-spinner__part {
+    inline-size: calc(var(--rdk-spinner-size) * 0.22);
+    block-size: calc(var(--rdk-spinner-size) * 0.22);
+    border-radius: 50%;
+    background: currentColor;
+    animation: rdk-dot var(--rdk-motion-loop-base) ease-in-out infinite;
+  }
+
+  .rdk-spinner--dots .rdk-spinner__part:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .rdk-spinner--dots .rdk-spinner__part:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  /* 3. Orbit: a track plus a satellite, for waiting on something outside the screen. */
+  .rdk-spinner--orbit {
+    position: relative;
+    border-radius: 50%;
+    border: var(--rdk-spinner-thickness) solid color-mix(in oklab, currentColor 22%, transparent);
+  }
+
+  .rdk-spinner--orbit .rdk-spinner__parts {
+    position: absolute;
+    inset: calc(var(--rdk-spinner-thickness) * -1);
+    animation: rdk-spin var(--rdk-motion-loop-slow) linear infinite;
+  }
+
+  .rdk-spinner--orbit .rdk-spinner__part {
+    position: absolute;
+    inset-block-start: calc(var(--rdk-spinner-thickness) * -2);
+    inset-inline-start: 50%;
+    inline-size: calc(var(--rdk-spinner-size) * 0.34);
+    block-size: calc(var(--rdk-spinner-size) * 0.34);
+    border-radius: 50%;
+    background: currentColor;
+    translate: -50% 0;
+  }
+
+  /* 4. Pulse: a live dot with two expanding rings. Not loading — a state that outlives the request. */
+  .rdk-spinner--pulse {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .rdk-spinner--pulse::before {
+    content: '';
+    inline-size: 55%;
+    block-size: 55%;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .rdk-spinner--pulse .rdk-spinner__part {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: calc(var(--rdk-spinner-thickness) * 0.8) solid currentColor;
+    animation: rdk-ping var(--rdk-motion-loop-ambient) cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .rdk-spinner--pulse .rdk-spinner__part:nth-child(2) {
+    animation-delay: 600ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-spinner--arc,
+    .rdk-spinner--dots .rdk-spinner__part,
+    .rdk-spinner--orbit .rdk-spinner__parts,
+    .rdk-spinner--pulse .rdk-spinner__part {
+      animation: none;
+    }
+
+    /* A still arc still reads as "busy"; the rings of a pulse would read as a bullseye. */
+    .rdk-spinner--pulse .rdk-spinner__part {
+      opacity: 0;
+    }
+  }
+}

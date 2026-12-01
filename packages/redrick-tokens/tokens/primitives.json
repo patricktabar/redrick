@@ -512,6 +512,22 @@
     "slower": {
       "$type": "duration",
       "$value": "400ms"
+    },
+    "loop-fast": {
+      "$type": "duration",
+      "$value": "700ms"
+    },
+    "loop-base": {
+      "$type": "duration",
+      "$value": "900ms"
+    },
+    "loop-slow": {
+      "$type": "duration",
+      "$value": "1100ms"
+    },
+    "loop-ambient": {
+      "$type": "duration",
+      "$value": "1800ms"
     }
   },
   "easing": {

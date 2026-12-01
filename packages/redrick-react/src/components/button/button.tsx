@@ -1,9 +1,10 @@
 import { Button as RACButton, type ButtonProps as RACButtonProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
+import { Spinner } from '../spinner/spinner.tsx';
 import { cx } from '../../lib/cx.ts';
 import './button.css';
 
-export type Emphasis = 'solid' | 'soft' | 'surface' | 'outline' | 'ghost';
+export type Emphasis = 'solid' | 'soft' | 'surface' | 'outline' | 'ghost' | 'gradient';
 export type Tone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
 export type Size = 'sm' | 'md' | 'lg';
 
@@ -19,7 +20,7 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { emphasis, variant, tone = 'accent', size = 'md', className, children, startIcon, endIcon, ...props },
+  { emphasis, variant, tone = 'accent', size = 'md', className, children, startIcon, endIcon, isPending, ...props },
   ref,
 ) {
   const resolved = emphasis ?? variant ?? 'solid';
@@ -27,15 +28,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <RACButton
       ref={ref}
       data-emphasis={resolved}
+      // A gradient fill is a surface, not a state: it takes the tone's two ramp stops from the
+      // shared utility, so a theme that moves the accent moves the button with it.
+      data-rdk-gradient={resolved === 'gradient' ? tone : undefined}
       // A filled button carries the material; ghost and outline sit on the page and would show a
       // stray gradient through their transparent fill. A saturated tone needs the stronger recipe:
       // 5% ink is invisible on a mid-luminance accent.
       data-rdk-sheen={
-        resolved === 'solid' || resolved === 'soft'
-          ? tone === 'neutral'
-            ? 'true'
-            : 'accent'
-          : undefined
+        resolved === 'gradient'
+          ? undefined
+          : resolved === 'solid' || resolved === 'soft'
+            ? tone === 'neutral'
+              ? 'true'
+              : 'accent'
+            : undefined
       }
       data-tone={tone}
       data-size={size}
@@ -51,22 +57,35 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       }
       {...props}
     >
-      {startIcon ? (
-        <span
-          className='rdk-button__icon'
-          aria-hidden='true'
-        >
-          {startIcon}
-        </span>
-      ) : null}
-      {children}
-      {endIcon ? (
-        <span
-          className='rdk-button__icon'
-          aria-hidden='true'
-        >
-          {endIcon}
-        </span>
+      {/* Pending replaces the visible content with the spinner and keeps the label in the DOM as a
+          measuring stick: the button must not change width while it works. */}
+      <span
+        className='rdk-button__content'
+        data-hidden={isPending ? 'true' : undefined}
+      >
+        {startIcon ? (
+          <span
+            className='rdk-button__icon'
+            aria-hidden='true'
+          >
+            {startIcon}
+          </span>
+        ) : null}
+        {children}
+        {endIcon ? (
+          <span
+            className='rdk-button__icon'
+            aria-hidden='true'
+          >
+            {endIcon}
+          </span>
+        ) : null}
+      </span>
+      {isPending ? (
+        <Spinner
+          className='rdk-button__spinner'
+          size='sm'
+        />
       ) : null}
     </RACButton>
   );

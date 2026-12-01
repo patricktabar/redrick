@@ -32,6 +32,38 @@
       border-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /* Pending: same box, same fill, only the light says "working". */
+  .rdk-button {
+    position: relative;
+  }
+
+  .rdk-button__content {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+  }
+
+  .rdk-button__content[data-hidden='true'] {
+    visibility: hidden;
+  }
+
+  .rdk-button__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  /* Gradient fill: two ramp stops of the tone, so a theme carries it without a component value. */
+  .rdk-button[data-emphasis='gradient'] {
+    --rdk-button-bg: transparent;
+    --rdk-button-bg-hover: transparent;
+    border-color: transparent;
+  }
+
+  .rdk-button[data-emphasis='gradient'][data-hovered] {
+    filter: brightness(1.06);
+  }
+
   .rdk-button[data-emphasis='soft'] {
     --rdk-button-bg: var(--rdk-t-subtle);
     --rdk-button-bg-hover: var(--rdk-t-subtle-hover);
