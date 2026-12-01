@@ -3,6 +3,7 @@ import {
   docsFor,
   findFamily,
   guideFor,
+  notYetFor,
   listGuides,
   loadDocsIndex,
   parityFor,
@@ -54,6 +55,8 @@ export const handlers = {
       axes: family.axes,
       variables: family.vars,
       import: importSpecifier(family),
+      docsPage: docsFor(family.id) !== null,
+      notYet: notYetFor(family.id),
     });
   },
 

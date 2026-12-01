@@ -139,6 +139,17 @@ export function parityFor(): string | null {
   return readFirst(analysisDirs, 'component-parity.md');
 }
 
+/** The "Not yet" section of a family page, as bullets: the honest list of what the family does not do. */
+export function notYetFor(id: string): string[] {
+  const mdx = docsFor(id);
+  if (!mdx) return [];
+  const section = /^##\s+Not yet\s*$([\s\S]*?)(?=^##\s|\Z)/m.exec(mdx)?.[1] ?? '';
+  return section
+    .split('\n')
+    .filter((line) => line.trim().startsWith('-'))
+    .map((line) => line.replace(/^\s*-\s*/, '').replace(/\*\*/g, '').trim());
+}
+
 export interface GuideEntry {
   id: string;
   title: string;
