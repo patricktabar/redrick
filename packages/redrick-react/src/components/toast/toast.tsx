@@ -14,7 +14,7 @@ import { CloseButton } from '../close-button/close-button.tsx';
 export interface ToastContent {
   title: ReactNode;
   description?: ReactNode;
-  tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 }
 
 /** RAC's queue, re-exported so consumers never import a second toast stack. */
