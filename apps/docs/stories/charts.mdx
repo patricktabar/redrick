@@ -65,6 +65,16 @@ means "more", the way the colour ramp is designed to be read.
 
 <Canvas of={Stories.Sequential} />
 
+## Fill
+
+Bars are filled with a vertical gradient: a step of the series colour **16% lighter at the top** down
+to the series colour at the baseline. It gives the bars direction without inventing a second colour,
+and it is the same rule in light and dark. Sequential bars stay flat — their meaning is the ramp
+itself, and a gradient on top of a ramp is two scales fighting.
+
+Areas keep a solid 18% wash with a 2px stroke; a gradient there would muddy the overlap between
+stacked series.
+
 ## Sizes
 
 `height` sets the plot box; the frame, legend and table flow around it.

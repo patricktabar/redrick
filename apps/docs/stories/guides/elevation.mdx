@@ -59,11 +59,29 @@ scheme it lightens it, which is why one rule serves both without a second token.
 is the regular strength; `data-rdk-sheen="strong"` (8% to 70%) is for large surfaces where 5% is
 imperceptible.
 
+Two strengths, because an accent fill is not a neutral one:
+
+| Recipe | Attribute | Tint | Where |
+| --- | --- | --- | --- |
+| neutral | `data-rdk-sheen` | ink 5% → 65% | fields, panels, dialogs, menus, neutral buttons |
+| accent | `data-rdk-sheen="accent"` | ink 14% → 75% | solid buttons in accent, danger, success and warning tones |
+
+Measured on the top and bottom row inside the surface, as a share of full luminance range: the
+neutral recipe moves **4.2%**, the accent recipe **5.8% on a light accent fill and 3.5% on a dark
+one**. The accent number is larger on purpose — 5% of ink on a mid-luminance accent measured 2.0%,
+which is where the sheen disappeared.
+
+Charts use the same idea as a fill gradient rather than a surface sheen: a bar is filled from a step
+of its own colour that is **16% lighter at the top** down to the series colour at the baseline. The
+gradient is part of the fill, so the legend and the data table still describe one colour per series.
+
 Rules:
 
 - Filled surfaces only. A ghost button or an outline field has a transparent body and would show the
   gradient as a shape of its own.
 - Glass surfaces do not take the sheen: they already carry a highlight line and a blur.
+- A saturated fill takes the accent recipe; the neutral one is invisible on it. A neutral-filled
+  button keeps the neutral recipe.
 - If you can name where the gradient starts and ends, it is too strong. It should read as light.
 
 ## Rules
