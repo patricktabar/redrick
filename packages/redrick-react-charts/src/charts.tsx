@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 import { ChartTooltip } from './chart-tooltip.tsx';
 import { CHART_CHROME, sequentialColor, sequentialStep, seriesColor, type SeriesSpec } from './series.ts';
@@ -165,6 +165,9 @@ export function BarChart({
 }: ChartProps & { sequential?: boolean }) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
+  // Gradient ids must be unique per chart: two charts on one page with the same series key would
+  // otherwise share a fill and one would silently take the other's colours.
+  const uid = useId().replace(/[:]/g, '');
   return (
     <ChartFrame
       data={data}
@@ -181,6 +184,31 @@ export function BarChart({
           data={data}
           margin={layout.margin}
         >
+          {sequential ? null : (
+            <defs>
+              {series.map((s, index) => (
+                <linearGradient
+                  key={s.key}
+                  id={`${uid}-${s.key}`}
+                  x1='0'
+                  y1='0'
+                  x2='0'
+                  y2='1'
+                >
+                  {/* The top of a bar is one step lighter than its base: a fill with a direction,
+                      not a flat block. 16% measured as the point where it reads without gloss. */}
+                  <stop
+                    offset='0%'
+                    stopColor={`color-mix(in oklab, ${seriesColor(index)} 84%, white)`}
+                  />
+                  <stop
+                    offset='100%'
+                    stopColor={seriesColor(index)}
+                  />
+                </linearGradient>
+              ))}
+            </defs>
+          )}
           <ChartScaffold
             series={series}
             xKey={xKey}
@@ -193,7 +221,7 @@ export function BarChart({
               dataKey={s.key}
               name={s.label}
               stackId={stacked ? 'stack' : undefined}
-              fill={sequential ? undefined : seriesColor(index)}
+              fill={sequential ? undefined : `url(#${uid}-${s.key})`}
               radius={2}
             >
               {sequential

@@ -28,8 +28,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       data-emphasis={resolved}
       // A filled button carries the material; ghost and outline sit on the page and would show a
-      // stray gradient through their transparent fill.
-      data-rdk-sheen={resolved === 'solid' || resolved === 'soft' ? 'true' : undefined}
+      // stray gradient through their transparent fill. A saturated tone needs the stronger recipe:
+      // 5% ink is invisible on a mid-luminance accent.
+      data-rdk-sheen={
+        resolved === 'solid' || resolved === 'soft'
+          ? tone === 'neutral'
+            ? 'true'
+            : 'accent'
+          : undefined
+      }
       data-tone={tone}
       data-size={size}
       className={(renderProps) =>

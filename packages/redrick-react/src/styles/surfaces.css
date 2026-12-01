@@ -21,6 +21,18 @@
     );
   }
 
+  /*
+   * Saturated fills: the ink of the neutral sheen has nothing to darken on an accent, so the accent
+   * recipe carries a stronger tint — measured 14% reads the same on a fill as 5% on a neutral one.
+   */
+  [data-rdk-sheen='accent'] {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--rdk-color-fg-default) 14%, transparent) 0%,
+      transparent 75%
+    );
+  }
+
   [data-rdk-sheen='strong'] {
     background-image: linear-gradient(
       180deg,
