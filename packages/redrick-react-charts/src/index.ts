@@ -11,3 +11,21 @@ export {
   seriesColor,
   type SeriesSpec,
 } from './series.ts';
+
+/**
+ * The Recharts pieces a chart author reaches for when the wrappers are not enough. Re-exported so a
+ * consumer never depends on Recharts directly: the version is ours, and an upgrade is our problem.
+ */
+export {
+  Brush,
+  CartesianGrid,
+  Cell,
+  Legend,
+  ReferenceArea,
+  ReferenceDot,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';

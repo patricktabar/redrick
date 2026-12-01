@@ -1,5 +1,5 @@
-import { AreaChart, BarChart, LineChart, ScatterChart } from '@patricktabar/redrick-react-charts';
-import { ReferenceLine } from 'recharts';
+import { AreaChart, BarChart, LineChart, ReferenceLine, ScatterChart } from '@patricktabar/redrick-react-charts';
+
 import '@patricktabar/redrick-react-charts/styles.css';
 import type { Meta, StoryObj } from '@storybook/react';
 
