@@ -65,8 +65,10 @@ export interface ToastProps {
 
 /**
  * Fixed-position region that renders whatever is in the queue. Mount it once, near the app root:
- * two regions means two live regions and every toast is announced twice.
+ * two regions means two live regions and every toast is announced twice. Development builds say so
+ * out loud instead of leaving you to guess why everything is announced twice.
  */
+const mountedQueues = new Set<unknown>();
 export function Toast({
   queue,
   className,
@@ -80,6 +82,21 @@ export function Toast({
   // The queue is an event emitter, not React state: subscribe so the counter follows it.
   const [visible, setVisible] = useState(() => [...queue.visibleToasts]);
   useEffect(() => queue.subscribe(() => setVisible([...queue.visibleToasts])), [queue]);
+  useEffect(() => {
+    // `process` is not defined in a browser bundle: guard, then look.
+    const isProduction =
+      typeof process !== 'undefined' && (process as { env?: Record<string, string> }).env?.NODE_ENV === 'production';
+    if (isProduction) return;
+    if (mountedQueues.has(queue)) {
+      console.warn(
+        'Redrick: this ToastQueue is mounted in more than one <Toast>. One region per queue, or every toast is announced twice.',
+      );
+    }
+    mountedQueues.add(queue);
+    return () => {
+      mountedQueues.delete(queue);
+    };
+  }, [queue]);
   const folded = visible.length > maxVisible;
   const hiddenCount = folded ? visible.length - maxVisible : 0;
   const isOpen = expanded || !folded;
