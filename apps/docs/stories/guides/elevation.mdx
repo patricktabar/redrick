@@ -39,6 +39,33 @@ Three elevation levels, five durations and three easings. Motion is a state chan
 | `--rdk-glass-blur` | `var(--rdk-blur-surface)` |
 | `--rdk-blur-surface` | `0px` |
 
+## Sheen
+
+Above the page, a surface is never a flat fill: it carries a very gentle vertical sheen — the top one
+ramp step away from its body, fading out by 65%. It is applied with one attribute, so a button, a
+field, a dialog, a menu and a toast share the same material:
+
+```css
+/* what the attribute does */
+background-image: linear-gradient(
+  180deg,
+  color-mix(in oklab, var(--rdk-color-fg-default) 5%, transparent) 0%,
+  transparent 65%
+);
+```
+
+The tint comes from the ink, not from white: in the light scheme it darkens the top, in the dark
+scheme it lightens it, which is why one rule serves both without a second token. `data-rdk-sheen`
+is the regular strength; `data-rdk-sheen="strong"` (8% to 70%) is for large surfaces where 5% is
+imperceptible.
+
+Rules:
+
+- Filled surfaces only. A ghost button or an outline field has a transparent body and would show the
+  gradient as a shape of its own.
+- Glass surfaces do not take the sheen: they already carry a highlight line and a blur.
+- If you can name where the gradient starts and ends, it is too strong. It should read as light.
+
 ## Rules
 
 - Animate `opacity`, `translate`, `scale` and `inline-size` — not `all`. `transition: all` is a bug report waiting to happen.

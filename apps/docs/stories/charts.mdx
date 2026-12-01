@@ -97,6 +97,39 @@ means "more", the way the colour ramp is designed to be read.
 - The legend repeats the series names as text, so colour is never the only carrier of identity.
 - The tooltip is a supplementary view: nothing in it is required to understand the chart.
 
+## Legend
+
+The swatch matches the shape in the plot, not just its colour: a rule with the active dot for a line
+chart, a filled wash for an area, a rounded square for a bar, a dot for a scatter. Colour alone is a
+weak carrier — shape survives greyscale printing, colour-blind palettes and a glance.
+
+```tsx
+<LineChart … />
+```
+
+The marker is chosen by the wrapper (`marker` on `ChartFrame`, so a hand-built chart can pass it too).
+
+## Extending a chart
+
+The wrappers are a layer over Recharts, not a replacement: anything Recharts can draw is one child
+away. `ReferenceLine`, `ReferenceArea`, `Brush`, `Legend` and the rest are re-exported from this
+package so a consumer never depends on Recharts directly.
+
+```tsx
+import { BarChart, ReferenceLine } from '@patricktabar/redrick-react-charts';
+
+<BarChart title='Revenue vs costs' data={monthly} series={series} xKey='month'>
+  <ReferenceLine y={1500} stroke='var(--rdk-chart-axis)' strokeDasharray='4 4' />
+</BarChart>
+```
+
+For a chart the wrappers do not cover, compose Recharts yourself and take the styling from
+`chartTheme`: palette, axis props, grid props, stroke width, fill opacity, margins and the 280px
+height all live in that object. The rule is that the theme object is the only place a chart colour or
+a tick size is decided.
+
+<Canvas of={Stories.WithReference} />
+
 ## Composition recipes
 
 **In a dashboard card**
