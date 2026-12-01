@@ -70,18 +70,21 @@
   }
 
   .rdk-toast[data-tone='success'] {
+    --rdk-toast-tint: color-mix(in oklab, var(--rdk-tone-success-subtle) 68%, var(--rdk-tone-success-border-quiet));
     --rdk-toast-bg: var(--rdk-tone-success-subtle);
     --rdk-toast-border: var(--rdk-tone-success-border-quiet);
     --rdk-toast-ink: var(--rdk-tone-success-on-subtle);
   }
 
   .rdk-toast[data-tone='warning'] {
+    --rdk-toast-tint: color-mix(in oklab, var(--rdk-tone-warning-subtle) 68%, var(--rdk-tone-warning-border-quiet));
     --rdk-toast-bg: var(--rdk-tone-warning-subtle);
     --rdk-toast-border: var(--rdk-tone-warning-border-quiet);
     --rdk-toast-ink: var(--rdk-tone-warning-on-subtle);
   }
 
   .rdk-toast[data-tone='danger'] {
+    --rdk-toast-tint: color-mix(in oklab, var(--rdk-tone-danger-subtle) 68%, var(--rdk-tone-danger-border-quiet));
     --rdk-toast-bg: var(--rdk-tone-danger-subtle);
     --rdk-toast-border: var(--rdk-tone-danger-border-quiet);
     --rdk-toast-ink: var(--rdk-tone-danger-on-subtle);
@@ -108,7 +111,7 @@
    * your work" cue, and the inner highlight keeps the edge from dissolving into the backdrop.
    */
   .rdk-toast[data-variant='glass'][data-tone] {
-    background: color-mix(in oklab, var(--rdk-toast-bg, var(--rdk-color-bg-raised)) 46%, transparent);
+    background: color-mix(in oklab, var(--rdk-toast-tint, var(--rdk-color-bg-raised)) 46%, transparent);
     border-color: var(--rdk-toast-border, var(--rdk-color-glass-border));
     backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.5);
     box-shadow:
@@ -134,6 +137,11 @@
   .rdk-toast__title {
     font-weight: var(--rdk-font-weight-label-lg);
     font-size: var(--rdk-font-size-label-lg);
+  }
+
+  /* Glass has no opaque floor under the text, so the description gets full ink, not muted. */
+  .rdk-toast[data-variant='glass'] .rdk-toast__description {
+    color: var(--rdk-color-fg-default);
   }
 
   .rdk-toast__description {
