@@ -44,4 +44,11 @@
     color: var(--rdk-color-fg-default);
     font-weight: var(--rdk-font-weight-label-sm);
   }
+
+  /* A separator is punctuation, not content: it gets air on both sides and the quietest ink. */
+  .rdk-breadcrumbs__separator {
+    padding-inline: var(--rdk-space-100);
+    color: var(--rdk-color-fg-subtle);
+    user-select: none;
+  }
 }

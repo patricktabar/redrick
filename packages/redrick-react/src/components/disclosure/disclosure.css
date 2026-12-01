@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-disclosure {
-    border-block-end: 1px solid var(--rdk-color-border-subtle);
+    border-block-end: 1px solid var(--rdk-color-border-default);
     font-family: var(--rdk-font-family-body-md);
   }
 
@@ -28,10 +28,10 @@
   .rdk-disclosure__trigger::after {
     content: '';
     flex: none;
-    inline-size: 7px;
-    block-size: 7px;
+    inline-size: 8px;
+    block-size: 8px;
     border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
+    border-width: 0 2px 2px 0;
     rotate: 45deg;
     translate: 0 -2px;
     transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
@@ -42,7 +42,13 @@
     translate: 0 2px;
   }
 
+  .rdk-disclosure__trigger {
+    border-radius: var(--rdk-radius-sm);
+    transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
   .rdk-disclosure__trigger[data-hovered] {
+    background: var(--rdk-color-bg-hover);
     color: var(--rdk-color-fg-default);
     text-decoration: underline;
     text-underline-offset: 4px;
