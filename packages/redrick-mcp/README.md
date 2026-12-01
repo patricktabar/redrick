@@ -16,12 +16,30 @@ about tokens, component families and theme generation.
 
 ## Tools
 
-| Tool             | Input               | Returns                                                                         |
-| ---------------- | ------------------- | ------------------------------------------------------------------------------- |
-| `list_families`  | `tier?`, `status?`  | every family with parts, status and import specifier                            |
-| `get_family`     | `id`                | parts, React Aria exports, styling axes, documented CSS variables, import paths |
-| `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                    |
-| `generate_theme` | `neutral`, `accent` | OKLCH ramps, contrast audit result and a CSS block                              |
+| Tool             | Input               | Returns                                                                           |
+| ---------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `list_families`  | `tier?`, `status?`  | every family with parts, status and import specifier                              |
+| `get_family`     | `id`                | parts, React Aria exports, axes, CSS variables, import paths and the not-yet list |
+| `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                      |
+| `generate_theme` | `neutral`, `accent` | OKLCH ramps, contrast audit result and a CSS block                                |
+| `search_docs`    | `query`, `limit?`   | matching sections of every page, guide and the parity analysis                    |
+| `list_guides`    | —                   | the cross-family guides with their titles                                         |
+| `get_guide`      | `id`                | one guide's MDX                                                                   |
+| `get_parity`     | `family?`           | what other systems do that Redrick does not, whole or one section                 |
+| `check_snippet`  | `code`              | errors and warnings: unknown families, parts, tokens and literal colours          |
+
+Fourteen tools in total; resources (`redrick://family/{id}`, `preset`, `tokens`, `docs`) and prompts
+(`build_screen`, `audit_palette`) cover the read-only and sequenced cases.
+
+## Documentation search
+
+`search_docs` splits every page into `##` sections and scores literal term matches, heading hits
+weighing four times body hits. The corpus is a few hundred kilobytes, so it is scanned in memory on
+each call: there is no index to go stale, which is the usual failure mode of documentation search.
+
+The corpus is the component pages, `apps/docs/stories/guides/*.mdx` and
+`docs/analysis/component-parity.md`. In a published install those files are absent; the server then
+answers `get_docs` and `search_docs` with an explicit "not in this checkout" instead of silence.
 
 ## Data sources
 
