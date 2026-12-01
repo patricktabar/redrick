@@ -104,6 +104,13 @@ describe('redrick-mcp tools', () => {
     expect(parse(handlers.get_token({ name: 'nope' })).error).toContain('unknown token');
   });
 
+  it("states a family's not-yet list alongside its API", () => {
+    const out = parse(handlers.get_family({ id: 'toast' }));
+    expect(out.docsPage).toBe(true);
+    expect(out.notYet.length).toBeGreaterThan(2);
+    expect(out.notYet.join(' ').toLowerCase()).toContain('undo');
+  });
+
   it('serves a family docs page', () => {
     const out = parse(handlers.get_docs({ id: 'button' }));
     expect(out.mdx).toContain('# Button');
