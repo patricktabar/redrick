@@ -116,4 +116,37 @@ describe('redrick-mcp tools', () => {
     expect(out.pairs.length).toBeGreaterThan(3);
     expect(out.css).toBeUndefined();
   });
+
+  it('searches sections, not whole pages', () => {
+    const out = parse(handlers.search_docs({ query: 'pinned column' }));
+    expect(out.count).toBeGreaterThan(0);
+    expect(out.hits[0].source).toBeDefined();
+    expect(out.hits[0].snippet.length).toBeGreaterThan(10);
+    expect(parse(handlers.search_docs({})).error).toMatch(/query is required/);
+  });
+
+  it('lists and serves the cross-family guides', () => {
+    const list = parse(handlers.list_guides());
+    const ids = list.guides.map((g: { id: string }) => g.id);
+    expect(ids).toContain('forms');
+    expect(ids).toContain('data-tables');
+    const guide = parse(handlers.get_guide({ id: 'forms' }));
+    expect(guide.mdx).toMatch(/^#/);
+    expect(parse(handlers.get_guide({ id: 'nope' })).error).toMatch(/no guide/);
+  });
+
+  it('serves the parity analysis whole and per family', () => {
+    const whole = parse(handlers.get_parity());
+    expect(whole.md).toContain('## 1. Dialog');
+    const dialog = parse(handlers.get_parity({ family: 'dialog' }));
+    expect(dialog.md).toContain('alertdialog');
+    expect(parse(handlers.get_parity({ family: 'nope' })).error).toMatch(/no section/);
+  });
+
+  it('flags a token that does not exist and accepts one that does', () => {
+    const bad = parse(handlers.check_snippet({ code: 'const s = { color: var(--rdk-color-nope) };' }));
+    expect(bad.warnings.join(' ')).toContain('unknown token --rdk-color-nope');
+    const good = parse(handlers.check_snippet({ code: 'const s = { color: var(--rdk-color-fg-default) };' }));
+    expect(good.warnings.filter((w: string) => w.includes('unknown token'))).toEqual([]);
+  });
 });
