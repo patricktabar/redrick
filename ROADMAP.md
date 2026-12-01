@@ -44,8 +44,23 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 - Refinement pass: four-role surface ladder (ADR 0009), on-subtle ink and quiet borders for tinted
   surfaces (ADR 0010), one inline padding and one height per control, and a `sm/md/lg` size axis across
   every form family and the toggles.
+- Visual review of nine families (dialog, menu, table, forms, tags, feedback, navigation, buttons) with
+  fixes: sans UI titles, dialog header/footer dividers and close button, shared glass/scrim surfaces,
+  menu slot parameters, a data-table package, form size parity, tonal toasts with a fold counter,
+  disclosure hover, breadcrumb separators, and a caret for the navigation tree.
+- Component parity: `docs/analysis/component-parity.md` compares the reviewed families with Radix,
+  React Aria, MUI, Ant Design, Carbon, shadcn and three product patterns, with a status per feature and
+  a ranked gap list; every family page now ends with "Not yet".
+- MCP at 14 tools: section-level `search_docs`, `list_guides` / `get_guide`, `get_parity`,
+  `get_family` returning the not-yet list, and `check_snippet` catching undefined `--rdk-*` names.
 
 ## Known gaps
+
+- Parity gaps ranked in `docs/analysis/component-parity.md`: button pending state, toast actions and
+  undo, field character count, vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
+  and checkboxes, menu loading/links/empty, toast promise and pause-on-hover, field loading and
+  password reveal, tag avatar and overflow, skeleton circle, dialog sizes, accordion group, and the
+  data-table phases 2–3.
 
 - Light `raised` and dark `sunken` reuse neighbouring steps (shadow and border carry the distinction);
   closing that needs one extra step at each end of the ramp.
