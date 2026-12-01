@@ -15,4 +15,39 @@
     gap: 1px;
     padding-block-end: var(--rdk-space-200);
   }
+
+  /* The caret: a 16px hit area with a 6px chevron, rotating with the expanded state. */
+  .rdk-navigation-tree__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: calc(16px * var(--rdk-scale-space));
+    block-size: calc(16px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-navigation-tree__chevron::before {
+    content: '';
+    inline-size: 6px;
+    block-size: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: -45deg;
+    transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-navigation-tree__item[data-expanded] > .rdk-navigation-tree__content .rdk-navigation-tree__chevron::before {
+    rotate: 45deg;
+  }
+
+  .rdk-navigation-tree__chevron[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+    border-radius: var(--rdk-radius-sm);
+  }
 }

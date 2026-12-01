@@ -78,4 +78,24 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
   },
 );
 
-export const NavigationTree = { Root, Item, ItemContent, Section, SectionHeader };
+/**
+ * The caret. Without it a navigation tree is a plain indented list: nothing says a section opens.
+ * Same slot React Aria expects (`chevron`), same rotation as the tree family.
+ */
+const ExpandButton = forwardRef<HTMLButtonElement, ButtonProps>(function NavigationTreeExpandButton(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACButton
+      ref={ref}
+      slot='chevron'
+      className={(renderProps) =>
+        cx('rdk-navigation-tree__chevron', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    />
+  );
+});
+
+export const NavigationTree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader };
