@@ -147,7 +147,7 @@ export function Toast({
               {hideCloseButton ? null : (
                 <CloseButton
                   slot='close'
-                  size='sm'
+                  size='md'
                   label='Dismiss'
                   className='rdk-toast__close'
                 />

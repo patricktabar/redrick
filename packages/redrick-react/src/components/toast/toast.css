@@ -176,6 +176,18 @@
     outline-offset: 1px;
   }
 
+  /*
+   * The dismiss takes the toast's own ink, not the page's muted one: on a tinted toast a grey X reads
+   * as a second, unrelated control. Neutral toasts fall back to the muted ink.
+   */
+  .rdk-toast__close {
+    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
+  }
+
+  .rdk-toast__close[data-hovered] {
+    color: var(--rdk-toast-ink, var(--rdk-color-fg-default));
+  }
+
   .rdk-toast__close {
     display: inline-flex;
     flex: none;
