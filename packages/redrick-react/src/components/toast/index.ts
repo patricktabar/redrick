@@ -1,1 +1,9 @@
-export { Toast, ToastQueue, type ToastContent, type ToastProps } from './toast.tsx';
+export {
+  showToast,
+  TOAST_TIMEOUT,
+  Toast,
+  ToastQueue,
+  type ToastAction,
+  type ToastContent,
+  type ToastProps,
+} from './toast.tsx';
