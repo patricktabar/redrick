@@ -72,3 +72,27 @@ export const Labelled: Story = {
     </div>
   ),
 };
+
+/** Mono and duo side by side. The second tone follows the surrounding ink, so it follows the scheme. */
+export const DuoTone: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
+      {(['arc', 'dots', 'orbit', 'pulse'] as const).map((variant) => (
+        <div
+          key={variant}
+          style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-500)' }}
+        >
+          <span style={{ inlineSize: 92, fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
+            {variant}
+          </span>
+          <Spinner variant={variant} size='lg' />
+          <Spinner variant={variant} size='lg' tone='duo' />
+          <Spinner variant={variant} size='md' tone='duo' />
+          <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-subtle)' }}>
+            mono · duo · duo
+          </span>
+        </div>
+      ))}
+    </div>
+  ),
+};

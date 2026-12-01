@@ -31,6 +31,24 @@ motion contract, one rule for what happens when the preference is `reduce`.
 | `orbit` | waiting on something external | fetching, queues, third-party calls | for local work: it implies a dependency |
 | `pulse` | a state, not a task | live data, reconnecting, streaming | for loading data: it never ends by itself |
 
+## Mono and duo
+
+`tone='duo'` adds a second tone for the parts that are **not** the signal: the fading tail of the arc,
+the dots waiting their turn, the track of the orbit, the rings of the pulse. It is a percentage of the
+current colour (`--rdk-spinner-tone-b`, default 32%), so it inherits the surface's ink and switches
+with the colour mode — no second token to keep in sync.
+
+```tsx
+<Spinner tone='duo' />
+<Spinner tone='duo' style={{ '--rdk-spinner-tone-b': 'var(--rdk-tone-accent-border)' }} />
+```
+
+Set the variable when the ambient colour is not the one you want the second tone built from: a spinner
+on an accent button reads well with a white head and a 32% white tail, while a spinner on a page can
+take an accent track.
+
+<Canvas of={Stories.DuoTone} />
+
 ## Usage
 
 ```tsx

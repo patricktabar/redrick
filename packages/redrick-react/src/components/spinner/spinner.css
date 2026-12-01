@@ -15,6 +15,11 @@
     vertical-align: -0.15em;
   }
 
+  /* The second tone: a percentage of the ink, so it inherits scheme and surface without a token. */
+  .rdk-spinner {
+    --rdk-spinner-tone-b: color-mix(in oklab, currentColor 32%, transparent);
+  }
+
   .rdk-spinner[data-size='sm'] {
     --rdk-spinner-size: 14px;
     --rdk-spinner-thickness: 2px;
@@ -37,6 +42,11 @@
     animation: rdk-spin var(--rdk-motion-loop-fast) linear infinite;
   }
 
+  /* Duo arc: one ring, the head at full ink, the tail fading into the second tone. No glow. */
+  .rdk-spinner--arc[data-tone='duo'] {
+    background: conic-gradient(from 90deg, transparent 0 12%, var(--rdk-spinner-tone-b) 45%, currentColor 100%);
+  }
+
   /* 2. Dots: three beats, for a sentence or a dense row. */
   .rdk-spinner--dots .rdk-spinner__parts {
     display: inline-flex;
@@ -53,6 +63,14 @@
     animation: rdk-dot var(--rdk-motion-loop-base) ease-in-out infinite;
   }
 
+  .rdk-spinner--dots[data-tone='duo'] .rdk-spinner__part {
+    background: var(--rdk-spinner-tone-b);
+  }
+
+  .rdk-spinner--dots[data-tone='duo'] .rdk-spinner__part:nth-child(1) {
+    background: currentColor;
+  }
+
   .rdk-spinner--dots .rdk-spinner__part:nth-child(2) {
     animation-delay: 120ms;
   }
@@ -66,6 +84,10 @@
     position: relative;
     border-radius: 50%;
     border: var(--rdk-spinner-thickness) solid color-mix(in oklab, currentColor 22%, transparent);
+  }
+
+  .rdk-spinner--orbit[data-tone='duo'] {
+    border-color: var(--rdk-spinner-tone-b);
   }
 
   .rdk-spinner--orbit .rdk-spinner__parts {
@@ -100,6 +122,14 @@
     background: currentColor;
   }
 
+  .rdk-spinner--pulse[data-tone='duo']::before {
+    background: var(--rdk-spinner-tone-b);
+  }
+
+  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
+    border-color: currentColor;
+  }
+
   .rdk-spinner--pulse .rdk-spinner__part {
     position: absolute;
     inset: 0;
@@ -116,12 +146,28 @@
     .rdk-spinner--arc,
     .rdk-spinner--dots .rdk-spinner__part,
     .rdk-spinner--orbit .rdk-spinner__parts,
-    .rdk-spinner--pulse .rdk-spinner__part {
+    .rdk-spinner--pulse[data-tone='duo']::before {
+    background: var(--rdk-spinner-tone-b);
+  }
+
+  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
+    border-color: currentColor;
+  }
+
+  .rdk-spinner--pulse .rdk-spinner__part {
       animation: none;
     }
 
     /* A still arc still reads as "busy"; the rings of a pulse would read as a bullseye. */
-    .rdk-spinner--pulse .rdk-spinner__part {
+    .rdk-spinner--pulse[data-tone='duo']::before {
+    background: var(--rdk-spinner-tone-b);
+  }
+
+  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
+    border-color: currentColor;
+  }
+
+  .rdk-spinner--pulse .rdk-spinner__part {
       opacity: 0;
     }
   }

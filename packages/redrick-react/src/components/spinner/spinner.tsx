@@ -13,6 +13,12 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: SpinnerVariant;
   size?: SpinnerSize;
   /**
+   * `mono` draws one ink; `duo` adds a second tone for the parts that are not the signal — a fading
+   * tail, a track, the dots that are waiting their turn. The second tone defaults to 32% of the
+   * current colour, so it follows the control's ink and therefore the colour mode.
+   */
+  tone?: 'mono' | 'duo';
+  /**
    * Accessible name. Leave it out inside a button or a field, where the surrounding control already
    * says what is happening: the spinner is then hidden from the accessibility tree.
    */
@@ -26,7 +32,7 @@ const DOTS = 3;
  * so it stops under reduced motion and every loader inherits the same durations.
  */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { variant = 'arc', size = 'md', label, className, ...props },
+  { variant = 'arc', size = 'md', tone = 'mono', label, className, ...props },
   ref,
 ) {
   return (
@@ -35,6 +41,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       className={cx('rdk-spinner', `rdk-spinner--${variant}`, className)}
       data-variant={variant}
       data-size={size}
+      data-tone={tone}
       {...(label ? { role: 'status', 'aria-label': label } : { 'aria-hidden': true })}
       {...props}
     >
