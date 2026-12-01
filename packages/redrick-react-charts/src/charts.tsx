@@ -206,6 +206,7 @@ export function BarChart({
                 : null}
             </Bar>
           ))}
+          {children}
         </RechartsBarChart>
       </ResponsiveContainer>
     </ChartFrame>
