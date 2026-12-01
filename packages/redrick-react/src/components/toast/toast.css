@@ -66,7 +66,13 @@
   .rdk-toast__icon {
     display: inline-flex;
     flex: none;
-    margin-block-start: 1px;
+    /*
+     * Centre the glyph on the *first line of text*, not on the toast: a toast grows downward when a
+     * description appears, and an icon pinned to the box would drift away from its title.
+     */
+    margin-block-start: calc(
+      (var(--rdk-line-height-body-md, 1.429) * 1em - var(--rdk-icon-size-md, 16px)) / 2
+    );
     color: var(--rdk-color-fg-muted);
   }
 
@@ -153,6 +159,7 @@
   /* The action is a link-strength control: same row, same baseline, never louder than the title. */
   .rdk-toast__action {
     flex: none;
+    /* Controls centre on the whole toast; the icon centres on the first line. */
     align-self: center;
     margin-inline-start: auto;
     padding: var(--rdk-space-50) var(--rdk-space-150);
@@ -179,6 +186,7 @@
   .rdk-toast__close {
     display: inline-flex;
     flex: none;
+    align-self: center;
     align-items: center;
     justify-content: center;
     inline-size: calc(20px * var(--rdk-scale-space));
