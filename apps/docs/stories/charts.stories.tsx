@@ -1,4 +1,5 @@
 import { AreaChart, BarChart, LineChart, ScatterChart } from '@patricktabar/redrick-react-charts';
+import { ReferenceLine } from 'recharts';
 import '@patricktabar/redrick-react-charts/styles.css';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -134,4 +135,24 @@ export const Sequential: StoryObj<typeof BarChart> = {
     xLabel: 'Day',
     sequential: true,
   },
+};
+
+/** The escape hatch: any Recharts child renders inside the plot, styled by the theme object. */
+export const WithReference: Story = {
+  render: () => (
+    <BarChart
+      title='Revenue vs costs'
+      description='The dashed rule is a Recharts ReferenceLine, passed as a child'
+      data={monthly}
+      series={series}
+      xKey='month'
+    >
+      <ReferenceLine
+        y={1500}
+        stroke='var(--rdk-chart-axis)'
+        strokeDasharray='4 4'
+        label={{ value: 'Target', position: 'insideTopRight', fill: 'var(--rdk-chart-label)', fontSize: 12 }}
+      />
+    </BarChart>
+  ),
 };

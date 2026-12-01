@@ -2,6 +2,7 @@ export { AreaChart, BarChart, LineChart, ScatterChart, type ChartProps, type Sca
 export { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 export { ChartTable, type ChartTableProps } from './chart-table.tsx';
 export { ChartTooltip, type ChartTooltipProps } from './chart-tooltip.tsx';
+export { chartTheme } from './theme.ts';
 export {
   CHART_CHROME,
   SERIES_TOKENS,
