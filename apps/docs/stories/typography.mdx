@@ -55,6 +55,21 @@ changes size or weight.
 
 <Canvas of={Stories.Tones} />
 
+## Gradient headings
+
+`data-rdk-gradient-text` clips a two-stop gradient to the glyphs. The stops come from
+`--rdk-gradient-text-accent-{from,to}`, which start at step 11 rather than 9: a fill can be lighter
+than a text colour because it carries no glyph edges.
+
+```tsx
+<h1 data-rdk-gradient-text style={{ fontSize: '2.5rem' }}>Ship without the ceremony</h1>
+```
+
+Large type only. At body sizes the gradient becomes a shimmer along the x-height and the words stop
+being words.
+
+<Canvas of={Stories.GradientHeading} />
+
 ## Numbers
 
 `numeric` turns on `tabular-nums`, so columns of figures line up. Use it for metrics, amounts and table

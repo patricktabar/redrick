@@ -139,3 +139,23 @@ export const Numbers: Story = {
     </div>
   ),
 };
+
+/**
+ * A gradient headline: the text gradient pair (step 11 → 9) is darker than the surface pair, because
+ * ink and fill have different contrast floors. One per screen, large type only.
+ */
+export const GradientHeading: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', maxInlineSize: '34ch' }}>
+      <h1
+        data-rdk-gradient-text
+        style={{ fontSize: '2.5rem', lineHeight: 1.1, fontWeight: 620, margin: 0 }}
+      >
+        Ship without the ceremony
+      </h1>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)' }}>
+        Body copy stays solid: a gradient paragraph is decoration wearing the clothes of emphasis.
+      </p>
+    </div>
+  ),
+};
