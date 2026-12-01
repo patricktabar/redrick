@@ -96,3 +96,41 @@ describe('semantic contract', () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 });
+
+/**
+ * Series colours are non-text graphics: WCAG 1.4.11 asks for 3:1 against the surface they sit on.
+ * The palette is shared by both schemes, so each colour must clear the requirement on the light
+ * canvas and on the dark one — #0ea5e9 did not (2.77:1 on white) and shipped anyway.
+ */
+describe('chart palette', () => {
+  const hex = (value: string) => {
+    const clean = value.replace('#', '');
+    const full = clean.length === 3 ? [...clean].map((c) => c + c).join('') : clean;
+    return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16)) as [number, number, number];
+  };
+  const luminance = (rgb: [number, number, number]) => {
+    const channel = (c: number) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+  };
+  const contrast = (a: [number, number, number], b: [number, number, number]) => {
+    const [x, y] = [luminance(a), luminance(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+
+  it('keeps every series colour above 3:1 in both schemes', () => {
+    const categorical = primitives.chart.categorical as Record<string, { $value: string }>;
+    const canvas = { light: [255, 255, 255] as [number, number, number], dark: [15, 15, 16] as [number, number, number] };
+    const failures = Object.entries(categorical)
+      .map(([index, token]) => [index, token.$value] as const)
+      .flatMap(([index, value]) =>
+        (['light', 'dark'] as const)
+          .map((scheme) => [index, value, scheme, contrast(hex(value), canvas[scheme])] as const)
+          .filter(([, , , ratio]) => ratio < 3)
+          .map(([i, v, s, ratio]) => `chart.categorical.${i} ${v} on ${s} canvas: ${ratio.toFixed(2)}:1`),
+      );
+    expect(failures).toEqual([]);
+  });
+});

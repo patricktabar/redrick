@@ -621,8 +621,8 @@
       },
       "2": {
         "$type": "color",
-        "$value": "#0ea5e9",
-        "$description": "oklch(0.685 0.1479 237.3)"
+        "$value": "#0284c7",
+        "$description": "oklch(0.588 0.1389 242.0)"
       },
       "3": {
         "$type": "color",
