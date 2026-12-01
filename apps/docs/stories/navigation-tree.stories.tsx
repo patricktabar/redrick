@@ -16,7 +16,10 @@ export const Playground: Story = {
           textValue='Guides'
           href='/guides'
         >
-          <NavigationTree.ItemContent>Guides</NavigationTree.ItemContent>
+          <NavigationTree.ItemContent>
+            <NavigationTree.ExpandButton />
+            Guides
+          </NavigationTree.ItemContent>
           <NavigationTree.Item
             id='layout'
             textValue='Layout'
@@ -37,7 +40,10 @@ export const Playground: Story = {
           textValue='Components'
           href='/components'
         >
-          <NavigationTree.ItemContent>Components</NavigationTree.ItemContent>
+          <NavigationTree.ItemContent>
+            <NavigationTree.ExpandButton />
+            Components
+          </NavigationTree.ItemContent>
         </NavigationTree.Item>
       </NavigationTree.Root>
     </div>
