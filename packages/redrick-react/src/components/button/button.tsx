@@ -27,6 +27,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <RACButton
       ref={ref}
       data-emphasis={resolved}
+      // A filled button carries the material; ghost and outline sit on the page and would show a
+      // stray gradient through their transparent fill.
+      data-rdk-sheen={resolved === 'solid' || resolved === 'soft' ? 'true' : undefined}
       data-tone={tone}
       data-size={size}
       className={(renderProps) =>

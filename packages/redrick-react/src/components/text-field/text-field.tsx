@@ -57,6 +57,7 @@ const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactN
   return (
     <div
       ref={ref}
+      data-rdk-sheen='true'
       className={cx('rdk-field__group', className)}
       {...props}
     />

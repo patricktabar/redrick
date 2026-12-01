@@ -77,6 +77,7 @@ export function Toast({
               className='rdk-toast'
               data-tone={toast.content.tone ?? 'neutral'}
               data-variant={variant}
+              data-rdk-sheen={variant === 'solid' ? 'true' : undefined}
               data-hidden={hidden ? 'true' : undefined}
             >
               <span

@@ -5,6 +5,30 @@
    * it with data attributes instead of redeclaring blur and alpha in every file.
    */
 
+  /*
+   * A gentle vertical sheen: the top of a surface is one ramp step away from its body and fades out
+   * by 65%. Perceptible as light, never as a gradient — the same recipe on a button, a field, a
+   * dialog and a menu is what makes them feel like one material.
+   *
+   * The tint is derived from the ink, not from a fixed white: in light it darkens the top, in dark
+   * it lightens it, so one rule serves both schemes without a second token.
+   */
+  [data-rdk-sheen] {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--rdk-color-fg-default) 5%, transparent) 0%,
+      transparent 65%
+    );
+  }
+
+  [data-rdk-sheen='strong'] {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--rdk-color-fg-default) 8%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
   /* Frosted: the page shows through as colour and motion, never as readable text. */
   [data-rdk-surface='glass'] {
     background: var(--rdk-color-glass);

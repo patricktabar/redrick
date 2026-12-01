@@ -94,6 +94,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function SelectPopover(
     <RPopover.Root
       ref={ref}
       offset={4}
+      data-rdk-sheen='true'
       className={(renderProps) =>
         cx('rdk-select__popover', typeof className === 'function' ? className(renderProps) : className)
       }

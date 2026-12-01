@@ -20,6 +20,7 @@ const Root = forwardRef<HTMLDivElement, PopoverProps>(function PopoverRoot({ cla
   return (
     <RACPopover
       ref={ref}
+      data-rdk-sheen='true'
       className={(renderProps) =>
         cx('rdk-popover', typeof className === 'function' ? className(renderProps) : className)
       }

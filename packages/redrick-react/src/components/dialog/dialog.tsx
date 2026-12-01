@@ -46,6 +46,7 @@ const Panel = forwardRef<
       ref={ref}
       data-dividers={dividers ? 'true' : undefined}
       data-glass={glass ? 'true' : undefined}
+      data-rdk-sheen={glass ? undefined : 'true'}
       data-close={closeButton ? 'true' : 'false'}
       className={cx('rdk-dialog__panel', className)}
       {...props}
