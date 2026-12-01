@@ -38,6 +38,35 @@ export function App() {
 
 <Canvas of={Stories.Playground} />
 
+## One store, owned by the app
+
+`createToaster` gives you a queue, a region and short call sites — without a hidden global:
+
+```tsx
+// toaster.ts (your module, created once)
+export const toaster = createToaster({ timeout: 5000, maxVisible: 3 });
+
+// App.tsx
+<toaster.View />
+
+// anywhere, including non-React code
+toaster.success('Invoice paid');
+toaster.error('Card declined', 'Use another method');
+```
+
+It also exposes `show(content)`, `info`, `warning`, `dismiss(key)` and `dismissAll()`, plus the raw
+`queue` for anything the helpers do not cover.
+
+Why not a singleton exported by the package: shared state between server requests, state that leaks
+between tests, and the wrong region when two apps or two themes share a page. The app creates the
+toaster; the design system only gives it a shape. Mounting the same queue in two regions logs a
+warning in development — that is a double announcement, not a layout bug.
+
+Two independent toasters are fine — separate queue, separate region, separate policy (this one lives
+5s, that one 8s):
+
+<Canvas of={Stories.Toaster} />
+
 ## Actions and undo
 
 One action per toast, typed — a notification is a sentence with a verb:

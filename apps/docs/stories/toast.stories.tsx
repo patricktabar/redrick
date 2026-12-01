@@ -1,5 +1,5 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { showToast, Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
+import { createToaster, showToast, Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Toast' } satisfies Meta;
@@ -192,4 +192,38 @@ export const ActionOnly: Story = {
       </>
     );
   },
+};
+
+/** Two toasters, two queues, two regions: the app owns the store, the system only gives it a shape. */
+const billing = createToaster({ timeout: 5000 });
+const workspace = createToaster({ timeout: 8000 });
+
+export const Toaster: Story = {
+  render: () => (
+    <>
+      <billing.View />
+      <workspace.View />
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <Button onClick={() => billing.success('Invoice paid', 'INV-1042 · $1,400')}>Billing success</Button>
+        <Button
+          emphasis='outline'
+          onClick={() => billing.error('Card declined', 'Use another method')}
+        >
+          Billing error
+        </Button>
+        <Button
+          emphasis='outline'
+          onClick={() => workspace.show({ title: 'Workspace renamed', tone: 'accent' })}
+        >
+          Workspace toast (8s)
+        </Button>
+        <Button
+          emphasis='ghost'
+          onClick={() => billing.dismissAll()}
+        >
+          Clear billing
+        </Button>
+      </div>
+    </>
+  ),
 };
