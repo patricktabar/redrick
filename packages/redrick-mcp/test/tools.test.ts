@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { handlers } from '../src/tools.ts';
-import { loadTokens, tokensFor } from '../src/data.ts';
+import { docsFor, listFamilies, loadTokens, tokensFor } from '../src/data.ts';
 
 const parse = (result: { content: { text: string }[] }) => JSON.parse(result.content[0]?.text ?? '{}');
 
@@ -155,5 +155,12 @@ describe('redrick-mcp tools', () => {
     expect(bad.warnings.join(' ')).toContain('unknown token --rdk-color-nope');
     const good = parse(handlers.check_snippet({ code: 'const s = { color: var(--rdk-color-fg-default) };' }));
     expect(good.warnings.filter((w: string) => w.includes('unknown token'))).toEqual([]);
+  });
+
+  it('has a docs page for every family', () => {
+    const missing = listFamilies()
+      .filter((family) => docsFor(family.id) === null)
+      .map((family) => family.id);
+    expect(missing).toEqual([]);
   });
 });
