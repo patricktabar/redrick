@@ -36,7 +36,9 @@ export function showToast(
   content: ToastContent,
   options: { timeout?: number | null } = {},
 ) {
-  return queue.add(content, { timeout: options.timeout === undefined ? TOAST_TIMEOUT : options.timeout });
+  // `null` means "wait for the user": React Aria wants `undefined` for that, not `null`.
+  const timeout = options.timeout === undefined ? TOAST_TIMEOUT : (options.timeout ?? undefined);
+  return queue.add(content, { timeout });
 }
 
 /** RAC's queue, re-exported so consumers never import a second toast stack. */

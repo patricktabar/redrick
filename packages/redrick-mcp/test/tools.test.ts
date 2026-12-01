@@ -108,7 +108,7 @@ describe('redrick-mcp tools', () => {
     const out = parse(handlers.get_family({ id: 'toast' }));
     expect(out.docsPage).toBe(true);
     expect(out.notYet.length).toBeGreaterThan(2);
-    expect(out.notYet.join(' ').toLowerCase()).toContain('undo');
+    expect(out.notYet.join(' ').toLowerCase()).toContain('promise');
   });
 
   it('serves a family docs page', () => {
