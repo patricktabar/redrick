@@ -81,10 +81,10 @@ export const Glass: Story = {
     return (
       <div
         style={{
-          position: 'relative',
-          minBlockSize: '16rem',
+          // Full-bleed, because toasts are fixed: they only sit over the pattern if it is the page.
+          position: 'fixed',
+          inset: 0,
           padding: 'var(--rdk-space-500)',
-          borderRadius: 'var(--rdk-radius-surface)',
           background:
             'linear-gradient(135deg, var(--rdk-color-accent-4), transparent 55%), repeating-linear-gradient(90deg, var(--rdk-color-neutral-3) 0 14px, transparent 14px 28px)',
         }}
