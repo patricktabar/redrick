@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — loader candidates</title>
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/themes/index.css" />
+    <style>
+      body { margin: 0; padding: 24px; background: #fff; font-family: 'Inter', system-ui, sans-serif; color: #111; }
+      h1 { font-size: 17px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 18px; font-size: 13px; color: #555; max-width: 96ch; }
+      .schemes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .scheme {
+        padding: 16px; border: 1px solid #e4e4e7; border-radius: 10px;
+        background: var(--rdk-color-bg-canvas); color: var(--rdk-color-fg-default);
+      }
+      .scheme .hd { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--rdk-color-fg-subtle); margin-bottom: 12px; }
+      .card { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rdk-color-border-subtle); }
+      .card:first-of-type { border-top: 0; }
+      .name { font-size: 12px; font-weight: 600; }
+      .name small { display: block; font-weight: 400; color: var(--rdk-color-fg-subtle); margin-top: 2px; font-size: 10px; }
+      .sizes { display: flex; align-items: center; gap: 18px; }
+
+      /* ---- motion contract: durations and keyframes ---- */
+      :root {
+        --l-fast: var(--rdk-motion-duration, 180ms);
+      }
+
+      @keyframes rdk-arc { to { rotate: 360deg; } }
+
+      /* 1. Arc — conic ring with a gap. The default: reads as "working", not as decoration. */
+      .ldr { display: inline-block; inline-size: var(--sz); block-size: var(--sz); }
+      .ldr-arc {
+        border-radius: 50%;
+        background: conic-gradient(from 90deg, transparent 0 25%, currentColor 100%);
+        mask: radial-gradient(farthest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)));
+        animation: rdk-arc 700ms linear infinite;
+      }
+
+      /* 2. Comet — same ring, the tail fades so the head is the signal. */
+      .ldr-comet {
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, currentColor 0deg, transparent 300deg);
+        mask: radial-gradient(farthest-side, transparent calc(100% - var(--thick)), #000 calc(100% - var(--thick)));
+        animation: rdk-arc 900ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        filter: drop-shadow(0 0 2px color-mix(in oklab, currentColor 45%, transparent));
+      }
+
+      /* 3. Orbit — a track and a satellite: the only one that says "waiting on something else". */
+      .ldr-orbit { position: relative; border-radius: 50%; border: var(--thick) solid color-mix(in oklab, currentColor 22%, transparent); }
+      .ldr-orbit::before {
+        content: ''; position: absolute; inset: calc(var(--thick) * -1);
+        border-radius: 50%; animation: rdk-arc 1100ms linear infinite;
+      }
+      .ldr-orbit::after {
+        content: ''; position: absolute;
+        inline-size: calc(var(--sz) * 0.34); block-size: calc(var(--sz) * 0.34);
+        border-radius: 50%; background: currentColor;
+        inset-block-start: calc(var(--thick) * -2); inset-inline-start: 50%;
+        translate: -50% 0; transform-origin: 50% calc(var(--sz) * 0.5 + var(--thick));
+        animation: rdk-arc 1100ms linear infinite;
+      }
+
+      /* 4. Dots — three beats. The inline choice: it fits in a sentence. */
+      .ldr-dots { display: inline-flex; align-items: center; gap: calc(var(--sz) * 0.18); block-size: var(--sz); }
+      .ldr-dots i {
+        inline-size: calc(var(--sz) * 0.22); block-size: calc(var(--sz) * 0.22);
+        border-radius: 50%; background: currentColor;
+        animation: rdk-dot 900ms ease-in-out infinite;
+      }
+      .ldr-dots i:nth-child(2) { animation-delay: 120ms; }
+      .ldr-dots i:nth-child(3) { animation-delay: 240ms; }
+      @keyframes rdk-dot {
+        0%, 60%, 100% { opacity: .35; translate: 0 0; }
+        30% { opacity: 1; translate: 0 calc(var(--sz) * -0.12); }
+      }
+
+      /* 5. Bars — a level meter. The one that implies "processing a stream". */
+      .ldr-bars { display: inline-flex; align-items: flex-end; gap: calc(var(--sz) * 0.12); block-size: var(--sz); }
+      .ldr-bars i {
+        inline-size: calc(var(--sz) * 0.16); block-size: 100%;
+        border-radius: calc(var(--sz) * 0.06); background: currentColor;
+        transform-origin: bottom;
+        animation: rdk-bar 1000ms cubic-bezier(0.3, 0, 0.3, 1) infinite;
+      }
+      .ldr-bars i:nth-child(2) { animation-delay: 140ms; }
+      .ldr-bars i:nth-child(3) { animation-delay: 280ms; }
+      @keyframes rdk-bar { 0%, 100% { scale: 1 0.32; } 50% { scale: 1 1; } }
+
+      /* 6. Pulse — expanding ring. For "live" and reconnecting, not for loading data. */
+      .ldr-pulse { position: relative; border-radius: 50%; background: currentColor; inline-size: var(--sz); block-size: var(--sz); }
+      .ldr-pulse::before, .ldr-pulse::after {
+        content: ''; position: absolute; inset: 0; border-radius: 50%;
+        border: calc(var(--thick) * 0.8) solid currentColor;
+        animation: rdk-ping 1800ms cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      .ldr-pulse::after { animation-delay: 600ms; }
+      @keyframes rdk-ping { 0% { scale: .6; opacity: .9; } 80%, 100% { scale: 2.1; opacity: 0; } }
+
+      /* 7. Blink — the colour animation: a live dot that breathes between two tones. */
+      .ldr-blink { position: relative; border-radius: 50%; inline-size: var(--sz); block-size: var(--sz); background: var(--rdk-tone-success-solid); animation: rdk-blink 1400ms ease-in-out infinite; }
+      @keyframes rdk-blink {
+        0%, 100% { background: var(--rdk-tone-success-solid); box-shadow: 0 0 0 0 color-mix(in oklab, var(--rdk-tone-success-solid) 45%, transparent); }
+        50% { background: var(--rdk-tone-success-text); box-shadow: 0 0 0 calc(var(--sz) * 0.22) transparent; }
+      }
+
+      .sizes .l { font-size: 9px; color: var(--rdk-color-fg-subtle); }
+    </style>
+  </head>
+  <body>
+    <h1>Loader candidates</h1>
+    <p class="lead">
+      Seven candidates at 14, 20 and 28px. Every one uses <code>currentColor</code>, so it takes the ink of whatever it sits in — a button,
+      a table row, a page. The last one is a colour animation rather than a shape: it is here to test the keyframes contract, not to be a loader.
+    </p>
+
+    <div class="schemes">
+      <div class="scheme" data-rdk-theme="redrick-light">
+        <div class="hd">Light</div>
+        <div class="card"><div class="name">1 · Arc<small>700ms · the default</small></div>
+          <div class="sizes"><span class="ldr ldr-arc" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-arc" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-arc" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">2 · Comet<small>900ms · eased</small></div>
+          <div class="sizes"><span class="ldr ldr-comet" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-comet" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-comet" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">3 · Orbit<small>1100ms · waiting on something</small></div>
+          <div class="sizes"><span class="ldr ldr-orbit" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-orbit" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-orbit" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">4 · Dots<small>900ms · inline</small></div>
+          <div class="sizes"><span class="ldr ldr-dots" style="--sz:14px"><i></i><i></i><i></i></span><span class="ldr ldr-dots" style="--sz:20px"><i></i><i></i><i></i></span><span class="ldr ldr-dots" style="--sz:28px"><i></i><i></i><i></i></span></div></div>
+        <div class="card"><div class="name">5 · Bars<small>1000ms · processing</small></div>
+          <div class="sizes"><span class="ldr ldr-bars" style="--sz:14px"><i></i><i></i><i></i></span><span class="ldr ldr-bars" style="--sz:20px"><i></i><i></i><i></i></span><span class="ldr ldr-bars" style="--sz:28px"><i></i><i></i><i></i></span></div></div>
+        <div class="card"><div class="name">6 · Pulse<small>1800ms · live / reconnecting</small></div>
+          <div class="sizes"><span class="ldr ldr-pulse" style="--sz:10px;--thick:2px"></span><span class="ldr ldr-pulse" style="--sz:14px;--thick:2.5px"></span><span class="ldr ldr-pulse" style="--sz:20px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">7 · Blink<small>1400ms · colour animation</small></div>
+          <div class="sizes"><span class="ldr ldr-blink" style="--sz:10px"></span><span class="ldr ldr-blink" style="--sz:14px"></span><span class="ldr ldr-blink" style="--sz:18px"></span></div></div>
+      </div>
+
+      <div class="scheme" data-rdk-theme="redrick-dark">
+        <div class="hd">Dark</div>
+        <div class="card"><div class="name">1 · Arc</div>
+          <div class="sizes"><span class="ldr ldr-arc" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-arc" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-arc" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">2 · Comet</div>
+          <div class="sizes"><span class="ldr ldr-comet" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-comet" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-comet" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">3 · Orbit</div>
+          <div class="sizes"><span class="ldr ldr-orbit" style="--sz:14px;--thick:2px"></span><span class="ldr ldr-orbit" style="--sz:20px;--thick:2.5px"></span><span class="ldr ldr-orbit" style="--sz:28px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">4 · Dots</div>
+          <div class="sizes"><span class="ldr ldr-dots" style="--sz:14px"><i></i><i></i><i></i></span><span class="ldr ldr-dots" style="--sz:20px"><i></i><i></i><i></i></span><span class="ldr ldr-dots" style="--sz:28px"><i></i><i></i><i></i></span></div></div>
+        <div class="card"><div class="name">5 · Bars</div>
+          <div class="sizes"><span class="ldr ldr-bars" style="--sz:14px"><i></i><i></i><i></i></span><span class="ldr ldr-bars" style="--sz:20px"><i></i><i></i><i></i></span><span class="ldr ldr-bars" style="--sz:28px"><i></i><i></i><i></i></span></div></div>
+        <div class="card"><div class="name">6 · Pulse</div>
+          <div class="sizes"><span class="ldr ldr-pulse" style="--sz:10px;--thick:2px"></span><span class="ldr ldr-pulse" style="--sz:14px;--thick:2.5px"></span><span class="ldr ldr-pulse" style="--sz:20px;--thick:3px"></span></div></div>
+        <div class="card"><div class="name">7 · Blink</div>
+          <div class="sizes"><span class="ldr ldr-blink" style="--sz:10px"></span><span class="ldr ldr-blink" style="--sz:14px"></span><span class="ldr ldr-blink" style="--sz:18px"></span></div></div>
+      </div>
+    </div>
+  </body>
+</html>
