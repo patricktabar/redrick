@@ -150,6 +150,30 @@ Categorical series read chart.1–8 in order; a sequence (heatmap, ordered bucke
 | `--rdk-chart-axis` | `var(--rdk-color-neutral-8)` |
 | `--rdk-chart-label` | `var(--rdk-color-neutral-11)` |
 
+## Gradients
+
+A gradient is two steps of one ramp, never two different hues: it stays inside the theme, and a
+brand change moves it without touching a component.
+
+| Token pair | From → to | Use |
+| --- | --- | --- |
+| `--rdk-gradient-accent-from/to` | accent 9 → 11 | a primary surface, a promotional button |
+| `--rdk-gradient-{danger,success,warning}-from/to` | tone 9 → 11 | the same, per tone |
+| `--rdk-gradient-text-accent-from/to` | accent 11 → 9 | headline type, which starts darker to keep its contrast |
+
+```tsx
+<button data-rdk-gradient='accent'>Upgrade</button>
+<h1 data-rdk-gradient-text>Ship without the ceremony</h1>
+```
+
+Rules:
+
+- One gradient per screen. Twice is a pattern, three times is decoration.
+- Text gradients need the `-text` pair, not the surface pair: a surface stop at step 9 does not clear
+  4.5:1 as ink.
+- Never gradient a body paragraph. Large type only, where the glyph edges are thick enough to carry
+  the transition.
+
 ## Rules
 
 - A component never names a ramp step. If a component needs a new colour, add a semantic alias first.

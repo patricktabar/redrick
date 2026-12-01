@@ -6,7 +6,7 @@ const meta = {
   component: Button,
   args: { children: 'Continue', emphasis: 'solid', tone: 'accent', size: 'md' },
   argTypes: {
-    emphasis: { control: 'inline-radio', options: ['solid', 'soft', 'surface', 'outline', 'ghost'] },
+    emphasis: { control: 'inline-radio', options: ['solid', 'soft', 'surface', 'outline', 'ghost', 'gradient'] },
     tone: { control: 'inline-radio', options: ['neutral', 'accent', 'danger', 'success', 'warning'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     isDisabled: { control: 'boolean' },
@@ -139,6 +139,52 @@ export const InContext: Story = {
         Save draft
       </Button>
       <Button {...args}>Publish</Button>
+    </div>
+  ),
+};
+
+/** Pending keeps the box and drops the content: the spinner replaces label and icons. */
+export const Pending: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-300)', flexWrap: 'wrap', alignItems: 'center' }}>
+      <Button isPending>Deploy</Button>
+      <Button
+        isPending
+        tone='danger'
+        startIcon={<span aria-hidden>!</span>}
+      >
+        Delete 12 invoices
+      </Button>
+      <Button
+        isPending
+        emphasis='outline'
+      >
+        Save
+      </Button>
+      <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
+        Width is measured from the hidden label
+      </span>
+    </div>
+  ),
+};
+
+/** A gradient fill is a surface: the stops come from the tone's ramp, so themes carry it. */
+export const Gradient: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-300)', flexWrap: 'wrap' }}>
+      <Button emphasis='gradient'>Upgrade plan</Button>
+      <Button
+        emphasis='gradient'
+        tone='success'
+      >
+        Approve
+      </Button>
+      <Button
+        emphasis='gradient'
+        tone='danger'
+      >
+        Delete workspace
+      </Button>
     </div>
   ),
 };

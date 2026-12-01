@@ -43,6 +43,37 @@ block, surface has a border, outline has only a border, ghost is text. That is w
 
 <Canvas of={Stories.EmphasisMatrixGreyscale} />
 
+## Pending
+
+`isPending` keeps the box and drops the content: the spinner replaces the label **and** the icons,
+while the label stays in the DOM as an invisible measuring stick so the button does not resize while
+it works. React Aria keeps it focusable and announces the pending state, so the control is never
+silently disabled.
+
+```tsx
+<Button isPending>Saving…</Button>
+```
+
+The fill does not change: a button that turns grey while working is indistinguishable from a disabled
+one, and the user cannot tell whether it will come back.
+
+<Canvas of={Stories.Pending} />
+
+## Gradient fill
+
+`emphasis='gradient'` fills the button with two stops of its tone's ramp — accent by default, and any
+tone that has a ramp. The stops are semantic tokens (`--rdk-gradient-<tone>-from/to`), so a theme
+moves the button with it; no component knows a hex.
+
+```tsx
+<Button emphasis='gradient'>Upgrade plan</Button>
+```
+
+Use it once per screen, on the primary action that closes a flow. Two gradient buttons side by side
+are two primary actions, which is no primary action.
+
+<Canvas of={Stories.Gradient} />
+
 ## Sizes
 
 `sm` 28px · `md` 32px · `lg` 40px, all multiplied by `--rdk-scale-space` so density changes stay consistent.
@@ -128,10 +159,10 @@ Font roles follow: `label` → `control` → `body`.
 
 ## Not yet
 
-- **Pending state.** There is no `isPending`: a submit button today is disabled by hand, which loses
-  the label and the width. Until it ships, keep the label and swap the icon for a spinner.
 - **Icon-only shape.** Sizing supports an icon-only button; a circle or square shape variant is not a
   prop yet.
+- **Gradient text.** Buttons take a gradient fill; a gradient *label* inside a button does not exist
+  and should not: the text sits on a coloured fill.
 - **Split button.** An action with a menu attached is composed from `Button` and `Menu.Trigger`
   today, with no shared part.
 
