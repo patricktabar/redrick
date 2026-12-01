@@ -11,12 +11,23 @@ import { cx } from '../../lib/cx.ts';
 import './breadcrumbs.css';
 
 const Root = forwardRef<HTMLOListElement, BreadcrumbsProps<object>>(function BreadcrumbsRoot(
-  { className, ...props },
+  { className, separator, ...props },
   ref,
 ) {
   return (
     <RACBreadcrumbs
       ref={ref}
+      // The separator is ours so it can be styled and spaced; React Aria's default is a bare "/".
+      separator={
+        separator ?? (
+          <span
+            aria-hidden='true'
+            className='rdk-breadcrumbs__separator'
+          >
+            /
+          </span>
+        )
+      }
       className={cx('rdk-breadcrumbs', className)}
       {...props}
     />
