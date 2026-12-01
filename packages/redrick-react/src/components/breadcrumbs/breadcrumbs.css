@@ -46,7 +46,8 @@
   }
 
   /* A separator is punctuation, not content: it gets air on both sides and the quietest ink. */
-  .rdk-breadcrumbs__separator {
+  .rdk-breadcrumbs__item:not(:last-of-type)::after {
+    content: '/';
     padding-inline: var(--rdk-space-100);
     color: var(--rdk-color-fg-subtle);
     user-select: none;
