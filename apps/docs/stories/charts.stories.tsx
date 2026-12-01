@@ -27,6 +27,8 @@ const series = [
 ];
 
 export const Line: StoryObj<typeof LineChart> = {
+  // Args-only story: without the component annotation Storybook has nothing to render the args with.
+  component: LineChart,
   args: {
     title: 'Revenue vs costs',
     description: 'Last six months, in USD',
