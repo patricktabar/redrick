@@ -88,7 +88,6 @@ export const SingleSeries: Story = {
       series={[{ key: 'signups', label: 'Signups' }]}
       xKey='month'
       xLabel='Month'
-      height={200}
     />
   ),
 };

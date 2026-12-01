@@ -48,9 +48,58 @@
 }
 
 .rdk-chart__legend-swatch {
-  inline-size: 10px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 14px;
+  block-size: 12px;
+  color: var(--rdk-swatch);
+}
+
+/* Bar: the shape people already read as "column". */
+.rdk-chart__legend-swatch[data-marker='bar'] {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 2px;
+  background: var(--rdk-swatch);
+}
+
+/* Point: a dot, greyscale-safe because the shape differs from a line. */
+.rdk-chart__legend-swatch[data-marker='point']::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--rdk-swatch);
+}
+
+/* Line: the rule plus the active dot, exactly what the plot shows. */
+.rdk-chart__legend-swatch[data-marker='line']::before {
+  content: '';
+  inline-size: 14px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--rdk-swatch);
+}
+
+.rdk-chart__legend-swatch[data-marker='line']::after {
+  content: '';
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--rdk-swatch);
+  box-shadow: 0 0 0 1.5px var(--rdk-color-bg-canvas);
+}
+
+/* Area: the 18% wash with its stroke, so the legend matches the fill the reader sees. */
+.rdk-chart__legend-swatch[data-marker='area'] {
+  inline-size: 12px;
   block-size: 10px;
   border-radius: 2px;
+  border: 1.5px solid var(--rdk-swatch);
+  background: color-mix(in oklab, var(--rdk-swatch) 22%, transparent);
 }
 
 .rdk-chart__tooltip {

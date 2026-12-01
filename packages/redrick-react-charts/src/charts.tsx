@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 import { ChartTooltip } from './chart-tooltip.tsx';
 import { CHART_CHROME, sequentialColor, sequentialStep, seriesColor, type SeriesSpec } from './series.ts';
@@ -22,6 +22,12 @@ import { CHART_CHROME, sequentialColor, sequentialStep, seriesColor, type Series
 export interface ChartProps extends Omit<ChartFrameProps, 'children'> {
   stacked?: boolean;
   showGrid?: boolean;
+  /**
+   * Escape hatch: any Recharts child (`ReferenceLine`, `ReferenceArea`, `Brush`, `Legend`,
+   * `Customized`…) is rendered inside the plot after the series. The wrappers style what they own
+   * and get out of the way of what they do not.
+   */
+  children?: ReactNode;
 }
 
 const axisProps = {
@@ -103,7 +109,7 @@ function ChartScaffold({
   );
 }
 
-export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<ChartProps, 'stacked'>) {
+export function LineChart({ data, series, xKey, showGrid, children, ...frame }: Omit<ChartProps, 'stacked'>) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   return (
@@ -111,6 +117,7 @@ export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<Chart
       data={data}
       series={series}
       xKey={xKey}
+      marker='line'
       {...frame}
     >
       <ResponsiveContainer
@@ -139,6 +146,7 @@ export function LineChart({ data, series, xKey, showGrid, ...frame }: Omit<Chart
               activeDot={{ r: 3 }}
             />
           ))}
+          {children}
         </RechartsLineChart>
       </ResponsiveContainer>
     </ChartFrame>
@@ -152,6 +160,7 @@ export function BarChart({
   stacked = false,
   showGrid,
   sequential = false,
+  children,
   ...frame
 }: ChartProps & { sequential?: boolean }) {
   const rtl = useRtl();
@@ -161,6 +170,7 @@ export function BarChart({
       data={data}
       series={series}
       xKey={xKey}
+      marker='bar'
       {...frame}
     >
       <ResponsiveContainer
@@ -202,7 +212,7 @@ export function BarChart({
   );
 }
 
-export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...frame }: ChartProps) {
+export function AreaChart({ data, series, xKey, stacked = false, showGrid, children, ...frame }: ChartProps) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   return (
@@ -210,6 +220,7 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...fr
       data={data}
       series={series}
       xKey={xKey}
+      marker='area'
       {...frame}
     >
       <ResponsiveContainer
@@ -239,13 +250,14 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, ...fr
               strokeWidth={2}
             />
           ))}
+          {children}
         </RechartsAreaChart>
       </ResponsiveContainer>
     </ChartFrame>
   );
 }
 
-export interface ScatterChartProps extends Omit<ChartFrameProps, 'series' | 'xKey' | 'children'> {
+export interface ScatterChartProps extends Omit<ChartFrameProps, 'series' | 'xKey' | 'children' | 'marker'> {
   xKey: string;
   yKey: string;
   series: SeriesSpec[];
@@ -257,7 +269,7 @@ export interface ScatterChartProps extends Omit<ChartFrameProps, 'series' | 'xKe
  * Two measured values against each other. One series only: a scatter with two colours is almost
  * always a bar chart that lost its categories.
  */
-export function ScatterChart({ data, series, xKey, yKey, xLabel, yLabel, ...frame }: ScatterChartProps) {
+export function ScatterChart({ data, series, xKey, yKey, xLabel, yLabel, children, ...frame }: ScatterChartProps) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   return (
@@ -266,6 +278,7 @@ export function ScatterChart({ data, series, xKey, yKey, xLabel, yLabel, ...fram
       series={series}
       xKey={xKey}
       xLabel={xLabel}
+      marker='point'
       {...frame}
     >
       <ResponsiveContainer
@@ -301,6 +314,7 @@ export function ScatterChart({ data, series, xKey, yKey, xLabel, yLabel, ...fram
             fill={seriesColor(0)}
             fillOpacity={0.85}
           />
+          {children}
         </RechartsScatterChart>
       </ResponsiveContainer>
     </ChartFrame>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ChartTable } from './chart-table.tsx';
 import { seriesColor, type SeriesSpec } from './series.ts';
 
@@ -11,6 +11,11 @@ export interface ChartFrameProps {
   xLabel?: string;
   height?: number;
   showLegend?: boolean;
+  /**
+   * What the legend swatch draws: a line for a line chart, a filled area, a bar, a point. The
+   * marker is not decoration — it tells the eye which shape to look for in the plot.
+   */
+  marker?: 'line' | 'area' | 'bar' | 'point';
   /** Rendered by the chart wrappers: grid, axes, series. */
   children: ReactNode;
 }
@@ -28,6 +33,7 @@ export function ChartFrame({
   xLabel,
   height = 280,
   showLegend = true,
+  marker = 'bar',
   children,
 }: ChartFrameProps) {
   return (
@@ -53,7 +59,8 @@ export function ChartFrame({
             >
               <span
                 className='rdk-chart__legend-swatch'
-                style={{ background: seriesColor(index) }}
+                data-marker={marker}
+                style={{ '--rdk-swatch': seriesColor(index) } as CSSProperties}
                 aria-hidden='true'
               />
               {s.label}
