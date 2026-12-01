@@ -1018,7 +1018,7 @@
     },
     "on": {
       "$type": "color",
-      "$value": "{color.absolute.white}"
+      "$value": "{color.neutral.1}"
     }
   },
   "gradient-text": {
