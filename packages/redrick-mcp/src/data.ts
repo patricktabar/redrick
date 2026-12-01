@@ -144,10 +144,12 @@ export function notYetFor(id: string): string[] {
   const mdx = docsFor(id);
   if (!mdx) return [];
   const section = /^##\s+Not yet\s*$([\s\S]*?)(?=^##\s|\Z)/m.exec(mdx)?.[1] ?? '';
-  return section
-    .split('\n')
-    .filter((line) => line.trim().startsWith('-'))
-    .map((line) => line.replace(/^\s*-\s*/, '').replace(/\*\*/g, '').trim());
+  const bullets: string[] = [];
+  for (const line of section.split('\n')) {
+    if (line.trim().startsWith('-')) bullets.push(line.replace(/^\s*-\s*/, '').trim());
+    else if (bullets.length > 0 && line.trim()) bullets[bullets.length - 1] += ` ${line.trim()}`;
+  }
+  return bullets.map((bullet) => bullet.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim());
 }
 
 export interface GuideEntry {

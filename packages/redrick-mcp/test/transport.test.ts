@@ -16,7 +16,7 @@ const rpc = (id: number, method: string, params?: unknown) =>
   `${JSON.stringify({ jsonrpc: '2.0', id, method, ...(params ? { params } : {}) })}\n`;
 
 describe('stdio transport', () => {
-  it('initialises, lists ten tools and answers a call', async () => {
+  it('initialises, lists every tool and answers a call', async () => {
     const child = spawn(process.execPath, args, { stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '';
     const waitFor = (id: number) =>
@@ -51,7 +51,10 @@ describe('stdio transport', () => {
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
       child.stdin.write(rpc(3, 'tools/list'));
       const list = (await waitFor(3)) as { result: { tools: { name: string }[] } };
-      expect(list.result.tools).toHaveLength(10);
+      expect(list.result.tools).toHaveLength(14);
+      const names = list.result.tools.map((t: { name: string }) => t.name);
+      expect(names).toContain('search_docs');
+      expect(names).toContain('get_parity');
       expect(list.result.tools.map((tool) => tool.name)).toContain('check_snippet');
 
       child.stdin.write(rpc(4, 'tools/call', { name: 'get_token', arguments: { name: 'color-bg-canvas' } }));
