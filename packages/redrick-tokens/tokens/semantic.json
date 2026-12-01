@@ -979,7 +979,7 @@
     "accent": {
       "from": {
         "$type": "color",
-        "$value": "{color.accent.9}"
+        "$value": "{color.accent.10}"
       },
       "to": {
         "$type": "color",
@@ -989,7 +989,7 @@
     "danger": {
       "from": {
         "$type": "color",
-        "$value": "{color.danger.9}"
+        "$value": "{color.danger.10}"
       },
       "to": {
         "$type": "color",
@@ -999,7 +999,7 @@
     "success": {
       "from": {
         "$type": "color",
-        "$value": "{color.success.9}"
+        "$value": "{color.success.10}"
       },
       "to": {
         "$type": "color",
@@ -1009,7 +1009,7 @@
     "warning": {
       "from": {
         "$type": "color",
-        "$value": "{color.warning.9}"
+        "$value": "{color.warning.10}"
       },
       "to": {
         "$type": "color",
