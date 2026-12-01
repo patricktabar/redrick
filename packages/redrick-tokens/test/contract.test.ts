@@ -134,3 +134,47 @@ describe('chart palette', () => {
     expect(failures).toEqual([]);
   });
 });
+
+/**
+ * A gradient button has one ink and two stops. The ink has to clear 4.5:1 on both, in both schemes —
+ * the first version started at step 9 and measured 4.43:1 on success, which is why it starts at 10.
+ */
+describe('gradient contract', () => {
+  const toRgb = (value: string) => {
+    const clean = value.replace('#', '');
+    const full = clean.length === 3 ? [...clean].map((c) => c + c).join('') : clean;
+    return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16)) as [number, number, number];
+  };
+  const luminance = ([r, g, b]: [number, number, number]) => {
+    const channel = (c: number) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  };
+  const contrast = (a: [number, number, number], b: [number, number, number]) => {
+    const [x, y] = [luminance(a), luminance(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const resolve = (ref: string): string => {
+    const path = REF.exec(ref)?.[1];
+    if (!path) return ref;
+    const [group, key] = path.split('.');
+    const tree = (primitives as Record<string, any>)[group!];
+    const node = tree?.[key!];
+    return typeof node?.$value === 'string' ? resolve(node.$value) : ref;
+  };
+
+  it('clears 4.5:1 on both stops of every tone', () => {
+    const ink = resolve(semantic.gradient.on.$value);
+    const failures = ['accent', 'danger', 'success', 'warning'].flatMap((tone) => {
+      const from = resolve(semantic.gradient[tone].from.$value);
+      const to = resolve(semantic.gradient[tone].to.$value);
+      return [from, to]
+        .map((stop) => ({ stop, ratio: contrast(toRgb(ink), toRgb(stop)) }))
+        .filter(({ ratio }) => ratio < 4.5)
+        .map(({ stop, ratio }) => `${tone}: ${ink} on ${stop} = ${ratio.toFixed(2)}:1`);
+    });
+    expect(failures).toEqual([]);
+  });
+});
