@@ -210,6 +210,27 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 
 ---
 
+
+## 9. Product patterns, not libraries
+
+Three products are the reference for behaviour that no component library ships, because it belongs
+to an application, not a part. They are listed here so the gap list does not grow a "Notion parity"
+column that nobody can satisfy.
+
+| Pattern | Product | What they actually do | Redrick today |
+| --- | --- | --- | --- |
+| Row as a page | Notion | every row opens a document; the table is an index, not a form | rows are values; a detail route is the app's job |
+| Wrap cell text | Notion | per-column wrap switch, row height follows content | truncation only, by design |
+| Drag columns and rows | Notion, Linear | grab a column header or a row gutter to reorder | not built (data-table phase 3) |
+| Hover-reveal affordances | Linear | row actions appear on hover, never occupy the default row | rows highlight on hover; row actions are not built |
+| Overflowing tags | Linear, Jira | `+3` folds the rest, the tooltip lists them | composed in stories, not a part |
+| Command menu | Linear, Raycast | one menu that searches everything, opens on ⌘K | composed from Menu + Combobox; no dedicated family |
+| Inline validation on blur, never on keypress | Stripe | the field is quiet until you leave it | documented rule in `Guides/Forms` |
+| Destructive typed confirmation | Stripe, GitHub | type the project name to enable the button | composition: `Dialog` + `TextField` + disabled button |
+
+The two rows that are worth turning into parts one day are **overflowing tags** and **drag columns**;
+the rest are application decisions this system should document rather than own.
+
 ## The ranked gap list
 
 Cost is the honest estimate to ship it inside this system's conventions (part or prop, CSS,
