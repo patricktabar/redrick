@@ -11,10 +11,32 @@ import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
 import { CloseButton } from '../close-button/close-button.tsx';
 
+/** One action per toast: a notification is a sentence with a verb, not a toolbar. */
+export interface ToastAction {
+  label: string;
+  onAction: () => void;
+}
+
 export interface ToastContent {
   title: ReactNode;
   description?: ReactNode;
   tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+  action?: ToastAction;
+}
+
+/** The default life of a toast. Every toast can override it; the component does not guess. */
+export const TOAST_TIMEOUT = 5000;
+
+/**
+ * Adds a toast with the system default timeout, so "5 seconds" lives in one place instead of in every
+ * call site. Pass `timeout: null` for a toast that waits for the user.
+ */
+export function showToast(
+  queue: RACToastQueue<ToastContent>,
+  content: ToastContent,
+  options: { timeout?: number | null } = {},
+) {
+  return queue.add(content, { timeout: options.timeout === undefined ? TOAST_TIMEOUT : options.timeout });
 }
 
 /** RAC's queue, re-exported so consumers never import a second toast stack. */
@@ -32,6 +54,8 @@ export interface ToastProps {
    * the tone tint stays, the surface becomes translucent and blurs what is behind it.
    */
   variant?: 'solid' | 'glass';
+  /** The dismiss control. A toast with an action still offers both exits unless you say otherwise. */
+  closeButton?: boolean;
 }
 
 /**
@@ -43,6 +67,7 @@ export function Toast({
   className,
   maxVisible = 3,
   variant = 'solid',
+  closeButton = true,
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
@@ -102,12 +127,26 @@ export function Toast({
                   </RACText>
                 ) : null}
               </RACToastContent>
-              <CloseButton
-                slot='close'
-                size='sm'
-                label='Dismiss'
-                className='rdk-toast__close'
-              />
+              {toast.content.action ? (
+                <button
+                  type='button'
+                  className='rdk-toast__action'
+                  onClick={() => {
+                    toast.content.action?.onAction();
+                    queue.close(toast.key);
+                  }}
+                >
+                  {toast.content.action.label}
+                </button>
+              ) : null}
+              {closeButton ? (
+                <CloseButton
+                  slot='close'
+                  size='sm'
+                  label='Dismiss'
+                  className='rdk-toast__close'
+                />
+              ) : null}
             </RACToast>
           );
         }}

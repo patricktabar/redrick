@@ -1,5 +1,5 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
+import { showToast, Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Toast' } satisfies Meta;
@@ -114,6 +114,77 @@ export const Glass: Story = {
           variant='glass'
         />
       </div>
+    );
+  },
+};
+
+/** Undo is an action whose handler reverses the change; the toast still dismisses itself on its own. */
+export const Undo: Story = {
+  render: () => {
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+    let deleted = 0;
+    return (
+      <>
+        <Toast queue={q} />
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Button
+            tone='danger'
+            onClick={() => {
+              deleted += 1;
+              showToast(q, {
+                title: `Deleted ${deleted} invoice${deleted === 1 ? '' : 's'}`,
+                tone: 'danger',
+                action: { label: 'Undo', onAction: () => (deleted -= 1) },
+              });
+            }}
+          >
+            Delete
+          </Button>
+          <Button
+            emphasis='outline'
+            onClick={() =>
+              showToast(q, {
+                title: 'Sync paused',
+                description: 'Resumes when the connection returns',
+                tone: 'warning',
+                action: { label: 'Retry now', onAction: () => undefined },
+              })
+            }
+          >
+            Action, no close
+          </Button>
+        </div>
+      </>
+    );
+  },
+};
+
+/** `closeButton={false}` leaves the action as the only exit: use it for decisions, not for news. */
+export const ActionOnly: Story = {
+  render: () => {
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+    return (
+      <>
+        <Toast
+          queue={q}
+          closeButton={false}
+        />
+        <Button
+          onClick={() =>
+            showToast(
+              q,
+              {
+                title: 'New version available',
+                description: 'Reload to get the update',
+                action: { label: 'Reload', onAction: () => undefined },
+              },
+              { timeout: 8000 },
+            )
+          }
+        >
+          Update
+        </Button>
+      </>
     );
   },
 };

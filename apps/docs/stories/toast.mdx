@@ -38,6 +38,28 @@ export function App() {
 
 <Canvas of={Stories.Playground} />
 
+## Actions and undo
+
+One action per toast, typed — a notification is a sentence with a verb:
+
+```tsx
+showToast(queue, {
+  title: 'Deleted 1 invoice',
+  tone: 'danger',
+  action: { label: 'Undo', onAction: () => restore() },
+});
+```
+
+Acting dismisses the toast; the action is not a second close button, it is the exit that also does
+something. `showToast` applies the system timeout (5s) so the number lives in one place; pass
+`{ timeout: 8000 }` for a longer read, or `{ timeout: null }` for a toast that waits for the user.
+
+`closeButton={false}` on `<Toast>` leaves the action as the only exit. Use it for decisions — "new
+version, reload" — never for news: a notification you cannot dismiss is a notification that traps
+someone who does not want to act.
+
+<Canvas of={Stories.Undo} />
+
 ## With a timeout
 
 `timeout` in milliseconds; omit it for a toast the user must dismiss.
@@ -99,9 +121,8 @@ should still sense — a canvas, a document, a video. Keep solid for application
 
 ## Not yet
 
-- **Actions.** `ToastContent` carries title, description and tone; there is no action slot, so
-  "Undo" is not available yet.
-- **Promise toasts.** A toast that moves from loading to success or error is not modelled.
+- **Promise toasts.** A toast that moves from loading to success or error is not modelled: open the
+  loading toast, then `queue.close(key)` and open the result, which announces twice.
 - **Pause on hover.** Timers keep running while the pointer is inside the stack. The stack unfolds
   on hover, but a toast will still dismiss under the pointer.
 - **Placement.** The region is fixed to the bottom end; the other five corners are a CSS change, not

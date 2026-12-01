@@ -47,6 +47,7 @@
 
   .rdk-toast {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--rdk-space-200);
     padding: var(--rdk-space-300);
@@ -147,6 +148,32 @@
   .rdk-toast__description {
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  /* The action is a link-strength control: same row, same baseline, never louder than the title. */
+  .rdk-toast__action {
+    flex: none;
+    align-self: center;
+    margin-inline-start: auto;
+    padding: var(--rdk-space-50) var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-control);
+    font-size: var(--rdk-font-size-body-sm);
+    font-weight: var(--rdk-font-weight-control);
+    cursor: pointer;
+    transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-toast__action:hover {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-toast__action:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
   }
 
   .rdk-toast__close {
