@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — sheen on neutral and accent surfaces</title>
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="../packages/redrick-tokens/dist/themes/index.css" />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #fff;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #111;
+      }
+      h1 { font-size: 17px; margin: 0 0 4px; }
+      h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #666; margin: 22px 0 8px; }
+      p.lead { margin: 0 0 8px; font-size: 13px; color: #555; max-width: 92ch; }
+      .schemes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .scheme {
+        padding: 16px;
+        border: 1px solid #e4e4e7;
+        border-radius: 10px;
+        background: var(--rdk-color-bg-canvas);
+        color: var(--rdk-color-fg-default);
+      }
+      .label { font-size: 11px; color: var(--rdk-color-fg-subtle); margin-bottom: 8px; }
+      .row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+      .tag { font-size: 10px; color: var(--rdk-color-fg-subtle); inline-size: 92px; }
+      .field {
+        display: flex; align-items: center; padding: 0 10px; block-size: 32px; inline-size: 200px;
+        font-size: 13px; border-radius: var(--rdk-radius-sm);
+        background-color: var(--rdk-color-bg-raised);
+        border: 1px solid var(--rdk-color-border-default);
+      }
+      .panel {
+        display: flex; align-items: flex-start; padding: 8px 10px; block-size: 54px; inline-size: 200px;
+        font-size: 13px; border-radius: var(--rdk-radius-surface);
+        background-color: var(--rdk-color-bg-raised);
+        border: 1px solid var(--rdk-color-border-subtle);
+        box-shadow: var(--rdk-elevation-raised);
+      }
+      /* chart bars, drawn at the real geometry: 22px wide, rounded 2px */
+      /* The real button geometry, with the theme's own fill and ink. */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        block-size: 32px; padding-inline: 12px; border: 0;
+        border-radius: var(--rdk-radius-control);
+        background-color: var(--rdk-color-accent-bg);
+        color: var(--rdk-color-accent-fg);
+        font: 560 13px/1 var(--rdk-font-family-control, 'Inter', system-ui, sans-serif);
+      }
+      .bars { display: flex; gap: 6px; align-items: flex-end; block-size: 72px; }
+      .bar { inline-size: 22px; border-radius: 2px; }
+      .chart-caption { font-size: 10px; color: var(--rdk-color-fg-subtle); margin-top: 4px; }
+
+      /* ---- variants ---------------------------------------------------- */
+      .ink-5 { --sheen: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 5%, transparent) 0%, transparent 65%); }
+      .ink-14 { --sheen: linear-gradient(180deg, color-mix(in oklab, var(--rdk-color-fg-default) 14%, transparent) 0%, transparent 75%); }
+      .white-8 { --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 65%); }
+      .white-14 { --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%); }
+      .white-20 { --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 75%); }
+
+      .sheen-ink-5 { background-image: var(--sheen); }
+      .sheen-ink-14 { background-image: var(--sheen); }
+      .sheen-white-8 { background-image: var(--sheen); }
+      .sheen-white-14 { background-image: var(--sheen); }
+      .sheen-white-20 { background-image: var(--sheen); }
+
+      /* two-stop: light at the top, a touch of ink at the bottom */
+      .two-stop { background-image: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%, color-mix(in oklab, #000 6%, transparent) 100%); }
+
+      /* bar gradients from the series colour to its lighter step */
+      .bar-flat-1 { background: var(--rdk-chart-1); }
+      .bar-grad-1 { background: linear-gradient(180deg, color-mix(in oklab, var(--rdk-chart-1) 72%, #fff) 0%, var(--rdk-chart-1) 100%); }
+      .bar-grad-2 { background: linear-gradient(180deg, color-mix(in oklab, var(--rdk-chart-1) 84%, #fff) 0%, var(--rdk-chart-1) 100%); }
+      .bar-grad-3 { background: linear-gradient(180deg, color-mix(in oklab, var(--rdk-chart-1) 60%, #fff) 0%, var(--rdk-chart-1) 100%); }
+    </style>
+  </head>
+  <body>
+    <h1>Sheen — neutral vs accent</h1>
+    <p class="lead">
+      A (5% ink) is right for neutral surfaces. On a saturated accent the same tint disappears: the fill is already dark, and a dark ink on a dark
+      fill has nothing to shift. Accent fills get a light sheen instead, and the charts get the same idea as a real fill gradient.
+    </p>
+
+    <h2>Neutral surfaces — unchanged</h2>
+    <div class="schemes">
+      <div class="scheme" data-rdk-theme="redrick-light">
+        <div class="label">LIGHT · 5% ink</div>
+        <div class="row"><span class="tag">field</span><div class="field ink-5 sheen-ink-5" id="n-l-field">jane@acme.com</div></div>
+        <div class="row"><span class="tag">panel</span><div class="panel ink-5 sheen-ink-5" id="n-l-panel">Panel</div></div>
+      </div>
+      <div class="scheme" data-rdk-theme="redrick-dark">
+        <div class="label">DARK · 5% ink</div>
+        <div class="row"><span class="tag">field</span><div class="field ink-5 sheen-ink-5" id="n-d-field">jane@acme.com</div></div>
+        <div class="row"><span class="tag">panel</span><div class="panel ink-5 sheen-ink-5" id="n-d-panel">Panel</div></div>
+      </div>
+    </div>
+
+    <h2>Accent button — five strengths</h2>
+    <div class="schemes">
+      <div class="scheme" data-rdk-theme="redrick-light">
+        <div class="label">LIGHT</div>
+        <div class="row"><span class="tag">A · ink 5%</span>
+          <div class="btn ink-5 sheen-ink-5" id="b-l-ink5">Deploy</div></div>
+        <div class="row"><span class="tag">B · ink 14%</span>
+          <div class="btn ink-14 sheen-ink-14" id="b-l-ink14">Deploy</div></div>
+        <div class="row"><span class="tag">C · white 8%</span>
+          <div class="btn white-8 sheen-white-8" id="b-l-w8">Deploy</div></div>
+        <div class="row"><span class="tag">D · white 14%</span>
+          <div class="btn white-14 sheen-white-14" id="b-l-w14">Deploy</div></div>
+        <div class="row"><span class="tag">E · white 20%</span>
+          <div class="btn white-20 sheen-white-20" id="b-l-w20">Deploy</div></div>
+      </div>
+      <div class="scheme" data-rdk-theme="redrick-dark">
+        <div class="label">DARK</div>
+        <div class="row"><span class="tag">A · ink 5%</span>
+          <div class="btn ink-5 sheen-ink-5" id="b-d-ink5">Deploy</div></div>
+        <div class="row"><span class="tag">B · ink 14%</span>
+          <div class="btn ink-14 sheen-ink-14" id="b-d-ink14">Deploy</div></div>
+        <div class="row"><span class="tag">C · white 8%</span>
+          <div class="btn white-8 sheen-white-8" id="b-d-w8">Deploy</div></div>
+        <div class="row"><span class="tag">D · white 14%</span>
+          <div class="btn white-14 sheen-white-14" id="b-d-w14">Deploy</div></div>
+        <div class="row"><span class="tag">E · white 20%</span>
+          <div class="btn white-20 sheen-white-20" id="b-d-w20">Deploy</div></div>
+      </div>
+    </div>
+
+    <h2>Charts — flat vs gradient fill</h2>
+    <div class="schemes">
+      <div class="scheme" data-rdk-theme="redrick-light">
+        <div class="label">LIGHT</div>
+        <div class="row"><span class="tag">flat (today)</span>
+          <div class="bars"><div class="bar bar-flat-1" style="block-size:38px" id="c-l-flat-a"></div><div class="bar bar-flat-1" style="block-size:56px"></div><div class="bar bar-flat-1" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">28% lighter</span>
+          <div class="bars"><div class="bar bar-grad-1" style="block-size:38px" id="c-l-g28-a"></div><div class="bar bar-grad-1" style="block-size:56px"></div><div class="bar bar-grad-1" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">16% lighter</span>
+          <div class="bars"><div class="bar bar-grad-2" style="block-size:38px" id="c-l-g16-a"></div><div class="bar bar-grad-2" style="block-size:56px"></div><div class="bar bar-grad-2" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">40% lighter</span>
+          <div class="bars"><div class="bar bar-grad-3" style="block-size:38px" id="c-l-g40-a"></div><div class="bar bar-grad-3" style="block-size:56px"></div><div class="bar bar-grad-3" style="block-size:44px"></div></div></div>
+        <div class="chart-caption">Fill runs from a lighter step of the series colour at the top to the series colour at the baseline.</div>
+      </div>
+      <div class="scheme" data-rdk-theme="redrick-dark">
+        <div class="label">DARK</div>
+        <div class="row"><span class="tag">flat (today)</span>
+          <div class="bars"><div class="bar bar-flat-1" style="block-size:38px" id="c-d-flat-a"></div><div class="bar bar-flat-1" style="block-size:56px"></div><div class="bar bar-flat-1" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">28% lighter</span>
+          <div class="bars"><div class="bar bar-grad-1" style="block-size:38px" id="c-d-g28-a"></div><div class="bar bar-grad-1" style="block-size:56px"></div><div class="bar bar-grad-1" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">16% lighter</span>
+          <div class="bars"><div class="bar bar-grad-2" style="block-size:38px" id="c-d-g16-a"></div><div class="bar bar-grad-2" style="block-size:56px"></div><div class="bar bar-grad-2" style="block-size:44px"></div></div></div>
+        <div class="row"><span class="tag">40% lighter</span>
+          <div class="bars"><div class="bar bar-grad-3" style="block-size:38px" id="c-d-g40-a"></div><div class="bar bar-grad-3" style="block-size:56px"></div><div class="bar bar-grad-3" style="block-size:44px"></div></div></div>
+        <div class="chart-caption">Same recipe; the lighter step is mixed toward white in both schemes.</div>
+      </div>
+    </div>
+  </body>
+</html>
