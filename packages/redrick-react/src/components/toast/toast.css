@@ -108,7 +108,7 @@
    * your work" cue, and the inner highlight keeps the edge from dissolving into the backdrop.
    */
   .rdk-toast[data-variant='glass'][data-tone] {
-    background: color-mix(in oklab, var(--rdk-toast-bg, var(--rdk-color-bg-raised)) 62%, transparent);
+    background: color-mix(in oklab, var(--rdk-toast-bg, var(--rdk-color-bg-raised)) 46%, transparent);
     border-color: var(--rdk-toast-border, var(--rdk-color-glass-border));
     backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.5);
     box-shadow:
