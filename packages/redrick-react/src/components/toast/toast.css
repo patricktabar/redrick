@@ -187,8 +187,8 @@
     border: 0;
     border-radius: var(--rdk-radius-sm);
     background: transparent;
-    /* The toast's own ink: a grey X on a tinted toast reads as a second, unrelated control. */
-    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
+    /* The CloseButton reads --rdk-close-ink; on a tinted toast that is the toast's own ink. */
+    --rdk-close-ink: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
     cursor: pointer;
   }
 
@@ -199,7 +199,7 @@
 
   .rdk-toast__close[data-hovered] {
     background: var(--rdk-color-bg-hover);
-    color: var(--rdk-toast-ink, var(--rdk-color-fg-default));
+    --rdk-close-ink: var(--rdk-toast-ink, var(--rdk-color-fg-default));
   }
 
   @keyframes rdk-toast-in {

@@ -10,7 +10,8 @@
     border: 0;
     border-radius: var(--rdk-radius-pill);
     background: transparent;
-    color: var(--rdk-color-fg-muted);
+    /* Hosts tint the dismiss through one variable: a toast takes its tone ink, a dialog the page ink. */
+    color: var(--rdk-close-ink, var(--rdk-color-fg-muted));
     cursor: pointer;
     outline: none;
   }
