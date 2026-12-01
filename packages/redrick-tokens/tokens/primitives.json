@@ -309,6 +309,12 @@
         "$value": "#280200",
         "$description": "oklch(0.178 0.0673 32.1)"
       }
+    },
+    "absolute": {
+      "white": {
+        "$type": "color",
+        "$value": "#ffffff"
+      }
     }
   },
   "space": {

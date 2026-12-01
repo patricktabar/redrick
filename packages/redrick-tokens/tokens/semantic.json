@@ -1015,6 +1015,10 @@
         "$type": "color",
         "$value": "{color.warning.11}"
       }
+    },
+    "on": {
+      "$type": "color",
+      "$value": "{color.absolute.white}"
     }
   },
   "gradient-text": {

@@ -55,6 +55,9 @@
 
   /* Gradient fill: two ramp stops of the tone, so a theme carries it without a component value. */
   .rdk-button[data-emphasis='gradient'] {
+    /* White on every tone: the ramp darkens toward step 11, where a tone's own on-solid ink
+       (black for success and warning) drops to 2.3:1. White clears 4.5:1 on all four. */
+    color: var(--rdk-gradient-on);
     --rdk-button-bg: transparent;
     --rdk-button-bg-hover: transparent;
     border-color: transparent;
