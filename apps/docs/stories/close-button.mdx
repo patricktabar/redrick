@@ -43,6 +43,16 @@ screen; with several, say which one it closes.
 | `ghost` | any     | `fg-muted` ink that moves to `fg-default` on hover           |
 | `solid` | image previews, busy backgrounds | filled disc with a contrasting glyph, for surfaces where a bare cross disappears |
 
+## Ink
+
+The glyph takes `--rdk-close-ink` from whatever hosts it, falling back to `fg-muted`. A toast sets it
+to its own tone ink, so the X belongs to the notification instead of floating grey on top of it; a
+dialog leaves the default, because there the X belongs to the page chrome.
+
+```css
+.rdk-toast__close { --rdk-close-ink: var(--rdk-toast-ink, var(--rdk-color-fg-muted)); }
+```
+
 ## Sizes
 
 `sm` 20px, `md` 28px (the height of a small control), `lg` 32px. The size is the hit area, not the
