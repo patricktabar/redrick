@@ -90,7 +90,6 @@
   block-size: 6px;
   border-radius: 50%;
   background: var(--rdk-swatch);
-  box-shadow: 0 0 0 1.5px var(--rdk-color-bg-canvas);
 }
 
 /* Area: the 18% wash with its stroke, so the legend matches the fill the reader sees. */
