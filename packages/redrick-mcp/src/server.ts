@@ -240,6 +240,36 @@ export function createServer() {
     }),
   );
 
+  server.registerResource(
+    'guide',
+    new ResourceTemplate('redrick://guide/{id}', { list: undefined }),
+    {
+      title: 'Cross-family guide',
+      description: 'A guide page as markdown, e.g. redrick://guide/parity.',
+      mimeType: 'text/markdown',
+    },
+    async (uri, { id }) => {
+      const result = JSON.parse(text(handlers.get_guide({ id: String(id) })));
+      return {
+        contents: [{ uri: uri.href, mimeType: 'text/markdown', text: result.mdx ?? result.error }],
+      };
+    },
+  );
+
+  server.registerResource(
+    'parity',
+    new ResourceTemplate('redrick://parity', { list: undefined }),
+    {
+      title: 'Parity analysis',
+      description: 'What other design systems do that this one does not, per family.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => {
+      const result = JSON.parse(text(handlers.get_parity({})));
+      return { contents: [{ uri: uri.href, mimeType: 'text/markdown', text: result.md ?? result.error }] };
+    },
+  );
+
   server.registerPrompt(
     'build_screen',
     {
