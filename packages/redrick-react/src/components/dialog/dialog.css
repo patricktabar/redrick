@@ -129,7 +129,9 @@
     outline-offset: 2px;
   }
 
-  .rdk-dialog__close {
+  /* Only the corner X is absolute. A Cancel button that closes the dialog carries the same class but
+     belongs in the footer with the other actions — it must not be hoisted into the header. */
+  .rdk-dialog__panel[data-close='true'] .rdk-dialog__close {
     position: absolute;
     inset-block-start: var(--rdk-space-300);
     inset-inline-end: var(--rdk-space-300);
