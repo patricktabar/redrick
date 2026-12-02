@@ -91,9 +91,11 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
  */
 function withoutSign<T extends { content: string }>(tokens: T[], kind: DiffKind): T[] {
   const sign = kind === 'added' ? '+' : '-';
-  const [first, ...rest] = tokens;
+  // Prism opens a diff line with an empty plain token; the sign is on the next one that has text.
+  const index = tokens.findIndex((token) => token.content.length > 0);
+  const first = tokens[index];
   if (!first || !first.content.startsWith(sign)) return tokens;
-  return [{ ...first, content: first.content.slice(1) }, ...rest];
+  return tokens.map((token, i) => (i === index ? { ...token, content: token.content.slice(1) } : token));
 }
 
 /** A patch already says what changed; reading `+`/`-` off the text beats asking twice. */
