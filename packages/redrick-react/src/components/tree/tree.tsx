@@ -1,5 +1,6 @@
 import {
   Button as RACButton,
+  type Selection,
   type SectionProps,
   Tree as RACTree,
   TreeItem as RACTreeItem,
@@ -23,7 +24,6 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { Checkbox } from '../checkbox/checkbox.tsx';
 import { cx } from '../../lib/cx.ts';
 import './tree.css';
 
@@ -103,7 +103,8 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
   },
   ref,
 ) {
-  const hierarchy = useMemo(() => readHierarchy(children), [children]);
+  const nodes = typeof children === 'function' ? [] : children;
+  const hierarchy = useMemo(() => readHierarchy(nodes), [nodes]);
   const [internal, setInternal] = useState<Set<Key>>(() => new Set(defaultSelectedKeys ?? []));
   const controlled = selectedKeys !== undefined;
   const current = controlled
@@ -112,7 +113,7 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
 
   const commit = (next: Set<Key>) => {
     if (!controlled) setInternal(next);
-    onSelectionChange?.(next);
+    onSelectionChange?.(next as unknown as Selection);
   };
 
   /** One selection change, corrected for cascade: subtree follows the row, ancestors follow their children. */
@@ -157,7 +158,7 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
         ref={ref}
         className={(renderProps) => cx('rdk-tree', typeof className === 'function' ? className(renderProps) : className)}
         selectionMode={selectionMode ?? (showCheckboxes ? 'multiple' : undefined)}
-        selectedKeys={controlled ? current : undefined}
+        selectedKeys={controlled ? (current as unknown as 'all' | Iterable<Key>) : undefined}
         defaultSelectedKeys={controlled ? undefined : defaultSelectedKeys}
         onSelectionChange={(keys) => {
           if (keys === 'all') return commitWithCascade(new Set(hierarchy.keys()));
@@ -165,7 +166,7 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
         }}
         {...props}
       >
-        {children}
+        {nodes}
       </RACTree>
     </TreeSelectionContext.Provider>
   );
@@ -207,15 +208,17 @@ const ItemContent = forwardRef<
       >
         {selection?.showCheckboxes && state ? (
           /* Decorative: the row is the control, so the checkbox must not be a second one inside it. */
-          <Checkbox
-            aria-hidden
-            tabIndex={-1}
-            isSelected={state.isSelected}
-            isIndeterminate={state.isMixed}
-            className='rdk-tree__checkbox'
-          />
+          <span
+            aria-hidden='true'
+            data-size='md'
+            data-selected={state.isSelected || undefined}
+            data-indeterminate={state.isMixed || undefined}
+            className='rdk-checkbox rdk-tree__checkbox'
+          >
+            <span className='rdk-checkbox__box' />
+          </span>
         ) : null}
-        {children}
+        {nodes}
       </div>
     </RACTreeItemContent>
   );
