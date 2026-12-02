@@ -59,6 +59,15 @@ const theme: PrismTheme = {
 
 export type CodeLanguage = Language | (string & {});
 
+export type DiffKind = 'added' | 'removed';
+
+export interface CodeBlockDiff {
+  /** 1-based line numbers that were added. */
+  added?: number[];
+  /** 1-based line numbers that were removed. */
+  removed?: number[];
+}
+
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** The code, as written. Trailing newlines are dropped; indentation is kept exactly. */
   code: string;
@@ -69,13 +78,44 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   showLineNumbers?: boolean;
   /** Copy button in the bar. On by default: code that cannot be copied is a screenshot. */
   copyable?: boolean;
+  /**
+   * Lines to mark as added or removed. With `language='diff'` and no `diff`, the marks are read from the
+   * `+` and `-` prefixes — the same information, already in the text.
+   */
+  diff?: CodeBlockDiff;
+}
+
+/** A patch already says what changed; reading `+`/`-` off the text beats asking twice. */
+function diffFromText(code: string): CodeBlockDiff {
+  const added: number[] = [];
+  const removed: number[] = [];
+  code.split('\n').forEach((line, index) => {
+    if (/^\+(?!\+\+)/.test(line)) added.push(index + 1);
+    else if (/^-(?!--)/.test(line)) removed.push(index + 1);
+  });
+  return { added, removed };
 }
 
 export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
-  { className, code, language = 'plain', filename, showLineNumbers = false, copyable = true, ...props },
+  {
+    className,
+    code,
+    language = 'plain',
+    filename,
+    showLineNumbers = false,
+    copyable = true,
+    diff,
+    ...props
+  },
   ref,
 ) {
   const [copied, setCopied] = useState(false);
+  const marks = diff ?? (language === 'diff' ? diffFromText(code) : undefined);
+  const added = new Set(marks?.added ?? []);
+  const removed = new Set(marks?.removed ?? []);
+  const marked = added.size > 0 || removed.size > 0;
+  const kindOf = (line: number): DiffKind | undefined =>
+    added.has(line) ? 'added' : removed.has(line) ? 'removed' : undefined;
 
   const copy = async () => {
     if (!(await writeToClipboard(code))) return;
@@ -114,18 +154,33 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
             <code className='rdk-code__code'>
               {tokens.map((line, index) => {
                 const lineProps = getLineProps({ line });
+                const kind = kindOf(index + 1);
                 return (
                   <span
                     {...lineProps}
                     key={index}
+                    data-diff={kind}
                     className={cx('rdk-code__line', lineProps.className)}
                   >
+                    {marked ? (
+                      <span
+                        className='rdk-code__mark'
+                        aria-hidden='true'
+                      >
+                        {kind === 'added' ? '+' : kind === 'removed' ? '−' : ''}
+                      </span>
+                    ) : null}
                     {showLineNumbers ? (
                       <span
                         className='rdk-code__number'
                         aria-hidden='true'
                       >
                         {index + 1}
+                      </span>
+                    ) : null}
+                    {kind ? (
+                      <span className='rdk-code__sr'>
+                        {kind === 'added' ? 'Added line: ' : 'Removed line: '}
                       </span>
                     ) : null}
                     <span className='rdk-code__content'>

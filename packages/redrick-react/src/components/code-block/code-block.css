@@ -54,6 +54,7 @@
   .rdk-code__line {
     display: flex;
     align-items: baseline;
+    min-inline-size: 100%;
     white-space: pre;
   }
 
@@ -61,6 +62,42 @@
    * The tokens stay inline inside one content span: as direct flex children they would become one item
    * each, and a line of code would stack a token per row.
    */
+  .rdk-code__mark {
+    flex: 0 0 auto;
+    inline-size: 1.5ch;
+    color: var(--rdk-color-fg-subtle);
+    text-align: center;
+    user-select: none;
+  }
+
+  /* A changed line is tinted and carries a two-pixel rule on the inline start: colour is not the only cue. */
+  .rdk-code__line[data-diff='added'] {
+    background: var(--rdk-tone-success-subtle);
+    box-shadow: inset 2px 0 0 var(--rdk-tone-success-border);
+  }
+
+  .rdk-code__line[data-diff='removed'] {
+    background: var(--rdk-tone-danger-subtle);
+    box-shadow: inset 2px 0 0 var(--rdk-tone-danger-border);
+  }
+
+  .rdk-code__line[data-diff='added'] .rdk-code__mark {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-code__line[data-diff='removed'] .rdk-code__mark {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-code__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .rdk-code__content {
     flex: 1 1 auto;
     min-width: 0;
