@@ -241,21 +241,13 @@ story, MDX, MCP), not a sprint commitment.
 | # | Gap | Family | Why it ranks here | Cost |
 | --- | --- | --- | --- | --- |
 | 1 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
-
 | 2 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
-
 | 3 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
-
 | 4 | Promise toasts | toast | table stakes against sonner | M |
-
 | 5 | Tag avatar and `+N` overflow | tags | identity and density | S |
-
 | 6 | Skeleton circle | skeleton | avatar placeholders | S |
-
 | 7 | Dialog sizes | dialog | composition today, prop tomorrow | S |
-
 | 8 | Accordion single-open group | disclosure | FAQ and settings panels | S |
-
 | 9 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
 
 ## What we deliberately do not do
