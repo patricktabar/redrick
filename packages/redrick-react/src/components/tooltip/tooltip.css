@@ -33,10 +33,6 @@
   }
 
   /*
-   * React Aria pins the arrow to the tooltip's edge and centres it along that edge; only the direction is
-   * ours. The base wedge points down (tooltip above the trigger), so every other placement rotates it.
-   */
-  /*
    * React Aria parks the caret outside the tooltip, which is right when the overlay is offset from its
    * trigger. A tooltip sits flush, so the caret is drawn inward by its own height: the tip touches the
    * control, the body never covers it.
