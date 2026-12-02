@@ -21,6 +21,8 @@
   }
 
   .rdk-table__column {
+    /* Positioned so the resize handle can hang at the edge without taking a line of its own. */
+    position: relative;
     padding: var(--rdk-space-200) var(--rdk-table-cell-padding);
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-label-sm);
@@ -35,10 +37,12 @@
   }
 
   .rdk-table__resizer {
-    display: block;
+    /* Absolute: a 100%-tall block inside the cell used to stretch the header and leave the label
+       sitting at the top with the handle's height as empty space underneath. */
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(var(--rdk-table-cell-padding) * -1 / 2);
     inline-size: 4px;
-    block-size: 100%;
-    translate: 2px 0;
     cursor: col-resize;
     touch-action: none;
   }
