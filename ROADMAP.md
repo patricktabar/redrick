@@ -97,7 +97,7 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | --- | --- | --- |
 | PinInput | Chakra | OTP: six cells, paste, one tab stop |
 | TagsInput | Chakra | `tag-group` inside a field; the reverse of our tag list |
-| SegmentedControl | Chakra | own family, built on `ToggleButtonGroup` + the measured indicator |
+| SegmentedControl | Chakra | **shipped** — own family on `ToggleButtonGroup`; `useSlidingIndicator` extracted and shared with Tabs |
 | Rating | Chakra | stars, half steps, keyboard |
 | ScrollFields | Material 3 | scroll wheels for pickers; the only one with a11y questions |
 | Timer | shadcn | countdown display; the toast countdown is already the pattern |
