@@ -1,0 +1,28 @@
+{
+  "name": "@patricktabar/redrick-formats",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Intl, wrapped: numbers, currency, dates, bytes, durations — one set of defaults, no dependency.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.10",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
