@@ -55,7 +55,8 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
   /** Accessible name for the counter. */
   overflowLabel?: string;
 }>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, ref) {
-  const items = Children.toArray(children).filter(isValidElement) as Array<ReactElement<{ textValue?: string; children?: ReactNode }>>;
+  const nodes = typeof children === 'function' ? [] : children;
+  const items = Children.toArray(nodes).filter(isValidElement) as Array<ReactElement<{ textValue?: string; children?: ReactNode }>>;
   const folded = typeof maxItems === 'number' && items.length > maxItems;
   const visible = folded ? items.slice(0, maxItems) : items;
   const hidden = folded ? items.slice(maxItems) : [];
