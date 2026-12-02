@@ -13,6 +13,9 @@
   }
 
   .rdk-datepicker__input {
+    /* The segments take the room: the calendar button belongs at the trailing edge, not after them. */
+    flex: 1;
+    min-inline-size: 0;
     border: 0;
     background: transparent;
     block-size: auto;
