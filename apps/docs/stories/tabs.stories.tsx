@@ -58,3 +58,51 @@ export const ManualActivation: Story = {
     </Tabs.Root>
   ),
 };
+
+/** Vertical: the indicator moves to the side and the panels sit beside the list. */
+export const Vertical: Story = {
+  render: () => (
+    <Tabs.Root
+      orientation='vertical'
+      defaultSelectedKey='general'
+    >
+      <Tabs.List aria-label='Settings'>
+        <Tabs.Tab id='general'>General</Tabs.Tab>
+        <Tabs.Tab id='members'>Members</Tabs.Tab>
+        <Tabs.Tab id='billing'>Billing</Tabs.Tab>
+        <Tabs.Tab id='danger'>Danger</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel id='general'>Workspace name, region and time zone.</Tabs.Panel>
+      <Tabs.Panel id='members'>Who can see and deploy.</Tabs.Panel>
+      <Tabs.Panel id='billing'>Plan, seats and invoices.</Tabs.Panel>
+      <Tabs.Panel id='danger'>Transfer ownership or delete.</Tabs.Panel>
+    </Tabs.Root>
+  ),
+};
+
+/** Too many tabs for the width: the list scrolls and a "More" menu jumps to any of them. */
+export const Overflow: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: 320, border: '1px dashed var(--rdk-color-border-subtle)', padding: 12 }}>
+      <Tabs.Root defaultSelectedKey='overview'>
+        <Tabs.List
+          aria-label='Sections'
+          moreLabel='More sections'
+        >
+          <Tabs.Tab id='overview'>Overview</Tabs.Tab>
+          <Tabs.Tab id='activity'>Activity</Tabs.Tab>
+          <Tabs.Tab id='deployments'>Deployments</Tabs.Tab>
+          <Tabs.Tab id='analytics'>Analytics</Tabs.Tab>
+          <Tabs.Tab id='settings'>Settings</Tabs.Tab>
+          <Tabs.Tab id='members'>Members</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel id='overview'>Everything at a glance.</Tabs.Panel>
+        <Tabs.Panel id='activity'>Recent changes.</Tabs.Panel>
+        <Tabs.Panel id='deployments'>Builds and releases.</Tabs.Panel>
+        <Tabs.Panel id='analytics'>Traffic and errors.</Tabs.Panel>
+        <Tabs.Panel id='settings'>Name and visibility.</Tabs.Panel>
+        <Tabs.Panel id='members'>Who has access.</Tabs.Panel>
+      </Tabs.Root>
+    </div>
+  ),
+};
