@@ -139,12 +139,13 @@
     block-size: calc(20px * var(--rdk-scale-space));
   }
 
-  /* The counter is a tag-shaped button at the end of the row. */
+  /* The counter is a tag-shaped button at the end of the row: same height ladder as the tags it counts. */
   .rdk-tag-group__more {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: var(--rdk-space-50) var(--rdk-space-150);
+    block-size: calc(22px * var(--rdk-scale-space));
+    padding: 0 var(--rdk-space-150);
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-radius-pill);
     background: transparent;
@@ -152,6 +153,15 @@
     font-family: var(--rdk-font-family-label-sm, var(--rdk-font-family-label-md));
     font-size: var(--rdk-font-size-label-sm, var(--rdk-font-size-label-md));
     cursor: pointer;
+  }
+
+  .rdk-tag-group__more[data-size='sm'] {
+    block-size: calc(20px * var(--rdk-scale-space));
+  }
+
+  .rdk-tag-group__more[data-size='lg'] {
+    block-size: calc(26px * var(--rdk-scale-space));
+    font-size: var(--rdk-font-size-label-md);
   }
 
   .rdk-tag-group__more:hover {

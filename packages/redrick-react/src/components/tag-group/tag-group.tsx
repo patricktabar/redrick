@@ -80,6 +80,7 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
           {/* Not a tag: it is not part of the selection, it is a way to see the rest of it. It has to be a
               pressable React Aria button — a plain DOM button never receives the trigger's onPress. */}
           <Button
+            emphasis='ghost'
             aria-label={overflowLabel}
             data-size={size ?? 'md'}
             className='rdk-tag-group__more'
