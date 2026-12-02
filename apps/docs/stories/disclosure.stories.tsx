@@ -96,3 +96,53 @@ export const Multiple: Story = {
     </div>
   ),
 };
+
+/** Two densities: the standard row breathes, the condensed one fits a settings list. */
+export const Densities: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-600)', maxWidth: 520 }}>
+      {(['standard', 'condensed'] as const).map((density) => (
+        <Disclosure.Group
+          key={density}
+          density={density}
+        >
+          <Disclosure.Root id={`${density}-1`}>
+            <Disclosure.Heading>
+              <Disclosure.Trigger>
+                {density === 'standard' ? 'Standard rows' : 'Condensed rows'}
+              </Disclosure.Trigger>
+            </Disclosure.Heading>
+            <Disclosure.Panel>{faq[0].answer}</Disclosure.Panel>
+          </Disclosure.Root>
+          <Disclosure.Root id={`${density}-2`}>
+            <Disclosure.Heading>
+              <Disclosure.Trigger>{faq[1].question}</Disclosure.Trigger>
+            </Disclosure.Heading>
+            <Disclosure.Panel>{faq[1].answer}</Disclosure.Panel>
+          </Disclosure.Root>
+        </Disclosure.Group>
+      ))}
+    </div>
+  ),
+};
+
+/** Filled headers: the row sits on a quiet grey surface instead of the page. */
+export const Filled: Story = {
+  render: () => (
+    <div style={{ maxWidth: 520 }}>
+      <Disclosure.Group variant='filled'>
+        {faq.map((entry) => (
+          <Disclosure.Root
+            key={entry.id}
+            id={`filled-${entry.id}`}
+          >
+            <Disclosure.Heading>
+              <Disclosure.Trigger>{entry.question}</Disclosure.Trigger>
+            </Disclosure.Heading>
+            <Disclosure.Panel>{entry.answer}</Disclosure.Panel>
+          </Disclosure.Root>
+        ))}
+      </Disclosure.Group>
+    </div>
+  ),
+};

@@ -108,6 +108,21 @@ you just opened below the fold; single-open keeps the page the same height while
 Collapsed panels are `hidden`, so their links leave the tab order — a closed section that still takes
 keystrokes is a keyboard trap with good intentions.
 
+## Density and surface
+
+Two independent switches on `Disclosure.Group`:
+
+| Prop | Values | What changes |
+| --- | --- | --- |
+| `density` | `standard` (default), `condensed` | row padding: 10/12px → 6/8px |
+| `variant` | `plain` (default), `filled` | the header sits on the page, or on `bg-inset` |
+
+Both are group-level: an accordion does not mix an airy row with a tight one, and it does not mix a grey
+header with a white one — that reads as two different lists stacked.
+
+The chevron carries 85% of the label's ink, the same rule buttons, menus and tags follow: an icon beside
+text never competes with it.
+
 ## Not yet
 
 - **Single-open group.** Several disclosures can be open at once; an accordion that closes the
