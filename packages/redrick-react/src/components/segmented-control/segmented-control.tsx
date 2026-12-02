@@ -23,7 +23,8 @@ const Root = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segmente
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { direction } = useLocale();
   // An uncontrolled group does not re-render its parent on selection, and the indicator has to move.
-  const [selection, setSelection] = useState<Key[] | undefined>(props.selectedKeys ?? props.defaultSelectedKeys);
+  const initial = props.selectedKeys ?? props.defaultSelectedKeys;
+  const [selection, setSelection] = useState<Key[] | undefined>(() => (initial ? [...initial] : undefined));
   const indicatorRef = useSlidingIndicator({
     containerRef,
     activeSelector: '[aria-pressed="true"], [data-selected="true"]',
