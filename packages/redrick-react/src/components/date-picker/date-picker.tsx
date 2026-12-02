@@ -48,11 +48,14 @@ const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
    */
   presets?: DatePreset[];
 }>(function DatePickerRoot(
-  { className, size = 'md', presets, value, onChange, isOpen, onOpenChange, ...props },
+  { className, size = 'md', presets, value, defaultValue, onChange, isOpen, onOpenChange, ...props },
   ref,
 ) {
   const [open, setOpen] = useState(false);
-  const [mirrored, setMirrored] = useState<DateValue | null>(null);
+  // Seeded from defaultValue: the field mirrors the value so a preset can set it in an uncontrolled
+  // field, and a mirror that starts empty would quietly discard the default the caller gave.
+  const [mirrored, setMirrored] = useState<DateValue | null>(defaultValue ?? null);
+  const controlled = value !== undefined;
 
   const applyDate = (date: DateValue | null) => {
     setMirrored(date);
@@ -64,7 +67,7 @@ const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
       <RACDatePicker
         ref={ref}
         data-size={size}
-        value={value === undefined ? mirrored : value}
+        value={controlled ? value : mirrored}
         onChange={applyDate}
         isOpen={isOpen ?? open}
         onOpenChange={onOpenChange ?? setOpen}
