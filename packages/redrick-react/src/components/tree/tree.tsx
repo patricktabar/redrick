@@ -196,7 +196,7 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
         }}
         {...props}
       >
-        {nodes}
+        {children}
       </RACTree>
     </TreeSelectionContext.Provider>
   );
