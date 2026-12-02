@@ -334,7 +334,11 @@ export const Affixes: Story = {
   ),
 };
 
-/** A counter belongs beside the description, never inside the input. */
+/**
+ * A counter belongs beside the description, never inside the input. Three states: plenty of room,
+ * 92% (warning tone), and a value that arrived longer than the limit (danger tone, because
+ * `maxLength` stops typing — it does not truncate what the app passed in).
+ */
 export const Counter: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxInlineSize: 360 }}>
@@ -350,10 +354,21 @@ export const Counter: Story = {
       </TextField.Root>
 
       <TextField.Root
-        defaultValue='A note that is already close to the limit of the fie'
-        maxLength={50}
+        defaultValue='Draft copy that is nearly at the end of its limit'
+        maxLength={53}
       >
         <TextField.Label>Near the limit</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+        </TextField.Group>
+        <TextField.Count />
+      </TextField.Root>
+
+      <TextField.Root
+        defaultValue='This value arrived from the server and is longer than the field allows'
+        maxLength={64}
+      >
+        <TextField.Label>Over the limit</TextField.Label>
         <TextField.Group>
           <TextField.Control />
         </TextField.Group>
