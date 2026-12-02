@@ -55,4 +55,34 @@
   .rdk-datepicker[data-size='lg'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-lg);
   }
+
+  /* Presets read as one row of quiet shortcuts, not as a second toolbar. */
+  .rdk-datepicker__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-100);
+    padding: var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-200);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-datepicker__preset {
+    padding: var(--rdk-space-100) var(--rdk-space-200);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm, var(--rdk-font-family-label-md));
+    font-size: var(--rdk-font-size-label-sm, var(--rdk-font-size-label-md));
+    cursor: pointer;
+  }
+
+  .rdk-datepicker__preset:hover {
+    color: var(--rdk-color-fg-default);
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-datepicker__preset:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
 }

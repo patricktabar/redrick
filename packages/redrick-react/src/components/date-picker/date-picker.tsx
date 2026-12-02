@@ -18,7 +18,7 @@ import {
   type TextProps,
 } from 'react-aria-components';
 import type { DateValue } from '@internationalized/date';
-import { forwardRef } from 'react';
+import { createContext, forwardRef, useContext, useState } from 'react';
 import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
@@ -27,19 +27,53 @@ import '../date-field/date-field.css';
 import './date-picker.css';
 import { IconCalendar } from '../../lib/icons.tsx';
 
-const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & { size?: ControlSize }>(function DatePickerRoot(
-  { className, size = 'md', ...props },
+interface PickerContextValue {
+  setDate: (date: DateValue) => void;
+  close: () => void;
+}
+
+const PickerContext = createContext<PickerContextValue | null>(null);
+
+export interface DatePreset {
+  label: string;
+  value: DateValue;
+}
+
+const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
+  size?: ControlSize;
+  /**
+   * Shortcuts that make sense for this field — "Today", "End of quarter". They are not a calendar
+   * replacement: a preset is the answer to a question the user has already answered before.
+   */
+  presets?: DatePreset[];
+}>(function DatePickerRoot(
+  { className, size = 'md', presets, value, onChange, isOpen, onOpenChange, ...props },
   ref,
 ) {
+  const [open, setOpen] = useState(false);
+  const [mirrored, setMirrored] = useState<DateValue | null>(null);
+
+  const setDate = (date: DateValue) => {
+    setMirrored(date);
+    onChange?.(date);
+  };
+
   return (
-    <RACDatePicker
-      ref={ref}
-      data-size={size}
-      className={(renderProps) =>
-        cx('rdk-datepicker', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    />
+    <PickerContext.Provider value={{ setDate, close: () => setOpen(false) }}>
+      <RACDatePicker
+        ref={ref}
+        data-size={size}
+        value={value === undefined ? mirrored : value}
+        onChange={setDate}
+        isOpen={isOpen ?? open}
+        onOpenChange={onOpenChange ?? setOpen}
+        data-has-presets={presets?.length ? 'true' : undefined}
+        className={(renderProps) =>
+          cx('rdk-datepicker', typeof className === 'function' ? className(renderProps) : className)
+        }
+        {...props}
+      />
+    </PickerContext.Provider>
   );
 });
 
@@ -147,4 +181,36 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DatePickerErr
   );
 });
 
-export const DatePicker = { Root, Label, Group, Input, Segment, Button: ButtonSlot, Popover, Description, Error };
+/**
+ * The shortcuts, laid out above the calendar. Each one sets the date and closes the popover: a preset
+ * that leaves the calendar open asks the user to confirm what they just said.
+ */
+const Presets = forwardRef<HTMLDivElement, { presets?: DatePreset[]; className?: string }>(function DatePickerPresets(
+  { presets = [], className },
+  ref,
+) {
+  const ctx = useContext(PickerContext);
+  if (!presets.length) return null;
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-datepicker__presets', className)}
+    >
+      {presets.map((preset) => (
+        <button
+          key={preset.label}
+          type='button'
+          className='rdk-datepicker__preset'
+          onClick={() => {
+            ctx?.setDate(preset.value);
+            ctx?.close();
+          }}
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  );
+});
+
+export const DatePicker = { Root, Label, Group, Input, Segment, Button: ButtonSlot, Popover, Presets, Description, Error };
