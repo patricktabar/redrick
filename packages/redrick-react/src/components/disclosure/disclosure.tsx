@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { IconChevronDown } from '../../lib/icons.tsx';
 import './disclosure.css';
 
 const Root = forwardRef<HTMLDivElement, DisclosureProps>(function DisclosureRoot({ className, ...props }, ref) {
@@ -73,7 +74,10 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Disclosure
   );
 });
 
-const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTrigger({ className, ...props }, ref) {
+const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTrigger(
+  { className, children, ...props },
+  ref,
+) {
   return (
     <RACButton
       ref={ref}
@@ -82,7 +86,11 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
         cx('rdk-disclosure__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
-    />
+    >
+      {children}
+      {/* The same chevron the menus use, at the same size — a drawn triangle is not a second icon set. */}
+      <IconChevronDown className='rdk-disclosure__chevron' />
+    </RACButton>
   );
 });
 

@@ -37,22 +37,14 @@
     cursor: pointer;
   }
 
-  .rdk-disclosure__trigger::after {
-    content: '';
+  .rdk-disclosure__chevron {
     flex: none;
-    inline-size: 8px;
-    block-size: 8px;
-    /* Icons beside a label carry 85% of its ink — the same rule buttons and menu rows follow. */
-    border: solid var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
-    border-width: 0 2px 2px 0;
-    rotate: 45deg;
-    translate: 0 -2px;
+    color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
     transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
-  .rdk-disclosure[data-expanded] .rdk-disclosure__trigger::after {
-    rotate: -135deg;
-    translate: 0 2px;
+  .rdk-disclosure[data-expanded] .rdk-disclosure__chevron {
+    rotate: 180deg;
   }
 
   .rdk-disclosure__trigger {
@@ -93,7 +85,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rdk-disclosure__trigger::after {
+    .rdk-disclosure__chevron {
       transition: none;
     }
   }
