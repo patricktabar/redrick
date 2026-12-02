@@ -240,14 +240,13 @@ story, MDX, MCP), not a sprint commitment.
 
 | # | Gap | Family | Why it ranks here | Cost |
 | --- | --- | --- | --- | --- |
-| 1 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
-| 2 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
-| 3 | Promise toasts | toast | table stakes against sonner | M |
-| 4 | Tag avatar and `+N` overflow | tags | identity and density | S |
-| 5 | Skeleton circle | skeleton | avatar placeholders | S |
-| 6 | Dialog sizes | dialog | composition today, prop tomorrow | S |
-| 7 | Accordion single-open group | disclosure | FAQ and settings panels | S |
-| 8 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
+| 1 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
+| 2 | Promise toasts | toast | table stakes against sonner | M |
+| 3 | Tag avatar and `+N` overflow | tags | identity and density | S |
+| 4 | Skeleton circle | skeleton | avatar placeholders | S |
+| 5 | Dialog sizes | dialog | composition today, prop tomorrow | S |
+| 6 | Accordion single-open group | disclosure | FAQ and settings panels | S |
+| 7 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
 
 ## What we deliberately do not do
 
