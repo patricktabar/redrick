@@ -40,7 +40,7 @@ const rows: Row[] = [
     ['Root', 'Label', 'Group', 'Addon', 'Control', 'Clear', 'Description', 'Error', 'Count'],
     { size: true, variant: false, tone: false },
   ],
-  ['text-area', 'TextArea', 'A', ['TextArea'], ['Root', 'Control'], { size: false, variant: false, tone: false }],
+  ['text-area', 'TextArea', 'A', ['TextArea'], ['Root', 'Label', 'Control', 'Description', 'Error', 'Count'], { size: true, variant: false, tone: false }],
   [
     'search-field',
     'SearchField',
