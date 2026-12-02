@@ -306,7 +306,4 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
   },
 );
 
-export const Tree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader   DropIndicator,
-};
-
-export { DropIndicator };
+export const Tree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader, DropIndicator };
