@@ -267,7 +267,7 @@ export const ProgressTop: Story = { render: () => <ProgressDemo placement='top' 
 
 /** A promise holds the toast: spinner while it runs, then the answer, in the danger tone if it failed. */
 const PromiseDemo = () => {
-  const [queue] = useState(() => new ToastQueue({ maxVisibleToasts: 2 }));
+  const [queue] = useState(() => new ToastQueue<ToastContent>({ maxVisibleToasts: 2 }));
 
   const run = (fails: boolean) => {
     const work = new globalThis.Promise<string>((resolve, reject) =>
