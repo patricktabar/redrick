@@ -2,7 +2,6 @@ import {
   Button as RACButton,
   DropIndicator as RACDropIndicator,
   type DropIndicatorProps,
-  type DropIndicatorRenderProps,
   type Selection,
   type SectionProps,
   Tree as RACTree,
@@ -106,10 +105,10 @@ const DropIndicator = forwardRef<HTMLDivElement, DropIndicatorProps>(function Tr
   return (
     <RACDropIndicator
       ref={ref}
-      className={(renderProps: DropIndicatorRenderProps) =>
+      className={(renderProps) =>
         cx(
           'rdk-tree__drop',
-          `rdk-tree__drop--${renderProps.dropPosition}`,
+          `rdk-tree__drop--${props.target.dropPosition}`,
           typeof className === 'function' ? className(renderProps) : className,
         )
       }
