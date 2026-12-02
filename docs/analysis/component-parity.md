@@ -165,8 +165,8 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Feature | Documented by | Redrick | Evidence | Verdict |
 | --- | --- | --- | --- | --- |
 | Keyboard, automatic vs manual activation | R (`activationMode`), A | **partial** | React Aria default, no prop exposed | document |
-| Vertical orientation | R, M, C | **none** | no `orientation` passthrough | adopt |
-| Overflow ("More" menu) | C, M (`scrollable`) | **none** | tabs scroll horizontally | adopt |
+| Vertical orientation | R, M, C | **have** | `orientation='vertical'`, indicator moves to the side | — |
+| Overflow ("More" menu) | C, M (`scrollable`) | **have** | `moreLabel` adds a jump menu when the row overflows | — |
 | Badge / count | products | **partial** | composition only | document |
 
 ### Disclosure

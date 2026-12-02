@@ -113,11 +113,34 @@ focus, Enter or Space selects. The prop reaches React Aria untouched.
 </Tabs.Root>
 ```
 
+## Vertical
+
+`orientation='vertical'` on `Tabs.Root` turns the indicator to the side and lays the panels beside the
+list. React Aria owns the arrow-key behaviour for both orientations; the CSS only moves the rule.
+
+```tsx
+<Tabs.Root orientation='vertical'>…</Tabs.Root>
+```
+
+## Overflow
+
+When the tabs do not fit, the list keeps scrolling and a **More** menu appears beside it:
+
+```tsx
+<Tabs.List moreLabel='More sections'>…</Tabs.List>
+```
+
+Two decisions behind it:
+
+- **The menu is a jump list, not a second home for tabs.** Hiding the overflowed tabs would leave them
+  in React Aria's collection, so arrow keys would move the selection to tabs nobody can see. The menu
+  selects; nothing is removed.
+- **The trigger appears only when the row overflows by more than its own width.** Without that
+  hysteresis the component flips forever: adding the trigger shrinks the row, which makes the row
+  "fit", which removes the trigger.
+
 ## Not yet
 
-- **Vertical orientation.** React Aria supports it; the family does not pass `orientation` through.
-- **Overflow.** Long tab lists scroll horizontally. A "More" menu that absorbs the overflowing tabs
-  is not built yet.
 - **Lazy panels.** Every panel renders; deferring the content of an unselected tab is left to the
   consumer.
 
