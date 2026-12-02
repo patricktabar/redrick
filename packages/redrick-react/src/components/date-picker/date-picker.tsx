@@ -53,18 +53,18 @@ const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
   const [open, setOpen] = useState(false);
   const [mirrored, setMirrored] = useState<DateValue | null>(null);
 
-  const setDate = (date: DateValue) => {
+  const applyDate = (date: DateValue | null) => {
     setMirrored(date);
     onChange?.(date);
   };
 
   return (
-    <PickerContext.Provider value={{ setDate, close: () => setOpen(false) }}>
+    <PickerContext.Provider value={{ setDate: (date) => applyDate(date), close: () => setOpen(false) }}>
       <RACDatePicker
         ref={ref}
         data-size={size}
         value={value === undefined ? mirrored : value}
-        onChange={setDate}
+        onChange={applyDate}
         isOpen={isOpen ?? open}
         onOpenChange={onOpenChange ?? setOpen}
         data-has-presets={presets?.length ? 'true' : undefined}
