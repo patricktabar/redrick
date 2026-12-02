@@ -89,3 +89,14 @@ Rules:
 - Animate `opacity`, `translate`, `scale` and `inline-size` — not `all`. `transition: all` is a bug report waiting to happen.
 - Enter faster than you exit, and never longer than `--rdk-duration-slow` for a UI transition.
 - A modal that animates for 400ms feels broken on the second open.
+
+## The edge of a floating surface
+
+A surface that floats already carries a shadow; its border only has to close the outline, not draw a box.
+So floating surfaces — popover, menu, select, combobox, date picker, dialog — use
+`--rdk-color-border-overlay` (`neutral.6`), two ramp steps lighter than the `border-default` (`neutral.8`)
+that fields use. Measured on the light canvas: the field edge reads 3.68:1, the floating edge 1.79:1 — still
+visible, no longer an outline drawn in ink.
+
+The edge lives on the surface (`.rdk-popover`), not on the panel inside it: one border, drawn once, so a
+menu and a popover close the same way instead of one having a hairline and the other only a shadow.
