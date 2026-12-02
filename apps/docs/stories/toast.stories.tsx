@@ -257,3 +257,34 @@ function ProgressDemo({ placement }: { placement: 'top' | 'bottom' }) {
 
 export const ProgressBottom: Story = { render: () => <ProgressDemo placement='bottom' /> };
 export const ProgressTop: Story = { render: () => <ProgressDemo placement='top' /> };
+
+/** A promise holds the toast: spinner while it runs, then the answer, in the danger tone if it failed. */
+const PromiseDemo = () => {
+  const [queue] = useState(() => new ToastQueue({ maxVisibleToasts: 2 }));
+
+  const run = (fails: boolean) => {
+    const work = new Promise<string>((resolve, reject) =>
+      setTimeout(() => (fails ? reject(new Error('Network down')) : resolve('Apollo')), 1200),
+    );
+    showPromiseToast(queue, work, {
+      loading: 'Deploying to production…',
+      success: (value) => ({ title: `Deployed ${value}`, description: 'Took 1.2s', tone: 'success' }),
+      error: () => ({ title: "Couldn't deploy", description: 'Network down — try again.', action: { label: 'Retry', onAction: () => run(false) } }),
+    }).catch(() => {});
+  };
+
+  return (
+    <>
+      <div style={{ display: 'flex', gap: 'var(--rdk-space-200)' }}>
+        <button className='rdk-button' data-emphasis='solid' onClick={() => run(false)}>Deploy (succeeds)</button>
+        <button className='rdk-button' data-emphasis='outline' onClick={() => run(true)}>Deploy (fails)</button>
+      </div>
+      <Toast.Region
+        queue={queue}
+        aria-label='Notifications'
+      />
+    </>
+  );
+};
+
+export const Promise: Story = { render: () => <PromiseDemo /> };

@@ -1,5 +1,7 @@
 export {
   showToast,
+  showPromiseToast,
+  type PromiseToastMessages,
   TOAST_TIMEOUT,
   Toast,
   ToastQueue,
