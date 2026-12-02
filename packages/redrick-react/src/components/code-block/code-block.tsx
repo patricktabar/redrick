@@ -1,0 +1,121 @@
+import { Highlight, type Language, type PrismTheme } from 'prism-react-renderer';
+import { forwardRef, useState, type HTMLAttributes } from 'react';
+import { cx } from '../../lib/cx.ts';
+import { Button } from '../button/button.tsx';
+import { IconCheck, IconCopy } from '../../lib/icons.tsx';
+import './code-block.css';
+
+/**
+ * Syntax colours are the system's colours: every token reads a `--rdk-*` variable defined here, so a
+ * theme or a scheme changes the code block without a second palette. Prism's theme API takes plain
+ * strings, and `var(--x)` is a plain string.
+ */
+const theme: PrismTheme = {
+  plain: {
+    color: 'var(--rdk-code-ink)',
+    backgroundColor: 'transparent',
+  },
+  styles: [
+    { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: 'var(--rdk-syntax-comment)', fontStyle: 'italic' } },
+    { types: ['punctuation'], style: { color: 'var(--rdk-syntax-punctuation)' } },
+    { types: ['property', 'tag', 'constant', 'symbol', 'deleted'], style: { color: 'var(--rdk-syntax-name)' } },
+    { types: ['boolean', 'number'], style: { color: 'var(--rdk-syntax-number)' } },
+    { types: ['selector', 'attr-name', 'string', 'char', 'builtin', 'inserted'], style: { color: 'var(--rdk-syntax-string)' } },
+    { types: ['operator', 'entity', 'url'], style: { color: 'var(--rdk-syntax-punctuation)' } },
+    { types: ['atrule', 'attr-value', 'keyword'], style: { color: 'var(--rdk-syntax-keyword)' } },
+    { types: ['function', 'class-name'], style: { color: 'var(--rdk-syntax-function)' } },
+    { types: ['regex', 'important', 'variable'], style: { color: 'var(--rdk-syntax-number)' } },
+  ],
+};
+
+export type CodeLanguage = Language | (string & {});
+
+export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** The code, as written. Trailing newlines are dropped; indentation is kept exactly. */
+  code: string;
+  /** Prism language id: `tsx`, `ts`, `js`, `json`, `bash`, `css`, `html`, `python`, `sql`, `yaml`, `diff`. */
+  language?: CodeLanguage;
+  /** Shown in the bar instead of the language name. */
+  filename?: string;
+  showLineNumbers?: boolean;
+  /** Copy button in the bar. On by default: code that cannot be copied is a screenshot. */
+  copyable?: boolean;
+}
+
+export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
+  { className, code, language = 'plain', filename, showLineNumbers = false, copyable = true, ...props },
+  ref,
+) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard permission is the app's problem, not a reason to break the page.
+    }
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-code', className)}
+      {...props}
+    >
+      <div className='rdk-code__bar'>
+        <span className='rdk-code__label'>{filename ?? language}</span>
+        {copyable ? (
+          <Button
+            emphasis='ghost'
+            size='sm'
+            className='rdk-code__copy'
+            aria-label={copied ? 'Copied' : 'Copy code'}
+            onPress={copy}
+          >
+            {copied ? <IconCheck /> : <IconCopy />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </Button>
+        ) : null}
+      </div>
+      <Highlight
+        theme={theme}
+        code={code.replace(/\s+$/, '')}
+        language={language as Language}
+      >
+        {({ tokens, getLineProps, getTokenProps }) => (
+          <pre className='rdk-code__pre'>
+            <code className='rdk-code__code'>
+              {tokens.map((line, index) => {
+                const lineProps = getLineProps({ line });
+                return (
+                  <span
+                    {...lineProps}
+                    key={index}
+                    className={cx('rdk-code__line', lineProps.className)}
+                  >
+                    {showLineNumbers ? (
+                      <span
+                        className='rdk-code__number'
+                        aria-hidden='true'
+                      >
+                        {index + 1}
+                      </span>
+                    ) : null}
+                    {line.map((token, key) => (
+                      <span
+                        {...getTokenProps({ token })}
+                        key={key}
+                      />
+                    ))}
+                  </span>
+                );
+              })}
+            </code>
+          </pre>
+        )}
+      </Highlight>
+    </div>
+  );
+});

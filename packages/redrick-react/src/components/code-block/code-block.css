@@ -1,0 +1,72 @@
+@layer rdk.components {
+  /*
+   * The block is a surface, not a field: inset background, one hairline, no radius competition with the
+   * code inside. Syntax colours are tone inks, so they follow the theme and the scheme.
+   */
+  .rdk-code {
+    --rdk-code-ink: var(--rdk-color-fg-default);
+    --rdk-syntax-comment: var(--rdk-color-fg-subtle);
+    --rdk-syntax-punctuation: var(--rdk-color-fg-muted);
+    --rdk-syntax-name: var(--rdk-tone-accent-text);
+    --rdk-syntax-keyword: var(--rdk-tone-accent-text);
+    --rdk-syntax-string: var(--rdk-tone-success-text);
+    --rdk-syntax-number: var(--rdk-tone-warning-text);
+    --rdk-syntax-function: var(--rdk-color-fg-default);
+
+    overflow: hidden;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-inset);
+  }
+
+  .rdk-code__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rdk-space-200);
+    padding: var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-300);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+    background: var(--rdk-color-bg-subtle);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-code__label {
+    font-family: var(--rdk-font-family-mono);
+  }
+
+  .rdk-code__pre {
+    margin: 0;
+    padding: var(--rdk-space-300);
+    overflow: auto;
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-code-md, 13px);
+    line-height: 1.6;
+    tab-size: 2;
+  }
+
+  .rdk-code__code {
+    display: grid;
+    gap: 0;
+  }
+
+  .rdk-code__line {
+    display: grid;
+    grid-template-columns: var(--rdk-code-number-col, 0) 1fr;
+    white-space: pre;
+  }
+
+  .rdk-code__number {
+    padding-inline-end: var(--rdk-space-300);
+    color: var(--rdk-color-fg-subtle);
+    text-align: end;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* With numbers, the first column exists; without them it collapses to nothing. */
+  .rdk-code:has(.rdk-code__number) {
+    --rdk-code-number-col: 2.5ch;
+  }
+}

@@ -99,6 +99,7 @@ const rows: Row[] = [
     { size: false, variant: false, tone: false },
   ],
   ['banner', 'Banner', 'A', [], ['Root', 'Title', 'Action', 'Dismiss'], { size: false, variant: true, tone: true }],
+  ['code-block', 'CodeBlock', 'B', [], ['Root'], { size: false, variant: false, tone: false }],
   [
     'typography',
     'Typography',
