@@ -224,3 +224,14 @@ export const Empty: Story = {
     />
   ),
 };
+
+/** Drag the edge of a header: React Aria owns the width while the drag runs, the model keeps the data. */
+export const Resizable: Story = {
+  render: () => (
+    <DataTable
+      {...base}
+      resizable
+      getRowId={(row: Deployment) => row.id}
+    />
+  ),
+};
