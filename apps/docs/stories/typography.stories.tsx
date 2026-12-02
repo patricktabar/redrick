@@ -159,3 +159,29 @@ export const GradientHeading: Story = {
     </div>
   ),
 };
+
+/** Three voices for quoted text: a rule, a quieter tone, a mark. */
+export const Quotes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-600)', maxWidth: 560 }}>
+      <Blockquote
+        variant='rule'
+        citation='Edsger W. Dijkstra'
+      >
+        Simplicity is prerequisite for reliability.
+      </Blockquote>
+      <Blockquote
+        variant='quiet'
+        citation='Grace Hopper'
+      >
+        The most dangerous phrase in the language is “we've always done it this way”.
+      </Blockquote>
+      <Blockquote
+        variant='mark'
+        citation='Alan Turing'
+      >
+        We can only see a short distance ahead, but we can see plenty there that needs to be done.
+      </Blockquote>
+    </div>
+  ),
+};
