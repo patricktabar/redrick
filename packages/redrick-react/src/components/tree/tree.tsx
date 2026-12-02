@@ -108,7 +108,7 @@ const DropIndicator = forwardRef<HTMLDivElement, DropIndicatorProps>(function Tr
       className={(renderProps) =>
         cx(
           'rdk-tree__drop',
-          `rdk-tree__drop--${props.target.dropPosition}`,
+          `rdk-tree__drop--${props.target.type === 'item' ? props.target.dropPosition : 'root'}`,
           typeof className === 'function' ? className(renderProps) : className,
         )
       }

@@ -129,6 +129,14 @@
     pointer-events: none;
   }
 
+  .rdk-tree__drop--root {
+    position: absolute;
+    inset: 0;
+    border: 2px dashed var(--rdk-color-accent-border);
+    border-radius: var(--rdk-radius-surface);
+    pointer-events: none;
+  }
+
   .rdk-tree__item[data-dragging] {
     opacity: 0.5;
   }
