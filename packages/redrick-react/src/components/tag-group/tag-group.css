@@ -122,7 +122,8 @@
     flex: none;
     inline-size: calc(16px * var(--rdk-scale-space));
     block-size: calc(16px * var(--rdk-scale-space));
-    margin-inline-start: calc(var(--rdk-space-100) * -0.5);
+    /* The face sits inside the pill's curve: 2px of air, not the 8px a text-only tag needs. */
+    margin-inline-start: 0;
     border-radius: var(--rdk-radius-pill);
     overflow: hidden;
     background: var(--rdk-color-bg-hover);
@@ -132,6 +133,14 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+
+  .rdk-tag:has(.rdk-tag__avatar) {
+    padding-inline-start: calc(2px * var(--rdk-scale-space));
+  }
+
+  .rdk-tag:has(.rdk-tag__avatar) .rdk-tag__label {
+    padding-inline-start: calc(var(--rdk-space-50) * var(--rdk-scale-space));
   }
 
   .rdk-tag[data-size='lg'] .rdk-tag__avatar {
@@ -157,6 +166,10 @@
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm, var(--rdk-font-family-label-md));
     font-size: var(--rdk-font-size-label-sm, var(--rdk-font-size-label-md));
+    /* Same weight and line box as the tag's label, or the digits sit a hair off its baseline. */
+    font-weight: var(--rdk-font-weight-label-sm, 400);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
 
