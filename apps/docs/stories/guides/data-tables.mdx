@@ -129,3 +129,27 @@ columns nobody can see.
 | `ManyRows` | the sticky header doing its job after sixty rows |
 | `HiddenColumns` | visibility as model state |
 | `Empty` | the empty state replacing the body |
+
+## Resizing columns
+
+```tsx
+<DataTable resizable … />
+```
+
+React Aria's resizable table container owns the width *while the drag runs* — two models writing the same
+width is how a column snaps back on the next render. TanStack keeps the model: which columns exist, their
+order, their cells. The handle is a 4px strip on the trailing edge of every header, with `cursor: col-resize`
+and `touch-action: none`; `minWidth` comes from the column definition's `minSize` (default 80).
+
+## Expandable rows
+
+```tsx
+<DataTable subRow={(row) => <DeploymentDetail row={row} />} … />
+```
+
+`subRow` adds an expander column and renders the detail as **a row of its own**, spanning every column, under
+the row it belongs to. That is the honest structure: the detail is part of the same grid, it scrolls with it,
+and it inherits the same column widths.
+
+The expander is a button with `aria-expanded`, labelled "Expand row" / "Collapse row", and its chevron turns
+90°; the panel is `bg-subtle` and reads as secondary, because it explains the row rather than adding to it.

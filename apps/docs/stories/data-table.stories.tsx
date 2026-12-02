@@ -247,7 +247,7 @@ export const ExpandableRows: Story = {
         <div style={{ display: 'grid', gap: 'var(--rdk-space-100)' }}>
           <strong style={{ color: 'var(--rdk-color-fg-default)' }}>{row.name}</strong>
           <span>
-            {row.branch} · {row.commits} commits · {row.duration}s · {row.region}
+            {row.branch} · {row.commits} commits · {Math.round(row.duration / 1000)}s · {row.region}
           </span>
           <span>{row.note ?? 'No deploy notes for this run.'}</span>
         </div>
