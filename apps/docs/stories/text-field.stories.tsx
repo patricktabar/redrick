@@ -102,3 +102,43 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/** A field waiting on the server: still editable, visibly busy. */
+export const Pending: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', maxWidth: 320 }}>
+      <TextField.Root
+        isPending
+        defaultValue='apollo'
+        aria-label='Workspace slug'
+      >
+        <TextField.Label>Workspace slug</TextField.Label>
+        <TextField.Group>
+          <TextField.Addon>acme.app/</TextField.Addon>
+          <TextField.Control />
+          <TextField.Pending />
+        </TextField.Group>
+        <TextField.Description>Checking whether this slug is taken…</TextField.Description>
+      </TextField.Root>
+    </div>
+  ),
+};
+
+/** A password field that can show what it holds — a toggle, and a label that says what happens next. */
+export const Password: Story = {
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <TextField.Root
+        type='password'
+        defaultValue='correct-horse-battery'
+        aria-label='Password'
+      >
+        <TextField.Label>Password</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+          <TextField.Reveal />
+        </TextField.Group>
+      </TextField.Root>
+    </div>
+  ),
+};

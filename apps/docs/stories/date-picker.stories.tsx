@@ -1,6 +1,7 @@
 import { parseDate } from '@internationalized/date';
 import { Calendar } from '@patricktabar/redrick-react/calendar';
 import { DatePicker } from '@patricktabar/redrick-react/date-picker';
+import { today, getLocalTimeZone } from '@internationalized/date';
 import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -48,4 +49,34 @@ export const Disabled: Story = {
       defaultValue={parseDate('2026-05-12')}
     />
   ),
+};
+
+/** Presets: the dates people pick every day, one click away from the calendar. */
+export const Presets: Story = {
+  render: () => {
+    const now = today(getLocalTimeZone());
+    return (
+      <div style={{ maxWidth: 300 }}>
+        <DatePicker.Root
+          aria-label='Renewal date'
+          presets={[
+            { label: 'Today', value: now },
+            { label: 'In 30 days', value: now.add({ days: 30 }) },
+            { label: 'End of quarter', value: now.add({ months: 3 }) },
+          ]}
+        >
+          <DatePicker.Label>Renewal date</DatePicker.Label>
+          <DatePicker.Group>
+            <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
+            <DatePicker.Button>
+              <span className='rdk-visually-hidden'>Open calendar</span>
+            </DatePicker.Button>
+          </DatePicker.Group>
+          <DatePicker.Popover>
+            <DatePicker.Presets />
+          </DatePicker.Popover>
+        </DatePicker.Root>
+      </div>
+    );
+  },
 };
