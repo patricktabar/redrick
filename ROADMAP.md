@@ -13,7 +13,7 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 | `@patricktabar/redrick-tokens`       | 12-step OKLCH ramps, semantic + tone layers, 24 preset variants (12 families × light/dark), `themes/index.css`, `presets.json` |
 | `@patricktabar/redrick-themes`       | palette synthesis, contrast audit with 3:1 boundary checks, theme emitter                                                      |
 | `@patricktabar/redrick-fonts`        | self-hosted variable Inter (UI), Source Serif 4 (display/headline roles), JetBrains Mono (code), OFL licences                  |
-| `@patricktabar/redrick-react`        | 48 families as subpaths, compound parts, `data-*` states, documented component variables                                       |
+| `@patricktabar/redrick-react`        | 50 families as subpaths, compound parts, `data-*` states, documented component variables                                       |
 | `@patricktabar/redrick-react-charts` | Recharts wrappers with token palettes and a mandatory table fallback                                                           |
 | `@patricktabar/redrick-mcp`          | 10 tools, 4 resource kinds, 2 prompts; reads built artifacts only                                                              |
 | `apps/docs`                          | Storybook 10 on Rsbuild; one MDX page per family plus guides                                                                   |
@@ -56,6 +56,107 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
   type. Toast actions with undo, a 5s default timeout and an optional close button.
 - MCP at 14 tools: section-level `search_docs`, `list_guides` / `get_guide`, `get_parity`,
   `get_family` returning the not-yet list, and `check_snippet` catching undefined `--rdk-*` names.
+
+
+## Requested backlog — 2026-12-02
+
+A cross-system list (Spectrum, Chakra v3, Atlassian, shadcn/Airbnb, Material 3, Apple, Dell, Wanda, Vira,
+HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe under another name),
+**partial** (the behaviour exists but not the surface), **new**.
+
+### Already here, under another name
+
+| Requested | Ours | Note |
+| --- | --- | --- |
+| ToggleButton / ToggleButtonGroup | `toggle-button` (both) | nothing to add |
+| Kbd | `keyboard` | same component, different name |
+| Meter | `meter` | same |
+| Expander | `disclosure` | same idea, +densities and `filled` |
+| ActionMenu | `menu` (`Menu.Trigger` + `Menu.Button`) | a menu opened by a button *is* an action menu |
+| Toolbar / ActionBar | `toolbar` | `Toolbar` covers the static bar; see decisions |
+| VisuallyHidden | React Aria re-export, allowlisted | see decisions |
+| Surface | surface ladder (ADR 0009) as tokens | no component; see decisions |
+| Highlight / Mark | — | CSS-only `mark` is a typography variant, see decisions |
+
+### New, grouped by how they are built
+
+**Wave A — type and text utilities.** Cheap, and every one of them makes existing pages better.
+
+| Item | Source | Why it lands first |
+| --- | --- | --- |
+| Blockquote | Chakra | typography variant + citation slot |
+| CodeBlock | Chakra | the only one needing real work: language set, copy, line numbers |
+| Mark | Chakra | `<mark>` with tone variants |
+| Highlight | Chakra | match a query inside text |
+| Footnote | Dell | superscript reference + a list at the end |
+| Formats (byte, number, currency, date, relative) | Chakra | a `@patricktabar/redrick-format` package: table cells and charts already hand-roll these |
+
+**Wave B — inputs.** Each is a field with rules, so they follow the existing ladder.
+
+| Item | Source | Note |
+| --- | --- | --- |
+| PinInput | Chakra | OTP: six cells, paste, one tab stop |
+| TagsInput | Chakra | `tag-group` inside a field; the reverse of our tag list |
+| SegmentedControl | Chakra | `ToggleButtonGroup` + the sliding indicator we measured for tabs |
+| Rating | Chakra | stars, half steps, keyboard |
+| ScrollFields | Material 3 | scroll wheels for pickers; the only one with a11y questions |
+| Timer | shadcn | countdown display; the toast countdown is already the pattern |
+
+**Wave C — status and feedback.**
+
+| Item | Source | Note |
+| --- | --- | --- |
+| Status | Chakra | dot + label, tones; small but used everywhere |
+| IllustratedMessage → InfoState | Spectrum | illustration + title + body + actions, tones (empty / error / success) |
+| MetricsCard | Dell | KPI card with delta and sparkline; sits on charts |
+| Footnote | Dell | see Wave A |
+
+**Wave D — page structure.** The console already proves we need these.
+
+| Item | Source | Note |
+| --- | --- | --- |
+| Page / PageHeader | Atlassian | title, breadcrumb slot, actions, sticky behaviour |
+| Layout / SplitView | Atlassian + Apple | resizable panes with a keyboard handle |
+| Tile | Atlassian | the dense card row |
+| Surface | Vira | a component for the token ladder we already have |
+| Masonry | Wanda | CSS columns + measured heights |
+| Carousel | Chakra | drag, snap, keyboard, `aria-roledescription` |
+
+**Wave E — content and media.**
+
+| Item | Source | Note |
+| --- | --- | --- |
+| Comment | Atlassian | thread + composer; needs Timeline to look right |
+| Timeline | Chakra | vertical events, current step, icons |
+| Marquee | Chakra | paused on hover/focus, reduced-motion off |
+| VideoPlayer | shadcn | native controls first, our chrome second |
+| CreditCard | shadcn | a visual, not a payment form |
+| QRCode | Chakra | needs a dependency decision |
+| Clipboard | Chakra | copy button + state; `Button` + `IconCopy` today |
+
+**Wave F — actions and overlays.**
+
+| Item | Source | Note |
+| --- | --- | --- |
+| ActionButton | Spectrum | icon-only quiet button with a required label |
+| ActionButtonGroup | Spectrum | row of ActionButtons, one selection |
+| ContextualHelp | Spectrum | help affordance + popover, the pattern every settings page needs |
+| SplitButton | Wanda | primary action + menu |
+| FloatingPanel | Chakra | draggable/resizable panel; possibly an app-level factory |
+| LabeledValue → KeyValue | Spectrum / Chakra DataList | label/value pairs, three layouts |
+
+**Wave G — data and decoration.**
+
+| Item | Source | Note |
+| --- | --- | --- |
+| ActivityRing | Apple | a chart primitive, not a component: joins `redrick-react-charts` |
+| Patterns / textures | HeroPatterns | a small set (graph paper, checkers, dots, stripes) as CSS backgrounds behind tokens |
+
+### Sizing
+
+A ≈ 1 session. B ≈ 3. C ≈ 2. D ≈ 4. E ≈ 4. F ≈ 3. G ≈ 2, charts and formats aside. The order above is
+narrow-to-wide on purpose: text utilities and inputs are used by the pages that later prove the layout
+family.
 
 ## Known gaps
 
