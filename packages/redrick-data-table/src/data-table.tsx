@@ -332,7 +332,7 @@ export function DataTable<T>({
       {virtualized ? (
         <Virtualizer
           layout={TableLayout}
-          layoutOptions={{ rowHeight: 40 }}
+          layoutOptions={{ rowHeight: 40, headingHeight: 40 } as never}
         >
           {grid}
         </Virtualizer>
