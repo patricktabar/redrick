@@ -1,4 +1,13 @@
-import { Blockquote, Heading, Highlight, Mark, Text, type TextRole } from '@patricktabar/redrick-react/typography';
+import {
+  Blockquote,
+  Footnote,
+  FootnoteList,
+  Heading,
+  Highlight,
+  Mark,
+  Text,
+  type TextRole,
+} from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -208,6 +217,28 @@ export const Highlighted: Story = {
       <Highlight
         text='A build that fails on (main) retries automatically.'
         query='(main)'
+      />
+    </div>
+  ),
+};
+
+/** A reference is a link; the notes are a list; the list links back. No JS involved. */
+export const Footnotes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxWidth: 560 }}>
+      <Text>
+        Density presets scale every spacing token<Footnote id='1' />, so a compact table keeps the same
+        rhythm as a comfortable one.
+      </Text>
+      <Text>
+        Contrast is judged per pair<Footnote id='2' />, not per palette — a token can pass on the canvas and
+        fail on a tinted surface.
+      </Text>
+      <FootnoteList
+        items={[
+          { id: '1', content: 'Including the control heights, which are derived from the same scale.' },
+          { id: '2', content: '4.5:1 for body text, 7:1 for default ink on canvas, 3:1 for boundaries.' },
+        ]}
       />
     </div>
   ),
