@@ -193,3 +193,14 @@ Two things it needs from the surface, both handled here and worth knowing if you
 
 Virtualization is for length, not for speed: sorting, grouping and selection still run on the whole model.
 If the data is far larger than a few thousand rows, page it and keep the table honest about the total.
+
+## Surface details
+
+- **One row height for header and body: 40px.** The 1px row rule is inside the box (`box-sizing: border-box`),
+  otherwise the body measured 41 under a 40px header and every row drifted a pixel.
+- **Slim scrollbars on both axes.** A transparent track, a pill thumb with a transparent border, and
+  `scrollbar-width: thin`. CSS cannot force overlay scrolling — that is a platform preference — but this reads
+  as an overlay where the platform allows one, and stops occupying a gutter where it does not. The styles apply
+  to the element that actually scrolls, which is the resizable container when the table is resizable.
+- **8px of inline padding on every cell, header included.** The expander column is the only one with its own
+  width (40px), and it centres its chevron rather than padding it.
