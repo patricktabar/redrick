@@ -286,7 +286,7 @@ const PromiseDemo = () => {
         <button className='rdk-button' data-emphasis='solid' onClick={() => run(false)}>Deploy (succeeds)</button>
         <button className='rdk-button' data-emphasis='outline' onClick={() => run(true)}>Deploy (fails)</button>
       </div>
-      <Toast.Region
+      <Toast
         queue={queue}
         aria-label='Notifications'
       />
