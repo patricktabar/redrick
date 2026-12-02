@@ -10,22 +10,44 @@ import {
   type TextFieldProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
+import { FieldStateProvider } from '../../lib/field-state.tsx';
 import '../text-field/text-field.css';
+import { TextField } from '../text-field/text-field.tsx';
+
+const TextFieldCount = TextField.Count;
 import './text-area.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot({ className, size = 'md', ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot(
+  { className, size = 'md', onChange, value, defaultValue, maxLength, ...props },
+  ref,
+) {
+  // The same mirror as TextField: the counter needs the length, and React Aria keeps it private.
+  const [mirrored, setMirrored] = useState(String(defaultValue ?? ''));
+  const current = String(value ?? mirrored);
+
   return (
-    <RACTextField
-      ref={ref}
-      className={(renderProps) =>
-        cx('rdk-field', 'rdk-field--textarea', typeof className === 'function' ? className(renderProps) : className)
-      }
-      data-size={size}
-      {...props}
-    />
+    <FieldStateProvider
+      value={{ filled: current.length > 0, clear: () => setMirrored(''), length: current.length, maxLength }}
+    >
+      <RACTextField
+        ref={ref}
+        className={(renderProps) =>
+          cx('rdk-field', 'rdk-field--textarea', typeof className === 'function' ? className(renderProps) : className)
+        }
+        data-size={size}
+        maxLength={maxLength}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(next) => {
+          setMirrored(next);
+          onChange?.(next);
+        }}
+        {...props}
+      />
+    </FieldStateProvider>
   );
 });
 
@@ -78,5 +100,5 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError
   );
 });
 
-export const TextArea = { Root, Label, Control, Description, Error };
+export const TextArea = { Root, Label, Control, Description, Error, Count: TextFieldCount };
 export type { TextFieldProps as TextAreaRootProps };

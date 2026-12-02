@@ -104,10 +104,26 @@ export function Toast({
     <div
       className={cx('rdk-toast__stack', className)}
       data-expanded={isOpen ? 'true' : undefined}
-      onPointerEnter={() => setExpanded(true)}
-      onPointerLeave={() => setExpanded(false)}
-      onFocus={() => setExpanded(true)}
-      onBlur={() => setExpanded(false)}
+      onPointerEnter={() => {
+        setExpanded(true);
+        // Reading a toast is not a reason for it to disappear: the timers stop while the pointer or
+        // the focus is inside the stack, and resume where they were.
+        queue.pauseAll();
+      }}
+      onPointerLeave={() => {
+        setExpanded(false);
+        queue.resumeAll();
+      }}
+      onFocus={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        setExpanded(true);
+        queue.pauseAll();
+      }}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        setExpanded(false);
+        queue.resumeAll();
+      }}
     >
       <RACToastRegion
         queue={queue}
