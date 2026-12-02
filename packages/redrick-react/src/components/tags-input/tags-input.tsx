@@ -80,17 +80,25 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
 
   const add = (candidates: string[]) => {
     const accepted: string[] = [];
+    let blocked = false;
     for (const candidate of candidates) {
       const tag = normalise(candidate);
       if (!tag) continue;
-      if (max !== undefined && tags.length + accepted.length >= max) break;
+      if (max !== undefined && tags.length + accepted.length >= max) {
+        blocked = true;
+        break;
+      }
       const exists = [...tags, ...accepted].some(
         (existing) => existing.toLowerCase() === tag.toLowerCase(),
       );
       if (exists && !allowDuplicates) continue;
       accepted.push(tag);
     }
-    if (!accepted.length) return;
+    if (!accepted.length) {
+      // Say why nothing happened: a keystroke that vanishes reads as a broken field.
+      if (blocked) setAnnouncement(`Maximum of ${max} tags reached.`);
+      return;
+    }
     commit([...tags, ...accepted]);
     setAnnouncement(`${accepted.length} tag${accepted.length > 1 ? 's' : ''} added. ${tags.length + accepted.length} in total.`);
   };
