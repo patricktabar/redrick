@@ -135,7 +135,8 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function DialogClose({ 
       ref={ref}
       slot='close'
       className={(renderProps) =>
-        cx('rdk-dialog__close', typeof className === 'function' ? className(renderProps) : className)
+        // Not `__close`: that class means the corner X and is positioned as such. This is a footer action.
+        cx('rdk-dialog__close-action', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     />
