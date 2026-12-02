@@ -12,7 +12,9 @@ import {
   type TabsProps,
 } from 'react-aria-components';
 import { Children, forwardRef, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLocale } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
+import { useSlidingIndicator } from '../../lib/use-sliding-indicator.ts';
 import { Menu } from '../menu/menu.tsx';
 import './tabs.css';
 
@@ -60,40 +62,19 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const [overflowing, setOverflowing] = useState(false);
 
-  useEffect(() => {
-    const list = listRef.current;
-    const bar = barRef.current;
-    const indicator = indicatorRef.current;
-    if (!list || !bar || !indicator) return;
-
-    const measure = () => {
-      const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
-      if (!tab) return;
-      const barRect = bar.getBoundingClientRect();
-      const tabRect = tab.getBoundingClientRect();
-      const vertical = getComputedStyle(list).flexDirection === 'column';
-      indicator.dataset.orientation = vertical ? 'vertical' : 'horizontal';
-
-      if (vertical) {
-        const offset = tabRect.top - barRect.top + list.scrollTop;
-        indicator.style.transform = `translateY(${offset}px) scaleY(${tabRect.height / barRect.height})`;
-      } else {
-        indicator.style.transform = `translateX(${tabRect.left - barRect.left + list.scrollLeft}px) scaleX(${tabRect.width / barRect.width})`;
-      }
-    };
-
-    // Twice: once now, once after layout settles — fonts and the trigger's own width land later than
-    // the selection does, and a 2px overshoot on the underline is visible.
-    measure();
-    const frame = requestAnimationFrame(measure);
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    if (indicator.parentElement) observer.observe(indicator.parentElement);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, [state?.selectedKey]);
+  const { direction } = useLocale();
+  const measuredIndicatorRef = useSlidingIndicator({
+    containerRef: barRef,
+    listRef,
+    activeSelector: '[role="tab"][aria-selected="true"]',
+    dependency: state?.selectedKey,
+    direction: direction === 'rtl' ? 'rtl' : 'ltr',
+  });
+  // One ref, two owners: the hook writes the transform, the JSX keeps the element identity.
+  const attachIndicator = (node: HTMLSpanElement | null) => {
+    indicatorRef.current = node;
+    measuredIndicatorRef.current = node;
+  };
 
   useEffect(() => {
     if (!moreLabel) return;
@@ -131,7 +112,7 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
 
   const indicator = (
     <span
-      ref={indicatorRef}
+      ref={attachIndicator}
       className='rdk-tabs__indicator'
       aria-hidden='true'
     />
