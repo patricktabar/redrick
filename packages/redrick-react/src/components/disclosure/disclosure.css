@@ -39,7 +39,10 @@
 
   .rdk-disclosure__chevron {
     flex: none;
-    color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
+    /* An affordance, not a label icon: it sits at muted ink and a hairline stroke, or the arrow becomes
+       the loudest thing in a row whose job is to let you read the question. */
+    color: var(--rdk-color-fg-muted);
+    stroke-width: 1.75;
     transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
