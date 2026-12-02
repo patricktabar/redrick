@@ -24,6 +24,8 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+// The row reuses the checkbox's box, so it has to bring its stylesheet along.
+import '../checkbox/checkbox.css';
 import './tree.css';
 
 type Key = string | number;
