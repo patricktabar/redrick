@@ -30,6 +30,7 @@ import { IconCalendar } from '../../lib/icons.tsx';
 interface PickerContextValue {
   setDate: (date: DateValue) => void;
   close: () => void;
+  presets?: DatePreset[];
 }
 
 const PickerContext = createContext<PickerContextValue | null>(null);
@@ -59,7 +60,7 @@ const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
   };
 
   return (
-    <PickerContext.Provider value={{ setDate: (date) => applyDate(date), close: () => setOpen(false) }}>
+    <PickerContext.Provider value={{ setDate: (date) => applyDate(date), close: () => setOpen(false), presets }}>
       <RACDatePicker
         ref={ref}
         data-size={size}
@@ -186,17 +187,18 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DatePickerErr
  * that leaves the calendar open asks the user to confirm what they just said.
  */
 const Presets = forwardRef<HTMLDivElement, { presets?: DatePreset[]; className?: string }>(function DatePickerPresets(
-  { presets = [], className },
+  { presets, className },
   ref,
 ) {
   const ctx = useContext(PickerContext);
-  if (!presets.length) return null;
+  const list = presets ?? ctx?.presets ?? [];
+  if (!list.length) return null;
   return (
     <div
       ref={ref}
       className={cx('rdk-datepicker__presets', className)}
     >
-      {presets.map((preset) => (
+      {list.map((preset) => (
         <button
           key={preset.label}
           type='button'
