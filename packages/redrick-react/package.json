@@ -12,6 +12,10 @@
       "import": "./dist/registry.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./icons": {
+      "types": "./dist/lib/icons.d.ts",
+      "import": "./dist/lib/icons.js"
+    },
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",
       "import": "./dist/components/avatar/index.js"
@@ -42,6 +46,16 @@
       "import": "./dist/components/checkbox/index.js"
     },
     "./checkbox/styles.css": "./dist/components/checkbox/checkbox.css",
+    "./close-button": {
+      "types": "./dist/components/close-button/index.d.ts",
+      "import": "./dist/components/close-button/index.js"
+    },
+    "./close-button/styles.css": "./dist/components/close-button/close-button.css",
+    "./code-block": {
+      "types": "./dist/components/code-block/index.d.ts",
+      "import": "./dist/components/code-block/index.js"
+    },
+    "./code-block/styles.css": "./dist/components/code-block/code-block.css",
     "./color-picker": {
       "types": "./dist/components/color-picker/index.d.ts",
       "import": "./dist/components/color-picker/index.js"
@@ -182,6 +196,11 @@
       "import": "./dist/components/slider/index.js"
     },
     "./slider/styles.css": "./dist/components/slider/slider.css",
+    "./spinner": {
+      "types": "./dist/components/spinner/index.d.ts",
+      "import": "./dist/components/spinner/index.js"
+    },
+    "./spinner/styles.css": "./dist/components/spinner/spinner.css",
     "./switch": {
       "types": "./dist/components/switch/index.d.ts",
       "import": "./dist/components/switch/index.js"
