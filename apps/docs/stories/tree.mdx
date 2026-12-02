@@ -147,7 +147,11 @@ yourself. Three positions, deliberately three looks:
 - **onto** a folder — the row lights up, the item moves inside it;
 - **onto the tree** — a dashed outline around the whole tree, the item moves to the root.
 
-Keyboard is not a fallback here: Space lifts the row, arrows move it, Enter drops it, Escape puts it back.
+Pointer dragging is verified end to end (indicator, dimmed source, data committed on drop). React Aria
+also ships a keyboard path — Enter lifts the row, arrows move the target, Enter drops, Escape cancels — but
+**we could not trigger it in the browser**: synthesised Enter key events reach the row and still leave the
+tree idle, so either the item's drag wiring is incomplete or our harness is missing a modality hint. Treat
+keyboard reordering as unverified until it is: a reorder that only works with a mouse is not finished.
 
 ## Not yet
 
