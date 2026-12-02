@@ -164,3 +164,38 @@ export const GlassPanel: Story = {
     </div>
   ),
 };
+
+const sizes = [
+  { size: 'sm', label: 'Delete a project', body: 'Confirmation. One sentence and two buttons.' },
+  { size: 'md', label: 'Rename project', body: 'A short form, up to about six fields.' },
+  { size: 'lg', label: 'Invite teammates', body: 'A form with a table or a list of rows.' },
+  { size: 'xl', label: 'Edit deployment', body: 'An editor: logs, tabs, a scrolling body.' },
+] as const;
+
+/** The width follows the job, not the mood: a confirmation does not open at 800px. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-200)', flexWrap: 'wrap' }}>
+      {sizes.map((entry) => (
+        <Dialog.Trigger key={entry.size}>
+          <Button emphasis='outline'>{entry.label}</Button>
+          <Dialog.Overlay isDismissable>
+            <Dialog.Panel
+              size={entry.size}
+              dividers
+            >
+              <Dialog.Header>
+                <Dialog.Title>{entry.label}</Dialog.Title>
+                <Dialog.Description>{entry.body}</Dialog.Description>
+              </Dialog.Header>
+              <Dialog.Footer>
+                <Dialog.Close>Cancel</Dialog.Close>
+                <Button emphasis='solid'>Continue</Button>
+              </Dialog.Footer>
+            </Dialog.Panel>
+          </Dialog.Overlay>
+        </Dialog.Trigger>
+      ))}
+    </div>
+  ),
+};

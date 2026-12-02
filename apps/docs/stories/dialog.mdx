@@ -146,6 +146,18 @@ Overlay and panel animate in with `rdk-fade-in` / `rdk-dialog-in`; both are disa
 | Use alertdialog for destructive confirmations | Rely on red text alone                           |
 | Give every dialog a title                     | Open a dialog with only a description            |
 
+## Sizes
+
+| `size` | Width | Job |
+| --- | --- | --- |
+| `sm` | 400px | a confirmation, one sentence |
+| `md` (default) | 480px | a short form |
+| `lg` | 640px | a form with a table or rows |
+| `xl` | 800px | an editor with a scrolling body |
+
+Widths are multiplied by `--rdk-scale-space`, so compact mode stays compact, and capped at `min(100%, …)`
+so a phone gets the viewport rather than a dialog with a horizontal scrollbar.
+
 ## Not yet
 
 - **Sizes.** Width comes from a CSS variable per composition; `sm`–`xl` is not a prop.
