@@ -7,6 +7,36 @@
     font-family: var(--rdk-font-family-body-md);
   }
 
+  /* The bar holds the scrolling list and, when needed, the overflow trigger. */
+  .rdk-tabs__bar {
+    display: flex;
+    align-items: stretch;
+    gap: var(--rdk-space-200);
+  }
+
+  .rdk-tabs__bar > .rdk-tabs__list {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .rdk-tabs__more {
+    flex: none;
+    align-self: center;
+    padding: var(--rdk-space-100) var(--rdk-space-150);
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-lg);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .rdk-tabs__more:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
   .rdk-tabs__list {
     display: flex;
     gap: var(--rdk-space-200);
@@ -59,6 +89,39 @@
   .rdk-tabs__tab[data-disabled] {
     color: var(--rdk-color-fg-disabled);
     cursor: not-allowed;
+  }
+
+  /* Vertical: the indicator moves to the side and the list becomes a column. */
+  .rdk-tabs[data-orientation='vertical'] {
+    grid-template-columns: max-content 1fr;
+    align-items: start;
+    gap: var(--rdk-space-500);
+  }
+
+  .rdk-tabs[data-orientation='vertical'] .rdk-tabs__bar {
+    flex-direction: column;
+  }
+
+  .rdk-tabs[data-orientation='vertical'] .rdk-tabs__list {
+    flex-direction: column;
+    align-items: stretch;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--rdk-color-border-subtle);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-inline-end: var(--rdk-space-300);
+  }
+
+  .rdk-tabs[data-orientation='vertical'] .rdk-tabs__tab {
+    padding-inline: var(--rdk-space-300);
+    text-align: start;
+  }
+
+  .rdk-tabs[data-orientation='vertical'] .rdk-tabs__tab[data-selected]::after {
+    inset-inline: auto -1px;
+    inset-block: 0;
+    inline-size: 2px;
+    block-size: auto;
   }
 
   .rdk-tabs__panel {

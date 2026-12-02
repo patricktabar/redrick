@@ -1,5 +1,6 @@
 import {
   Tab as RACTab,
+  TabListStateContext,
   TabList as RACTabList,
   TabPanel as RACTabPanel,
   TabPanels as RACTabPanels,
@@ -10,8 +11,9 @@ import {
   type TabProps,
   type TabsProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { Children, forwardRef, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { Menu } from '../menu/menu.tsx';
 import './tabs.css';
 
 const Root = forwardRef<HTMLDivElement, TabsProps>(function TabsRoot({ className, ...props }, ref) {
@@ -24,15 +26,82 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function TabsRoot({ className
   );
 });
 
-const List = forwardRef<HTMLDivElement, TabListProps<object>>(function TabsList({ className, ...props }, ref) {
-  return (
+interface ListProps extends TabListProps<object> {
+  /**
+   * Label for the overflow menu. When given, the list renders as a bar with a "More" trigger that
+   * appears only if the tabs do not fit — the menu jumps to any tab, including the ones scrolled out.
+   */
+  moreLabel?: string;
+}
+
+/**
+ * Tabs keep their own scrolling; the menu is a jump list, not a second home for tabs. Hiding the
+ * overflowed tabs instead would leave them in React Aria's collection, so the arrow keys would move
+ * the selection to tabs nobody can see.
+ */
+const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className, moreLabel, children, ...props }, ref) {
+  const state = useContext(TabListStateContext);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    if (!moreLabel) return;
+    const node = listRef.current;
+    if (!node) return;
+    const measure = () => setOverflowing(node.scrollWidth > node.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [moreLabel, children]);
+
+  const tabs = Children.toArray(children).filter(isValidElement) as Array<{ props: { id?: string; children?: ReactNode } }>;
+
+  const list = (
     <RACTabList
-      ref={ref}
+      ref={(node) => {
+        listRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+      }}
       className={(renderProps) =>
         cx('rdk-tabs__list', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
-    />
+    >
+      {children}
+    </RACTabList>
+  );
+
+  if (!moreLabel) return list;
+
+  return (
+    <div className='rdk-tabs__bar'>
+      {list}
+      {overflowing ? (
+        <Menu.Trigger>
+          <Menu.Button
+            className='rdk-tabs__more'
+            aria-label={moreLabel}
+          >
+            ···
+          </Menu.Button>
+          <Menu.Popover placement='bottom end'>
+            <Menu.Root>
+              {tabs.map((tab) => (
+                <Menu.Item
+                  key={String(tab.props.id)}
+                  id={String(tab.props.id)}
+                  onAction={() => state?.setSelectedKey(String(tab.props.id))}
+                >
+                  {tab.props.children}
+                </Menu.Item>
+              ))}
+            </Menu.Root>
+          </Menu.Popover>
+        </Menu.Trigger>
+      ) : null}
+    </div>
   );
 });
 
