@@ -131,8 +131,10 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
   },
   ref,
 ) {
-  const nodes = typeof children === 'function' ? [] : children;
-  const hierarchy = useMemo(() => readHierarchy(nodes), [nodes]);
+  const hierarchy = useMemo(
+    () => readHierarchy(typeof children === 'function' ? [] : children),
+    [children],
+  );
   const [internal, setInternal] = useState<Set<Key>>(() => new Set(defaultSelectedKeys ?? []));
   const controlled = selectedKeys !== undefined;
   const current = controlled

@@ -85,8 +85,7 @@ export const Checkboxes: Story = {
 };
 
 /** Reordering: drag a row and the data follows the drop, inside the same folder. */
-export const DragAndDrop: Story = {
-  render: () => {
+const DragAndDropDemo = () => {
     const [files, setFiles] = useState([
       { id: 'readme', label: 'README.md' },
       { id: 'license', label: 'LICENSE' },
@@ -125,5 +124,8 @@ export const DragAndDrop: Story = {
         </Tree.Root>
       </div>
     );
-  },
+};
+
+export const DragAndDrop: Story = {
+  render: () => <DragAndDropDemo />,
 };
