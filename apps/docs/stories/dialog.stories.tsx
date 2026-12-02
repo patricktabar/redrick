@@ -215,3 +215,44 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/** The default: an X in the corner, reachable first by Tab and last by eye. */
+export const CornerClose: Story = {
+  render: () => (
+    <Dialog.Trigger>
+      <Button>Open with corner close</Button>
+      <Dialog.Overlay isDismissable>
+        <Dialog.Panel>
+          <Dialog.Header>
+            <Dialog.Title>Duplicate project</Dialog.Title>
+            <Dialog.Description>The copy starts empty: environments and secrets are not duplicated.</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Footer>
+            <Button emphasis='solid'>Duplicate</Button>
+          </Dialog.Footer>
+        </Dialog.Panel>
+      </Dialog.Overlay>
+    </Dialog.Trigger>
+  ),
+};
+
+/** No corner X, because the footer already says Cancel — `hideCloseButton` is the prop. */
+export const NoCornerClose: Story = {
+  render: () => (
+    <Dialog.Trigger>
+      <Button emphasis='outline'>Open without corner close</Button>
+      <Dialog.Overlay isDismissable>
+        <Dialog.Panel hideCloseButton>
+          <Dialog.Header>
+            <Dialog.Title>Archive project</Dialog.Title>
+            <Dialog.Description>Archived projects are read-only. You can restore one for 30 days.</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Footer>
+            <Dialog.Close>Cancel</Dialog.Close>
+            <Button emphasis='solid'>Archive</Button>
+          </Dialog.Footer>
+        </Dialog.Panel>
+      </Dialog.Overlay>
+    </Dialog.Trigger>
+  ),
+};

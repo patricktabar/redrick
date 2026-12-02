@@ -158,6 +158,18 @@ Overlay and panel animate in with `rdk-fade-in` / `rdk-dialog-in`; both are disa
 Widths are multiplied by `--rdk-scale-space`, so compact mode stays compact, and capped at `min(100%, …)`
 so a phone gets the viewport rather than a dialog with a horizontal scrollbar.
 
+## Closing
+
+Three ways out, and only one is on by default:
+
+| Piece | What it does |
+| --- | --- |
+| corner **X** | rendered by `Dialog.Panel` unless told otherwise; 28×28, first in the tab order |
+| `hideCloseButton` | removes the X — use it when the footer already carries Cancel |
+| `<Dialog.Close>` | a footer action that closes; its presence also suppresses the X, so you never get two |
+
+Two closes for one action is two things to explain; the panel picks one.
+
 ## Not yet
 
 - **Sizes.** Width comes from a CSS variable per composition; `sm`–`xl` is not a prop.
