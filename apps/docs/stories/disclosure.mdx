@@ -114,11 +114,15 @@ Two independent switches on `Disclosure.Group`:
 
 | Prop | Values | What changes |
 | --- | --- | --- |
-| `density` | `standard` (default), `condensed` | row padding: 10/12px → 6/8px |
+| `density` | `standard` (default), `condensed` | row padding: 8px block / 12px inline → 6 / 8 |
 | `variant` | `plain` (default), `filled` | the header sits on the page, or on `bg-inset` |
 
 Both are group-level: an accordion does not mix an airy row with a tight one, and it does not mix a grey
 header with a white one — that reads as two different lists stacked.
+
+Block and inline padding are separate numbers on purpose: block follows the type (a row is a line of text),
+inline follows the container (a row is a target). Equal values on both axes turn a list into a stack of
+boxes. The panel closes with the same block step, so an open answer ends where the next row begins.
 
 The chevron carries 85% of the label's ink, the same rule buttons, menus and tags follow: an icon beside
 text never competes with it.
