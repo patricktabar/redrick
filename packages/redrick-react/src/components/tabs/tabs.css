@@ -176,7 +176,11 @@
    * into the tab itself, so the indicator steps aside instead of doubling the signal.
    */
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__list {
-    padding: var(--rdk-space-50);
+    /* The track hugs its segments and keeps a 4px inset, so the selected pill floats inside it
+       instead of reading as the track's rounded end. */
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--rdk-space-100);
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-color-bg-hover);
