@@ -6,20 +6,63 @@ import {
   type BreadcrumbsProps,
   type LinkProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { Children, forwardRef, isValidElement, type ReactElement } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { Button } from '../button/button.tsx';
+import { Popover } from '../popover/popover.tsx';
 import './breadcrumbs.css';
 
-const Root = forwardRef<HTMLOListElement, BreadcrumbsProps<object>>(function BreadcrumbsRoot(
-  { className, ...props },
+export interface BreadcrumbsRootProps extends BreadcrumbsProps<object> {
+  /**
+   * Collapse a long path: keep the first item and the last `maxItems - 2`, and put the rest behind a
+   * "…" that opens them. Counting items is deterministic; measuring width is a different feature and
+   * needs its own answer for "what happens on resize".
+   */
+  maxItems?: number;
+  /** Accessible name for the ellipsis control. */
+  overflowLabel?: string;
+}
+
+const Root = forwardRef<HTMLOListElement, BreadcrumbsRootProps>(function BreadcrumbsRoot(
+  { className, maxItems, overflowLabel = 'Show hidden pages', children, ...props },
   ref,
 ) {
+  const items = (typeof children === 'function' ? [] : Children.toArray(children).filter(isValidElement)) as ReactElement[];
+  const collapsed = typeof maxItems === 'number' && maxItems >= 3 && items.length > maxItems;
+  const head = collapsed ? items.slice(0, 1) : items;
+  const tail = collapsed ? items.slice(items.length - (maxItems - 2)) : [];
+  const hidden = collapsed ? items.slice(1, items.length - (maxItems - 2)) : [];
+
   return (
     <RACBreadcrumbs
       ref={ref}
       className={cx('rdk-breadcrumbs', className)}
       {...props}
-    />
+    >
+      {head}
+      {collapsed ? (
+        <Item className='rdk-breadcrumbs__more'>
+          <Popover.Trigger>
+            <Button
+              emphasis='ghost'
+              size='sm'
+              aria-label={overflowLabel}
+              className='rdk-breadcrumbs__ellipsis'
+            >
+              …
+            </Button>
+            <Popover.Panel>
+              <ol className='rdk-breadcrumbs__hidden'>
+                {hidden.map((item, index) => (
+                  <li key={index}>{item.props.children}</li>
+                ))}
+              </ol>
+            </Popover.Panel>
+          </Popover.Trigger>
+        </Item>
+      ) : null}
+      {tail}
+    </RACBreadcrumbs>
   );
 });
 
