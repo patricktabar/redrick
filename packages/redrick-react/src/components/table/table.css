@@ -1,7 +1,8 @@
 @layer rdk.components {
   .rdk-table {
     --rdk-table-row-height: calc(40px * var(--rdk-scale-space));
-    --rdk-table-cell-padding: var(--rdk-space-250);
+    /* There is no `--rdk-space-250`; the invalid value made every cell padding 0 until a host overrode it. */
+    --rdk-table-cell-padding: var(--rdk-space-300);
 
     inline-size: 100%;
     border-collapse: collapse;

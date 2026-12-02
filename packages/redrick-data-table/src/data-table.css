@@ -23,8 +23,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* `th`/`td` cover the table layout; the `role` selectors cover the virtualized one, which renders divs. */
   .rdk-data-table .rdk-table th,
-  .rdk-data-table .rdk-table td {
+  .rdk-data-table .rdk-table td,
+  .rdk-data-table .rdk-table [role='columnheader'],
+  .rdk-data-table .rdk-table [role='gridcell'] {
     padding-inline: var(--rdk-data-table-cell-x);
     block-size: var(--rdk-data-table-row-height);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
@@ -241,5 +244,48 @@
 
   .rdk-data-table[data-virtualized='true'] .rdk-table__header > [role='row'] {
     block-size: 100%;
+  }
+
+  /* A virtualized header cell is a div inside a 40px band: it has to fill the band and centre its label. */
+  .rdk-data-table[data-virtualized='true'] .rdk-table [role='columnheader'] {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+  }
+
+  /*
+   * Scrollbars, slimmed. CSS cannot force overlay scrolling — that is a platform preference — but a
+   * transparent track, a pill thumb with a transparent border and `scrollbar-width: thin` reads as one
+   * on every platform that does overlay, and stops looking like a gutter on the ones that do not.
+   */
+  .rdk-data-table {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--rdk-color-fg-default) 24%, transparent) transparent;
+    scrollbar-gutter: auto;
+  }
+
+  .rdk-data-table::-webkit-scrollbar {
+    inline-size: 10px;
+    block-size: 10px;
+  }
+
+  .rdk-data-table::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rdk-data-table::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: var(--rdk-radius-pill);
+    background: color-mix(in oklab, var(--rdk-color-fg-default) 24%, transparent);
+    background-clip: content-box;
+  }
+
+  .rdk-data-table::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--rdk-color-fg-default) 38%, transparent);
+    background-clip: content-box;
+  }
+
+  .rdk-data-table::-webkit-scrollbar-corner {
+    background: transparent;
   }
 }
