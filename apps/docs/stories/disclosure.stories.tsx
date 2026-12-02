@@ -112,13 +112,13 @@ export const Densities: Story = {
                 {density === 'standard' ? 'Standard rows' : 'Condensed rows'}
               </Disclosure.Trigger>
             </Disclosure.Heading>
-            <Disclosure.Panel>{faq[0].answer}</Disclosure.Panel>
+            <Disclosure.Panel>{faq[0]!.answer}</Disclosure.Panel>
           </Disclosure.Root>
           <Disclosure.Root id={`${density}-2`}>
             <Disclosure.Heading>
-              <Disclosure.Trigger>{faq[1].question}</Disclosure.Trigger>
+              <Disclosure.Trigger>{faq[1]!.question}</Disclosure.Trigger>
             </Disclosure.Heading>
-            <Disclosure.Panel>{faq[1].answer}</Disclosure.Panel>
+            <Disclosure.Panel>{faq[1]!.answer}</Disclosure.Panel>
           </Disclosure.Root>
         </Disclosure.Group>
       ))}
