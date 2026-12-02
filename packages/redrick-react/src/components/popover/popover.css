@@ -13,7 +13,7 @@
 
   .rdk-popover__panel {
     padding: var(--rdk-space-300);
-    border: 1px solid var(--rdk-color-border-default);
+    border: 1px solid var(--rdk-color-border-overlay);
     border-radius: inherit;
     background: inherit;
     outline: none;

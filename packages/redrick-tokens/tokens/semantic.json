@@ -87,6 +87,11 @@
       "strong": {
         "$type": "color",
         "$value": "{color.neutral.9}"
+      },
+      "overlay": {
+        "$comment": "A floating surface already has a shadow to separate it; the border only has to close the edge, so it sits two steps lighter than a field's.",
+        "$type": "color",
+        "$value": "{color.neutral.6}"
       }
     },
     "accent": {

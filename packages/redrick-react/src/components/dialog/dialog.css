@@ -44,7 +44,7 @@
     inline-size: min(100%, calc(480px * var(--rdk-scale-space)));
     max-block-size: calc(100dvh - 2 * var(--rdk-space-400));
     padding: var(--rdk-space-400);
-    border: 1px solid var(--rdk-color-border-default);
+    border: 1px solid var(--rdk-color-border-overlay);
     border-radius: var(--rdk-radius-surface);
     background: var(--rdk-color-bg-raised);
     box-shadow: var(--rdk-elevation-overlay);
