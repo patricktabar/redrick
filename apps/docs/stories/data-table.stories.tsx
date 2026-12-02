@@ -269,3 +269,20 @@ export const Grouped: Story = {
     />
   ),
 };
+
+/** Five thousand rows, twenty in the DOM: the table recycles rows as you scroll. */
+const hugeRows: Deployment[] = Array.from({ length: 5000 }, (_, index) => deployment(index));
+
+export const Virtualized: Story = {
+  render: () => (
+    <DataTable
+      label='Deployments, five thousand rows'
+      data={hugeRows}
+      columns={columns}
+      rowHeaderColumn='name'
+      virtualized
+      maxHeight='22rem'
+      getRowId={(row: Deployment) => row.id}
+    />
+  ),
+};
