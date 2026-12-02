@@ -36,3 +36,63 @@ export const Group: Story = {
     </Disclosure.Group>
   ),
 };
+
+const faq = [
+  {
+    id: 'preset',
+    question: 'What is a preset?',
+    answer: 'A named set of tokens: colour, radius and spacing. Switching one re-themes every component that reads them.',
+  },
+  {
+    id: 'colours',
+    question: 'Can I use my own colours?',
+    answer: 'Yes. A preset is a JSON file of DTCG values; point the build at it and the CSS variables follow.',
+  },
+  {
+    id: 'density',
+    question: 'Does compact mode shrink the controls?',
+    answer: 'It multiplies the spacing scale, so heights and paddings move together instead of drifting apart.',
+  },
+];
+
+/** An FAQ: one answer open at a time, because two open answers is a scrolling page. */
+export const FAQ: Story = {
+  render: () => (
+    <div style={{ maxWidth: 520 }}>
+      <Disclosure.Group>
+        {faq.map((entry) => (
+          <Disclosure.Root
+            key={entry.id}
+            id={entry.id}
+          >
+            <Disclosure.Heading>
+              <Disclosure.Trigger>{entry.question}</Disclosure.Trigger>
+            </Disclosure.Heading>
+            <Disclosure.Panel>{entry.answer}</Disclosure.Panel>
+          </Disclosure.Root>
+        ))}
+      </Disclosure.Group>
+    </div>
+  ),
+};
+
+/** The same list, told to allow more than one: for settings panels, not for reading. */
+export const Multiple: Story = {
+  render: () => (
+    <div style={{ maxWidth: 520 }}>
+      <Disclosure.Group allowsMultipleExpanded>
+        {faq.slice(0, 2).map((entry) => (
+          <Disclosure.Root
+            key={entry.id}
+            id={entry.id}
+          >
+            <Disclosure.Heading>
+              <Disclosure.Trigger>{entry.question}</Disclosure.Trigger>
+            </Disclosure.Heading>
+            <Disclosure.Panel>{entry.answer}</Disclosure.Panel>
+          </Disclosure.Root>
+        ))}
+      </Disclosure.Group>
+    </div>
+  ),
+};

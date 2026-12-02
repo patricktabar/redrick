@@ -93,6 +93,21 @@ import '@patricktabar/redrick-react/disclosure/styles.css';
 | Group with an accordion policy | Let every section open at once in a settings page |
 | Keep the label a question      | Use it as a second navigation bar                 |
 
+## Single open
+
+`Disclosure.Group` opens **one panel at a time** by default: opening a second closes the first.
+
+```tsx
+<Disclosure.Group>…</Disclosure.Group>                    {/* single open */}
+<Disclosure.Group allowsMultipleExpanded>…</Disclosure.Group>  {/* several */}
+```
+
+The default is a decision, not an inherited one. An accordion that grows as you read it pushes the answer
+you just opened below the fold; single-open keeps the page the same height while you compare answers.
+
+Collapsed panels are `hidden`, so their links leave the tab order — a closed section that still takes
+keystrokes is a keyboard trap with good intentions.
+
 ## Not yet
 
 - **Single-open group.** Several disclosures can be open at once; an accordion that closes the

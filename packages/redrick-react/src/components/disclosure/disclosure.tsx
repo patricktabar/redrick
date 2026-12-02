@@ -26,13 +26,19 @@ const Root = forwardRef<HTMLDivElement, DisclosureProps>(function DisclosureRoot
   );
 });
 
+/**
+ * A set of disclosures where opening one closes the other. Single-open is the system default, not an
+ * accident of React Aria's: an accordion that grows as you read it pushes the answer off the screen.
+ */
 const Group = forwardRef<HTMLDivElement, DisclosureGroupProps>(function DisclosureGroupRoot(
-  { className, ...props },
+  { className, allowsMultipleExpanded = false, ...props },
   ref,
 ) {
   return (
     <RACDisclosureGroup
       ref={ref}
+      data-multiple={allowsMultipleExpanded ? 'true' : 'false'}
+      allowsMultipleExpanded={allowsMultipleExpanded}
       className={(renderProps) =>
         cx('rdk-disclosure-group', typeof className === 'function' ? className(renderProps) : className)
       }
