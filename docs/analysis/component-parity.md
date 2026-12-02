@@ -183,7 +183,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Feature | Documented by | Redrick | Verdict |
 | --- | --- | --- | --- |
 | Separator styling, current page | all six | **have** | styled `::after` separator, `fg-subtle` | — |
-| Collapse into an overflow menu when long | C, N (`menu`) | **none** | — | adopt |
+| Collapse into an overflow menu when long | C, N (`menu`) | **have** | `maxItems` folds the middle behind an ellipsis popover | — |
 | Skeleton / loading | C | **none** | — | later |
 
 ### Tree
@@ -240,19 +240,23 @@ story, MDX, MCP), not a sprint commitment.
 
 | # | Gap | Family | Why it ranks here | Cost |
 | --- | --- | --- | --- | --- |
-| 1 | `isPending` on buttons | button | every form in the console fakes it with `isDisabled` | S |
-| 2 | Character count on fields | forms | expected by every user who has typed into a form | S |
-| 3 | Vertical tabs + overflow "More" | tabs | every product nav eventually needs it | M |
-| 4 | Breadcrumb collapse | breadcrumbs | long paths are the normal case, not the edge | M |
-| 5 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
-| 6 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
-| 7 | Toast promise + pause on hover | toast | table stakes against sonner | M |
-| 8 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
-| 9 | Tag avatar and `+N` overflow | tags | identity and density | S |
-| 10 | Skeleton circle | skeleton | avatar placeholders | S |
-| 11 | Dialog sizes | dialog | composition today, prop tomorrow | S |
-| 12 | Accordion single-open group | disclosure | FAQ and settings panels | S |
-| 13 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
+| 1 | Multi-select and checkbox trees | tree | file pickers and permission UIs need it | M |
+
+| 2 | Menu: loading, load-more, links, empty | menu | async menus are how real menus work | M |
+
+| 3 | Field loading state, password reveal, date presets | forms | pro-grade forms | M |
+
+| 4 | Promise toasts | toast | table stakes against sonner | M |
+
+| 5 | Tag avatar and `+N` overflow | tags | identity and density | S |
+
+| 6 | Skeleton circle | skeleton | avatar placeholders | S |
+
+| 7 | Dialog sizes | dialog | composition today, prop tomorrow | S |
+
+| 8 | Accordion single-open group | disclosure | FAQ and settings panels | S |
+
+| 9 | Table resize, group, expand, aggregates, virtual | data-table | already recorded as phases 2–3 | L |
 
 ## What we deliberately do not do
 
