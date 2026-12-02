@@ -235,3 +235,23 @@ export const Resizable: Story = {
     />
   ),
 };
+
+/** A row that opens: the detail is a row of its own, spanning every column, under the row it belongs to. */
+export const ExpandableRows: Story = {
+  render: () => (
+    <DataTable
+      {...base}
+      resizable
+      getRowId={(row: Deployment) => row.id}
+      subRow={(row) => (
+        <div style={{ display: 'grid', gap: 'var(--rdk-space-100)' }}>
+          <strong style={{ color: 'var(--rdk-color-fg-default)' }}>{row.name}</strong>
+          <span>
+            {row.branch} · {row.commits} commits · {row.duration}s · {row.region}
+          </span>
+          <span>{row.note ?? 'No deploy notes for this run.'}</span>
+        </div>
+      )}
+    />
+  ),
+};
