@@ -40,8 +40,6 @@
     transform-origin: 0 0;
     transition: transform 220ms var(--rdk-easing-standard);
     pointer-events: none;
-    /* The thumb is measured against the track, not the padded content box. */
-    margin-inline-start: -2px;
   }
 
   .rdk-segmented__indicator[data-orientation='vertical'] {
