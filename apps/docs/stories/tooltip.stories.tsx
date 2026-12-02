@@ -15,7 +15,7 @@ export const Playground: Story = {
   ),
 };
 
-export const WithArrow: Story = {
+export const CustomArrow: Story = {
   render: () => (
     <Tooltip.Trigger>
       <Button emphasis='outline'>Cut</Button>
@@ -31,6 +31,16 @@ export const WithArrow: Story = {
         </Tooltip.Arrow>
         Removes the selection
       </Tooltip.Root>
+    </Tooltip.Trigger>
+  ),
+};
+
+/** No arrow: for a tooltip pinned to a region, where a caret would point at nothing. */
+export const HideArrow: Story = {
+  render: () => (
+    <Tooltip.Trigger>
+      <Button emphasis='outline'>Delete project</Button>
+      <Tooltip.Root hideArrow>Everything in the project goes, including its deployments.</Tooltip.Root>
     </Tooltip.Trigger>
   ),
 };
