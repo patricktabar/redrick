@@ -53,13 +53,16 @@ const Root = forwardRef<HTMLOListElement, BreadcrumbsRootProps>(function Breadcr
             >
               …
             </Button>
-            <Popover.Panel>
-              <ol className='rdk-breadcrumbs__hidden'>
-                {hidden.map((item, index) => (
-                  <li key={index}>{item.props.children}</li>
-                ))}
-              </ol>
-            </Popover.Panel>
+            {/* The trigger needs the overlay wrapper: a bare dialog renders in the flow of the list. */}
+            <Popover.Root placement='bottom start'>
+              <Popover.Panel>
+                <ol className='rdk-breadcrumbs__hidden'>
+                  {hidden.map((item, index) => (
+                    <li key={index}>{item.props.children}</li>
+                  ))}
+                </ol>
+              </Popover.Panel>
+            </Popover.Root>
           </Popover.Trigger>
         </Item>
       ) : null}
