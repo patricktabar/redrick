@@ -97,6 +97,7 @@ const LoadMore = forwardRef<HTMLDivElement, {
     <Item
       ref={ref}
       className={className}
+      shouldCloseOnSelect={false}
       onAction={onLoadMore}
     >
       {label}
