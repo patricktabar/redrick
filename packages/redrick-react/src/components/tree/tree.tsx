@@ -159,8 +159,8 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
         ref={ref}
         className={(renderProps) => cx('rdk-tree', typeof className === 'function' ? className(renderProps) : className)}
         selectionMode={selectionMode ?? (showCheckboxes ? 'multiple' : undefined)}
-        selectedKeys={controlled ? (current as unknown as 'all' | Iterable<Key>) : undefined}
-        defaultSelectedKeys={controlled ? undefined : defaultSelectedKeys}
+        {/* Always controlled: cascade has to own the set, or `aria-selected` and the checkbox disagree. */}
+        selectedKeys={current as unknown as 'all' | Iterable<Key>}
         onSelectionChange={(keys) => {
           if (keys === 'all') return commitWithCascade(new Set(hierarchy.keys()));
           commitWithCascade(new Set(keys));
