@@ -270,7 +270,7 @@ const PromiseDemo = () => {
   const [queue] = useState(() => new ToastQueue({ maxVisibleToasts: 2 }));
 
   const run = (fails: boolean) => {
-    const work = new Promise<string>((resolve, reject) =>
+    const work = new globalThis.Promise<string>((resolve, reject) =>
       setTimeout(() => (fails ? reject(new Error('Network down')) : resolve('Apollo')), 1200),
     );
     showPromiseToast(queue, work, {
@@ -294,4 +294,5 @@ const PromiseDemo = () => {
   );
 };
 
-export const Promise: Story = { render: () => <PromiseDemo /> };
+/* `Promise` would shadow the built-in inside this module — the first version constructed a Story. */
+export const PromiseToast: Story = { render: () => <PromiseDemo /> };
