@@ -37,8 +37,8 @@ const rows: Row[] = [
     'TextField',
     'A',
     ['TextField', 'Input', 'Label', 'Text', 'FieldError'],
-    ['Root', 'Label', 'Control', 'Description', 'Error'],
-    { size: false, variant: false, tone: false },
+    ['Root', 'Label', 'Group', 'Addon', 'Control', 'Clear', 'Description', 'Error', 'Count'],
+    { size: true, variant: false, tone: false },
   ],
   ['text-area', 'TextArea', 'A', ['TextArea'], ['Root', 'Control'], { size: false, variant: false, tone: false }],
   [

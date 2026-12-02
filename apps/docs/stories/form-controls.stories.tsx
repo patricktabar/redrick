@@ -333,3 +333,32 @@ export const Affixes: Story = {
     </div>
   ),
 };
+
+/** A counter belongs beside the description, never inside the input. */
+export const Counter: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxInlineSize: 360 }}>
+      <TextField.Root
+        defaultValue='Short note'
+        maxLength={40}
+      >
+        <TextField.Label>Release note</TextField.Label>
+        <TextField.Group>
+          <TextField.Control placeholder='What changed?' />
+        </TextField.Group>
+        <TextField.Count />
+      </TextField.Root>
+
+      <TextField.Root
+        defaultValue='A note that is already close to the limit of the field'
+        maxLength={50}
+      >
+        <TextField.Label>Near the limit</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+        </TextField.Group>
+        <TextField.Count />
+      </TextField.Root>
+    </div>
+  ),
+};

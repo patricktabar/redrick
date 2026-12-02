@@ -88,6 +88,25 @@ A group passes its size to its options: `RadioGroup size='lg'` sizes every `Radi
 individual option may still override it. If a control is missing a step, it does not fall back
 silently any more — that is what the grid is for.
 
+## Counting characters
+
+```tsx
+<TextField.Root maxLength={280}>
+  <TextField.Label>Bio</TextField.Label>
+  <TextField.Group>
+    <TextField.Control />
+  </TextField.Group>
+  <TextField.Count />
+</TextField.Root>
+```
+
+The counter reads the field's own state (`length` and `maxLength`) and renders `12 / 280`, or just the
+number when there is no limit. It sits **beside the description, below the field**, aligned to the
+end: a counter inside the input moves the text you are typing, which is worse than no counter.
+
+At 90% of the limit it turns warning-toned — the last stretch is where people overwrite what they
+meant to keep. It is `aria-live="polite"`, so the number is announced without interrupting.
+
 ## Read-only versus disabled
 
 Two different states, two different jobs, and only one of them leaves the value in the form:
