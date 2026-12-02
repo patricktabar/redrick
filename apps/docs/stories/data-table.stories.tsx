@@ -258,27 +258,14 @@ export const ExpandableRows: Story = {
 
 /** Grouped by status: a group opens, counts its rows, and the numeric columns answer with a total. */
 export const Grouped: Story = {
-  render: () => {
-    const groupedColumns = columns.map((column) => {
-      if (column.id === 'commits') return { ...column, aggregationFn: 'sum' as const };
-      if (column.id === 'duration')
-        return {
-          ...column,
-          aggregationFn: 'sum' as const,
-          // Durations live in milliseconds; a total is only readable in seconds.
-          aggregatedCell: (info) => `${Math.round(Number(info.getValue()) / 1000)}s total`,
-        };
-      return column;
-    });
-    return (
-      <DataTable
-        label='Deployments, grouped by status'
-        data={rows}
-        columns={groupedColumns}
-        rowHeaderColumn='name'
-        groupBy={['status']}
-        getRowId={(row: Deployment) => row.id}
-      />
-    );
-  },
+  render: () => (
+    <DataTable
+      label='Deployments, grouped by status'
+      data={rows}
+      columns={columns}
+      rowHeaderColumn='name'
+      groupBy={['status']}
+      getRowId={(row: Deployment) => row.id}
+    />
+  ),
 };

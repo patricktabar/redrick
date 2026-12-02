@@ -249,7 +249,16 @@ export function DataTable<T>({
                           <span className='rdk-data-table__group-count'>{row.subRows.length}</span>
                         </span>
                       ) : cell.getIsPlaceholder() ? null : cell.getIsAggregated() ? (
-                        flexRender(cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell, cell.getContext())
+                        // A total is the same kind of number as a cell, so it uses the column's own
+                        // formatter; a column that needs something else says so with `aggregatedCell`.
+                        (cell.column.columnDef.meta as { format?: (value: unknown) => string } | undefined)?.format ? (
+                          (cell.column.columnDef.meta as { format: (value: unknown) => string }).format(cell.getValue())
+                        ) : (
+                          flexRender(
+                            cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell,
+                            cell.getContext(),
+                          )
+                        )
                       ) : null}
                     </Table.Cell>
                   ))}
