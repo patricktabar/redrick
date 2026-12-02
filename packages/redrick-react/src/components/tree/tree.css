@@ -85,4 +85,11 @@
       transition: none;
     }
   }
+
+  /* A checkbox in a tree row mirrors the row's selection; it is not a second control. */
+  .rdk-tree__checkbox {
+    pointer-events: none;
+    flex: none;
+    margin-inline-end: var(--rdk-space-100);
+  }
 }
