@@ -1,6 +1,8 @@
 import { forwardRef } from 'react';
 import {
   CalendarDays,
+  Eye,
+  EyeOff,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -53,3 +55,5 @@ export const IconCheck = makeIcon(Check, 'sm');
 export const IconCopy = makeIcon(Copy, 'sm');
 export const IconAlert = makeIcon(TriangleAlert);
 export const IconInfo = makeIcon(Info);
+export const IconEye = makeIcon(Eye, 'sm');
+export const IconEyeOff = makeIcon(EyeOff, 'sm');

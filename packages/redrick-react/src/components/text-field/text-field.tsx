@@ -14,13 +14,22 @@ import { forwardRef, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { FieldStateProvider, useFieldState } from '../../lib/field-state.tsx';
-import { IconX } from '../../lib/icons.tsx';
+import { IconEye, IconEyeOff, IconX } from '../../lib/icons.tsx';
+import { Spinner } from '../spinner/spinner.tsx';
 import './text-field.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextFieldRoot(
-  { className, size = 'md', onChange, value, defaultValue, maxLength, children, ...props },
+const Root = forwardRef<HTMLDivElement, TextFieldProps & {
+  size?: ControlSize;
+  /**
+   * The field is waiting for the server. It stays editable unless you also disable it — a field that
+   * freezes on every keystroke's round trip is a field nobody can type in.
+   */
+  isPending?: boolean;
+}>(function TextFieldRoot(
+  { className, size = 'md', onChange, value, defaultValue, maxLength, isPending = false, children, ...props },
   ref,
 ) {
+  const [revealed, setRevealed] = useState(false);
   // Mirror the value so `TextField.Clear` and `TextField.Count` can read it without reaching into
   // React Aria's state.
   const [mirrored, setMirrored] = useState(String(defaultValue ?? ''));
@@ -33,12 +42,22 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>
 
   return (
     <FieldStateProvider
-      value={{ filled, clear, length: current.length, maxLength }}
+      value={{
+        filled,
+        clear,
+        length: current.length,
+        maxLength,
+        pending: isPending,
+        revealed,
+        toggleReveal: () => setRevealed((prev) => !prev),
+      }}
     >
       <RACTextField
         ref={ref}
         className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
         data-size={size}
+        data-pending={isPending ? 'true' : undefined}
+        aria-busy={isPending || undefined}
         maxLength={maxLength}
         value={value}
         defaultValue={defaultValue}
@@ -114,15 +133,64 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({
   );
 });
 
-const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, ...props }, ref) {
+const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, type, ...props }, ref) {
+  const { revealed } = useFieldState();
+  // Only a password field can be revealed; everything else keeps whatever type it declared.
+  const resolvedType = type === 'password' && revealed ? 'text' : type;
   return (
     <RACInput
       ref={ref}
+      type={resolvedType}
       className={(renderProps) =>
         cx('rdk-field__control', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     />
+  );
+});
+
+/**
+ * A button that flips a password field between its dots and its characters. It is a toggle, not a
+ * checkbox: `aria-pressed` says the state, and the label says what pressing it will do next.
+ */
+const Reveal = forwardRef<HTMLButtonElement, { className?: string; showLabel?: string; hideLabel?: string }>(
+  function TextFieldReveal({ className, showLabel = 'Show password', hideLabel = 'Hide password', ...props }, ref) {
+    const { revealed, toggleReveal } = useFieldState();
+    return (
+      <button
+        ref={ref}
+        type='button'
+        aria-pressed={revealed}
+        aria-label={revealed ? hideLabel : showLabel}
+        className={cx('rdk-field__reveal', className)}
+        onClick={toggleReveal}
+        {...props}
+      >
+        {revealed ? <IconEyeOff /> : <IconEye />}
+      </button>
+    );
+  },
+);
+
+/** The wait, drawn where the field is: inside its border, at the trailing edge. */
+const Pending = forwardRef<HTMLSpanElement, { className?: string; label?: string }>(function TextFieldPending(
+  { className, label = 'Loading', ...props },
+  ref,
+) {
+  const { pending } = useFieldState();
+  if (!pending) return null;
+  return (
+    <span
+      ref={ref}
+      aria-hidden='true'
+      className={cx('rdk-field__pending', className)}
+      {...props}
+    >
+      <Spinner
+        size='sm'
+        label={label}
+      />
+    </span>
   );
 });
 
@@ -175,5 +243,5 @@ const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextF
   );
 });
 
-export const TextField = { Root, Label, Group, Addon, Control, Clear, Description, Error, Count };
+export const TextField = { Root, Label, Group, Addon, Control, Clear, Reveal, Pending, Description, Error, Count };
 export type { TextFieldProps };

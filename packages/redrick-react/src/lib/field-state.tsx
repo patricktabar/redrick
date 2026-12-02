@@ -11,6 +11,11 @@ export interface FieldStateValue {
   /** Characters typed, and the limit when the field declares one: what a counter reads. */
   length: number;
   maxLength?: number;
+  /** The field is waiting for the server: it says so instead of looking idle. */
+  pending?: boolean;
+  /** Whether a password field is showing what it holds. */
+  revealed?: boolean;
+  toggleReveal?: () => void;
 }
 
 const FieldStateContext = createContext<FieldStateValue | null>(null);
@@ -20,5 +25,7 @@ export function FieldStateProvider({ value, children }: { value: FieldStateValue
 }
 
 export function useFieldState(): FieldStateValue {
-  return useContext(FieldStateContext) ?? { filled: false, clear: () => {}, length: 0 };
+  return (
+    useContext(FieldStateContext) ?? { filled: false, clear: () => {}, length: 0, pending: false, revealed: false }
+  );
 }
