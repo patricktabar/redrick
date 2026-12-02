@@ -18,11 +18,6 @@
     gap: var(--rdk-space-150);
   }
 
-  .rdk-breadcrumbs__item + .rdk-breadcrumbs__item::before {
-    content: '/';
-    color: var(--rdk-color-border-strong);
-  }
-
   .rdk-breadcrumbs__link {
     color: inherit;
     text-decoration: none;
