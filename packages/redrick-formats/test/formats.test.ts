@@ -17,7 +17,9 @@ const at = (iso: string) => new Date(iso);
 describe('numbers', () => {
   it('leaves grouping to the locale', () => {
     expect(formatNumber(1234.5, { locale: 'en-US' })).toBe('1,234.5');
-    expect(formatNumber(1234.5, { locale: 'it-IT' })).toBe('1.234,5');
+    // Italian starts grouping at five digits (minGroupingDigits: 2), so 1234 stays whole.
+    expect(formatNumber(1234.5, { locale: 'it-IT' })).toBe('1234,5');
+    expect(formatNumber(12345.5, { locale: 'it-IT' })).toBe('12.345,5');
   });
 
   it('formats currency with a symbol, a code, or a name', () => {
