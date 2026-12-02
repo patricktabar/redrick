@@ -9,13 +9,7 @@ import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tooltip.css';
 
-/**
- * The trigger leaves a five-pixel gap — exactly the height of the caret — so the caret fills it instead of
- * being drawn on top of the control it points at.
- */
-const Trigger = ({ offset = 5, ...props }: TooltipTriggerComponentProps) => (
-  <RACTooltipTrigger offset={offset} {...props} />
-);
+const Trigger = RACTooltipTrigger;
 
 export interface TooltipRootProps extends TooltipProps {
   /**
