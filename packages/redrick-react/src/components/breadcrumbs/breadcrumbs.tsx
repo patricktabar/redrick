@@ -27,7 +27,9 @@ const Root = forwardRef<HTMLOListElement, BreadcrumbsRootProps>(function Breadcr
   { className, maxItems, overflowLabel = 'Show hidden pages', children, ...props },
   ref,
 ) {
-  const items = (typeof children === 'function' ? [] : Children.toArray(children).filter(isValidElement)) as ReactElement[];
+  const items = (typeof children === 'function' ? [] : Children.toArray(children).filter(isValidElement)) as Array<
+    ReactElement<{ children?: ReactElement }>
+  >;
   const collapsed = typeof maxItems === 'number' && maxItems >= 3 && items.length > maxItems;
   const head = collapsed ? items.slice(0, 1) : items;
   const tail = collapsed ? items.slice(items.length - (maxItems - 2)) : [];
