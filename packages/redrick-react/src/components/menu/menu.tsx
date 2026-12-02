@@ -23,19 +23,109 @@ import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './menu.css';
 import { IconCheck, IconChevronRight } from '../../lib/icons.tsx';
+import { Spinner } from '../spinner/spinner.tsx';
 
 const Trigger = RACMenuTrigger;
 const Submenu = RACSubmenuTrigger;
 
-const Root = forwardRef<HTMLDivElement, MenuProps<object>>(function MenuRoot({ className, ...props }, ref) {
+export interface MenuRootProps extends MenuProps<object> {
+  /** What the menu shows when it has nothing to show — an empty list is a state, not a blank panel. */
+  emptyState?: ReactNode;
+}
+
+const Root = forwardRef<HTMLDivElement, MenuRootProps>(function MenuRoot(
+  { className, emptyState, renderEmptyState, ...props },
+  ref,
+) {
   return (
     <RACMenu
       ref={ref}
       className={(renderProps) => cx('rdk-menu', typeof className === 'function' ? className(renderProps) : className)}
+      renderEmptyState={renderEmptyState ?? (emptyState ? () => emptyState : undefined)}
       {...props}
     />
   );
 });
+
+/**
+ * A row that is not a choice: it reports that the list is working. Disabled rather than hidden, so arrow
+ * keys skip it and screen readers still announce it as unavailable instead of silently changing the list.
+ */
+const Loading = forwardRef<HTMLDivElement, { label?: string; className?: string }>(function MenuLoading(
+  { label = 'Loading…', className },
+  ref,
+) {
+  return (
+    <RACMenuItem
+      ref={ref}
+      isDisabled
+      textValue={label}
+      className={cx('rdk-menu__item rdk-menu__loading', className)}
+    >
+      <Spinner
+        size='sm'
+        label={label}
+      />
+      <span className='rdk-menu__item-label'>{label}</span>
+    </RACMenuItem>
+  );
+});
+
+/**
+ * The last row of a long menu: fetch the next page, or say you are fetching it.
+ */
+const LoadMore = forwardRef<HTMLDivElement, {
+  onLoadMore?: () => void;
+  isLoading?: boolean;
+  label?: string;
+  loadingLabel?: string;
+  className?: string;
+}>(function MenuLoadMore(
+  { onLoadMore, isLoading = false, label = 'Load more', loadingLabel = 'Loading…', className },
+  ref,
+) {
+  if (isLoading) {
+    return (
+      <Loading
+        ref={ref}
+        label={loadingLabel}
+        className={className}
+      />
+    );
+  }
+  return (
+    <Item
+      ref={ref}
+      className={className}
+      onAction={onLoadMore}
+    >
+      {label}
+    </Item>
+  );
+});
+
+/** The panel a menu shows when its collection is empty. */
+const EmptyState = forwardRef<HTMLDivElement, { title?: string; description?: string; icon?: ReactNode; className?: string }>(
+  function MenuEmptyState({ title = 'Nothing here', description, icon, className }, ref) {
+    return (
+      <div
+        ref={ref}
+        className={cx('rdk-menu__empty', className)}
+      >
+        {icon ? (
+          <span
+            className='rdk-menu__empty-icon'
+            aria-hidden='true'
+          >
+            {icon}
+          </span>
+        ) : null}
+        <span className='rdk-menu__empty-title'>{title}</span>
+        {description ? <span className='rdk-menu__empty-description'>{description}</span> : null}
+      </div>
+    );
+  },
+);
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(function MenuPopover({ className, ...props }, ref) {
   return (
@@ -193,6 +283,9 @@ export const Menu = {
   SectionHeader,
   Item,
   ItemDescription,
+  Loading,
+  LoadMore,
+  EmptyState,
   Shortcut,
   Separator,
   Submenu,
