@@ -16,6 +16,12 @@ export interface SlidingIndicatorOptions {
   orientation?: 'auto' | 'horizontal' | 'vertical';
   /** Arabic or Hebrew reverse the inline axis; the caller says which way the content flows. */
   direction?: 'ltr' | 'rtl';
+  /**
+   * `scale` stretches the element to the item's size — perfect for a two-pixel underline, wrong for a
+   * filled thumb: `scaleX` squashes the corner radius horizontally and the pill turns into a lemon.
+   * `size` moves and resizes instead, so the corners stay round.
+   */
+  strategy?: 'scale' | 'size';
 }
 
 /**
@@ -30,6 +36,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
   dependency,
   orientation = 'auto',
   direction = 'ltr',
+  strategy = 'scale',
 }: SlidingIndicatorOptions) {
   const indicatorRef = useRef<T | null>(null);
 
@@ -54,7 +61,11 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
 
       if (axis === 'vertical') {
         const offset = activeRect.top - containerRect.top + list.scrollTop;
-        indicator.style.transform = `translateY(${offset}px) scaleY(${activeRect.height / containerRect.height})`;
+        indicator.style.transform =
+          strategy === 'scale'
+            ? `translateY(${offset}px) scaleY(${activeRect.height / containerRect.height})`
+            : `translateY(${offset}px)`;
+        if (strategy === 'size') indicator.style.blockSize = `${activeRect.height}px`;
         return;
       }
 
@@ -62,7 +73,11 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
         direction === 'rtl'
           ? containerRect.right - activeRect.right - list.scrollLeft
           : activeRect.left - containerRect.left + list.scrollLeft;
-      indicator.style.transform = `translateX(${offset}px) scaleX(${activeRect.width / containerRect.width})`;
+      indicator.style.transform =
+        strategy === 'scale'
+          ? `translateX(${offset}px) scaleX(${activeRect.width / containerRect.width})`
+          : `translateX(${offset}px)`;
+      if (strategy === 'size') indicator.style.inlineSize = `${activeRect.width}px`;
     };
 
     // Twice: once now, once after layout settles — fonts and the item's own width land later than the
@@ -76,7 +91,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [containerRef, listRef, activeSelector, dependency, orientation, direction]);
+  }, [containerRef, listRef, activeSelector, dependency, orientation, direction, strategy]);
 
   return indicatorRef;
 }

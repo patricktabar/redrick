@@ -38,7 +38,10 @@
     background: var(--rdk-color-bg-surface);
     box-shadow: var(--rdk-elevation-surface);
     transform-origin: 0 0;
-    transition: transform 220ms var(--rdk-easing-standard);
+    transition:
+      transform 220ms var(--rdk-easing-standard),
+      inline-size 220ms var(--rdk-easing-standard),
+      block-size 220ms var(--rdk-easing-standard);
     pointer-events: none;
   }
 

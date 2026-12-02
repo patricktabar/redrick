@@ -30,6 +30,8 @@ const Root = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segmente
     activeSelector: '[aria-pressed="true"], [data-selected="true"]',
     dependency: selection,
     direction: direction === 'rtl' ? 'rtl' : 'ltr',
+    // A filled thumb is resized, not stretched: `scaleX` would flatten its corners.
+    strategy: 'size',
   });
 
   return (
