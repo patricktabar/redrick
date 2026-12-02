@@ -111,6 +111,23 @@ expects nested `Tree.Item`s; a nested root throws `createTreeWalker` at layout t
 | Always give nested trees a label | Assume the parent names them |
 | Use it for real hierarchy | Use it as an accordion |
 
+## Selection
+
+`selectionMode='multiple'` selects several rows; `showCheckboxes` draws the box, and `cascade` makes a
+folder own its subtree:
+
+```tsx
+<Tree.Root showCheckboxes cascade defaultExpandedKeys={['src']}>…</Tree.Root>
+```
+
+Rules:
+
+- Selecting a folder selects every descendant; deselecting it clears them.
+- A folder shows **mixed** when only part of its subtree is selected, and it is not selectable into a
+  half state — one click resolves it either way.
+- The checkbox is decorative (`aria-hidden`, `pointer-events: none`): the row is the control. A focusable
+  checkbox inside a treeitem would be a second control inside the first, and would need its own tab stop.
+
 ## Not yet
 
 - **Multiple selection.** Single selection only; there is no `selectionMode='multiple'` story.
