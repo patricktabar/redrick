@@ -184,4 +184,19 @@
     content: '·';
     margin-inline: var(--rdk-space-50);
   }
+
+  /* The expander is a control inside a cell; it turns, it does not become a different button. */
+  .rdk-data-table__expander svg {
+    transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-data-table__expander[aria-expanded='true'] svg {
+    rotate: 90deg;
+  }
+
+  .rdk-data-table__detail {
+    padding: var(--rdk-space-200) var(--rdk-space-300) var(--rdk-space-300);
+    background: var(--rdk-color-bg-subtle);
+    color: var(--rdk-color-fg-muted);
+  }
 }

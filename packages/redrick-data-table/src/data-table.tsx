@@ -10,6 +10,8 @@ import {
 import { useMemo, useState, type ReactNode } from 'react';
 import { Table } from '@patricktabar/redrick-react/table';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
+import { Button } from '@patricktabar/redrick-react/button';
+import { IconChevronRight } from '@patricktabar/redrick-react';
 import type { Key, SortDescriptor } from 'react-aria-components';
 import './data-table.css';
 
@@ -48,6 +50,11 @@ export interface DataTableProps<T> {
    * driven by two models is a resize that jumps back on the next render.
    */
   resizable?: boolean;
+  /**
+   * The detail panel for a row. Providing it adds an expander column; the panel renders as a row of its
+   * own spanning every column, so it sits under the row it belongs to without a second table.
+   */
+  subRow?: (row: T) => ReactNode;
   className?: string;
 }
 
@@ -75,8 +82,18 @@ export function DataTable<T>({
   emptyState,
   stickyFirstColumn = true,
   resizable = false,
+  subRow,
   className,
 }: DataTableProps<T>) {
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const expandable = Boolean(subRow);
+  const toggleRow = (id: string) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const [internalSorting, setInternalSorting] = useState<SortingState>([]);
   const activeSorting = sorting ?? internalSorting;
 
@@ -110,6 +127,12 @@ export function DataTable<T>({
 
   const headers = table.getHeaderGroups()[0]?.headers ?? [];
   const rows = table.getRowModel().rows;
+  // A detail panel is a body row, so the collection has to see it as one: an array of entries, not rows.
+  const entries = rows.flatMap((row) =>
+    expanded.has(row.id) ? [{ kind: 'row' as const, row }, { kind: 'detail' as const, row }] : [{ kind: 'row' as const, row }],
+  );
+  const visibleCount = rows[0]?.getVisibleCells().length ?? headers.length;
+  const columnSpan = (selectionMode !== 'none' ? 1 : 0) + (expandable ? 1 : 0) + visibleCount;
 
   const grid = (
       <Table.Root
@@ -126,6 +149,14 @@ export function DataTable<T>({
         }
       >
         <Table.Header>
+          {expandable ? (
+            <Table.Column
+              id='__expand'
+              style={{ inlineSize: 40 }}
+            >
+              {''}
+            </Table.Column>
+          ) : null}
           {selectionMode !== 'none' ? (
             <Table.Column
               id='__select'
@@ -153,13 +184,37 @@ export function DataTable<T>({
           ))}
         </Table.Header>
         <Table.Body
-          items={rows as unknown as object[]}
+          items={entries}
           renderEmptyState={() => <div className='rdk-data-table__no-rows'>{emptyState ?? 'Nothing here yet.'}</div>}
         >
           {(item) => {
-            const row = item as (typeof rows)[number];
+            const entry = item as (typeof entries)[number];
+            const row = entry.row;
+            if (entry.kind === 'detail') {
+              return (
+                <Table.Row id={`${row.id}__detail`}>
+                  <Table.Cell colSpan={columnSpan}>
+                    <div className='rdk-data-table__detail'>{subRow?.(row.original)}</div>
+                  </Table.Cell>
+                </Table.Row>
+              );
+            }
             return (
               <Table.Row id={row.id}>
+                {expandable ? (
+                  <Table.Cell>
+                    <Button
+                      emphasis='ghost'
+                      size='sm'
+                      aria-expanded={expanded.has(row.id)}
+                      aria-label={expanded.has(row.id) ? 'Collapse row' : 'Expand row'}
+                      className='rdk-data-table__expander'
+                      onPress={() => toggleRow(row.id)}
+                    >
+                      <IconChevronRight />
+                    </Button>
+                  </Table.Cell>
+                ) : null}
                 {selectionMode !== 'none' ? (
                   <Table.Cell>
                     <Checkbox slot='selection' />
