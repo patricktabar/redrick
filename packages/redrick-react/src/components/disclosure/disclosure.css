@@ -4,8 +4,10 @@
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     font-family: var(--rdk-font-family-body-md);
     /* One set of paddings for the row; the density switch only changes these three numbers. */
+    /* There is no `--rdk-space-250`: a variable that does not exist resolves to nothing, and a padding
+       shorthand built from it silently becomes 0. */
     --rdk-disclosure-pad-x: var(--rdk-space-300);
-    --rdk-disclosure-pad-y: var(--rdk-space-250);
+    --rdk-disclosure-pad-y: var(--rdk-space-300);
     --rdk-disclosure-pad-bottom: var(--rdk-space-300);
   }
 
