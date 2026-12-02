@@ -78,6 +78,19 @@ The last line is shortened to 60% so the block does not read as a filled box.
 | Hide it from AT | Give the skeleton a label |
 | Show it briefly | Leave it up while an error is displayed |
 
+## Circles
+
+`shape='circle'` with a `size` is the avatar placeholder — one block, square by construction. It is a
+different shape rather than a different radius: a rectangle with `border-radius: 50%` stops looking like a
+circle the moment it is not square, which is exactly what happens when a line skeleton is reused for a face.
+
+```tsx
+<Skeleton shape='circle' size='32px' />
+```
+
+Sizes follow the avatar ladder people already use — 16, 24, 32, 48 — so a placeholder can be swapped for the
+real face without the row moving.
+
 ## Not yet
 
 - **Circle.** Lines and blocks exist; an avatar-shaped circle does not.
