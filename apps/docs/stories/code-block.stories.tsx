@@ -48,3 +48,34 @@ export const Json: Story = {
     showLineNumbers: true,
   },
 };
+
+/** A patch: two lines changed, read straight off the `+` and `-` prefixes. */
+export const Diff: Story = {
+  args: {
+    language: 'diff',
+    filename: 'hooks.patch',
+    showLineNumbers: true,
+    code: ` export function useDebounced<T>(value: T, delay = 300) {
+-  const [debounced, setDebounced] = useState(value);
++  const [debounced, setDebounced] = useState<T>(value);
++  const mounted = useRef(false);
+ 
+   useEffect(() => {
+-    const id = setTimeout(() => setDebounced(value), delay);
++    if (!mounted.current) { mounted.current = true; return; }
++    const id = setTimeout(() => setDebounced(value), delay);
+     return () => clearTimeout(id);
+   }, [value, delay]);`,
+  },
+};
+
+/** Marks by number, for code that is not itself a patch — a review comment on a snippet. */
+export const DiffByNumber: Story = {
+  args: {
+    language: 'tsx',
+    filename: 'use-debounced.ts',
+    showLineNumbers: true,
+    diff: { added: [2, 5], removed: [4] },
+    code: snippet,
+  },
+};

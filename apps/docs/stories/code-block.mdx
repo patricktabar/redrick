@@ -34,7 +34,29 @@ language set comes from Prism: `tsx`, `ts`, `jsx`, `js`, `json`, `bash`, `css`, 
 `yaml`, `diff`, and the rest of its bundled grammars — an unknown id falls back to plain text rather than
 throwing.
 
+## Added and removed lines
+
+Two ways in, one rendering.
+
+```tsx
+// a patch: marks are read from the text
+<CodeBlock language='diff' code={patch} />
+
+// anything else: marks by 1-based line number
+<CodeBlock code={snippet} diff={{ added: [2, 5], removed: [4] }} />
+```
+
+A marked line gets a tint, a two-pixel rule on the inline start, and a `+` or `−` in the gutter — colour is
+never the only signal, because a red line and a green line are the same line to eight percent of readers.
+The sign is `aria-hidden`; screen readers hear "Added line: " before the code.
+
 ## Not yet
 
-- **Diff view.** `diff` highlighting works; side-by-side does not.
+- **Side-by-side diff.** One column, coloured lines. Two columns need a shared scroll axis and a decision
+  about which side owns the line number.
+- **Word-level diff.** The unit is the line.
+
+## Not yet
+
+- **Wrap.** Long lines scroll; there is no soft-wrap toggle.
 - **Wrap.** Long lines scroll; there is no soft-wrap toggle.
