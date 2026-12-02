@@ -141,6 +141,11 @@
       "import": "./dist/components/number-field/index.js"
     },
     "./number-field/styles.css": "./dist/components/number-field/number-field.css",
+    "./pin-input": {
+      "types": "./dist/components/pin-input/index.d.ts",
+      "import": "./dist/components/pin-input/index.js"
+    },
+    "./pin-input/styles.css": "./dist/components/pin-input/pin-input.css",
     "./popover": {
       "types": "./dist/components/popover/index.d.ts",
       "import": "./dist/components/popover/index.js"
