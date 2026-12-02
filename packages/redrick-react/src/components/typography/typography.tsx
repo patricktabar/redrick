@@ -206,3 +206,77 @@ function splitByQuery(text: string, query: string | RegExp | undefined, ignoreCa
   if (cursor < text.length) parts.push({ value: text.slice(cursor), match: false });
   return parts;
 }
+
+
+export interface FootnoteProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
+  /** The note this marker points at. Must match an entry in `FootnoteList`. */
+  id: string;
+  /** What the reader sees. Defaults to a marker glyph, numbered by the list. */
+  children?: ReactNode;
+}
+
+/**
+ * The reference, not the note. A superscript link is the only honest shape: it works without JS, it
+ * survives a copy-paste into an email, and a screen reader announces a tilde-and-a-link rather than
+ * an unexplained "1".
+ */
+export const Footnote = forwardRef<HTMLElement, FootnoteProps>(function FootnoteMarker(
+  { className, id, children, ...props },
+  ref,
+) {
+  return (
+    <sup
+      ref={ref as React.Ref<HTMLElement>}
+      id={`fnref-${id}`}
+      className={cx('rdk-footnote', className)}
+      {...props}
+    >
+      <a href={`#fn-${id}`}>{children ?? id}</a>
+    </sup>
+  );
+});
+
+export interface FootnoteItem {
+  id: string;
+  content: ReactNode;
+}
+
+export interface FootnoteListProps extends HTMLAttributes<HTMLOListElement> {
+  items: FootnoteItem[];
+  /** Accessible name for the list; "Footnotes" by default. */
+  label?: string;
+}
+
+/** The notes themselves, with a link back to where each one was referenced. */
+export const FootnoteList = forwardRef<HTMLOListElement, FootnoteListProps>(function FootnoteList(
+  { className, items, label = 'Footnotes', ...props },
+  ref,
+) {
+  if (!items.length) return null;
+  return (
+    <ol
+      ref={ref}
+      aria-label={label}
+      className={cx('rdk-footnote-list', className)}
+      {...props}
+    >
+      {items.map((item) => (
+        <li
+          key={item.id}
+          id={`fn-${item.id}`}
+          className='rdk-footnote-list__item'
+        >
+          <span className='rdk-footnote-list__index'>{item.id}</span>
+          <span className='rdk-footnote-list__content'>{item.content}</span>
+          <a
+            href={`#fnref-${item.id}`}
+            className='rdk-footnote-list__back'
+            aria-label={`Back to reference ${item.id}`}
+          >
+            ↩
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+});

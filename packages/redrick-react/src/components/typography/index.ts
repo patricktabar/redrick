@@ -4,6 +4,8 @@ export {
   Blockquote,
   Mark,
   Highlight,
+  Footnote,
+  FootnoteList,
   type HeadingProps,
   type TextProps,
   type TextRole,
@@ -12,4 +14,7 @@ export {
   type BlockquoteProps,
   type MarkProps,
   type HighlightProps,
+  type FootnoteProps,
+  type FootnoteListProps,
+  type FootnoteItem,
 } from './typography.tsx';
