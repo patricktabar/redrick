@@ -176,6 +176,11 @@
       "import": "./dist/components/search-field/index.js"
     },
     "./search-field/styles.css": "./dist/components/search-field/search-field.css",
+    "./segmented-control": {
+      "types": "./dist/components/segmented-control/index.d.ts",
+      "import": "./dist/components/segmented-control/index.js"
+    },
+    "./segmented-control/styles.css": "./dist/components/segmented-control/segmented-control.css",
     "./select": {
       "types": "./dist/components/select/index.d.ts",
       "import": "./dist/components/select/index.js"

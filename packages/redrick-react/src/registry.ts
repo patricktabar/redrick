@@ -99,6 +99,7 @@ const rows: Row[] = [
     { size: false, variant: false, tone: false },
   ],
   ['banner', 'Banner', 'A', [], ['Root', 'Title', 'Action', 'Dismiss'], { size: false, variant: true, tone: true }],
+  ['segmented-control', 'SegmentedControl', 'B', ['ToggleButtonGroup', 'ToggleButton'], ['Root', 'Item'], { size: true, variant: false, tone: false }],
   ['tags-input', 'TagsInput', 'B', [], ['Root'], { size: true, variant: false, tone: false }],
   ['pin-input', 'PinInput', 'B', [], ['Root'], { size: true, variant: false, tone: false }],
   ['code-block', 'CodeBlock', 'B', [], ['Root'], { size: false, variant: false, tone: false }],
