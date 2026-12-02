@@ -94,9 +94,21 @@ Separators are drawn with CSS so they stay decorative and out of the accessibili
 | Link every level except the last | Link the current page to itself |
 | Put it above the page title      | Put it in the footer            |
 
+## Long paths
+
+`maxItems` folds the middle of a path: the first item, an ellipsis that opens the hidden ones, and the
+last `maxItems - 2`. The current page is never hidden — a breadcrumb that hides where you are is a
+navigation dead end.
+
+```tsx
+<Breadcrumbs.Root maxItems={4}>…</Breadcrumbs.Root>
+```
+
+The count is deliberate rather than measured: a width-based collapse needs an answer for what happens
+while the user resizes, and a jumping path is worse than a path that folds at a predictable depth.
+
 ## Not yet
 
-- **Collapse.** A long path does not fold into a menu yet; the list scrolls or wraps.
 - **Loading skeleton.** No skeleton variant.
 
 ## Related

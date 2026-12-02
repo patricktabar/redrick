@@ -46,3 +46,29 @@ export const Long: Story = {
     </nav>
   ),
 };
+
+/** A deep path: first item, the middle behind an ellipsis, the last two always visible. */
+export const Collapsed: Story = {
+  render: () => (
+    <Breadcrumbs.Root maxItems={4}>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Workspace</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Projects</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Apollo</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Deployments</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Production</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+      <Breadcrumbs.Item>
+        <Breadcrumbs.Link href='#'>Logs</Breadcrumbs.Link>
+      </Breadcrumbs.Item>
+    </Breadcrumbs.Root>
+  ),
+};
