@@ -86,8 +86,8 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | --- | --- | --- |
 | Blockquote | Chakra | typography variant + citation slot |
 | CodeBlock | Chakra | the only one needing real work: language set, copy, line numbers |
-| Mark | Chakra | a Typography variant (`<mark>` semantics), not a family |
-| Highlight | Chakra | a Typography variant that wraps the matched range |
+| Mark | Chakra | **shipped** — `Typography.Mark`, five tones |
+| Highlight | Chakra | **shipped** — `Typography.Highlight`, literal string or RegExp |
 | Footnote | Dell | superscript reference + a list at the end |
 | Formats (byte, number, currency, date, relative) | Chakra | a `@patricktabar/redrick-format` package: table cells and charts already hand-roll these |
 
