@@ -87,6 +87,13 @@
     }
   }
 
+  /* The chevron slot, held open on rows that have no disclosure. */
+  .rdk-tree__spacer {
+    flex: none;
+    inline-size: calc(16px * var(--rdk-scale-space));
+    block-size: calc(16px * var(--rdk-scale-space));
+  }
+
   /* A checkbox in a tree row mirrors the row's selection; it is not a second control. */
   .rdk-tree__checkbox {
     pointer-events: none;

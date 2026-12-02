@@ -222,10 +222,12 @@ const ItemContent = forwardRef<
   const chevronAt = Children.toArray(children).findIndex(
     (child) => isValidElement(child) && child.type === ExpandButton,
   );
+  // A leaf has no chevron, but its box still has to line up with the folder boxes above it.
+  const spacer = box && chevronAt < 0 ? <span key='rdk-tree-spacer' aria-hidden='true' className='rdk-tree__spacer' /> : null;
   const content = box
     ? chevronAt >= 0
       ? [...list.slice(0, chevronAt + 1), box, ...list.slice(chevronAt + 1)]
-      : [box, ...list]
+      : [spacer, box, ...list]
     : list;
 
   return (
