@@ -172,3 +172,24 @@ A group is a **row of its own**: it opens, it shows how many rows it holds, and 
 
 The group label is the grouped column's own cell renderer plus a count badge, so a status group keeps its
 tone pill — the summary looks like the thing it summarises.
+
+## Virtualization
+
+```tsx
+<DataTable virtualized maxHeight='22rem' … />
+```
+
+Five thousand rows, nineteen in the DOM: React Aria's table layout positions sticky rows in a virtual scroll
+container and recycles them as you scroll. Measured on the story: `aria-rowcount="5001"`, 19 rendered rows,
+`scrollHeight` 200 040px (5000 × 40).
+
+Two things it needs from the surface, both handled here and worth knowing if you build your own:
+
+- **A height to scroll in.** `maxHeight` defaults to 24rem; without a bounded container there is nothing to
+  virtualize against.
+- **Row and header heights that match the layout.** The virtualizer positions rows from `rowHeight` (40px in
+  the default density), not from your CSS. A header with no explicit height collapses to a hairline and its
+  labels hang over the first row — which is exactly what it did before the height was stated.
+
+Virtualization is for length, not for speed: sorting, grouping and selection still run on the whole model.
+If the data is far larger than a few thousand rows, page it and keep the table honest about the total.
