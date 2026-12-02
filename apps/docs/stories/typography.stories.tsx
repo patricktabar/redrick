@@ -1,4 +1,4 @@
-import { Heading, Text, type TextRole } from '@patricktabar/redrick-react/typography';
+import { Blockquote, Heading, Text, type TextRole } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
