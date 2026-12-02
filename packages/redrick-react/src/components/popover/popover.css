@@ -1,6 +1,9 @@
 @layer rdk.components {
   .rdk-popover {
     z-index: var(--rdk-z-index-popover);
+    /* The edge belongs to the surface, so every overlay — menu, select, combobox, date picker,
+       breadcrumb — closes the same way. */
+    border: 1px solid var(--rdk-color-border-overlay);
     border-radius: var(--rdk-radius-surface);
     background: var(--rdk-color-bg-raised);
     color: var(--rdk-color-fg-default);
@@ -13,7 +16,6 @@
 
   .rdk-popover__panel {
     padding: var(--rdk-space-300);
-    border: 1px solid var(--rdk-color-border-overlay);
     border-radius: inherit;
     background: inherit;
     outline: none;
