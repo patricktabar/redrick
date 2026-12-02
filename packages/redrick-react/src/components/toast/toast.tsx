@@ -61,7 +61,7 @@ export interface ToastProps {
    * dismiss, a ring around it, or a hairline along the top or bottom edge.
    */
   showProgress?: boolean;
-  progressPlacement?: 'close' | 'around' | 'top' | 'bottom';
+  progressPlacement?: 'top' | 'bottom';
   /**
    * Hide the dismiss control. Present by default: a toast with an action still offers both exits —
    * hiding it is a decision, so it reads as a hide flag rather than a boolean to switch on.
@@ -69,49 +69,18 @@ export interface ToastProps {
   hideCloseButton?: boolean;
 }
 
-/** The remaining life of a toast, drawn in the toast's own ink. */
+/** The remaining life of a toast: a hairline that shrinks, clipped to the toast's own radius. */
 function ToastProgress({ placement, timeout }: { placement: NonNullable<ToastProps['progressPlacement']>; timeout: number }) {
-  if (placement === 'top' || placement === 'bottom') {
-    return (
+  return (
+    <span
+      className='rdk-toast__progress-clip'
+      aria-hidden='true'
+    >
       <span
         className='rdk-toast__progress-line'
         data-placement={placement}
         style={{ '--rdk-toast-timer': `${timeout}ms` } as CSSProperties}
-        aria-hidden='true'
       />
-    );
-  }
-  return (
-    <span
-      className='rdk-toast__progress-ring'
-      data-placement={placement}
-      style={{ '--rdk-toast-timer': `${timeout}ms` } as CSSProperties}
-      aria-hidden='true'
-    >
-      <svg
-        viewBox='0 0 20 20'
-        width='20'
-        height='20'
-      >
-        <circle
-          cx='10'
-          cy='10'
-          r='8'
-          fill='none'
-          strokeWidth='2'
-          pathLength={100}
-          className='rdk-toast__progress-track'
-        />
-        <circle
-          cx='10'
-          cy='10'
-          r='8'
-          fill='none'
-          strokeWidth='2'
-          pathLength={100}
-          className='rdk-toast__progress-fill'
-        />
-      </svg>
     </span>
   );
 }
@@ -129,7 +98,7 @@ export function Toast({
   variant = 'solid',
   hideCloseButton = false,
   showProgress = false,
-  progressPlacement = 'close',
+  progressPlacement = 'bottom',
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.

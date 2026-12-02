@@ -229,10 +229,10 @@ export const Toaster: Story = {
   ),
 };
 
-/** Four placements of the countdown, each on the same 8s toast, for comparison. */
+/** The countdown on either edge; bottom is the default. */
 const progressQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 2 });
 
-function ProgressDemo({ placement }: { placement: 'close' | 'around' | 'top' | 'bottom' }) {
+function ProgressDemo({ placement }: { placement: 'top' | 'bottom' }) {
   useEffect(() => {
     progressQueue.clear();
     showToast(
@@ -255,7 +255,5 @@ function ProgressDemo({ placement }: { placement: 'close' | 'around' | 'top' | '
   );
 }
 
-export const ProgressClose: Story = { render: () => <ProgressDemo placement='close' /> };
-export const ProgressAround: Story = { render: () => <ProgressDemo placement='around' /> };
-export const ProgressTop: Story = { render: () => <ProgressDemo placement='top' /> };
 export const ProgressBottom: Story = { render: () => <ProgressDemo placement='bottom' /> };
+export const ProgressTop: Story = { render: () => <ProgressDemo placement='top' /> };

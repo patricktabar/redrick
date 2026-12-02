@@ -158,47 +158,15 @@
   }
 
   /*
-   * Remaining life. Two shapes, one rule: the indicator is the toast's own ink at a quiet strength,
-   * so a countdown never becomes the loudest thing in the notification.
+   * Remaining life: a hairline on an edge that shrinks as the toast ages. It lives in a clipping
+   * layer carrying the toast's radius, so at the rounded corners the line is cut by the shape instead
+   * of poking past it — and the layer takes pointer events so it never blocks the toast.
    */
-  .rdk-toast__progress-ring {
-    display: inline-flex;
-    flex: none;
-    align-self: center;
-    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
-  }
-
-  .rdk-toast__progress-ring svg {
-    rotate: -90deg;
-  }
-
-  .rdk-toast__progress-track {
-    stroke: color-mix(in oklab, currentColor 22%, transparent);
-  }
-
-  .rdk-toast__progress-fill {
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-dasharray: 100;
-    animation: rdk-toast-countdown linear forwards;
-    animation-duration: var(--rdk-toast-timer, 5000ms);
-  }
-
-  @keyframes rdk-toast-countdown {
-    from {
-      stroke-dashoffset: 0;
-    }
-    to {
-      stroke-dashoffset: 100;
-    }
-  }
-
-  /* A ring that sits over the dismiss: same centre, drawn outside its 28px target. */
-  .rdk-toast__progress-ring[data-placement='around'] {
+  .rdk-toast__progress-clip {
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-end: calc(var(--rdk-space-300) - 4px);
-    translate: 0 -50%;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
   }
 
@@ -215,16 +183,13 @@
 
   .rdk-toast__progress-line[data-placement='top'] {
     inset-block-start: 0;
-    border-start-start-radius: var(--rdk-radius-surface);
-    border-start-end-radius: var(--rdk-radius-surface);
   }
 
   .rdk-toast__progress-line[data-placement='bottom'] {
     inset-block-end: 0;
-    border-end-start-radius: var(--rdk-radius-surface);
-    border-end-end-radius: var(--rdk-radius-surface);
   }
 
+  /* The remaining part stays anchored at the start of the line, so it drains toward the reading start. */
   @keyframes rdk-toast-line {
     from {
       transform: scaleX(1);
@@ -234,8 +199,11 @@
     }
   }
 
+  :where([dir='rtl']) .rdk-toast__progress-line {
+    transform-origin: right center;
+  }
+
   /* One clock: reading pauses the countdown with the timer. */
-  .rdk-toast__stack[data-paused='true'] .rdk-toast__progress-fill,
   .rdk-toast__stack[data-paused='true'] .rdk-toast__progress-line {
     animation-play-state: paused;
   }
