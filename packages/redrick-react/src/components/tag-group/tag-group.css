@@ -140,12 +140,17 @@
   }
 
   /* The counter is a tag-shaped button at the end of the row: same height ladder as the tags it counts. */
-  .rdk-tag-group__more {
+  /* Beats the button's own size ladder: this control is a tag that happens to be pressable. */
+  .rdk-tag-group__more.rdk-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     block-size: calc(22px * var(--rdk-scale-space));
+    min-block-size: 0;
+    inline-size: auto;
+    min-inline-size: 0;
     padding: 0 var(--rdk-space-150);
+    border-radius: var(--rdk-radius-pill);
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-radius-pill);
     background: transparent;
@@ -155,11 +160,11 @@
     cursor: pointer;
   }
 
-  .rdk-tag-group__more[data-size='sm'] {
+  .rdk-tag-group__more.rdk-button[data-size='sm'] {
     block-size: calc(20px * var(--rdk-scale-space));
   }
 
-  .rdk-tag-group__more[data-size='lg'] {
+  .rdk-tag-group__more.rdk-button[data-size='lg'] {
     block-size: calc(26px * var(--rdk-scale-space));
     font-size: var(--rdk-font-size-label-md);
   }
