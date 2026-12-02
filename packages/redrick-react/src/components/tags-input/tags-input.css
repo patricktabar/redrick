@@ -1,0 +1,114 @@
+@layer rdk.components {
+  .rdk-tags-input {
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-sm);
+
+    --rdk-tags-input-min-height: calc(34px * var(--rdk-scale-space));
+  }
+
+  .rdk-tags-input[data-size='sm'] {
+    --rdk-tags-input-min-height: calc(28px * var(--rdk-scale-space));
+  }
+
+  .rdk-tags-input[data-size='lg'] {
+    --rdk-tags-input-min-height: calc(42px * var(--rdk-scale-space));
+  }
+
+  .rdk-tags-input__label {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 500;
+  }
+
+  /*
+   * The frame is a field, not a list: one border, one focus ring, chips that wrap inside it. That is the whole
+   * difference between a tags input and a tag group — the latter is a collection, this is a control.
+   */
+  .rdk-tags-input__frame {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-50) var(--rdk-space-100);
+    min-block-size: var(--rdk-tags-input-min-height);
+    padding: var(--rdk-space-50) var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-field);
+    cursor: text;
+  }
+
+  .rdk-tags-input__frame:focus-within {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-tags-input[data-invalid] .rdk-tags-input__frame {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-tags-input[data-disabled] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  /* A chip inside a field sits flat: no border, a quiet fill, so six of them do not read as six borders. */
+  .rdk-tags-input__tag {
+    border-color: transparent;
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-tags-input__remove {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .rdk-tags-input__remove:hover {
+    background: var(--rdk-color-bg-active);
+  }
+
+  .rdk-tags-input__entry {
+    flex: 1 1 6ch;
+    min-inline-size: 6ch;
+    margin: 0;
+    padding: var(--rdk-space-50) var(--rdk-space-100);
+    border: 0;
+    background: transparent;
+    color: var(--rdk-color-fg-default);
+    font: inherit;
+    outline: none;
+  }
+
+  .rdk-tags-input__entry::placeholder {
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-tags-input__description {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-tags-input__error {
+    margin: 0;
+    color: var(--rdk-color-fg-danger);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-tags-input__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
