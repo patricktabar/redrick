@@ -57,9 +57,13 @@ const Panel = forwardRef<
 ) {
   // A dialog that brings its own Cancel button does not get a second close affordance in the corner:
   // two X's and a Cancel for one action is three ways to say the same thing.
-  const hasOwnClose =
-    typeof children !== 'function' &&
-    Children.toArray(children).some((child) => isValidElement(child) && child.type === Close);
+  // The Cancel usually lives inside Footer, so the search has to look through the tree, not just the
+  // panel's direct children.
+  const containsClose = (node: React.ReactNode): boolean =>
+    Children.toArray(node).some(
+      (child) => isValidElement(child) && (child.type === Close || containsClose((child.props as { children?: React.ReactNode }).children)),
+    );
+  const hasOwnClose = typeof children !== 'function' && containsClose(children);
   const showClose = !hideCloseButton && !hasOwnClose;
 
   return (
