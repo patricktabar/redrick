@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as CodeBlockStories from './code-block.stories.tsx';
+
+<Meta of={CodeBlockStories} />
+
+# CodeBlock
+
+Code, read as text and copied as text.
+
+<Canvas of={CodeBlockStories.Playground} />
+<Controls of={CodeBlockStories.Playground} />
+
+## Parts
+
+| Piece | What it does |
+| --- | --- |
+| bar | filename (or language) on the left, copy on the right |
+| `showLineNumbers` | a gutter of numbers, `user-select: none` so a copy stays clean |
+| `copyable` | the copy button; on by default |
+
+## Syntax colours
+
+Prism's theme API takes strings, so every token maps to our variables:
+
+```css
+--rdk-syntax-keyword: var(--rdk-tone-accent-text);
+--rdk-syntax-string: var(--rdk-tone-success-text);
+--rdk-syntax-number: var(--rdk-tone-warning-text);
+--rdk-syntax-comment: var(--rdk-color-fg-subtle);
+```
+
+A theme or a scheme changes the block without a second palette, because there is no second palette. The
+language set comes from Prism: `tsx`, `ts`, `jsx`, `js`, `json`, `bash`, `css`, `html`, `python`, `sql`,
+`yaml`, `diff`, and the rest of its bundled grammars — an unknown id falls back to plain text rather than
+throwing.
+
+## Not yet
+
+- **Diff view.** `diff` highlighting works; side-by-side does not.
+- **Wrap.** Long lines scroll; there is no soft-wrap toggle.
