@@ -12,10 +12,50 @@
 
   /* The bar holds the scrolling list and, when needed, the overflow trigger. */
   .rdk-tabs__bar {
+    position: relative;
     min-inline-size: 0;
     display: flex;
     align-items: stretch;
     gap: var(--rdk-space-200);
+  }
+
+  .rdk-tabs__bar[data-compact='true'] {
+    gap: 0;
+  }
+
+  /*
+   * One indicator, measured from the selected tab and moved with transforms — translate plus scale
+   * on a full-width (or full-height) box. It lives in the bar, not in the list: the list scrolls, and
+   * anything inside a scroll container is clipped at the very edge the underline has to touch.
+   */
+  .rdk-tabs__indicator {
+    position: absolute;
+    inset-block-end: -1px;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tabs-indicator);
+    transform-origin: left center;
+    transition:
+      transform var(--rdk-duration-slow) var(--rdk-easing-standard),
+      opacity var(--rdk-duration-fast) linear;
+    pointer-events: none;
+  }
+
+  .rdk-tabs__indicator[data-orientation='vertical'] {
+    inset-block: 0 auto;
+    inset-inline: auto -1px;
+    inline-size: 2px;
+    block-size: 100%;
+    transform-origin: center top;
+  }
+
+  /* No motion for people who asked for none: the indicator still moves, it just arrives. */
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-tabs__indicator {
+      transition: none;
+    }
   }
 
   .rdk-tabs__bar > .rdk-tabs__list {
@@ -74,16 +114,6 @@
     color: var(--rdk-color-fg-default);
   }
 
-  .rdk-tabs__tab[data-selected]::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: -1px;
-    block-size: 2px;
-    border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-tabs-indicator);
-  }
-
   .rdk-tabs__tab[data-focus-visible] {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: -2px;
@@ -121,13 +151,6 @@
     text-align: start;
   }
 
-  .rdk-tabs[data-orientation='vertical'] .rdk-tabs__tab[data-selected]::after {
-    inset-inline: auto -1px;
-    inset-block: 0;
-    inline-size: 2px;
-    block-size: auto;
-  }
-
   .rdk-tabs__panel {
     outline: none;
   }
@@ -135,5 +158,57 @@
   .rdk-tabs__panel[data-focus-visible] {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 2px;
+  }
+
+  /* Sizes: the tab is a control, so it follows the same ladder as buttons and fields. */
+  .rdk-tabs[data-size='sm'] .rdk-tabs__tab {
+    padding-block: var(--rdk-space-100);
+    font-size: var(--rdk-font-size-label-md);
+  }
+
+  .rdk-tabs[data-size='lg'] .rdk-tabs__tab {
+    padding-block: var(--rdk-space-300);
+    font-size: var(--rdk-font-size-label-lg);
+  }
+
+  /*
+   * Variants. `line` is the default and the only one that slides; the other two move the emphasis
+   * into the tab itself, so the indicator steps aside instead of doubling the signal.
+   */
+  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__list {
+    padding: var(--rdk-space-50);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab {
+    border-radius: var(--rdk-radius-pill);
+    padding-inline: var(--rdk-space-300);
+  }
+
+  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab[data-selected] {
+    background: var(--rdk-color-bg-raised);
+    box-shadow: var(--rdk-elevation-raised);
+  }
+
+  .rdk-tabs[data-variant='soft'] .rdk-tabs__tab {
+    border-radius: var(--rdk-radius-sm);
+    padding-inline: var(--rdk-space-250);
+  }
+
+  .rdk-tabs[data-variant='soft'] .rdk-tabs__tab[data-selected] {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-tabs[data-variant='soft'] .rdk-tabs__list,
+  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__list {
+    border-block-end: 0;
+  }
+
+  .rdk-tabs[data-variant='soft'] .rdk-tabs__indicator,
+  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__indicator {
+    opacity: 0;
   }
 }

@@ -16,10 +16,24 @@ import { cx } from '../../lib/cx.ts';
 import { Menu } from '../menu/menu.tsx';
 import './tabs.css';
 
-const Root = forwardRef<HTMLDivElement, TabsProps>(function TabsRoot({ className, ...props }, ref) {
+export type TabsVariant = 'line' | 'enclosed' | 'soft';
+export type TabsSize = 'sm' | 'md' | 'lg';
+
+export interface TabsRootProps extends TabsProps {
+  /** `line` draws the sliding underline; `enclosed` and `soft` fill the selected tab instead. */
+  variant?: TabsVariant;
+  size?: TabsSize;
+}
+
+const Root = forwardRef<HTMLDivElement, TabsRootProps>(function TabsRoot(
+  { className, variant = 'line', size = 'md', ...props },
+  ref,
+) {
   return (
     <RACTabs
       ref={ref}
+      data-variant={variant}
+      data-size={size}
       className={(renderProps) => cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     />
@@ -42,7 +56,38 @@ interface ListProps extends TabListProps<object> {
 const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className, moreLabel, children, ...props }, ref) {
   const state = useContext(TabListStateContext);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const bar = barRef.current;
+    const indicator = indicatorRef.current;
+    if (!list || !bar || !indicator) return;
+
+    const measure = () => {
+      const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      if (!tab) return;
+      const barRect = bar.getBoundingClientRect();
+      const tabRect = tab.getBoundingClientRect();
+      const vertical = getComputedStyle(list).flexDirection === 'column';
+      indicator.dataset.orientation = vertical ? 'vertical' : 'horizontal';
+
+      if (vertical) {
+        const offset = tabRect.top - barRect.top + list.scrollTop;
+        indicator.style.transform = `translateY(${offset}px) scaleY(${tabRect.height / barRect.height})`;
+      } else {
+        indicator.style.transform = `translateX(${tabRect.left - barRect.left + list.scrollLeft}px) scaleX(${tabRect.width / barRect.width})`;
+      }
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    if (indicator.parentElement) observer.observe(indicator.parentElement);
+    return () => observer.disconnect();
+  }, [state?.selectedKey]);
 
   useEffect(() => {
     if (!moreLabel) return;
@@ -78,10 +123,32 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
     </RACTabList>
   );
 
-  if (!moreLabel) return list;
+  const indicator = (
+    <span
+      ref={indicatorRef}
+      className='rdk-tabs__indicator'
+      aria-hidden='true'
+    />
+  );
+
+  if (!moreLabel) {
+    return (
+      <div
+        ref={barRef}
+        className='rdk-tabs__bar'
+        data-compact='true'
+      >
+        {list}
+        {indicator}
+      </div>
+    );
+  }
 
   return (
-    <div className='rdk-tabs__bar'>
+    <div
+      ref={barRef}
+      className='rdk-tabs__bar'
+    >
       {list}
       {overflowing ? (
         <Menu.Trigger>
@@ -106,6 +173,7 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
           </Menu.Popover>
         </Menu.Trigger>
       ) : null}
+      {indicator}
     </div>
   );
 });
