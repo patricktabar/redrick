@@ -217,7 +217,10 @@
     display: grid;
     justify-items: center;
     gap: var(--rdk-space-100);
-    padding: var(--rdk-space-400) var(--rdk-space-300);
+    /* A menu is a small panel: an empty state that fills it looks like a page, not a menu. */
+    max-inline-size: calc(240px * var(--rdk-scale-space));
+    margin-inline: auto;
+    padding: var(--rdk-space-300) var(--rdk-space-250);
     text-align: center;
     color: var(--rdk-color-fg-muted);
   }

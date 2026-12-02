@@ -218,7 +218,9 @@ Three parts, one idea: a menu that is waiting is still a menu, and it says what 
 
 `Menu.Item` accepts `href`, `target` and `rel` and renders an anchor, so ⌘-click, middle-click and "open in
 new tab" behave the way the browser says they should — a menu is not allowed to re-invent link semantics.
-Keep the row's shape: the underline waits for hover.
+Keep the row's shape: the underline waits for hover, and no arrow is added by default — most of these links
+stay inside the product, and an arrow on an internal route is a lie. Where a row really leaves the app, pass
+`icon` or `shortcut` with your own glyph: the row offers the slot, the product decides the claim.
 
 ## Not yet
 
