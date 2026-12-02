@@ -54,7 +54,7 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
   maxItems?: number;
   /** Accessible name for the counter. */
   overflowLabel?: string;
-}>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, ref) {
+}>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, _ref) {
   const nodes = typeof children === 'function' ? [] : children;
   const items = Children.toArray(nodes).filter(isValidElement) as Array<ReactElement<{ textValue?: string; children?: ReactNode }>>;
   const folded = typeof maxItems === 'number' && items.length > maxItems;
@@ -62,15 +62,18 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
   const hidden = folded ? items.slice(maxItems) : [];
   const size = useContext(TagSizeContext);
 
+  // The counter sits *beside* the list, not inside it: React Aria's collection only keeps the tags it
+  // collected, and a button among them is silently dropped.
   return (
-    <RACTagList
-      ref={ref}
-      className={(renderProps) =>
-        cx('rdk-tag-group__list', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    >
-      {visible}
+    <div className='rdk-tag-group__row'>
+      <RACTagList
+        className={(renderProps) =>
+          cx('rdk-tag-group__list', typeof className === 'function' ? className(renderProps) : className)
+        }
+        {...props}
+      >
+        {visible}
+      </RACTagList>
       {folded ? (
         <Popover.Trigger>
           {/* Not a tag: it is not part of the selection, it is a way to see the rest of it. */}
@@ -93,7 +96,7 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
           </Popover.Root>
         </Popover.Trigger>
       ) : null}
-    </RACTagList>
+    </div>
   );
 });
 

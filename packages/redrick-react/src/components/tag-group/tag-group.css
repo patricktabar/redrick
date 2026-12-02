@@ -169,4 +169,12 @@
     font-size: var(--rdk-font-size-body-sm);
     color: var(--rdk-color-fg-muted);
   }
+
+  /* The list and its counter share one wrapping row. */
+  .rdk-tag-group__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-100);
+  }
 }
