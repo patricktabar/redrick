@@ -93,3 +93,39 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
     </Tag>
   );
 });
+
+
+export interface BlockquoteProps extends HTMLAttributes<HTMLQuoteElement> {
+  /** `rule` is the house default: a quiet rule, not a decorative quotation mark. */
+  variant?: 'rule' | 'quiet' | 'mark';
+  size?: 'sm' | 'md' | 'lg';
+  /** Who said it. Rendered in a footer, small and muted, because attribution is not the quote. */
+  citation?: ReactNode;
+}
+
+/**
+ * Quoted text. It is type, so it lives here rather than in a family of its own: the variants are a rule,
+ * a quieter voice, and a mark — three ways of saying "this is not the author talking".
+ */
+export const Blockquote = forwardRef<HTMLQuoteElement, BlockquoteProps>(function Blockquote(
+  { className, variant = 'rule', size = 'md', citation, children, ...props },
+  ref,
+) {
+  return (
+    <blockquote
+      ref={ref}
+      data-variant={variant}
+      data-size={size}
+      className={cx('rdk-blockquote', className)}
+      {...props}
+    >
+      <div className='rdk-blockquote__body'>{children}</div>
+      {citation ? (
+        <footer className='rdk-blockquote__citation'>
+          <span aria-hidden='true'>— </span>
+          {citation}
+        </footer>
+      ) : null}
+    </blockquote>
+  );
+});

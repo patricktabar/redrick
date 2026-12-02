@@ -188,4 +188,63 @@
   .rdk-text {
     margin: 0;
   }
+
+  /*
+   * A quote is type wearing a rule, not a card. The variants differ in voice, not in decoration:
+   * `rule` marks the change of speaker, `quiet` lowers it, `mark` names it with a glyph.
+   */
+  .rdk-blockquote {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  .rdk-blockquote[data-size='sm'] {
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-blockquote[data-size='md'] {
+    font-size: var(--rdk-font-size-body-md);
+    line-height: var(--rdk-line-height-body-md);
+  }
+
+  .rdk-blockquote[data-size='lg'] {
+    font-size: var(--rdk-font-size-body-lg);
+    line-height: var(--rdk-line-height-body-lg);
+  }
+
+  .rdk-blockquote[data-variant='rule'] {
+    padding-inline-start: var(--rdk-space-300);
+    border-inline-start: 2px solid var(--rdk-color-border-strong);
+  }
+
+  .rdk-blockquote[data-variant='quiet'] {
+    color: var(--rdk-color-fg-muted);
+    font-style: italic;
+  }
+
+  .rdk-blockquote[data-variant='mark'] {
+    position: relative;
+    padding-inline-start: var(--rdk-space-600);
+  }
+
+  .rdk-blockquote[data-variant='mark']::before {
+    content: '“';
+    position: absolute;
+    inset-block-start: calc(var(--rdk-space-300) * -1);
+    inset-inline-start: 0;
+    color: var(--rdk-color-accent-subtle);
+    font-family: var(--rdk-font-family-display-lg, var(--rdk-font-family-body-lg));
+    font-size: calc(56px * var(--rdk-scale-space));
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .rdk-blockquote__citation {
+    margin-block-start: var(--rdk-space-150);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
 }

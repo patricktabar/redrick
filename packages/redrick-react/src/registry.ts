@@ -103,8 +103,8 @@ const rows: Row[] = [
     'typography',
     'Typography',
     'A',
-    ['Heading', 'Text', 'Header', 'Label'],
-    ['Heading', 'Text', 'Header'],
+    ['Heading', 'Text', 'Header', 'Label', 'Blockquote'],
+    ['Heading', 'Text', 'Header', 'Blockquote'],
     { size: true, variant: false, tone: true },
   ],
   [
