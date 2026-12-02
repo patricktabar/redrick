@@ -82,11 +82,17 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
       }
     };
 
+    // Twice: once now, once after layout settles — fonts and the trigger's own width land later than
+    // the selection does, and a 2px overshoot on the underline is visible.
     measure();
+    const frame = requestAnimationFrame(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(list);
     if (indicator.parentElement) observer.observe(indicator.parentElement);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, [state?.selectedKey]);
 
   useEffect(() => {
