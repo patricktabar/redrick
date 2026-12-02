@@ -113,6 +113,29 @@ focus, Enter or Space selects. The prop reaches React Aria untouched.
 </Tabs.Root>
 ```
 
+## The indicator
+
+One element, measured from the selected tab, moved with `translate` + `scale` (260ms, `--rdk-easing-standard`,
+none under reduced motion). It lives in the bar around the list, not inside the list: the list scrolls, and
+anything inside a scroll container is clipped exactly at the edge the underline has to touch — which is why
+the underline used to look thinner than its vertical twin.
+
+`Tabs.Indicator` is not a part you place: the list renders it, because the geometry belongs to the list.
+
+## Variants
+
+| Variant | Selected tab | Use |
+| --- | --- | --- |
+| `line` (default) | underline slides | app sections, the common case |
+| `enclosed` | raised pill inside a track | filters and mode switches that read as one control |
+| `soft` | quiet fill, no underline | dense toolbars where a track is too loud |
+
+`enclosed` and `soft` hide the indicator on purpose: two signals for one state is one too many.
+
+## Sizes
+
+`size='sm' | 'md' | 'lg'` follows the same control ladder as buttons and fields.
+
 ## Vertical
 
 `orientation='vertical'` on `Tabs.Root` turns the indicator to the side and lays the panels beside the

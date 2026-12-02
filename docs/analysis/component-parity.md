@@ -168,6 +168,8 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Vertical orientation | R, M, C | **have** | `orientation='vertical'`, indicator moves to the side | — |
 | Overflow ("More" menu) | C, M (`scrollable`) | **have** | `moreLabel` adds a jump menu when the row overflows | — |
 | Badge / count | products | **partial** | composition only | document |
+| Variants (line / enclosed / soft) and sizes | C (`variant`, `size`), M | **have** | `variant`, `size` on `Tabs.Root` | — |
+| Animated indicator | C (`Tabs.Indicator`) | **have** | measured single indicator, translate + scale | — |
 
 ### Disclosure
 
