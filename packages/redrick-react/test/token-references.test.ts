@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -8,9 +9,9 @@ import { describe, expect, it } from 'vitest';
  * is dropped and the element keeps a browser default. A wrong token is not a type error; this is the test
  * that makes it one.
  */
-const root = new URL('../', import.meta.url).pathname;
-const tokensFile = join(root, '../redrick-tokens/dist/tokens.css');
-const densityFile = join(root, '../redrick-tokens/dist/density.css');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const tokensFile = resolve(root, '../redrick-tokens/dist/tokens.css');
+const densityFile = resolve(root, '../redrick-tokens/dist/density.css');
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
