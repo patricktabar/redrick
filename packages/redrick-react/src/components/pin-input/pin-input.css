@@ -62,7 +62,7 @@
     place-items: center;
     inline-size: var(--rdk-pin-slot-size);
     block-size: var(--rdk-pin-slot-size);
-    border: 1px solid var(--rdk-color-border);
+    border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-md);
     background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-default);
@@ -79,7 +79,7 @@
   }
 
   .rdk-pin__slot[data-active] {
-    border-color: var(--rdk-color-accent);
+    border-color: var(--rdk-color-focus-ring);
     box-shadow: 0 0 0 3px var(--rdk-tone-accent-subtle);
   }
 
@@ -88,7 +88,7 @@
   }
 
   .rdk-pin[data-invalid] .rdk-pin__slot {
-    border-color: var(--rdk-color-danger);
+    border-color: var(--rdk-tone-danger-border);
   }
 
   .rdk-pin[data-invalid] .rdk-pin__slot[data-active] {
@@ -108,7 +108,7 @@
 
   .rdk-pin__error {
     margin: 0;
-    color: var(--rdk-color-danger);
+    color: var(--rdk-color-fg-danger);
     font-size: var(--rdk-font-size-body-sm);
   }
 
