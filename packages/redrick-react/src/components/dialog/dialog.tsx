@@ -12,7 +12,7 @@ import {
   type ModalOverlayProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef, type HTMLAttributes } from 'react';
+import { Children, forwardRef, isValidElement, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
 import './dialog.css';
@@ -55,6 +55,13 @@ const Panel = forwardRef<
   { className, dividers = false, glass = false, hideCloseButton = false, size = 'md', children, ...props },
   ref,
 ) {
+  // A dialog that brings its own Cancel button does not get a second close affordance in the corner:
+  // two X's and a Cancel for one action is three ways to say the same thing.
+  const hasOwnClose =
+    typeof children !== 'function' &&
+    Children.toArray(children).some((child) => isValidElement(child) && child.type === Close);
+  const showClose = !hideCloseButton && !hasOwnClose;
+
   return (
     <RACDialog
       ref={ref}
@@ -62,14 +69,14 @@ const Panel = forwardRef<
       data-dividers={dividers ? 'true' : undefined}
       data-glass={glass ? 'true' : undefined}
       data-rdk-sheen={glass ? undefined : 'true'}
-      data-close={hideCloseButton ? 'false' : 'true'}
+      data-close={showClose ? 'true' : 'false'}
       className={cx('rdk-dialog__panel', className)}
       {...props}
     >
       {(renderProps) => (
         <>
           {typeof children === 'function' ? children(renderProps) : children}
-          {hideCloseButton ? null : (
+          {showClose ? (
             // Last in the DOM so the first tab stop stays on the dialog's content, first in the eye.
             <CloseButton
               slot='close'
