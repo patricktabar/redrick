@@ -50,8 +50,9 @@ const theme: PrismTheme = {
     { types: ['selector', 'attr-name', 'string', 'char', 'builtin', 'inserted'], style: { color: 'var(--rdk-syntax-string)' } },
     { types: ['operator', 'entity', 'url'], style: { color: 'var(--rdk-syntax-punctuation)' } },
     { types: ['atrule', 'attr-value', 'keyword'], style: { color: 'var(--rdk-syntax-keyword)' } },
-    { types: ['function', 'class-name'], style: { color: 'var(--rdk-syntax-function)' } },
-    { types: ['regex', 'important', 'variable'], style: { color: 'var(--rdk-syntax-number)' } },
+    { types: ['function', 'class-name', 'command'], style: { color: 'var(--rdk-syntax-function)' } },
+    { types: ['option', 'variable'], style: { color: 'var(--rdk-syntax-keyword)' } },
+    { types: ['regex', 'important'], style: { color: 'var(--rdk-syntax-number)' } },
   ],
 };
 
