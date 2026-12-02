@@ -226,6 +226,11 @@
       "import": "./dist/components/tag-group/index.js"
     },
     "./tag-group/styles.css": "./dist/components/tag-group/tag-group.css",
+    "./tags-input": {
+      "types": "./dist/components/tags-input/index.d.ts",
+      "import": "./dist/components/tags-input/index.js"
+    },
+    "./tags-input/styles.css": "./dist/components/tags-input/tags-input.css",
     "./text-area": {
       "types": "./dist/components/text-area/index.d.ts",
       "import": "./dist/components/text-area/index.js"
