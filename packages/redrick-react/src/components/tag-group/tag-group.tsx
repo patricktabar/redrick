@@ -14,6 +14,7 @@ import { cx } from '../../lib/cx.ts';
 import './tag-group.css';
 import type { ControlSize } from '../../lib/types.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
+import { Button } from '../button/button.tsx';
 import { Popover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 
@@ -76,15 +77,15 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
       </RACTagList>
       {folded ? (
         <Popover.Trigger>
-          {/* Not a tag: it is not part of the selection, it is a way to see the rest of it. */}
-          <button
-            type='button'
+          {/* Not a tag: it is not part of the selection, it is a way to see the rest of it. It has to be a
+              pressable React Aria button — a plain DOM button never receives the trigger's onPress. */}
+          <Button
             aria-label={overflowLabel}
             data-size={size ?? 'md'}
             className='rdk-tag-group__more'
           >
             +{hidden.length}
-          </button>
+          </Button>
           <Popover.Root placement='bottom start'>
             <Popover.Panel>
               <ul className='rdk-tag-group__hidden'>
