@@ -82,7 +82,7 @@ const Panel = forwardRef<
               slot='close'
               className='rdk-dialog__close'
             />
-          )}
+          ) : null}
         </>
       )}
     </RACDialog>
