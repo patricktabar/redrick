@@ -103,7 +103,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Prefix / suffix addons inside the border | M (`InputProps`), N (`addonBefore/After`), C | **have** | `TextField.Addon` | — |
 | Clear button when filled | N (`allowClear`), C | **have** | `TextField.Clear`, shared `CloseButton` | — |
 | Leading / trailing icons | M, N | **have** | addons accept icons | — |
-| Character count | N (`showCount`), C | **none** | no counter part | adopt |
+| Character count | N (`showCount`), C | **have** | `TextField.Count` reads field state, warns at 90%, flags over-limit | — |
 | Password reveal | C, N | **none** | no password field | adopt |
 | Loading / validating state | N (`status`), M | **none** | no `isPending` on fields | adopt |
 | Date **and** time in one field | N (`showTime`) | **partial** | `time-field` is a separate family | deliberate |

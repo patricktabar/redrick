@@ -59,7 +59,7 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 
 ## Known gaps
 
-- Parity gaps ranked in `docs/analysis/component-parity.md`: field character count, vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
+- Parity gaps ranked in `docs/analysis/component-parity.md`: vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
   and checkboxes, menu loading/links/empty, toast promise and pause-on-hover, field loading and
   password reveal, tag avatar and overflow, skeleton circle, dialog sizes, accordion group, and the
   data-table phases 2–3.
