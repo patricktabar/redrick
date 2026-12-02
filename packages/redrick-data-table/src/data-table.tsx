@@ -43,6 +43,11 @@ export interface DataTableProps<T> {
   emptyState?: ReactNode;
   /** Pins the first column while the rest scrolls horizontally, as Notion does. */
   stickyFirstColumn?: boolean;
+  /**
+   * Drag the edge of a header to resize it. React Aria owns the width while the drag runs — a resize
+   * driven by two models is a resize that jumps back on the next render.
+   */
+  resizable?: boolean;
   className?: string;
 }
 
@@ -69,6 +74,7 @@ export function DataTable<T>({
   hiddenColumns,
   emptyState,
   stickyFirstColumn = true,
+  resizable = false,
   className,
 }: DataTableProps<T>) {
   const [internalSorting, setInternalSorting] = useState<SortingState>([]);
@@ -138,12 +144,15 @@ export function DataTable<T>({
               id={String(header.column.id)}
               isRowHeader={header.column.id === rowHeaderColumn}
               allowsSorting={header.column.getCanSort()}
+              defaultWidth={resizable ? header.column.columnDef.size ?? 150 : undefined}
+              minWidth={resizable ? (header.column.columnDef.minSize ?? 80) : undefined}
               style={{
-                inlineSize: header.getSize() === 150 ? undefined : header.getSize(),
+                inlineSize: resizable || header.getSize() === 150 ? undefined : header.getSize(),
                 textAlign: (header.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
               }}
             >
               {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+              {resizable ? <Table.Resizer /> : null}
             </Table.Column>
           ))}
         </Table.Header>
