@@ -5,7 +5,7 @@ import {
   UNSTABLE_ToastQueue as RACToastQueue,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
@@ -57,10 +57,63 @@ export interface ToastProps {
    */
   variant?: 'solid' | 'glass';
   /**
+   * Show how long the toast has left. The shape follows `progressPlacement`: a ring next to the
+   * dismiss, a ring around it, or a hairline along the top or bottom edge.
+   */
+  showProgress?: boolean;
+  progressPlacement?: 'close' | 'around' | 'top' | 'bottom';
+  /**
    * Hide the dismiss control. Present by default: a toast with an action still offers both exits —
    * hiding it is a decision, so it reads as a hide flag rather than a boolean to switch on.
    */
   hideCloseButton?: boolean;
+}
+
+/** The remaining life of a toast, drawn in the toast's own ink. */
+function ToastProgress({ placement, timeout }: { placement: NonNullable<ToastProps['progressPlacement']>; timeout: number }) {
+  if (placement === 'top' || placement === 'bottom') {
+    return (
+      <span
+        className='rdk-toast__progress-line'
+        data-placement={placement}
+        style={{ '--rdk-toast-timer': `${timeout}ms` } as CSSProperties}
+        aria-hidden='true'
+      />
+    );
+  }
+  return (
+    <span
+      className='rdk-toast__progress-ring'
+      data-placement={placement}
+      style={{ '--rdk-toast-timer': `${timeout}ms` } as CSSProperties}
+      aria-hidden='true'
+    >
+      <svg
+        viewBox='0 0 20 20'
+        width='20'
+        height='20'
+      >
+        <circle
+          cx='10'
+          cy='10'
+          r='8'
+          fill='none'
+          strokeWidth='2'
+          pathLength={100}
+          className='rdk-toast__progress-track'
+        />
+        <circle
+          cx='10'
+          cy='10'
+          r='8'
+          fill='none'
+          strokeWidth='2'
+          pathLength={100}
+          className='rdk-toast__progress-fill'
+        />
+      </svg>
+    </span>
+  );
 }
 
 /**
@@ -75,10 +128,14 @@ export function Toast({
   maxVisible = 3,
   variant = 'solid',
   hideCloseButton = false,
+  showProgress = false,
+  progressPlacement = 'close',
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
   const [expanded, setExpanded] = useState(false);
+  // The CSS countdown has to stop with the timers: same event, two clocks.
+  const [paused, setPaused] = useState(false);
   // The queue is an event emitter, not React state: subscribe so the counter follows it.
   const [visible, setVisible] = useState(() => [...queue.visibleToasts]);
   useEffect(() => queue.subscribe(() => setVisible([...queue.visibleToasts])), [queue]);
@@ -104,24 +161,29 @@ export function Toast({
     <div
       className={cx('rdk-toast__stack', className)}
       data-expanded={isOpen ? 'true' : undefined}
+      data-paused={paused ? 'true' : undefined}
       onPointerEnter={() => {
         setExpanded(true);
+        setPaused(true);
         // Reading a toast is not a reason for it to disappear: the timers stop while the pointer or
         // the focus is inside the stack, and resume where they were.
         queue.pauseAll();
       }}
       onPointerLeave={() => {
         setExpanded(false);
+        setPaused(false);
         queue.resumeAll();
       }}
       onFocus={(event) => {
         if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
         setExpanded(true);
+        setPaused(true);
         queue.pauseAll();
       }}
       onBlur={(event) => {
         if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
         setExpanded(false);
+        setPaused(false);
         queue.resumeAll();
       }}
     >
@@ -175,6 +237,12 @@ export function Toast({
                 >
                   {toast.content.action.label}
                 </button>
+              ) : null}
+              {showProgress && toast.timeout ? (
+                <ToastProgress
+                  placement={progressPlacement}
+                  timeout={toast.timeout}
+                />
               ) : null}
               {hideCloseButton ? null : (
                 <CloseButton

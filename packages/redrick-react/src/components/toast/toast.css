@@ -46,6 +46,7 @@
   }
 
   .rdk-toast {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -154,6 +155,89 @@
   .rdk-toast__description {
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  /*
+   * Remaining life. Two shapes, one rule: the indicator is the toast's own ink at a quiet strength,
+   * so a countdown never becomes the loudest thing in the notification.
+   */
+  .rdk-toast__progress-ring {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    color: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
+  }
+
+  .rdk-toast__progress-ring svg {
+    rotate: -90deg;
+  }
+
+  .rdk-toast__progress-track {
+    stroke: color-mix(in oklab, currentColor 22%, transparent);
+  }
+
+  .rdk-toast__progress-fill {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    animation: rdk-toast-countdown linear forwards;
+    animation-duration: var(--rdk-toast-timer, 5000ms);
+  }
+
+  @keyframes rdk-toast-countdown {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 100;
+    }
+  }
+
+  /* A ring that sits over the dismiss: same centre, drawn outside its 28px target. */
+  .rdk-toast__progress-ring[data-placement='around'] {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(var(--rdk-space-300) - 4px);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .rdk-toast__progress-line {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 2px;
+    background: var(--rdk-toast-ink, var(--rdk-color-fg-muted));
+    opacity: 0.6;
+    transform-origin: left center;
+    animation: rdk-toast-line linear forwards;
+    animation-duration: var(--rdk-toast-timer, 5000ms);
+  }
+
+  .rdk-toast__progress-line[data-placement='top'] {
+    inset-block-start: 0;
+    border-start-start-radius: var(--rdk-radius-surface);
+    border-start-end-radius: var(--rdk-radius-surface);
+  }
+
+  .rdk-toast__progress-line[data-placement='bottom'] {
+    inset-block-end: 0;
+    border-end-start-radius: var(--rdk-radius-surface);
+    border-end-end-radius: var(--rdk-radius-surface);
+  }
+
+  @keyframes rdk-toast-line {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  /* One clock: reading pauses the countdown with the timer. */
+  .rdk-toast__stack[data-paused='true'] .rdk-toast__progress-fill,
+  .rdk-toast__stack[data-paused='true'] .rdk-toast__progress-line {
+    animation-play-state: paused;
   }
 
   /* The action is a link-strength control: same row, same baseline, never louder than the title. */
