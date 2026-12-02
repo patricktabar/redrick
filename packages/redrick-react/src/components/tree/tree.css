@@ -67,7 +67,8 @@
     transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
-  .rdk-tree__item[data-expanded] > .rdk-tree__content .rdk-tree__chevron::before {
+  /* React Aria wraps the content, so the row is an ancestor, not the direct parent. */
+  .rdk-tree__item[data-expanded] .rdk-tree__content .rdk-tree__chevron::before {
     rotate: 45deg;
   }
 

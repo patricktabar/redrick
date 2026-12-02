@@ -203,25 +203,38 @@ const ItemContent = forwardRef<
 >(function TreeItemContent({ className, children, itemKey }, ref) {
   const selection = useContext(TreeSelectionContext);
   const state = selection && itemKey !== undefined ? selection.state(itemKey) : null;
+  const list = Children.toArray(children);
+  const box =
+    selection?.showCheckboxes && state ? (
+      /* Decorative: the row is the control, so the checkbox must not be a second one inside it. */
+      <span
+        key='rdk-tree-checkbox'
+        aria-hidden='true'
+        data-size='md'
+        data-selected={state.isSelected || undefined}
+        data-indeterminate={state.isMixed || undefined}
+        className='rdk-checkbox rdk-tree__checkbox'
+      >
+        <span className='rdk-checkbox__box' />
+      </span>
+    ) : null;
+  // The disclosure comes first, then the box, then the label — the order the eye reads a file tree in.
+  const chevronAt = Children.toArray(children).findIndex(
+    (child) => isValidElement(child) && child.type === ExpandButton,
+  );
+  const content = box
+    ? chevronAt >= 0
+      ? [...list.slice(0, chevronAt + 1), box, ...list.slice(chevronAt + 1)]
+      : [box, ...list]
+    : list;
+
   return (
     <RACTreeItemContent>
       <div
         ref={ref}
         className={cx('rdk-tree__content', className)}
       >
-        {selection?.showCheckboxes && state ? (
-          /* Decorative: the row is the control, so the checkbox must not be a second one inside it. */
-          <span
-            aria-hidden='true'
-            data-size='md'
-            data-selected={state.isSelected || undefined}
-            data-indeterminate={state.isMixed || undefined}
-            className='rdk-checkbox rdk-tree__checkbox'
-          >
-            <span className='rdk-checkbox__box' />
-          </span>
-        ) : null}
-        {children}
+        {content}
       </div>
     </RACTreeItemContent>
   );
