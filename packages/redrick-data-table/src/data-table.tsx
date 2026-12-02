@@ -10,12 +10,12 @@ import {
   type SortingState,
   type VisibilityState,
 } from '@tanstack/react-table';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Table } from '@patricktabar/redrick-react/table';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Button } from '@patricktabar/redrick-react/button';
 import { IconChevronRight } from '@patricktabar/redrick-react';
-import type { Key, SortDescriptor } from 'react-aria-components';
+import { TableLayout, Virtualizer, type Key, type SortDescriptor } from 'react-aria-components';
 import './data-table.css';
 
 export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
@@ -65,6 +65,13 @@ export interface DataTableProps<T> {
   groupBy?: string[];
   /** Open every group on first render. Closed by default: a grouped table that arrives expanded is a list. */
   defaultGroupsExpanded?: boolean;
+  /**
+   * Only render the rows in view. React Aria's table layout measures and recycles them, so ten thousand
+   * rows cost the same as twenty. The table needs a height to scroll in — `maxHeight` sets it.
+   */
+  virtualized?: boolean;
+  /** Scroll height when `virtualized`. Default 24rem. */
+  maxHeight?: string;
   className?: string;
 }
 
@@ -95,6 +102,8 @@ export function DataTable<T>({
   subRow,
   groupBy,
   defaultGroupsExpanded = false,
+  virtualized = false,
+  maxHeight,
   className,
 }: DataTableProps<T>) {
   const [groupsExpanded, setGroupsExpanded] = useState<ExpandedState>(defaultGroupsExpanded ? true : {});
@@ -317,8 +326,21 @@ export function DataTable<T>({
       className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
       data-sticky-first={stickyFirstColumn ? 'true' : undefined}
       data-resizable={resizable ? 'true' : undefined}
+      data-virtualized={virtualized ? 'true' : undefined}
+      style={virtualized && maxHeight ? ({ '--rdk-data-table-max-height': maxHeight } as CSSProperties) : undefined}
     >
-      {resizable ? <Table.ResizableContainer>{grid}</Table.ResizableContainer> : grid}
+      {virtualized ? (
+        <Virtualizer
+          layout={TableLayout}
+          layoutOptions={{ rowHeight: 40 }}
+        >
+          {grid}
+        </Virtualizer>
+      ) : resizable ? (
+        <Table.ResizableContainer>{grid}</Table.ResizableContainer>
+      ) : (
+        grid
+      )}
     </div>
   );
 }

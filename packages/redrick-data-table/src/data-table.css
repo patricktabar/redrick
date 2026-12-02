@@ -225,4 +225,11 @@
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;
   }
+
+  /* A virtualized table scrolls itself: the height is part of the contract, not a suggestion. */
+  .rdk-data-table[data-virtualized='true'] {
+    max-block-size: var(--rdk-data-table-max-height, 24rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
 }
