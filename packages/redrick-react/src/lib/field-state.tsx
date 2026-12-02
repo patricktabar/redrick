@@ -8,6 +8,9 @@ import { createContext, useContext, type ReactNode } from 'react';
 export interface FieldStateValue {
   filled: boolean;
   clear: () => void;
+  /** Characters typed, and the limit when the field declares one: what a counter reads. */
+  length: number;
+  maxLength?: number;
 }
 
 const FieldStateContext = createContext<FieldStateValue | null>(null);
@@ -17,5 +20,5 @@ export function FieldStateProvider({ value, children }: { value: FieldStateValue
 }
 
 export function useFieldState(): FieldStateValue {
-  return useContext(FieldStateContext) ?? { filled: false, clear: () => {} };
+  return useContext(FieldStateContext) ?? { filled: false, clear: () => {}, length: 0 };
 }

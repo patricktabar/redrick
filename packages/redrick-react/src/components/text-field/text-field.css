@@ -144,4 +144,19 @@
   .rdk-field[data-size='lg'] {
     --rdk-field-height: var(--rdk-space-control-height-lg);
   }
+
+  /* The counter belongs to the second line of the field, aligned with its end. */
+  .rdk-field__count {
+    display: block;
+    margin-block-start: var(--rdk-space-50);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .rdk-field__count[data-near-limit='true'] {
+    color: var(--rdk-tone-warning-text);
+  }
 }

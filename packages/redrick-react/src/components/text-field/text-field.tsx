@@ -18,23 +18,28 @@ import { IconX } from '../../lib/icons.tsx';
 import './text-field.css';
 
 const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextFieldRoot(
-  { className, size = 'md', onChange, value, defaultValue, children, ...props },
+  { className, size = 'md', onChange, value, defaultValue, maxLength, children, ...props },
   ref,
 ) {
-  // Mirror the value so `TextField.Clear` can appear without reaching into React Aria's state.
+  // Mirror the value so `TextField.Clear` and `TextField.Count` can read it without reaching into
+  // React Aria's state.
   const [mirrored, setMirrored] = useState(String(defaultValue ?? ''));
-  const filled = String(value ?? mirrored).length > 0;
+  const current = String(value ?? mirrored);
+  const filled = current.length > 0;
   const clear = () => {
     setMirrored('');
     onChange?.('');
   };
 
   return (
-    <FieldStateProvider value={{ filled, clear }}>
+    <FieldStateProvider
+      value={{ filled, clear, length: current.length, maxLength }}
+    >
       <RACTextField
         ref={ref}
         className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
         data-size={size}
+        maxLength={maxLength}
         value={value}
         defaultValue={defaultValue}
         onChange={(next) => {
@@ -145,5 +150,28 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldErro
   );
 });
 
-export const TextField = { Root, Label, Group, Addon, Control, Clear, Description, Error };
+/**
+ * Characters typed against the limit. Sits next to the description, never inside the input: a counter
+ * that moves the text you are typing is worse than no counter.
+ *
+ * `aria-live="polite"` so a screen reader hears the limit approaching, but not on every keystroke —
+ * React Aria's `Text` already announces errors and descriptions, this adds only the number.
+ */
+const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextFieldCount({ className, ...props }, ref) {
+  const { length, maxLength } = useFieldState();
+  const ratio = maxLength ? length / maxLength : 0;
+  return (
+    <span
+      ref={ref}
+      className={cx('rdk-field__count', className)}
+      data-near-limit={maxLength && ratio >= 0.9 ? 'true' : undefined}
+      aria-live='polite'
+      {...props}
+    >
+      {maxLength ? `${length} / ${maxLength}` : String(length)}
+    </span>
+  );
+});
+
+export const TextField = { Root, Label, Group, Addon, Control, Clear, Description, Error, Count };
 export type { TextFieldProps };
