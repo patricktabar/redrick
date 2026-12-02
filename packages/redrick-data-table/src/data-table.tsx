@@ -111,11 +111,7 @@ export function DataTable<T>({
   const headers = table.getHeaderGroups()[0]?.headers ?? [];
   const rows = table.getRowModel().rows;
 
-  return (
-    <div
-      className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
-      data-sticky-first={stickyFirstColumn ? 'true' : undefined}
-    >
+  const grid = (
       <Table.Root
         aria-label={label}
         selectionMode={selectionMode}
@@ -184,6 +180,15 @@ export function DataTable<T>({
           }}
         </Table.Body>
       </Table.Root>
+  );
+
+  return (
+    <div
+      className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
+      data-sticky-first={stickyFirstColumn ? 'true' : undefined}
+      data-resizable={resizable ? 'true' : undefined}
+    >
+      {resizable ? <Table.ResizableContainer>{grid}</Table.ResizableContainer> : grid}
     </div>
   );
 }
