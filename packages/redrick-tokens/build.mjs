@@ -73,12 +73,12 @@ const surfaceLadder = (scheme) =>
 
 /**
  * A tooltip stays dark in both schemes — it annotates the UI instead of belonging to it — but the tone moves:
- * light uses step 11 against a light page, dark uses step 5 so it lifts off the canvas instead of sinking
+ * light uses step 11 against a light page, dark uses step 6 so it lifts off the canvas instead of sinking
  * into it.
  */
 const tooltipTones = (scheme) =>
   scheme === 'dark'
-    ? { bg: '{color.neutral.5}', fg: '{color.neutral.12}' }
+    ? { bg: '{color.neutral.6}', fg: '{color.neutral.12}' }
     : { bg: '{color.neutral.11}', fg: '{color.neutral.1}' };
 
 for (const variant of manifest.variants) {
