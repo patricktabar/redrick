@@ -1,9 +1,36 @@
-import { Highlight, type Language, type PrismTheme } from 'prism-react-renderer';
+import { Highlight, Prism, type Language, type PrismTheme } from 'prism-react-renderer';
 import { forwardRef, useState, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { Button } from '../button/button.tsx';
 import { IconCheck, IconCopy } from '../../lib/icons.tsx';
 import './code-block.css';
+
+/*
+ * The bundled Prism has no shell or diff grammar, and those are two of the languages people paste most.
+ * Two small grammars are cheaper than a second highlighter: comments, strings, variables, flags, and
+ * the +/- of a patch.
+ */
+const languages = Prism.languages as Record<string, unknown>;
+if (!languages.bash) {
+  languages.bash = {
+    comment: { pattern: /(^|[^\\])#.*/, lookbehind: true },
+    string: [/"(?:\\[\s\S]|[^\\"])*"/, /'[^']*'/],
+    variable: /\$\w+|\$\{[^}]+\}/,
+    option: { pattern: /(^|\s)--?[\w-]+/, lookbehind: true },
+    command: { pattern: /(^|\n)\s*(?:pnpm|npm|npx|node|git|cd|echo|mkdir|rm|cp|mv|curl)\b/, lookbehind: true },
+  };
+}
+if (!languages.diff) {
+  languages.diff = {
+    inserted: { pattern: /^\+(?!\+).*$/m, alias: 'inserted' },
+    deleted: { pattern: /^-(?!-).*$/m, alias: 'deleted' },
+    coord: /^@@.*$/m,
+    comment: /^#.*$/m,
+  };
+}
+if (!languages.shell && languages.bash) {
+  languages.shell = languages.bash;
+}
 
 /**
  * Syntax colours are the system's colours: every token reads a `--rdk-*` variable defined here, so a
