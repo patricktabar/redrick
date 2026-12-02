@@ -234,7 +234,7 @@
     position: absolute;
     inset-block-start: calc(var(--rdk-space-300) * -1);
     inset-inline-start: 0;
-    color: var(--rdk-color-accent-subtle);
+    color: var(--rdk-tone-accent-subtle);
     font-family: var(--rdk-font-family-display-lg, var(--rdk-font-family-body-lg));
     font-size: calc(56px * var(--rdk-scale-space));
     line-height: 1;
@@ -252,7 +252,7 @@
   .rdk-mark {
     padding-block: 0.05em;
     border-radius: var(--rdk-radius-sm);
-    background: var(--rdk-color-accent-subtle);
+    background: var(--rdk-tone-accent-subtle);
     color: var(--rdk-color-fg-default);
   }
 
@@ -261,14 +261,14 @@
   }
 
   .rdk-mark[data-tone='success'] {
-    background: var(--rdk-color-success-subtle);
+    background: var(--rdk-tone-success-subtle);
   }
 
   .rdk-mark[data-tone='warning'] {
-    background: var(--rdk-color-warning-subtle);
+    background: var(--rdk-tone-warning-subtle);
   }
 
   .rdk-mark[data-tone='danger'] {
-    background: var(--rdk-color-danger-subtle);
+    background: var(--rdk-tone-danger-subtle);
   }
 }
