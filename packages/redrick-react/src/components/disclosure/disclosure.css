@@ -3,6 +3,16 @@
     /* A divider in a list is a rule, not an edge: quiet enough that the open row still reads as selected. */
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     font-family: var(--rdk-font-family-body-md);
+    /* One set of paddings for the row; the density switch only changes these three numbers. */
+    --rdk-disclosure-pad-x: var(--rdk-space-300);
+    --rdk-disclosure-pad-y: var(--rdk-space-250);
+    --rdk-disclosure-pad-bottom: var(--rdk-space-300);
+  }
+
+  .rdk-disclosure-group[data-density='condensed'] .rdk-disclosure {
+    --rdk-disclosure-pad-x: var(--rdk-space-200);
+    --rdk-disclosure-pad-y: var(--rdk-space-150);
+    --rdk-disclosure-pad-bottom: var(--rdk-space-200);
   }
 
   .rdk-disclosure__heading {
@@ -15,7 +25,7 @@
     justify-content: space-between;
     gap: var(--rdk-space-200);
     inline-size: 100%;
-    padding: var(--rdk-space-250) 0;
+    padding: var(--rdk-disclosure-pad-y) var(--rdk-disclosure-pad-x);
     border: 0;
     background: transparent;
     color: var(--rdk-color-fg-default);
@@ -31,7 +41,8 @@
     flex: none;
     inline-size: 8px;
     block-size: 8px;
-    border: solid currentColor;
+    /* Icons beside a label carry 85% of its ink — the same rule buttons and menu rows follow. */
+    border: solid var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
     border-width: 0 2px 2px 0;
     rotate: 45deg;
     translate: 0 -2px;
@@ -48,11 +59,18 @@
     transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /* Filled header: the row sits on a quiet grey, the way our tracks and table heads do. */
+  .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__trigger {
+    background: var(--rdk-color-bg-inset);
+  }
+
+  .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__trigger[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+  }
+
   .rdk-disclosure__trigger[data-hovered] {
     background: var(--rdk-color-bg-hover);
     color: var(--rdk-color-fg-default);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 
   .rdk-disclosure__trigger[data-focus-visible] {
@@ -61,7 +79,8 @@
   }
 
   .rdk-disclosure__panel {
-    padding-block-end: var(--rdk-space-300);
+    /* Same inline padding as the trigger, so the answer starts under the question, not at the edge. */
+    padding: 0 var(--rdk-disclosure-pad-x) var(--rdk-disclosure-pad-bottom);
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-md);
     line-height: var(--rdk-line-height-body-md);
