@@ -52,12 +52,24 @@
   }
 
   .rdk-code__line {
-    display: grid;
-    grid-template-columns: var(--rdk-code-number-col, 0) 1fr;
+    display: flex;
+    align-items: baseline;
+    white-space: pre;
+  }
+
+  /*
+   * The tokens stay inline inside one content span: as direct flex children they would become one item
+   * each, and a line of code would stack a token per row.
+   */
+  .rdk-code__content {
+    flex: 1 1 auto;
+    min-width: 0;
     white-space: pre;
   }
 
   .rdk-code__number {
+    flex: 0 0 auto;
+    width: 2.5ch;
     padding-inline-end: var(--rdk-space-300);
     color: var(--rdk-color-fg-subtle);
     text-align: end;
@@ -65,8 +77,4 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* With numbers, the first column exists; without them it collapses to nothing. */
-  .rdk-code:has(.rdk-code__number) {
-    --rdk-code-number-col: 2.5ch;
-  }
 }

@@ -131,12 +131,14 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
                         {index + 1}
                       </span>
                     ) : null}
-                    {line.map((token, key) => (
-                      <span
-                        {...getTokenProps({ token })}
-                        key={key}
-                      />
-                    ))}
+                    <span className='rdk-code__content'>
+                      {line.map((token, key) => (
+                        <span
+                          {...getTokenProps({ token })}
+                          key={key}
+                        />
+                      ))}
+                    </span>
                   </span>
                 );
               })}
