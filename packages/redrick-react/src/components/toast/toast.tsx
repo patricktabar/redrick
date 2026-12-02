@@ -9,6 +9,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
+import { Spinner } from '../spinner/spinner.tsx';
 import { CloseButton } from '../close-button/close-button.tsx';
 
 /** One action per toast: a notification is a sentence with a verb, not a toolbar. */
@@ -22,6 +23,8 @@ export interface ToastContent {
   description?: ReactNode;
   tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
   action?: ToastAction;
+  /** Work is in flight: the icon slot holds a spinner and the toast announces itself as busy. */
+  pending?: boolean;
 }
 
 /** The default life of a toast. Every toast can override it; the component does not guess. */
@@ -39,6 +42,45 @@ export function showToast(
   // `null` means "wait for the user": React Aria wants `undefined` for that, not `null`.
   const timeout = options.timeout === undefined ? TOAST_TIMEOUT : (options.timeout ?? undefined);
   return queue.add(content, { timeout });
+}
+
+export interface PromiseToastMessages<T> {
+  loading: ToastContent | string;
+  success: (value: T) => ToastContent | string;
+  error: (error: unknown) => ToastContent | string;
+}
+
+/**
+ * One call for work that takes a while: a toast that says it is working, then the result.
+ *
+ * React Aria's queue has `add` and `close` but no `update`, so the loading toast is *replaced* rather
+ * than mutated. The exit and enter animations are what make it read as one toast changing its mind;
+ * anything calmer would need a mutable store the queue does not have.
+ */
+export function showPromiseToast<T>(
+  queue: ToastQueue,
+  promise: Promise<T>,
+  messages: PromiseToastMessages<T>,
+  options: { timeout?: number | null } = {},
+) {
+  const toContent = (value: ToastContent | string): ToastContent =>
+    typeof value === 'string' ? { title: value } : value;
+
+  const key = showToast(queue, { ...toContent(messages.loading), pending: true, tone: 'neutral' }, { timeout: null });
+
+  return promise.then(
+    (value) => {
+      queue.close(key);
+      showToast(queue, toContent(messages.success(value)), options);
+      return value;
+    },
+    (error: unknown) => {
+      queue.close(key);
+      const content = toContent(messages.error(error));
+      showToast(queue, { tone: 'danger', ...content }, options);
+      throw error;
+    },
+  );
 }
 
 /** RAC's queue, re-exported so consumers never import a second toast stack. */
@@ -177,7 +219,18 @@ export function Toast({
                 className='rdk-toast__icon'
                 aria-hidden='true'
               >
-                {toast.content.tone === 'success' ? <IconCheck /> : toast.content.tone === 'danger' || toast.content.tone === 'warning' ? <IconAlert /> : <IconInfo />}
+                {toast.content.pending ? (
+                  <Spinner
+                    size='sm'
+                    label=''
+                  />
+                ) : toast.content.tone === 'success' ? (
+                  <IconCheck />
+                ) : toast.content.tone === 'danger' || toast.content.tone === 'warning' ? (
+                  <IconAlert />
+                ) : (
+                  <IconInfo />
+                )}
               </span>
               <RACToastContent className='rdk-toast__content'>
                 <RACText
