@@ -1,0 +1,99 @@
+@layer rdk.components {
+  /*
+   * A segmented control is a small set of exclusive choices shown at once: one track, one thumb that slides.
+   * The thumb is a real element (see `useSlidingIndicator`), not a background on the selected button — a
+   * background cannot travel.
+   */
+  .rdk-segmented {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-inset);
+
+    --rdk-segmented-height: calc(28px * var(--rdk-scale-space));
+    --rdk-segmented-font: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-segmented[data-size='sm'] {
+    --rdk-segmented-height: calc(24px * var(--rdk-scale-space));
+  }
+
+  .rdk-segmented[data-size='lg'] {
+    --rdk-segmented-height: calc(34px * var(--rdk-scale-space));
+    --rdk-segmented-font: var(--rdk-font-size-label-md);
+  }
+
+  /* The group is scaffolding: the buttons are laid out by the track, so the thumb can be a sibling. */
+  .rdk-segmented__group {
+    display: contents;
+  }
+
+  .rdk-segmented__indicator {
+    position: absolute;
+    inset-block: 2px;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    box-shadow: var(--rdk-elevation-surface);
+    transform-origin: 0 0;
+    transition: transform 220ms var(--rdk-easing-standard);
+    pointer-events: none;
+    /* The thumb is measured against the track, not the padded content box. */
+    margin-inline-start: -2px;
+  }
+
+  .rdk-segmented__indicator[data-orientation='vertical'] {
+    inset-inline: 2px;
+    inset-block: 0;
+    block-size: 100%;
+    transform-origin: 0 0;
+  }
+
+  .rdk-segmented__item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rdk-space-100);
+    block-size: var(--rdk-segmented-height);
+    padding-inline: var(--rdk-space-200);
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-segmented-font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-segmented__item[data-selected],
+  .rdk-segmented__item[aria-pressed='true'] {
+    color: var(--rdk-color-fg-default);
+    font-weight: 500;
+  }
+
+  .rdk-segmented__item[data-hovered]:not([data-selected]) {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-segmented__item[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-segmented__item[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-segmented__indicator {
+      transition: none;
+    }
+  }
+}
