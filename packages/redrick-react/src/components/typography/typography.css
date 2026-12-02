@@ -247,4 +247,28 @@
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }
+
+  /* A mark is a highlighter, not a badge: tint behind the glyphs, ink stays the label's. */
+  .rdk-mark {
+    padding-block: 0.05em;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-accent-subtle);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-mark[data-tone='neutral'] {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-mark[data-tone='success'] {
+    background: var(--rdk-color-success-subtle);
+  }
+
+  .rdk-mark[data-tone='warning'] {
+    background: var(--rdk-color-warning-subtle);
+  }
+
+  .rdk-mark[data-tone='danger'] {
+    background: var(--rdk-color-danger-subtle);
+  }
 }

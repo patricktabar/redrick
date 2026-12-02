@@ -129,3 +129,80 @@ export const Blockquote = forwardRef<HTMLQuoteElement, BlockquoteProps>(function
     </blockquote>
   );
 });
+
+
+export interface MarkProps extends HTMLAttributes<HTMLElement> {
+  /** The tint around the text. `accent` is the default: a mark marks relevance, not an emotion. */
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+}
+
+/**
+ * `<mark>` for text the reader should find again. It is inline type, so it belongs here: the element
+ * carries the meaning and the tone only tints it.
+ */
+export const Mark = forwardRef<HTMLElement, MarkProps>(function Mark(
+  { className, tone = 'accent', ...props },
+  ref,
+) {
+  return (
+    <mark
+      ref={ref}
+      data-tone={tone}
+      className={cx('rdk-mark', className)}
+      {...props}
+    />
+  );
+});
+
+export interface HighlightProps extends HTMLAttributes<HTMLElement> {
+  /** The whole string. */
+  text: string;
+  /** What to find: a string is taken literally, a RegExp is used as given. */
+  query?: string | RegExp;
+  /** Case-insensitive by default; a string query is matched literally, not as a pattern. */
+  ignoreCase?: boolean;
+}
+
+/**
+ * The same `<mark>`, filled in: wraps every match of `query` inside `text`. A search result does not
+ * decide what to emphasise, the query does — which is why this is a component and not a `dangerouslySetInnerHTML`.
+ */
+export const Highlight = forwardRef<HTMLElement, HighlightProps>(function Highlight(
+  { className, text, query, ignoreCase = true, ...props },
+  ref,
+) {
+  const parts = splitByQuery(text, query, ignoreCase);
+  return (
+    <span
+      ref={ref as React.Ref<HTMLSpanElement>}
+      className={cx('rdk-highlight', className)}
+      {...props}
+    >
+      {parts.map((part, index) => (part.match ? <Mark key={index}>{part.value}</Mark> : part.value))}
+    </span>
+  );
+});
+
+interface HighlightPart {
+  value: string;
+  match: boolean;
+}
+
+function splitByQuery(text: string, query: string | RegExp | undefined, ignoreCase: boolean): HighlightPart[] {
+  if (!query) return [{ value: text, match: false }];
+  // A string is a literal, not a pattern: typing `(` into a search box must not throw.
+  const pattern =
+    query instanceof RegExp
+      ? query
+      : new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ignoreCase ? 'gi' : 'g');
+  const parts: HighlightPart[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) parts.push({ value: text.slice(cursor, start), match: false });
+    parts.push({ value: match[0], match: true });
+    cursor = start + match[0].length;
+  }
+  if (cursor < text.length) parts.push({ value: text.slice(cursor), match: false });
+  return parts;
+}
