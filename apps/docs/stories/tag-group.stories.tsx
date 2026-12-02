@@ -88,3 +88,33 @@ export const SizesAndShapes: Story = {
     </div>
   ),
 };
+
+const people = [
+  { id: 'ada', name: 'Ada Lovelace', img: 'https://i.pravatar.cc/64?img=12' },
+  { id: 'grace', name: 'Grace Hopper', img: 'https://i.pravatar.cc/64?img=45' },
+  { id: 'alan', name: 'Alan Turing', img: 'https://i.pravatar.cc/64?img=33' },
+  { id: 'edsger', name: 'Edsger Dijkstra', img: 'https://i.pravatar.cc/64?img=8' },
+  { id: 'barbara', name: 'Barbara Liskov', img: 'https://i.pravatar.cc/64?img=32' },
+  { id: 'ken', name: 'Ken Thompson', img: 'https://i.pravatar.cc/64?img=15' },
+];
+
+/** People, not labels: the face is the identity, and the row folds at a count instead of a width. */
+export const Assignees: Story = {
+  render: () => (
+    <TagGroup.Root aria-label='Assignees'>
+      <TagGroup.Label>Assignees</TagGroup.Label>
+      <TagGroup.List maxItems={4}>
+        {people.map((person) => (
+          <TagGroup.Tag
+            key={person.id}
+            id={person.id}
+            textValue={person.name}
+            avatar={<img src={person.img} alt='' />}
+          >
+            {person.name}
+          </TagGroup.Tag>
+        ))}
+      </TagGroup.List>
+    </TagGroup.Root>
+  ),
+};

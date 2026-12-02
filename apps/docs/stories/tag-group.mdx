@@ -89,6 +89,23 @@ import '@patricktabar/redrick-react/tag-group/styles.css';
 | Keep labels to 1–3 words | Put sentences in a tag |
 | Pair colour with the word | Rely on colour alone for status |
 
+## Avatars
+
+`avatar` takes a face instead of an icon — assignees, reviewers, watchers. It is clamped to the tag's
+height, so the same tag works at `sm`, `md` and `lg` without a size prop of its own.
+
+## Many tags
+
+`maxItems` shows that many and folds the rest behind a `+N`:
+
+```tsx
+<TagGroup.List maxItems={4}>…</TagGroup.List>
+```
+
+The counter is a button, not a tag: it is not part of the selection, it is a way to see the rest of it.
+The fold is by count rather than by width for the same reason as everywhere else — a row that rearranges
+while the window resizes cannot be aimed at.
+
 ## Not yet
 
 - **Avatar.** A tag takes one leading icon, not an image.
