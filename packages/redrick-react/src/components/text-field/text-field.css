@@ -159,4 +159,9 @@
   .rdk-field__count[data-near-limit='true'] {
     color: var(--rdk-tone-warning-text);
   }
+
+  /* `maxLength` stops typing, it does not truncate a value the app passed in. */
+  .rdk-field__count[data-over-limit='true'] {
+    color: var(--rdk-tone-danger-text);
+  }
 }

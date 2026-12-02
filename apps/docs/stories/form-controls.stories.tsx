@@ -350,7 +350,7 @@ export const Counter: Story = {
       </TextField.Root>
 
       <TextField.Root
-        defaultValue='A note that is already close to the limit of the field'
+        defaultValue='A note that is already close to the limit of the fie'
         maxLength={50}
       >
         <TextField.Label>Near the limit</TextField.Label>

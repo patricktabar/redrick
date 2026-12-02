@@ -160,11 +160,13 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldErro
 const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextFieldCount({ className, ...props }, ref) {
   const { length, maxLength } = useFieldState();
   const ratio = maxLength ? length / maxLength : 0;
+  const over = maxLength !== undefined && length > maxLength;
   return (
     <span
       ref={ref}
       className={cx('rdk-field__count', className)}
-      data-near-limit={maxLength && ratio >= 0.9 ? 'true' : undefined}
+      data-near-limit={maxLength && ratio >= 0.9 && !over ? 'true' : undefined}
+      data-over-limit={over ? 'true' : undefined}
       aria-live='polite'
       {...props}
     >
