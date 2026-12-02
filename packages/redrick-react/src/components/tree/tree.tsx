@@ -20,12 +20,13 @@ import {
   useContext,
   useMemo,
   useState,
-  type Key,
   type ReactElement,
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tree.css';
+
+type Key = string | number;
 
 interface SelectionApi {
   selected: Set<Key>;
@@ -218,7 +219,7 @@ const ItemContent = forwardRef<
             <span className='rdk-checkbox__box' />
           </span>
         ) : null}
-        {nodes}
+        {children}
       </div>
     </RACTreeItemContent>
   );
