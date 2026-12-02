@@ -272,34 +272,41 @@
    * transparent track, a pill thumb with a transparent border and `scrollbar-width: thin` reads as one
    * on every platform that does overlay, and stops looking like a gutter on the ones that do not.
    */
-  .rdk-data-table {
+  .rdk-data-table,
+  .rdk-data-table .rdk-table__resizer-wrap {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--rdk-color-fg-default) 24%, transparent) transparent;
     scrollbar-gutter: auto;
   }
 
-  .rdk-data-table::-webkit-scrollbar {
+  /* The resizable container is its own scroll box, so it needs the same treatment the table gets. */
+  .rdk-data-table::-webkit-scrollbar,
+  .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar {
     inline-size: 10px;
     block-size: 10px;
   }
 
-  .rdk-data-table::-webkit-scrollbar-track {
+  .rdk-data-table::-webkit-scrollbar-track,
+  .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .rdk-data-table::-webkit-scrollbar-thumb {
+  .rdk-data-table::-webkit-scrollbar-thumb,
+  .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar-thumb {
     border: 3px solid transparent;
     border-radius: var(--rdk-radius-pill);
     background: color-mix(in oklab, var(--rdk-color-fg-default) 24%, transparent);
     background-clip: content-box;
   }
 
-  .rdk-data-table::-webkit-scrollbar-thumb:hover {
+  .rdk-data-table::-webkit-scrollbar-thumb:hover,
+  .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar-thumb:hover {
     background: color-mix(in oklab, var(--rdk-color-fg-default) 38%, transparent);
     background-clip: content-box;
   }
 
-  .rdk-data-table::-webkit-scrollbar-corner {
+  .rdk-data-table::-webkit-scrollbar-corner,
+  .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar-corner {
     background: transparent;
   }
 }
