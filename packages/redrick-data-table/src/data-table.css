@@ -247,6 +247,16 @@
   }
 
   /* A virtualized header cell is a div inside a 40px band: it has to fill the band and centre its label. */
+  /* Every body cell is the same height as the header, table layout or not; the virtualizer overrides
+     both from its layout below. */
+  .rdk-data-table .rdk-table [role='gridcell'] {
+    block-size: var(--rdk-data-table-row-height);
+  }
+
+  .rdk-data-table[data-virtualized='true'] .rdk-table [role='gridcell'] {
+    block-size: 100%;
+  }
+
   .rdk-data-table[data-virtualized='true'] .rdk-table [role='columnheader'] {
     display: flex;
     align-items: center;
