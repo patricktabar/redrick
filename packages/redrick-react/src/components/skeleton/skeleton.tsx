@@ -8,6 +8,13 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   width?: string;
   height?: string;
   radius?: 'sm' | 'md' | 'surface' | 'pill';
+  /**
+   * `circle` is the avatar placeholder: one block, as wide as it is tall. It is a different shape, not a
+   * different radius — a rounded rectangle at 50% stops being a circle the moment it is not square.
+   */
+  shape?: 'line' | 'circle';
+  /** Diameter of a circle. Ignored for lines, which take `width` and `height`. */
+  size?: string;
 }
 
 /**
@@ -15,9 +22,23 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
  * technology, and the region that is loading should carry `aria-busy` instead.
  */
 export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton(
-  { className, lines = 1, width, height, radius = 'sm', style, ...props },
+  { className, lines = 1, width, height, radius = 'sm', shape = 'line', size = 'calc(32px * var(--rdk-scale-space))', style, ...props },
   ref,
 ) {
+  if (shape === 'circle') {
+    return (
+      <div
+        ref={ref}
+        aria-hidden='true'
+        data-shape='circle'
+        className={cx('rdk-skeleton', className)}
+        style={{ inlineSize: size, blockSize: size, ...style }}
+        {...props}
+      >
+        <div className='rdk-skeleton__line' />
+      </div>
+    );
+  }
   const block = (index: number) => (
     <div
       key={index}
@@ -32,6 +53,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       ref={ref}
       aria-hidden='true'
       data-radius={radius}
+      data-shape='line'
       className={cx('rdk-skeleton', className)}
       {...props}
     >

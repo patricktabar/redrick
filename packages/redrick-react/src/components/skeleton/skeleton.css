@@ -46,4 +46,18 @@
       animation: none;
     }
   }
+
+  /* A circle is square by construction: the size lives on the wrapper, the block fills it. */
+  .rdk-skeleton[data-shape='circle'] {
+    display: block;
+    flex: none;
+    gap: 0;
+    inline-size: auto;
+  }
+
+  .rdk-skeleton[data-shape='circle'] .rdk-skeleton__line {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 50%;
+  }
 }
