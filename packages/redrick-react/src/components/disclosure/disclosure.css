@@ -4,17 +4,16 @@
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     font-family: var(--rdk-font-family-body-md);
     /* One set of paddings for the row; the density switch only changes these three numbers. */
-    /* There is no `--rdk-space-250`: a variable that does not exist resolves to nothing, and a padding
-       shorthand built from it silently becomes 0. */
-    --rdk-disclosure-pad-x: var(--rdk-space-300);
-    --rdk-disclosure-pad-y: var(--rdk-space-300);
-    --rdk-disclosure-pad-bottom: var(--rdk-space-300);
+    /* Vertical padding stays smaller than horizontal: the row is read as a line of type, and equal
+       padding on both axes makes the accordion look like a stack of boxes instead of a list.
+       (There is no `--rdk-space-250`; a token that does not exist resolves to nothing.) */
+    --rdk-disclosure-pad-inline: var(--rdk-space-300);
+    --rdk-disclosure-pad-block: var(--rdk-space-200);
   }
 
   .rdk-disclosure-group[data-density='condensed'] .rdk-disclosure {
-    --rdk-disclosure-pad-x: var(--rdk-space-200);
-    --rdk-disclosure-pad-y: var(--rdk-space-150);
-    --rdk-disclosure-pad-bottom: var(--rdk-space-200);
+    --rdk-disclosure-pad-inline: var(--rdk-space-200);
+    --rdk-disclosure-pad-block: var(--rdk-space-150);
   }
 
   .rdk-disclosure__heading {
@@ -27,7 +26,7 @@
     justify-content: space-between;
     gap: var(--rdk-space-200);
     inline-size: 100%;
-    padding: var(--rdk-disclosure-pad-y) var(--rdk-disclosure-pad-x);
+    padding: var(--rdk-disclosure-pad-block) var(--rdk-disclosure-pad-inline);
     border: 0;
     background: transparent;
     color: var(--rdk-color-fg-default);
@@ -81,8 +80,8 @@
   }
 
   .rdk-disclosure__panel {
-    /* Same inline padding as the trigger, so the answer starts under the question, not at the edge. */
-    padding: 0 var(--rdk-disclosure-pad-x) var(--rdk-disclosure-pad-bottom);
+    /* Same air as the row: the answer starts under the question, and closes with the same block step. */
+    padding: 0 var(--rdk-disclosure-pad-inline) var(--rdk-disclosure-pad-block);
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-md);
     line-height: var(--rdk-line-height-body-md);
