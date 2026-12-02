@@ -71,6 +71,16 @@ const surfaceLadder = (scheme) =>
         field: '{color.neutral.2}',
       };
 
+/**
+ * A tooltip stays dark in both schemes — it annotates the UI instead of belonging to it — but the tone moves:
+ * light uses step 11 against a light page, dark uses step 5 so it lifts off the canvas instead of sinking
+ * into it.
+ */
+const tooltipTones = (scheme) =>
+  scheme === 'dark'
+    ? { bg: '{color.neutral.5}', fg: '{color.neutral.12}' }
+    : { bg: '{color.neutral.11}', fg: '{color.neutral.1}' };
+
 for (const variant of manifest.variants) {
   const blocks = [{ selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant' }];
   for (const [key, id] of defaults) {
@@ -83,6 +93,11 @@ for (const variant of manifest.variants) {
   themeTokens.color.bg = {
     ...themeTokens.color.bg,
     ...Object.fromEntries(Object.entries(ladder).map(([role, value]) => [role, { $type: 'color', $value: value }])),
+  };
+  const tooltip = tooltipTones(variant.scheme);
+  themeTokens.color.tooltip = {
+    bg: { $type: 'color', $value: tooltip.bg },
+    fg: { $type: 'color', $value: tooltip.fg },
   };
   await new StyleDictionary(
     config({ tokens: themeTokens, destination: `themes/${variant.id}.css`, blocks }),

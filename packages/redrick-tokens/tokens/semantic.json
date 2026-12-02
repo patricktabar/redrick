@@ -119,6 +119,17 @@
       "$value": "color-mix(in oklab, {color.neutral.12} 40%, transparent)",
       "$description": "Modal scrim. Derived translucency from the neutral ramp so every theme inherits it."
     },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.neutral.11}",
+        "$description": "A tooltip is dark in both schemes: it is an annotation on top of the UI, not a surface in it. The value is re-picked per scheme in build.mjs so dark mode gets a lifted grey instead of the canvas."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.neutral.1}"
+      }
+    },
     "glass": {
       "$type": "color",
       "$value": "color-mix(in oklab, {color.neutral.1} 46%, transparent)",

@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-tooltip {
-    --rdk-tooltip-bg: var(--rdk-color-neutral-11);
-    --rdk-tooltip-fg: var(--rdk-color-neutral-1);
+    --rdk-tooltip-bg: var(--rdk-color-tooltip-bg);
+    --rdk-tooltip-fg: var(--rdk-color-tooltip-fg);
 
     z-index: var(--rdk-z-index-tooltip);
     max-inline-size: calc(280px * var(--rdk-scale-space));
