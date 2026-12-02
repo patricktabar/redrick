@@ -32,15 +32,30 @@
     --rdk-tooltip-origin: left;
   }
 
+  /*
+   * React Aria pins the arrow to the tooltip's edge and centres it along that edge; only the direction is
+   * ours. The base wedge points down (tooltip above the trigger), so every other placement rotates it.
+   */
   .rdk-tooltip__arrow {
     display: block;
-    translate: var(--rdk-tooltip-arrow-x, 0) var(--rdk-tooltip-arrow-y, 0);
+    pointer-events: none;
   }
 
   .rdk-tooltip__arrow svg {
     display: block;
-    rotate: var(--rdk-tooltip-arrow-rotate, 0deg);
     fill: var(--rdk-tooltip-bg);
+  }
+
+  .rdk-tooltip__arrow[data-placement='bottom'] svg {
+    rotate: 180deg;
+  }
+
+  .rdk-tooltip__arrow[data-placement='left'] svg {
+    rotate: 270deg;
+  }
+
+  .rdk-tooltip__arrow[data-placement='right'] svg {
+    rotate: 90deg;
   }
 
   @keyframes rdk-tooltip-in {

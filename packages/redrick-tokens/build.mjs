@@ -79,7 +79,7 @@ const surfaceLadder = (scheme) =>
 const tooltipTones = (scheme) =>
   scheme === 'dark'
     ? { bg: '{color.neutral.6}', fg: '{color.neutral.12}' }
-    : { bg: '{color.neutral.11}', fg: '{color.neutral.1}' };
+    : { bg: '{color.neutral.12}', fg: '{color.neutral.1}' };
 
 for (const variant of manifest.variants) {
   const blocks = [{ selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant' }];

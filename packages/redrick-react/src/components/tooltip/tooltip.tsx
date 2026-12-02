@@ -11,7 +11,34 @@ import './tooltip.css';
 
 const Trigger = RACTooltipTrigger;
 
-const Root = forwardRef<HTMLDivElement, TooltipProps>(function TooltipRoot({ className, ...props }, ref) {
+export interface TooltipRootProps extends TooltipProps {
+  /**
+   * The arrow is on by default: a tooltip that floats with no anchor asks the reader to guess what it
+   * describes. Turn it off for a tooltip pinned to a region rather than to a single control.
+   */
+  hideArrow?: boolean;
+}
+
+/** The default caret: a 10×5 wedge that points at the trigger and takes the tooltip's fill. */
+function DefaultArrow() {
+  return (
+    <RACArrow className='rdk-tooltip__arrow'>
+      <svg
+        width='10'
+        height='5'
+        viewBox='0 0 10 5'
+        aria-hidden='true'
+      >
+        <path d='M0 0 L5 5 L10 0 Z' />
+      </svg>
+    </RACArrow>
+  );
+}
+
+const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
+  { className, hideArrow = false, children, ...props },
+  ref,
+) {
   return (
     <RACTooltip
       ref={ref}
@@ -19,11 +46,18 @@ const Root = forwardRef<HTMLDivElement, TooltipProps>(function TooltipRoot({ cla
         cx('rdk-tooltip', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
-    />
+    >
+      {(renderProps) => (
+        <>
+          {hideArrow ? null : <DefaultArrow />}
+          {typeof children === 'function' ? children(renderProps) : children}
+        </>
+      )}
+    </RACTooltip>
   );
 });
 
-/** Caret that tracks the trigger edge; RAC positions it through a CSS variable. */
+/** A caret of your own shape. It replaces the default one, and is still placed by React Aria. */
 const Arrow = ({ children }: { children?: ReactNode }) => (
   <RACArrow className='rdk-tooltip__arrow'>{children}</RACArrow>
 );
