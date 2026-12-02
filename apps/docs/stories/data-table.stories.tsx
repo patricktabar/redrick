@@ -255,3 +255,24 @@ export const ExpandableRows: Story = {
     />
   ),
 };
+
+/** Grouped by status: a group opens, counts its rows, and the numeric columns answer with a total. */
+export const Grouped: Story = {
+  render: () => {
+    const groupedColumns = columns.map((column) =>
+      column.id === 'commits' || column.id === 'duration'
+        ? { ...column, aggregationFn: 'sum' as const }
+        : column,
+    );
+    return (
+      <DataTable
+        label='Deployments, grouped by status'
+        data={rows}
+        columns={groupedColumns}
+        rowHeaderColumn='name'
+        groupBy={['status']}
+        getRowId={(row: Deployment) => row.id}
+      />
+    );
+  },
+};

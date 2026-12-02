@@ -199,4 +199,30 @@
     background: var(--rdk-color-bg-subtle);
     color: var(--rdk-color-fg-muted);
   }
+
+  /* A group row is a summary, not a record: quieter fill, heavier label, and a count that reads as a unit. */
+  .rdk-data-table__group-row > [role='gridcell'] {
+    background: var(--rdk-color-bg-subtle);
+  }
+
+  .rdk-data-table__group-row {
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-data-table__group-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    color: var(--rdk-color-fg-default);
+    font-weight: var(--rdk-font-weight-medium);
+  }
+
+  .rdk-data-table__group-count {
+    padding-inline: var(--rdk-space-100);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
 }
