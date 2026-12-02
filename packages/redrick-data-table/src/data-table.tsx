@@ -1,9 +1,12 @@
 import {
   flexRender,
   getCoreRowModel,
+  getExpandedRowModel,
+  getGroupedRowModel,
   getSortedRowModel,
   useReactTable,
   type ColumnDef,
+  type ExpandedState,
   type SortingState,
   type VisibilityState,
 } from '@tanstack/react-table';
@@ -55,6 +58,13 @@ export interface DataTableProps<T> {
    * own spanning every column, so it sits under the row it belongs to without a second table.
    */
   subRow?: (row: T) => ReactNode;
+  /**
+   * Group rows by these column ids, in order. A group is a row of its own: it opens, it counts, and the
+   * columns that declare an `aggregationFn` show a total instead of a value.
+   */
+  groupBy?: string[];
+  /** Open every group on first render. Closed by default: a grouped table that arrives expanded is a list. */
+  defaultGroupsExpanded?: boolean;
   className?: string;
 }
 
@@ -83,10 +93,13 @@ export function DataTable<T>({
   stickyFirstColumn = true,
   resizable = false,
   subRow,
+  groupBy,
+  defaultGroupsExpanded = false,
   className,
 }: DataTableProps<T>) {
+  const [groupsExpanded, setGroupsExpanded] = useState<ExpandedState>(defaultGroupsExpanded ? true : {});
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
-  const expandable = Boolean(subRow);
+  const expandable = Boolean(subRow) || Boolean(groupBy?.length);
   const toggleRow = (id: string) =>
     setExpanded((prev) => {
       const next = new Set(prev);
@@ -109,7 +122,13 @@ export function DataTable<T>({
   const table = useReactTable({
     data,
     columns: columns as ColumnDef<T, unknown>[],
-    state: { sorting: activeSorting, columnVisibility },
+    state: {
+      sorting: activeSorting,
+      columnVisibility,
+      grouping: groupBy ?? [],
+      expanded: groupsExpanded,
+    },
+    onExpandedChange: setGroupsExpanded,
     onSortingChange: (updater) => {
       const next = typeof updater === 'function' ? updater(activeSorting) : updater;
       if (onSortingChange) onSortingChange(next);
@@ -118,6 +137,8 @@ export function DataTable<T>({
     getRowId,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    getGroupedRowModel: getGroupedRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
     manualSorting: false,
   });
 
@@ -190,6 +211,51 @@ export function DataTable<T>({
           {(item) => {
             const entry = item as (typeof entries)[number];
             const row = entry.row;
+            if (row.getIsGrouped()) {
+              return (
+                <Table.Row
+                  id={row.id}
+                  className='rdk-data-table__group-row'
+                >
+                  {expandable ? (
+                    <Table.Cell>
+                      <Button
+                        emphasis='ghost'
+                        size='sm'
+                        aria-expanded={row.getIsExpanded()}
+                        aria-label={row.getIsExpanded() ? 'Collapse group' : 'Expand group'}
+                        className='rdk-data-table__expander'
+                        onPress={row.getToggleExpandedHandler()}
+                      >
+                        <IconChevronRight />
+                      </Button>
+                    </Table.Cell>
+                  ) : null}
+                  {selectionMode !== 'none' ? (
+                    <Table.Cell>
+                      <Checkbox slot='selection' />
+                    </Table.Cell>
+                  ) : null}
+                  {row.getVisibleCells().map((cell) => (
+                    <Table.Cell
+                      key={cell.id}
+                      style={{
+                        textAlign: (cell.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
+                      }}
+                    >
+                      {cell.getIsGrouped() ? (
+                        <span className='rdk-data-table__group-label'>
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          <span className='rdk-data-table__group-count'>{row.subRows.length}</span>
+                        </span>
+                      ) : cell.getIsPlaceholder() ? null : cell.getIsAggregated() ? (
+                        flexRender(cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell, cell.getContext())
+                      ) : null}
+                    </Table.Cell>
+                  ))}
+                </Table.Row>
+              );
+            }
             if (entry.kind === 'detail') {
               return (
                 <Table.Row id={`${row.id}__detail`}>
