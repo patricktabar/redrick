@@ -190,7 +190,7 @@ export const Quotes: Story = {
 export const Marked: Story = {
   render: () => (
     <Text>
-      Deploys that <Mark>finished</Mark> are green, ones that <Mark tone='warning'>queued</Mark> are
+      Deploys that <Mark tone='success'>finished</Mark> are green, ones that <Mark tone='warning'>queued</Mark> are
       amber, and the one that <Mark tone='danger'>failed</Mark> is red — <Mark tone='neutral'>neutral</Mark> is
       for anything else worth finding again.
     </Text>
