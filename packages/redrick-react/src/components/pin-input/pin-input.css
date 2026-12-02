@@ -32,7 +32,14 @@
     position: relative;
     display: grid;
     inline-size: fit-content;
+    border-radius: var(--rdk-radius-md);
     cursor: text;
+  }
+
+  /* The focus ring belongs to the group, like every field in the system: `outline`, 2px, offset 1px. */
+  .rdk-pin__frame:focus-within {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
   }
 
   .rdk-pin__input {
@@ -71,20 +78,17 @@
     font-variant-numeric: tabular-nums;
     transition:
       border-color var(--rdk-motion-duration) var(--rdk-motion-ease),
-      box-shadow var(--rdk-motion-duration) var(--rdk-motion-ease);
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
   .rdk-pin__slot[data-filled] {
     border-color: var(--rdk-color-border-strong);
   }
 
+  /* The slot the next character will land in: a border, not a second ring. */
   .rdk-pin__slot[data-active] {
     border-color: var(--rdk-color-focus-ring);
-    box-shadow: 0 0 0 3px var(--rdk-tone-accent-subtle);
-  }
-
-  .rdk-pin__frame:focus-within .rdk-pin__slot[data-active] {
-    box-shadow: 0 0 0 3px var(--rdk-tone-accent-subtle);
+    background: var(--rdk-tone-accent-subtle);
   }
 
   .rdk-pin[data-invalid] .rdk-pin__slot {
@@ -92,7 +96,7 @@
   }
 
   .rdk-pin[data-invalid] .rdk-pin__slot[data-active] {
-    box-shadow: 0 0 0 3px var(--rdk-tone-danger-subtle);
+    background: var(--rdk-tone-danger-subtle);
   }
 
   .rdk-pin[data-disabled] {
