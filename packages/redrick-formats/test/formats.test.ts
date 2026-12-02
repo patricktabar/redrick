@@ -23,7 +23,7 @@ describe('numbers', () => {
   });
 
   it('formats currency with a symbol, a code, or a name', () => {
-    expect(formatCurrency(1234.5, { locale: 'it-IT' })).toBe('1.234,50 €');
+    expect(formatCurrency(12345.5, { locale: 'it-IT' })).toBe('12.345,50\u00a0€');
     expect(formatCurrency(1234.5, { locale: 'en-US', currency: 'USD' })).toBe('$1,234.50');
     expect(formatCurrency(1234.5, { locale: 'de-DE', display: 'code' })).toBe('1.234,50 EUR');
   });
