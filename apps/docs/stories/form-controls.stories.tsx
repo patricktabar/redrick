@@ -8,6 +8,7 @@ import { Radio, RadioGroup } from '@patricktabar/redrick-react/radio';
 import { SearchField } from '@patricktabar/redrick-react/search-field';
 import { Select } from '@patricktabar/redrick-react/select';
 import { Switch } from '@patricktabar/redrick-react/switch';
+import { TextArea } from '@patricktabar/redrick-react/text-area';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -374,6 +375,22 @@ export const Counter: Story = {
         </TextField.Group>
         <TextField.Count />
       </TextField.Root>
+    </div>
+  ),
+};
+
+/** The multiline field counts the same way: the context is shared, the anatomy is not. */
+export const CounterMultiline: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: 420 }}>
+      <TextArea.Root
+        defaultValue='Shipped the toast actions, the textarea counter and the pause-on-hover.'
+        maxLength={140}
+      >
+        <TextArea.Label>Changelog entry</TextArea.Label>
+        <TextArea.Control rows={4} />
+        <TextArea.Count />
+      </TextArea.Root>
     </div>
   ),
 };

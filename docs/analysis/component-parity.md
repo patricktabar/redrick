@@ -137,7 +137,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Glass surface | — | **have** | `variant='glass'` | — |
 | Action / undo button | sonner (`action`), C, N | **have** | `ToastContent.action` + `showToast` (5s default), `closeButton` prop | — |
 | Promise toast (`loading → success/error`) | sonner | **none** | — | adopt |
-| Pause on hover / focus | sonner (`duration`), A | **none** | timers keep running on hover | adopt |
+| Pause on hover / focus | sonner (`duration`), A | **have** | `pauseAll`/`resumeAll` on pointer and focus | — |
 | Position (6 placements) | sonner, N | **partial** | fixed to bottom-end by CSS | later |
 
 ### Banner
