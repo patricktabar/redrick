@@ -48,7 +48,9 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
     if (!moreLabel) return;
     const node = listRef.current;
     if (!node) return;
-    const measure = () => setOverflowing(node.scrollWidth > node.clientWidth + 1);
+    // The trigger takes space itself, so a strict comparison flips between "fits" and "needs a menu"
+    // forever. Ignore overflow smaller than the space the trigger would consume.
+    const measure = () => setOverflowing(node.scrollWidth - node.clientWidth > 32);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
