@@ -184,7 +184,7 @@
 
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab {
     border-radius: var(--rdk-radius-pill);
-    padding-inline: var(--rdk-space-300);
+    padding-inline: var(--rdk-space-400);
   }
 
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab[data-selected] {
@@ -194,7 +194,8 @@
 
   .rdk-tabs[data-variant='soft'] .rdk-tabs__tab {
     border-radius: var(--rdk-radius-sm);
-    padding-inline: var(--rdk-space-250);
+    /* A filled tab needs air around its label: 4px reads as a mistake, 12px reads as a pill. */
+    padding-inline: var(--rdk-space-300);
   }
 
   .rdk-tabs[data-variant='soft'] .rdk-tabs__tab[data-selected] {
