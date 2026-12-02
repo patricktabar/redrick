@@ -124,8 +124,9 @@ Block and inline padding are separate numbers on purpose: block follows the type
 inline follows the container (a row is a target). Equal values on both axes turn a list into a stack of
 boxes. The panel closes with the same block step, so an open answer ends where the next row begins.
 
-The chevron carries 85% of the label's ink, the same rule buttons, menus and tags follow: an icon beside
-text never competes with it.
+The chevron is an affordance, not a label icon: it renders at `fg-muted` with a 1.75 stroke, because an
+arrow at full ink becomes the loudest thing in a row whose job is to let you read the question. The 85%
+rule still applies to icons that sit *beside* a label — buttons, menus, tags.
 
 ## Not yet
 
