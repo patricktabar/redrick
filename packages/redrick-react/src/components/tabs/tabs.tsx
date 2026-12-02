@@ -55,7 +55,10 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
     return () => observer.disconnect();
   }, [moreLabel, children]);
 
-  const tabs = Children.toArray(children).filter(isValidElement) as Array<{ props: { id?: string; children?: ReactNode } }>;
+  // A render-prop collection has no elements to read labels from; the menu only supports plain tabs.
+  const tabs = (typeof children === 'function' ? [] : Children.toArray(children).filter(isValidElement)) as Array<{
+    props: { id?: string; children?: ReactNode };
+  }>;
 
   const list = (
     <RACTabList
