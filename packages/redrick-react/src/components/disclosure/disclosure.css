@@ -1,6 +1,7 @@
 @layer rdk.components {
   .rdk-disclosure {
-    border-block-end: 1px solid var(--rdk-color-border-default);
+    /* A divider in a list is a rule, not an edge: quiet enough that the open row still reads as selected. */
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
     font-family: var(--rdk-font-family-body-md);
   }
 
@@ -75,5 +76,14 @@
     .rdk-disclosure__trigger::after {
       transition: none;
     }
+  }
+
+  /* The open question earns weight: with single-open there is exactly one, so it can afford to be bold. */
+  .rdk-disclosure[data-expanded] .rdk-disclosure__trigger {
+    font-weight: var(--rdk-font-weight-semibold, 600);
+  }
+
+  .rdk-disclosure__panel {
+    color: var(--rdk-color-fg-muted);
   }
 }
