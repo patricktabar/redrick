@@ -4,7 +4,8 @@
    * and hover as the only background change. Everything here is spacing, ink and one border.
    */
   .rdk-data-table {
-    --rdk-data-table-row-height: calc(36px * var(--rdk-scale-space));
+    /* 40, not 36: a status pill plus its padding is 38, and a row that grows for one cell is not a row. */
+    --rdk-data-table-row-height: calc(40px * var(--rdk-scale-space));
     --rdk-data-table-cell-x: var(--rdk-space-200);
 
     overflow: auto;
