@@ -26,7 +26,7 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
    */
   isPending?: boolean;
 }>(function TextFieldRoot(
-  { className, size = 'md', onChange, value, defaultValue, maxLength, isPending = false, children, ...props },
+  { className, size = 'md', type, onChange, value, defaultValue, maxLength, isPending = false, children, ...props },
   ref,
 ) {
   const [revealed, setRevealed] = useState(false);
@@ -57,7 +57,8 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
         className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
         data-size={size}
         data-pending={isPending ? 'true' : undefined}
-        aria-busy={isPending || undefined}
+        /* The type has to change here: the root owns it, so an input that sets its own is ignored. */
+        type={type === 'password' && revealed ? 'text' : type}
         maxLength={maxLength}
         value={value}
         defaultValue={defaultValue}
@@ -133,14 +134,13 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({
   );
 });
 
-const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, type, ...props }, ref) {
-  const { revealed } = useFieldState();
-  // Only a password field can be revealed; everything else keeps whatever type it declared.
-  const resolvedType = type === 'password' && revealed ? 'text' : type;
+const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, ...props }, ref) {
+  const { pending } = useFieldState();
   return (
     <RACInput
       ref={ref}
-      type={resolvedType}
+      /* React Aria puts the input's type on the root; announcing the wait belongs on the control. */
+      aria-busy={pending || undefined}
       className={(renderProps) =>
         cx('rdk-field__control', typeof className === 'function' ? className(renderProps) : className)
       }
