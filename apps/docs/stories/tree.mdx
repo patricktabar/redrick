@@ -128,6 +128,27 @@ Rules:
 - The checkbox is decorative (`aria-hidden`, `pointer-events: none`): the row is the control. A focusable
   checkbox inside a treeitem would be a second control inside the first, and would need its own tab stop.
 
+## Drag and drop
+
+```tsx
+const { dragAndDropHooks } = useTreeDragAndDrop({
+  getItems: (keys) => [...keys].map((key) => ({ 'text/plain': String(key) })),
+  onMove: (event) => move(event.keys, event.target),   // cross-folder
+  onReorder: (event) => reorder(event.keys, event.target), // same folder
+});
+
+<Tree.Root dragAndDropHooks={dragAndDropHooks} items={tree}>…</Tree.Root>
+```
+
+The hook is React Aria's `useDragAndDrop` with the drop indicator supplied, so you never draw the target
+yourself. Three positions, deliberately three looks:
+
+- **between** rows — a 2px accent line, the row order changes;
+- **onto** a folder — the row lights up, the item moves inside it;
+- **onto the tree** — a dashed outline around the whole tree, the item moves to the root.
+
+Keyboard is not a fallback here: Space lifts the row, arrows move it, Enter drops it, Escape puts it back.
+
 ## Not yet
 
 - **Multiple selection.** Single selection only; there is no `selectionMode='multiple'` story.
