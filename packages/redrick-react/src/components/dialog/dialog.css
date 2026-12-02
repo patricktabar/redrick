@@ -41,7 +41,7 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     gap: var(--rdk-space-300);
-    inline-size: min(100%, calc(480px * var(--rdk-scale-space)));
+    inline-size: min(100%, calc(var(--rdk-dialog-width, 480px) * var(--rdk-scale-space)));
     max-block-size: calc(100dvh - 2 * var(--rdk-space-400));
     padding: var(--rdk-space-400);
     border: 1px solid var(--rdk-color-border-overlay);
@@ -170,5 +170,18 @@
     .rdk-dialog__panel[data-entering] {
       animation: none;
     }
+  }
+
+  /* Four jobs, four widths. The scale multiplies them all, so compact mode still means compact. */
+  .rdk-dialog__panel[data-size='sm'] {
+    --rdk-dialog-width: 400px;
+  }
+
+  .rdk-dialog__panel[data-size='lg'] {
+    --rdk-dialog-width: 640px;
+  }
+
+  .rdk-dialog__panel[data-size='xl'] {
+    --rdk-dialog-width: 800px;
   }
 }

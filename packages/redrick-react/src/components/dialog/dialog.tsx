@@ -37,13 +37,28 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { shade?: DialogS
   );
 });
 
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl';
+
 const Panel = forwardRef<
   HTMLDivElement,
-  DialogProps & { dividers?: boolean; glass?: boolean; hideCloseButton?: boolean }
->(function DialogPanel({ className, dividers = false, glass = false, hideCloseButton = false, children, ...props }, ref) {
+  DialogProps & {
+    dividers?: boolean;
+    glass?: boolean;
+    hideCloseButton?: boolean;
+    /**
+     * How much room the dialog claims. Widths are a ladder, not arbitrary numbers: a confirmation, a form,
+     * a table and a full editor are four different jobs, and only the last one earns the viewport's width.
+     */
+    size?: DialogSize;
+  }
+>(function DialogPanel(
+  { className, dividers = false, glass = false, hideCloseButton = false, size = 'md', children, ...props },
+  ref,
+) {
   return (
     <RACDialog
       ref={ref}
+      data-size={size}
       data-dividers={dividers ? 'true' : undefined}
       data-glass={glass ? 'true' : undefined}
       data-rdk-sheen={glass ? undefined : 'true'}
