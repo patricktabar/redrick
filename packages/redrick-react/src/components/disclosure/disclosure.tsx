@@ -87,9 +87,13 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
       }
       {...props}
     >
-      {children}
-      {/* The same chevron the menus use, at the same size — a drawn triangle is not a second icon set. */}
-      <IconChevronDown className='rdk-disclosure__chevron' />
+      {(renderProps) => (
+        <>
+          {typeof children === 'function' ? children(renderProps) : children}
+          {/* The same chevron the menus use, at the same size: a drawn triangle is not a second icon set. */}
+          <IconChevronDown className='rdk-disclosure__chevron' />
+        </>
+      )}
     </RACButton>
   );
 });
