@@ -232,4 +232,14 @@
     overflow: auto;
     overscroll-behavior: contain;
   }
+
+  /* React Aria's virtualizer sizes rows from its layout, not from our CSS; the sticky header needs its
+     height said out loud or it collapses to a hairline and the labels hang over the first row. */
+  .rdk-data-table[data-virtualized='true'] .rdk-table__header {
+    block-size: calc(40px * var(--rdk-scale-space));
+  }
+
+  .rdk-data-table[data-virtualized='true'] .rdk-table__header > [role='row'] {
+    block-size: 100%;
+  }
 }
