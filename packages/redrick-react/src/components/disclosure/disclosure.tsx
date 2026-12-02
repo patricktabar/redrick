@@ -10,7 +10,7 @@ import {
   type DisclosureProps,
   type HeadingProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { createContext, forwardRef, useContext } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import './disclosure.css';
@@ -38,6 +38,9 @@ const Root = forwardRef<HTMLDivElement, DisclosureProps>(function DisclosureRoot
 export type DisclosureDensity = 'standard' | 'condensed';
 export type DisclosureVariant = 'plain' | 'filled';
 
+/** The trigger needs to know the surface to decide whether it carries the shared sheen. */
+const VariantContext = createContext<DisclosureVariant>('plain');
+
 const Group = forwardRef<HTMLDivElement, DisclosureGroupProps & {
   density?: DisclosureDensity;
   variant?: DisclosureVariant;
@@ -46,17 +49,19 @@ const Group = forwardRef<HTMLDivElement, DisclosureGroupProps & {
   ref,
 ) {
   return (
-    <RACDisclosureGroup
-      ref={ref}
-      data-multiple={allowsMultipleExpanded ? 'true' : 'false'}
-      data-density={density}
-      data-variant={variant}
-      allowsMultipleExpanded={allowsMultipleExpanded}
-      className={(renderProps) =>
-        cx('rdk-disclosure-group', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    />
+    <VariantContext.Provider value={variant}>
+      <RACDisclosureGroup
+        ref={ref}
+        data-multiple={allowsMultipleExpanded ? 'true' : 'false'}
+        data-density={density}
+        data-variant={variant}
+        allowsMultipleExpanded={allowsMultipleExpanded}
+        className={(renderProps) =>
+          cx('rdk-disclosure-group', typeof className === 'function' ? className(renderProps) : className)
+        }
+        {...props}
+      />
+    </VariantContext.Provider>
   );
 });
 
@@ -78,10 +83,13 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
   { className, children, ...props },
   ref,
 ) {
+  const variant = useContext(VariantContext);
   return (
     <RACButton
       ref={ref}
       slot='trigger'
+      /* A filled header takes the same sheen as every other filled surface in the system. */
+      data-rdk-sheen={variant === 'filled' ? 'true' : undefined}
       className={(renderProps) =>
         cx('rdk-disclosure__trigger', typeof className === 'function' ? className(renderProps) : className)
       }

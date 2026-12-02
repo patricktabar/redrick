@@ -51,7 +51,9 @@
   }
 
   .rdk-disclosure__trigger {
-    border-radius: var(--rdk-radius-sm);
+    /* Square by default: a list of rows is a table of contents, not a stack of cards. A product that
+       wants rounded rows sets `--rdk-disclosure-radius` on the group. */
+    border-radius: var(--rdk-disclosure-radius, 0);
     transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
