@@ -85,6 +85,17 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   diff?: CodeBlockDiff;
 }
 
+/**
+ * The gutter already draws the sign, so the text must not draw it a second time. Stripping happens on the
+ * rendered tokens only: `code` keeps the `+`/`-`, because copying a patch without them gives you broken code.
+ */
+function withoutSign<T extends { content: string }>(tokens: T[], kind: DiffKind): T[] {
+  const sign = kind === 'added' ? '+' : '-';
+  const [first, ...rest] = tokens;
+  if (!first || !first.content.startsWith(sign)) return tokens;
+  return [{ ...first, content: first.content.slice(1) }, ...rest];
+}
+
 /** A patch already says what changed; reading `+`/`-` off the text beats asking twice. */
 function diffFromText(code: string): CodeBlockDiff {
   const added: number[] = [];
@@ -184,7 +195,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
                       </span>
                     ) : null}
                     <span className='rdk-code__content'>
-                      {line.map((token, key) => (
+                      {(kind ? withoutSign(line, kind) : line).map((token, key) => (
                         <span
                           {...getTokenProps({ token })}
                           key={key}
