@@ -100,4 +100,36 @@
     flex: none;
     margin-inline-end: var(--rdk-space-100);
   }
+
+  /* Between two rows: a line. Onto a folder: the row itself lights up, because the meaning differs. */
+  .rdk-tree__drop--before,
+  .rdk-tree__drop--after {
+    position: absolute;
+    z-index: 1;
+    inset-inline: var(--rdk-space-100);
+    block-size: 2px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-accent-bg);
+    pointer-events: none;
+  }
+
+  .rdk-tree__drop--before {
+    inset-block-start: -1px;
+  }
+
+  .rdk-tree__drop--after {
+    inset-block-end: -1px;
+  }
+
+  .rdk-tree__drop--on {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-accent-subtle);
+    pointer-events: none;
+  }
+
+  .rdk-tree__item[data-dragging] {
+    opacity: 0.5;
+  }
 }

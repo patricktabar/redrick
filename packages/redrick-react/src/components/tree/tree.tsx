@@ -92,6 +92,29 @@ export interface TreeRootProps extends TreeProps<object> {
   cascade?: boolean;
 }
 
+/**
+ * The line that says where a dragged row will land. React Aria places it; we only draw it, and a drop
+ * *onto* a folder is a different gesture from a drop *between* rows, so it looks different.
+ */
+const DropIndicator = forwardRef<HTMLDivElement, DropIndicatorProps>(function TreeDropIndicator(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <RACDropIndicator
+      ref={ref}
+      className={(renderProps: DropIndicatorRenderProps) =>
+        cx(
+          'rdk-tree__drop',
+          `rdk-tree__drop--${renderProps.dropPosition}`,
+          typeof className === 'function' ? className(renderProps) : className,
+        )
+      }
+      {...props}
+    />
+  );
+});
+
 const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
   {
     className,
@@ -283,4 +306,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
   },
 );
 
-export const Tree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader };
+export const Tree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader   DropIndicator,
+};
+
+export { DropIndicator };
