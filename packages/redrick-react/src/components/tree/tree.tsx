@@ -1,5 +1,8 @@
 import {
   Button as RACButton,
+  DropIndicator as RACDropIndicator,
+  type DropIndicatorProps,
+  type DropIndicatorRenderProps,
   type Selection,
   type SectionProps,
   Tree as RACTree,
@@ -305,5 +308,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     );
   },
 );
+
+export { DropIndicator };
 
 export const Tree = { Root, Item, ItemContent, ExpandButton, Section, SectionHeader, DropIndicator };
