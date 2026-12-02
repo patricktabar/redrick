@@ -64,9 +64,10 @@
    */
   .rdk-code__mark {
     flex: 0 0 auto;
-    inline-size: 1.5ch;
+    inline-size: 1.75ch;
     color: var(--rdk-color-fg-subtle);
     text-align: center;
+    font-weight: 600;
     user-select: none;
   }
 
