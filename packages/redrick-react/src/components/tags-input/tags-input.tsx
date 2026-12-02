@@ -78,7 +78,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
 
   const normalise = (raw: string) => raw.trim();
 
-  const add = (candidates: string[]) => {
+  const add = (candidates: string[]): boolean => {
     const accepted: string[] = [];
     let blocked = false;
     for (const candidate of candidates) {
@@ -97,10 +97,11 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     if (!accepted.length) {
       // Say why nothing happened: a keystroke that vanishes reads as a broken field.
       if (blocked) setAnnouncement(`Maximum of ${max} tags reached.`);
-      return;
+      return false;
     }
     commit([...tags, ...accepted]);
     setAnnouncement(`${accepted.length} tag${accepted.length > 1 ? 's' : ''} added. ${tags.length + accepted.length} in total.`);
+    return true;
   };
 
   const removeAt = (index: number) => {
@@ -124,8 +125,8 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     if (event.key === 'Enter' || separators.includes(event.key)) {
       if (event.key !== 'Tab') event.preventDefault();
       if (!draft.trim()) return;
-      add(splitDraft(draft));
-      setDraft('');
+      // Only clear what was accepted: a rejected tag stays in the field, where it can be fixed.
+      if (add(splitDraft(draft))) setDraft('');
       return;
     }
     if (event.key === 'Backspace' && draft === '' && tags.length) {
@@ -138,8 +139,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     const text = event.clipboardData.getData('text');
     if (!separators.some((separator) => text.includes(separator)) && !text.includes('\n')) return;
     event.preventDefault();
-    add(splitDraft(text));
-    setDraft('');
+    if (add(splitDraft(text))) setDraft('');
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => setDraft(event.target.value);
@@ -147,8 +147,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
   const handleBlur = () => {
     // Leaving the field keeps what was typed: losing a half-finished tag is the worst of both outcomes.
     if (!draft.trim()) return;
-    add(splitDraft(draft));
-    setDraft('');
+    if (add(splitDraft(draft))) setDraft('');
   };
 
   const describedBy = [description ? descriptionId : '', errorMessage ? errorId : ''].filter(Boolean).join(' ');
