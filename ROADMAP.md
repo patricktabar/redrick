@@ -73,10 +73,10 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | Meter | `meter` | same |
 | Expander | `disclosure` | same idea, +densities and `filled` |
 | ActionMenu | `menu` (`Menu.Trigger` + `Menu.Button`) | a menu opened by a button *is* an action menu |
-| Toolbar / ActionBar | `toolbar` | `Toolbar` covers the static bar; see decisions |
+| Toolbar / ActionBar | `toolbar` | **decided:** Toolbar gains a floating (selection-driven) mode; no ActionBar family |
 | VisuallyHidden | React Aria re-export, allowlisted | see decisions |
-| Surface | surface ladder (ADR 0009) as tokens | no component; see decisions |
-| Highlight / Mark | — | CSS-only `mark` is a typography variant, see decisions |
+| Surface | surface ladder (ADR 0009) as tokens | **decided:** tokens only, no component |
+| Highlight / Mark | — | **decided:** variants of Typography, documented in that page |
 
 ### New, grouped by how they are built
 
@@ -86,8 +86,8 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | --- | --- | --- |
 | Blockquote | Chakra | typography variant + citation slot |
 | CodeBlock | Chakra | the only one needing real work: language set, copy, line numbers |
-| Mark | Chakra | `<mark>` with tone variants |
-| Highlight | Chakra | match a query inside text |
+| Mark | Chakra | a Typography variant (`<mark>` semantics), not a family |
+| Highlight | Chakra | a Typography variant that wraps the matched range |
 | Footnote | Dell | superscript reference + a list at the end |
 | Formats (byte, number, currency, date, relative) | Chakra | a `@patricktabar/redrick-format` package: table cells and charts already hand-roll these |
 
@@ -97,7 +97,7 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | --- | --- | --- |
 | PinInput | Chakra | OTP: six cells, paste, one tab stop |
 | TagsInput | Chakra | `tag-group` inside a field; the reverse of our tag list |
-| SegmentedControl | Chakra | `ToggleButtonGroup` + the sliding indicator we measured for tabs |
+| SegmentedControl | Chakra | own family, built on `ToggleButtonGroup` + the measured indicator |
 | Rating | Chakra | stars, half steps, keyboard |
 | ScrollFields | Material 3 | scroll wheels for pickers; the only one with a11y questions |
 | Timer | shadcn | countdown display; the toast countdown is already the pattern |
@@ -118,7 +118,6 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | Page / PageHeader | Atlassian | title, breadcrumb slot, actions, sticky behaviour |
 | Layout / SplitView | Atlassian + Apple | resizable panes with a keyboard handle |
 | Tile | Atlassian | the dense card row |
-| Surface | Vira | a component for the token ladder we already have |
 | Masonry | Wanda | CSS columns + measured heights |
 | Carousel | Chakra | drag, snap, keyboard, `aria-roledescription` |
 
@@ -143,7 +142,7 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | ContextualHelp | Spectrum | help affordance + popover, the pattern every settings page needs |
 | SplitButton | Wanda | primary action + menu |
 | FloatingPanel | Chakra | draggable/resizable panel; possibly an app-level factory |
-| LabeledValue → KeyValue | Spectrum / Chakra DataList | label/value pairs, three layouts |
+| DescriptionList | Spectrum / Chakra DataList | label/value pairs; parts `Term` / `Details`, three layouts |
 
 **Wave G — data and decoration.**
 
@@ -151,6 +150,16 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | --- | --- | --- |
 | ActivityRing | Apple | a chart primitive, not a component: joins `redrick-react-charts` |
 | Patterns / textures | HeroPatterns | a small set (graph paper, checkers, dots, stripes) as CSS backgrounds behind tokens |
+
+
+### Decisions taken (2026-12-02)
+
+1. **Surface stays tokens.** The ladder in ADR 0009 is the API; a component would only rename a class.
+2. **ActionBar is a Toolbar mode.** `Toolbar` gains `floating` and selection wiring; one component, two behaviours.
+3. **Mark and Highlight are Typography variants**, documented on that page rather than as families.
+4. **`DescriptionList`** (parts `Term` / `Details`) is the name for label + value pairs.
+5. **`SegmentedControl` is its own family**, composed on `ToggleButtonGroup` with the measured indicator.
+6. **VisuallyHidden stays an allowlisted React Aria export**, documented under Typography; no package.
 
 ### Sizing
 
