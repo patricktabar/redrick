@@ -33,7 +33,7 @@ const defined = new Set<string>();
 const sources = [...walk(tokens, ['.css']), ...walk(globals, ['.css']), ...walk(components, ['.css', '.tsx'])];
 for (const file of sources) {
   const text = readFileSync(file, 'utf8');
-  for (const match of text.matchAll(DEFINITION)) defined.add(match[1]);
+  for (const match of text.matchAll(DEFINITION)) defined.add(match[1]!);
   // Inline assignments (`style={{ '--rdk-toast-timer': … }}`, `setProperty('--rdk-…')`) are definitions too.
   for (const match of text.matchAll(/'--rdk-[a-z0-9_-]+'/g)) defined.add(match[0].slice(1, -1));
 }
@@ -44,8 +44,8 @@ describe('token references in component CSS', () => {
     for (const file of walk(components, ['.css'])) {
       const css = readFileSync(file, 'utf8');
       for (const match of css.matchAll(REFERENCE)) {
-        const [, name, tail] = match;
-        const hasFallback = tail === ',';
+        const name = match[1]!;
+        const hasFallback = match[2] === ',';
         if (hasFallback || defined.has(name)) continue;
         unknown.push(`${file.slice(components.length + 1)}: ${name}`);
       }
