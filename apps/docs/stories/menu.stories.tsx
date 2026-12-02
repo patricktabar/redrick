@@ -2,6 +2,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { IconCopy, IconMore, IconSearch, IconX } from '@patricktabar/redrick-react';
 import { Menu } from '@patricktabar/redrick-react/menu';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 
 const meta = { title: 'Components/Menu', component: Menu.Root } satisfies Meta<typeof Menu.Root>;
 export default meta;
@@ -250,3 +251,68 @@ export const AlternateSlots: Story = {
   ),
 };
 
+/** A long menu: the last row fetches the next page, and says so while it does. */
+const AsyncDemo = () => {
+  const [items, setItems] = useState(['Apollo', 'Borealis', 'Cassiopeia']);
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const loadMore = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setItems((prev) => [...prev, ...['Draco', 'Eridanus', 'Fornax'].slice(0, 2).map((name) => `${name} ${prev.length}`)]);
+      setLoading(false);
+      setDone(true);
+    }, 900);
+  };
+
+  return (
+    <Menu.Trigger>
+      <Menu.Button className='rdk-button' data-emphasis='outline'>Projects</Menu.Button>
+      <Menu.Popover>
+        <Menu.Root aria-label='Projects'>
+          {items.map((item) => (
+            <Menu.Item key={item}>{item}</Menu.Item>
+          ))}
+          {done ? <Menu.Item isDisabled>No more projects</Menu.Item> : <Menu.LoadMore isLoading={loading} onLoadMore={loadMore} />}
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.Trigger>
+  );
+};
+
+export const Async: Story = { render: () => <AsyncDemo /> };
+
+/** Nothing to show is a state with a shape, not a blank panel. */
+export const Empty: Story = {
+  render: () => (
+    <Menu.Trigger>
+      <Menu.Button className='rdk-button' data-emphasis='outline'>Assign</Menu.Button>
+      <Menu.Popover>
+        <Menu.Root
+          aria-label='Assign'
+          emptyState={<Menu.EmptyState title='No teammates left' description='Everyone on this project is already assigned.' />}
+        />
+      </Menu.Popover>
+    </Menu.Trigger>
+  ),
+};
+
+/** Items that navigate: a menu row can be a link, and the browser keeps its modifier-key behaviour. */
+export const Links: Story = {
+  render: () => (
+    <Menu.Trigger>
+      <Menu.Button className='rdk-button' data-emphasis='outline'>Docs</Menu.Button>
+      <Menu.Popover>
+        <Menu.Root aria-label='Docs'>
+          <Menu.Item href='https://react-spectrum.adobe.com/react-aria/' target='_blank' rel='noreferrer'>
+            React Aria
+          </Menu.Item>
+          <Menu.Item href='https://www.w3.org/WAI/ARIA/apg/' target='_blank' rel='noreferrer'>
+            ARIA Authoring Practices
+          </Menu.Item>
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.Trigger>
+  ),
+};
