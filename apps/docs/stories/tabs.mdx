@@ -132,6 +132,10 @@ the underline used to look thinner than its vertical twin.
 
 `enclosed` and `soft` hide the indicator on purpose: two signals for one state is one too many.
 
+Padding is part of the variant, not of the tab: `enclosed` gives the label 16px each side inside a track
+that hugs its segments and insets the selected pill by 4px; `soft` gives 12px each side and no track;
+`line` stays at 4px, because its underline is the width of the tab and a wide box would stretch it.
+
 ## Sizes
 
 `size='sm' | 'md' | 'lg'` follows the same control ladder as buttons and fields.
