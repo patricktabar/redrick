@@ -327,4 +327,10 @@
   .rdk-footnote-list__back:focus-visible {
     opacity: 1;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-footnote-list__back {
+      transition: none;
+    }
+  }
 }
