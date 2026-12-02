@@ -30,6 +30,7 @@
   .rdk-data-table .rdk-table [role='columnheader'],
   .rdk-data-table .rdk-table [role='gridcell'] {
     padding-inline: var(--rdk-data-table-cell-x);
+    box-sizing: border-box;
     block-size: var(--rdk-data-table-row-height);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     text-align: start;
