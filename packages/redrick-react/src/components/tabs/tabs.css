@@ -3,12 +3,16 @@
     --rdk-tabs-indicator: var(--rdk-tone-accent-solid);
 
     display: grid;
+    /* A grid item defaults to min-width:auto, which lets the tab row push the whole block wider
+       than its container — and then nothing ever overflows, so the More trigger never appears. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--rdk-space-300);
     font-family: var(--rdk-font-family-body-md);
   }
 
   /* The bar holds the scrolling list and, when needed, the overflow trigger. */
   .rdk-tabs__bar {
+    min-inline-size: 0;
     display: flex;
     align-items: stretch;
     gap: var(--rdk-space-200);
