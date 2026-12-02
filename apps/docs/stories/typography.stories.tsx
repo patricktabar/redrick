@@ -1,4 +1,4 @@
-import { Blockquote, Heading, Text, type TextRole } from '@patricktabar/redrick-react/typography';
+import { Blockquote, Heading, Highlight, Mark, Text, type TextRole } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -182,6 +182,33 @@ export const Quotes: Story = {
       >
         We can only see a short distance ahead, but we can see plenty there that needs to be done.
       </Blockquote>
+    </div>
+  ),
+};
+
+/** A mark is a highlighter: five tints, one meaning. */
+export const Marked: Story = {
+  render: () => (
+    <Text>
+      Deploys that <Mark>finished</Mark> are green, ones that <Mark tone='warning'>queued</Mark> are
+      amber, and the one that <Mark tone='danger'>failed</Mark> is red — <Mark tone='neutral'>neutral</Mark> is
+      for anything else worth finding again.
+    </Text>
+  ),
+};
+
+/** A search result, with the query doing the marking. */
+export const Highlighted: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', maxWidth: 520 }}>
+      <Highlight
+        text='Deployments are promoted from preview to production by an approver.'
+        query='production'
+      />
+      <Highlight
+        text='A build that fails on (main) retries automatically.'
+        query='(main)'
+      />
     </div>
   ),
 };
