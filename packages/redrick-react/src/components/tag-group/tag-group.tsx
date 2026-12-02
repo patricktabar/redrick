@@ -9,11 +9,13 @@ import {
   type TagProps,
   type TagRenderProps,
 } from 'react-aria-components';
-import { createContext, forwardRef, useContext, type ReactNode } from 'react';
+import { Children, createContext, forwardRef, isValidElement, useContext, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tag-group.css';
 import type { ControlSize } from '../../lib/types.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
+import { Popover } from '../popover/popover.tsx';
+import '../popover/popover.css';
 
 /** One row of tags is one size: the group sets it, an individual tag may override. */
 const TagSizeContext = createContext<ControlSize | null>(null);
@@ -43,7 +45,22 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TagGroupLabel({ 
   );
 });
 
-const List = forwardRef<HTMLDivElement, TagListProps<object>>(function TagGroupList({ className, ...props }, ref) {
+const List = forwardRef<HTMLDivElement, TagListProps<object> & {
+  /**
+   * Show this many tags and fold the rest behind a `+N`. Counting is deliberate: a width-based fold has to
+   * answer what happens while the window resizes, and a row that rearranges under the cursor is worse than
+   * a row that folds at a predictable depth.
+   */
+  maxItems?: number;
+  /** Accessible name for the counter. */
+  overflowLabel?: string;
+}>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, ref) {
+  const items = Children.toArray(children).filter(isValidElement) as Array<ReactElement<{ textValue?: string; children?: ReactNode }>>;
+  const folded = typeof maxItems === 'number' && items.length > maxItems;
+  const visible = folded ? items.slice(0, maxItems) : items;
+  const hidden = folded ? items.slice(maxItems) : [];
+  const size = useContext(TagSizeContext);
+
   return (
     <RACTagList
       ref={ref}
@@ -51,7 +68,31 @@ const List = forwardRef<HTMLDivElement, TagListProps<object>>(function TagGroupL
         cx('rdk-tag-group__list', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
-    />
+    >
+      {visible}
+      {folded ? (
+        <Popover.Trigger>
+          {/* Not a tag: it is not part of the selection, it is a way to see the rest of it. */}
+          <button
+            type='button'
+            aria-label={overflowLabel}
+            data-size={size ?? 'md'}
+            className='rdk-tag-group__more'
+          >
+            +{hidden.length}
+          </button>
+          <Popover.Root placement='bottom start'>
+            <Popover.Panel>
+              <ul className='rdk-tag-group__hidden'>
+                {hidden.map((item, index) => (
+                  <li key={index}>{item.props.textValue ?? (typeof item.props.children === 'string' ? item.props.children : '')}</li>
+                ))}
+              </ul>
+            </Popover.Panel>
+          </Popover.Root>
+        </Popover.Trigger>
+      ) : null}
+    </RACTagList>
   );
 });
 
@@ -63,10 +104,12 @@ export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   shape?: 'pill' | 'rounded';
   /** Leading icon. Tags accept one glyph, never a second action. */
   icon?: ReactNode;
+  /** A face instead of an icon: assignees and people, where the image carries the identity. */
+  avatar?: ReactNode;
 }
 
 const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
-  { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, ...props },
+  { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, avatar, ...props },
   ref,
 ) {
   const groupSize = useContext(TagSizeContext);
@@ -82,6 +125,14 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
     >
       {(renderProps) => (
         <>
+          {avatar ? (
+            <span
+              className='rdk-tag__avatar'
+              aria-hidden='true'
+            >
+              {avatar}
+            </span>
+          ) : null}
           {icon ? (
             <span
               className='rdk-tag__icon'

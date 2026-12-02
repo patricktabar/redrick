@@ -115,4 +115,58 @@
     outline-offset: 1px;
     opacity: 1;
   }
+
+  /* A face is round and smaller than the row: it identifies, it does not decorate. */
+  .rdk-tag__avatar {
+    display: inline-flex;
+    flex: none;
+    inline-size: calc(16px * var(--rdk-scale-space));
+    block-size: calc(16px * var(--rdk-scale-space));
+    margin-inline-start: calc(var(--rdk-space-100) * -0.5);
+    border-radius: var(--rdk-radius-pill);
+    overflow: hidden;
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-tag__avatar > * {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .rdk-tag[data-size='lg'] .rdk-tag__avatar {
+    inline-size: calc(20px * var(--rdk-scale-space));
+    block-size: calc(20px * var(--rdk-scale-space));
+  }
+
+  /* The counter is a tag-shaped button at the end of the row. */
+  .rdk-tag-group__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--rdk-space-50) var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm, var(--rdk-font-family-label-md));
+    font-size: var(--rdk-font-size-label-sm, var(--rdk-font-size-label-md));
+    cursor: pointer;
+  }
+
+  .rdk-tag-group__more:hover {
+    color: var(--rdk-color-fg-default);
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-tag-group__hidden {
+    display: grid;
+    gap: var(--rdk-space-100);
+    margin: 0;
+    padding: var(--rdk-space-200);
+    list-style: none;
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    color: var(--rdk-color-fg-muted);
+  }
 }
