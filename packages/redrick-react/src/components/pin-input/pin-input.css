@@ -1,0 +1,120 @@
+@layer rdk.components {
+  .rdk-pin {
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-sm);
+
+    --rdk-pin-slot-size: 44px;
+    --rdk-pin-slot-font: var(--rdk-font-size-title-sm);
+  }
+
+  .rdk-pin[data-size='sm'] {
+    --rdk-pin-slot-size: 34px;
+    --rdk-pin-slot-font: var(--rdk-font-size-label-lg);
+  }
+
+  .rdk-pin[data-size='lg'] {
+    --rdk-pin-slot-size: 56px;
+    --rdk-pin-slot-font: var(--rdk-font-size-title-lg);
+  }
+
+  .rdk-pin__label {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 500;
+  }
+
+  /*
+   * The frame is the control. The input sits on top of it, transparent, at the same geometry: it keeps the
+   * caret, the selection, the paste and the screen reader, and the slots below it are paint.
+   */
+  .rdk-pin__frame {
+    position: relative;
+    display: grid;
+    inline-size: fit-content;
+    cursor: text;
+  }
+
+  .rdk-pin__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font: inherit;
+    opacity: 0;
+  }
+
+  .rdk-pin__slots {
+    display: flex;
+    gap: var(--rdk-space-100);
+    pointer-events: none;
+  }
+
+  .rdk-pin__slot {
+    display: grid;
+    place-items: center;
+    inline-size: var(--rdk-pin-slot-size);
+    block-size: var(--rdk-pin-slot-size);
+    border: 1px solid var(--rdk-color-border);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-pin-slot-font);
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      box-shadow var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-pin__slot[data-filled] {
+    border-color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-pin__slot[data-active] {
+    border-color: var(--rdk-color-accent);
+    box-shadow: 0 0 0 3px var(--rdk-tone-accent-subtle);
+  }
+
+  .rdk-pin__frame:focus-within .rdk-pin__slot[data-active] {
+    box-shadow: 0 0 0 3px var(--rdk-tone-accent-subtle);
+  }
+
+  .rdk-pin[data-invalid] .rdk-pin__slot {
+    border-color: var(--rdk-color-danger);
+  }
+
+  .rdk-pin[data-invalid] .rdk-pin__slot[data-active] {
+    box-shadow: 0 0 0 3px var(--rdk-tone-danger-subtle);
+  }
+
+  .rdk-pin[data-disabled] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .rdk-pin__description {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-pin__error {
+    margin: 0;
+    color: var(--rdk-color-danger);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-pin__slot {
+      transition: none;
+    }
+  }
+}
