@@ -251,6 +251,8 @@
   /* Every body cell is the same height as the header, table layout or not; the virtualizer overrides
      both from its layout below. */
   .rdk-data-table .rdk-table [role='gridcell'] {
+    /* border-box: the 1px row rule was being added to the 40px, giving a 41px cell under a 40px header. */
+    box-sizing: border-box;
     block-size: var(--rdk-data-table-row-height);
   }
 
