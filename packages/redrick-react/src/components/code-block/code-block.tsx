@@ -45,9 +45,9 @@ const theme: PrismTheme = {
   styles: [
     { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: 'var(--rdk-syntax-comment)', fontStyle: 'italic' } },
     { types: ['punctuation'], style: { color: 'var(--rdk-syntax-punctuation)' } },
-    { types: ['property', 'tag', 'constant', 'symbol', 'deleted'], style: { color: 'var(--rdk-syntax-name)' } },
+    { types: ['property', 'tag', 'constant', 'symbol'], style: { color: 'var(--rdk-syntax-name)' } },
     { types: ['boolean', 'number'], style: { color: 'var(--rdk-syntax-number)' } },
-    { types: ['selector', 'attr-name', 'string', 'char', 'builtin', 'inserted'], style: { color: 'var(--rdk-syntax-string)' } },
+    { types: ['selector', 'attr-name', 'string', 'char', 'builtin'], style: { color: 'var(--rdk-syntax-string)' } },
     { types: ['operator', 'entity', 'url'], style: { color: 'var(--rdk-syntax-punctuation)' } },
     { types: ['atrule', 'attr-value', 'keyword'], style: { color: 'var(--rdk-syntax-keyword)' } },
     { types: ['function', 'class-name'], style: { color: 'var(--rdk-syntax-function)' } },

@@ -70,7 +70,10 @@
     user-select: none;
   }
 
-  /* A changed line is tinted and carries a two-pixel rule on the inline start: colour is not the only cue. */
+  /*
+   * A changed line is tinted, carries a two-pixel rule on the inline start and a sign in the gutter. The code
+   * itself stays ink: a whole line of green text on a green tint is two colours doing one job.
+   */
   .rdk-code__line[data-diff='added'] {
     background: var(--rdk-tone-success-subtle);
     box-shadow: inset 2px 0 0 var(--rdk-tone-success-border);
