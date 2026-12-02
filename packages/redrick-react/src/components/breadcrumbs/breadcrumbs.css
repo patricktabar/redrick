@@ -50,7 +50,7 @@
 
   /* The collapsed segment is a control, not a page: same height as the links around it. */
   .rdk-breadcrumbs__ellipsis {
-    min-inline-size: var(--rdk-space-500);
+    min-inline-size: var(--rdk-space-400);
     padding-inline: var(--rdk-space-100);
     color: var(--rdk-color-fg-muted);
     font-weight: var(--rdk-font-weight-label-md);

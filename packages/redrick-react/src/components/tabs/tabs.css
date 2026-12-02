@@ -121,7 +121,7 @@
   }
 
   .rdk-tabs__tab[data-disabled] {
-    color: var(--rdk-color-fg-disabled);
+    color: var(--rdk-color-fg-subtle);
     cursor: not-allowed;
   }
 
@@ -129,7 +129,7 @@
   .rdk-tabs[data-orientation='vertical'] {
     grid-template-columns: max-content 1fr;
     align-items: start;
-    gap: var(--rdk-space-500);
+    gap: var(--rdk-space-400);
   }
 
   .rdk-tabs[data-orientation='vertical'] .rdk-tabs__bar {
@@ -197,7 +197,7 @@
 
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab[data-selected] {
     background: var(--rdk-color-bg-raised);
-    box-shadow: var(--rdk-elevation-raised);
+    box-shadow: var(--rdk-elevation-surface);
   }
 
   .rdk-tabs[data-variant='soft'] .rdk-tabs__tab {

@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-nav-tree .rdk-tree__content {
-    gap: var(--rdk-space-250);
+    gap: var(--rdk-space-200);
     font-size: var(--rdk-font-size-body-sm);
   }
 

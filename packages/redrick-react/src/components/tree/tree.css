@@ -125,14 +125,14 @@
     position: absolute;
     inset: 0;
     border-radius: var(--rdk-radius-sm);
-    background: var(--rdk-color-accent-subtle);
+    background: var(--rdk-tone-accent-subtle);
     pointer-events: none;
   }
 
   .rdk-tree__drop--root {
     position: absolute;
     inset: 0;
-    border: 2px dashed var(--rdk-color-accent-border);
+    border: 2px dashed var(--rdk-tone-accent-border);
     border-radius: var(--rdk-radius-surface);
     pointer-events: none;
   }
