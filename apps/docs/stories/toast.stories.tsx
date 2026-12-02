@@ -1,6 +1,13 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { createToaster, showToast, Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
-import { useEffect } from 'react';
+import {
+  createToaster,
+  showPromiseToast,
+  showToast,
+  Toast,
+  ToastQueue,
+  type ToastContent,
+} from '@patricktabar/redrick-react/toast';
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Toast' } satisfies Meta;
