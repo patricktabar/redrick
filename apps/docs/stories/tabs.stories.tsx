@@ -106,3 +106,47 @@ export const Overflow: Story = {
     </div>
   ),
 };
+
+/** Three variants: the line slides, the other two fill the selected tab instead. */
+export const Variants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-600)' }}>
+      {(['line', 'enclosed', 'soft'] as const).map((variant) => (
+        <Tabs.Root
+          key={variant}
+          variant={variant}
+          defaultSelectedKey='members'
+        >
+          <Tabs.List aria-label={`${variant} tabs`}>
+            <Tabs.Tab id='members'>Members</Tabs.Tab>
+            <Tabs.Tab id='projects'>Projects</Tabs.Tab>
+            <Tabs.Tab id='settings'>Settings</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel id='members'>Manage your team members.</Tabs.Panel>
+          <Tabs.Panel id='projects'>Everything you shipped.</Tabs.Panel>
+          <Tabs.Panel id='settings'>Name, visibility, actions.</Tabs.Panel>
+        </Tabs.Root>
+      ))}
+    </div>
+  ),
+};
+
+/** Sizes follow the control ladder: sm/md/lg. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Tabs.Root
+          key={size}
+          size={size}
+          defaultSelectedKey='a'
+        >
+          <Tabs.List aria-label={`${size} tabs`}>
+            <Tabs.Tab id='a'>Overview</Tabs.Tab>
+            <Tabs.Tab id='b'>Activity</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
+      ))}
+    </div>
+  ),
+};
