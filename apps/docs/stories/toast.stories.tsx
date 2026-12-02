@@ -1,5 +1,6 @@
 import { Button } from '@patricktabar/redrick-react/button';
 import { createToaster, showToast, Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
+import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Toast' } satisfies Meta;
@@ -227,3 +228,34 @@ export const Toaster: Story = {
     </>
   ),
 };
+
+/** Four placements of the countdown, each on the same 8s toast, for comparison. */
+const progressQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 2 });
+
+function ProgressDemo({ placement }: { placement: 'close' | 'around' | 'top' | 'bottom' }) {
+  useEffect(() => {
+    progressQueue.clear();
+    showToast(
+      progressQueue,
+      {
+        title: 'Deleted 1 invoice',
+        description: 'Undo within 8 seconds',
+        tone: 'danger',
+        action: { label: 'Undo', onAction: () => undefined },
+      },
+      { timeout: 8000 },
+    );
+  }, [placement]);
+  return (
+    <Toast
+      queue={progressQueue}
+      showProgress
+      progressPlacement={placement}
+    />
+  );
+}
+
+export const ProgressClose: Story = { render: () => <ProgressDemo placement='close' /> };
+export const ProgressAround: Story = { render: () => <ProgressDemo placement='around' /> };
+export const ProgressTop: Story = { render: () => <ProgressDemo placement='top' /> };
+export const ProgressBottom: Story = { render: () => <ProgressDemo placement='bottom' /> };
