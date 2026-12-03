@@ -2,7 +2,12 @@ import { Rating } from '@patricktabar/redrick-react/rating';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
-const meta = { title: 'Components/Rating', component: Rating } satisfies Meta<typeof Rating>;
+const meta = {
+  title: 'Components/Rating',
+  component: Rating,
+  // `label` is required, so the stories that only render must still satisfy the type.
+  args: { label: 'Quality' },
+} satisfies Meta<typeof Rating>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
