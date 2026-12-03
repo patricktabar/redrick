@@ -161,6 +161,19 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 5. **`SegmentedControl` is its own family**, composed on `ToggleButtonGroup` with the measured indicator.
 6. **VisuallyHidden stays an allowlisted React Aria export**, documented under Typography; no package.
 
+
+### Decisions taken (2026-12-03)
+
+7. **`shape` is a mode, and it propagates to controls only.** `Toolbar floating` takes `rounded` (default,
+   `radius-lg`) or `pill`; inside a pill bar the controls take the same curve through their own radius token.
+   Applies to `SegmentedControl` (already), `ToggleButtonGroup`, `SplitButton`, `SearchField`; never to data
+   (`TagsInput` chips), grids (`Calendar`) or content (`Tabs` panels).
+8. **`surface` is a mode, and glass is for what floats over content.** `solid` (default) or `glass` using the
+   existing glass tokens over `blur-surface` (8px), always with an `@supports` fallback. Applies to
+   `Toolbar floating`, `Popover`, `Menu.Popover`, `Sheet`, `FloatingPanel`, `Dialog`; never to `Tooltip`
+   (contrast), `Toast` (legibility), listboxes, or cards.
+   Written down in `stories/guides/shape-and-surface.mdx` before the second implementation.
+
 ### Sizing
 
 A ≈ 1 session. B ≈ 3. C ≈ 2. D ≈ 4. E ≈ 4. F ≈ 3. G ≈ 2, charts and formats aside. The order above is
