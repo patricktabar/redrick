@@ -13,7 +13,7 @@
    * Floating is a mode, not a family: the same toolbar, detached from the page and placed where the hand
    * already is. Everything about the buttons inside is unchanged.
    */
-  .rdk-toolbar[data-floating] {
+  .rdk-toolbar--floating {
     position: fixed;
     inset-block-end: var(--rdk-space-400);
     inset-inline: 0;
@@ -62,7 +62,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rdk-toolbar[data-floating] {
+    .rdk-toolbar--floating {
       animation: none;
     }
   }
