@@ -1,0 +1,52 @@
+@layer rdk.components {
+  .rdk-marquee {
+    /* The mask is what turns a hard edge into a fade at both ends. */
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    overflow: hidden;
+    max-inline-size: 100%;
+  }
+
+  .rdk-marquee__track {
+    display: flex;
+    inline-size: max-content;
+    animation: rdk-marquee-scroll var(--rdk-marquee-duration, 30s) linear infinite;
+  }
+
+  .rdk-marquee[data-reverse] .rdk-marquee__track {
+    animation-direction: reverse;
+  }
+
+  .rdk-marquee[data-pause]:hover .rdk-marquee__track,
+  .rdk-marquee[data-pause]:focus-within .rdk-marquee__track {
+    animation-play-state: paused;
+  }
+
+  .rdk-marquee__group {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-marquee-gap, var(--rdk-space-400));
+    padding-inline-end: var(--rdk-marquee-gap, var(--rdk-space-400));
+    flex: none;
+  }
+
+  @keyframes rdk-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Motion is decoration: without it the strip is a scroller, and the content is still all there. */
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-marquee {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    .rdk-marquee__track {
+      animation: none;
+    }
+  }
+}
