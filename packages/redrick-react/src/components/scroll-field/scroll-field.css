@@ -1,0 +1,112 @@
+@layer rdk.components {
+  /*
+   * Three rows of 32px: the one in focus plus a neighbour above and below, faded by a mask so the list reads
+   * as a wheel rather than a cut-off table. The middle row is the value.
+   */
+  .rdk-scroll-field {
+    display: grid;
+    gap: var(--rdk-space-100);
+    justify-items: start;
+    font-family: var(--rdk-font-family-body-sm);
+
+    --rdk-scroll-field-row: calc(32px * var(--rdk-scale-space));
+  }
+
+  .rdk-scroll-field__label {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 500;
+  }
+
+  .rdk-scroll-field__frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    block-size: calc(var(--rdk-scroll-field-row) * 3);
+    padding-inline: var(--rdk-space-200);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-field);
+    outline: none;
+    overflow: hidden;
+  }
+
+  .rdk-scroll-field__frame:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-scroll-field__list {
+    flex: 1 1 auto;
+    block-size: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    /* The mask is what makes it a wheel: the rows above and below dissolve instead of being clipped. */
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+  }
+
+  .rdk-scroll-field__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rdk-scroll-field__row {
+    display: grid;
+    place-items: center;
+    block-size: var(--rdk-scroll-field-row);
+    scroll-snap-align: start;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-title-sm);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-scroll-field__row[data-current] {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-scroll-field__unit {
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-scroll-field[data-digits='2'] .rdk-scroll-field__list {
+    inline-size: 3ch;
+  }
+
+  .rdk-scroll-field[data-digits='3'] .rdk-scroll-field__list {
+    inline-size: 4ch;
+  }
+
+  .rdk-scroll-field[data-digits='4'] .rdk-scroll-field__list {
+    inline-size: 5ch;
+  }
+
+  .rdk-scroll-field[data-disabled] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .rdk-scroll-field__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-scroll-field__row {
+      transition: none;
+    }
+  }
+}
