@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tile.css';
 
-export interface TileProps extends HTMLAttributes<HTMLDivElement> {
+export interface TileProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The face of the tile: an icon, a logo, a screenshot. */
   media?: ReactNode;
   title: ReactNode;
