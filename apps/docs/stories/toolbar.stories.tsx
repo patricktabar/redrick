@@ -94,15 +94,16 @@ export const GlassBar: Story = {
       <div
         style={{
           display: 'grid',
+          gridAutoRows: '1fr',
           gap: 'var(--rdk-space-200)',
           padding: 'var(--rdk-space-400)',
+          blockSize: '100vh',
         }}
       >
-        {Array.from({ length: 14 }, (_, index) => (
+        {Array.from({ length: 9 }, (_, index) => (
           <div
             key={index}
             style={{
-              blockSize: 28,
               borderRadius: 'var(--rdk-radius-sm)',
               background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-subtle)',
             }}
