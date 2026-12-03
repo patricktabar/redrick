@@ -43,7 +43,7 @@ export const Vertical: Story = {
   ),
 };
 
-/** ActionBar: the same toolbar, floating, for the actions a selection unlocks. */
+/** The floating bar takes the system's `radius-lg` by default: it is a surface, like a card. */
 export const Floating: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
@@ -65,6 +65,22 @@ export const Floating: Story = {
       <Toolbar.Separator />
       <Button emphasis='ghost' size='sm'>Archive</Button>
       <Button emphasis='ghost' size='sm'>Tag</Button>
+      <Button emphasis='outline' size='sm'>Delete</Button>
+    </Toolbar.Root>
+  ),
+};
+
+/** `shape='pill'` for two or three short actions — the fully round staging we use for filters. */
+export const PillBar: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Toolbar.Root
+      floating
+      shape='pill'
+      aria-label='Selection actions'
+    >
+      <Button emphasis='ghost' size='sm'>Tag</Button>
+      <Button emphasis='ghost' size='sm'>Archive</Button>
       <Button emphasis='outline' size='sm'>Delete</Button>
     </Toolbar.Root>
   ),

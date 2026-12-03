@@ -101,8 +101,11 @@ Components/Button · Components/ToggleButton · Components/Menu
 <Toolbar.Root floating aria-label='Selection actions'>…</Toolbar.Root>
 ```
 
-`floating` is a **mode**, not a family: the same toolbar, detached from the page, pill-shaped on an overlay
-shadow at the bottom of the viewport, with a 200 ms rise. It is mounted when a selection exists — the bar is an
+`floating` is a **mode**, not a family: the same toolbar, detached from the page, on an overlay shadow at the
+bottom of the viewport, with a 200 ms rise.
+
+Its corner comes from the radius ladder: **`radius-lg` by default**, the same as a card or a popover, and
+`shape='pill'` when the bar holds two or three short actions. It is mounted when a selection exists — the bar is an
 answer to an action the reader just took, and it disappears when the selection does.
 
 Everything inside is unchanged: groups, separators, buttons, roving tab stops. `aria-label` is required because
