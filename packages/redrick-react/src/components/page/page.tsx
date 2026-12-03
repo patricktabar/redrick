@@ -12,7 +12,7 @@ export interface PageProps extends HTMLAttributes<HTMLDivElement> {
  * page instead of a component gallery. It sets nothing else — the header, the toolbar and the content are
  * still yours to compose.
  */
-const Page = forwardRef<HTMLDivElement, PageProps>(function Page(
+const PageRoot = forwardRef<HTMLDivElement, PageProps>(function Page(
   { className, width = 'default', ...props },
   ref,
 ) {
@@ -85,4 +85,4 @@ const PageContent = forwardRef<HTMLDivElement, PageContentProps>(function PageCo
   );
 });
 
-export const Page = { Root: Page, Header: PageHeader, Content: PageContent };
+export const Page = { Root: PageRoot, Header: PageHeader, Content: PageContent };
