@@ -1,18 +1,19 @@
 @layer rdk.components {
   .rdk-rating {
     display: grid;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-150);
     justify-items: start;
 
-    --rdk-rating-star: calc(22px * var(--rdk-scale-space));
+    /* 24px is the smallest hit area that survives a thumb; the glyph fills it. */
+    --rdk-rating-star: calc(24px * var(--rdk-scale-space));
   }
 
   .rdk-rating[data-size='sm'] {
-    --rdk-rating-star: calc(18px * var(--rdk-scale-space));
+    --rdk-rating-star: calc(20px * var(--rdk-scale-space));
   }
 
   .rdk-rating[data-size='lg'] {
-    --rdk-rating-star: calc(28px * var(--rdk-scale-space));
+    --rdk-rating-star: calc(30px * var(--rdk-scale-space));
   }
 
   .rdk-rating__label {
@@ -23,7 +24,7 @@
 
   .rdk-rating__stars {
     display: flex;
-    gap: var(--rdk-space-50);
+    gap: var(--rdk-space-100);
   }
 
   /*
