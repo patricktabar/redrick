@@ -1,0 +1,89 @@
+import { Radio as RACRadio, RadioGroup as RACRadioGroup } from 'react-aria-components';
+import { forwardRef, useState } from 'react';
+import { cx } from '../../lib/cx.ts';
+import { IconStar } from '../../lib/icons.tsx';
+import './rating.css';
+
+export interface RatingProps {
+  /** A whole number, or `null` for "not rated yet". */
+  value?: number | null;
+  defaultValue?: number | null;
+  onValueChange?: (value: number) => void;
+  /** How many stars. Five is the default because the sentence "five stars" already exists. */
+  max?: number;
+  size?: 'sm' | 'md' | 'lg';
+  /** Shows the value, does not change it — a review already given. */
+  isReadOnly?: boolean;
+  isDisabled?: boolean;
+  /** Required: a row of stars with no name is a quiz. */
+  label: string;
+  /** Hide the visible label but keep it for screen readers. */
+  isLabelHidden?: boolean;
+  name?: string;
+  className?: string;
+}
+
+/**
+ * Stars are radios, not buttons. The choice is exclusive, `RadioGroup` already gives arrow-key movement,
+ * a roving tab stop and a form value, and `aria-checked` is exactly "this many stars" to a screen reader.
+ */
+const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
+  {
+    value,
+    defaultValue = null,
+    onValueChange,
+    max = 5,
+    size = 'md',
+    isReadOnly = false,
+    isDisabled = false,
+    label,
+    isLabelHidden = false,
+    name,
+    className,
+  },
+  ref,
+) {
+  const [internal, setInternal] = useState<number | null>(defaultValue);
+  const current = value !== undefined ? value : internal;
+  const stars = Array.from({ length: max }, (_, index) => index + 1);
+
+  return (
+    <RACRadioGroup
+      ref={ref}
+      className={cx('rdk-rating', className)}
+      data-size={size}
+      data-readonly={isReadOnly || undefined}
+      isReadOnly={isReadOnly}
+      isDisabled={isDisabled}
+      name={name}
+      value={current === null ? null : String(current)}
+      onChange={(next) => {
+        const parsed = Number(next);
+        if (value === undefined) setInternal(parsed);
+        onValueChange?.(parsed);
+      }}
+      aria-label={label}
+    >
+      {!isLabelHidden ? <span className='rdk-rating__label'>{label}</span> : null}
+      <div className='rdk-rating__stars'>
+        {stars.map((star) => (
+          <RACRadio
+            key={star}
+            value={String(star)}
+            className={(renderProps) =>
+              cx('rdk-rating__star', renderProps.isSelected && 'rdk-rating__star--on')
+            }
+            data-filled={(current ?? 0) >= star || undefined}
+          >
+            <IconStar />
+            <span className='rdk-rating__sr'>
+              {star} star{star === 1 ? '' : 's'}
+            </span>
+          </RACRadio>
+        ))}
+      </div>
+    </RACRadioGroup>
+  );
+});
+
+export { Rating };

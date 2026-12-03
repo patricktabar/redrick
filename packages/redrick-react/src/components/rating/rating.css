@@ -1,0 +1,96 @@
+@layer rdk.components {
+  .rdk-rating {
+    display: grid;
+    gap: var(--rdk-space-100);
+    justify-items: start;
+
+    --rdk-rating-star: calc(22px * var(--rdk-scale-space));
+  }
+
+  .rdk-rating[data-size='sm'] {
+    --rdk-rating-star: calc(18px * var(--rdk-scale-space));
+  }
+
+  .rdk-rating[data-size='lg'] {
+    --rdk-rating-star: calc(28px * var(--rdk-scale-space));
+  }
+
+  .rdk-rating__label {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 500;
+  }
+
+  .rdk-rating__stars {
+    display: flex;
+    gap: var(--rdk-space-50);
+  }
+
+  /*
+   * An empty star is an outline, a filled one is a solid glyph in the warning ink: the shape carries the
+   * state, so the control survives a greyscale screenshot and a colour-blind reader.
+   */
+  .rdk-rating__star {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--rdk-rating-star);
+    block-size: var(--rdk-rating-star);
+    border-radius: var(--rdk-radius-sm);
+    color: var(--rdk-color-border-strong);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .rdk-rating__star svg {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition:
+      fill var(--rdk-motion-duration) var(--rdk-motion-ease),
+      color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-rating__star[data-filled] {
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-rating__star[data-filled] svg {
+    fill: currentColor;
+  }
+
+  .rdk-rating__star[data-hovered] {
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-rating__star[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-rating[data-readonly] .rdk-rating__star {
+    cursor: default;
+  }
+
+  .rdk-rating[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .rdk-rating__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-rating__star svg {
+      transition: none;
+    }
+  }
+}

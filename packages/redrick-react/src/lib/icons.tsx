@@ -12,6 +12,7 @@ import {
   Info,
   TriangleAlert,
   Copy,
+  Star,
   X,
   type LucideProps,
 } from 'lucide-react';
@@ -55,5 +56,6 @@ export const IconCheck = makeIcon(Check, 'sm');
 export const IconCopy = makeIcon(Copy, 'sm');
 export const IconAlert = makeIcon(TriangleAlert);
 export const IconInfo = makeIcon(Info);
+export const IconStar = makeIcon(Star);
 export const IconEye = makeIcon(Eye, 'sm');
 export const IconEyeOff = makeIcon(EyeOff, 'sm');
