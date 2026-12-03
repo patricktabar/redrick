@@ -45,7 +45,6 @@ export const Playground: Story = {
         </Sheet.Panel>
       </Sheet.Overlay>
     </Sheet.Trigger>
-    </div>
   ),
 };
 
@@ -75,7 +74,6 @@ export const Bottom: Story = {
         </Sheet.Panel>
       </Sheet.Overlay>
     </Sheet.Trigger>
-    </div>
   ),
 };
 
