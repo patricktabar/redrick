@@ -29,8 +29,14 @@
     animation: rdk-toolbar-rise 200ms var(--rdk-motion-ease) both;
   }
 
+  /*
+   * A pill bar with square-ish buttons inside is two shapes in one object. The radius travels as the
+   * component's own token, so every control inside — buttons, toggles, the menu trigger — takes the curve
+   * without a `!important` and without knowing this file exists.
+   */
   .rdk-toolbar--floating-pill {
     border-radius: var(--rdk-radius-pill);
+    --rdk-button-radius: var(--rdk-radius-pill);
   }
 
   @keyframes rdk-toolbar-rise {
