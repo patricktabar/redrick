@@ -1,0 +1,70 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './metrics-card.css';
+
+export type MetricTrend = 'up' | 'down' | 'flat';
+
+export interface MetricDelta {
+  /** The change, already formatted: `+12.4%`, `−3 deploys`. */
+  value: string;
+  /** Good, bad, or neither — a drop in latency is a win, and only you know which way is good. */
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  direction?: MetricTrend;
+}
+
+export interface MetricsCardProps extends HTMLAttributes<HTMLDivElement> {
+  label: ReactNode;
+  /** The number. A string, because formatting belongs to `@patricktabar/redrick-formats`. */
+  value: ReactNode;
+  /** The unit or qualifier, set small beside the value: `ms`, `of 1,284`, `%`. */
+  unit?: ReactNode;
+  delta?: MetricDelta;
+  /** What the delta is measured against — `vs. last 30 days`. */
+  comparison?: ReactNode;
+  /** A chart, a sparkline, anything that needs the width. */
+  children?: ReactNode;
+}
+
+/**
+ * One number with its context. The card is not a chart with a number on top: the number is the point, the
+ * delta answers "is that good", and the comparison says against what.
+ */
+const MetricsCard = forwardRef<HTMLDivElement, MetricsCardProps>(function MetricsCard(
+  { className, label, value, unit, delta, comparison, children, ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-metrics-card', className)}
+      {...props}
+    >
+      <span className='rdk-metrics-card__label'>{label}</span>
+      <span className='rdk-metrics-card__value-row'>
+        <span className='rdk-metrics-card__value'>{value}</span>
+        {unit ? <span className='rdk-metrics-card__unit'>{unit}</span> : null}
+      </span>
+      {delta ? (
+        <span
+          className='rdk-metrics-card__delta'
+          data-tone={delta.tone ?? 'neutral'}
+          data-direction={delta.direction ?? 'flat'}
+        >
+          <span
+            className='rdk-metrics-card__arrow'
+            aria-hidden='true'
+          >
+            {delta.direction === 'up' ? '↑' : delta.direction === 'down' ? '↓' : '→'}
+          </span>
+          {delta.value}
+          {comparison ? <span className='rdk-metrics-card__comparison'>{comparison}</span> : null}
+        </span>
+      ) : comparison ? (
+        <span className='rdk-metrics-card__comparison'>{comparison}</span>
+      ) : null}
+      {children ? <div className='rdk-metrics-card__slot'>{children}</div> : null}
+    </div>
+  );
+});
+
+export { MetricsCard };

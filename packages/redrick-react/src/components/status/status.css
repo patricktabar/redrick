@@ -1,0 +1,78 @@
+@layer rdk.components {
+  .rdk-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+
+    --rdk-status-dot: 8px;
+  }
+
+  .rdk-status[data-size='sm'] {
+    gap: var(--rdk-space-50);
+    font-size: var(--rdk-font-size-label-sm);
+
+    --rdk-status-dot: 6px;
+  }
+
+  .rdk-status__dot {
+    flex: none;
+    inline-size: var(--rdk-status-dot);
+    block-size: var(--rdk-status-dot);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tone-neutral-solid);
+  }
+
+  .rdk-status[data-tone='accent'] .rdk-status__dot {
+    background: var(--rdk-color-accent-bg);
+  }
+
+  .rdk-status[data-tone='success'] .rdk-status__dot {
+    background: var(--rdk-tone-success-solid);
+  }
+
+  .rdk-status[data-tone='warning'] .rdk-status__dot {
+    background: var(--rdk-tone-warning-solid);
+  }
+
+  .rdk-status[data-tone='danger'] .rdk-status__dot {
+    background: var(--rdk-tone-danger-solid);
+  }
+
+  .rdk-status__label {
+    white-space: nowrap;
+  }
+
+  /* The breathing dot is the only motion here, and it stops when asked. */
+  .rdk-status[data-pulse] .rdk-status__dot {
+    position: relative;
+  }
+
+  .rdk-status[data-pulse] .rdk-status__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: rdk-status-pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes rdk-status-pulse {
+    from {
+      opacity: 0.6;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 2.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-status[data-pulse] .rdk-status__dot::after {
+      animation: none;
+    }
+  }
+}

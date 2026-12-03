@@ -1,0 +1,90 @@
+@layer rdk.components {
+  /*
+   * A state is a centred block with a ceiling on its width: text that runs the full width of a dashboard is
+   * read once and abandoned. 42ch is the measure, whether the container is 400px or 1400px.
+   */
+  .rdk-info-state {
+    display: grid;
+    justify-items: center;
+    gap: var(--rdk-space-150);
+    max-inline-size: 42ch;
+    margin-inline: auto;
+    padding-block: var(--rdk-space-600);
+    text-align: center;
+
+    --rdk-info-state-icon: 40px;
+  }
+
+  .rdk-info-state[data-size='sm'] {
+    gap: var(--rdk-space-100);
+    padding-block: var(--rdk-space-400);
+
+    --rdk-info-state-icon: 28px;
+  }
+
+  .rdk-info-state__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--rdk-info-state-icon);
+    block-size: var(--rdk-info-state-icon);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-subtle);
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-info-state__icon svg {
+    inline-size: 55%;
+    block-size: 55%;
+  }
+
+  .rdk-info-state[data-tone='accent'] .rdk-info-state__icon {
+    background: var(--rdk-tone-accent-subtle);
+    color: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-info-state[data-tone='success'] .rdk-info-state__icon {
+    background: var(--rdk-tone-success-subtle);
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-info-state[data-tone='warning'] .rdk-info-state__icon {
+    background: var(--rdk-tone-warning-subtle);
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-info-state[data-tone='danger'] .rdk-info-state__icon {
+    background: var(--rdk-tone-danger-subtle);
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-info-state__title {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-title-md);
+    font-size: var(--rdk-font-size-title-md);
+    font-weight: 600;
+    line-height: var(--rdk-line-height-title-md);
+    text-wrap: balance;
+  }
+
+  .rdk-info-state[data-size='sm'] .rdk-info-state__title {
+    font-size: var(--rdk-font-size-title-sm);
+  }
+
+  .rdk-info-state__description {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+    text-wrap: pretty;
+  }
+
+  .rdk-info-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--rdk-space-150);
+    margin-block-start: var(--rdk-space-100);
+  }
+}
