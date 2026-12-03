@@ -1,0 +1,103 @@
+@layer rdk.components {
+  /*
+   * A page has a measure and a rhythm. The measure is a token, not a magic number in every app; the rhythm
+   * is one gap, so a header, a toolbar and a grid sit at the same distance from each other everywhere.
+   */
+  .rdk-page {
+    display: grid;
+    gap: var(--rdk-space-400);
+    max-inline-size: calc(1200px * var(--rdk-scale-space));
+    margin-inline: auto;
+    padding: var(--rdk-space-500, var(--rdk-space-400)) var(--rdk-space-400) var(--rdk-space-600);
+  }
+
+  .rdk-page[data-width='wide'] {
+    max-inline-size: calc(1600px * var(--rdk-scale-space));
+  }
+
+  .rdk-page[data-width='full'] {
+    max-inline-size: none;
+  }
+
+  .rdk-page__header {
+    display: grid;
+    gap: var(--rdk-space-150);
+    padding-block-end: var(--rdk-space-300);
+  }
+
+  .rdk-page__header[data-divider] {
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-page__breadcrumbs {
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-page__title-row {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--rdk-space-300);
+  }
+
+  .rdk-page__titles {
+    display: grid;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+  }
+
+  /* The page title is the one headline that is allowed to be serif and large: it is the screen's name. */
+  .rdk-page__title {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-headline-md);
+    font-size: var(--rdk-font-size-headline-md);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .rdk-page__description {
+    margin: 0;
+    max-inline-size: 68ch;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-md);
+    font-size: var(--rdk-font-size-body-md);
+    line-height: var(--rdk-line-height-body-md);
+    text-wrap: pretty;
+  }
+
+  .rdk-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-100);
+    flex: none;
+  }
+
+  .rdk-page__metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-150);
+  }
+
+  /* Tabs touch the divider they sit on: no gap, or the rule floats. */
+  .rdk-page__tabs {
+    margin-block-end: calc(-1 * var(--rdk-space-300) - 1px);
+  }
+
+  .rdk-page__content {
+    display: grid;
+    gap: var(--rdk-space-400);
+    min-inline-size: 0;
+  }
+
+  .rdk-page__content[data-layout='grid'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: var(--rdk-space-300);
+    align-items: start;
+  }
+}

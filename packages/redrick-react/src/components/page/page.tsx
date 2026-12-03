@@ -1,0 +1,88 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './page.css';
+
+export interface PageProps extends HTMLAttributes<HTMLDivElement> {
+  /** `wide` lifts the 1200px ceiling: for a data table or a board, where columns are the point. */
+  width?: 'default' | 'wide' | 'full';
+}
+
+/**
+ * The shell every screen sits in: a measure, a rhythm, and the two paddings that make a page look like a
+ * page instead of a component gallery. It sets nothing else — the header, the toolbar and the content are
+ * still yours to compose.
+ */
+const Page = forwardRef<HTMLDivElement, PageProps>(function Page(
+  { className, width = 'default', ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-page', className)}
+      data-width={width}
+      {...props}
+    />
+  );
+});
+
+export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** The trail above the title. A node, because the last crumb is usually a menu. */
+  breadcrumbs?: ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
+  /** Statuses, tags, owner — anything that qualifies the title without competing with it. */
+  metadata?: ReactNode;
+  /** Buttons. One primary at most. */
+  actions?: ReactNode;
+  /** Tabs or a filter bar, directly under the title, touching the divider. */
+  tabs?: ReactNode;
+  /** Show the hairline between header and content. On by default: a page needs a horizon. */
+  divider?: boolean;
+}
+
+const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHeader(
+  { className, breadcrumbs, title, description, metadata, actions, tabs, divider = true, ...props },
+  ref,
+) {
+  return (
+    <header
+      ref={ref as React.Ref<HTMLElement>}
+      className={cx('rdk-page__header', className)}
+      data-divider={divider || undefined}
+      {...(props as HTMLAttributes<HTMLElement>)}
+    >
+      {breadcrumbs ? <div className='rdk-page__breadcrumbs'>{breadcrumbs}</div> : null}
+      <div className='rdk-page__title-row'>
+        <div className='rdk-page__titles'>
+          <h1 className='rdk-page__title'>{title}</h1>
+          {description ? <p className='rdk-page__description'>{description}</p> : null}
+        </div>
+        {actions ? <div className='rdk-page__actions'>{actions}</div> : null}
+      </div>
+      {metadata ? <div className='rdk-page__metadata'>{metadata}</div> : null}
+      {tabs ? <div className='rdk-page__tabs'>{tabs}</div> : null}
+    </header>
+  );
+});
+
+export interface PageContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** `grid` for cards and boards, `stack` for prose and forms. */
+  layout?: 'stack' | 'grid';
+}
+
+const PageContent = forwardRef<HTMLDivElement, PageContentProps>(function PageContent(
+  { className, layout = 'stack', ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-page__content', className)}
+      data-layout={layout}
+      {...props}
+    />
+  );
+});
+
+export const Page = { Root: Page, Header: PageHeader, Content: PageContent };
