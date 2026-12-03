@@ -1,0 +1,39 @@
+@layer rdk.components {
+  /* A copy affordance is a button that says what it did, in the same place, for a second and a half. */
+  .rdk-clipboard {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    padding: var(--rdk-space-50) var(--rdk-space-150);
+    border: 1px solid transparent;
+    border-radius: var(--rdk-radius-md);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    cursor: pointer;
+    transition:
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-clipboard:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-clipboard[data-copied] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-clipboard:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-clipboard {
+      transition: none;
+    }
+  }
+}
