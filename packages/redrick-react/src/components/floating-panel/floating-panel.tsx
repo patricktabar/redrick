@@ -59,10 +59,11 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
     const move = (event: globalThis.PointerEvent) => {
       const start = dragging.current;
       if (!start) return;
+      // The position is an inset from the bottom-right corner, so a drag to the left *increases* it.
       setPosition(
         clamp({
-          x: start.startX + (event.clientX - start.pointerX),
-          y: start.startY + (event.clientY - start.pointerY),
+          x: start.startX - (event.clientX - start.pointerX),
+          y: start.startY - (event.clientY - start.pointerY),
         }),
       );
     };
@@ -90,11 +91,12 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Same inversion: the panel is anchored to the bottom-right, so moving it left grows the right inset.
     const deltas: Record<string, [number, number]> = {
-      ArrowUp: [0, -keyboardStep],
-      ArrowDown: [0, keyboardStep],
-      ArrowLeft: [-keyboardStep, 0],
-      ArrowRight: [keyboardStep, 0],
+      ArrowUp: [0, keyboardStep],
+      ArrowDown: [0, -keyboardStep],
+      ArrowLeft: [keyboardStep, 0],
+      ArrowRight: [-keyboardStep, 0],
     };
     const delta = deltas[event.key];
     if (!delta) return;
