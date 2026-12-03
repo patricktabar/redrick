@@ -89,7 +89,8 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
     if (settle.current) window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => {
       const next = toIndex(min + Math.round(list.scrollTop / rowHeight.current) * step);
-      if (values[next] !== current) commit(values[next]);
+      const settled = values[next];
+      if (settled !== undefined && settled !== current) commit(settled);
     }, 130);
   };
 
@@ -99,7 +100,9 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
     if (delta === undefined) return;
     event.preventDefault();
     const next = Math.min(Math.max(index + delta, 0), values.length - 1);
-    commit(values[next]);
+    const nextValue = values[next];
+    if (nextValue === undefined) return;
+    commit(nextValue);
     scrollToIndex(next, true);
   };
 
