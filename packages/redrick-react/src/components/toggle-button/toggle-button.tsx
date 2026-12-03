@@ -54,18 +54,28 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
 });
 
 export interface ToggleButtonGroupProps2 extends ToggleButtonGroupProps {
+  /**
+   * `rounded` is the control ladder; `pill` rounds the track and every button inside it, so one form
+   * travels through the whole group.
+   */
+  shape?: 'rounded' | 'pill';
   children?: ReactNode;
 }
 
 export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupProps2>(function ToggleButtonGroup(
-  { className, children, ...props },
+  { className, children, shape = 'rounded', ...props },
   ref,
 ) {
   return (
     <RACToggleButtonGroup
       ref={ref}
       className={(renderProps) =>
-        cx('rdk-toggle-group', typeof className === 'function' ? className(renderProps) : className)
+        cx(
+          'rdk-toggle-group',
+          // A class, not `data-shape`: React Aria filters unknown data attributes off the group.
+          shape === 'pill' && 'rdk-toggle-group--pill',
+          typeof className === 'function' ? className(renderProps) : className,
+        )
       }
       {...props}
     >

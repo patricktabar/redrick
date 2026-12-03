@@ -35,4 +35,13 @@
     --rdk-button-border: transparent;
     --rdk-button-shadow: var(--rdk-elevation-surface);
   }
+
+  /* One form for the track and the segments inside it: two radii in one control read as a mistake. */
+  .rdk-toggle-group--pill {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-toggle-group--pill .rdk-button {
+    --rdk-button-radius: var(--rdk-radius-pill);
+  }
 }

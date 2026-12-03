@@ -20,6 +20,8 @@ export interface SplitButtonProps {
   onItemAction?: (id: string) => void;
   emphasis?: 'solid' | 'outline';
   size?: 'sm' | 'md';
+  /** `rounded` follows the control ladder; `pill` rounds both halves and keeps the seam. */
+  shape?: 'rounded' | 'pill';
   isDisabled?: boolean;
   /** Accessible name for the toggle. Defaults to "More actions". */
   menuLabel?: string;
@@ -41,6 +43,7 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
     onItemAction,
     emphasis = 'solid',
     size = 'md',
+    shape = 'rounded',
     isDisabled = false,
     menuLabel = 'More actions',
     className,
@@ -50,9 +53,9 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
   return (
     <div
       ref={ref}
-      className={cx('rdk-split-button', className)}
       data-emphasis={emphasis}
       data-size={size}
+      className={cx('rdk-split-button', shape === 'pill' && 'rdk-split-button--pill', className)}
     >
       <Button
         className='rdk-split-button__primary rdk-button'

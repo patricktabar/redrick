@@ -58,4 +58,19 @@
   .rdk-split-button[data-size='sm'] .rdk-split-button__toggle {
     inline-size: calc(24px * var(--rdk-scale-space));
   }
+
+  /*
+   * Pill: both halves take the pill radius, but the inner edges stay square so the two halves still meet.
+   * `--rdk-button-radius` is declared on the button, so the primary needs the descendant selector.
+   */
+  .rdk-split-button--pill .rdk-split-button__primary {
+    --rdk-button-radius: var(--rdk-radius-pill);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .rdk-split-button--pill .rdk-split-button__toggle {
+    border-start-end-radius: var(--rdk-radius-pill);
+    border-end-end-radius: var(--rdk-radius-pill);
+  }
 }

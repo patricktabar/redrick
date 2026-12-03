@@ -36,11 +36,19 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { side?: SheetSid
   );
 });
 
-const Panel = forwardRef<HTMLDivElement, DialogProps>(function SheetPanel({ className, ...props }, ref) {
+export interface SheetPanelProps extends DialogProps {
+  /** `solid` by default; `glass` frosts the panel over the page it slides across. */
+  surface?: 'solid' | 'glass';
+}
+
+const Panel = forwardRef<HTMLDivElement, SheetPanelProps>(function SheetPanel(
+  { className, surface = 'solid', ...props },
+  ref,
+) {
   return (
     <RACDialog
       ref={ref}
-      className={cx('rdk-sheet__panel', className)}
+      className={cx('rdk-sheet__panel', surface === 'glass' && 'rdk-surface-glass', className)}
       {...props}
     />
   );
