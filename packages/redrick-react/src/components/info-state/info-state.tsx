@@ -4,7 +4,7 @@ import './info-state.css';
 
 export type InfoStateTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
-export interface InfoStateProps extends HTMLAttributes<HTMLDivElement> {
+export interface InfoStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The mark above the title: an icon, or an illustration when the screen has room for one. */
   icon?: ReactNode;
   title: ReactNode;
