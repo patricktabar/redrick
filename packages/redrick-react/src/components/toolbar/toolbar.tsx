@@ -9,10 +9,15 @@ export interface ToolbarRootProps extends ToolbarProps {
    * It is the ActionBar pattern — a selection is made, and the actions arrive where the hand is.
    */
   floating?: boolean;
+  /**
+   * The floating bar's corner, from the system's ladder: `rounded` is `--rdk-radius-lg`, the same as a card
+   * or a popover; `pill` is the fully round shape, for two or three short actions.
+   */
+  shape?: 'rounded' | 'pill';
 }
 
 const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
-  { className, floating = false, ...props },
+  { className, floating = false, shape = 'rounded', ...props },
   ref,
 ) {
   return (
@@ -23,6 +28,7 @@ const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
           'rdk-toolbar',
           // React Aria filters unknown `data-*` off the toolbar, so the mode travels as a class.
           floating && 'rdk-toolbar--floating',
+          floating && shape === 'pill' && 'rdk-toolbar--floating-pill',
           typeof className === 'function' ? className(renderProps) : className,
         )
       }

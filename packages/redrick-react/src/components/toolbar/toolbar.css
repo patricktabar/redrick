@@ -22,10 +22,15 @@
     margin-inline: auto;
     padding: var(--rdk-space-100);
     border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: var(--rdk-radius-pill);
+    /* The system's own corner by default: the bar is a surface, and surfaces are `radius-lg`. */
+    border-radius: var(--rdk-radius-lg);
     background: var(--rdk-color-bg-surface);
     box-shadow: var(--rdk-elevation-overlay);
     animation: rdk-toolbar-rise 200ms var(--rdk-motion-ease) both;
+  }
+
+  .rdk-toolbar--floating-pill {
+    border-radius: var(--rdk-radius-pill);
   }
 
   @keyframes rdk-toolbar-rise {
