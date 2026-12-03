@@ -81,8 +81,13 @@
     color: transparent;
   }
 
-  /* Frosted: the page shows through as colour and motion, never as readable text. */
-  [data-rdk-surface='glass'] {
+  /*
+   * Frosted: the page shows through as colour and motion, never as readable text. Exposed twice — as the
+   * `data-rdk-surface` attribute for our own elements, and as a class for React Aria components, whose
+   * `filterDOMProps` drops unknown `data-*` before it reaches the DOM.
+   */
+  [data-rdk-surface='glass'],
+  .rdk-surface-glass {
     background: var(--rdk-color-glass);
     border: 1px solid var(--rdk-color-glass-border);
     backdrop-filter: blur(var(--rdk-blur-xl)) saturate(1.6);
@@ -92,7 +97,8 @@
   }
 
   /* Thin glass for anywhere the surface has to stay cheap: menus, popovers, toolbars. */
-  [data-rdk-surface='glass-thin'] {
+  [data-rdk-surface='glass-thin'],
+  .rdk-surface-glass-thin {
     background: var(--rdk-color-glass);
     border: 1px solid var(--rdk-color-glass-border);
     backdrop-filter: blur(var(--rdk-blur-md)) saturate(1.3);
@@ -168,5 +174,16 @@
       color-mix(in oklab, var(--rdk-color-success-4, var(--rdk-color-accent-4)) 62%, transparent),
       transparent 62%
     );
+  }
+
+  /* Without backdrop-filter the page would show through unblurred: fall back to a solid surface. */
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-rdk-surface='glass'],
+    .rdk-surface-glass,
+    [data-rdk-surface='glass-thin'],
+    .rdk-surface-glass-thin {
+      background: var(--rdk-color-bg-surface);
+      backdrop-filter: none;
+    }
   }
 }

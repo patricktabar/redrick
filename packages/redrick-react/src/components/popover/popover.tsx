@@ -16,13 +16,25 @@ import './popover.css';
 
 const Trigger = RACDialogTrigger;
 
-const Root = forwardRef<HTMLDivElement, PopoverProps>(function PopoverRoot({ className, ...props }, ref) {
+export interface PopoverRootProps extends PopoverProps {
+  /** `solid` by default; `glass` frosts the panel for a popover that floats over content. */
+  surface?: 'solid' | 'glass';
+}
+
+const Root = forwardRef<HTMLDivElement, PopoverRootProps>(function PopoverRoot(
+  { className, surface = 'solid', ...props },
+  ref,
+) {
   return (
     <RACPopover
       ref={ref}
       data-rdk-sheen='true'
       className={(renderProps) =>
-        cx('rdk-popover', typeof className === 'function' ? className(renderProps) : className)
+        cx(
+          'rdk-popover',
+          surface === 'glass' && 'rdk-surface-glass-thin',
+          typeof className === 'function' ? className(renderProps) : className,
+        )
       }
       {...props}
     />

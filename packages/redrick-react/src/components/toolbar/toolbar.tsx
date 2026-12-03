@@ -14,10 +14,15 @@ export interface ToolbarRootProps extends ToolbarProps {
    * or a popover; `pill` is the fully round shape, for two or three short actions.
    */
   shape?: 'rounded' | 'pill';
+  /**
+   * `solid` is the system surface; `glass` frosts the bar so the page shows through as motion and colour.
+   * Only meaningful for `floating` — a bar in the page flow has nothing behind it.
+   */
+  surface?: 'solid' | 'glass';
 }
 
 const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
-  { className, floating = false, shape = 'rounded', ...props },
+  { className, floating = false, shape = 'rounded', surface = 'solid', ...props },
   ref,
 ) {
   return (
@@ -29,6 +34,7 @@ const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
           // React Aria filters unknown `data-*` off the toolbar, so the mode travels as a class.
           floating && 'rdk-toolbar--floating',
           floating && shape === 'pill' && 'rdk-toolbar--floating-pill',
+          floating && surface === 'glass' && 'rdk-surface-glass-thin',
           typeof className === 'function' ? className(renderProps) : className,
         )
       }
