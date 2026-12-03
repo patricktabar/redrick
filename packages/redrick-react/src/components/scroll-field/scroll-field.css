@@ -41,6 +41,8 @@
     flex: 1 1 auto;
     block-size: 100%;
     overflow-y: auto;
+    /* One row of padding above and below, so the first and last values can reach the middle. */
+    padding-block: var(--rdk-scroll-field-row);
     scroll-snap-type: y mandatory;
     scrollbar-width: none;
     /* The mask is what makes it a wheel: the rows above and below dissolve instead of being clipped. */
@@ -61,7 +63,7 @@
     display: grid;
     place-items: center;
     block-size: var(--rdk-scroll-field-row);
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     color: var(--rdk-color-fg-subtle);
     font-family: var(--rdk-font-family-mono);
     font-size: var(--rdk-font-size-title-sm);
