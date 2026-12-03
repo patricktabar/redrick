@@ -17,7 +17,7 @@ export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
  * `dl` / `dt` / `dd`, not a table and not a stack of divs: a description list is what this is, and the
  * semantics are what makes "Owner: Ada Lovelace" a pair rather than two unrelated strings.
  */
-const DescriptionList = forwardRef<HTMLDListElement, DescriptionListProps>(function DescriptionList(
+const DescriptionListRoot = forwardRef<HTMLDListElement, DescriptionListProps>(function DescriptionList(
   { className, children, layout = 'inline', columns = 2, ...props },
   ref,
 ) {
@@ -61,4 +61,4 @@ const DescriptionListItem = forwardRef<HTMLDivElement, DescriptionListItemProps>
   );
 });
 
-export const DescriptionList = { Root: DescriptionList, Item: DescriptionListItem };
+export const DescriptionList = { Root: DescriptionListRoot, Item: DescriptionListItem };
