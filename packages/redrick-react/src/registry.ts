@@ -105,6 +105,7 @@ const rows: Row[] = [
   ['split-view', 'SplitView', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['tile', 'Tile', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['marquee', 'Marquee', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
+  ['carousel', 'Carousel', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['masonry', 'Masonry', 'D', [], ['Root', 'Item'], { size: false, variant: false, tone: false }],
   ['status', 'Status', 'C', [], ['Root'], { size: true, variant: false, tone: true }],
   ['info-state', 'InfoState', 'C', [], ['Root'], { size: true, variant: false, tone: true }],

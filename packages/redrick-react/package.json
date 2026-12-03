@@ -41,6 +41,11 @@
       "import": "./dist/components/calendar/index.js"
     },
     "./calendar/styles.css": "./dist/components/calendar/calendar.css",
+    "./carousel": {
+      "types": "./dist/components/carousel/index.d.ts",
+      "import": "./dist/components/carousel/index.js"
+    },
+    "./carousel/styles.css": "./dist/components/carousel/carousel.css",
     "./checkbox": {
       "types": "./dist/components/checkbox/index.d.ts",
       "import": "./dist/components/checkbox/index.js"
