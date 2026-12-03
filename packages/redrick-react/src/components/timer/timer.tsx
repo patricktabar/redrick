@@ -29,7 +29,10 @@ export function useCountdown({ duration, onComplete, autoStart = false }: UseCou
   const [status, setStatus] = useState<TimerStatus>(autoStart ? 'running' : 'idle');
   const endAt = useRef<number>(0);
   const complete = useRef(onComplete);
-  complete.current = onComplete;
+  // Assigned in an effect, not during render: a ref written while rendering is invisible to React.
+  useEffect(() => {
+    complete.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     if (status !== 'running') return;
