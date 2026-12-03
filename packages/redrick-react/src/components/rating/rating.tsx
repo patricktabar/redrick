@@ -5,7 +5,10 @@ import { IconStar } from '../../lib/icons.tsx';
 import './rating.css';
 
 export interface RatingProps {
-  /** A whole number, or `null` for "not rated yet". */
+  /**
+   * A number, or `null` for "not rated yet". Interaction moves in whole stars; a fraction is how a
+   * computed average is shown — 4.5 draws a half star.
+   */
   value?: number | null;
   defaultValue?: number | null;
   onValueChange?: (value: number) => void;
@@ -66,22 +69,35 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     >
       {!isLabelHidden ? <span className='rdk-rating__label'>{label}</span> : null}
       <div className='rdk-rating__stars'>
-        {stars.map((star) => (
-          <RACRadio
-            key={star}
-            value={String(star)}
-            className={(renderProps) =>
-              cx('rdk-rating__star', renderProps.isSelected && 'rdk-rating__star--on')
-            }
-            data-filled={(current ?? 0) >= star || undefined}
-          >
-            <IconStar />
-            <span className='rdk-rating__sr'>
-              {star} star{star === 1 ? '' : 's'}
-            </span>
-          </RACRadio>
-        ))}
+        {stars.map((star) => {
+          // 4.5 means the fifth star is half drawn: the fraction is a fact about the average, not a value
+          // the group can hold, so the radio underneath still says "5 stars" for the keyboard.
+          const fill = Math.min(Math.max((current ?? 0) - (star - 1), 0), 1);
+          return (
+            <RACRadio
+              key={star}
+              value={String(star)}
+              className={(renderProps) =>
+                cx('rdk-rating__star', renderProps.isSelected && 'rdk-rating__star--on')
+              }
+              data-filled={(fill > 0) || undefined}
+              data-half={(fill > 0 && fill < 1) || undefined}
+            >
+              <IconStar className='rdk-rating__star-outline' />
+              <IconStar
+                className='rdk-rating__star-solid'
+                style={{ clipPath: `inset(0 ${(1 - fill) * 100}% 0 0)` }}
+              />
+              <span className='rdk-rating__sr'>
+                {star} star{star === 1 ? '' : 's'}
+              </span>
+            </RACRadio>
+          );
+        })}
       </div>
+      {current !== null && !Number.isInteger(current) ? (
+        <span className='rdk-rating__sr'>{`Rated ${current} out of ${max}`}</span>
+      ) : null}
     </RACRadioGroup>
   );
 });

@@ -42,7 +42,9 @@
     outline: none;
   }
 
+  /* Two glyphs in one cell: the outline, and the solid copy clipped to the fraction. */
   .rdk-rating__star svg {
+    grid-area: 1 / 1;
     inline-size: 100%;
     block-size: 100%;
     fill: transparent;
@@ -58,8 +60,18 @@
     color: var(--rdk-tone-warning-text);
   }
 
-  .rdk-rating__star[data-filled] svg {
+  .rdk-rating__star-solid {
     fill: currentColor;
+    stroke: currentColor;
+  }
+
+  /* A half star keeps the outline's grey on the empty side, so the boundary is a fill, not a cut. */
+  .rdk-rating__star-outline {
+    color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-rating__star[data-filled] .rdk-rating__star-outline {
+    color: var(--rdk-tone-warning-text);
   }
 
   .rdk-rating__star[data-hovered] {
