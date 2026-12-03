@@ -104,10 +104,18 @@ export const GlassBar: Story = {
           <div
             key={index}
             style={{
+              display: 'flex',
+              alignItems: 'center',
+              padding: '0 var(--rdk-space-200)',
               borderRadius: 'var(--rdk-radius-sm)',
               background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-subtle)',
+              color: 'var(--rdk-color-fg-muted)',
+              fontFamily: 'var(--rdk-font-family-label-md)',
+              fontSize: 'var(--rdk-font-size-label-md)',
             }}
-          />
+          >
+            Deployment {index + 1} · Apollo
+          </div>
         ))}
       </div>
       <Toolbar.Root
