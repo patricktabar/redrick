@@ -1,0 +1,111 @@
+@layer rdk.components {
+  /*
+   * Three columns: time, dot, body. The rail is drawn on the dot's own column as a pseudo-element, so it
+   * passes through every dot without a separate absolutely-positioned line to keep in sync.
+   */
+  .rdk-timeline {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rdk-timeline__item {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: var(--rdk-space-200);
+    padding-block: var(--rdk-space-150);
+    align-items: start;
+  }
+
+  .rdk-timeline[data-time='inline'] .rdk-timeline__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rdk-timeline__time {
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-block-start: 2px;
+  }
+
+  .rdk-timeline[data-time='inline'] .rdk-timeline__time {
+    display: none;
+  }
+
+  .rdk-timeline__dot {
+    position: relative;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-block-start: 6px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tone-neutral-solid);
+    outline: 3px solid var(--rdk-color-bg-canvas);
+    outline-offset: 0;
+    z-index: 1;
+  }
+
+  /* The rail runs from this dot to the next one, and stops at the last. */
+  .rdk-timeline__dot::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    inline-size: 1px;
+    block-size: calc(var(--rdk-space-150) * 2 + 10px);
+    translate: -50% 6px;
+    background: var(--rdk-color-border-subtle);
+  }
+
+  .rdk-timeline__item[data-last] .rdk-timeline__dot::after {
+    display: none;
+  }
+
+  .rdk-timeline__item[data-tone='accent'] .rdk-timeline__dot {
+    background: var(--rdk-color-accent-bg);
+  }
+
+  .rdk-timeline__item[data-tone='success'] .rdk-timeline__dot {
+    background: var(--rdk-tone-success-solid);
+  }
+
+  .rdk-timeline__item[data-tone='warning'] .rdk-timeline__dot {
+    background: var(--rdk-tone-warning-solid);
+  }
+
+  .rdk-timeline__item[data-tone='danger'] .rdk-timeline__dot {
+    background: var(--rdk-tone-danger-solid);
+  }
+
+  .rdk-timeline__body {
+    display: grid;
+    gap: var(--rdk-space-50);
+    min-inline-size: 0;
+  }
+
+  .rdk-timeline__title {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 500;
+  }
+
+  .rdk-timeline__description {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-timeline__actor {
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+}
