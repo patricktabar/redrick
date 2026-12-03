@@ -16,7 +16,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+/** On the right, where page-level actions live — the menu then opens under the toggle, not flipped. */
+export const Playground: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', justifyContent: 'flex-end', inlineSize: 420 }}>
+      <SplitButton {...args} />
+    </div>
+  ),
+};
 
 export const Outline: Story = { args: { emphasis: 'outline', label: 'Export' } };
 
