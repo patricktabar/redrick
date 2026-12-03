@@ -66,8 +66,9 @@
   }
 
   .rdk-metrics-card__comparison {
-    margin-inline-start: var(--rdk-space-50);
     color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
   }
 
   .rdk-metrics-card__slot {

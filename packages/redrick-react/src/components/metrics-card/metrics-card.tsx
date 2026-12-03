@@ -57,11 +57,12 @@ const MetricsCard = forwardRef<HTMLDivElement, MetricsCardProps>(function Metric
             {delta.direction === 'up' ? '↑' : delta.direction === 'down' ? '↓' : '→'}
           </span>
           {delta.value}
-          {comparison ? <span className='rdk-metrics-card__comparison'>{comparison}</span> : null}
         </span>
-      ) : comparison ? (
-        <span className='rdk-metrics-card__comparison'>{comparison}</span>
       ) : null}
+      {comparison &&
+        // On its own line: two deltas of different widths would otherwise push it to two different places,
+        // and a row of cards is read across.
+        (<span className='rdk-metrics-card__comparison'>{comparison}</span>)}
       {children ? <div className='rdk-metrics-card__slot'>{children}</div> : null}
     </div>
   );
