@@ -80,7 +80,7 @@ export const Bottom: Story = {
 /** Glass over the page it slides across: the content behind stays visible as motion, not as text. */
 export const Glass: Story = {
   render: () => (
-    <DialogTrigger>
+    <Sheet.Trigger>
       <Button emphasis='outline'>Open glass sheet</Button>
       <Sheet.Overlay>
         <Sheet.Panel surface='glass'>
@@ -93,6 +93,6 @@ export const Glass: Story = {
           </p>
         </Sheet.Panel>
       </Sheet.Overlay>
-    </DialogTrigger>
+    </Sheet.Trigger>
   ),
 };
