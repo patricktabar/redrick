@@ -59,7 +59,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       isReadOnly={isReadOnly}
       isDisabled={isDisabled}
       name={name}
-      value={current === null ? null : String(current)}
+      // The group holds whole stars: a fraction is drawn, and announced by the hidden text below.
+      value={current === null ? null : String(Math.round(current))}
       onChange={(next) => {
         const parsed = Number(next);
         if (value === undefined) setInternal(parsed);

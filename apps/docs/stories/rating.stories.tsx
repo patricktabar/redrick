@@ -42,6 +42,15 @@ export const ReadOnly: Story = {
   args: { label: 'Average rating', defaultValue: 4, isReadOnly: true },
 };
 
+/** An average: 4.5 draws four stars and half of the fifth. */
+export const Average: Story = {
+  args: { label: 'Average rating · 128 reviews', defaultValue: 4.5, isReadOnly: true },
+};
+
+export const AverageLow: Story = {
+  args: { label: 'Average rating · 34 reviews', defaultValue: 3.5, isReadOnly: true },
+};
+
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
