@@ -28,7 +28,8 @@
     inline-size: var(--rdk-info-state-icon);
     block-size: var(--rdk-info-state-icon);
     border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-color-bg-subtle);
+    /* Every tone uses its own subtle tint — including neutral, whose `bg-subtle` is the canvas in light. */
+    background: var(--rdk-tone-neutral-subtle);
     color: var(--rdk-color-fg-muted);
   }
 
