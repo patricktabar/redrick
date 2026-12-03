@@ -1,0 +1,75 @@
+@layer rdk.components {
+  .rdk-timer {
+    display: grid;
+    gap: var(--rdk-space-150);
+    justify-items: start;
+
+    --rdk-timer-size: var(--rdk-font-size-title-lg);
+  }
+
+  .rdk-timer[data-size='sm'] {
+    --rdk-timer-size: var(--rdk-font-size-title-sm);
+  }
+
+  .rdk-timer[data-size='lg'] {
+    --rdk-timer-size: var(--rdk-font-size-display-sm, 2.5rem);
+  }
+
+  .rdk-timer__label {
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-md);
+  }
+
+  /* Digits are tabular and monospaced: a clock that shifts sideways every second is unreadable. */
+  .rdk-timer__digits {
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-timer-size);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .rdk-timer[data-status='done'] .rdk-timer__digits {
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-timer__track {
+    display: block;
+    inline-size: min(220px, 100%);
+    block-size: 3px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-active);
+  }
+
+  .rdk-timer__bar {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--rdk-color-accent-bg);
+    transition: inline-size 200ms linear;
+  }
+
+  .rdk-timer[data-status='done'] .rdk-timer__bar {
+    background: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-timer__controls {
+    display: flex;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-timer__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-timer__bar {
+      transition: none;
+    }
+  }
+}
