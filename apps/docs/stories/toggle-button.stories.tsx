@@ -72,3 +72,19 @@ export const Multi: Story = {
 };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+/** A pill track with pill segments: one form through the whole control. */
+export const Pill: Story = {
+  render: () => (
+    <ToggleButtonGroup
+      aria-label='Range'
+      selectionMode='single'
+      defaultSelectedKeys={['7d']}
+      shape='pill'
+    >
+      <ToggleButton id='24h'>24h</ToggleButton>
+      <ToggleButton id='7d'>7 days</ToggleButton>
+      <ToggleButton id='30d'>30 days</ToggleButton>
+    </ToggleButtonGroup>
+  ),
+};

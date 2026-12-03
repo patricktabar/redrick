@@ -30,3 +30,8 @@ export const Outline: Story = { args: { emphasis: 'outline', label: 'Export' } }
 export const Small: Story = { args: { size: 'sm', label: 'Merge' } };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+/** Both halves take the pill, and the seam stays: the inner edges are still square. */
+export const Pill: Story = {
+  args: { shape: 'pill', label: 'Deploy' },
+};

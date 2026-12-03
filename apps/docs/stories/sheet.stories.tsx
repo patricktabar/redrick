@@ -76,3 +76,23 @@ export const Bottom: Story = {
     </Sheet.Trigger>
   ),
 };
+
+/** Glass over the page it slides across: the content behind stays visible as motion, not as text. */
+export const Glass: Story = {
+  render: () => (
+    <DialogTrigger>
+      <Button emphasis='outline'>Open glass sheet</Button>
+      <Sheet.Overlay>
+        <Sheet.Panel surface='glass'>
+          <Sheet.Header>
+            <Sheet.Title>Environment variables</Sheet.Title>
+            <Sheet.Description>Four secrets are inherited from the project.</Sheet.Description>
+          </Sheet.Header>
+          <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)' }}>
+            The panel is frosted, so the page behind it reads as colour and motion.
+          </p>
+        </Sheet.Panel>
+      </Sheet.Overlay>
+    </DialogTrigger>
+  ),
+};
