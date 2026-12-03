@@ -166,6 +166,11 @@
       "import": "./dist/components/range-calendar/index.js"
     },
     "./range-calendar/styles.css": "./dist/components/range-calendar/range-calendar.css",
+    "./rating": {
+      "types": "./dist/components/rating/index.d.ts",
+      "import": "./dist/components/rating/index.js"
+    },
+    "./rating/styles.css": "./dist/components/rating/rating.css",
     "./scroll-area": {
       "types": "./dist/components/scroll-area/index.d.ts",
       "import": "./dist/components/scroll-area/index.js"
