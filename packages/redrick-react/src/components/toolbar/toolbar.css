@@ -9,6 +9,36 @@
     background: var(--rdk-color-bg-surface);
   }
 
+  /*
+   * Floating is a mode, not a family: the same toolbar, detached from the page and placed where the hand
+   * already is. Everything about the buttons inside is unchanged.
+   */
+  .rdk-toolbar[data-floating] {
+    position: fixed;
+    inset-block-end: var(--rdk-space-400);
+    inset-inline: 0;
+    z-index: var(--rdk-z-index-overlay, 40);
+    inline-size: fit-content;
+    margin-inline: auto;
+    padding: var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    box-shadow: var(--rdk-elevation-overlay);
+    animation: rdk-toolbar-rise 200ms var(--rdk-motion-ease) both;
+  }
+
+  @keyframes rdk-toolbar-rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   .rdk-toolbar[data-orientation='vertical'] {
     flex-direction: column;
     align-items: stretch;
@@ -31,3 +61,10 @@
     background: var(--rdk-color-border-subtle);
   }
 }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-toolbar[data-floating] {
+      animation: none;
+    }
+  }
+
