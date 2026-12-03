@@ -1,0 +1,32 @@
+@layer rdk.components {
+  /* The frame holds the ratio; the video fills it. A file that does not match is letterboxed, not stretched. */
+  .rdk-video-player {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-neutral-12);
+    aspect-ratio: 16 / 9;
+    max-inline-size: 100%;
+  }
+
+  .rdk-video-player[data-ratio='4/3'] {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rdk-video-player[data-ratio='1/1'] {
+    aspect-ratio: 1 / 1;
+  }
+
+  .rdk-video-player[data-ratio='9/16'] {
+    aspect-ratio: 9 / 16;
+    max-inline-size: min(360px, 100%);
+  }
+
+  .rdk-video-player__video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
