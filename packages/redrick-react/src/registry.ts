@@ -109,6 +109,8 @@ const rows: Row[] = [
   ['qr-code', 'QRCode', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['credit-card', 'CreditCard', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['video-player', 'VideoPlayer', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
+  ['description-list', 'DescriptionList', 'D', [], ['Root', 'Item'], { size: false, variant: true, tone: false }],
+  ['contextual-help', 'ContextualHelp', 'D', ['DialogTrigger', 'Popover', 'Dialog'], ['Root'], { size: false, variant: false, tone: false }],
   ['comment', 'Comment', 'C', [], ['Root'], { size: false, variant: false, tone: false }],
   ['timeline', 'Timeline', 'C', [], ['Root', 'Item'], { size: false, variant: false, tone: true }],
   ['carousel', 'Carousel', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
