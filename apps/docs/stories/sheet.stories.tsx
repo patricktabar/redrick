@@ -45,6 +45,7 @@ export const Playground: Story = {
         </Sheet.Panel>
       </Sheet.Overlay>
     </Sheet.Trigger>
+    </div>
   ),
 };
 
@@ -74,12 +75,29 @@ export const Bottom: Story = {
         </Sheet.Panel>
       </Sheet.Overlay>
     </Sheet.Trigger>
+    </div>
   ),
 };
 
 /** Glass over the page it slides across: the content behind stays visible as motion, not as text. */
 export const Glass: Story = {
   render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
+      {Array.from({ length: 8 }, (_, index) => (
+        <div
+          key={index}
+          style={{
+            padding: 'var(--rdk-space-200)',
+            borderRadius: 'var(--rdk-radius-sm)',
+            background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-subtle)',
+            color: 'var(--rdk-color-fg-muted)',
+            fontFamily: 'var(--rdk-font-family-label-md)',
+            fontSize: 'var(--rdk-font-size-label-md)',
+          }}
+        >
+          Rollout step {index + 1} · waiting for approval
+        </div>
+      ))}
     <Sheet.Trigger>
       <Button emphasis='outline'>Open glass sheet</Button>
       <Sheet.Overlay>
@@ -94,5 +112,6 @@ export const Glass: Story = {
         </Sheet.Panel>
       </Sheet.Overlay>
     </Sheet.Trigger>
+    </div>
   ),
 };
