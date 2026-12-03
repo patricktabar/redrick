@@ -2,7 +2,12 @@ import { ScrollField } from '@patricktabar/redrick-react/scroll-field';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
-const meta = { title: 'Components/ScrollField', component: ScrollField } satisfies Meta<typeof ScrollField>;
+const meta = {
+  title: 'Components/ScrollField',
+  component: ScrollField,
+  // `label` is required, so the stories that only render must still satisfy the type.
+  args: { label: 'Rest between sets' },
+} satisfies Meta<typeof ScrollField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
