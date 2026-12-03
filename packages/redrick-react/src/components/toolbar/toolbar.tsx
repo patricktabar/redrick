@@ -59,4 +59,3 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function To
 });
 
 export const Toolbar = { Root, Group, Separator };
-export type { ToolbarRootProps };
