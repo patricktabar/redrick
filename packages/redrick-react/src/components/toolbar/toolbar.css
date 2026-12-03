@@ -60,11 +60,10 @@
     margin-inline: var(--rdk-space-100);
     background: var(--rdk-color-border-subtle);
   }
-}
 
   @media (prefers-reduced-motion: reduce) {
     .rdk-toolbar[data-floating] {
       animation: none;
     }
   }
-
+}
