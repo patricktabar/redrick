@@ -3,12 +3,28 @@ import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './toolbar.css';
 
-const Root = forwardRef<HTMLDivElement, ToolbarProps>(function ToolbarRoot({ className, ...props }, ref) {
+export interface ToolbarRootProps extends ToolbarProps {
+  /**
+   * Floating mode: the bar leaves the page flow, lifts on a shadow and anchors to the bottom of the viewport.
+   * It is the ActionBar pattern — a selection is made, and the actions arrive where the hand is.
+   */
+  floating?: boolean;
+}
+
+const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
+  { className, floating = false, ...props },
+  ref,
+) {
   return (
     <RACToolbar
       ref={ref}
       className={(renderProps) =>
-        cx('rdk-toolbar', typeof className === 'function' ? className(renderProps) : className)
+        cx(
+          'rdk-toolbar',
+          // React Aria filters unknown `data-*` off the toolbar, so the mode travels as a class.
+          floating && 'rdk-toolbar--floating',
+          typeof className === 'function' ? className(renderProps) : className,
+        )
       }
       {...props}
     />
@@ -43,3 +59,4 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function To
 });
 
 export const Toolbar = { Root, Group, Separator };
+export type { ToolbarRootProps };
