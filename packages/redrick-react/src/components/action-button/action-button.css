@@ -1,17 +1,20 @@
 @layer rdk.components {
   /* The body is square: an icon-only control is as wide as it is tall, or it lies about its hit area. */
   .rdk-action-button.rdk-button {
-    inline-size: calc(var(--rdk-control-height, 32px) * var(--rdk-scale-space));
+    --rdk-action-size: calc(32px * var(--rdk-scale-space));
+    inline-size: var(--rdk-action-size);
+    /* Both axes from one number: the button's own height ladder is 2px taller, and a square that is not one
+       is a hit area that lies. */
+    block-size: var(--rdk-action-size);
     padding-inline: 0;
-    aspect-ratio: 1;
   }
 
   .rdk-action-button[data-size='sm'].rdk-button {
-    inline-size: calc(26px * var(--rdk-scale-space));
+    --rdk-action-size: calc(26px * var(--rdk-scale-space));
   }
 
   .rdk-action-button[data-size='lg'].rdk-button {
-    inline-size: calc(38px * var(--rdk-scale-space));
+    --rdk-action-size: calc(38px * var(--rdk-scale-space));
   }
 
   .rdk-action-button[data-tone='danger'] {
