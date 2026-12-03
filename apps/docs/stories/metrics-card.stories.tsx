@@ -1,7 +1,12 @@
 import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/MetricsCard', component: MetricsCard } satisfies Meta<typeof MetricsCard>;
+const meta = {
+  title: 'Components/MetricsCard',
+  component: MetricsCard,
+  // `label` and `value` are required, so the story that only renders must still satisfy the type.
+  args: { label: 'Deployments', value: '1,284' },
+} satisfies Meta<typeof MetricsCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
