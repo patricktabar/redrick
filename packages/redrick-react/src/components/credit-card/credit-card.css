@@ -13,8 +13,8 @@
     border-radius: var(--rdk-radius-lg);
     background:
       radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--rdk-color-accent-bg) 55%, transparent), transparent 60%),
-      var(--rdk-color-neutral-12);
-    color: var(--rdk-color-neutral-1);
+      var(--rdk-color-card-face);
+    color: var(--rdk-color-card-ink);
     box-shadow: var(--rdk-elevation-overlay);
   }
 
@@ -96,7 +96,7 @@
     display: block;
     block-size: 40px;
     margin-inline: calc(-1 * var(--rdk-space-300));
-    background: var(--rdk-color-neutral-1);
+    background: var(--rdk-color-card-ink);
     opacity: 0.85;
   }
 }

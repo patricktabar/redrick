@@ -130,6 +130,17 @@
         "$value": "{color.neutral.1}"
       }
     },
+    "card": {
+      "face": {
+        "$type": "color",
+        "$value": "#1b1b1f",
+        "$description": "A payment card is an image of an object, not a surface of the page: it stays dark in both schemes, like a physical card in your hand. Fixed value on purpose \u2014 a ramp would invert it into a white card in dark mode."
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#f7f7f8"
+      }
+    },
     "glass": {
       "$type": "color",
       "$value": "color-mix(in oklab, {color.neutral.1} 46%, transparent)",
