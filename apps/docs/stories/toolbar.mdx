@@ -105,7 +105,10 @@ Components/Button · Components/ToggleButton · Components/Menu
 bottom of the viewport, with a 200 ms rise.
 
 Its corner comes from the radius ladder: **`radius-lg` by default**, the same as a card or a popover, and
-`shape='pill'` when the bar holds two or three short actions. It is mounted when a selection exists — the bar is an
+`shape='pill'` when the bar holds two or three short actions.
+
+`surface='glass'` frosts the bar when it floats over content that scrolls — the page shows through as motion
+and colour, never as readable text. Without `backdrop-filter` the component falls back to a solid surface. It is mounted when a selection exists — the bar is an
 answer to an action the reader just took, and it disappears when the selection does.
 
 Everything inside is unchanged: groups, separators, buttons, roving tab stops. `aria-label` is required because

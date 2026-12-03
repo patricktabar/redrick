@@ -1,1 +1,1 @@
-export { Popover } from './popover.tsx';
+export { Popover, type PopoverRootProps } from './popover.tsx';

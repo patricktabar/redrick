@@ -85,3 +85,49 @@ export const PillBar: Story = {
     </Toolbar.Root>
   ),
 };
+
+/** Glass over content: the page shows through as motion and colour, never as readable text. */
+export const GlassBar: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', overflow: 'hidden' }}>
+      <div
+        style={{
+          display: 'grid',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 14 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              blockSize: 28,
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-subtle)',
+            }}
+          />
+        ))}
+      </div>
+      <Toolbar.Root
+        floating
+        surface='glass'
+        aria-label='Selection actions'
+      >
+        <span
+          style={{
+            padding: '0 var(--rdk-space-200)',
+            color: 'var(--rdk-color-fg-muted)',
+            fontFamily: 'var(--rdk-font-family-label-md)',
+            fontSize: 'var(--rdk-font-size-label-md)',
+          }}
+        >
+          3 selected
+        </span>
+        <Toolbar.Separator />
+        <Button emphasis='ghost' size='sm'>Archive</Button>
+        <Button emphasis='outline' size='sm'>Delete</Button>
+      </Toolbar.Root>
+    </div>
+  ),
+};
