@@ -1,0 +1,33 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './action-button.stories';
+
+<Meta of={Stories} />
+
+# ActionButton
+
+Icon-only actions for dense places: a table row, a card corner, a toolbar.
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## It is a Button
+
+Not a new interactive primitive: a `Button` with a square body and no visible label. Everything the `Button`
+does — press states, focus ring, disabled, tone — still applies.
+
+`label` is **required**, because the icon is a picture and the name is the control. A row of icons with no
+labels is a row of unnamed buttons to a screen reader.
+
+## Group
+
+`ActionButtonGroup` joins them into one object: shared border, one hairline between neighbours, radius only
+at the ends (`shape='pill'` for the fully round staging).
+
+| Prop | Effect |
+| --- | --- |
+| `label` | names the group; worth setting when the icons are unlabelled |
+| `shape='pill'` | rounds the outer ends only, the seam stays square |
+
+## Not yet
+
+- **Dropdown in the group.** A menu trigger as one of the segments is a `SplitButton`, not this.
