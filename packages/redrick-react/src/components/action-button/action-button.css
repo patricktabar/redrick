@@ -1,0 +1,54 @@
+@layer rdk.components {
+  /* The body is square: an icon-only control is as wide as it is tall, or it lies about its hit area. */
+  .rdk-action-button.rdk-button {
+    inline-size: calc(var(--rdk-control-height, 32px) * var(--rdk-scale-space));
+    padding-inline: 0;
+    aspect-ratio: 1;
+  }
+
+  .rdk-action-button[data-size='sm'].rdk-button {
+    inline-size: calc(26px * var(--rdk-scale-space));
+  }
+
+  .rdk-action-button[data-size='lg'].rdk-button {
+    inline-size: calc(38px * var(--rdk-scale-space));
+  }
+
+  .rdk-action-button[data-tone='danger'] {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  /* A group is one object with three hit areas: joined edges, one hairline between neighbours. */
+  .rdk-action-group {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-md);
+    overflow: hidden;
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-action-group--pill {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-action-group .rdk-action-button.rdk-button {
+    border-radius: 0;
+    border: 0;
+    aspect-ratio: 1;
+  }
+
+  .rdk-action-group .rdk-action-button + .rdk-action-button {
+    border-inline-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-action-group--pill .rdk-action-button:first-child {
+    border-start-start-radius: var(--rdk-radius-pill);
+    border-end-start-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-action-group--pill .rdk-action-button:last-child {
+    border-start-end-radius: var(--rdk-radius-pill);
+    border-end-end-radius: var(--rdk-radius-pill);
+  }
+}
