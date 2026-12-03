@@ -1,7 +1,6 @@
 import { Button } from '@patricktabar/redrick-react/button';
 import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
-import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = { title: 'Components/Toolbar', component: Toolbar.Root } satisfies Meta<typeof Toolbar.Root>;
