@@ -1,7 +1,11 @@
 import { Masonry, MasonryItem } from '@patricktabar/redrick-react/masonry';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/Masonry', component: Masonry } satisfies Meta<typeof Masonry>;
+const meta = {
+  title: 'Components/Masonry',
+  component: Masonry,
+  args: { children: null },
+} satisfies Meta<typeof Masonry>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

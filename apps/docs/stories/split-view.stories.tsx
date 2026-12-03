@@ -5,7 +5,7 @@ const meta = {
   title: 'Components/SplitView',
   component: SplitView,
   parameters: { layout: 'fullscreen' },
-  args: { label: 'Resize panels' } as never,
+  args: { label: 'Resize panels', children: [null, null] },
 } satisfies Meta<typeof SplitView>;
 export default meta;
 type Story = StoryObj<typeof meta>;

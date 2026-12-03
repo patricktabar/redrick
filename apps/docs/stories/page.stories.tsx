@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Page',
   component: Page.Root,
   parameters: { layout: 'fullscreen' },
-  args: { title: 'Deployments' } as never,
+
 } satisfies Meta<typeof Page.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
