@@ -36,6 +36,14 @@
    */
   .rdk-toolbar--floating-pill {
     border-radius: var(--rdk-radius-pill);
+  }
+
+  /*
+   * The button declares `--rdk-button-radius` on itself, so inheritance from the bar loses to that local
+   * declaration. A descendant selector of one more class wins it — no `!important`, no `*` selector.
+   */
+  .rdk-toolbar--floating-pill .rdk-button,
+  .rdk-toolbar--floating-pill .rdk-toggle-button {
     --rdk-button-radius: var(--rdk-radius-pill);
   }
 
