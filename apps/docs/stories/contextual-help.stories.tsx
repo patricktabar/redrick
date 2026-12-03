@@ -2,7 +2,12 @@ import { ContextualHelp } from '@patricktabar/redrick-react/contextual-help';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/ContextualHelp', component: ContextualHelp } satisfies Meta<typeof ContextualHelp>;
+const meta = {
+  title: 'Components/ContextualHelp',
+  component: ContextualHelp,
+  // `title` and `children` are required, so the story that only renders must still satisfy the type.
+  args: { title: 'What counts as a deployment?', children: 'A build promoted to an environment.' },
+} satisfies Meta<typeof ContextualHelp>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
