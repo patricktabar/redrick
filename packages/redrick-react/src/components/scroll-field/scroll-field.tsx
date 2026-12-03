@@ -46,7 +46,7 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
   ref,
 ) {
   const listId = `scroll-field-${useId()}`;
-  const values = [];
+  const values: number[] = [];
   for (let current = min; current <= max; current += step) values.push(current);
   const toIndex = (raw: number) => Math.min(Math.max(Math.round((raw - min) / step), 0), values.length - 1);
 
