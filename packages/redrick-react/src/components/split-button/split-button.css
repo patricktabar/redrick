@@ -23,6 +23,7 @@
     background: var(--rdk-tone-accent-solid);
     color: var(--rdk-tone-accent-on-solid);
     cursor: pointer;
+    position: relative;
   }
 
   /* The seam: a hairline of the solid's own ink, so the two halves read as one object with a join. */
@@ -33,10 +34,6 @@
     inset-inline-start: 0;
     inline-size: 1px;
     background: color-mix(in oklab, currentColor 35%, transparent);
-  }
-
-  .rdk-split-button__toggle {
-    position: relative;
   }
 
   .rdk-split-button__toggle:hover {

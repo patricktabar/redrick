@@ -1,0 +1,25 @@
+import { SplitButton } from '@patricktabar/redrick-react/split-button';
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta = {
+  title: 'Components/SplitButton',
+  component: SplitButton,
+  args: {
+    label: 'Deploy',
+    items: [
+      { id: 'rollback', label: 'Roll back' },
+      { id: 'redeploy', label: 'Redeploy last build' },
+      { id: 'history', label: 'Deployment history' },
+    ],
+  },
+} satisfies Meta<typeof SplitButton>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Outline: Story = { args: { emphasis: 'outline', label: 'Export' } };
+
+export const Small: Story = { args: { size: 'sm', label: 'Merge' } };
+
+export const Disabled: Story = { args: { isDisabled: true } };
