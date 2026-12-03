@@ -126,6 +126,16 @@
       "import": "./dist/components/list-box/index.js"
     },
     "./list-box/styles.css": "./dist/components/list-box/list-box.css",
+    "./marquee": {
+      "types": "./dist/components/marquee/index.d.ts",
+      "import": "./dist/components/marquee/index.js"
+    },
+    "./marquee/styles.css": "./dist/components/marquee/marquee.css",
+    "./masonry": {
+      "types": "./dist/components/masonry/index.d.ts",
+      "import": "./dist/components/masonry/index.js"
+    },
+    "./masonry/styles.css": "./dist/components/masonry/masonry.css",
     "./menu": {
       "types": "./dist/components/menu/index.d.ts",
       "import": "./dist/components/menu/index.js"
@@ -151,6 +161,11 @@
       "import": "./dist/components/number-field/index.js"
     },
     "./number-field/styles.css": "./dist/components/number-field/number-field.css",
+    "./page": {
+      "types": "./dist/components/page/index.d.ts",
+      "import": "./dist/components/page/index.js"
+    },
+    "./page/styles.css": "./dist/components/page/page.css",
     "./pin-input": {
       "types": "./dist/components/pin-input/index.d.ts",
       "import": "./dist/components/pin-input/index.js"
@@ -231,6 +246,11 @@
       "import": "./dist/components/spinner/index.js"
     },
     "./spinner/styles.css": "./dist/components/spinner/spinner.css",
+    "./split-view": {
+      "types": "./dist/components/split-view/index.d.ts",
+      "import": "./dist/components/split-view/index.js"
+    },
+    "./split-view/styles.css": "./dist/components/split-view/split-view.css",
     "./status": {
       "types": "./dist/components/status/index.d.ts",
       "import": "./dist/components/status/index.js"
@@ -271,6 +291,11 @@
       "import": "./dist/components/text-field/index.js"
     },
     "./text-field/styles.css": "./dist/components/text-field/text-field.css",
+    "./tile": {
+      "types": "./dist/components/tile/index.d.ts",
+      "import": "./dist/components/tile/index.js"
+    },
+    "./tile/styles.css": "./dist/components/tile/tile.css",
     "./time-field": {
       "types": "./dist/components/time-field/index.d.ts",
       "import": "./dist/components/time-field/index.js"
