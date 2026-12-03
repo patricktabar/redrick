@@ -71,6 +71,11 @@
       "import": "./dist/components/combo-box/index.js"
     },
     "./combo-box/styles.css": "./dist/components/combo-box/combo-box.css",
+    "./comment": {
+      "types": "./dist/components/comment/index.d.ts",
+      "import": "./dist/components/comment/index.js"
+    },
+    "./comment/styles.css": "./dist/components/comment/comment.css",
     "./date-field": {
       "types": "./dist/components/date-field/index.d.ts",
       "import": "./dist/components/date-field/index.js"
@@ -306,6 +311,11 @@
       "import": "./dist/components/time-field/index.js"
     },
     "./time-field/styles.css": "./dist/components/time-field/time-field.css",
+    "./timeline": {
+      "types": "./dist/components/timeline/index.d.ts",
+      "import": "./dist/components/timeline/index.js"
+    },
+    "./timeline/styles.css": "./dist/components/timeline/timeline.css",
     "./timer": {
       "types": "./dist/components/timer/index.d.ts",
       "import": "./dist/components/timer/index.js"
