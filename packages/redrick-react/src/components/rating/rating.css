@@ -60,7 +60,8 @@
     color: var(--rdk-tone-warning-text);
   }
 
-  .rdk-rating__star-solid {
+  /* Two classes deep: the base rule sets `fill: transparent` on every glyph and would win on a tie. */
+  .rdk-rating__star .rdk-rating__star-solid {
     fill: currentColor;
     stroke: currentColor;
   }
