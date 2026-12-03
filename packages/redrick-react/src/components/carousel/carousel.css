@@ -1,0 +1,116 @@
+@layer rdk.components {
+  .rdk-carousel {
+    position: relative;
+    display: grid;
+    gap: var(--rdk-space-200);
+    --rdk-carousel-gap: var(--rdk-space-300);
+  }
+
+  .rdk-carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--rdk-carousel-gap) * (var(--rdk-carousel-per-view, 1) - 1))) / var(--rdk-carousel-per-view, 1));
+    gap: var(--rdk-carousel-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block-end: 2px;
+    outline: none;
+  }
+
+  .rdk-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rdk-carousel[data-per-view='2'] {
+    --rdk-carousel-per-view: 2;
+  }
+
+  .rdk-carousel[data-per-view='3'] {
+    --rdk-carousel-per-view: 3;
+  }
+
+  .rdk-carousel__slide {
+    scroll-snap-align: start;
+    min-inline-size: 0;
+  }
+
+  /* Arrows are 32px of chrome on a 40px hit area: they sit over the strip, never in the flow. */
+  .rdk-carousel__arrow {
+    position: absolute;
+    inset-block-start: calc(50% - var(--rdk-space-400));
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    box-shadow: var(--rdk-elevation-surface);
+    cursor: pointer;
+    transition: opacity var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-carousel__arrow--prev {
+    inset-inline-start: calc(-1 * var(--rdk-space-200));
+  }
+
+  .rdk-carousel__arrow--next {
+    inset-inline-end: calc(-1 * var(--rdk-space-200));
+  }
+
+  .rdk-carousel__arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rdk-carousel__arrow:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-carousel__dot {
+    inline-size: 8px;
+    block-size: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-border-strong);
+    cursor: pointer;
+    transition:
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      inline-size var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-carousel__dot[aria-current='true'] {
+    inline-size: 20px;
+    background: var(--rdk-color-accent-bg);
+  }
+
+  .rdk-carousel__dot:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-carousel__dot,
+    .rdk-carousel__arrow {
+      transition: none;
+    }
+  }
+
+  /* One slide per view on a phone, whatever the prop says. */
+  @media (max-width: 640px) {
+    .rdk-carousel {
+      --rdk-carousel-per-view: 1;
+    }
+  }
+}
