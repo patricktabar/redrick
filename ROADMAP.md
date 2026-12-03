@@ -140,7 +140,7 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 | ActionButton | Spectrum | icon-only quiet button with a required label |
 | ActionButtonGroup | Spectrum | row of ActionButtons, one selection |
 | ContextualHelp | Spectrum | help affordance + popover, the pattern every settings page needs |
-| SplitButton | Wanda | primary action + menu |
+| SplitButton | Wanda | **shipped** — `SplitButton`, two controls one silhouette |
 | FloatingPanel | Chakra | draggable/resizable panel; possibly an app-level factory |
 | DescriptionList | Spectrum / Chakra DataList | label/value pairs; parts `Term` / `Details`, three layouts |
 
