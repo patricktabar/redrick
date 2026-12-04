@@ -1,0 +1,48 @@
+@layer rdk.components {
+  .rdk-marker {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+  }
+
+  .rdk-marker__rule {
+    block-size: 1px;
+    flex: 1 1 auto;
+    background: var(--rdk-color-border-subtle);
+  }
+
+  .rdk-marker__content {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    flex: none;
+    max-inline-size: 100%;
+  }
+
+  .rdk-marker__icon {
+    display: grid;
+    place-items: center;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-marker__label {
+    overflow: hidden;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-marker__action {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+
+  /* Label: no rules, so it can sit at the top of a group without drawing a line across the page. */
+  .rdk-marker[data-variant='label'] {
+    justify-content: flex-start;
+  }
+}
