@@ -1,0 +1,64 @@
+@layer rdk.components {
+  .rdk-artifact {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-block-size: 0;
+    overflow: hidden;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-artifact[data-fill] {
+    block-size: 100%;
+  }
+
+  .rdk-artifact__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rdk-space-200);
+    padding: var(--rdk-space-200) var(--rdk-space-200) var(--rdk-space-200) var(--rdk-space-300);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-artifact__heading {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .rdk-artifact__title {
+    overflow: hidden;
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-artifact__description {
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-artifact__actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: var(--rdk-space-100);
+  }
+
+  /*
+   * No padding: the content decides. A code block runs edge to edge, a document sets its own measure — and
+   * a panel that pads everything makes a code artifact look like a quotation.
+   */
+  .rdk-artifact__content {
+    min-block-size: 0;
+    overflow: auto;
+  }
+}
