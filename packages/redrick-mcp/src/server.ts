@@ -1,6 +1,7 @@
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { handlers } from './tools.ts';
+import { loadDocument } from './data.ts';
 
 const text = (result: { content: { type: 'text'; text: string }[] }) => result.content[0]?.text ?? '';
 
@@ -308,6 +309,32 @@ export function createServer() {
         },
       ],
     }),
+  );
+
+  /*
+   * The two documents, as resources. An agent with this server does not need the files on disk — and the
+   * files it would find could be a version behind the packages it is actually using.
+   */
+  server.registerResource(
+    'AGENTS.md',
+    'redrick://AGENTS.md',
+    {
+      title: 'How to write code with Redrick',
+      description: 'Install, imports, the rules that are most often broken, and the full family inventory.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: loadDocument('AGENTS.md') }] }),
+  );
+
+  server.registerResource(
+    'DESIGN.md',
+    'redrick://DESIGN.md',
+    {
+      title: 'Redrick design tokens',
+      description: 'Colours, type roles, radii, spacing and component recipes in the getdesign schema.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: loadDocument('DESIGN.md') }] }),
   );
 
   return server;

@@ -266,4 +266,6 @@ names and changes the values, so a recipe written once works in both.
 
 writeFileSync(new URL('./dist/DESIGN.md', import.meta.url), document);
 writeFileSync(new URL('../../DESIGN.md', import.meta.url), document);
+// The package that ships the two documents needs its own copy: a consumer never sees this repo.
+writeFileSync(new URL('../redrick-agents/DESIGN.md', import.meta.url), document);
 console.log(`[design-md] ${document.split('\n').length} lines`);

@@ -15,6 +15,13 @@ export interface TokenEntry {
   group: string;
 }
 
+const documentsDir = fileURLToPath(new URL('../../redrick-agents/', import.meta.url));
+
+/** The two agent documents, read from the package that ships them rather than copied into the server. */
+export function loadDocument(name: 'AGENTS.md' | 'DESIGN.md'): string {
+  return readFileSync(new URL(name, `file://${documentsDir}`), 'utf8');
+}
+
 let cache: TokenEntry[] | null = null;
 
 export function loadTokens(): TokenEntry[] {

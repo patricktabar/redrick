@@ -1,0 +1,26 @@
+{
+  "name": "@patricktabar/redrick-agents",
+  "version": "0.1.0",
+  "description": "The two documents an agent needs to use Redrick: AGENTS.md (how to write code with it) and DESIGN.md (the tokens, in the schema design tools read).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "redrick-agents": "./bin.js"
+  },
+  "files": [
+    "AGENTS.md",
+    "DESIGN.md",
+    "bin.js",
+    "README.md"
+  ],
+  "exports": {
+    "./AGENTS.md": "./AGENTS.md",
+    "./DESIGN.md": "./DESIGN.md"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node bin.js --self-test"
+  }
+}
