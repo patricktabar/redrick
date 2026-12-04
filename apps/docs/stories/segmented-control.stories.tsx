@@ -89,11 +89,11 @@ export const Rtl: Story = {
   render: () => (
     <I18nProvider locale='ar-AE'>
       <div dir='rtl' style={{ inlineSize: 380 }}>
-        <SegmentedControl aria-label='النطاق' defaultValue='30d'>
+        <SegmentedControl.Root aria-label='النطاق' defaultSelectedKeys={['30d']} selectionMode='single'>
           <SegmentedControl.Item id='24h'>24 ساعة</SegmentedControl.Item>
           <SegmentedControl.Item id='7d'>7 أيام</SegmentedControl.Item>
           <SegmentedControl.Item id='30d'>30 يومًا</SegmentedControl.Item>
-        </SegmentedControl>
+        </SegmentedControl.Root>
       </div>
     </I18nProvider>
   ),
