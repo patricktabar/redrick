@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Redrick is a React component library: 19 packages, 48 component families, one token source.
+Redrick is a React component library: 19 packages, 89 component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
 the table at the bottom is the inventory, never a hand-kept list.
 
@@ -70,57 +70,98 @@ more often than the coordinates are.
 
 | Family | Import | Parts | Tier |
 | --- | --- | --- | --- |
+| `ActionButton` | `@patricktabar/redrick-react/action-button` | `Root` `Group` | D |
+| `Artifact` | `@patricktabar/redrick-react/artifact` | `Root` | D |
+| `Attachment` | `@patricktabar/redrick-react/attachment` | `Root` | D |
 | `Avatar` | `@patricktabar/redrick-react/avatar` | `Root` `Image` `Fallback` `Group` | A |
+| `Badge` | `@patricktabar/redrick-react/badge` | `Root` | C |
 | `Banner` | `@patricktabar/redrick-react/banner` | `Root` `Title` `Action` `Dismiss` | A |
 | `Breadcrumbs` | `@patricktabar/redrick-react/breadcrumbs` | `Root` `Item` `Separator` | B |
+| `Bubble` | `@patricktabar/redrick-react/bubble` | `Root` | C |
 | `Button` | `@patricktabar/redrick-react/button` | `Root` | A |
 | `Calendar` | `@patricktabar/redrick-react/calendar` | `Root` `Heading` `Grid` `Cell` | D |
+| `Carousel` | `@patricktabar/redrick-react/carousel` | `Root` | D |
 | `Checkbox` | `@patricktabar/redrick-react/checkbox` | `Root` `Box` `Label` `Group` | A |
+| `ClipboardButton` | `@patricktabar/redrick-react/clipboard` | `Root` | C |
+| `CloseButton` | `@patricktabar/redrick-react/close-button` | `Root` | A |
+| `CodeBlock` | `@patricktabar/redrick-react/code-block` | `Root` | B |
 | `ColorPicker` | `@patricktabar/redrick-react/color-picker` | `Root` `Trigger` `Popover` `Area` `Slider` `Field` `Swatch` `Wheel` | B |
 | `ComboBox` | `@patricktabar/redrick-react/combo-box` | `Root` `Input` `Toggle` `Popover` `Item` | B |
+| `Comment` | `@patricktabar/redrick-react/comment` | `Root` | C |
+| `Commit` | `@patricktabar/redrick-react/commit` | `Root` | D |
+| `ContextualHelp` | `@patricktabar/redrick-react/contextual-help` | `Root` | D |
+| `CreditCard` | `@patricktabar/redrick-react/credit-card` | `Root` | D |
 | `DateField` | `@patricktabar/redrick-react/date-field` | `Root` `Group` `Segment` | D |
 | `DatePicker` | `@patricktabar/redrick-react/date-picker` | `Root` `Group` `Button` `Popover` `Calendar` | D |
 | `DateRangePicker` | `@patricktabar/redrick-react/date-range-picker` | `Root` `Group` `Button` `Popover` `RangeCalendar` | D |
+| `DescriptionList` | `@patricktabar/redrick-react/description-list` | `Root` `Item` | D |
 | `Dialog` | `@patricktabar/redrick-react/dialog` | `Root` `Trigger` `Overlay` `Content` `Title` `Close` | B |
 | `Disclosure` | `@patricktabar/redrick-react/disclosure` | `Root` `Trigger` `Panel` `Group` | B |
 | `FileTrigger` | `@patricktabar/redrick-react/file-trigger` | `Root` `Trigger` `DropTarget` | A |
+| `FloatingPanel` | `@patricktabar/redrick-react/floating-panel` | `Root` | D |
 | `Form` | `@patricktabar/redrick-react/form` | `Root` `Error` | A |
 | `GridList` | `@patricktabar/redrick-react/grid-list` | `Root` `Item` `Section` `Header` | C |
+| `InfoState` | `@patricktabar/redrick-react/info-state` | `Root` | C |
 | `Keyboard` | `@patricktabar/redrick-react/keyboard` | `Root` | C |
 | `Link` | `@patricktabar/redrick-react/link` | `Root` | A |
 | `ListBox` | `@patricktabar/redrick-react/list-box` | `Root` `Item` `Section` | C |
+| `Marker` | `@patricktabar/redrick-react/marker` | `Root` | D |
+| `Marquee` | `@patricktabar/redrick-react/marquee` | `Root` | D |
+| `Masonry` | `@patricktabar/redrick-react/masonry` | `Root` `Item` | D |
 | `Menu` | `@patricktabar/redrick-react/menu` | `Root` `Trigger` `Item` `Section` | B |
+| `Message` | `@patricktabar/redrick-react/message` | `Root` | C |
+| `MessageScroller` | `@patricktabar/redrick-react/message-scroller` | `Root` `Item` | C |
 | `Meter` | `@patricktabar/redrick-react/meter` | `Root` `Track` `Fill` `Label` `Value` | C |
+| `MetricsCard` | `@patricktabar/redrick-react/metrics-card` | `Root` | C |
 | `NavigationTree` | `@patricktabar/redrick-react/navigation-tree` | `Root` `Item` `Section` `Header` | C |
 | `NumberField` | `@patricktabar/redrick-react/number-field` | `Root` `Group` `Input` `Stepper` | A |
+| `Page` | `@patricktabar/redrick-react/page` | `Root` `Header` `Content` | D |
+| `Pattern` | `@patricktabar/redrick-react/pattern` | `Root` | D |
+| `Persona` | `@patricktabar/redrick-react/persona` | `Root` | C |
+| `PinInput` | `@patricktabar/redrick-react/pin-input` | `Root` | B |
 | `Popover` | `@patricktabar/redrick-react/popover` | `Root` `Arrow` | B |
 | `ProgressBar` | `@patricktabar/redrick-react/progress-bar` | `Root` `Track` `Fill` `Label` `Value` | C |
+| `PromptInput` | `@patricktabar/redrick-react/prompt-input` | `Root` | C |
+| `QRCode` | `@patricktabar/redrick-react/qr-code` | `Root` | D |
 | `Radio` | `@patricktabar/redrick-react/radio` | `Root` `Circle` `Label` `Group` | A |
 | `RangeCalendar` | `@patricktabar/redrick-react/range-calendar` | `Root` `Grid` `Cell` | D |
+| `Rating` | `@patricktabar/redrick-react/rating` | `Root` | B |
 | `ScrollArea` | `@patricktabar/redrick-react/scroll-area` | `Root` `Viewport` | C |
+| `ScrollField` | `@patricktabar/redrick-react/scroll-field` | `Root` | B |
 | `SearchField` | `@patricktabar/redrick-react/search-field` | `Root` `Input` `Clear` | A |
+| `SegmentedControl` | `@patricktabar/redrick-react/segmented-control` | `Root` `Item` | B |
 | `Select` | `@patricktabar/redrick-react/select` | `Root` `Label` `Trigger` `Value` `Popover` `Item` | B |
 | `Separator` | `@patricktabar/redrick-react/separator` | `Root` | C |
 | `Sheet` | `@patricktabar/redrick-react/sheet` | `Root` `Trigger` `Overlay` `Content` | B |
 | `Skeleton` | `@patricktabar/redrick-react/skeleton` | `Root` | C |
 | `Slider` | `@patricktabar/redrick-react/slider` | `Root` `Track` `Fill` `Thumb` `Output` | A |
+| `Spinner` | `@patricktabar/redrick-react/spinner` | `Root` | A |
+| `SplitButton` | `@patricktabar/redrick-react/split-button` | `Root` | D |
+| `SplitView` | `@patricktabar/redrick-react/split-view` | `Root` | D |
+| `Status` | `@patricktabar/redrick-react/status` | `Root` | C |
 | `Switch` | `@patricktabar/redrick-react/switch` | `Root` `Track` `Thumb` | A |
 | `Table` | `@patricktabar/redrick-react/table` | `Root` `Header` `Column` `Body` `Row` `Cell` `Resizer` `Footer` | C |
 | `Tabs` | `@patricktabar/redrick-react/tabs` | `Root` `List` `Tab` `Panel` | B |
 | `TagGroup` | `@patricktabar/redrick-react/tag-group` | `Root` `List` `Tag` `Remove` | C |
-| `TextArea` | `@patricktabar/redrick-react/text-area` | `Root` `Control` | A |
-| `TextField` | `@patricktabar/redrick-react/text-field` | `Root` `Label` `Control` `Description` `Error` | A |
+| `TagsInput` | `@patricktabar/redrick-react/tags-input` | `Root` | B |
+| `TextArea` | `@patricktabar/redrick-react/text-area` | `Root` `Label` `Control` `Description` `Error` `Count` | A |
+| `TextField` | `@patricktabar/redrick-react/text-field` | `Root` `Label` `Group` `Addon` `Control` `Clear` `Description` `Error` `Count` | A |
+| `Tile` | `@patricktabar/redrick-react/tile` | `Root` | D |
 | `TimeField` | `@patricktabar/redrick-react/time-field` | `Root` `Group` `Segment` | D |
+| `Timeline` | `@patricktabar/redrick-react/timeline` | `Root` `Item` | C |
+| `Timer` | `@patricktabar/redrick-react/timer` | `Root` | C |
 | `Toast` | `@patricktabar/redrick-react/toast` | `Region` `Root` `Title` `Description` `Close` | B |
 | `ToggleButton` | `@patricktabar/redrick-react/toggle-button` | `Root` `Group` | A |
 | `TokenField` | `@patricktabar/redrick-react/token-field` | `Root` `Input` `Token` `Value` | C |
 | `Toolbar` | `@patricktabar/redrick-react/toolbar` | `Root` `Group` | B |
 | `Tooltip` | `@patricktabar/redrick-react/tooltip` | `Root` `Arrow` | B |
+| `Trace` | `@patricktabar/redrick-react/trace` | `Root` `Item` | C |
 | `Tree` | `@patricktabar/redrick-react/tree` | `Root` `Item` `Section` `ExpandButton` | C |
-| `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` | A |
+| `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` `Label` `Blockquote` `Mark` `Highlight` | A |
+| `VideoPlayer` | `@patricktabar/redrick-react/video-player` | `Root` | D |
 
-Tier A–D is the audit depth, not a quality ranking. **48** families across the tiers
-(A: 16, B: 13, C: 13, D: 6); 46 of them carry unit tests, the rest are verified through Storybook.
+Tier A–D is the audit depth, not a quality ranking. **89** families across the tiers
+(A: 18, B: 19, C: 27, D: 25); 46 of them carry unit tests, the rest are verified through Storybook.
 
 ## Where the rest is written down
 
