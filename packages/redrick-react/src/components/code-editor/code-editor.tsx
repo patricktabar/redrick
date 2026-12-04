@@ -92,6 +92,7 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
   const hostRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<EditorView | null>(null);
   const themeCompartment = useRef(new Compartment());
+  const highlightCompartment = useRef(new Compartment());
   const optionsCompartment = useRef(new Compartment());
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -107,7 +108,7 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
       EditorView.updateListener.of((update) => {
         if (update.docChanged) onChangeRef.current?.(update.state.doc.toString());
       }),
-      syntaxHighlighting(buildHighlight(host)),
+      highlightCompartment.current.of(syntaxHighlighting(buildHighlight(host))),
       themeCompartment.current.of(buildTheme(host)),
       optionsCompartment.current.of([]),
     ];
@@ -122,14 +123,19 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
 
     // A theme switch changes the tokens under us, and CodeMirror holds copies: rebuild on either scheme move.
     const observer = new MutationObserver(() => {
+      // Both carry literal colours: the chrome *and* the syntax palette have to move with the scheme, or a
+      // light background ends up under dark-theme tokens.
       view.dispatch({
         effects: [
           themeCompartment.current.reconfigure(buildTheme(host)),
-          // The highlight style carries the same literals, so it moves with the theme.
+          highlightCompartment.current.reconfigure(syntaxHighlighting(buildHighlight(host))),
         ],
       });
     });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-rdk-theme', 'style'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme', 'data-rdk-theme', 'data-rdk-scheme', 'data-rdk-density', 'style'],
+    });
 
     return () => {
       observer.disconnect();
