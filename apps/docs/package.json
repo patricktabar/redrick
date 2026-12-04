@@ -21,6 +21,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@codemirror/lang-json": "^6.0.2",
     "@rsbuild/core": "2.3.4",
     "@rsbuild/plugin-react": "2.1.1",
     "@storybook/addon-a11y": "10.6.9",
