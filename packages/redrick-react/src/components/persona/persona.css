@@ -1,0 +1,103 @@
+@layer rdk.components {
+  /*
+   * Three columns: picture, text, trailing. The text column is the only one that may shrink, which is what
+   * makes a long name truncate instead of pushing the trailing control out of the row.
+   */
+  .rdk-persona {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+  }
+
+  .rdk-persona[data-size='xs'] {
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-persona[data-size='lg'],
+  .rdk-persona[data-size='xl'] {
+    gap: var(--rdk-space-300);
+  }
+
+  .rdk-persona__text {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .rdk-persona__line {
+    display: flex;
+    align-items: baseline;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-persona__name {
+    overflow: hidden;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The meta belongs to the name, so it never truncates and never wraps: it is a unit with it. */
+  .rdk-persona__meta {
+    flex: none;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    white-space: nowrap;
+  }
+
+  .rdk-persona__description {
+    overflow: hidden;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-persona__trailing {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-persona[data-size='sm'] .rdk-persona__name,
+  .rdk-persona[data-size='xs'] .rdk-persona__name {
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-persona[data-size='xs'] .rdk-persona__description {
+    display: none;
+  }
+
+  .rdk-persona[data-size='lg'] .rdk-persona__name,
+  .rdk-persona[data-size='xl'] .rdk-persona__name {
+    font-family: var(--rdk-font-family-title-sm);
+    font-size: var(--rdk-font-size-title-sm);
+  }
+
+  /* Vertical: a card, not a row. The text centres under the picture, and the trailing control goes under it. */
+  .rdk-persona[data-layout='vertical'] {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    text-align: center;
+  }
+
+  .rdk-persona[data-layout='vertical'] .rdk-persona__text {
+    flex: none;
+    justify-items: center;
+  }
+
+  .rdk-persona[data-layout='vertical'] .rdk-persona__line {
+    justify-content: center;
+  }
+}
