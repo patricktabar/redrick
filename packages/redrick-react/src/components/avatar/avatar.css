@@ -24,6 +24,10 @@
     border-radius: var(--rdk-radius-md);
   }
 
+  .rdk-avatar[data-size='xs'] {
+    --rdk-avatar-size: var(--rdk-space-500);
+  }
+
   .rdk-avatar[data-size='sm'] {
     --rdk-avatar-size: var(--rdk-space-600);
   }
@@ -34,6 +38,43 @@
 
   .rdk-avatar[data-size='xl'] {
     --rdk-avatar-size: var(--rdk-space-1200);
+  }
+
+  /*
+   * The dot sits outside the circle, so the avatar cannot clip it: `overflow: hidden` moves to the picture
+   * and the fallback, which is where a photograph actually needs cropping.
+   */
+  .rdk-avatar:has(.rdk-avatar__presence) {
+    overflow: visible;
+  }
+
+  .rdk-avatar__presence {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: max(8px, calc(var(--rdk-avatar-size) * 0.28));
+    block-size: max(8px, calc(var(--rdk-avatar-size) * 0.28));
+    border-radius: var(--rdk-radius-pill);
+    border: 2px solid var(--rdk-avatar-ring);
+    background: var(--rdk-tone-neutral-solid, var(--rdk-color-fg-subtle));
+  }
+
+  .rdk-avatar__presence[data-presence='online'] {
+    background: var(--rdk-tone-success-solid, var(--rdk-color-success-text));
+  }
+
+  .rdk-avatar__presence[data-presence='away'] {
+    background: var(--rdk-tone-warning-solid, var(--rdk-color-warning-text));
+  }
+
+  .rdk-avatar__presence[data-presence='busy'] {
+    background: var(--rdk-tone-danger-solid, var(--rdk-color-danger-text));
+  }
+
+  .rdk-avatar__image,
+  .rdk-avatar__fallback {
+    overflow: hidden;
+    border-radius: inherit;
   }
 
   .rdk-avatar__image {

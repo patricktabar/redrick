@@ -18,18 +18,31 @@ const StateContext = createContext<{ state: ImageState; setState: (state: ImageS
   setState: () => {},
 });
 
-export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type AvatarPresence = 'online' | 'away' | 'busy' | 'offline';
+
+const PRESENCE_LABEL: Record<AvatarPresence, string> = {
+  online: 'Online',
+  away: 'Away',
+  busy: 'Busy',
+  offline: 'Offline',
+};
 export type AvatarShape = 'circle' | 'rounded';
 
 export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;
   /** `circle` for people, `rounded` for workspaces and projects. */
   shape?: AvatarShape;
+  /**
+   * A state of the person, not of the row that shows them — which is why it lives here and not on Persona.
+   * The dot is decorative; the word is what a screen reader hears.
+   */
+  presence?: AvatarPresence;
   children?: ReactNode;
 }
 
 const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
-  { size = 'md', shape = 'circle', className, children, ...props },
+  { size = 'md', shape = 'circle', presence, className, children, ...props },
   ref,
 ) {
   const [state, setState] = useState<ImageState>('loading');
@@ -44,6 +57,14 @@ const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
         {...props}
       >
         {children}
+        {presence ? (
+          <span
+            className='rdk-avatar__presence'
+            data-presence={presence}
+            role='img'
+            aria-label={PRESENCE_LABEL[presence]}
+          />
+        ) : null}
       </span>
     </StateContext.Provider>
   );
