@@ -1,3 +1,4 @@
+<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->
 ---
 version: "DESIGN.md 1.0"
 name: Redrick
@@ -11,6 +12,7 @@ colors:
   canvas: "#fcfcfc"
   surface: "#fcfcfc"
   surface-subtle: "#f6f6f7"
+  surface-sunken: "#e9e9eb"
   surface-hover: "#dedee0"
   ink: "#101112"
   ink-muted: "#555558"
@@ -25,6 +27,12 @@ colors:
   success: "#2a873b"
   warning: "#c96800"
   focus-ring: "#6a6bff"
+  tooltip-surface: "#555558"
+  tooltip-ink: "#fcfcfc"
+  glass: "color-mix(in oklab, #fcfcfc 46%, transparent)"
+  glass-border: "color-mix(in oklab, #a3a3a7 45%, transparent)"
+  card-face: "#1b1b1f"
+  card-ink: "#f7f7f8"
 
 typography:
   display-lg:
@@ -64,7 +72,7 @@ typography:
     lineHeight: 32px
     letterSpacing: 0
   title-lg:
-    fontFamily: Source Serif 4
+    fontFamily: Inter
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -124,7 +132,7 @@ typography:
     lineHeight: 21px
     letterSpacing: 0
   metric:
-    fontFamily: Source Serif 4
+    fontFamily: Inter
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -192,7 +200,7 @@ components:
     borderColor: "{colors.hairline-strong}"
     typography: "{typography.body-md}"
     rounded: "{rounded.control}"
-    height: "undefined"
+    height: "28px"
   surface:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"

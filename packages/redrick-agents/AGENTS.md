@@ -1,3 +1,4 @@
+<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->
 # AGENTS.md
 
 Redrick is a React component library: 19 packages, 89 component families, one token source.
