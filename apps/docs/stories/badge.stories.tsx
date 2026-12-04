@@ -1,0 +1,53 @@
+import { Badge, type BadgeTone } from '@patricktabar/redrick-react/badge';
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta = {
+  title: 'Components/Badge',
+  component: Badge,
+  args: { children: 'claude-sonnet-4.5', tone: 'neutral' },
+} satisfies Meta<typeof Badge>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const tones: BadgeTone[] = ['neutral', 'accent', 'success', 'warning', 'danger'];
+
+export const Playground: Story = {};
+
+/** Five tones, three emphases: fifteen labels, one component. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-250)' }}>
+      {(['subtle', 'solid', 'outline'] as const).map((emphasis) => (
+        <div key={emphasis} style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ inlineSize: 64, color: 'var(--rdk-color-fg-subtle)', fontSize: 12 }}>{emphasis}</span>
+          {tones.map((tone) => (
+            <Badge key={tone} tone={tone} emphasis={emphasis}>{tone}</Badge>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** `2xs` for a table row, `xs` beside a name, `sm` in a header. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
+      <Badge size='2xs' tone='accent'>New</Badge>
+      <Badge size='xs' tone='accent'>v2.4</Badge>
+      <Badge size='sm' tone='accent'>Stable</Badge>
+    </div>
+  ),
+};
+
+/** Where it is used: a model, a tool count, a file state — all in one row. */
+export const InContext: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
+      <strong style={{ fontFamily: 'var(--rdk-font-family-label-md)', fontSize: 'var(--rdk-font-size-label-md)' }}>Research Assistant</strong>
+      <Badge tone='accent' emphasis='outline'>claude-sonnet-4.5</Badge>
+      <Badge suffix='2'>tools</Badge>
+      <Badge tone='success' size='xs'>Verified</Badge>
+    </div>
+  ),
+};
