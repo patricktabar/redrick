@@ -2,7 +2,8 @@ import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './artifact.css';
 
-export interface ArtifactProps extends HTMLAttributes<HTMLElement> {
+// `title` on an HTML element is a tooltip string; here it is the panel's heading, so it is replaced.
+export interface ArtifactProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** What the model made. It names the region, so it is required. */
   title: ReactNode;
   /** A line under the title: `TypeScript · 12 lines`, `Updated 1 minute ago`, `Writing…`. */
