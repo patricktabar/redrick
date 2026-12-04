@@ -1,0 +1,130 @@
+@layer rdk.components {
+  .rdk-attachment {
+    --rdk-attachment-border: var(--rdk-color-border-subtle);
+    --rdk-attachment-media: var(--rdk-tone-neutral-subtle);
+    --rdk-attachment-ink: var(--rdk-color-fg-muted);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+    max-inline-size: 260px;
+    padding: var(--rdk-space-150) var(--rdk-space-150) var(--rdk-space-150) var(--rdk-space-200);
+    border: 1px solid var(--rdk-attachment-border);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-attachment[data-size='sm'] {
+    max-inline-size: 200px;
+    padding: var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-150);
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-attachment__media {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 28px;
+    block-size: 28px;
+    overflow: hidden;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-attachment-media);
+    color: var(--rdk-attachment-ink);
+  }
+
+  .rdk-attachment[data-size='sm'] .rdk-attachment__media {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  .rdk-attachment__thumb {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .rdk-attachment__text {
+    display: grid;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  /* The name truncates; the size never does — a file whose weight is hidden is a file you cannot judge. */
+  .rdk-attachment__name {
+    overflow: hidden;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-attachment__meta {
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .rdk-attachment__action {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-attachment__action:hover {
+    background: var(--rdk-color-bg-hover, var(--rdk-color-bg-subtle));
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-attachment__action:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* Picked but not sent: a dashed edge says "this is not part of the message yet". */
+  .rdk-attachment[data-state='idle'] {
+    --rdk-attachment-border: var(--rdk-color-border-strong, var(--rdk-color-border-subtle));
+    border-style: dashed;
+  }
+
+  .rdk-attachment[data-state='error'] {
+    --rdk-attachment-border: var(--rdk-tone-danger-border);
+    --rdk-attachment-media: var(--rdk-tone-danger-subtle);
+    --rdk-attachment-ink: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-attachment[data-state='error'] .rdk-attachment__meta {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  /* Busy: the name breathes, slowly, and only if the reader did not ask for less motion. */
+  .rdk-attachment[data-state='uploading'] .rdk-attachment__name,
+  .rdk-attachment[data-state='processing'] .rdk-attachment__name {
+    animation: rdk-attachment-pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes rdk-attachment-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-attachment[data-state='uploading'] .rdk-attachment__name,
+    .rdk-attachment[data-state='processing'] .rdk-attachment__name {
+      animation: none;
+    }
+  }
+}

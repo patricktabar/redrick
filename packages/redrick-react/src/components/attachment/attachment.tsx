@@ -1,0 +1,75 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import { IconX } from '../../lib/icons.tsx';
+import './attachment.css';
+
+export type AttachmentState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
+
+export interface AttachmentProps extends HTMLAttributes<HTMLDivElement> {
+  /** The file's name. It is also the name of the remove button, so a row of five chips is not five "Remove"s. */
+  name: string;
+  /** A line under the name: `PDF · 2.4 MB`, or the state in words: `Uploading · 64%`. */
+  meta?: ReactNode;
+  /** The upload's state. It changes the look, and it is written into `meta` — a shimmer is not a word. */
+  state?: AttachmentState;
+  size?: 'sm' | 'md';
+  /** A picture instead of an icon, for screenshots and photos. */
+  thumbnail?: string;
+  icon?: ReactNode;
+  onRemove?: () => void;
+  /** While uploading, the action cancels instead of removing. */
+  onCancel?: () => void;
+}
+
+const STATE_LABEL: Record<AttachmentState, string> = {
+  idle: 'Ready to send',
+  uploading: 'Uploading',
+  processing: 'Processing',
+  error: 'Upload failed',
+  done: 'Ready',
+};
+
+/**
+ * One file as a chip: what it is, how big, and where the upload got to.
+ *
+ * It draws the file and never uploads it — the request belongs to the app, which passes `state` as the
+ * upload moves. That is also why the state has a word: `data-state` is colour, and colour is not an
+ * announcement.
+ */
+export function Attachment({
+  name,
+  meta,
+  state = 'done',
+  size = 'md',
+  thumbnail,
+  icon,
+  onRemove,
+  onCancel,
+  className,
+  ...props
+}: AttachmentProps) {
+  const busy = state === 'uploading' || state === 'processing';
+  return (
+    <div className={cx('rdk-attachment', className)} data-state={state} data-size={size} {...props}>
+      <div className='rdk-attachment__media'>
+        {thumbnail ? <img className='rdk-attachment__thumb' src={thumbnail} alt='' /> : icon}
+      </div>
+      <div className='rdk-attachment__text'>
+        <span className='rdk-attachment__name'>{name}</span>
+        <span className='rdk-attachment__meta'>
+          {meta ?? STATE_LABEL[state]}
+        </span>
+      </div>
+      {onRemove || onCancel ? (
+        <button
+          type='button'
+          className='rdk-attachment__action'
+          aria-label={busy ? `Cancel uploading ${name}` : `Remove ${name}`}
+          onClick={busy ? onCancel : onRemove}
+        >
+          <IconX />
+        </button>
+      ) : null}
+    </div>
+  );
+}
