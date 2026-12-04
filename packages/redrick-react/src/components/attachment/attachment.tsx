@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
-import { IconX } from '../../lib/icons.tsx';
+import { IconAlert, IconCheck, IconFile, IconX } from '../../lib/icons.tsx';
+import { Spinner } from '../spinner/spinner.tsx';
 import './attachment.css';
 
 export type AttachmentState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
@@ -52,7 +53,19 @@ export function Attachment({
   return (
     <div className={cx('rdk-attachment', className)} data-state={state} data-size={size} {...props}>
       <div className='rdk-attachment__media'>
-        {thumbnail ? <img className='rdk-attachment__thumb' src={thumbnail} alt='' /> : icon}
+        {thumbnail ? (
+          <img className='rdk-attachment__thumb' src={thumbnail} alt='' />
+        ) : icon ? (
+          icon
+        ) : busy ? (
+          <Spinner size='sm' variant='arc' />
+        ) : state === 'error' ? (
+          <IconAlert size='sm' />
+        ) : state === 'done' ? (
+          <IconCheck size='sm' />
+        ) : (
+          <IconFile size='sm' />
+        )}
       </div>
       <div className='rdk-attachment__text'>
         <span className='rdk-attachment__name'>{name}</span>

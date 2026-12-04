@@ -109,6 +109,12 @@
     color: var(--rdk-tone-danger-text);
   }
 
+  /* Done earns a green mark: without it, "PDF · 2.4 MB" reads the same as a file that has not been sent. */
+  .rdk-attachment[data-state='done'] .rdk-attachment__media {
+    --rdk-attachment-media: var(--rdk-tone-success-subtle);
+    --rdk-attachment-ink: var(--rdk-tone-success-text);
+  }
+
   /* Busy: the name breathes, slowly, and only if the reader did not ask for less motion. */
   .rdk-attachment[data-state='uploading'] .rdk-attachment__name,
   .rdk-attachment[data-state='processing'] .rdk-attachment__name {
