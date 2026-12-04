@@ -206,38 +206,6 @@ const components = [
   ]),
 ];
 
-// ── the dark scheme, read from the emitted variant so the document can show both ─────────────────────
-const darkCss = readFileSync(new URL('./dist/themes/redrick-dark.css', import.meta.url), 'utf8');
-const readCssVar = (css, name) => {
-  const match = css.match(new RegExp(`--rdk-${name}\\s*:\\s*([^;]+);`));
-  return match ? match[1].trim() : '';
-};
-
-/** A dark token is usually an alias of a ramp step; follow it so the document holds a value. */
-const darkValue = (name) => {
-  let value = readCssVar(darkCss, name);
-  for (let hop = 0; hop < 3 && value.startsWith('var('); hop += 1) {
-    const inner = value.match(/^var\(--rdk-([a-z0-9-]+)\)$/);
-    if (!inner) break;
-    const next = readCssVar(darkCss, inner[1]);
-    if (!next || next === value) break;
-    value = next;
-  }
-  return value;
-};
-
-const darkRows = COLORS.map(([name, path]) => {
-  const cssName = path.replace(/\./g, '-'); // `color.bg.canvas` → `color-bg-canvas`
-  const value = darkValue(cssName);
-  return value ? `| \`${name}\` | ${value} |` : null;
-}).filter(Boolean);
-
-const darkTable = [
-  '| Token | Dark value |',
-  '| --- | --- |',
-  ...darkRows,
-].join('\n');
-
 // ── the document ──────────────────────────────────────────────────────────────────────────────────────
 const MARKER = '<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->';
 
@@ -294,11 +262,8 @@ radii do not scale, because shrinking text to fit more rows trades density for r
 
 ## Colour mode
 
-Every colour exists in light and dark. The front matter holds the **light** values, because that is the schema
-getdesign reads; the dark scheme keeps the same names and changes the values, so a recipe written once works
-in both. The emitted variants are in \`dist/themes/\`: twelve families, two schemes, twenty-four files.
-
-${darkTable}
+Every colour exists in light and dark. The names above are the light scheme; the dark scheme keeps the same
+names and changes the values, so a recipe written once works in both.
 `;
 
 writeFileSync(new URL('./dist/DESIGN.md', import.meta.url), document);

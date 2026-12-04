@@ -236,18 +236,7 @@ export function ThemeStudio() {
   };
 
   return (
-    <div
-      className='studio'
-      /*
-       * The density scale is published unlayered on purpose (see density.css), so a themed rule inside
-       * @layer rdk.theme.variant loses to it. An inline style on the scope is the one thing that outranks an
-       * unlayered rule without a specificity fight — and it is what makes the Compact preset mean something.
-       */
-      style={{
-        ['--rdk-scale-space' as string]: String(state.scale),
-        ['--rdk-scale-font' as string]: String(state.fontScale),
-      }}
-    >
+    <div className='studio'>
       <style dangerouslySetInnerHTML={{ __html: theme.css }} />
 
       <aside className='studio__panel'>
