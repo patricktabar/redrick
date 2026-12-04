@@ -78,6 +78,9 @@ export function ActivityRing({
   const strokeWidth = Math.max(2, Math.round(Math.min(thickness ?? size / 8, fitted)));
   const step = ringCount > 1 ? strokeWidth * (1 + ringGap) : 0;
 
+  // Shares are relative to the sum, so a donut of gigabytes and a donut of files read the same way.
+  const share = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0) || 1;
+
   const description = segments
     .map((segment) => {
       const max = segment.max ?? 100;
