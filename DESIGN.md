@@ -12,7 +12,6 @@ colors:
   canvas: "#fcfcfc"
   surface: "#fcfcfc"
   surface-subtle: "#f6f6f7"
-  surface-sunken: "#e9e9eb"
   surface-hover: "#dedee0"
   ink: "#101112"
   ink-muted: "#555558"
@@ -27,12 +26,6 @@ colors:
   success: "#2a873b"
   warning: "#c96800"
   focus-ring: "#6a6bff"
-  tooltip-surface: "#555558"
-  tooltip-ink: "#fcfcfc"
-  glass: "color-mix(in oklab, #fcfcfc 46%, transparent)"
-  glass-border: "color-mix(in oklab, #a3a3a7 45%, transparent)"
-  card-face: "#1b1b1f"
-  card-ink: "#f7f7f8"
 
 typography:
   display-lg:
@@ -72,7 +65,7 @@ typography:
     lineHeight: 32px
     letterSpacing: 0
   title-lg:
-    fontFamily: Inter
+    fontFamily: Source Serif 4
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -132,7 +125,7 @@ typography:
     lineHeight: 21px
     letterSpacing: 0
   metric:
-    fontFamily: Inter
+    fontFamily: Source Serif 4
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -200,7 +193,7 @@ components:
     borderColor: "{colors.hairline-strong}"
     typography: "{typography.body-md}"
     rounded: "{rounded.control}"
-    height: "28px"
+    height: "undefined"
   surface:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"
@@ -258,5 +251,26 @@ radii do not scale, because shrinking text to fit more rows trades density for r
 
 ## Colour mode
 
-Every colour exists in light and dark. The names above are the light scheme; the dark scheme keeps the same
-names and changes the values, so a recipe written once works in both.
+Every colour exists in light and dark. The front matter holds the **light** values, because that is the schema
+getdesign reads; the dark scheme keeps the same names and changes the values, so a recipe written once works
+in both. The emitted variants are in `dist/themes/`: twelve families, two schemes, twenty-four files.
+
+| Token | Dark value |
+| --- | --- |
+| `canvas` | #0f0f10 |
+| `surface` | #0f0f10 |
+| `surface-subtle` | #18181a |
+| `surface-hover` | #2b2b2f |
+| `ink` | #e7e7ec |
+| `ink-muted` | #babac0 |
+| `ink-subtle` | #9e9ea5 |
+| `hairline` | #35353a |
+| `hairline-strong` | #8b8b93 |
+| `accent` | #727aff |
+| `accent-ink` | #a9b4ff |
+| `on-accent` | #0f0f10 |
+| `danger` | #e0595a |
+| `danger-ink` | #ff9b96 |
+| `success` | #49a355 |
+| `warning` | #985700 |
+| `focus-ring` | #5149e8 |
