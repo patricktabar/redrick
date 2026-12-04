@@ -140,7 +140,6 @@ export function ActivityRing({
                 fill='none'
                 strokeWidth={strokeWidth}
                 strokeDasharray={layout === 'donut' ? `${circumference} ${circumference}` : undefined}
-                strokeDashoffset={layout === 'donut' ? -ring.offset * circumference : undefined}
               />
               <circle
                 className='rdk-activity-ring__value'
@@ -152,6 +151,9 @@ export function ActivityRing({
                 strokeWidth={strokeWidth}
                 strokeLinecap={rounded ? 'round' : 'butt'}
                 strokeDasharray={`${ring.fraction * circumference} ${circumference}`}
+                /* The offset belongs on the arc, not on its track: on the track it moves a full circle by a
+                   fraction of itself and changes nothing, while every share starts at twelve o'clock. */
+                strokeDashoffset={layout === 'donut' ? -ring.offset * circumference : undefined}
               />
             </g>
           );
