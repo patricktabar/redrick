@@ -31,7 +31,7 @@
   .rdk-tabs__indicator {
     position: absolute;
     inset-block-end: -1px;
-    inset-inline-start: 0;
+    left: 0; /* physical: the hook measures physical boxes, in both writing directions */
     inline-size: 100%;
     block-size: 2px;
     border-radius: var(--rdk-radius-pill);

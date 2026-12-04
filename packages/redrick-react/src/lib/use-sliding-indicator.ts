@@ -35,7 +35,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
   activeSelector = '[aria-selected="true"]',
   dependency,
   orientation = 'auto',
-  direction = 'ltr',
+  direction: _direction = 'ltr',
   strategy = 'scale',
 }: SlidingIndicatorOptions) {
   const indicatorRef = useRef<T | null>(null);
@@ -69,10 +69,12 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
         return;
       }
 
-      const offset =
-        direction === 'rtl'
-          ? containerRect.right - activeRect.right - list.scrollLeft
-          : activeRect.left - containerRect.left + list.scrollLeft;
+      /*
+       * Physical coordinates, in both directions. The indicator is anchored at the physical left edge (see the
+       * components' CSS), and RTL is already expressed by where the browser laid the items out — mirroring the
+       * offset as well was a double negation that put the thumb on the opposite item.
+       */
+      const offset = activeRect.left - containerRect.left + list.scrollLeft;
       indicator.style.transform =
         strategy === 'scale'
           ? `translateX(${offset}px) scaleX(${activeRect.width / containerRect.width})`

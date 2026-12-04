@@ -32,7 +32,7 @@
   .rdk-segmented__indicator {
     position: absolute;
     inset-block: 2px;
-    inset-inline-start: 0;
+    left: 0; /* physical: the hook measures physical boxes, in both writing directions */
     inline-size: 100%;
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-color-bg-surface);
