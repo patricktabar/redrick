@@ -223,7 +223,7 @@ Three side requests, independent of the waves:
 
 | Item | Shape |
 | --- | --- |
-| `CodeEditor` | CodeMirror 6 bound directly, themed from `--rdk-syntax-*`; `CodeEditor.Field` for forms |
+| `CodeEditor` | **shipped** — CodeMirror 6 bound directly, themed from tokens, language opt-in |
 | `Persona` | **shipped** — composes `Avatar`; sizes xs→xl, `horizontal`/`vertical`, presence |
 | `AGENTS.md` + `DESIGN.md` | generated (registry + tokens), shipped by npm package and MCP resource |
 
