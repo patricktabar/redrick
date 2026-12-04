@@ -30,7 +30,7 @@ export const Presence: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
       {(['online', 'away', 'busy', 'offline'] as const).map((presence) => (
-        <Persona key={presence} {...args} presence={presence} name={presence[0].toUpperCase() + presence.slice(1)} />
+        <Persona key={presence} {...args} presence={presence} name={presence.charAt(0).toUpperCase() + presence.slice(1)} />
       ))}
     </div>
   ),

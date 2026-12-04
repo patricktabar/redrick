@@ -1,4 +1,4 @@
-import { Avatar } from '@patricktabar/redrick-react/avatar';
+import { Avatar, type AvatarRootProps } from '@patricktabar/redrick-react/avatar';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -6,14 +6,14 @@ const meta = {
   component: Avatar.Root,
   args: { size: 'md', shape: 'circle' },
   argTypes: {
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
+    size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
     shape: { control: 'inline-radio', options: ['circle', 'rounded'] },
   },
 } satisfies Meta<typeof Avatar.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const ada = (args: { size?: 'sm' | 'md' | 'lg' | 'xl'; shape?: 'circle' | 'rounded' }) => (
+const ada = (args: Pick<AvatarRootProps, 'size' | 'shape' | 'presence'>) => (
   <Avatar.Root {...args}>
     <Avatar.Image
       src='https://i.pravatar.cc/96?img=12'
