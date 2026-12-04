@@ -30,8 +30,8 @@ export const WithAttachments: Story = {
         {...args}
         attachments={
           <>
-            <Attachment name='spec.pdf' meta='PDF · 320 KB' icon={<IconFile />} onRemove={() => {}} size='sm' />
-            <Attachment name='notes.md' meta='MD · 4 KB' icon={<IconFile />} onRemove={() => {}} size='sm' />
+            <Attachment name='spec.pdf' meta='PDF · 320 KB' icon={<IconFile />} onRemove={() => {}} size='sm' state='idle' />
+            <Attachment name='notes.md' meta='MD · 4 KB' icon={<IconFile />} onRemove={() => {}} size='sm' state='idle' />
           </>
         }
       >
