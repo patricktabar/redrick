@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/AI chat' />
+
+# AI chat
+
+The five families that make a thread, and the rule for which one does what.
+
+| Family | Owns | Never does |
+| --- | --- | --- |
+| [`MessageScroller`](/docs/components-messagescroller--docs) | the transcript: following, stopping, anchoring, jumping | nothing about a single turn |
+| [`Message`](/docs/components-message--docs) | one turn's layout: avatar, name, time, actions, side | the text's box |
+| [`Bubble`](/docs/components-bubble--docs) | the box around spoken words: shape, colour, width cap | avatars, names, times |
+| [`PromptInput`](/docs/components-prompt-input--docs) | the composer: Enter sends, growth, Stop | the thread |
+| [`Attachment`](/docs/components-attachment--docs) | one file chip and its upload state | the upload |
+
+## The shape of a thread
+
+```tsx
+<MessageScroller label='Conversation'>
+  {messages.map((turn) =>
+    turn.role === 'user' ? (
+      <MessageScroller.Item key={turn.id} anchor>
+        <Message side='end'>
+          <Bubble align='end' variant='tint'>{turn.text}</Bubble>
+        </Message>
+      </MessageScroller.Item>
+    ) : (
+      <MessageScroller.Item key={turn.id}>
+        <Message name='Assistant' meta={turn.time} avatar={<Avatar.Root size='sm'>…</Avatar.Root>}>
+          <Bubble variant='ghost' fullWidth>{turn.text}</Bubble>
+        </Message>
+      </MessageScroller.Item>
+    ),
+  )}
+</MessageScroller>
+```
+
+## Four rules that keep a thread readable
+
+1. **The reader's turns are `end`, and `end` follows the writing direction.** In RTL the reader's own turns
+   are on the left; nothing in the components hardcodes a side.
+2. **The agent's turn has no bubble.** A reply is a document: `variant='ghost'` removes the frame and keeps
+   the box, so the text axis stays straight against every framed turn above it.
+3. **`anchor` goes on the turn that was just sent**, never on history. It is what puts a question at the top
+   and gives the answer the space below it.
+4. **A badge is a fact, a status is a state.** `claude-sonnet-4.5` is a `Badge`; "Streaming" is a `Status`.
+
+## Streaming
+
+`MessageScroller` follows content that grows through a `ResizeObserver`, so no event per token is needed.
+Set `aria-busy` on the content while a reply streams — the scroller does not guess, and a screen reader that
+is told "busy" waits for the finished turn instead of reading every fragment.
+
+## What is still missing
+
+`trace` (the agent's steps), `artifact` (a work product beside the thread), `commit` and `agent` — wave I and J
+in the roadmap.
