@@ -110,6 +110,7 @@ const rows: Row[] = [
   ['credit-card', 'CreditCard', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['video-player', 'VideoPlayer', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['commit', 'Commit', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
+  ['agent', 'Agent', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['artifact', 'Artifact', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['marker', 'Marker', 'D', [], ['Root'], { size: false, variant: true, tone: false }],
   ['trace', 'Trace', 'C', [], ['Root', 'Item'], { size: false, variant: true, tone: false }],

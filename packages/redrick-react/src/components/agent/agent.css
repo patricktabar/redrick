@@ -1,0 +1,83 @@
+@layer rdk.components {
+  .rdk-agent {
+    display: grid;
+    gap: var(--rdk-space-300);
+    padding: var(--rdk-space-300);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-agent__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rdk-space-200);
+  }
+
+  .rdk-agent__heading {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .rdk-agent__name {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-title-sm);
+    font-size: var(--rdk-font-size-title-sm);
+    font-weight: 600;
+  }
+
+  .rdk-agent__description {
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-agent__trailing {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-agent__section {
+    display: grid;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  /* A small caps label, because every section here is a field of one object, not a page section. */
+  .rdk-agent__label {
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .rdk-agent__instructions {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: 1.5;
+  }
+
+  .rdk-agent__tool-description {
+    margin: 0 0 var(--rdk-space-150);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-agent__tools {
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-md);
+    overflow: hidden;
+  }
+}
