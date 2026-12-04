@@ -1,0 +1,130 @@
+# AGENTS.md
+
+Redrick is a React component library: 19 packages, 48 component families, one token source.
+This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
+the table at the bottom is the inventory, never a hand-kept list.
+
+## Install
+
+```bash
+pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens
+```
+
+Peer requirement: React 19. Stylesheets arrive with each family; the tokens ship as one CSS file.
+
+## Two imports per consumer
+
+```tsx
+import '@patricktabar/redrick-tokens/tokens.css';   // once, at the app root
+import { Button } from '@patricktabar/redrick-react/button';
+```
+
+Each family is its own subpath package: importing `Button` does not pull in the table, the charts or the
+calendar. Never import from the package root in application code — it exists for convenience in prototypes
+and it is the slow path.
+
+## The rules, in order of how often they are broken
+
+1. **No styling system of your own.** The library is plain CSS with `--rdk-*` custom properties and
+   `data-*` state attributes. Do not add Tailwind, CSS-in-JS, or a utility layer beside it. If a component
+   does not fit, compose the parts or open an issue — do not restyle it with a class of your own.
+2. **Tokens, never literals.** Colour, space, radius, type and elevation come from `var(--rdk-…)`. A hex
+   value in application code is a defect, and it is the one this library can detect: the build fails on a
+   `var(--rdk-*)` that does not exist.
+3. **Behaviour comes from React Aria.** If you need focus management, keyboard navigation, a listbox, a
+   combobox — use the family we ship. Do not re-implement a widget's keyboard contract.
+4. **State is an attribute.** `data-selected`, `data-disabled`, `data-size`, `data-tone`. A component's
+   appearance is driven by these, so styling by `:has()` or by a class you add is a change the library will
+   overwrite on the next release.
+5. **Text roles, not sizes.** `<Text role="body-sm">`, not `fontSize: 14`. A role carries family, size,
+   weight, line height and letter spacing together; mixing a size from one role with the family of another
+   is how a type ramp stops being one.
+
+## Layout conventions
+
+- **Serif is display.** `display-*` and `headline-*` are serif; `title-*` and everything a control says is
+  sans; identifiers and code are mono.
+- **Controls are rectangular.** `rounded` is the ladder; `pill` is a mode the component opts into
+  (`shape="pill"`), never the default.
+- **Density multiplies space**, not type: `[data-rdk-density]` on a container changes heights and gaps.
+
+## Sizes
+
+One ladder, in tokens: `2xs 24 · xs 28 · sm 32 · md 40 · lg 48 · xl 56`, multiplied by the density scale.
+A family declares the subset it supports — controls take `sm | md | lg`, avatars `xs…xl`. Do not invent a
+height between two steps.
+
+## Verify before you claim it works
+
+```bash
+pnpm build          # typecheck + bundle, and regenerates the subpath exports
+pnpm test           # 191 unit tests, including every token reference
+pnpm docs:build     # Storybook, which is where a family is judged
+```
+
+A component change is not done until a screenshot in both schemes says so. Measure with
+`getComputedStyle` and `getBoundingClientRect` before judging the picture: the eye is wrong about alignment
+more often than the coordinates are.
+
+## Inventory
+
+| Family | Import | Parts | Tier |
+| --- | --- | --- | --- |
+| `Avatar` | `@patricktabar/redrick-react/avatar` | `Root` `Image` `Fallback` `Group` | A |
+| `Banner` | `@patricktabar/redrick-react/banner` | `Root` `Title` `Action` `Dismiss` | A |
+| `Breadcrumbs` | `@patricktabar/redrick-react/breadcrumbs` | `Root` `Item` `Separator` | B |
+| `Button` | `@patricktabar/redrick-react/button` | `Root` | A |
+| `Calendar` | `@patricktabar/redrick-react/calendar` | `Root` `Heading` `Grid` `Cell` | D |
+| `Checkbox` | `@patricktabar/redrick-react/checkbox` | `Root` `Box` `Label` `Group` | A |
+| `ColorPicker` | `@patricktabar/redrick-react/color-picker` | `Root` `Trigger` `Popover` `Area` `Slider` `Field` `Swatch` `Wheel` | B |
+| `ComboBox` | `@patricktabar/redrick-react/combo-box` | `Root` `Input` `Toggle` `Popover` `Item` | B |
+| `DateField` | `@patricktabar/redrick-react/date-field` | `Root` `Group` `Segment` | D |
+| `DatePicker` | `@patricktabar/redrick-react/date-picker` | `Root` `Group` `Button` `Popover` `Calendar` | D |
+| `DateRangePicker` | `@patricktabar/redrick-react/date-range-picker` | `Root` `Group` `Button` `Popover` `RangeCalendar` | D |
+| `Dialog` | `@patricktabar/redrick-react/dialog` | `Root` `Trigger` `Overlay` `Content` `Title` `Close` | B |
+| `Disclosure` | `@patricktabar/redrick-react/disclosure` | `Root` `Trigger` `Panel` `Group` | B |
+| `FileTrigger` | `@patricktabar/redrick-react/file-trigger` | `Root` `Trigger` `DropTarget` | A |
+| `Form` | `@patricktabar/redrick-react/form` | `Root` `Error` | A |
+| `GridList` | `@patricktabar/redrick-react/grid-list` | `Root` `Item` `Section` `Header` | C |
+| `Keyboard` | `@patricktabar/redrick-react/keyboard` | `Root` | C |
+| `Link` | `@patricktabar/redrick-react/link` | `Root` | A |
+| `ListBox` | `@patricktabar/redrick-react/list-box` | `Root` `Item` `Section` | C |
+| `Menu` | `@patricktabar/redrick-react/menu` | `Root` `Trigger` `Item` `Section` | B |
+| `Meter` | `@patricktabar/redrick-react/meter` | `Root` `Track` `Fill` `Label` `Value` | C |
+| `NavigationTree` | `@patricktabar/redrick-react/navigation-tree` | `Root` `Item` `Section` `Header` | C |
+| `NumberField` | `@patricktabar/redrick-react/number-field` | `Root` `Group` `Input` `Stepper` | A |
+| `Popover` | `@patricktabar/redrick-react/popover` | `Root` `Arrow` | B |
+| `ProgressBar` | `@patricktabar/redrick-react/progress-bar` | `Root` `Track` `Fill` `Label` `Value` | C |
+| `Radio` | `@patricktabar/redrick-react/radio` | `Root` `Circle` `Label` `Group` | A |
+| `RangeCalendar` | `@patricktabar/redrick-react/range-calendar` | `Root` `Grid` `Cell` | D |
+| `ScrollArea` | `@patricktabar/redrick-react/scroll-area` | `Root` `Viewport` | C |
+| `SearchField` | `@patricktabar/redrick-react/search-field` | `Root` `Input` `Clear` | A |
+| `Select` | `@patricktabar/redrick-react/select` | `Root` `Label` `Trigger` `Value` `Popover` `Item` | B |
+| `Separator` | `@patricktabar/redrick-react/separator` | `Root` | C |
+| `Sheet` | `@patricktabar/redrick-react/sheet` | `Root` `Trigger` `Overlay` `Content` | B |
+| `Skeleton` | `@patricktabar/redrick-react/skeleton` | `Root` | C |
+| `Slider` | `@patricktabar/redrick-react/slider` | `Root` `Track` `Fill` `Thumb` `Output` | A |
+| `Switch` | `@patricktabar/redrick-react/switch` | `Root` `Track` `Thumb` | A |
+| `Table` | `@patricktabar/redrick-react/table` | `Root` `Header` `Column` `Body` `Row` `Cell` `Resizer` `Footer` | C |
+| `Tabs` | `@patricktabar/redrick-react/tabs` | `Root` `List` `Tab` `Panel` | B |
+| `TagGroup` | `@patricktabar/redrick-react/tag-group` | `Root` `List` `Tag` `Remove` | C |
+| `TextArea` | `@patricktabar/redrick-react/text-area` | `Root` `Control` | A |
+| `TextField` | `@patricktabar/redrick-react/text-field` | `Root` `Label` `Control` `Description` `Error` | A |
+| `TimeField` | `@patricktabar/redrick-react/time-field` | `Root` `Group` `Segment` | D |
+| `Toast` | `@patricktabar/redrick-react/toast` | `Region` `Root` `Title` `Description` `Close` | B |
+| `ToggleButton` | `@patricktabar/redrick-react/toggle-button` | `Root` `Group` | A |
+| `TokenField` | `@patricktabar/redrick-react/token-field` | `Root` `Input` `Token` `Value` | C |
+| `Toolbar` | `@patricktabar/redrick-react/toolbar` | `Root` `Group` | B |
+| `Tooltip` | `@patricktabar/redrick-react/tooltip` | `Root` `Arrow` | B |
+| `Tree` | `@patricktabar/redrick-react/tree` | `Root` `Item` `Section` `ExpandButton` | C |
+| `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` | A |
+
+Tier A–D is the audit depth, not a quality ranking. **48** families across the tiers
+(A: 16, B: 13, C: 13, D: 6); 46 of them carry unit tests, the rest are verified through Storybook.
+
+## Where the rest is written down
+
+- `DESIGN.md` — the tokens in the schema design tools read, generated from the same source as the CSS.
+- `docs/ai-surfaces.md` — why the AI-surface families exist and what they compose.
+- `ROADMAP.md` — what is shipped, what is a pattern rather than a family, and the decisions behind both.
+- The MCP server (`@patricktabar/redrick-mcp`) — the same knowledge, answerable.
