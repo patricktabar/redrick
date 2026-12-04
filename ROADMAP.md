@@ -231,8 +231,28 @@ Three side requests, independent of the waves:
 
 | # | Question | Recommendation |
 | --- | --- | --- |
-| D1 | CodeMirror directly, or `@uiw/react-codemirror` | directly — the binding is ~120 lines and ours to patch |
-| D2 | `Persona` family, or text slots on `Avatar` | `Persona`, composing `Avatar` |
-| D3 | Ship the two agent documents | generate both, ship by npm + MCP |
-| D4 | Canvas: own board, or `CanvasNode` + React Flow | the node card; a board is an application |
-| D5 | `trace` as one family, or four | one family, three variants |
+| D1 | CodeMirror directly, or `@uiw/react-codemirror` | **decided 2026-12-03** — directly |
+| D2 | `Persona` family, or text slots on `Avatar` | **decided 2026-12-03** — `Persona` composes `Avatar`; `xs` and `presence` go on `Avatar` |
+| D3 | Ship the two agent documents | **decided 2026-12-03** — generated, three channels (npm `init`, MCP resource, repo root) |
+| D4 | Canvas: own board, or `CanvasNode` + React Flow | open |
+| D5 | `trace` as one family, or four | open |
+
+### Decisions taken (2026-12-03, AI surfaces)
+
+9. **One size ladder, many entry points.** The tokens carry `2xs 24 · xs 28 · sm 32 · md 40 · lg 48 · xl 56`;
+   `--rdk-scale-space` (0.875 / 1 / 1.125) still multiplies every one of them, so the effective range is
+   eighteen heights, not six. Each family declares which subset it supports — `ControlSize` stays
+   `sm | md | lg`, `Avatar` gains `xs`, `MetricsCard` joins the ladder. Migration is additive: a family
+   adopts the new steps when a real screen asks for them, never in a sweep, because a 39-family sweep costs
+   25–40 hours and buys an enumerator almost nobody chooses from. `ActionButton`'s hand-written 26px and
+   38px were the ladder leaking; it returns to 24 / 32 / 40.
+10. **CodeMirror 6 bound directly**, not through `@uiw/react-codemirror`: the binding is ~120 lines, and a
+    wrapper we cannot patch between us and a version we do not control is a liability with no upside.
+11. **`Persona` is composition.** `Avatar` owns the picture, the initials and the presence dot (a state of
+    the person, not of the row); `Persona` owns the row — name, description, meta, trailing, truncation and
+    `horizontal | vertical`.
+12. **`DESIGN.md` and `AGENTS.md` are build artifacts.** `DESIGN.md` is emitted by Style Dictionary in the
+    getdesign schema (YAML front matter: `colors`, `typography`, `rounded`, `spacing`, `components` with
+    `{colors.x}` references); `AGENTS.md` is generated from `registry.ts` plus a hand-written prose
+    template. Both ship through npm (`@patricktabar/redrick-agents` with a `redrick-agents init` bin), as
+    MCP resources, and committed at the repository root.
