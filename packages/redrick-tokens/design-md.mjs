@@ -89,7 +89,6 @@ const typeBlock = (role) => {
   const size = get(`fontSize.${role}`);
   if (!size) return null;
   const family = get(`fontFamily.${role}`, get('fontFamily.sans'));
-  const line = get(`lineHeight.${role}`, get('lineHeight.normal'));
   const spacing = get(`letterSpacing.${role}`, '0');
   return [
     `  ${role}:`,
