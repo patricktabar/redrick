@@ -1,7 +1,7 @@
 import { Artifact } from '@patricktabar/redrick-react/artifact';
 import { CodeBlock } from '@patricktabar/redrick-react/code-block';
 import { ActionButton } from '@patricktabar/redrick-react/action-button';
-import { IconCopy, IconX } from '@patricktabar/redrick-react';
+import { IconX } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -20,9 +20,11 @@ type Story = StoryObj<typeof meta>;
 const CODE = `import heapq
 
 def dijkstra(graph, start):
-    distances = {node: float('inf') for node in graph}
+    distances = {node: float('inf')
+                 for node in graph}
     distances[start] = 0
     heap = [(0, start)]
+
     while heap:
         distance, node = heapq.heappop(heap)
         for neighbour, weight in graph[node].items():
@@ -30,6 +32,7 @@ def dijkstra(graph, start):
             if candidate < distances[neighbour]:
                 distances[neighbour] = candidate
                 heapq.heappush(heap, (candidate, neighbour))
+
     return distances`;
 
 export const Playground: Story = {
@@ -38,12 +41,7 @@ export const Playground: Story = {
       <Artifact
         {...args}
         fill
-        actions={
-          <>
-            <ActionButton size='sm' label='Copy the code' icon={<IconCopy />} />
-            <ActionButton size='sm' label='Close' icon={<IconX />} />
-          </>
-        }
+        actions={<ActionButton size='sm' label='Close' icon={<IconX />} />}
       >
         <CodeBlock language='python' code={CODE} showLineNumbers />
       </Artifact>
