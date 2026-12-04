@@ -55,16 +55,14 @@ export function Attachment({
       <div className='rdk-attachment__media'>
         {thumbnail ? (
           <img className='rdk-attachment__thumb' src={thumbnail} alt='' />
-        ) : icon ? (
-          icon
         ) : busy ? (
+          /* Busy and failed are transient signals, so they outrank the file's own glyph: the icon says what
+             the file is, the spinner says what is happening to it, and only one fits in 28px. */
           <Spinner size='sm' variant='arc' />
         ) : state === 'error' ? (
           <IconAlert size='sm' />
-        ) : state === 'done' ? (
-          <IconCheck size='sm' />
         ) : (
-          <IconFile size='sm' />
+          icon ?? (state === 'done' ? <IconCheck size='sm' /> : <IconFile size='sm' />)
         )}
       </div>
       <div className='rdk-attachment__text'>
