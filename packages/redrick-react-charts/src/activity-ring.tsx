@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react';
-import './activity-ring.css';
 
 export interface ActivityRingSegment {
   /** The name of the ring. Read aloud, so it has to be a name and not a key. */
