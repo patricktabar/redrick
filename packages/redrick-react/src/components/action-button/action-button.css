@@ -1,7 +1,7 @@
 @layer rdk.components {
   /* The body is square: an icon-only control is as wide as it is tall, or it lies about its hit area. */
   .rdk-action-button.rdk-button {
-    --rdk-action-size: var(--rdk-control-height);
+    --rdk-action-size: var(--rdk-space-control-height);
     inline-size: var(--rdk-action-size);
     /* Both axes from one number: the button's own height ladder is 2px taller, and a square that is not one
        is a hit area that lies. */
@@ -10,11 +10,11 @@
   }
 
   .rdk-action-button[data-size='sm'].rdk-button {
-    --rdk-action-size: var(--rdk-control-height-xs);
+    --rdk-action-size: var(--rdk-space-control-height-xs);
   }
 
   .rdk-action-button[data-size='lg'].rdk-button {
-    --rdk-action-size: var(--rdk-control-height-lg);
+    --rdk-action-size: var(--rdk-space-control-height-lg);
   }
 
   .rdk-action-button[data-tone='danger'] {

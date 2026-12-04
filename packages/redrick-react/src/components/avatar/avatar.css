@@ -57,19 +57,19 @@
     block-size: max(8px, calc(var(--rdk-avatar-size) * 0.28));
     border-radius: var(--rdk-radius-pill);
     border: 2px solid var(--rdk-avatar-ring);
-    background: var(--rdk-tone-neutral-solid, var(--rdk-color-fg-subtle));
+    background: var(--rdk-tone-neutral-solid);
   }
 
   .rdk-avatar__presence[data-presence='online'] {
-    background: var(--rdk-tone-success-solid, var(--rdk-color-success-text));
+    background: var(--rdk-tone-success-solid);
   }
 
   .rdk-avatar__presence[data-presence='away'] {
-    background: var(--rdk-tone-warning-solid, var(--rdk-color-warning-text));
+    background: var(--rdk-tone-warning-solid);
   }
 
   .rdk-avatar__presence[data-presence='busy'] {
-    background: var(--rdk-tone-danger-solid, var(--rdk-color-danger-text));
+    background: var(--rdk-tone-danger-solid);
   }
 
   .rdk-avatar__image,
