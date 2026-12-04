@@ -21,6 +21,11 @@
       "import": "./dist/components/action-button/index.js"
     },
     "./action-button/styles.css": "./dist/components/action-button/action-button.css",
+    "./agent": {
+      "types": "./dist/components/agent/index.d.ts",
+      "import": "./dist/components/agent/index.js"
+    },
+    "./agent/styles.css": "./dist/components/agent/agent.css",
     "./artifact": {
       "types": "./dist/components/artifact/index.d.ts",
       "import": "./dist/components/artifact/index.js"
