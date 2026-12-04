@@ -93,7 +93,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [containerRef, listRef, activeSelector, dependency, orientation, direction, strategy]);
+  }, [containerRef, listRef, activeSelector, dependency, orientation, _direction, strategy]);
 
   return indicatorRef;
 }
