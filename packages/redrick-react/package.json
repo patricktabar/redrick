@@ -21,6 +21,11 @@
       "import": "./dist/components/action-button/index.js"
     },
     "./action-button/styles.css": "./dist/components/action-button/action-button.css",
+    "./artifact": {
+      "types": "./dist/components/artifact/index.d.ts",
+      "import": "./dist/components/artifact/index.js"
+    },
+    "./artifact/styles.css": "./dist/components/artifact/artifact.css",
     "./attachment": {
       "types": "./dist/components/attachment/index.d.ts",
       "import": "./dist/components/attachment/index.js"
@@ -181,6 +186,11 @@
       "import": "./dist/components/list-box/index.js"
     },
     "./list-box/styles.css": "./dist/components/list-box/list-box.css",
+    "./marker": {
+      "types": "./dist/components/marker/index.d.ts",
+      "import": "./dist/components/marker/index.js"
+    },
+    "./marker/styles.css": "./dist/components/marker/marker.css",
     "./marquee": {
       "types": "./dist/components/marquee/index.d.ts",
       "import": "./dist/components/marquee/index.js"
@@ -426,6 +436,11 @@
       "import": "./dist/components/tooltip/index.js"
     },
     "./tooltip/styles.css": "./dist/components/tooltip/tooltip.css",
+    "./trace": {
+      "types": "./dist/components/trace/index.d.ts",
+      "import": "./dist/components/trace/index.js"
+    },
+    "./trace/styles.css": "./dist/components/trace/trace.css",
     "./tree": {
       "types": "./dist/components/tree/index.d.ts",
       "import": "./dist/components/tree/index.js"
