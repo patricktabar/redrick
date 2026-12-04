@@ -1,0 +1,87 @@
+@layer rdk.components {
+  /*
+   * Two columns: the picture and everything else. The picture is ordered by the side, not by the caller, so
+   * a thread cannot end up with the avatar on the wrong edge after a conditional is added.
+   */
+  .rdk-message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+  }
+
+  .rdk-message[data-side='end'] {
+    flex-direction: row-reverse;
+  }
+
+  .rdk-message__avatar {
+    flex: none;
+    padding-block-start: 2px;
+  }
+
+  .rdk-message__column {
+    display: grid;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .rdk-message__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-message[data-side='end'] .rdk-message__header {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+
+  .rdk-message__name {
+    overflow: hidden;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-message__meta {
+    flex: none;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .rdk-message__content {
+    min-inline-size: 0;
+  }
+
+  /* Actions are quiet until the turn is hovered or focused: a thread with controls on every line is noise. */
+  .rdk-message__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    opacity: 0;
+    transition: opacity var(--rdk-duration-fast, 120ms) var(--rdk-ease-standard, ease);
+  }
+
+  .rdk-message:hover .rdk-message__actions,
+  .rdk-message:focus-within .rdk-message__actions {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-message__actions {
+      transition: none;
+    }
+  }
+
+  .rdk-message[data-side='end'] .rdk-message__actions {
+    justify-content: flex-start;
+  }
+}

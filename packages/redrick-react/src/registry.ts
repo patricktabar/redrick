@@ -109,6 +109,8 @@ const rows: Row[] = [
   ['qr-code', 'QRCode', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['credit-card', 'CreditCard', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['video-player', 'VideoPlayer', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
+  ['message', 'Message', 'C', [], ['Root'], { size: false, variant: true, tone: false }],
+  ['bubble', 'Bubble', 'C', [], ['Root'], { size: false, variant: true, tone: false }],
   ['badge', 'Badge', 'C', [], ['Root'], { size: true, variant: true, tone: true }],
   ['persona', 'Persona', 'C', [], ['Root'], { size: true, variant: false, tone: false }],
   ['pattern', 'Pattern', 'D', [], ['Root'], { size: true, variant: true, tone: false }],
