@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './split-view.css';
 
@@ -27,11 +27,16 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
-  const commit = (next: number) => {
-    const clamped = Math.min(Math.max(next, min), max);
-    if (size === undefined) setInternal(clamped);
-    onSizeChange?.(clamped);
-  };
+  // Stable identity: the pointer listener below is installed once, and a stale `commit` would clamp
+  // against the values from the first render.
+  const commit = useCallback(
+    (next: number) => {
+      const clamped = Math.min(Math.max(next, min), max);
+      if (size === undefined) setInternal(clamped);
+      onSizeChange?.(clamped);
+    },
+    [min, max, size, onSizeChange],
+  );
 
   useEffect(() => {
     const move = (event: globalThis.PointerEvent) => {
@@ -50,7 +55,7 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', stop);
     };
-  }, [min, max]);
+  }, [commit]);
 
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     dragging.current = true;
