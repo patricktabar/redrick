@@ -36,6 +36,11 @@
       "import": "./dist/components/attachment/index.js"
     },
     "./attachment/styles.css": "./dist/components/attachment/attachment.css",
+    "./audio-player": {
+      "types": "./dist/components/audio-player/index.d.ts",
+      "import": "./dist/components/audio-player/index.js"
+    },
+    "./audio-player/styles.css": "./dist/components/audio-player/audio-player.css",
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",
       "import": "./dist/components/avatar/index.js"
@@ -346,6 +351,11 @@
       "import": "./dist/components/slider/index.js"
     },
     "./slider/styles.css": "./dist/components/slider/slider.css",
+    "./speech-input": {
+      "types": "./dist/components/speech-input/index.d.ts",
+      "import": "./dist/components/speech-input/index.js"
+    },
+    "./speech-input/styles.css": "./dist/components/speech-input/speech-input.css",
     "./spinner": {
       "types": "./dist/components/spinner/index.d.ts",
       "import": "./dist/components/spinner/index.js"
