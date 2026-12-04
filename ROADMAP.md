@@ -148,8 +148,8 @@ HeroPatterns) mapped against what already ships. Status: **have** (exists, maybe
 
 | Item | Source | Note |
 | --- | --- | --- |
-| ActivityRing | Apple | a chart primitive, not a component: joins `redrick-react-charts` |
-| Patterns / textures | HeroPatterns | a small set (graph paper, checkers, dots, stripes) as CSS backgrounds behind tokens |
+| ActivityRing | Apple | **shipped** — `ActivityRing` in `redrick-react-charts`; `concentric` and `donut` |
+| Patterns / textures | HeroPatterns | **shipped** — `Pattern`, five variants as gradients on `--rdk-pattern-ink` |
 
 
 ### Decisions taken (2026-12-02)
