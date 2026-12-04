@@ -57,11 +57,13 @@
     --rdk-bubble-fg: var(--rdk-tone-danger-text);
   }
 
-  /* Ghost: a document, not a spoken line — no frame, no width cap, no padding of its own. */
+  /*
+   * Ghost: a document, not a spoken line — the frame goes, the box stays. Removing the padding too would
+   * pull the text 12px left of every framed bubble above it, and a thread would zig-zag on one axis.
+   */
   .rdk-bubble[data-variant='ghost'] {
     --rdk-bubble-bg: transparent;
     max-inline-size: 100%;
-    padding: 0;
     border-radius: 0;
   }
 }
