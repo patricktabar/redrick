@@ -25,7 +25,10 @@ const rows = families
         .join(' ')} | ${family.tier} |`,
   );
 
-const document = `# AGENTS.md
+const MARKER = '<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->';
+
+const document = `${MARKER}
+# AGENTS.md
 
 Redrick is a React component library: 19 packages, ${families.length} component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —

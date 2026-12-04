@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DOCUMENTS = ['AGENTS.md', 'DESIGN.md'];
-const MARKER = 'Generated from the Redrick registry';
+const MARKER = 'REDRICK-AGENTS-GENERATED';
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');

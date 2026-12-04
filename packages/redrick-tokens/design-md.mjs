@@ -208,7 +208,10 @@ const components = [
 ];
 
 // ── the document ──────────────────────────────────────────────────────────────────────────────────────
-const document = `---
+const MARKER = '<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->';
+
+const document = `${MARKER}
+---
 version: "DESIGN.md 1.0"
 name: Redrick
 description: >-
