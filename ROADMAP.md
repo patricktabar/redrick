@@ -215,7 +215,7 @@ Full analysis in `docs/ai-surfaces.md`. The shape of it, by wave:
 | Wave | Contents | Status |
 | --- | --- | --- |
 | **H** — the thread | **shipped** — `badge`, `bubble`, `message`, `message-scroller`, `attachment`, `prompt-input`, plus `Guides/AI chat` | done 2026-12-03 |
-| **I** — the work | `trace` (`steps` / `plan` / `reasoning`), `marker`, `artifact`, `commit`, confirmation pattern | open |
+| **I** — the work | `marker`, `artifact`, `commit`, confirmation pattern (`trace` **shipped**, three variants) | open |
 | **J** — the extras | `agent` card, `audio-player`, `speech-input`, stack-trace and context patterns | open |
 | **K** — the board | `CanvasNode` family; React Flow documented as the engine | open, behind D4 |
 
