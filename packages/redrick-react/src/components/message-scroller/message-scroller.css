@@ -36,7 +36,7 @@
   /* The button sits over the last turn, not in a bar of its own: the thread keeps its full height. */
   .rdk-scroller__jump {
     position: absolute;
-    inset-block-end: var(--rdk-space-250);
+    inset-block-end: var(--rdk-space-300);
     inset-inline-start: 50%;
     translate: -50% 0;
     display: inline-flex;
