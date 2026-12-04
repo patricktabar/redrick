@@ -1,0 +1,134 @@
+import { forwardRef, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './prompt-input.css';
+
+export interface PromptInputProps {
+  /** Called with the text, and only when it is not blank. */
+  onSubmit: (value: string) => void;
+  /** Present while a reply is streaming: the send button becomes Stop. */
+  onStop?: () => void;
+  isBusy?: boolean;
+  /** The field's accessible name. The placeholder is not a label. */
+  label?: string;
+  placeholder?: string;
+  /** Chips above the field: attachments already picked. */
+  attachments?: ReactNode;
+  /** Icon buttons beside the send button: attach, model picker, tools. */
+  children?: ReactNode;
+  disabled?: boolean;
+  /** Grows up to this many rows, then scrolls. */
+  maxRows?: number;
+  defaultValue?: string;
+  className?: string;
+}
+
+const LINE = 24;
+
+/**
+ * The composer: a field that sends on Enter, breaks on Shift+Enter, and turns its button into Stop while
+ * the agent is writing.
+ *
+ * Enter-sends is a decision, not a detail: it is right in a chat and wrong in a comment box, which is why
+ * this is a component of its own and not a mode of `TextArea`.
+ */
+export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(function PromptInput(
+  {
+    onSubmit,
+    onStop,
+    isBusy = false,
+    label = 'Message',
+    placeholder = 'Ask anything…',
+    attachments,
+    children,
+    disabled,
+    maxRows = 8,
+    defaultValue = '',
+    className,
+  },
+  ref,
+) {
+  const [value, setValue] = useState(defaultValue);
+  const fieldRef = useRef<HTMLTextAreaElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  // Height follows the text, up to `maxRows`, then the field scrolls: a composer that grows without a limit
+  // eats the thread it is meant to sit under.
+  useLayoutEffect(() => {
+    const field = fieldRef.current;
+    if (!field) return;
+    field.style.blockSize = 'auto';
+    const max = maxRows * LINE + 24;
+    field.style.blockSize = `${Math.min(field.scrollHeight, max)}px`;
+    field.style.overflowY = field.scrollHeight > max ? 'auto' : 'hidden';
+  }, [value, maxRows]);
+
+  const send = () => {
+    const text = value.trim();
+    if (!text || isBusy || disabled) return;
+    onSubmit(text);
+    setValue('');
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    // Enter sends; Shift+Enter and Enter while an IME is composing both fall through to the browser.
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      send();
+    }
+  };
+
+  const onFormSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    send();
+  };
+
+  return (
+    <form
+      ref={(node) => {
+        formRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      }}
+      className={cx('rdk-prompt', className)}
+      onSubmit={onFormSubmit}
+      data-busy={isBusy ? '' : undefined}
+    >
+      {attachments ? <div className='rdk-prompt__attachments'>{attachments}</div> : null}
+      <div className='rdk-prompt__field'>
+        <textarea
+          ref={fieldRef}
+          className='rdk-prompt__textarea'
+          aria-label={label}
+          placeholder={placeholder}
+          value={value}
+          rows={1}
+          disabled={disabled}
+          onChange={(event) => setValue(event.target.value)}
+          onKeyDown={onKeyDown}
+        />
+        <div className='rdk-prompt__actions'>
+          {children}
+          {isBusy && onStop ? (
+            <button type='button' className='rdk-prompt__button' data-variant='stop' onClick={onStop} aria-label='Stop generating'>
+              <span className='rdk-prompt__square' aria-hidden='true' />
+            </button>
+          ) : (
+            <button
+              type='submit'
+              className='rdk-prompt__button'
+              disabled={!value.trim() || disabled}
+              aria-label='Send message'
+            >
+              <svg viewBox='0 0 16 16' width='14' height='14' aria-hidden='true'>
+                <path d='M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+      <p className='rdk-prompt__hint'>
+        <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
+      </p>
+    </form>
+  );
+});

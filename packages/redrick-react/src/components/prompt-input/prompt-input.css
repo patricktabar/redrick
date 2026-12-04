@@ -1,0 +1,102 @@
+@layer rdk.components {
+  .rdk-prompt {
+    display: grid;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  /*
+   * One box holds the field and its actions: the send button belongs to the text, not to a toolbar under it,
+   * and a composer that reflows as the text grows is a composer that moves under the cursor.
+   */
+  .rdk-prompt__field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-150) var(--rdk-space-150) var(--rdk-space-150) var(--rdk-space-300);
+    border: 1px solid var(--rdk-color-border-strong, var(--rdk-color-border-subtle));
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-prompt__field:focus-within {
+    border-color: var(--rdk-color-accent-border, var(--rdk-color-border-strong));
+    box-shadow: 0 0 0 1px var(--rdk-color-accent-border, transparent);
+  }
+
+  .rdk-prompt__textarea {
+    min-inline-size: 0;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: 24px;
+    resize: none;
+    outline: none;
+  }
+
+  .rdk-prompt__textarea::placeholder {
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-prompt__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-prompt__button {
+    display: grid;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tone-accent-solid);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .rdk-prompt__button:disabled {
+    background: var(--rdk-color-bg-subtle);
+    color: var(--rdk-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .rdk-prompt__button:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Stop is a square, not an arrow: the shape says what the press does. */
+  .rdk-prompt__square {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .rdk-prompt__attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-150);
+  }
+
+  /* The hint is instructions, so it is small and quiet — and hidden from a screen reader that has the label. */
+  .rdk-prompt__hint {
+    margin: 0;
+    padding-inline-start: var(--rdk-space-200);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-prompt__hint kbd {
+    font-family: var(--rdk-font-family-mono, monospace);
+    font-size: 0.95em;
+  }
+}
