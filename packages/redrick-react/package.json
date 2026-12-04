@@ -16,11 +16,26 @@
       "types": "./dist/lib/icons.d.ts",
       "import": "./dist/lib/icons.js"
     },
+    "./action-button": {
+      "types": "./dist/components/action-button/index.d.ts",
+      "import": "./dist/components/action-button/index.js"
+    },
+    "./action-button/styles.css": "./dist/components/action-button/action-button.css",
+    "./attachment": {
+      "types": "./dist/components/attachment/index.d.ts",
+      "import": "./dist/components/attachment/index.js"
+    },
+    "./attachment/styles.css": "./dist/components/attachment/attachment.css",
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",
       "import": "./dist/components/avatar/index.js"
     },
     "./avatar/styles.css": "./dist/components/avatar/avatar.css",
+    "./badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "import": "./dist/components/badge/index.js"
+    },
+    "./badge/styles.css": "./dist/components/badge/badge.css",
     "./banner": {
       "types": "./dist/components/banner/index.d.ts",
       "import": "./dist/components/banner/index.js"
@@ -31,6 +46,11 @@
       "import": "./dist/components/breadcrumbs/index.js"
     },
     "./breadcrumbs/styles.css": "./dist/components/breadcrumbs/breadcrumbs.css",
+    "./bubble": {
+      "types": "./dist/components/bubble/index.d.ts",
+      "import": "./dist/components/bubble/index.js"
+    },
+    "./bubble/styles.css": "./dist/components/bubble/bubble.css",
     "./button": {
       "types": "./dist/components/button/index.d.ts",
       "import": "./dist/components/button/index.js"
@@ -126,6 +146,11 @@
       "import": "./dist/components/file-trigger/index.js"
     },
     "./file-trigger/styles.css": "./dist/components/file-trigger/file-trigger.css",
+    "./floating-panel": {
+      "types": "./dist/components/floating-panel/index.d.ts",
+      "import": "./dist/components/floating-panel/index.js"
+    },
+    "./floating-panel/styles.css": "./dist/components/floating-panel/floating-panel.css",
     "./form": {
       "types": "./dist/components/form/index.d.ts",
       "import": "./dist/components/form/index.js"
@@ -171,6 +196,16 @@
       "import": "./dist/components/menu/index.js"
     },
     "./menu/styles.css": "./dist/components/menu/menu.css",
+    "./message": {
+      "types": "./dist/components/message/index.d.ts",
+      "import": "./dist/components/message/index.js"
+    },
+    "./message/styles.css": "./dist/components/message/message.css",
+    "./message-scroller": {
+      "types": "./dist/components/message-scroller/index.d.ts",
+      "import": "./dist/components/message-scroller/index.js"
+    },
+    "./message-scroller/styles.css": "./dist/components/message-scroller/message-scroller.css",
     "./meter": {
       "types": "./dist/components/meter/index.d.ts",
       "import": "./dist/components/meter/index.js"
@@ -196,6 +231,16 @@
       "import": "./dist/components/page/index.js"
     },
     "./page/styles.css": "./dist/components/page/page.css",
+    "./pattern": {
+      "types": "./dist/components/pattern/index.d.ts",
+      "import": "./dist/components/pattern/index.js"
+    },
+    "./pattern/styles.css": "./dist/components/pattern/pattern.css",
+    "./persona": {
+      "types": "./dist/components/persona/index.d.ts",
+      "import": "./dist/components/persona/index.js"
+    },
+    "./persona/styles.css": "./dist/components/persona/persona.css",
     "./pin-input": {
       "types": "./dist/components/pin-input/index.d.ts",
       "import": "./dist/components/pin-input/index.js"
@@ -211,6 +256,11 @@
       "import": "./dist/components/progress-bar/index.js"
     },
     "./progress-bar/styles.css": "./dist/components/progress-bar/progress-bar.css",
+    "./prompt-input": {
+      "types": "./dist/components/prompt-input/index.d.ts",
+      "import": "./dist/components/prompt-input/index.js"
+    },
+    "./prompt-input/styles.css": "./dist/components/prompt-input/prompt-input.css",
     "./qr-code": {
       "types": "./dist/components/qr-code/index.d.ts",
       "import": "./dist/components/qr-code/index.js"
