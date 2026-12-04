@@ -207,3 +207,32 @@ family.
 Recorded in `docs/decisions/0001…0007`: React Aria for all behaviour, CSS variables as the contract,
 subpath packages with lockstep releases, charts as React-named and token-coloured, docs as part of done,
 two families verified only in Storybook, and control borders at 3:1.
+
+## Requested backlog — 2026-12-03 (AI surfaces, editor, persona, agent docs)
+
+Full analysis in `docs/ai-surfaces.md`. The shape of it, by wave:
+
+| Wave | Contents | Status |
+| --- | --- | --- |
+| **H** — the thread | `bubble`, `message`, `message-scroller`, `prompt-input`, `attachment`; `Guides/AI chat` | open |
+| **I** — the work | `trace` (`steps` / `plan` / `reasoning`), `marker`, `artifact`, `commit`, confirmation pattern | open |
+| **J** — the extras | `agent` card, `audio-player`, `speech-input`, stack-trace and context patterns | open |
+| **K** — the board | `CanvasNode` family; React Flow documented as the engine | open, behind D4 |
+
+Three side requests, independent of the waves:
+
+| Item | Shape |
+| --- | --- |
+| `CodeEditor` | CodeMirror 6 bound directly, themed from `--rdk-syntax-*`; `CodeEditor.Field` for forms |
+| `Persona` | composes `Avatar`; sizes xs→xl, `horizontal`/`vertical`, presence |
+| `AGENTS.md` + `DESIGN.md` | generated (registry + tokens), shipped by npm package and MCP resource |
+
+### Pending decisions
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| D1 | CodeMirror directly, or `@uiw/react-codemirror` | directly — the binding is ~120 lines and ours to patch |
+| D2 | `Persona` family, or text slots on `Avatar` | `Persona`, composing `Avatar` |
+| D3 | Ship the two agent documents | generate both, ship by npm + MCP |
+| D4 | Canvas: own board, or `CanvasNode` + React Flow | the node card; a board is an application |
+| D5 | `trace` as one family, or four | one family, three variants |
