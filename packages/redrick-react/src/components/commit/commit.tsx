@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode } from 'react';
+import type { HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { ClipboardButton } from '../clipboard/clipboard.tsx';
 import { Badge, type BadgeTone } from '../badge/badge.tsx';
