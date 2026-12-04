@@ -12,6 +12,8 @@ export {
   IconMore,
   IconSearch,
   IconX,
+  IconFile,
+  IconImage,
   type IconSize,
   type RdkIconProps,
 } from './lib/icons.tsx';
