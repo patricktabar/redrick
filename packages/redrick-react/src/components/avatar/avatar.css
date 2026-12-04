@@ -24,8 +24,9 @@
     border-radius: var(--rdk-radius-md);
   }
 
+  /* 20px: there is no primitive at this step, so it is derived rather than invented as a literal. */
   .rdk-avatar[data-size='xs'] {
-    --rdk-avatar-size: var(--rdk-space-500);
+    --rdk-avatar-size: calc(var(--rdk-space-400) * 1.25);
   }
 
   .rdk-avatar[data-size='sm'] {

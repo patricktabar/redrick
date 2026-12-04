@@ -28,7 +28,7 @@ export const Sizes: Story = {
 /** The four states. The dot carries the colour, the word carries the meaning. */
 export const Presence: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-250)' }}>
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
       {(['online', 'away', 'busy', 'offline'] as const).map((presence) => (
         <Persona key={presence} {...args} presence={presence} name={presence[0].toUpperCase() + presence.slice(1)} />
       ))}
@@ -46,7 +46,7 @@ export const Roster: Story = {
         ['Alan Turing', 'Research · Cambridge', 'AT', 'away', 'Member'],
         ['Katherine Johnson', 'Data · Hampton', 'KJ', 'offline', 'Member'],
       ].map(([name, description, initials, presence, role]) => (
-        <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-200)', padding: 'var(--rdk-space-250) var(--rdk-space-300)', background: 'var(--rdk-color-bg-surface)' }}>
+        <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-200)', padding: 'var(--rdk-space-200) var(--rdk-space-300)', background: 'var(--rdk-color-bg-surface)' }}>
           <Persona
             name={name}
             description={description}
