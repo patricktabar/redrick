@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './canvas-node.stories';
+
+<Meta of={Stories} />
+
+# CanvasNode
+
+One step of a flow, as a card: a heading, a line of context, a body slot, and the anchors where the wires attach.
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## It is not a board
+
+Panning, zooming, edge routing and dragging belong to a flow engine. We ship the **node** and document
+**React Flow** as the engine — a board is an application, and owning one is a second product.
+
+## With React Flow
+
+```tsx
+import { Handle, Position, type NodeProps } from '@xyflow/react';
+import { CanvasNode } from '@patricktabar/redrick-react/canvas-node';
+
+function RedrickNode({ data, selected }: NodeProps) {
+  return (
+    <CanvasNode
+      title={data.title}
+      description={data.description}
+      status={data.status}
+      selected={selected}
+      input={<Handle type='target' position={Position.Left} />}
+      output={<Handle type='source' position={Position.Right} />}
+    >
+      {data.body}
+    </CanvasNode>
+  );
+}
+
+<ReactFlow nodes={nodes} edges={edges} nodeTypes={{ redrick: RedrickNode }} />
+```
+
+The handles are **slots**, not imports: this package never depends on React Flow, and the same card works in a
+static diagram with plain `<span />` anchors.
+
+## Status
+
+`idle | running | done | error`. Each is a glyph **and** a word: `running` pulses, `done` takes a check,
+`error` turns the card's border red — and the state is announced in text, because a pulse reaches nobody who
+cannot see it.
+
+## Not yet
+
+- **Selection, drag, connect.** The engine's, by design.
+- **Ports on other sides.** The card exposes left and right only; a vertical flow needs a `position` prop.

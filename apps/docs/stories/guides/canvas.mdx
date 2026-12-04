@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Guides/Canvas' />
+
+# Canvas
+
+A node editor, assembled from our node and a flow engine.
+
+## The decision
+
+We ship `CanvasNode`; **React Flow** (`@xyflow/react`) is the documented engine. Decision D4 in the roadmap:
+a board — pan, zoom, edge routing, box selection, minimap — is an application, not a component, and rebuilding
+it would take weeks to arrive where a maintained library already is.
+
+## What is ours and what is theirs
+
+| Concern | Ours | React Flow's |
+| --- | --- | --- |
+| how a node looks | `CanvasNode` | — |
+| where the handles sit | the slot's position | the `Handle` inside it, and the wires |
+| drag, select, connect | drawing `selected` | the interaction |
+| edges | nothing | `edges`, routing, animation |
+| the board | nothing | pan, zoom, fit-view |
+
+## A node type in five lines
+
+```tsx
+const nodeTypes = {
+  redrick: ({ data, selected }: NodeProps) => (
+    <CanvasNode title={data.title} description={data.description} selected={selected}
+      input={<Handle type='target' position={Position.Left} />}
+      output={<Handle type='source' position={Position.Right} />} />
+  ),
+};
+```
+
+## Rules
+
+1. **The card never imports the engine.** A static diagram and a live editor use the same component.
+2. **Handles stay in the slots.** Styling React Flow's handles from outside fights its own layout.
+3. **Status in words.** `CanvasNode` announces the state; the pulse is decoration.
+4. **One node, one idea.** If a card needs tabs, it is a panel, not a node.
