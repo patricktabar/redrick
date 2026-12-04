@@ -18,8 +18,6 @@ export interface TraceProps extends HTMLAttributes<HTMLDivElement> {
   status?: TraceStatus;
 }
 
-const COUNTED: TraceStatus[] = ['done', 'error'];
-
 /**
  * What the agent did, one line per step, each opening onto what it returned.
  *
@@ -27,10 +25,9 @@ const COUNTED: TraceStatus[] = ['done', 'error'];
  * `aria-expanded` and find-in-page for free, which is three things a custom disclosure gets wrong first.
  */
 export function Trace({ children, variant = 'steps', summary, status, className, ...props }: TraceProps) {
-  const steps = Array.isArray(children) ? children.length : 1;
   return (
     <div className={cx('rdk-trace', className)} data-variant={variant} data-status={status} {...props}>
-      {summary || variant === 'plan' ? (
+      {summary ? (
         <p className='rdk-trace__summary'>{summary}</p>
       ) : null}
       <ol className='rdk-trace__list'>{children}</ol>
