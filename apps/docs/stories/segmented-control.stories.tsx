@@ -1,4 +1,5 @@
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
+import { I18nProvider } from 'react-aria-components';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
@@ -77,5 +78,23 @@ export const Disabled: Story = {
       </SegmentedControl.Item>
       <SegmentedControl.Item id='c'>Month</SegmentedControl.Item>
     </SegmentedControl.Root>
+  ),
+};
+
+/**
+ * Right-to-left: the same control, mirrored. `I18nProvider` is how React Aria is told — a `dir` attribute on a
+ * wrapper changes the CSS but not the locale the hook reads.
+ */
+export const Rtl: Story = {
+  render: () => (
+    <I18nProvider locale='ar-AE'>
+      <div dir='rtl' style={{ inlineSize: 380 }}>
+        <SegmentedControl aria-label='النطاق' defaultValue='30d'>
+          <SegmentedControl.Item id='24h'>24 ساعة</SegmentedControl.Item>
+          <SegmentedControl.Item id='7d'>7 أيام</SegmentedControl.Item>
+          <SegmentedControl.Item id='30d'>30 يومًا</SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+    </I18nProvider>
   ),
 };
