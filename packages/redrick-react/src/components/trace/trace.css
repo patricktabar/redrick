@@ -1,0 +1,157 @@
+@layer rdk.components {
+  .rdk-trace {
+    display: grid;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-trace__summary {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+  }
+
+  .rdk-trace__list {
+    display: grid;
+    gap: var(--rdk-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rdk-trace__item {
+    min-inline-size: 0;
+  }
+
+  .rdk-trace__line {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+    padding: var(--rdk-space-100) var(--rdk-space-0, 0);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    text-align: start;
+  }
+
+  /* The chevron is the only thing the summary adds; without output the row is plain text. */
+  details > .rdk-trace__line {
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--rdk-radius-sm);
+  }
+
+  details > .rdk-trace__line::-webkit-details-marker {
+    display: none;
+  }
+
+  details > .rdk-trace__line:hover {
+    background: var(--rdk-color-bg-subtle);
+  }
+
+  details > .rdk-trace__line:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .rdk-trace__chevron {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--rdk-color-fg-subtle);
+    transition: rotate var(--rdk-duration-fast, 120ms) var(--rdk-ease-standard, ease);
+  }
+
+  details[open] > .rdk-trace__line .rdk-trace__chevron {
+    rotate: 90deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-trace__chevron {
+      transition: none;
+    }
+  }
+
+  .rdk-trace__glyph {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-trace__glyph[data-status='done'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-trace__glyph[data-status='error'] {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  /* A running step is a pulse, not a spinner: the row is one line and a spinner would resize the list. */
+  .rdk-trace__pulse {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-accent-solid, var(--rdk-color-fg-muted));
+    animation: rdk-trace-pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes rdk-trace-pulse {
+    50% {
+      opacity: 0.35;
+      scale: 0.75;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-trace__pulse {
+      animation: none;
+    }
+  }
+
+  .rdk-trace__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-trace__meta {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-trace__item[data-status='pending'] .rdk-trace__title {
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-trace__item[data-status='error'] .rdk-trace__title {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-trace__output {
+    margin-inline-start: var(--rdk-space-300);
+    padding: var(--rdk-space-150) 0 var(--rdk-space-150) var(--rdk-space-300);
+    border-inline-start: 1px solid var(--rdk-color-border-subtle);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  /* Reasoning: one quiet line, because the model's thinking is context and not a step the reader audits. */
+  .rdk-trace[data-variant='reasoning'] .rdk-trace__title {
+    color: var(--rdk-color-fg-muted);
+    font-style: italic;
+  }
+
+  .rdk-trace[data-variant='reasoning'] .rdk-trace__output {
+    font-style: italic;
+  }
+}
