@@ -1,0 +1,112 @@
+@layer rdk.components {
+  .rdk-speech {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-speech__button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: 1px solid var(--rdk-color-border-strong, var(--rdk-color-border-subtle));
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-speech[data-size='sm'] .rdk-speech__button {
+    inline-size: 26px;
+    block-size: 26px;
+  }
+
+  .rdk-speech__button:hover {
+    color: var(--rdk-color-fg-default);
+    background: var(--rdk-color-bg-hover, var(--rdk-color-bg-subtle));
+  }
+
+  .rdk-speech__button:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Recording is the loudest state on the control, so it takes the danger ink — the same red as a failure,
+     which is what a hot microphone is. */
+  .rdk-speech[data-recording] .rdk-speech__button {
+    border-color: var(--rdk-tone-danger-border);
+    background: var(--rdk-tone-danger-subtle);
+    color: var(--rdk-tone-danger-text);
+  }
+
+  /* A microphone: a capsule on a stem. */
+  .rdk-speech__mic {
+    position: relative;
+    inline-size: 7px;
+    block-size: 11px;
+    border-radius: var(--rdk-radius-pill);
+    background: currentColor;
+  }
+
+  .rdk-speech__mic::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    inline-size: 11px;
+    block-size: 5px;
+    border: 1.5px solid currentColor;
+    border-block-start: 0;
+    border-radius: 0 0 6px 6px;
+    translate: -50% 0;
+  }
+
+  .rdk-speech__body {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-speech__meter {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    block-size: 14px;
+  }
+
+  .rdk-speech__bar {
+    inline-size: 3px;
+    block-size: 100%;
+    border-radius: 1px;
+    background: var(--rdk-tone-danger-border);
+    opacity: 0.25;
+    transition: opacity var(--rdk-duration-fast, 120ms) var(--rdk-ease-standard, ease);
+  }
+
+  .rdk-speech__bar[data-on] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-speech__bar {
+      transition: none;
+    }
+  }
+
+  .rdk-speech__text {
+    overflow: hidden;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-speech[data-recording] .rdk-speech__text {
+    color: var(--rdk-tone-danger-text);
+  }
+}

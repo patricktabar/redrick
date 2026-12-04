@@ -3,7 +3,8 @@ import { cx } from '../../lib/cx.ts';
 import { IconCheck } from '../../lib/icons.tsx';
 import './audio-player.css';
 
-export interface AudioPlayerProps extends HTMLAttributes<HTMLDivElement> {
+// `title` on a div is a tooltip; here it is the clip's name.
+export interface AudioPlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The clip. A URL, a blob URL, or a `data:` URI — anything an `<audio>` accepts. */
   src: string;
   /** What is playing: a title, a speaker, a timestamp. */
