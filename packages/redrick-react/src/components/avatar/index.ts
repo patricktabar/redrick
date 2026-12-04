@@ -5,4 +5,5 @@ export {
   type AvatarGroupProps,
   type AvatarSize,
   type AvatarShape,
+  type AvatarPresence,
 } from './avatar.tsx';

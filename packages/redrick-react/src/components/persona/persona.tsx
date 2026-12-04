@@ -50,10 +50,10 @@ export function Persona({
       data-layout={layout}
       {...props}
     >
-      <Avatar size={size} presence={presence}>
+      <Avatar.Root size={size} presence={presence}>
         {src ? <Avatar.Image src={src} alt='' /> : null}
         <Avatar.Fallback>{initials}</Avatar.Fallback>
-      </Avatar>
+      </Avatar.Root>
       <span className='rdk-persona__text'>
         <span className='rdk-persona__line'>
           <span className='rdk-persona__name'>{name}</span>
