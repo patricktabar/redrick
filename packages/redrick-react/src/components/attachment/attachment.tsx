@@ -64,6 +64,12 @@ export function Attachment({
         ) : (
           icon ?? (state === 'done' ? <IconCheck size='sm' /> : <IconFile size='sm' />)
         )}
+        {/* A finished file keeps its own glyph, so success needs a mark of its own: colour alone is not a state. */}
+        {state === 'done' && (thumbnail || icon) ? (
+          <span className='rdk-attachment__tick' aria-hidden='true'>
+            <IconCheck size='sm' />
+          </span>
+        ) : null}
       </div>
       <div className='rdk-attachment__text'>
         <span className='rdk-attachment__name'>{name}</span>

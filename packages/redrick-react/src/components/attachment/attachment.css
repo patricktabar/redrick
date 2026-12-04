@@ -22,6 +22,7 @@
   }
 
   .rdk-attachment__media {
+    position: relative;
     display: grid;
     place-items: center;
     flex: none;
@@ -36,6 +37,19 @@
   .rdk-attachment[data-size='sm'] .rdk-attachment__media {
     inline-size: 22px;
     block-size: 22px;
+  }
+
+  .rdk-attachment__tick {
+    position: absolute;
+    inset-block-end: -3px;
+    inset-inline-end: -3px;
+    display: grid;
+    place-items: center;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-tone-success-text);
   }
 
   .rdk-attachment__thumb {
