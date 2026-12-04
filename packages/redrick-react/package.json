@@ -101,6 +101,11 @@
       "import": "./dist/components/code-block/index.js"
     },
     "./code-block/styles.css": "./dist/components/code-block/code-block.css",
+    "./code-editor": {
+      "types": "./dist/components/code-editor/index.d.ts",
+      "import": "./dist/components/code-editor/index.js"
+    },
+    "./code-editor/styles.css": "./dist/components/code-editor/code-editor.css",
     "./color-picker": {
       "types": "./dist/components/color-picker/index.d.ts",
       "import": "./dist/components/color-picker/index.js"
