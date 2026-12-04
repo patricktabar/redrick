@@ -1,0 +1,153 @@
+@layer rdk.components {
+  /*
+   * Position relative, because the handles are absolutely placed on the edges: a flow engine positions the
+   * node, this positions the anchors, and neither has to know about the other.
+   */
+  .rdk-canvas-node {
+    position: relative;
+    display: grid;
+    gap: var(--rdk-space-150);
+    inline-size: 220px;
+    padding: var(--rdk-space-250, var(--rdk-space-300));
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-surface);
+    box-shadow: var(--rdk-elevation-surface);
+  }
+
+  .rdk-canvas-node[data-selected] {
+    border-color: var(--rdk-color-accent-border, var(--rdk-color-focus-ring));
+    box-shadow: 0 0 0 2px var(--rdk-color-accent-subtle, transparent), var(--rdk-elevation-surface);
+  }
+
+  .rdk-canvas-node[data-status='error'] {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-canvas-node__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rdk-space-150);
+  }
+
+  .rdk-canvas-node__heading {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .rdk-canvas-node__title {
+    overflow: hidden;
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-canvas-node__description {
+    overflow: hidden;
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-canvas-node__status {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-canvas-node__status[data-status='done'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-canvas-node__status[data-status='error'] {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-canvas-node__pulse {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-accent-solid, var(--rdk-color-fg-muted));
+    animation: rdk-canvas-node-pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes rdk-canvas-node-pulse {
+    50% {
+      opacity: 0.35;
+      scale: 0.75;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-canvas-node__pulse {
+      animation: none;
+    }
+  }
+
+  .rdk-canvas-node__body {
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-canvas-node__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    padding-block-start: var(--rdk-space-150);
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  /* The anchors: a hole with a ring, so a wire ends on a target the eye can find. */
+  .rdk-canvas-node__handle {
+    position: absolute;
+    inset-block-start: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: 10px;
+    block-size: 10px;
+    translate: 0 -50%;
+    border: 2px solid var(--rdk-color-bg-surface);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-border-strong, var(--rdk-color-fg-subtle));
+  }
+
+  .rdk-canvas-node__handle--in {
+    inset-inline-start: -6px;
+  }
+
+  .rdk-canvas-node__handle--out {
+    inset-inline-end: -6px;
+  }
+
+  /* A flow engine renders its own handle inside the slot; it must fill the anchor, not the node. */
+  .rdk-canvas-node__handle > * {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+  }
+
+  .rdk-canvas-node__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

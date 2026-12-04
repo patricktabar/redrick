@@ -140,6 +140,7 @@ const rows: Row[] = [
   ['segmented-control', 'SegmentedControl', 'B', ['ToggleButtonGroup', 'ToggleButton'], ['Root', 'Item'], { size: true, variant: false, tone: false }],
   ['tags-input', 'TagsInput', 'B', [], ['Root'], { size: true, variant: false, tone: false }],
   ['pin-input', 'PinInput', 'B', [], ['Root'], { size: true, variant: false, tone: false }],
+  ['canvas-node', 'CanvasNode', 'D', [], ['Root'], { size: false, variant: true, tone: false }],
   ['code-editor', 'CodeEditor', 'D', [], ['Root'], { size: false, variant: true, tone: false }],
   ['code-block', 'CodeBlock', 'B', [], ['Root'], { size: false, variant: false, tone: false }],
   [
