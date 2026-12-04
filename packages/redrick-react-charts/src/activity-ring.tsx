@@ -65,14 +65,18 @@ export function ActivityRing({
    */
   const ringCount = Math.max(1, segments.length);
   const rim = center - Math.max(2, Math.round(size * 0.04));
-  const hole = Math.round(center * 0.46);
-  const step = ringCount > 1 ? (rim - hole) / (ringCount - 1) : 0;
-  const requested = thickness ?? Math.round(size / 8);
-  const strokeWidth =
-    ringCount > 1
-      ? Math.max(2, Math.round(Math.min(requested, step * 0.72)))
-      : Math.max(2, Math.round(Math.min(requested, rim - hole)));
-  const share = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0) || 1;
+  /*
+   * The hole is a promise to the centre label, so it is budgeted first: the rings are fitted into the band
+   * between the hole and the rim, and the stroke is whatever that band affords. A third ring at a fixed
+   * stroke would have to overlap the number in the middle — rings step inward, the label does not move.
+   */
+  const holeRadius = Math.round(center * 0.42);
+  const band = Math.max(6, rim - holeRadius);
+  const ringGap = 0.35;
+  const fitted =
+    ringCount > 1 ? band / (ringCount + ringGap * (ringCount - 1)) : band;
+  const strokeWidth = Math.max(2, Math.round(Math.min(thickness ?? size / 8, fitted)));
+  const step = ringCount > 1 ? strokeWidth * (1 + ringGap) : 0;
 
   const description = segments
     .map((segment) => {
@@ -87,7 +91,8 @@ export function ActivityRing({
     layout === 'concentric'
       ? segments.map((segment, index) => ({
           segment,
-          radius: rim - strokeWidth / 2 - index * step,
+          // Reading order runs outward-in, so the first segment takes the rim.
+          radius: rim - strokeWidth / 2 - (ringCount - 1 - index) * step,
           // A goal ring is a fraction of a full turn, measured clockwise from the top.
           fraction: Math.min(1, Math.max(0, segment.value / (segment.max ?? 100))),
           offset: 0,
