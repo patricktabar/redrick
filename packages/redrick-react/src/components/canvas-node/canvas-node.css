@@ -8,7 +8,7 @@
     display: grid;
     gap: var(--rdk-space-150);
     inline-size: 220px;
-    padding: var(--rdk-space-250, var(--rdk-space-300));
+    padding: var(--rdk-space-300);
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-radius-md);
     background: var(--rdk-color-bg-surface);
@@ -16,8 +16,8 @@
   }
 
   .rdk-canvas-node[data-selected] {
-    border-color: var(--rdk-color-accent-border, var(--rdk-color-focus-ring));
-    box-shadow: 0 0 0 2px var(--rdk-color-accent-subtle, transparent), var(--rdk-elevation-surface);
+    border-color: var(--rdk-tone-accent-border);
+    box-shadow: 0 0 0 2px var(--rdk-tone-accent-subtle), var(--rdk-elevation-surface);
   }
 
   .rdk-canvas-node[data-status='error'] {
