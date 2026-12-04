@@ -1,0 +1,38 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './badge.css';
+
+export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type BadgeEmphasis = 'subtle' | 'solid' | 'outline';
+export type BadgeSize = '2xs' | 'xs' | 'sm';
+
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  children: ReactNode;
+  tone?: BadgeTone;
+  /** `subtle` (default) for a quiet label, `solid` for one that has to be found, `outline` beside text. */
+  emphasis?: BadgeEmphasis;
+  size?: BadgeSize;
+  /** A count or an icon after the label: `v2`, `12`. */
+  suffix?: ReactNode;
+}
+
+/**
+ * A small, non-interactive label: a model name, a tool count, a file status, a version.
+ *
+ * It is not a `Status` (dot + word, for a state that changes) and not a `Tag` (removable, for user data).
+ * A badge is a fact about a thing, and it never does anything when clicked.
+ */
+export function Badge({ children, tone = 'neutral', emphasis = 'subtle', size = 'sm', suffix, className, ...props }: BadgeProps) {
+  return (
+    <span
+      className={cx('rdk-badge', className)}
+      data-tone={tone}
+      data-emphasis={emphasis}
+      data-size={size}
+      {...props}
+    >
+      <span className='rdk-badge__label'>{children}</span>
+      {suffix ? <span className='rdk-badge__suffix'>{suffix}</span> : null}
+    </span>
+  );
+}

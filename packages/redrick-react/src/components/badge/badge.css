@@ -1,0 +1,113 @@
+@layer rdk.components {
+  /*
+   * A badge is sized by its own line, not by the control ladder: it sits inside text and inside other
+   * components, so it must not grow taller than the line it lives on.
+   */
+  .rdk-badge {
+    --rdk-badge-bg: var(--rdk-tone-neutral-subtle);
+    --rdk-badge-fg: var(--rdk-tone-neutral-text);
+    --rdk-badge-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    max-inline-size: 100%;
+    padding-inline: var(--rdk-space-150);
+    border: 1px solid var(--rdk-badge-border);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-badge-bg);
+    color: var(--rdk-badge-fg);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .rdk-badge__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The suffix is a count or a unit: it must not shift the pill's width as the number grows. */
+  .rdk-badge__suffix {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  .rdk-badge[data-size='xs'] {
+    padding-inline: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-label-xs, var(--rdk-font-family-label-sm));
+    font-size: var(--rdk-font-size-label-xs, 10px);
+  }
+
+  .rdk-badge[data-size='2xs'] {
+    padding-inline: var(--rdk-space-100);
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .rdk-badge[data-tone='accent'] {
+    --rdk-badge-bg: var(--rdk-tone-accent-subtle);
+    --rdk-badge-fg: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-badge[data-tone='success'] {
+    --rdk-badge-bg: var(--rdk-tone-success-subtle);
+    --rdk-badge-fg: var(--rdk-tone-success-text);
+  }
+
+  .rdk-badge[data-tone='warning'] {
+    --rdk-badge-bg: var(--rdk-tone-warning-subtle);
+    --rdk-badge-fg: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-badge[data-tone='danger'] {
+    --rdk-badge-bg: var(--rdk-tone-danger-subtle);
+    --rdk-badge-fg: var(--rdk-tone-danger-text);
+  }
+
+  /* Solid: the label is the ink, so the tone's own text colour is no longer legible on it. */
+  .rdk-badge[data-emphasis='solid'] {
+    --rdk-badge-bg: var(--rdk-tone-neutral-solid);
+    --rdk-badge-fg: var(--rdk-color-fg-on-solid, #ffffff);
+  }
+
+  .rdk-badge[data-emphasis='solid'][data-tone='accent'] {
+    --rdk-badge-bg: var(--rdk-tone-accent-solid);
+  }
+
+  .rdk-badge[data-emphasis='solid'][data-tone='success'] {
+    --rdk-badge-bg: var(--rdk-tone-success-solid);
+  }
+
+  .rdk-badge[data-emphasis='solid'][data-tone='warning'] {
+    --rdk-badge-bg: var(--rdk-tone-warning-solid);
+  }
+
+  .rdk-badge[data-emphasis='solid'][data-tone='danger'] {
+    --rdk-badge-bg: var(--rdk-tone-danger-solid);
+  }
+
+  .rdk-badge[data-emphasis='outline'] {
+    --rdk-badge-bg: transparent;
+    --rdk-badge-border: var(--rdk-tone-neutral-border);
+  }
+
+  .rdk-badge[data-emphasis='outline'][data-tone='accent'] {
+    --rdk-badge-border: var(--rdk-tone-accent-border);
+    --rdk-badge-fg: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-badge[data-emphasis='outline'][data-tone='success'] {
+    --rdk-badge-border: var(--rdk-tone-success-border);
+    --rdk-badge-fg: var(--rdk-tone-success-text);
+  }
+
+  .rdk-badge[data-emphasis='outline'][data-tone='danger'] {
+    --rdk-badge-border: var(--rdk-tone-danger-border);
+    --rdk-badge-fg: var(--rdk-tone-danger-text);
+  }
+}
