@@ -14,6 +14,8 @@ import {
   Copy,
   Star,
   X,
+  FileText,
+  Image as ImageIcon,
   type LucideProps,
 } from 'lucide-react';
 import { cx } from './cx.ts';
@@ -57,5 +59,7 @@ export const IconCopy = makeIcon(Copy, 'sm');
 export const IconAlert = makeIcon(TriangleAlert);
 export const IconInfo = makeIcon(Info);
 export const IconStar = makeIcon(Star);
+export const IconFile = makeIcon(FileText);
+export const IconImage = makeIcon(ImageIcon);
 export const IconEye = makeIcon(Eye, 'sm');
 export const IconEyeOff = makeIcon(EyeOff, 'sm');
