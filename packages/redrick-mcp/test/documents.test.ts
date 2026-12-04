@@ -15,7 +15,9 @@ describe('agent documents', () => {
 
   it('serves DESIGN.md as the getdesign schema', () => {
     const design = loadDocument('DESIGN.md');
-    expect(design.startsWith('---')).toBe(true);
+    // The file opens with the generated marker, then the YAML front matter — the schema starts at the rule.
+    expect(design).toContain('REDRICK-AGENTS-GENERATED');
+    expect(design).toMatch(/^---$/m);
     for (const key of ['colors:', 'typography:', 'rounded:', 'spacing:', 'components:']) {
       expect(design).toContain(key);
     }
