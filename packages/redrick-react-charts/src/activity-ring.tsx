@@ -91,7 +91,7 @@ export function ActivityRing({
     layout === 'concentric'
       ? segments.map((segment, index) => ({
           segment,
-          // Reading order runs outward-in, so the first segment takes the rim.
+          // The first segment takes the innermost ring, as the eye reads a goal: closest first.
           radius: rim - strokeWidth / 2 - (ringCount - 1 - index) * step,
           // A goal ring is a fraction of a full turn, measured clockwise from the top.
           fraction: Math.min(1, Math.max(0, segment.value / (segment.max ?? 100))),
