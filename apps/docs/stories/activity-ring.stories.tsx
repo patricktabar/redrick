@@ -1,4 +1,5 @@
 import { ActivityRing } from '@patricktabar/redrick-react-charts';
+import '@patricktabar/redrick-react-charts/styles.css';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
