@@ -132,3 +132,16 @@ export const Accessibility: Story = {
     }
   },
 };
+
+/** The four states of a person. The dot is decoration; the word is the name a screen reader hears. */
+export const Presence: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-300)', alignItems: 'center' }}>
+      {(['online', 'away', 'busy', 'offline'] as const).map((presence) => (
+        <Avatar.Root key={presence} size='lg' presence={presence}>
+          <Avatar.Fallback>AL</Avatar.Fallback>
+        </Avatar.Root>
+      ))}
+    </div>
+  ),
+};
