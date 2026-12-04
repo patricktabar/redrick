@@ -42,8 +42,8 @@ export const WithAttachments: Story = {
 };
 
 /** While the agent writes, the send button is Stop. */
-export const Busy: Story = {
-  render: (args) => {
+function BusyComposer(args: React.ComponentProps<typeof PromptInput>) {
+  {
     const [busy, setBusy] = useState(true);
     return (
       <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', inlineSize: 460 }}>
@@ -58,5 +58,7 @@ export const Busy: Story = {
         </span>
       </div>
     );
-  },
-};
+  }
+}
+
+export const Busy: Story = { render: (args) => <BusyComposer {...args} /> };

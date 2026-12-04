@@ -36,8 +36,8 @@ const AgentAvatar = () => (
 );
 
 /** A thread that streams: press Send, then scroll up while it writes. */
-export const Streaming: Story = {
-  render: () => {
+function StreamingThread() {
+  {
     const [turns, setTurns] = useState<Turn[]>(seed);
     const [streaming, setStreaming] = useState(false);
     const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -87,8 +87,10 @@ export const Streaming: Story = {
         <Button onPress={send} isDisabled={streaming}>{streaming ? 'Writing…' : 'Send'}</Button>
       </div>
     );
-  },
-};
+  }
+}
+
+export const Streaming: Story = { render: () => <StreamingThread /> };
 
 /** A short thread that never overflows: no jump button, nothing to follow. */
 export const Short: Story = {
