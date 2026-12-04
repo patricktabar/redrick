@@ -106,8 +106,13 @@ export function ActivityRing({
           let cursor = 0;
           return segments.map((segment) => {
             const fraction = Math.max(0, segment.value) / share;
-            // A share never gives up more than half its arc to the gap, or a thin slice disappears.
-            const gapFraction = Math.min(gap / 360, fraction * 0.5);
+            /*
+             * The gap is measured in pixels on the arc, not in degrees: a round cap eats about half the
+             * stroke at each end, so two degrees between shares is a gap the eye never sees. The `gap` prop
+             * stays in degrees for the author, and the stroke floor wins when it is larger.
+             */
+            const capAllowance = Math.max(2, strokeWidth * 0.55) / circumference;
+            const gapFraction = Math.min(Math.max(gap / 360, capAllowance), fraction * 0.4);
             const entry = {
               segment,
               radius,
