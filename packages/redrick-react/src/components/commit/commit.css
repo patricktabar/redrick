@@ -1,0 +1,116 @@
+@layer rdk.components {
+  .rdk-commit {
+    display: grid;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-300);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-commit__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+  }
+
+  .rdk-commit__author {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 32px;
+    block-size: 32px;
+    overflow: hidden;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tone-neutral-subtle);
+    color: var(--rdk-tone-neutral-text);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+  }
+
+  .rdk-commit__avatar {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .rdk-commit__heading {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .rdk-commit__message {
+    overflow: hidden;
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-commit__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-100);
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-commit__hash {
+    font-family: var(--rdk-font-family-mono, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-commit__files {
+    display: grid;
+    gap: var(--rdk-space-100);
+    margin: 0;
+    padding: var(--rdk-space-150) 0 0;
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+    list-style: none;
+  }
+
+  .rdk-commit__file {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  /* The path is the only part that may shrink: a status and a count are facts, a path is long. */
+  .rdk-commit__path {
+    overflow: hidden;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-mono, monospace);
+    font-size: var(--rdk-font-size-label-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 auto;
+  }
+
+  .rdk-commit__counts {
+    display: inline-flex;
+    flex: none;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-mono, monospace);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-commit__add {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-commit__del {
+    color: var(--rdk-tone-danger-text);
+  }
+}
