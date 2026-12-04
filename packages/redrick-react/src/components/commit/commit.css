@@ -79,11 +79,20 @@
     list-style: none;
   }
 
+  /*
+   * A fixed first column, because the status words differ in length: with a flex row the paths start at a
+   * different x on every line, and a list you cannot scan vertically is a list you read one line at a time.
+   */
   .rdk-commit__file {
-    display: flex;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--rdk-space-150);
     min-inline-size: 0;
+  }
+
+  .rdk-commit__file .rdk-badge {
+    justify-self: start;
   }
 
   /* The path is the only part that may shrink: a status and a count are facts, a path is long. */
