@@ -1,4 +1,5 @@
 export { AreaChart, BarChart, LineChart, ScatterChart, type ChartProps, type ScatterChartProps } from './charts.tsx';
+export { ActivityRing, type ActivityRingProps, type ActivityRingSegment } from './activity-ring.tsx';
 export { ChartFrame, type ChartFrameProps } from './chart-frame.tsx';
 export { ChartTable, type ChartTableProps } from './chart-table.tsx';
 export { ChartTooltip, type ChartTooltipProps } from './chart-tooltip.tsx';

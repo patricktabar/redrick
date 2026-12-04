@@ -1,0 +1,148 @@
+import type { CSSProperties, ReactNode } from 'react';
+import './activity-ring.css';
+
+export interface ActivityRingSegment {
+  /** The name of the ring. Read aloud, so it has to be a name and not a key. */
+  label: string;
+  value: number;
+  /** The goal the ring closes against. Defaults to 100, so `value` can simply be a percentage. */
+  max?: number;
+  /** Any CSS colour; defaults to the categorical palette in reading order. */
+  color?: string;
+}
+
+export interface ActivityRingProps {
+  segments: ActivityRingSegment[];
+  /** Outer diameter in pixels. */
+  size?: number;
+  /** Stroke width in pixels. Defaults to an eighth of `size`. */
+  thickness?: number;
+  /**
+   * `concentric` (default) draws one ring per segment, nested — the shape of a goal you are closing.
+   * `donut` splits one ring into shares — the shape of a whole you are dividing.
+   */
+  layout?: 'concentric' | 'donut';
+  /** Degrees of empty space between shares in `donut`. */
+  gap?: number;
+  /** Rounded stroke ends. On by default: a goal reads as a track, not as a bar chart. */
+  rounded?: boolean;
+  centerLabel?: ReactNode;
+  centerValue?: ReactNode;
+  /** Accessible name for the figure. */
+  label: string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+const TAU = Math.PI * 2;
+
+/**
+ * A ring that closes against a goal, or splits into shares.
+ *
+ * Drawn as SVG strokes rather than as chart-library geometry: the shape is a circle, the math is
+ * `stroke-dasharray`, and a charting dependency would add a layout engine for one arc. Every colour is a
+ * token, so the ring follows the theme like the rest of the page.
+ *
+ * The figure is `role="img"` with one composed label — a screen reader gets the values, not the geometry.
+ */
+export function ActivityRing({
+  segments,
+  size = 180,
+  thickness = Math.round(180 / 8),
+  layout = 'concentric',
+  gap = 2,
+  rounded = true,
+  centerLabel,
+  centerValue,
+  label,
+  className,
+  style,
+}: ActivityRingProps) {
+  const strokeWidth = Math.max(2, Math.round((thickness / 180) * size));
+  const center = size / 2;
+  const share = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0) || 1;
+
+  const description = segments
+    .map((segment) => {
+      const max = segment.max ?? 100;
+      return layout === 'donut'
+        ? `${segment.label} ${Math.round((segment.value / share) * 100)}%`
+        : `${segment.label} ${Math.round((segment.value / max) * 100)}%`;
+    })
+    .join(', ');
+
+  const rings =
+    layout === 'concentric'
+      ? segments.map((segment, index) => ({
+          segment,
+          radius: center - strokeWidth / 2 - index * (strokeWidth + Math.max(2, strokeWidth * 0.35)),
+          // A goal ring is a fraction of a full turn, measured clockwise from the top.
+          fraction: Math.min(1, Math.max(0, segment.value / (segment.max ?? 100))),
+          offset: 0,
+        }))
+      : (() => {
+          const radius = center - strokeWidth / 2;
+          const circumference = TAU * radius;
+          let cursor = 0;
+          return segments.map((segment) => {
+            const fraction = Math.max(0, segment.value) / share;
+            // A share never gives up more than half its arc to the gap, or a thin slice disappears.
+            const gapFraction = Math.min(gap / 360, fraction * 0.5);
+            const entry = {
+              segment,
+              radius,
+              fraction: Math.max(0, fraction - gapFraction),
+              offset: cursor,
+            };
+            cursor += fraction;
+            return entry;
+          });
+        })();
+
+  return (
+    <figure
+      className={className ? `rdk-activity-ring ${className}` : 'rdk-activity-ring'}
+      style={{ ...style, inlineSize: size, blockSize: size }}
+      role='img'
+      aria-label={`${label}: ${description}`}
+    >
+      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden='true' focusable='false'>
+        {rings.map((ring, index) => {
+          const circumference = TAU * ring.radius;
+          const color = ring.segment.color ?? `var(--rdk-chart-${(index % 8) + 1})`;
+          return (
+            <g key={`${ring.segment.label}-${index}`} transform={`rotate(-90 ${center} ${center})`}>
+              <circle
+                className='rdk-activity-ring__track'
+                cx={center}
+                cy={center}
+                r={ring.radius}
+                fill='none'
+                strokeWidth={strokeWidth}
+                strokeDasharray={layout === 'donut' ? `${circumference} ${circumference}` : undefined}
+                strokeDashoffset={layout === 'donut' ? -ring.offset * circumference : undefined}
+              />
+              <circle
+                className='rdk-activity-ring__value'
+                cx={center}
+                cy={center}
+                r={ring.radius}
+                fill='none'
+                stroke={color}
+                strokeWidth={strokeWidth}
+                strokeLinecap={rounded ? 'round' : 'butt'}
+                strokeDasharray={`${ring.fraction * circumference} ${circumference}`}
+              />
+            </g>
+          );
+        })}
+      </svg>
+      {centerValue || centerLabel ? (
+        <figcaption className='rdk-activity-ring__center'>
+          {centerValue ? <span className='rdk-activity-ring__value-text'>{centerValue}</span> : null}
+          {centerLabel ? <span className='rdk-activity-ring__label'>{centerLabel}</span> : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}

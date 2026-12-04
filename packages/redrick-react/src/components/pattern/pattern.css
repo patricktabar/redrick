@@ -1,0 +1,63 @@
+@layer rdk.components {
+  /*
+   * Textures are gradients on a token, never images: no request, no asset to ship, and the ink follows the
+   * scheme. `--rdk-pattern-ink` is the one variable to override when a band needs its own tone.
+   */
+  .rdk-pattern {
+    --rdk-pattern-size: 16px;
+    --rdk-pattern-ink: var(--rdk-color-border-subtle);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: repeat;
+  }
+
+  .rdk-pattern--subtle {
+    opacity: 0.55;
+  }
+
+  .rdk-pattern--strong {
+    opacity: 1;
+  }
+
+  .rdk-pattern--grid {
+    background-image:
+      linear-gradient(to right, var(--rdk-pattern-ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rdk-pattern-ink) 1px, transparent 1px);
+    background-size: var(--rdk-pattern-size) var(--rdk-pattern-size);
+  }
+
+  .rdk-pattern--dots {
+    background-image: radial-gradient(var(--rdk-pattern-ink) 1px, transparent 1.2px);
+    background-size: var(--rdk-pattern-size) var(--rdk-pattern-size);
+  }
+
+  .rdk-pattern--checkers {
+    background-image:
+      linear-gradient(45deg, var(--rdk-pattern-ink) 25%, transparent 25%, transparent 75%, var(--rdk-pattern-ink) 75%),
+      linear-gradient(45deg, var(--rdk-pattern-ink) 25%, transparent 25%, transparent 75%, var(--rdk-pattern-ink) 75%);
+    background-size: calc(var(--rdk-pattern-size) * 2) calc(var(--rdk-pattern-size) * 2);
+    background-position: 0 0, var(--rdk-pattern-size) var(--rdk-pattern-size);
+  }
+
+  .rdk-pattern--stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--rdk-pattern-ink) 0 1px,
+      transparent 1px var(--rdk-pattern-size)
+    );
+  }
+
+  /* A grain, not a picture: three gradients at co-prime sizes never line up into a visible tile. */
+  .rdk-pattern--noise {
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 70% 80%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 45% 55%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px);
+    background-size:
+      calc(var(--rdk-pattern-size) * 3) calc(var(--rdk-pattern-size) * 3),
+      calc(var(--rdk-pattern-size) * 5) calc(var(--rdk-pattern-size) * 5),
+      calc(var(--rdk-pattern-size) * 7) calc(var(--rdk-pattern-size) * 7);
+    background-position: 0 0, 3px 7px, 11px 2px;
+  }
+}
