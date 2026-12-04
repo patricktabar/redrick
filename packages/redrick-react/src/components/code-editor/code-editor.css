@@ -1,0 +1,50 @@
+@layer rdk.components {
+  .rdk-code-editor {
+    /* The same mapping the CodeBlock draws, so an editor and a block in one page cannot disagree. */
+    --rdk-syntax-comment: var(--rdk-color-fg-subtle);
+    --rdk-syntax-keyword: var(--rdk-tone-accent-text);
+    --rdk-syntax-string: var(--rdk-tone-success-text);
+    --rdk-syntax-number: var(--rdk-tone-warning-text);
+
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-md);
+    background: var(--rdk-color-bg-field);
+  }
+
+  .rdk-code-editor[data-read-only] {
+    background: var(--rdk-color-bg-subtle);
+  }
+
+  /* The editor scrolls inside the box; the box is what the layout sizes. */
+  .rdk-code-editor .cm-editor {
+    block-size: 100%;
+  }
+
+  .rdk-code-editor .cm-editor.cm-focused {
+    outline: none;
+  }
+
+  .rdk-code-editor .cm-scroller {
+    overflow: auto;
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-code);
+  }
+
+  .rdk-code-editor .cm-content {
+    padding-inline: var(--rdk-space-200);
+  }
+
+  .rdk-code-editor .cm-gutters {
+    padding-inline-start: var(--rdk-space-150);
+  }
+
+  /* Token names as CodeMirror's highlighter emits them. */
+  .rdk-code-editor .ͼb,
+  .rdk-code-editor .ͼc { color: var(--rdk-syntax-keyword); }
+  .rdk-code-editor .ͼd { color: var(--rdk-syntax-string); }
+  .rdk-code-editor .ͼe { color: var(--rdk-syntax-number); }
+  .rdk-code-editor .ͼm,
+  .rdk-code-editor .ͼn { color: var(--rdk-syntax-comment); font-style: italic; }
+}
