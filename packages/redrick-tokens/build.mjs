@@ -114,3 +114,7 @@ writeFileSync(
 writeFileSync(new URL('./dist/presets.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
 
 console.log('[tokens] done');
+
+// 5. DESIGN.md — the same tokens in the schema agents and design tools read, written to dist and to the repo
+// root. Last, because it reads dist/tokens.json.
+await import('./design-md.mjs');
