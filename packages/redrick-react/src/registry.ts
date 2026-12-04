@@ -108,6 +108,7 @@ const rows: Row[] = [
   ['clipboard', 'ClipboardButton', 'C', [], ['Root'], { size: false, variant: false, tone: false }],
   ['qr-code', 'QRCode', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['credit-card', 'CreditCard', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
+  ['audio-player', 'AudioPlayer', 'D', [], ['Root'], { size: false, variant: true, tone: false }],
   ['video-player', 'VideoPlayer', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['commit', 'Commit', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['agent', 'Agent', 'D', [], ['Root'], { size: false, variant: false, tone: false }],

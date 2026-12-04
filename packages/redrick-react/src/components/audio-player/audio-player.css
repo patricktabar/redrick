@@ -1,0 +1,113 @@
+@layer rdk.components {
+  .rdk-audio {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    padding: var(--rdk-space-150) var(--rdk-space-200);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+  }
+
+  .rdk-audio[data-compact] {
+    border-radius: var(--rdk-radius-pill);
+    padding-inline-end: var(--rdk-space-300);
+  }
+
+  .rdk-audio__play {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-tone-accent-solid);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .rdk-audio__play:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-audio__play-glyph {
+    inline-size: 0;
+    block-size: 0;
+    margin-inline-start: 2px;
+    border-block: 5px solid transparent;
+    border-inline-start: 8px solid currentColor;
+  }
+
+  .rdk-audio__pause-glyph {
+    inline-size: 8px;
+    block-size: 9px;
+    border-inline: 3px solid currentColor;
+  }
+
+  .rdk-audio__body {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .rdk-audio__title {
+    overflow: hidden;
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-audio__description {
+    margin: 0;
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  /* The native range, recoloured: its keyboard contract is already the right one. */
+  .rdk-audio__seek {
+    inline-size: 100%;
+    margin: 0;
+    accent-color: var(--rdk-tone-accent-solid);
+  }
+
+  .rdk-audio__time {
+    display: flex;
+    gap: var(--rdk-space-100);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-mono, monospace);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-audio__mute {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 28px;
+    block-size: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+  }
+
+  .rdk-audio__wave {
+    inline-size: 12px;
+    block-size: 10px;
+    background:
+      linear-gradient(to top, currentColor 100%, transparent 0) 0 100% / 2px 60% no-repeat,
+      linear-gradient(to top, currentColor 100%, transparent 0) 5px 100% / 2px 100% no-repeat,
+      linear-gradient(to top, currentColor 100%, transparent 0) 10px 100% / 2px 40% no-repeat;
+  }
+}
