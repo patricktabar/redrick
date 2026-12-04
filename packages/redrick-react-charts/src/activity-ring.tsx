@@ -47,7 +47,7 @@ const TAU = Math.PI * 2;
 export function ActivityRing({
   segments,
   size = 180,
-  thickness = Math.round(180 / 8),
+  thickness,
   layout = 'concentric',
   gap = 2,
   rounded = true,
@@ -57,8 +57,21 @@ export function ActivityRing({
   className,
   style,
 }: ActivityRingProps) {
-  const strokeWidth = Math.max(2, Math.round((thickness / 180) * size));
   const center = size / 2;
+  /*
+   * Rings are laid out inward from the rim, and the radius of the innermost one is not allowed to fall
+   * below the hole the centre label needs. Without that floor a third ring closes into a disc — the arc
+   * radius ends up smaller than its own stroke, and a circle of ink swallows the number in the middle.
+   */
+  const ringCount = Math.max(1, segments.length);
+  const rim = center - Math.max(2, Math.round(size * 0.04));
+  const hole = Math.round(center * 0.46);
+  const step = ringCount > 1 ? (rim - hole) / (ringCount - 1) : 0;
+  const requested = thickness ?? Math.round(size / 8);
+  const strokeWidth =
+    ringCount > 1
+      ? Math.max(2, Math.round(Math.min(requested, step * 0.72)))
+      : Math.max(2, Math.round(Math.min(requested, rim - hole)));
   const share = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0) || 1;
 
   const description = segments
@@ -74,13 +87,13 @@ export function ActivityRing({
     layout === 'concentric'
       ? segments.map((segment, index) => ({
           segment,
-          radius: center - strokeWidth / 2 - index * (strokeWidth + Math.max(2, strokeWidth * 0.35)),
+          radius: rim - strokeWidth / 2 - index * step,
           // A goal ring is a fraction of a full turn, measured clockwise from the top.
           fraction: Math.min(1, Math.max(0, segment.value / (segment.max ?? 100))),
           offset: 0,
         }))
       : (() => {
-          const radius = center - strokeWidth / 2;
+          const radius = rim - strokeWidth / 2;
           const circumference = TAU * radius;
           let cursor = 0;
           return segments.map((segment) => {
