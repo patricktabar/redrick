@@ -1,5 +1,7 @@
 import { Compartment, EditorState, type Extension } from '@codemirror/state';
 import { EditorView, keymap, lineNumbers as lineNumbersExtension, placeholder as placeholderExtension } from '@codemirror/view';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { forwardRef, useEffect, useRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
@@ -35,6 +37,19 @@ const readVar = (el: HTMLElement, name: string) => getComputedStyle(el).getPrope
  * CodeMirror cannot take CSS variables: its theme is an object of literal strings. So the values are read
  * off a live element — which is also why the theme is a compartment rather than a constant.
  */
+function buildHighlight(host: HTMLElement) {
+  // Tags, not CodeMirror's generated class names: those are internal and change between releases.
+  return HighlightStyle.define([
+    { tag: tags.keyword, color: readVar(host, '--rdk-syntax-keyword') },
+    { tag: [tags.string, tags.special(tags.string)], color: readVar(host, '--rdk-syntax-string') },
+    { tag: [tags.number, tags.bool, tags.null], color: readVar(host, '--rdk-syntax-number') },
+    { tag: [tags.comment, tags.lineComment, tags.blockComment], color: readVar(host, '--rdk-syntax-comment'), fontStyle: 'italic' },
+    { tag: [tags.propertyName, tags.attributeName], color: readVar(host, '--rdk-color-fg-default') },
+    { tag: [tags.function(tags.variableName), tags.labelName], color: readVar(host, '--rdk-tone-accent-text') },
+    { tag: tags.punctuation, color: readVar(host, '--rdk-color-fg-muted') },
+  ]);
+}
+
 function buildTheme(host: HTMLElement): Extension {
   const dark = readVar(host, '--rdk-color-bg-canvas').startsWith('#0') || readVar(host, '--rdk-color-fg-default').startsWith('#e');
   return EditorView.theme(
@@ -92,6 +107,7 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
       EditorView.updateListener.of((update) => {
         if (update.docChanged) onChangeRef.current?.(update.state.doc.toString());
       }),
+      syntaxHighlighting(buildHighlight(host)),
       themeCompartment.current.of(buildTheme(host)),
       optionsCompartment.current.of([]),
     ];
@@ -106,7 +122,12 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
 
     // A theme switch changes the tokens under us, and CodeMirror holds copies: rebuild on either scheme move.
     const observer = new MutationObserver(() => {
-      view.dispatch({ effects: themeCompartment.current.reconfigure(buildTheme(host)) });
+      view.dispatch({
+        effects: [
+          themeCompartment.current.reconfigure(buildTheme(host)),
+          // The highlight style carries the same literals, so it moves with the theme.
+        ],
+      });
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-rdk-theme', 'style'] });
 

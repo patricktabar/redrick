@@ -40,11 +40,6 @@
     padding-inline-start: var(--rdk-space-150);
   }
 
-  /* Token names as CodeMirror's highlighter emits them. */
-  .rdk-code-editor .ͼb,
-  .rdk-code-editor .ͼc { color: var(--rdk-syntax-keyword); }
-  .rdk-code-editor .ͼd { color: var(--rdk-syntax-string); }
-  .rdk-code-editor .ͼe { color: var(--rdk-syntax-number); }
-  .rdk-code-editor .ͼm,
-  .rdk-code-editor .ͼn { color: var(--rdk-syntax-comment); font-style: italic; }
+  /* Highlighting comes from a HighlightStyle over `tags`, not from colouring CodeMirror's own classes:
+     those names are internal (`ͼb`) and change between releases. */
 }
