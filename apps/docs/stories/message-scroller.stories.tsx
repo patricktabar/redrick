@@ -10,6 +10,7 @@ const meta = {
   title: 'Components/MessageScroller',
   component: MessageScroller,
   parameters: { layout: 'centered' },
+  args: { children: null },
 } satisfies Meta<typeof MessageScroller>;
 export default meta;
 type Story = StoryObj<typeof meta>;

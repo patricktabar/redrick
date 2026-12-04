@@ -9,7 +9,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 const meta = {
   title: 'Components/Message',
   component: Message,
-  args: { name: 'Ada Lovelace', meta: '14:02' },
+  // `children` is required on Message, so it belongs in meta: a story that only passes `render` still has
+  // to satisfy the args type.
+  args: { name: 'Ada Lovelace', meta: '14:02', children: <Bubble>A single turn.</Bubble> },
 } satisfies Meta<typeof Message>;
 export default meta;
 type Story = StoryObj<typeof meta>;
