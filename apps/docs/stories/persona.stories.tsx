@@ -1,6 +1,6 @@
 import { Persona } from '@patricktabar/redrick-react/persona';
 import { ActionButton } from '@patricktabar/redrick-react/action-button';
-import { Badge } from '@patricktabar/redrick-react';
+import { Status } from '@patricktabar/redrick-react/status';
 import { IconMore } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -55,7 +55,7 @@ export const Roster: Story = {
             style={{ flex: 1 }}
             trailing={
               <>
-                <Badge>{role}</Badge>
+                <Status label={role} tone='neutral' />
                 <ActionButton label={`Actions for ${name}`} icon={<IconMore />} />
               </>
             }

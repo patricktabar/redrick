@@ -214,7 +214,7 @@ Full analysis in `docs/ai-surfaces.md`. The shape of it, by wave:
 
 | Wave | Contents | Status |
 | --- | --- | --- |
-| **H** — the thread | `bubble`, `message`, `message-scroller`, `prompt-input`, `attachment`; `Guides/AI chat` | open |
+| **H** — the thread | `bubble`, `message`, `message-scroller`, `prompt-input`, `attachment`, **`badge`**; `Guides/AI chat` | open |
 | **I** — the work | `trace` (`steps` / `plan` / `reasoning`), `marker`, `artifact`, `commit`, confirmation pattern | open |
 | **J** — the extras | `agent` card, `audio-player`, `speech-input`, stack-trace and context patterns | open |
 | **K** — the board | `CanvasNode` family; React Flow documented as the engine | open, behind D4 |
@@ -236,6 +236,10 @@ Three side requests, independent of the waves:
 | D3 | Ship the two agent documents | **decided 2026-12-03** — generated, three channels (npm `init`, MCP resource, repo root) |
 | D4 | Canvas: own board, or `CanvasNode` + React Flow | open |
 | D5 | `trace` as one family, or four | open |
+
+**Gap found while building `Persona`:** there is no `badge` family. `Status` is a dot and a word, `Tag` is
+removable — neither is the small non-interactive pill that every AI surface uses for a model name, a tool
+count or a file status. It joins wave H.
 
 ### Decisions taken (2026-12-03, AI surfaces)
 
