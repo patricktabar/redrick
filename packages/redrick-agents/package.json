@@ -9,18 +9,29 @@
   },
   "files": [
     "AGENTS.md",
+    "AGENTS.md.d.ts",
     "DESIGN.md",
+    "DESIGN.md.d.ts",
     "bin.js",
     "README.md"
   ],
   "exports": {
-    "./AGENTS.md": "./AGENTS.md",
-    "./DESIGN.md": "./DESIGN.md"
+    "./AGENTS.md": {
+      "types": "./AGENTS.md.d.ts",
+      "default": "./AGENTS.md"
+    },
+    "./DESIGN.md": {
+      "types": "./DESIGN.md.d.ts",
+      "default": "./DESIGN.md"
+    }
   },
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "check": "node bin.js --self-test"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
