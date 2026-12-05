@@ -51,11 +51,16 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   }
 
   const at = (tone: Tone, step: number): string => ramps[tone][step - 1] ?? ramps[tone][0]!;
-  const canvas = at('neutral', 1);
+  const canvas = at('neutral', scheme === 'dark' ? 1 : 2);
 
+  /*
+   * The surface ladder is the one the token build ships: light puts the page at step 2 and cards at 1,
+   * dark puts the page at 1 and lifts cards to 2. A generated theme that put both on step 1 looked
+   * flat next to the presets it is supposed to match.
+   */
   const semantics: Record<string, string> = {
     'color.bg.canvas': canvas,
-    'color.bg.surface': at('neutral', 1),
+    'color.bg.surface': at('neutral', scheme === 'dark' ? 2 : 1),
     'color.bg.subtle': at('neutral', 2),
     'color.bg.inset': at('neutral', 3),
     'color.bg.hover': at('neutral', 4),
@@ -80,6 +85,27 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
       semantics[`tone.${tone}.${role}`] = at(tone, step);
     }
     semantics[`tone.${tone}.on-solid`] = ensureContrast(at('neutral', 1), at(tone, 9), 4.5);
+  }
+
+  /*
+   * Surface roles and the tooltip pair are declared on :root as references to a ramp step, so they
+   * resolve there and a theme scoped to a subtree inherits the already-resolved light value. Every one
+   * of them has to be restated with the theme's own ramp, or a table header stays #e9e9eb in dark.
+   * Same reasoning as the scale tokens below; the ladder matches the one the token build ships.
+   */
+  const ladder =
+    scheme === 'dark'
+      ? { raised: 3, sunken: 1, field: 3 }
+      : { raised: 1, sunken: 3, field: 2 };
+  for (const [role, step] of Object.entries(ladder)) semantics[`color.bg.${role}`] = at('neutral', step);
+  semantics['color.tooltip.bg'] = scheme === 'dark' ? at('neutral', 6) : at('neutral', 12);
+  semantics['color.tooltip.fg'] = scheme === 'dark' ? at('neutral', 12) : at('neutral', 1);
+  semantics['color.overlay'] = `color-mix(in oklab, ${at('neutral', 12)} 40%, transparent)`;
+
+  // The same trap one level up: ink on a solid tone and the tone's own text colour.
+  semantics['color.fg.on-accent'] = ensureContrast(at('neutral', 1), at('accent', 9), 4.5);
+  for (const tone of ['danger', 'success', 'warning'] as const) {
+    semantics[`color.fg.${tone}`] = ensureContrast(at(tone, 11), canvas, 4.5);
   }
 
   const merged = { ...tokens, ...semantics };

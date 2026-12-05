@@ -13,7 +13,9 @@ describe('generateTheme', () => {
     const theme = generateTheme(light);
     expect(theme.audit.failures).toEqual([]);
     expect(theme.tokens['tone.accent.on-solid']).toMatch(/^#[0-9a-f]{6}$/);
-    expect(theme.tokens['color.bg.canvas']).toBe(theme.tokens['color.neutral.1']);
+    // Light puts the page on step 2 and cards on step 1, the same ladder the presets ship.
+    expect(theme.tokens['color.bg.canvas']).toBe(theme.tokens['color.neutral.2']);
+    expect(theme.tokens['color.bg.surface']).toBe(theme.tokens['color.neutral.1']);
   });
 
   it('emits a scoped css block with scale and scheme', () => {
@@ -34,6 +36,39 @@ describe('generateTheme', () => {
     const { parsed, audit } = validateTheme(light);
     expect(parsed.id).toBe('acme-light');
     expect(audit.ok).toBe(true);
+  });
+});
+
+describe('surface roles inside the theme block', () => {
+  const dark = { ...light, id: 'acme-dark', scheme: 'dark' as const };
+
+  /**
+   * `--rdk-color-bg-sunken: var(--rdk-color-neutral-3)` is resolved where it is declared, on :root, so
+   * a theme scoped to a subtree inherits the light step unless it restates the ladder itself. Every
+   * table header in a dark theme was #e9e9eb until this held.
+   */
+  it('restates the sunken, raised and field steps from the theme ramp', () => {
+    const lightTheme = generateTheme(light);
+    const darkTheme = generateTheme(dark);
+
+    expect(lightTheme.tokens['color.bg.sunken']).toBe(lightTheme.tokens['color.neutral.3']);
+    expect(darkTheme.tokens['color.bg.sunken']).toBe(darkTheme.tokens['color.neutral.1']);
+    expect(darkTheme.tokens['color.bg.sunken']).not.toBe(lightTheme.tokens['color.bg.sunken']);
+    expect(darkTheme.tokens['color.bg.raised']).toBe(darkTheme.tokens['color.neutral.3']);
+    expect(darkTheme.css).toContain('--rdk-color-bg-sunken:');
+  });
+
+  it('restates the tooltip pair per scheme', () => {
+    expect(generateTheme(light).tokens['color.tooltip.bg']).toBe(generateTheme(light).tokens['color.neutral.12']);
+    expect(generateTheme(dark).tokens['color.tooltip.bg']).toBe(generateTheme(dark).tokens['color.neutral.6']);
+    expect(generateTheme(dark).tokens['color.tooltip.fg']).toBe(generateTheme(dark).tokens['color.neutral.12']);
+  });
+
+  it('keeps ink on tone and tone text out of the inherited values', () => {
+    const theme = generateTheme(dark);
+    expect(theme.tokens['color.fg.on-accent']).toBe(theme.tokens['tone.accent.on-solid']);
+    expect(theme.tokens['color.fg.success']).toBeDefined();
+    expect(theme.tokens['color.fg.warning']).toBeDefined();
   });
 });
 
