@@ -52,8 +52,8 @@ describe('redrick-mcp tools', () => {
 
   it('lists 26 presets across 13 families', () => {
     const out = parse(handlers.list_presets());
-    expect(out.count).toBe(24);
-    expect(out.families).toHaveLength(12);
+    expect(out.count).toBe(26);
+    expect(out.families).toHaveLength(13);
     expect(out.families[0].palette.neutral).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
