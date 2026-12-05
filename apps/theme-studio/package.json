@@ -16,6 +16,7 @@
   "dependencies": {
     "@patricktabar/redrick-fonts": "workspace:^",
     "@patricktabar/redrick-react": "workspace:^",
+    "@patricktabar/redrick-react-charts": "workspace:^",
     "@patricktabar/redrick-themes": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:^",
     "lucide-react": "^1.84.0",

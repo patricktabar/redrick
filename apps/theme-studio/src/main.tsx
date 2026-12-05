@@ -13,7 +13,9 @@ import '@patricktabar/redrick-fonts/spectral.css';
 import '@patricktabar/redrick-fonts/literata.css';
 import '@patricktabar/redrick-fonts/crimson-pro.css';
 import '@patricktabar/redrick-tokens/tokens.css';
+import '@patricktabar/redrick-tokens/density.css';
 import '@patricktabar/redrick-react/styles.css';
+import '@patricktabar/redrick-react-charts/styles.css';
 import './studio.css';
 import { ThemeStudio } from './studio.tsx';
 

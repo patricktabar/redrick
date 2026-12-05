@@ -1,47 +1,113 @@
 import { useMemo, useState } from 'react';
-import { Copy, Download, ExternalLink, Moon, Sun } from 'lucide-react';
+import { Copy, Download, ExternalLink, Moon, RotateCcw, Sun } from 'lucide-react';
+import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
+import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
+import { Select } from '@patricktabar/redrick-react/select';
+import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { Checkbox } from '@patricktabar/redrick-react/checkbox';
-import { Switch } from '@patricktabar/redrick-react/switch';
-import { TagGroup } from '@patricktabar/redrick-react/tag-group';
+import { Text } from '@patricktabar/redrick-react/typography';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, type StudioState } from './theme.ts';
+import { ComponentGrid, PagePreview, TypeSpecimen } from './preview.tsx';
 import './studio.css';
 
-type Tab = 'preview' | 'type' | 'tokens' | 'css';
+type Tab = 'page' | 'components' | 'type' | 'tokens' | 'css';
+type Viewport = 'full' | 'tablet' | 'mobile';
 
-const TABS: Tab[] = ['preview', 'type', 'tokens', 'css'];
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'page', label: 'Page' },
+  { id: 'components', label: 'Components' },
+  { id: 'type', label: 'Type' },
+  { id: 'tokens', label: 'Tokens' },
+  { id: 'css', label: 'CSS' },
+];
 
-function Control({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** md is the ladder step most surfaces use, so the inspector reports its resolved size. */
+const CONTROL_MD = 40;
+const RADIUS_MD = 8;
+const BODY_MD = 16;
+
+function Group({
+  title,
+  aside,
+  children,
+}: {
+  title: string;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <label className='studio__control'>
-      <span className='studio__control-label'>{label}</span>
-      <span className='studio__control-row'>
-        <input
-          type='color'
-          className='studio__swatch'
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          aria-label={`${label} colour`}
-        />
-        <input
-          type='text'
-          className='studio__hex'
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          spellCheck={false}
-        />
-      </span>
-    </label>
+    <section className='ins__group'>
+      <header className='ins__group-head'>
+        <h2 className='ins__group-title'>{title}</h2>
+        {aside}
+      </header>
+      {children}
+    </section>
   );
 }
 
-function Range({
+/**
+ * A colour is one decision, so it is one row: swatch, hex, and the role it plays. The hex is a real
+ * field rather than a text input because pasting a token value should be an error, not a `NaN` ramp.
+ */
+function Colour({
+  label,
+  role,
+  value,
+  onChange,
+}: {
+  label: string;
+  role: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const valid = HEX.test(value);
+  return (
+    <div className='ins__colour'>
+      <label className='ins__swatch-wrap'>
+        <span
+          className='ins__swatch'
+          style={{ background: valid ? value : 'transparent' }}
+          aria-hidden='true'
+        />
+        <input
+          type='color'
+          className='ins__swatch-input'
+          value={valid ? value : '#000000'}
+          onChange={(event) => onChange(event.target.value)}
+          aria-label={`${label} colour`}
+        />
+      </label>
+      <div className='ins__colour-body'>
+        <div className='ins__colour-head'>
+          <span className='ins__colour-label'>{label}</span>
+          <span className='ins__colour-role'>{role}</span>
+        </div>
+        <TextField.Root
+          value={value}
+          onChange={onChange}
+          isInvalid={!valid}
+          size='sm'
+          aria-label={`${label} hex`}
+        >
+          <TextField.Control />
+          {valid ? null : <TextField.Error>Six-digit hex</TextField.Error>}
+        </TextField.Root>
+      </div>
+    </div>
+  );
+}
+
+function Scale({
   label,
   value,
   min,
   max,
   step,
+  resolved,
   onChange,
 }: {
   label: string;
@@ -49,153 +115,61 @@ function Range({
   min: number;
   max: number;
   step: number;
+  resolved: string;
   onChange: (value: number) => void;
 }) {
   return (
-    <label className='studio__control'>
-      <span className='studio__control-label'>
-        {label} <em>{value.toFixed(2)}</em>
-      </span>
-      <input
-        type='range'
-        className='studio__range'
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </label>
-  );
-}
-
-/**
- * The type view exists because the component preview is sans almost everywhere: changing the serif
- * family there changed nothing on screen. This renders the theme's own display/headline/body roles
- * next to every serif candidate, on the same line, so a choice can be made without exporting.
- */
-function TypeSpecimen({ state, onPick }: { state: StudioState; onPick: (serif: string) => void }) {
-  return (
-    <div className='studio__type'>
-      <section className='studio__type-block'>
-        <p className='studio__type-kicker'>Bound to the theme</p>
-        <p className='studio__type-display'>Deployment health, at a glance</p>
-        <p className='studio__type-headline'>Rollbacks are one click</p>
-        <p className='studio__type-body'>
-          Every environment reports here, and the audit trail keeps who did what. Deploys run in 41
-          seconds on average across the fleet.
-        </p>
-        <p className='studio__type-mono'>apl-8f3c2 · feat/checkout-v2 · 202 accepted</p>
-        <p className='studio__type-caption'>
-          display and headline → <b>{state.serif}</b> · body and controls → <b>{state.sans}</b> ·
-          identifiers → <b>{state.mono}</b>
-        </p>
-      </section>
-      <section className='studio__type-block'>
-        <p className='studio__type-kicker'>Serif candidates, same sample</p>
-        <ul className='studio__type-list'>
-          {FONT_CHOICES.serif.map((family) => (
-            <li key={family}>
-              <button
-                type='button'
-                className='studio__type-candidate'
-                data-selected={family === state.serif}
-                onClick={() => onPick(family)}
-              >
-                <span className='studio__type-name'>{family}</span>
-                <span
-                  className='studio__type-line'
-                  style={{ fontFamily: `"${family}", Georgia, serif` }}
-                >
-                  Deployment health
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  );
-}
-
-function Preview() {
-  return (
-    <div className='studio__preview-grid'>
-      <section>
-        <h3>Buttons</h3>
-        <div className='studio__row'>
-          <Button>Primary</Button>
-          <Button emphasis='soft'>Soft</Button>
-          <Button emphasis='outline'>Outline</Button>
-          <Button
-            tone='danger'
-            emphasis='soft'
-          >
-            Danger
-          </Button>
-        </div>
-      </section>
-      <section>
-        <h3>Form</h3>
-        <div className='studio__stack'>
-          <TextField.Root defaultValue='ada@example.com'>
-            <TextField.Label>Email</TextField.Label>
-            <TextField.Control />
-            <TextField.Description>Used for receipts only.</TextField.Description>
-          </TextField.Root>
-          <Checkbox defaultSelected>Email me about releases</Checkbox>
-          <Switch defaultSelected>Two-factor authentication</Switch>
-        </div>
-      </section>
-      <section>
-        <h3>Tags</h3>
-        <TagGroup.Root aria-label='Status'>
-          <TagGroup.List>
-            <TagGroup.Tag tone='success'>Paid</TagGroup.Tag>
-            <TagGroup.Tag tone='warning'>Pending</TagGroup.Tag>
-            <TagGroup.Tag tone='danger'>Overdue</TagGroup.Tag>
-          </TagGroup.List>
-        </TagGroup.Root>
-      </section>
-      <section>
-        <h3>Surface</h3>
-        <div className='studio__card'>
-          <strong>Enterprise</strong>
-          <p>Unlimited seats, SSO, audit log.</p>
-          <Button emphasis='soft'>Choose plan</Button>
-        </div>
-      </section>
-    </div>
+    <Slider.Root
+      value={value}
+      onChange={(next) => onChange(Array.isArray(next) ? next[0]! : next)}
+      minValue={min}
+      maxValue={max}
+      step={step}
+      aria-label={label}
+    >
+      <div className='ins__scale-head'>
+        <Slider.Label>{label}</Slider.Label>
+        <span className='ins__scale-value'>
+          {value.toFixed(2)} <span className='ins__scale-resolved'>{resolved}</span>
+        </span>
+      </div>
+      <Slider.Track>
+        <Slider.Fill />
+        <Slider.Thumb />
+      </Slider.Track>
+    </Slider.Root>
   );
 }
 
 function Tokens({ tokens }: { tokens: Record<string, string> }) {
   const entries = Object.entries(tokens).sort(([a], [b]) => a.localeCompare(b));
   return (
-    <table className='studio__tokens'>
-      <thead>
-        <tr>
-          <th>Token</th>
-          <th>Value</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map(([name, value]) => (
-          <tr key={name}>
-            <td>
-              <code>{name}</code>
-            </td>
-            <td>
-              <span
-                className='studio__token-swatch'
-                style={{ background: value }}
-              />
-              <code>{value}</code>
-            </td>
+    <div className='tokens'>
+      <table className='tokens__table'>
+        <thead>
+          <tr>
+            <th scope='col'>Token</th>
+            <th scope='col'>Value</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {entries.map(([name, value]) => (
+            <tr key={name}>
+              <td>
+                <code>{name}</code>
+              </td>
+              <td>
+                <span
+                  className='tokens__swatch'
+                  style={value.startsWith('#') || value.startsWith('color-mix') ? { background: value } : undefined}
+                />
+                <code>{value}</code>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -203,7 +177,8 @@ const CONSOLE_URL = 'http://localhost:3001';
 
 export function ThemeStudio() {
   const [state, setState] = useState<StudioState>(initialState);
-  const [tab, setTab] = useState<Tab>('preview');
+  const [tab, setTab] = useState<Tab>('page');
+  const [viewport, setViewport] = useState<Viewport>('full');
   const theme = useMemo(() => buildTheme(state), [state]);
 
   const set =
@@ -235,231 +210,350 @@ export function ThemeStudio() {
     URL.revokeObjectURL(url);
   };
 
+  const failing = theme.audit.failures.length;
+
   return (
-    <div
-      className='studio'
-      /*
-       * The density scale is published unlayered on purpose (see density.css), so a themed rule inside
-       * @layer rdk.theme.variant loses to it. An inline style on the scope is the one thing that outranks an
-       * unlayered rule without a specificity fight — and it is what makes the Compact preset mean something.
-       */
-      style={{
-        ['--rdk-scale-space' as string]: String(state.scale),
-        ['--rdk-scale-font' as string]: String(state.fontScale),
-      }}
-    >
+    <div className='studio'>
       <style dangerouslySetInnerHTML={{ __html: theme.css }} />
 
-      <aside className='studio__panel'>
-        <header className='studio__header'>
-          <h1>Theme studio</h1>
-          <p>Ramps, tokens and contrast, generated by the same code the packages ship.</p>
-        </header>
-
-        <div className='studio__presets'>
-          {PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type='button'
-              className='studio__preset'
-              onClick={() => applyPreset(preset.state)}
-            >
-              <span
-                className='studio__preset-swatch'
-                aria-hidden='true'
-                style={{ background: preset.state.accent ?? state.accent }}
-              />
-              {preset.label}
-            </button>
-          ))}
-        </div>
-
-        <div className='studio__fieldset'>
-          <Control
-            label='Neutral'
-            value={state.neutral}
-            onChange={set('neutral')}
-          />
-          <Control
-            label='Accent'
-            value={state.accent}
-            onChange={set('accent')}
-          />
-        </div>
-
-        <div className='studio__fieldset'>
-          <Control
-            label='Danger'
-            value={state.danger}
-            onChange={set('danger')}
-          />
-          <Control
-            label='Success'
-            value={state.success}
-            onChange={set('success')}
-          />
-          <Control
-            label='Warning'
-            value={state.warning}
-            onChange={set('warning')}
-          />
-        </div>
-
-        <div className='studio__fieldset'>
-          <div className='studio__control'>
-            <span className='studio__control-label'>Scheme</span>
-            <div className='studio__scheme'>
-              {(['light', 'dark'] as const).map((scheme) => (
-                <Button
-                  key={scheme}
-                  size='sm'
-                  emphasis={state.scheme === scheme ? 'soft' : 'outline'}
-                  aria-pressed={state.scheme === scheme}
-                  onClick={() => set('scheme')(scheme)}
-                  startIcon={scheme === 'light' ? <Sun size={14} /> : <Moon size={14} />}
-                >
-                  {scheme === 'light' ? 'Light' : 'Dark'}
-                </Button>
-              ))}
-            </div>
-          </div>
-          <Range
-            label='Density'
-            value={state.scale}
-            min={0.75}
-            max={1.5}
-            step={0.125}
-            onChange={set('scale')}
-          />
-          <Range
-            label='Radius'
-            value={state.radiusScale}
-            min={0}
-            max={2}
-            step={0.25}
-            onChange={set('radiusScale')}
-          />
-          <Range
-            label='Type scale'
-            value={state.fontScale}
-            min={0.8}
-            max={1.4}
-            step={0.05}
-            onChange={set('fontScale')}
-          />
-        </div>
-
-        <div className='studio__fieldset'>
-          {(['sans', 'serif', 'mono'] as const).map((role) => (
-            <label
-              key={role}
-              className='studio__control'
-            >
-              <span className='studio__control-label'>{role}</span>
-              <select
-                className='studio__select'
-                value={state[role]}
-                onChange={(event) => set(role)(event.target.value)}
-              >
-                {FONT_CHOICES[role].map((family) => (
-                  <option
-                    key={family}
-                    value={family}
-                  >
-                    {family}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <p className='studio__hint'>
-            Every named family ships with the package; the system entries (system-ui, Helvetica, Georgia,
-            ui-monospace, Menlo) use whatever the machine has, which is the point of having them.
-          </p>
-        </div>
-
-        <section
-          className='studio__audit'
-          aria-live='polite'
-        >
-          <h2>
-            Contrast{' '}
-            <span className={theme.ok ? 'studio__badge studio__badge--ok' : 'studio__badge studio__badge--fail'}>
-              {theme.ok ? 'passes AA' : `${theme.audit.failures.length} failing pairs`}
-            </span>
-          </h2>
-          <ul>
-            {theme.audit.pairs.slice(0, 6).map((pair) => (
-              <li
-                key={pair.label}
-                className={pair.ratio >= pair.required ? '' : 'studio__audit-fail'}
-              >
-                <span>{pair.label}</span>
-                <code>{pair.ratio.toFixed(2)}:1</code>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className='studio__actions'>
-          <Button
-            onClick={download}
-            isDisabled={!theme.ok}
-            startIcon={<Download size={16} />}
+      <header className='topbar'>
+        <div className='topbar__brand'>
+          <span
+            className='topbar__mark'
+            aria-hidden='true'
           >
-            Download CSS
-          </Button>
+            R
+          </span>
+          <div>
+            <Text
+              size='title-sm'
+              as='strong'
+            >
+              Theme studio
+            </Text>
+            <p className='topbar__sub'>Ramps, tokens and contrast from the same code the packages ship.</p>
+          </div>
+        </div>
+
+        <div className='topbar__middle'>
+          <span className={failing === 0 ? 'pill pill--ok' : 'pill pill--fail'}>
+            {failing === 0 ? 'Contrast passes AA' : `${failing} ${failing === 1 ? 'pair fails' : 'pairs fail'} AA`}
+          </span>
+          <Badge
+            tone='neutral'
+            size='xs'
+          >
+            {state.sans} · {state.serif}
+          </Badge>
+        </div>
+
+        <div className='topbar__actions'>
           <Button
-            emphasis='outline'
-            onClick={() => {
+            emphasis='ghost'
+            size='sm'
+            startIcon={<Copy size={14} />}
+            onPress={() => {
               void navigator.clipboard?.writeText(theme.css);
             }}
-            startIcon={<Copy size={16} />}
           >
             Copy CSS
           </Button>
           <Button
             emphasis='outline'
-            onClick={openInConsole}
+            size='sm'
+            startIcon={<Download size={14} />}
             isDisabled={!theme.ok}
-            startIcon={<ExternalLink size={16} />}
+            onPress={download}
+          >
+            Download
+          </Button>
+          <Button
+            size='sm'
+            startIcon={<ExternalLink size={14} />}
+            isDisabled={!theme.ok}
+            onPress={openInConsole}
           >
             Open in console
           </Button>
         </div>
-      </aside>
+      </header>
 
-      <main className='studio__main'>
-        <div
-          className='studio__tabs'
-          role='tablist'
-          aria-label='Studio views'
+      <div className='studio__body'>
+        <aside
+          className='ins'
+          aria-label='Theme controls'
         >
-          {TABS.map((name) => (
-            <button
-              key={name}
-              type='button'
-              role='tab'
-              aria-selected={tab === name}
-              className='studio__tab'
-              onClick={() => setTab(name)}
+          <Group title='Presets'>
+            <div className='ins__presets'>
+              {PRESETS.map((preset) => {
+                const neutral = preset.state.neutral ?? state.neutral;
+                const accent = preset.state.accent ?? state.accent;
+                const active =
+                  preset.state.neutral !== undefined
+                    ? preset.state.neutral === state.neutral && preset.state.accent === state.accent
+                    : preset.id === 'compact'
+                      ? state.scale === 0.875
+                      : preset.id === 'sharp'
+                        ? state.radiusScale === 0
+                        : false;
+                return (
+                  <button
+                    key={preset.id}
+                    type='button'
+                    className='ins__preset'
+                    data-active={active}
+                    onClick={() => applyPreset(preset.state)}
+                  >
+                    <span
+                      className='ins__preset-swatch'
+                      aria-hidden='true'
+                    >
+                      <span style={{ background: neutral }} />
+                      <span style={{ background: accent }} />
+                    </span>
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </Group>
+
+          <Group title='Brand'>
+            <Colour
+              label='Neutral'
+              role='surfaces, text, borders'
+              value={state.neutral}
+              onChange={set('neutral')}
+            />
+            <Colour
+              label='Accent'
+              role='primary actions, focus'
+              value={state.accent}
+              onChange={set('accent')}
+            />
+          </Group>
+
+          <Group title='Status'>
+            <Colour
+              label='Success'
+              role='healthy, ready, saved'
+              value={state.success}
+              onChange={set('success')}
+            />
+            <Colour
+              label='Warning'
+              role='degraded, pending'
+              value={state.warning}
+              onChange={set('warning')}
+            />
+            <Colour
+              label='Danger'
+              role='failed, destructive'
+              value={state.danger}
+              onChange={set('danger')}
+            />
+          </Group>
+
+          <Group
+            title='Shape and scale'
+            aside={
+              <Button
+                emphasis='ghost'
+                size='sm'
+                startIcon={<RotateCcw size={13} />}
+                onPress={() => applyPreset({ scale: 1, radiusScale: 1, fontScale: 1 })}
+              >
+                Reset
+              </Button>
+            }
+          >
+            <Scale
+              label='Density'
+              value={state.scale}
+              min={0.75}
+              max={1.5}
+              step={0.125}
+              resolved={`md control ${Math.round(CONTROL_MD * state.scale)}px`}
+              onChange={set('scale')}
+            />
+            <Scale
+              label='Radius'
+              value={state.radiusScale}
+              min={0}
+              max={2}
+              step={0.25}
+              resolved={`md corner ${Math.round(RADIUS_MD * state.radiusScale)}px`}
+              onChange={set('radiusScale')}
+            />
+            <Scale
+              label='Type scale'
+              value={state.fontScale}
+              min={0.8}
+              max={1.4}
+              step={0.05}
+              resolved={`body ${(BODY_MD * state.fontScale).toFixed(1)}px`}
+              onChange={set('fontScale')}
+            />
+          </Group>
+
+          <Group title='Typefaces'>
+            {(['sans', 'serif', 'mono'] as const).map((role) => (
+              <Select.Root
+                key={role}
+                selectedKey={state[role]}
+                onSelectionChange={(key) => set(role)(String(key))}
+                size='sm'
+              >
+                <Select.Label className='ins__select-label'>
+                  {role === 'sans' ? 'Sans · body and controls' : role === 'serif' ? 'Serif · display and headline' : 'Mono · identifiers'}
+                </Select.Label>
+                <Select.Trigger>
+                  <Select.Value />
+                </Select.Trigger>
+                <Select.Popover>
+                  <Select.List>
+                    {FONT_CHOICES[role].map((family) => (
+                      <Select.Item
+                        key={family}
+                        id={family}
+                      >
+                        {family}
+                      </Select.Item>
+                    ))}
+                  </Select.List>
+                </Select.Popover>
+              </Select.Root>
+            ))}
+            <p className='ins__hint'>
+              Named families ship with the package. The system entries use whatever the machine has, which
+              is the point of having them.
+            </p>
+          </Group>
+
+          <Group
+            title='Contrast'
+            aside={
+              <span className={failing === 0 ? 'pill pill--ok' : 'pill pill--fail'}>
+                {failing === 0 ? 'AA' : `${failing} fail`}
+              </span>
+            }
+          >
+            <ul
+              className='audit'
+              aria-live='polite'
             >
-              {name === 'css' ? 'CSS output' : name === 'tokens' ? 'Tokens' : name === 'type' ? 'Type' : 'Preview'}
-            </button>
-          ))}
-        </div>
+              {theme.audit.pairs.map((pair) => (
+                <li
+                  key={pair.label}
+                  className='audit__row'
+                  data-pass={pair.pass}
+                >
+                  <span
+                    className='audit__pair'
+                    aria-hidden='true'
+                    style={{ background: pair.bg, color: pair.fg }}
+                  >
+                    Aa
+                  </span>
+                  <span className='audit__label'>{pair.label}</span>
+                  <span className='audit__ratio'>
+                    {pair.ratio.toFixed(2)}:1
+                    <em> / {pair.required}:1</em>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Group>
+        </aside>
 
-        <div
-          className='studio__canvas'
-          data-rdk-theme='studio'
-          data-rdk-scheme={state.scheme}
-        >
-          {tab === 'preview' ? <Preview /> : null}
-          {tab === 'type' ? <TypeSpecimen state={state} onPick={(serif) => set('serif')(serif)} /> : null}
-          {tab === 'tokens' ? <Tokens tokens={theme.tokens} /> : null}
-          {tab === 'css' ? <pre className='studio__code'>{theme.css}</pre> : null}
-        </div>
-      </main>
+        <main className='stage'>
+          <div className='stage__bar'>
+            <div
+              className='stage__tabs'
+              role='tablist'
+              aria-label='Studio views'
+            >
+              {TABS.map((entry) => (
+                <button
+                  key={entry.id}
+                  type='button'
+                  role='tab'
+                  aria-selected={tab === entry.id}
+                  className='stage__tab'
+                  onClick={() => setTab(entry.id)}
+                >
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+
+            <div className='stage__controls'>
+              <SegmentedControl.Root
+                aria-label='Preview width'
+                selectionMode='single'
+                selectedKeys={[viewport]}
+                onSelectionChange={(keys) => setViewport([...keys][0] as Viewport)}
+              >
+                <SegmentedControl.Item id='full'>Full</SegmentedControl.Item>
+                <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
+                <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
+              </SegmentedControl.Root>
+
+              <SegmentedControl.Root
+                aria-label='Scheme'
+                selectionMode='single'
+                selectedKeys={[state.scheme]}
+                onSelectionChange={(keys) => set('scheme')([...keys][0] as 'light' | 'dark')}
+              >
+                <SegmentedControl.Item id='light'>
+                  <Sun size={14} />
+                  Light
+                </SegmentedControl.Item>
+                <SegmentedControl.Item id='dark'>
+                  <Moon size={14} />
+                  Dark
+                </SegmentedControl.Item>
+              </SegmentedControl.Root>
+            </div>
+          </div>
+
+          <div className='stage__scroll'>
+            <div
+              className='canvas'
+              data-viewport={viewport}
+              /*
+               * The density scale is published unlayered on purpose (see density.css), so a themed rule
+               * inside @layer rdk.theme.variant loses to it. An inline style on the scope is the one
+               * thing that outranks an unlayered rule without a specificity fight — and it is what makes
+               * the Compact preset mean something. It sits on the canvas, not the app, so the chrome
+               * around the preview keeps its own density.
+               */
+              style={{
+                ['--rdk-scale-space' as string]: String(state.scale),
+                ['--rdk-scale-font' as string]: String(state.fontScale),
+              }}
+              data-rdk-theme='studio'
+              data-rdk-scheme={state.scheme}
+            >
+              <div className='canvas__inner'>
+                {tab === 'page' ? <PagePreview /> : null}
+                {tab === 'components' ? <ComponentGrid /> : null}
+                {tab === 'type' ? (
+                  <TypeSpecimen
+                    state={state}
+                    choices={FONT_CHOICES.serif}
+                    onPick={(serif) => set('serif')(serif)}
+                  />
+                ) : null}
+                {tab === 'tokens' ? <Tokens tokens={theme.tokens} /> : null}
+                {tab === 'css' ? (
+                  <pre className='canvas__code'>{theme.css}</pre>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
