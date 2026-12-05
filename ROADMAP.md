@@ -189,6 +189,11 @@ family.
 
 ## Known gaps
 
+- `DataTable` hangs the renderer on the first pointer event when it is mounted inside the studio canvas
+  (checked in headless Chromium 1255: the page freezes on `mousedown`, not on render). The console never
+  mounts it in a product page, so nothing else has hit it. The studio preview uses the `table` family
+  until there is a minimal repro.
+
 - Parity gaps ranked in `docs/analysis/component-parity.md`: vertical tabs and tab overflow, breadcrumb collapse, tree multi-select
   and checkboxes, menu loading/links/empty, toast promise and pause-on-hover, field loading and
   password reveal, tag avatar and overflow, skeleton circle, dialog sizes, accordion group, and the
