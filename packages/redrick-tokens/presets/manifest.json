@@ -13,6 +13,18 @@
       }
     },
     {
+      "id": "atelier",
+      "name": "Atelier",
+      "defaults": {
+        "light": "atelier-light",
+        "dark": "atelier-dark"
+      },
+      "palette": {
+        "neutral": "#887052",
+        "accent": "#c25e3e"
+      }
+    },
+    {
       "id": "kanagawa",
       "name": "Kanagawa",
       "defaults": {
@@ -157,6 +169,18 @@
       "family": "redrick",
       "scheme": "dark",
       "file": "redrick/dark.json"
+    },
+    {
+      "id": "atelier-light",
+      "family": "atelier",
+      "scheme": "light",
+      "file": "atelier/light.json"
+    },
+    {
+      "id": "atelier-dark",
+      "family": "atelier",
+      "scheme": "dark",
+      "file": "atelier/dark.json"
     },
     {
       "id": "kanagawa-light",

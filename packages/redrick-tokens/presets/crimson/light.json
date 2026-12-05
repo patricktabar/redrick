@@ -249,6 +249,10 @@
         "$type": "color",
         "$value": "#1d0c00"
       }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, #130f12 40%, transparent)"
     }
   },
   "tone": {

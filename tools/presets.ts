@@ -1,5 +1,5 @@
 /**
- * Regenerates the preset library: 12 families × light/dark = 24 audited variants.
+ * Regenerates the preset library: 13 families × light/dark = 26 audited variants.
  *
  * Each preset is written as a DTCG override file next to the base tokens, and the manifest is rebuilt
  * from the same list so a theme file can never exist without an entry. Run with:
@@ -16,6 +16,12 @@ interface Family {
 
 const FAMILIES: Family[] = [
   { id: 'redrick', name: 'Redrick', palette: { neutral: '#71717a', accent: '#4f46e5' } },
+  // Warm paper and terracotta: the atelier brief (Autumn / clay direction).
+  {
+    id: 'atelier',
+    name: 'Atelier',
+    palette: { neutral: '#887052', accent: '#c25e3e', success: '#7a8a3c' },
+  },
   { id: 'kanagawa', name: 'Kanagawa', palette: { neutral: '#54546d', accent: '#7e9cd8' } },
   { id: 'rose-pine', name: 'Rosé Pine', palette: { neutral: '#575279', accent: '#eb6f92' } },
   { id: 'forest', name: 'Forest', palette: { neutral: '#5b6660', accent: '#2f9e44' } },

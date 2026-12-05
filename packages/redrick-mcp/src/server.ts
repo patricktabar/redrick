@@ -61,7 +61,7 @@ export function createServer() {
     {
       title: 'List shipped theme presets',
       description:
-        'Lists every preset variant (24: 12 families in light and dark) with its seeds, so a theme can be named instead of invented.',
+        'Lists every preset variant (26: 13 families in light and dark) with its seeds, so a theme can be named instead of invented.',
       inputSchema: {},
     },
     async () => ({ content: [{ type: 'text', text: text(handlers.list_presets()) }] }),

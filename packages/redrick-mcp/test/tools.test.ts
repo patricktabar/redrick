@@ -50,7 +50,7 @@ describe('redrick-mcp tools', () => {
     expect(parse(handlers.generate_theme({})).error).toMatch(/required/);
   });
 
-  it('lists 24 presets across 12 families', () => {
+  it('lists 26 presets across 13 families', () => {
     const out = parse(handlers.list_presets());
     expect(out.count).toBe(24);
     expect(out.families).toHaveLength(12);
