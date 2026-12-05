@@ -12,6 +12,7 @@ colors:
   canvas: "#fcfcfc"
   surface: "#fcfcfc"
   surface-subtle: "#f6f6f7"
+  surface-sunken: "#e9e9eb"
   surface-hover: "#dedee0"
   ink: "#101112"
   ink-muted: "#555558"
@@ -26,6 +27,12 @@ colors:
   success: "#2a873b"
   warning: "#c96800"
   focus-ring: "#6a6bff"
+  tooltip-surface: "#555558"
+  tooltip-ink: "#fcfcfc"
+  glass: "color-mix(in oklab, #fcfcfc 46%, transparent)"
+  glass-border: "color-mix(in oklab, #a3a3a7 45%, transparent)"
+  card-face: "#1b1b1f"
+  card-ink: "#f7f7f8"
 
 typography:
   display-lg:
@@ -65,7 +72,7 @@ typography:
     lineHeight: 32px
     letterSpacing: 0
   title-lg:
-    fontFamily: Source Serif 4
+    fontFamily: Inter
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -125,7 +132,7 @@ typography:
     lineHeight: 21px
     letterSpacing: 0
   metric:
-    fontFamily: Source Serif 4
+    fontFamily: Inter
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
@@ -193,7 +200,7 @@ components:
     borderColor: "{colors.hairline-strong}"
     typography: "{typography.body-md}"
     rounded: "{rounded.control}"
-    height: "undefined"
+    height: "28px"
   surface:
     backgroundColor: "{colors.surface}"
     borderColor: "{colors.hairline}"
@@ -258,8 +265,9 @@ in both. The emitted variants are in `dist/themes/`: twelve families, two scheme
 | Token | Dark value |
 | --- | --- |
 | `canvas` | #0f0f10 |
-| `surface` | #0f0f10 |
+| `surface` | #18181a |
 | `surface-subtle` | #18181a |
+| `surface-sunken` | #0f0f10 |
 | `surface-hover` | #2b2b2f |
 | `ink` | #e7e7ec |
 | `ink-muted` | #babac0 |
@@ -274,3 +282,9 @@ in both. The emitted variants are in `dist/themes/`: twelve families, two scheme
 | `success` | #49a355 |
 | `warning` | #985700 |
 | `focus-ring` | #5149e8 |
+| `tooltip-surface` | #424248 |
+| `tooltip-ink` | #e7e7ec |
+| `glass` | color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent) |
+| `glass-border` | color-mix(in oklab, var(--rdk-color-neutral-7) 45%, transparent) |
+| `card-face` | #1b1b1f |
+| `card-ink` | #f7f7f8 |
