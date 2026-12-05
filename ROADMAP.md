@@ -211,7 +211,7 @@ family.
 
 ## Next
 
-1. **Publish 0.2.0.** Nine packages in one lockstep release, from 33 pending changesets; needs an npm token and `pnpm version-packages && pnpm release`.
+1. **Publish 0.2.0.** Nine packages in one lockstep release, from 31 pending changesets; needs an npm token and `pnpm version-packages && pnpm release`.
 2. **Nothing queued** beyond the release itself: the two jsdom-hostile families, density and the
    chart depth items were closed in the same pass.
 
