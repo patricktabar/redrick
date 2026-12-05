@@ -3,7 +3,20 @@
  * That separation is the point: the inspector must not change colour under your own edits, or there is
  * nothing stable to compare the preview against.
  */
+html,
+body {
+  margin: 0;
+  block-size: 100%;
+}
+
+body {
+  background: var(--rdk-color-bg-canvas);
+}
+
 .studio {
+  /* Every horizontal edge in the chrome sits on the same 16px line: top bar, stage bar, panels. */
+  --gutter: var(--rdk-space-400);
+  --stack: var(--rdk-space-300);
   display: grid;
   grid-template-rows: auto 1fr;
   block-size: 100dvh;
@@ -18,7 +31,7 @@
   display: flex;
   align-items: center;
   gap: var(--rdk-space-400);
-  padding: var(--rdk-space-200) var(--rdk-space-400);
+  padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-surface);
   z-index: 2;
@@ -100,6 +113,8 @@
   display: block;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* A scrollbar that appears mid-session must not eat the gutter the panel was laid out on. */
+  scrollbar-gutter: stable;
   border-inline-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-surface);
   /*
@@ -111,8 +126,8 @@
 
 .ins__group {
   display: grid;
-  gap: var(--rdk-space-200);
-  padding: var(--rdk-space-300) var(--rdk-space-300) var(--rdk-space-350);
+  gap: var(--stack);
+  padding: var(--rdk-space-300) var(--gutter) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-subtle);
 }
 
@@ -230,15 +245,18 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--rdk-space-150);
+  gap: var(--rdk-space-200);
+  min-inline-size: 0;
 }
 
 .ins__colour-label {
+  flex: none;
   font-size: var(--rdk-font-size-label-md);
   font-weight: var(--rdk-font-weight-label-md);
 }
 
 .ins__colour-role {
+  min-inline-size: 0;
   color: var(--rdk-color-fg-subtle);
   font-size: var(--rdk-font-size-label-sm);
   white-space: nowrap;
@@ -343,7 +361,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rdk-space-300);
-  padding: var(--rdk-space-150) var(--rdk-space-300);
+  padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-canvas);
 }
@@ -385,7 +403,9 @@
 
 .stage__scroll {
   overflow: auto;
-  padding: var(--rdk-space-400);
+  /* `both-edges` keeps the canvas centred: the scrollbar's width is reserved on the left too. */
+  scrollbar-gutter: stable both-edges;
+  padding: var(--gutter);
   background:
     linear-gradient(var(--rdk-color-bg-subtle), var(--rdk-color-bg-subtle)) padding-box,
     var(--rdk-color-bg-canvas);
@@ -411,7 +431,7 @@
 
 .canvas[data-viewport='mobile'] {
   max-inline-size: 400px;
-  border-radius: var(--rdk-radius-xl, var(--rdk-radius-surface));
+  border-radius: var(--rdk-radius-lg);
 }
 
 .canvas__inner {
@@ -420,7 +440,7 @@
 
 .canvas__code {
   margin: 0;
-  padding: var(--rdk-space-400);
+  padding: var(--gutter);
   font-family: var(--rdk-font-family-mono);
   font-size: var(--rdk-font-size-body-sm);
   line-height: 1.55;
@@ -448,8 +468,8 @@
 
 .preview-panel {
   display: grid;
-  gap: var(--rdk-space-250);
-  padding: var(--rdk-space-300);
+  gap: var(--stack);
+  padding: var(--gutter);
   border: 1px solid var(--rdk-color-border-default);
   border-radius: var(--rdk-radius-surface);
   background: var(--rdk-color-bg-surface);
@@ -461,6 +481,17 @@
   overflow: hidden;
 }
 
+/* The table paints its own cells, so the card holds the gutter instead of padding itself. */
+.preview-panel--flush .rdk-table th:first-child,
+.preview-panel--flush .rdk-table td:first-child {
+  padding-inline-start: var(--gutter);
+}
+
+.preview-panel--flush .rdk-table th:last-child,
+.preview-panel--flush .rdk-table td:last-child {
+  padding-inline-end: var(--gutter);
+}
+
 .preview-panel-head {
   display: flex;
   align-items: center;
@@ -469,7 +500,7 @@
 }
 
 .preview-panel--flush .preview-panel-head {
-  padding: var(--rdk-space-250) var(--rdk-space-300);
+  padding: var(--rdk-space-300) var(--gutter);
 }
 
 .preview-panel-head--bar {
@@ -494,7 +525,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--rdk-space-200);
-  padding: var(--rdk-space-200) var(--rdk-space-300);
+  padding: var(--rdk-space-300) var(--gutter);
   border: 1px solid var(--rdk-color-border-subtle);
   border-radius: var(--rdk-radius-surface);
   background: var(--rdk-color-bg-subtle);
@@ -510,7 +541,7 @@
   flex-wrap: wrap;
   gap: var(--rdk-space-200);
   margin: var(--rdk-space-400) 0 0;
-  padding-block-start: var(--rdk-space-250);
+  padding-block-start: var(--rdk-space-300);
   border-block-start: 1px solid var(--rdk-color-border-subtle);
   color: var(--rdk-color-fg-subtle);
   font-size: var(--rdk-font-size-label-sm);
@@ -565,8 +596,8 @@
 /* ── gallery ─────────────────────────────────────────────────────────────────────────────────── */
 .gallery {
   display: grid;
-  gap: var(--rdk-space-400);
-  padding: var(--rdk-space-400);
+  gap: var(--rdk-space-600);
+  padding: var(--gutter);
 }
 
 .gallery-group {
@@ -612,8 +643,8 @@
 .specimen {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  gap: var(--rdk-space-500);
-  padding: var(--rdk-space-400);
+  gap: var(--rdk-space-600);
+  padding: var(--gutter);
   align-items: start;
 }
 
@@ -730,7 +761,7 @@
 
 /* ── tokens ──────────────────────────────────────────────────────────────────────────────────── */
 .tokens {
-  padding: var(--rdk-space-400);
+  padding: var(--gutter);
 }
 
 .tokens__table {

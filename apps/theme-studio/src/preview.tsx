@@ -182,7 +182,7 @@ export function PagePreview() {
           </div>
 
           <div className='preview-split'>
-            <section className='preview-panel preview-panel--flush'>
+            <section className='preview-panel'>
               <LineChart
                 title='Revenue vs costs'
                 description='Last six months, in USD'
