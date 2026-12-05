@@ -26,6 +26,9 @@ tempting, the chart is answering two questions.
 - Series take `--rdk-chart-1…8` in fixed order; order is meaning, so do not reorder series between
   charts in one screen.
 - The ramp is categorical, not semantic: red in slot 4 does not mean "bad".
+- It follows the theme: the eight series rotate off the family's accent hue, so a warm theme draws
+  terracotta and ochre where the default draws indigo. Do not hard-code a series colour — a chart that
+  ignores the theme is the one thing on the page that does.
 - For intensity (heat maps, cohort grids) use the sequential ramp `--rdk-chart-sequential-1…5` via
   `sequential` on `BarChart` (or `sequentialColor(sequentialStep(i, n))` yourself), and keep the
   direction of "more" consistent across the page.

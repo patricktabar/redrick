@@ -27,6 +27,28 @@ export function synthesizeScale(seed: string, scheme: Scheme): string[] {
   });
 }
 
+/**
+ * Eight categorical hues for charts, rotated off the theme's accent so a series set belongs to the
+ * palette it is drawn in. The offsets are wide enough to stay apart at 2px, and chroma has a floor:
+ * a family with a near-grey accent would otherwise draw eight grey lines.
+ */
+export function synthesizeCategorical(accent: string, scheme: Scheme, canvas: string): string[] {
+  const base = oklch(accent);
+  if (!base) throw new Error(`invalid accent seed: ${accent}`);
+  const hue = base.h ?? 0;
+  // Step 9 of each profile: the same lightness the solid tone sits on.
+  const lightness = scheme === 'light' ? 0.552 : 0.64;
+  const chroma = Math.max(0.1, Math.min(base.c ?? 0.12, 0.16));
+  const offsets = [0, 40, 80, 150, 195, 245, 290, 330];
+
+  return offsets.map((offset) => {
+    const seed = formatHex(clampChroma({ mode: 'oklch', l: lightness, c: chroma, h: (hue + offset) % 360 }, 'oklch'));
+    if (!seed) throw new Error(`out of gamut at hue ${hue + offset}`);
+    // A series line is a graphical object: 3:1 against the surface it is drawn on.
+    return ensureContrast(seed, canvas, 3);
+  });
+}
+
 /** Nudges a foreground until it clears `target` contrast against `bg`. Deterministic, ≤40 steps. */
 export function ensureContrast(fg: string, bg: string, target = 4.5): string {
   let current = fg;

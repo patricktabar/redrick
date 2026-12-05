@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateTheme, validateTheme } from '../src/emit.ts';
+import { contrastRatio } from '../src/palette.ts';
 
 const light = {
   id: 'acme-light',
@@ -69,6 +70,33 @@ describe('surface roles inside the theme block', () => {
     expect(theme.tokens['color.fg.on-accent']).toBe(theme.tokens['tone.accent.on-solid']);
     expect(theme.tokens['color.fg.success']).toBeDefined();
     expect(theme.tokens['color.fg.warning']).toBeDefined();
+  });
+});
+
+describe('chart palette inside the theme block', () => {
+  /**
+   * `--rdk-chart-1` pointed at a primitive on :root, so every preset drew the default indigo series
+   * over its own colours. The categorical set now rotates off the accent hue.
+   */
+  it('rotates the series off the accent and restates the chrome', () => {
+    const warm = generateTheme({ ...light, id: 'warm-light', palette: { neutral: '#887052', accent: '#c25e3e' } });
+    const cool = generateTheme(light);
+
+    expect(warm.tokens['chart.1']).not.toBe(cool.tokens['chart.1']);
+    expect(warm.tokens['chart.grid']).toBe(warm.tokens['color.neutral.4']);
+    expect(warm.tokens['chart.label']).toBe(warm.tokens['color.neutral.11']);
+    expect(warm.css).toContain('--rdk-chart-1:');
+  });
+
+  it('keeps every series at 3:1 against the canvas it is drawn on', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const theme = generateTheme({ ...light, id: `c-${scheme}`, scheme });
+      const canvas = theme.tokens['color.bg.canvas']!;
+      for (let index = 1; index <= 8; index += 1) {
+        const series = theme.tokens[`chart.${index}`]!;
+        expect(contrastRatio(series, canvas)).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 });
 

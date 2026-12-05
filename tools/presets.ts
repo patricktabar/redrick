@@ -81,7 +81,7 @@ for (const family of FAMILIES) {
     }
     for (const [path, value] of Object.entries(theme.tokens)) {
       if (path.startsWith('color.') && path.split('.').length === 3) continue; // ramps above
-      if (!path.startsWith('color.') && !path.startsWith('tone.')) continue;
+      if (!path.startsWith('color.') && !path.startsWith('tone.') && !path.startsWith('chart.')) continue;
       setPath(tree, path.split('.'), { $type: 'color', $value: value });
     }
 

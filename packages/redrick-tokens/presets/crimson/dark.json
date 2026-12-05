@@ -406,5 +406,71 @@
         "$value": "#100f10"
       }
     }
+  },
+  "chart": {
+    "1": {
+      "$type": "color",
+      "$value": "#d95b7c"
+    },
+    "2": {
+      "$type": "color",
+      "$value": "#d86726"
+    },
+    "3": {
+      "$type": "color",
+      "$value": "#af8500"
+    },
+    "4": {
+      "$type": "color",
+      "$value": "#00a764"
+    },
+    "5": {
+      "$type": "color",
+      "$value": "#009fa8"
+    },
+    "6": {
+      "$type": "color",
+      "$value": "#328fe9"
+    },
+    "7": {
+      "$type": "color",
+      "$value": "#9774e1"
+    },
+    "8": {
+      "$type": "color",
+      "$value": "#c661b0"
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "#2e2a2d"
+    },
+    "axis": {
+      "$type": "color",
+      "$value": "#6f666e"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "#beb8be"
+    },
+    "sequential-1": {
+      "$type": "color",
+      "$value": "#3c0f1c"
+    },
+    "sequential-2": {
+      "$type": "color",
+      "$value": "#630c2b"
+    },
+    "sequential-3": {
+      "$type": "color",
+      "$value": "#970d43"
+    },
+    "sequential-4": {
+      "$type": "color",
+      "$value": "#dd577b"
+    },
+    "sequential-5": {
+      "$type": "color",
+      "$value": "#fc99ae"
+    }
   }
 }

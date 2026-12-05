@@ -128,15 +128,24 @@ export function DataTable<T>({
   // TanStack returns functions that React Compiler cannot memoize safely; the compiler skips this
   // component, which is the documented trade-off for headless table state.
   // eslint-disable-next-line react-hooks/incompatible-library
+  /*
+   * TanStack memoizes its row model against the identity of `state` and of the arrays inside it. A
+   * fresh object literal per render (and `groupBy ?? []`) made every render look like a state change:
+   * the row model was rebuilt, the collection saw new items, the update notified React, and the table
+   * re-rendered itself forever. The first pointer event is what started it, which is why the tab hung
+   * on click rather than on mount.
+   */
+  const grouping = useMemo(() => groupBy ?? [], [groupBy]);
+  const tableState = useMemo(
+    () => ({ sorting: activeSorting, columnVisibility, grouping, expanded: groupsExpanded }),
+    [activeSorting, columnVisibility, grouping, groupsExpanded],
+  );
+
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
     columns: columns as ColumnDef<T, unknown>[],
-    state: {
-      sorting: activeSorting,
-      columnVisibility,
-      grouping: groupBy ?? [],
-      expanded: groupsExpanded,
-    },
+    state: tableState,
     onExpandedChange: setGroupsExpanded,
     onSortingChange: (updater) => {
       const next = typeof updater === 'function' ? updater(activeSorting) : updater;
@@ -158,8 +167,15 @@ export function DataTable<T>({
   const headers = table.getHeaderGroups()[0]?.headers ?? [];
   const rows = table.getRowModel().rows;
   // A detail panel is a body row, so the collection has to see it as one: an array of entries, not rows.
-  const entries = rows.flatMap((row) =>
-    expanded.has(row.id) ? [{ kind: 'row' as const, row }, { kind: 'detail' as const, row }] : [{ kind: 'row' as const, row }],
+  // Memoized for the same reason as `tableState`: the collection keys itself on this array's identity.
+  const entries = useMemo(
+    () =>
+      rows.flatMap((row) =>
+        expanded.has(row.id)
+          ? [{ kind: 'row' as const, row }, { kind: 'detail' as const, row }]
+          : [{ kind: 'row' as const, row }],
+      ),
+    [rows, expanded],
   );
   const visibleCount = rows[0]?.getVisibleCells().length ?? headers.length;
   const columnSpan = (selectionMode !== 'none' ? 1 : 0) + (expandable ? 1 : 0) + visibleCount;

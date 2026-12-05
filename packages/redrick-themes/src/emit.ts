@@ -1,6 +1,6 @@
 import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 import { auditTheme, type AuditResult } from './audit.ts';
-import { ensureContrast, synthesizeScale, type Scheme } from './palette.ts';
+import { ensureContrast, synthesizeCategorical, synthesizeScale, type Scheme } from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
 
 const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
@@ -101,6 +101,21 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   semantics['color.tooltip.bg'] = scheme === 'dark' ? at('neutral', 6) : at('neutral', 12);
   semantics['color.tooltip.fg'] = scheme === 'dark' ? at('neutral', 12) : at('neutral', 1);
   semantics['color.overlay'] = `color-mix(in oklab, ${at('neutral', 12)} 40%, transparent)`;
+
+  /*
+   * Charts are the one palette a theme cannot inherit: `--rdk-chart-*` points at primitives on
+   * :root, so every preset drew the default indigo series over its own colours. The categorical set
+   * rotates off the accent hue so a themed chart belongs to the theme; the chrome stays neutral.
+   */
+  synthesizeCategorical(facets.palette.accent, scheme, canvas).forEach((hex, index) => {
+    semantics[`chart.${index + 1}`] = hex;
+  });
+  semantics['chart.grid'] = at('neutral', 4);
+  semantics['chart.axis'] = at('neutral', 8);
+  semantics['chart.label'] = at('neutral', 11);
+  ([3, 5, 7, 9, 11] as const).forEach((step, index) => {
+    semantics[`chart.sequential-${index + 1}`] = at('accent', step);
+  });
 
   // The same trap one level up: ink on a solid tone and the tone's own text colour.
   semantics['color.fg.on-accent'] = ensureContrast(at('neutral', 1), at('accent', 9), 4.5);
