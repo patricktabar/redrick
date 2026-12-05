@@ -3,23 +3,23 @@
     "neutral": {
       "1": {
         "$type": "color",
-        "$value": "#fdfcfd"
+        "$value": "#fefbff"
       },
       "2": {
         "$type": "color",
-        "$value": "#f7f5f8"
+        "$value": "#f9f3fd"
       },
       "3": {
         "$type": "color",
-        "$value": "#ebe8ed"
+        "$value": "#ede7f0"
       },
       "4": {
         "$type": "color",
-        "$value": "#e0dce3"
+        "$value": "#e1dce4"
       },
       "5": {
         "$type": "color",
-        "$value": "#d4cfd8"
+        "$value": "#d5cfd8"
       },
       "6": {
         "$type": "color",
@@ -31,7 +31,7 @@
       },
       "8": {
         "$type": "color",
-        "$value": "#8a828f"
+        "$value": "#8a828e"
       },
       "9": {
         "$type": "color",
@@ -39,7 +39,7 @@
       },
       "10": {
         "$type": "color",
-        "$value": "#656069"
+        "$value": "#666069"
       },
       "11": {
         "$type": "color",
@@ -259,15 +259,15 @@
     "neutral": {
       "subtle": {
         "$type": "color",
-        "$value": "#ebe8ed"
+        "$value": "#ede7f0"
       },
       "subtle-hover": {
         "$type": "color",
-        "$value": "#e0dce3"
+        "$value": "#e1dce4"
       },
       "border": {
         "$type": "color",
-        "$value": "#8a828f"
+        "$value": "#8a828e"
       },
       "solid": {
         "$type": "color",
@@ -275,7 +275,7 @@
       },
       "solid-hover": {
         "$type": "color",
-        "$value": "#656069"
+        "$value": "#666069"
       },
       "text": {
         "$type": "color",
@@ -283,7 +283,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fdfcfd"
+        "$value": "#fefbff"
       }
     },
     "accent": {
@@ -313,7 +313,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fdfcfd"
+        "$value": "#fefbff"
       }
     },
     "danger": {
@@ -343,7 +343,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fdfcfd"
+        "$value": "#fefbff"
       }
     },
     "success": {
@@ -403,7 +403,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fdfcfd"
+        "$value": "#fefbff"
       }
     }
   },
@@ -442,11 +442,11 @@
     },
     "grid": {
       "$type": "color",
-      "$value": "#e0dce3"
+      "$value": "#e1dce4"
     },
     "axis": {
       "$type": "color",
-      "$value": "#8a828f"
+      "$value": "#8a828e"
     },
     "label": {
       "$type": "color",

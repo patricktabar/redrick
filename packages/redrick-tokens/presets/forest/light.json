@@ -3,19 +3,19 @@
     "neutral": {
       "1": {
         "$type": "color",
-        "$value": "#fbfcfc"
+        "$value": "#f5fff8"
       },
       "2": {
         "$type": "color",
-        "$value": "#f3f7f5"
+        "$value": "#eff9f2"
       },
       "3": {
         "$type": "color",
-        "$value": "#e6ebe8"
+        "$value": "#e3ece6"
       },
       "4": {
         "$type": "color",
-        "$value": "#d9e0dc"
+        "$value": "#d8e0db"
       },
       "5": {
         "$type": "color",
@@ -23,19 +23,19 @@
       },
       "6": {
         "$type": "color",
-        "$value": "#bbc4bf"
+        "$value": "#bbc4be"
       },
       "7": {
         "$type": "color",
-        "$value": "#9ca7a1"
+        "$value": "#9da7a0"
       },
       "8": {
         "$type": "color",
-        "$value": "#7d8982"
+        "$value": "#7e8981"
       },
       "9": {
         "$type": "color",
-        "$value": "#6b756f"
+        "$value": "#6c756f"
       },
       "10": {
         "$type": "color",
@@ -43,11 +43,11 @@
       },
       "11": {
         "$type": "color",
-        "$value": "#515854"
+        "$value": "#515853"
       },
       "12": {
         "$type": "color",
-        "$value": "#0e1210"
+        "$value": "#0e120f"
       }
     },
     "accent": {
@@ -252,26 +252,26 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": "color-mix(in oklab, #0e1210 40%, transparent)"
+      "$value": "color-mix(in oklab, #0e120f 40%, transparent)"
     }
   },
   "tone": {
     "neutral": {
       "subtle": {
         "$type": "color",
-        "$value": "#e6ebe8"
+        "$value": "#e3ece6"
       },
       "subtle-hover": {
         "$type": "color",
-        "$value": "#d9e0dc"
+        "$value": "#d8e0db"
       },
       "border": {
         "$type": "color",
-        "$value": "#7d8982"
+        "$value": "#7e8981"
       },
       "solid": {
         "$type": "color",
-        "$value": "#6b756f"
+        "$value": "#6c756f"
       },
       "solid-hover": {
         "$type": "color",
@@ -279,11 +279,11 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#515854"
+        "$value": "#515853"
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fbfcfc"
+        "$value": "#f5fff8"
       }
     },
     "accent": {
@@ -343,7 +343,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fbfcfc"
+        "$value": "#f5fff8"
       }
     },
     "success": {
@@ -403,7 +403,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#fbfcfc"
+        "$value": "#f5fff8"
       }
     }
   },
@@ -442,15 +442,15 @@
     },
     "grid": {
       "$type": "color",
-      "$value": "#d9e0dc"
+      "$value": "#d8e0db"
     },
     "axis": {
       "$type": "color",
-      "$value": "#7d8982"
+      "$value": "#7e8981"
     },
     "label": {
       "$type": "color",
-      "$value": "#515854"
+      "$value": "#515853"
     },
     "sequential-1": {
       "$type": "color",

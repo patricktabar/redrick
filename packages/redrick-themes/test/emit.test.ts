@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateTheme, validateTheme } from '../src/emit.ts';
-import { contrastRatio } from '../src/palette.ts';
+import { contrastRatio, hueOf } from '../src/palette.ts';
+import { oklch } from 'culori';
 
 const light = {
   id: 'acme-light',
@@ -70,6 +71,26 @@ describe('surface roles inside the theme block', () => {
     expect(theme.tokens['color.fg.on-accent']).toBe(theme.tokens['tone.accent.on-solid']);
     expect(theme.tokens['color.fg.success']).toBeDefined();
     expect(theme.tokens['color.fg.warning']).toBeDefined();
+  });
+});
+
+describe('surface tint', () => {
+  /**
+   * Surfaces take a cast from the accent instead of sitting on a grey: a card in a red theme is a bed
+   * of pale red. The whole ramp leans (a pink card next to a violet border reads as two greys), and the
+   * surface steps carry extra chroma.
+   */
+  it('leans the surface steps toward the accent', () => {
+    const red = generateTheme({ ...light, palette: { neutral: '#6f6764', accent: '#cc2936' } });
+    const grey = generateTheme({ ...light, palette: { neutral: '#6f6764', accent: '#6f6764' } });
+
+    const surface = red.tokens['color.neutral.2']!;
+    const plain = grey.tokens['color.neutral.2']!;
+    const chroma = (hex: string) => oklch(hex)?.c ?? 0;
+    const angle = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+
+    expect(chroma(surface)).toBeGreaterThan(chroma(plain));
+    expect(angle(hueOf(surface), hueOf('#cc2936'))).toBeLessThan(30);
   });
 });
 

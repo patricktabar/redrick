@@ -3,101 +3,101 @@
     "neutral": {
       "1": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       },
       "2": {
         "$type": "color",
-        "$value": "#18181a"
+        "$value": "#1d1615"
       },
       "3": {
         "$type": "color",
-        "$value": "#212124"
+        "$value": "#26201e"
       },
       "4": {
         "$type": "color",
-        "$value": "#2b2b2f"
+        "$value": "#2f2a28"
       },
       "5": {
         "$type": "color",
-        "$value": "#35353a"
+        "$value": "#393433"
       },
       "6": {
         "$type": "color",
-        "$value": "#424248"
+        "$value": "#47413f"
       },
       "7": {
         "$type": "color",
-        "$value": "#525259"
+        "$value": "#58514f"
       },
       "8": {
         "$type": "color",
-        "$value": "#686871"
+        "$value": "#6f6765"
       },
       "9": {
         "$type": "color",
-        "$value": "#8b8b93"
+        "$value": "#928a88"
       },
       "10": {
         "$type": "color",
-        "$value": "#9e9ea5"
+        "$value": "#a39d9b"
       },
       "11": {
         "$type": "color",
-        "$value": "#babac0"
+        "$value": "#bfb9b7"
       },
       "12": {
         "$type": "color",
-        "$value": "#e7e7ec"
+        "$value": "#ebe7e5"
       }
     },
     "accent": {
       "1": {
         "$type": "color",
-        "$value": "#0c0e1c"
+        "$value": "#190b0a"
       },
       "2": {
         "$type": "color",
-        "$value": "#121432"
+        "$value": "#2b0e0d"
       },
       "3": {
         "$type": "color",
-        "$value": "#191a4a"
+        "$value": "#3e0f10"
       },
       "4": {
         "$type": "color",
-        "$value": "#201f62"
+        "$value": "#520e12"
       },
       "5": {
         "$type": "color",
-        "$value": "#28247c"
+        "$value": "#660a14"
       },
       "6": {
         "$type": "color",
-        "$value": "#322c9b"
+        "$value": "#7f0818"
       },
       "7": {
         "$type": "color",
-        "$value": "#3f37bd"
+        "$value": "#9c091f"
       },
       "8": {
         "$type": "color",
-        "$value": "#5149e8"
+        "$value": "#c1192d"
       },
       "9": {
         "$type": "color",
-        "$value": "#727aff"
+        "$value": "#e25858"
       },
       "10": {
         "$type": "color",
-        "$value": "#8792ff"
+        "$value": "#ec7572"
       },
       "11": {
         "$type": "color",
-        "$value": "#a9b4ff"
+        "$value": "#ff9a96"
       },
       "12": {
         "$type": "color",
-        "$value": "#e2e6ff"
+        "$value": "#ffdfdd"
       }
     },
     "danger": {
@@ -252,68 +252,68 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": "color-mix(in oklab, #e7e7ec 40%, transparent)"
+      "$value": "color-mix(in oklab, #ebe7e5 40%, transparent)"
     }
   },
   "tone": {
     "neutral": {
       "subtle": {
         "$type": "color",
-        "$value": "#212124"
+        "$value": "#26201e"
       },
       "subtle-hover": {
         "$type": "color",
-        "$value": "#2b2b2f"
+        "$value": "#2f2a28"
       },
       "border": {
         "$type": "color",
-        "$value": "#686871"
+        "$value": "#6f6765"
       },
       "solid": {
         "$type": "color",
-        "$value": "#8b8b93"
+        "$value": "#928a88"
       },
       "solid-hover": {
         "$type": "color",
-        "$value": "#9e9ea5"
+        "$value": "#a39d9b"
       },
       "text": {
         "$type": "color",
-        "$value": "#babac0"
+        "$value": "#bfb9b7"
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       }
     },
     "accent": {
       "subtle": {
         "$type": "color",
-        "$value": "#191a4a"
+        "$value": "#3e0f10"
       },
       "subtle-hover": {
         "$type": "color",
-        "$value": "#201f62"
+        "$value": "#520e12"
       },
       "border": {
         "$type": "color",
-        "$value": "#5149e8"
+        "$value": "#c1192d"
       },
       "solid": {
         "$type": "color",
-        "$value": "#727aff"
+        "$value": "#e25858"
       },
       "solid-hover": {
         "$type": "color",
-        "$value": "#8792ff"
+        "$value": "#ec7572"
       },
       "text": {
         "$type": "color",
-        "$value": "#a9b4ff"
+        "$value": "#ff9a96"
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       }
     },
     "danger": {
@@ -343,7 +343,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       }
     },
     "success": {
@@ -373,7 +373,7 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       }
     },
     "warning": {
@@ -403,74 +403,74 @@
       },
       "on-solid": {
         "$type": "color",
-        "$value": "#0f0f10"
+        "$value": "#150d0b"
       }
     }
   },
   "chart": {
     "1": {
       "$type": "color",
-      "$value": "#757feb"
+      "$value": "#dc5d5d"
     },
     "2": {
       "$type": "color",
-      "$value": "#b269cb"
+      "$value": "#c97500"
     },
     "3": {
       "$type": "color",
-      "$value": "#d55c8e"
+      "$value": "#9c8f00"
     },
     "4": {
       "$type": "color",
-      "$value": "#c47800"
+      "$value": "#00a485"
     },
     "5": {
       "$type": "color",
-      "$value": "#8f9400"
+      "$value": "#009cba"
     },
     "6": {
       "$type": "color",
-      "$value": "#00a671"
+      "$value": "#6385ed"
     },
     "7": {
       "$type": "color",
-      "$value": "#009eae"
+      "$value": "#ae6bd0"
     },
     "8": {
       "$type": "color",
-      "$value": "#1a92e7"
+      "$value": "#d35d94"
     },
     "grid": {
       "$type": "color",
-      "$value": "#2b2b2f"
+      "$value": "#2f2a28"
     },
     "axis": {
       "$type": "color",
-      "$value": "#686871"
+      "$value": "#6f6765"
     },
     "label": {
       "$type": "color",
-      "$value": "#babac0"
+      "$value": "#bfb9b7"
     },
     "sequential-1": {
       "$type": "color",
-      "$value": "#191a4a"
+      "$value": "#3e0f10"
     },
     "sequential-2": {
       "$type": "color",
-      "$value": "#28247c"
+      "$value": "#660a14"
     },
     "sequential-3": {
       "$type": "color",
-      "$value": "#3f37bd"
+      "$value": "#9c091f"
     },
     "sequential-4": {
       "$type": "color",
-      "$value": "#727aff"
+      "$value": "#e25858"
     },
     "sequential-5": {
       "$type": "color",
-      "$value": "#a9b4ff"
+      "$value": "#ff9a96"
     }
   }
 }

@@ -17,8 +17,8 @@ export interface StudioState {
 }
 
 export const initialState: StudioState = {
-  neutral: '#71717a',
-  accent: '#4f46e5',
+  neutral: '#6f6764',
+  accent: '#cc2936',
   danger: '#e03131',
   success: '#2f9e44',
   warning: '#f08c00',

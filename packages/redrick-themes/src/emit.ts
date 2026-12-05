@@ -1,6 +1,6 @@
 import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 import { auditTheme, type AuditResult } from './audit.ts';
-import { ensureContrast, synthesizeCategorical, synthesizeScale, type Scheme } from './palette.ts';
+import { ensureContrast, hueOf, synthesizeCategorical, synthesizeScale, type Scheme } from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
 
 const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
@@ -35,8 +35,14 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const facets = facetsSchema.parse(input);
   const scheme: Scheme = facets.scheme;
 
+  /*
+   * Surfaces lean toward the accent instead of sitting on a grey: a card in a red theme is a bed of
+   * pale red. Borders and text keep the neutral hue, so the tint reads as paper, not as a status.
+   */
+  const surfaceTint = { hue: hueOf(facets.palette.accent) };
+
   const ramps: Record<Tone, string[]> = {
-    neutral: synthesizeScale(facets.palette.neutral, scheme),
+    neutral: synthesizeScale(facets.palette.neutral, scheme, surfaceTint),
     accent: synthesizeScale(facets.palette.accent, scheme),
     danger: synthesizeScale(facets.palette.danger ?? DEFAULT_SEEDS.danger, scheme),
     success: synthesizeScale(facets.palette.success ?? DEFAULT_SEEDS.success, scheme),

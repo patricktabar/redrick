@@ -40,6 +40,13 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
   chart, form, table, dialog, toast), a viewport switch that reflows it at 820px and 400px, the contrast
   audit always on screen with each pair's swatch and threshold, resolved values under every scale
   slider, and the gallery demoted to its own tab.
+- The default family is red: `redrick-light`/`redrick-dark` are generated from `#6f6764` (warm grey) and
+  `#cc2936` (vermilion) instead of violet-grey and indigo, so the name stops being the only red thing
+  in the system. Both schemes pass the audit, including 5.1:1 ink on the accent.
+- Surfaces are tinted by the accent, in every family: `synthesizeScale` takes an optional `SurfaceTint`,
+  leans the whole ramp toward the accent hue (35%) and adds chroma to the first steps, so a card in a red
+  theme is a bed of pale red and kanagawa's are cool blue. Borders follow, or the page splits into two
+  greys.
 - Charts follow the theme: the eight categorical series rotate off the family's accent hue (chroma has a
   floor so a grey accent does not draw grey lines), the grid/axis/label chrome is restated from the
   neutral ramp, and every series is checked at 3:1 against the canvas it sits on. Previously every

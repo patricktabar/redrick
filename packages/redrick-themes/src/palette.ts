@@ -6,21 +6,49 @@ export type Scheme = 'light' | 'dark';
 const LIGHT = [0.991, 0.972, 0.935, 0.9, 0.862, 0.812, 0.718, 0.618, 0.552, 0.498, 0.452, 0.176];
 const DARK = [0.17, 0.21, 0.25, 0.29, 0.33, 0.38, 0.44, 0.52, 0.64, 0.7, 0.79, 0.93];
 
+/** Hue of a colour in OKLCH degrees, so a ramp can lean toward another. */
+export function hueOf(colour: string): number {
+  const parsed = oklch(colour);
+  if (!parsed) throw new Error(`invalid colour: ${colour}`);
+  return parsed.h ?? 0;
+}
+
+export interface SurfaceTint {
+  /** Hue the surfaces lean toward — normally the family's accent. */
+  hue: number;
+  /** How far the whole ramp leans toward that hue, 0…1. Borders and text lean too, or the page splits. */
+  weight?: number;
+  /** Extra chroma on the surface steps: the tint has to be visible as paper, not as candy. */
+  chroma?: number;
+}
+
 /**
  * Synthesises a 12-step scale from one seed colour in OKLCH.
  * Chroma peaks around the solid steps and collapses at the extremes so text stays legible.
+ *
+ * With a `tint`, the surface steps lean toward the accent: a card in a red theme is a bed of pale
+ * red, not a grey plate, while borders and text keep the neutral hue. The first five steps carry the
+ * tint (step 1 fully, step 5 not at all), because by the hover step the surface must already read as
+ * the same neutral as the rest of the page.
  */
-export function synthesizeScale(seed: string, scheme: Scheme): string[] {
+export function synthesizeScale(seed: string, scheme: Scheme, tint?: SurfaceTint): string[] {
   const base = oklch(seed);
   if (!base) throw new Error(`invalid colour seed: ${seed}`);
   const lightness = scheme === 'light' ? LIGHT : DARK;
-  const hue = base.h ?? 0;
+  const baseHue = base.h ?? 0;
   const peak = base.c ?? 0.12;
+  const tilt = tint ? (tint.weight ?? 0.35) : 0;
+  const tintChroma = tint?.chroma ?? 0.012;
+  // Shortest arc between the two hues, so a red accent does not travel through cyan to reach a warm grey.
+  const arc = tint ? ((tint.hue - baseHue + 540) % 360) - 180 : 0;
+  // The whole ramp leans: a pink surface next to a violet border reads as two different greys.
+  const hue = baseHue + arc * tilt;
 
   return lightness.map((l, index) => {
     const step = index + 1;
     const weight = Math.max(0.1, 1 - Math.abs(step - 8) / 8);
-    const chroma = Math.min(peak * weight, peak);
+    const surface = tint ? Math.max(0, 1 - (step - 1) / 4) : 0;
+    const chroma = Math.min(peak * weight, peak) + surface * tintChroma;
     const hex = formatHex(clampChroma({ mode: 'oklch', l, c: Math.max(0, chroma), h: hue }, 'oklch'));
     if (!hex) throw new Error(`out of gamut at step ${step}`);
     return hex;

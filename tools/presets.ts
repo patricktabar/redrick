@@ -15,7 +15,7 @@ interface Family {
 }
 
 const FAMILIES: Family[] = [
-  { id: 'redrick', name: 'Redrick', palette: { neutral: '#71717a', accent: '#4f46e5' } },
+  { id: 'redrick', name: 'Redrick', palette: { neutral: '#6f6764', accent: '#cc2936' } },
   // Warm paper and terracotta: the atelier brief (Autumn / clay direction).
   {
     id: 'atelier',
