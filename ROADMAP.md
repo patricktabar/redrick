@@ -13,9 +13,9 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 | `@patricktabar/redrick-tokens`       | 12-step OKLCH ramps, semantic + tone layers, 24 preset variants (12 families × light/dark), `themes/index.css`, `presets.json` |
 | `@patricktabar/redrick-themes`       | palette synthesis, contrast audit with 3:1 boundary checks, theme emitter                                                      |
 | `@patricktabar/redrick-fonts`        | self-hosted variable Inter (UI), Source Serif 4 (display/headline roles), JetBrains Mono (code), OFL licences                  |
-| `@patricktabar/redrick-react`        | 50 families as subpaths, compound parts, `data-*` states, documented component variables                                       |
+| `@patricktabar/redrick-react`        | 94 families as subpaths, compound parts, `data-*` states, documented component variables                                       |
 | `@patricktabar/redrick-react-charts` | Recharts wrappers with token palettes and a mandatory table fallback                                                           |
-| `@patricktabar/redrick-mcp`          | 10 tools, 4 resource kinds, 2 prompts; reads built artifacts only                                                              |
+| `@patricktabar/redrick-mcp`          | 14 tools, 4 resource kinds, 2 prompts; reads built artifacts only                                                              |
 | `apps/docs`                          | Storybook 10 on Rsbuild; one MDX page per family plus guides                                                                   |
 | `apps/theme-studio`                  | theme authoring, contrast audit, CSS + DTCG export, presets from the manifest, "Open in console" handoff                       |
 | `apps/example`                       | five-page console + component gallery; the visual canvas, preset switcher, imported-theme preview, RTL-checked                 |
@@ -192,7 +192,7 @@ family.
 
 ## Next
 
-1. **Publish 0.2.0.** Six packages in one lockstep release; needs an npm token and `pnpm version-packages && pnpm release`.
+1. **Publish 0.2.0.** Nine packages in one lockstep release, from 33 pending changesets; needs an npm token and `pnpm version-packages && pnpm release`.
 2. **Nothing queued** beyond the release itself: the two jsdom-hostile families, density and the
    chart depth items were closed in the same pass.
 
@@ -234,8 +234,8 @@ Three side requests, independent of the waves:
 | D1 | CodeMirror directly, or `@uiw/react-codemirror` | **decided 2026-12-03** — directly |
 | D2 | `Persona` family, or text slots on `Avatar` | **decided 2026-12-03** — `Persona` composes `Avatar`; `xs` and `presence` go on `Avatar` |
 | D3 | Ship the two agent documents | **decided 2026-12-03** — generated, three channels (npm `init`, MCP resource, repo root) |
-| D4 | Canvas: own board, or `CanvasNode` + React Flow | open |
-| D5 | `trace` as one family, or four | open |
+| D4 | Canvas: own board, or `CanvasNode` + React Flow | **decided 2026-12-03** — `CanvasNode`, React Flow documented as the engine |
+| D5 | `trace` as one family, or four | **decided 2026-12-03** — one family, parts steps / plan / reasoning |
 
 **Gap found while building `Persona`:** there is no `badge` family. `Status` is a dot and a word, `Tag` is
 removable — neither is the small non-interactive pill that every AI surface uses for a model name, a tool
@@ -260,3 +260,8 @@ count or a file status. It joins wave H.
     `{colors.x}` references); `AGENTS.md` is generated from `registry.ts` plus a hand-written prose
     template. Both ship through npm (`@patricktabar/redrick-agents` with a `redrick-agents init` bin), as
     MCP resources, and committed at the repository root.
+13. **The board is not ours: `CanvasNode` plus React Flow.** Redrick ships the node (tone, handles,
+    header, selected state) and documents React Flow as the engine for the board. Building pan, zoom, edge
+    routing and connection semantics would be a second product, not a family.
+14. **`trace` is one family.** `Trace` and `TraceItem` carry steps, plan and reasoning through tone and a
+    status, rather than four families that differ only in which slot is filled.
