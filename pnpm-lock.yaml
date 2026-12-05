@@ -364,6 +364,9 @@ importers:
       '@patricktabar/redrick-react':
         specifier: workspace:^
         version: link:../../packages/redrick-react
+      '@patricktabar/redrick-react-charts':
+        specifier: workspace:^
+        version: link:../../packages/redrick-react-charts
       '@patricktabar/redrick-themes':
         specifier: workspace:^
         version: link:../../packages/redrick-themes
