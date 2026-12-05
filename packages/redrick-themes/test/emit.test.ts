@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateTheme, validateTheme } from '../src/emit.ts';
-import { contrastRatio, hueOf } from '../src/palette.ts';
-import { oklch } from 'culori';
+import { contrastRatio, hueOf, SURFACE_LADDER } from '../src/palette.ts';
+import { oklch, wcagLuminance } from 'culori';
 
 const light = {
   id: 'acme-light',
@@ -15,9 +15,9 @@ describe('generateTheme', () => {
     const theme = generateTheme(light);
     expect(theme.audit.failures).toEqual([]);
     expect(theme.tokens['tone.accent.on-solid']).toMatch(/^#[0-9a-f]{6}$/);
-    // Light puts the page on step 2 and cards on step 1, the same ladder the presets ship.
-    expect(theme.tokens['color.bg.canvas']).toBe(theme.tokens['color.neutral.2']);
-    expect(theme.tokens['color.bg.surface']).toBe(theme.tokens['color.neutral.1']);
+    // The ladder decides the steps; light puts the page on step 3 and cards on step 2.
+    expect(theme.tokens['color.bg.canvas']).toBe(theme.tokens[`color.neutral.${SURFACE_LADDER.light.canvas}`]);
+    expect(theme.tokens['color.bg.surface']).toBe(theme.tokens[`color.neutral.${SURFACE_LADDER.light.surface}`]);
   });
 
   it('emits a scoped css block with scale and scheme', () => {
@@ -49,15 +49,14 @@ describe('surface roles inside the theme block', () => {
    * a theme scoped to a subtree inherits the light step unless it restates the ladder itself. Every
    * table header in a dark theme was #e9e9eb until this held.
    */
-  it('restates the sunken, raised and field steps from the theme ramp', () => {
-    const lightTheme = generateTheme(light);
-    const darkTheme = generateTheme(dark);
-
-    expect(lightTheme.tokens['color.bg.sunken']).toBe(lightTheme.tokens['color.neutral.3']);
-    expect(darkTheme.tokens['color.bg.sunken']).toBe(darkTheme.tokens['color.neutral.1']);
-    expect(darkTheme.tokens['color.bg.sunken']).not.toBe(lightTheme.tokens['color.bg.sunken']);
-    expect(darkTheme.tokens['color.bg.raised']).toBe(darkTheme.tokens['color.neutral.3']);
-    expect(darkTheme.css).toContain('--rdk-color-bg-sunken:');
+  it('restates every ladder role from the theme ramp', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const theme = generateTheme({ ...light, id: `ladder-${scheme}`, scheme });
+      for (const [role, step] of Object.entries(SURFACE_LADDER[scheme])) {
+        expect(theme.tokens[`color.bg.${role}`]).toBe(theme.tokens[`color.neutral.${step}`]);
+      }
+    }
+    expect(generateTheme(dark).css).toContain('--rdk-color-bg-sunken:');
   });
 
   it('restates the tooltip pair per scheme', () => {
@@ -91,6 +90,25 @@ describe('surface tint', () => {
 
     expect(chroma(surface)).toBeGreaterThan(chroma(plain));
     expect(angle(hueOf(surface), hueOf('#cc2936'))).toBeLessThan(30);
+  });
+});
+
+describe('surface levels', () => {
+  /**
+   * Four levels per scheme — page, card, card-in-card, well — because a UI that needs a third level
+   * must not reach for a border to fake it. Light spends them above the page, dark above a floor.
+   */
+  it('maps four distinct, ordered surface steps in both schemes', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const theme = generateTheme({ ...light, id: `levels-${scheme}`, scheme });
+      const value = (role: string) => theme.tokens[`color.bg.${role}`]!;
+      const levels = ['raised', 'surface', 'canvas', 'sunken'].map(value);
+      const luma = levels.map((hex) => wcagLuminance(hex) ?? 0);
+
+      expect(new Set(levels).size).toBe(4);
+      // Raised is the brightest, sunken the darkest, in both schemes.
+      expect(luma).toEqual([...luma].sort((a, b) => b - a));
+    }
   });
 });
 

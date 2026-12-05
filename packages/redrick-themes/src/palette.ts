@@ -2,9 +2,25 @@ import { clampChroma, formatHex, oklch, wcagContrast } from 'culori';
 
 export type Scheme = 'light' | 'dark';
 
-/** Lightness profile for the 12-step scale: 1 = app bg … 12 = high-contrast text. */
-const LIGHT = [0.991, 0.972, 0.935, 0.9, 0.862, 0.812, 0.718, 0.618, 0.552, 0.498, 0.452, 0.176];
-const DARK = [0.17, 0.21, 0.25, 0.29, 0.33, 0.38, 0.44, 0.52, 0.64, 0.7, 0.79, 0.93];
+/**
+ * Lightness profile for the 12-step scale: 1 = the lightest surface … 12 = high-contrast text.
+ * The first four steps are spaced evenly (0.023–0.027 apart) on purpose: they are the surface ladder, and a
+ * UI needs at least three levels of it — page, card, card-in-card or well — before it reaches for a
+ * border. Spacing them loosely was why light had one surface level and dark had two.
+ */
+const LIGHT = [0.999, 0.975, 0.951, 0.928, 0.895, 0.862, 0.812, 0.718, 0.618, 0.552, 0.498, 0.176];
+const DARK = [0.128, 0.168, 0.212, 0.26, 0.31, 0.36, 0.41, 0.47, 0.55, 0.65, 0.79, 0.93];
+
+/**
+ * Which step backs each surface role, per scheme. Both stacks carry four distinct levels — a page, a
+ * card, a card inside that card, and a well — because a UI that needs a third level should not have to
+ * reach for a border to fake it. Dark spends its four steps above a sunken floor; light spends them
+ * below the raised top.
+ */
+export const SURFACE_LADDER = {
+  light: { raised: 1, surface: 2, canvas: 3, field: 3, sunken: 4 },
+  dark: { sunken: 1, canvas: 2, surface: 3, raised: 4, field: 4 },
+} as const;
 
 /** Hue of a colour in OKLCH degrees, so a ramp can lean toward another. */
 export function hueOf(colour: string): number {

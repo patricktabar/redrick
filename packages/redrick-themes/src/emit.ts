@@ -1,6 +1,13 @@
 import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 import { auditTheme, type AuditResult } from './audit.ts';
-import { ensureContrast, hueOf, synthesizeCategorical, synthesizeScale, type Scheme } from './palette.ts';
+import {
+  ensureContrast,
+  hueOf,
+  SURFACE_LADDER,
+  synthesizeCategorical,
+  synthesizeScale,
+  type Scheme,
+} from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
 
 const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
@@ -57,17 +64,18 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   }
 
   const at = (tone: Tone, step: number): string => ramps[tone][step - 1] ?? ramps[tone][0]!;
-  const canvas = at('neutral', scheme === 'dark' ? 1 : 2);
+  const canvas = at('neutral', SURFACE_LADDER[scheme].canvas);
 
   /*
    * The surface ladder is the one the token build ships: light puts the page at step 2 and cards at 1,
    * dark puts the page at 1 and lifts cards to 2. A generated theme that put both on step 1 looked
    * flat next to the presets it is supposed to match.
    */
+  const ladder = SURFACE_LADDER[scheme];
   const semantics: Record<string, string> = {
     'color.bg.canvas': canvas,
-    'color.bg.surface': at('neutral', scheme === 'dark' ? 2 : 1),
-    'color.bg.subtle': at('neutral', 2),
+    'color.bg.surface': at('neutral', ladder.surface),
+    'color.bg.subtle': at('neutral', ladder.surface),
     'color.bg.inset': at('neutral', 3),
     'color.bg.hover': at('neutral', 4),
     'color.bg.active': at('neutral', 5),
@@ -99,11 +107,9 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
    * of them has to be restated with the theme's own ramp, or a table header stays #e9e9eb in dark.
    * Same reasoning as the scale tokens below; the ladder matches the one the token build ships.
    */
-  const ladder =
-    scheme === 'dark'
-      ? { raised: 3, sunken: 1, field: 3 }
-      : { raised: 1, sunken: 3, field: 2 };
-  for (const [role, step] of Object.entries(ladder)) semantics[`color.bg.${role}`] = at('neutral', step);
+  for (const [role, step] of Object.entries(SURFACE_LADDER[scheme])) {
+    semantics[`color.bg.${role}`] = at('neutral', step);
+  }
   semantics['color.tooltip.bg'] = scheme === 'dark' ? at('neutral', 6) : at('neutral', 12);
   semantics['color.tooltip.fg'] = scheme === 'dark' ? at('neutral', 12) : at('neutral', 1);
   semantics['color.overlay'] = `color-mix(in oklab, ${at('neutral', 12)} 40%, transparent)`;

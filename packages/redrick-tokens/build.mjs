@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { SURFACE_LADDER } from '../redrick-themes/src/palette.ts';
 import { StyleDictionary } from './formats.mjs';
 import { config, jsonConfig, mergeTokens } from './formats.mjs';
 
@@ -55,21 +56,9 @@ for (const family of manifest.families) {
  * Dark has no step below the canvas, so a sunken area there is the canvas plus a border.
  */
 const surfaceLadder = (scheme) =>
-  scheme === 'dark'
-    ? {
-        canvas: '{color.neutral.1}',
-        surface: '{color.neutral.2}',
-        raised: '{color.neutral.3}',
-        sunken: '{color.neutral.1}',
-        field: '{color.neutral.3}',
-      }
-    : {
-        canvas: '{color.neutral.2}',
-        surface: '{color.neutral.1}',
-        raised: '{color.neutral.1}',
-        sunken: '{color.neutral.3}',
-        field: '{color.neutral.2}',
-      };
+  Object.fromEntries(
+    Object.entries(SURFACE_LADDER[scheme]).map(([role, step]) => [role, `{color.neutral.${step}}`]),
+  );
 
 /**
  * A tooltip stays dark in both schemes — it annotates the UI instead of belonging to it — but the tone moves:

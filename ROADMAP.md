@@ -43,6 +43,10 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 - The default family is red: `redrick-light`/`redrick-dark` are generated from `#6f6764` (warm grey) and
   `#cc2936` (vermilion) instead of violet-grey and indigo, so the name stops being the only red thing
   in the system. Both schemes pass the audit, including 5.1:1 ink on the accent.
+- Four surface levels, both schemes: the first four ramp steps are spaced 0.023–0.027 apart, and
+  `SURFACE_LADDER` maps raised / surface / canvas / sunken onto them (light above the page, dark above a
+  floor). A card inside a card now needs no border or shadow to read as a third level — the old ladder
+  reused one step at each end and faked it.
 - Surfaces are tinted by the accent, in every family: `synthesizeScale` takes an optional `SurfaceTint`,
   leans the whole ramp toward the accent hue (35%) and adds chroma to the first steps, so a card in a red
   theme is a bed of pale red and kanagawa's are cool blue. Borders follow, or the page splits into two
@@ -212,8 +216,6 @@ family.
   password reveal, tag avatar and overflow, skeleton circle, dialog sizes, accordion group, and the
   data-table phases 2–3.
 
-- Light `raised` and dark `sunken` reuse neighbouring steps (shadow and border carry the distinction);
-  closing that needs one extra step at each end of the ramp.
 
 ## Next
 
