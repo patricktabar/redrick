@@ -1,6 +1,7 @@
 # 0009 — Four background roles, resolved per scheme
 
-- **Status:** accepted
+- **Status:** refined by [0011](0011-five-surface-roles.md) — the roles stand, the step mapping and the tint are
+  recorded there
 - **Date:** 2026-11-29
 
 ## Context

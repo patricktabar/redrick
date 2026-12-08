@@ -8,8 +8,8 @@ export type Scheme = 'light' | 'dark';
  * UI needs at least three levels of it — page, card, card-in-card or well — before it reaches for a
  * border. Spacing them loosely was why light had one surface level and dark had two.
  */
-const LIGHT = [0.999, 0.975, 0.951, 0.928, 0.895, 0.862, 0.812, 0.718, 0.618, 0.552, 0.498, 0.176];
-const DARK = [0.128, 0.168, 0.212, 0.26, 0.31, 0.36, 0.41, 0.47, 0.55, 0.65, 0.79, 0.93];
+const LIGHT = [0.999, 0.975, 0.951, 0.928, 0.862, 0.812, 0.718, 0.618, 0.552, 0.498, 0.452, 0.176];
+const DARK = [0.128, 0.168, 0.212, 0.26, 0.33, 0.38, 0.44, 0.52, 0.64, 0.7, 0.79, 0.93];
 
 /**
  * Which step backs each surface role, per scheme. Both stacks carry four distinct levels — a page, a

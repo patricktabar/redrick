@@ -30,7 +30,7 @@ const MARKER = '<!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/r
 const document = `${MARKER}
 # AGENTS.md
 
-Redrick is a React component library: 19 packages, ${families.length} component families, one token source.
+Redrick is a React component library: nine packages, ${families.length} component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
 the table at the bottom is the inventory, never a hand-kept list.
 
@@ -77,6 +77,12 @@ and it is the slow path.
 - **Controls are rectangular.** \`rounded\` is the ladder; \`pill\` is a mode the component opts into
   (\`shape="pill"\`), never the default.
 - **Density multiplies space**, not type: \`[data-rdk-density]\` on a container changes heights and gaps.
+- **Surfaces are a ladder, not a colour.** Five roles on four steps of the family's ramp:
+  \`bg-raised\` (overlays, a card inside a card), \`bg-surface\` (cards, tables, toolbars), \`bg-canvas\`
+  (the page), \`bg-sunken\` (wells, table headers, code blocks), \`bg-field\` (the fill of a control).
+  Choose by what the container is, not by how far it should look from the page; three nested levels is
+  the ceiling, and a shadow never substitutes for a level. Hover and active step to \`bg-hover\` /
+  \`bg-active\` without changing role.
 
 ## Sizes
 

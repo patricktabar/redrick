@@ -1,4 +1,5 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as SurfaceStories from '../surfaces.stories';
 
 <Meta title="Foundations/Elevation & Motion" />
 
@@ -13,6 +14,28 @@ Three elevation levels, five durations and three easings. Motion is a state chan
 | `--rdk-elevation-surface` | `var(--rdk-shadow-surface)` | raised cards |
 | `--rdk-elevation-overlay` | `var(--rdk-shadow-overlay)` | popovers, dialogs, toasts |
 | `--rdk-elevation-inset-ring` | `var(--rdk-shadow-inset-ring)` | inner ring on inputs |
+
+## Background levels
+
+A level is carried by a background role, not by a shadow — shadows read as nothing on a dark scheme and
+as nothing at 200% zoom. Five roles, on four finely spaced steps of the family's ramp (ADR
+`docs/decisions/0011-five-surface-roles.md`):
+
+| Role | Light | Dark | What it is | Who uses it |
+| --- | --- | --- | --- | --- |
+| `bg-raised` | step 1 | step 4 | overlays, and a card inside a card | dialog, sheet, popover, menu, toast |
+| `bg-surface` | step 2 | step 3 | cards, tables, toolbars | most families |
+| `bg-canvas` | step 3 | step 2 | the page | the page |
+| `bg-sunken` | step 4 | step 1 | wells: table headers, code blocks | table, code-block |
+| `bg-field` | step 3 | step 4 | the fill of a single-line control | the field families |
+
+<Canvas of={SurfaceStories.Ladder} />
+
+**Rules.** Pick the role by what the container *is*, never by how far it should look from the page. Three
+nested levels is the ceiling — page → card → raised; a fourth is a layout problem. Never compensate with a
+shadow. Hover and active step one further (`bg-hover`, `bg-active`) without changing role.
+
+<Canvas of={SurfaceStories.Nested} />
 
 ## Duration
 

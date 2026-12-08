@@ -1,7 +1,7 @@
 <!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->
 # AGENTS.md
 
-Redrick is a React component library: 19 packages, 89 component families, one token source.
+Redrick is a React component library: nine packages, 94 component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
 the table at the bottom is the inventory, never a hand-kept list.
 
@@ -48,6 +48,12 @@ and it is the slow path.
 - **Controls are rectangular.** `rounded` is the ladder; `pill` is a mode the component opts into
   (`shape="pill"`), never the default.
 - **Density multiplies space**, not type: `[data-rdk-density]` on a container changes heights and gaps.
+- **Surfaces are a ladder, not a colour.** Five roles on four steps of the family's ramp:
+  `bg-raised` (overlays, a card inside a card), `bg-surface` (cards, tables, toolbars), `bg-canvas`
+  (the page), `bg-sunken` (wells, table headers, code blocks), `bg-field` (the fill of a control).
+  Choose by what the container is, not by how far it should look from the page; three nested levels is
+  the ceiling, and a shadow never substitutes for a level. Hover and active step to `bg-hover` /
+  `bg-active` without changing role.
 
 ## Sizes
 
@@ -72,8 +78,10 @@ more often than the coordinates are.
 | Family | Import | Parts | Tier |
 | --- | --- | --- | --- |
 | `ActionButton` | `@patricktabar/redrick-react/action-button` | `Root` `Group` | D |
+| `Agent` | `@patricktabar/redrick-react/agent` | `Root` | D |
 | `Artifact` | `@patricktabar/redrick-react/artifact` | `Root` | D |
 | `Attachment` | `@patricktabar/redrick-react/attachment` | `Root` | D |
+| `AudioPlayer` | `@patricktabar/redrick-react/audio-player` | `Root` | D |
 | `Avatar` | `@patricktabar/redrick-react/avatar` | `Root` `Image` `Fallback` `Group` | A |
 | `Badge` | `@patricktabar/redrick-react/badge` | `Root` | C |
 | `Banner` | `@patricktabar/redrick-react/banner` | `Root` `Title` `Action` `Dismiss` | A |
@@ -81,11 +89,13 @@ more often than the coordinates are.
 | `Bubble` | `@patricktabar/redrick-react/bubble` | `Root` | C |
 | `Button` | `@patricktabar/redrick-react/button` | `Root` | A |
 | `Calendar` | `@patricktabar/redrick-react/calendar` | `Root` `Heading` `Grid` `Cell` | D |
+| `CanvasNode` | `@patricktabar/redrick-react/canvas-node` | `Root` | D |
 | `Carousel` | `@patricktabar/redrick-react/carousel` | `Root` | D |
 | `Checkbox` | `@patricktabar/redrick-react/checkbox` | `Root` `Box` `Label` `Group` | A |
 | `ClipboardButton` | `@patricktabar/redrick-react/clipboard` | `Root` | C |
 | `CloseButton` | `@patricktabar/redrick-react/close-button` | `Root` | A |
 | `CodeBlock` | `@patricktabar/redrick-react/code-block` | `Root` | B |
+| `CodeEditor` | `@patricktabar/redrick-react/code-editor` | `Root` | D |
 | `ColorPicker` | `@patricktabar/redrick-react/color-picker` | `Root` `Trigger` `Popover` `Area` `Slider` `Field` `Swatch` `Wheel` | B |
 | `ComboBox` | `@patricktabar/redrick-react/combo-box` | `Root` `Input` `Toggle` `Popover` `Item` | B |
 | `Comment` | `@patricktabar/redrick-react/comment` | `Root` | C |
@@ -136,6 +146,7 @@ more often than the coordinates are.
 | `Sheet` | `@patricktabar/redrick-react/sheet` | `Root` `Trigger` `Overlay` `Content` | B |
 | `Skeleton` | `@patricktabar/redrick-react/skeleton` | `Root` | C |
 | `Slider` | `@patricktabar/redrick-react/slider` | `Root` `Track` `Fill` `Thumb` `Output` | A |
+| `SpeechInput` | `@patricktabar/redrick-react/speech-input` | `Root` | D |
 | `Spinner` | `@patricktabar/redrick-react/spinner` | `Root` | A |
 | `SplitButton` | `@patricktabar/redrick-react/split-button` | `Root` | D |
 | `SplitView` | `@patricktabar/redrick-react/split-view` | `Root` | D |
@@ -161,8 +172,8 @@ more often than the coordinates are.
 | `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` `Label` `Blockquote` `Mark` `Highlight` | A |
 | `VideoPlayer` | `@patricktabar/redrick-react/video-player` | `Root` | D |
 
-Tier A–D is the audit depth, not a quality ranking. **89** families across the tiers
-(A: 18, B: 19, C: 27, D: 25); 46 of them carry unit tests, the rest are verified through Storybook.
+Tier A–D is the audit depth, not a quality ranking. **94** families across the tiers
+(A: 18, B: 19, C: 27, D: 30); 46 of them carry unit tests, the rest are verified through Storybook.
 
 ## Where the rest is written down
 

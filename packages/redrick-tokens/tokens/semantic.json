@@ -3,26 +3,28 @@
     "bg": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.neutral.1}"
+        "$value": "{color.neutral.3}",
+        "$description": "The page itself. Step 3 in light, step 2 in dark \u2014 the ladder is resolved per scheme by the theme."
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.neutral.1}"
+        "$value": "{color.neutral.2}",
+        "$description": "Cards, tables, toolbars. Step 2: one above the page in light, one below the overlay in dark."
       },
       "raised": {
         "$type": "color",
         "$value": "{color.neutral.1}",
-        "$description": "Overlay surfaces: dialogs, sheets, popovers, menus. Lighter than surface in dark, same step in light where the shadow carries the distinction."
+        "$description": "Top surface: dialogs, sheets, popovers, menus, and a card inside a card. Step 1 of the ramp."
       },
       "field": {
         "$type": "color",
-        "$value": "{color.neutral.2}",
-        "$description": "Fill for single-line controls: one step off the surface they sit on, so an input is visible before it is focused."
+        "$value": "{color.neutral.3}",
+        "$description": "Fill for single-line controls. Same step as the canvas, so an input reads as a hole in the card it sits on."
       },
       "sunken": {
         "$type": "color",
-        "$value": "{color.neutral.3}",
-        "$description": "Recessed areas: table headers, wells, code blocks, inset panels."
+        "$value": "{color.neutral.4}",
+        "$description": "Recessed content: table headers, wells, code blocks. Step 4 in light, step 1 in dark."
       },
       "subtle": {
         "$type": "color",

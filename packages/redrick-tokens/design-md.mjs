@@ -43,6 +43,30 @@ const lineHeightPx = (role) => {
 
 const weight = (role) => Number(get(`fontWeight.${role}`, get('fontWeight.regular', 400)));
 
+// ── both schemes, read from the emitted default variant so the document describes the theme a consumer
+// actually applies rather than the bare :root fallback (which is the primitive grey ramp) ───────────
+const lightCss = readFileSync(new URL('./dist/themes/redrick-light.css', import.meta.url), 'utf8');
+const darkCss = readFileSync(new URL('./dist/themes/redrick-dark.css', import.meta.url), 'utf8');
+const readCssVar = (css, name) => {
+  const match = css.match(new RegExp(`--rdk-${name}\\s*:\\s*([^;]+);`));
+  return match ? match[1].trim() : '';
+};
+
+/** A themed token is usually an alias of a ramp step; follow it so the document holds a value. */
+const themedValue = (css, name) => {
+  let value = readCssVar(css, name);
+  for (let hop = 0; hop < 3 && value.startsWith('var('); hop += 1) {
+    const inner = value.match(/^var\(--rdk-([a-z0-9-]+)\)$/);
+    if (!inner) break;
+    const next = readCssVar(css, inner[1]);
+    if (!next || next === value) break;
+    value = next;
+  }
+  return value;
+};
+
+const darkValue = (name) => themedValue(darkCss, name);
+
 // ── colours ────────────────────────────────────────────────────────────────────────────────────────────
 const COLORS = [
   ['canvas', 'color.bg.canvas'],
@@ -71,8 +95,11 @@ const COLORS = [
   ['card-ink', 'color.card.ink'],
 ];
 
-const colorLines = COLORS.filter(([, path]) => get(path)).map(
-  ([name, path]) => `  ${name}: "${get(path)}"`,
+/** The light value comes from the default variant, not from the grey `:root` fallback. */
+const lightValue = (path) => themedValue(lightCss, path.replace(/\./g, '-')) || get(path);
+
+const colorLines = COLORS.filter(([, path]) => lightValue(path)).map(
+  ([name, path]) => `  ${name}: "${lightValue(path)}"`,
 );
 
 // ── typography ─────────────────────────────────────────────────────────────────────────────────────────
@@ -206,26 +233,6 @@ const components = [
   ]),
 ];
 
-// ── the dark scheme, read from the emitted variant so the document can show both ─────────────────────
-const darkCss = readFileSync(new URL('./dist/themes/redrick-dark.css', import.meta.url), 'utf8');
-const readCssVar = (css, name) => {
-  const match = css.match(new RegExp(`--rdk-${name}\\s*:\\s*([^;]+);`));
-  return match ? match[1].trim() : '';
-};
-
-/** A dark token is usually an alias of a ramp step; follow it so the document holds a value. */
-const darkValue = (name) => {
-  let value = readCssVar(darkCss, name);
-  for (let hop = 0; hop < 3 && value.startsWith('var('); hop += 1) {
-    const inner = value.match(/^var\(--rdk-([a-z0-9-]+)\)$/);
-    if (!inner) break;
-    const next = readCssVar(darkCss, inner[1]);
-    if (!next || next === value) break;
-    value = next;
-  }
-  return value;
-};
-
 const darkRows = COLORS.map(([name, path]) => {
   const cssName = path.replace(/\./g, '-'); // `color.bg.canvas` → `color-bg-canvas`
   const value = darkValue(cssName);
@@ -296,7 +303,7 @@ radii do not scale, because shrinking text to fit more rows trades density for r
 
 Every colour exists in light and dark. The front matter holds the **light** values, because that is the schema
 getdesign reads; the dark scheme keeps the same names and changes the values, so a recipe written once works
-in both. The emitted variants are in \`dist/themes/\`: twelve families, two schemes, twenty-four files.
+in both. The emitted variants are in \`dist/themes/\`: thirteen families, two schemes, twenty-six files.
 
 ${darkTable}
 `;

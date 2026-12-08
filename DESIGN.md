@@ -9,28 +9,28 @@ description: >-
   multiplier over space, so the same component fits a table and a settings page.
 
 colors:
-  canvas: "#fcfcfc"
-  surface: "#fcfcfc"
-  surface-subtle: "#f6f6f7"
-  surface-sunken: "#e9e9eb"
-  surface-hover: "#dedee0"
-  ink: "#101112"
-  ink-muted: "#555558"
-  ink-subtle: "#626265"
-  hairline: "#d1d1d4"
-  hairline-strong: "#727275"
-  accent: "#5a5ce4"
-  accent-ink: "#4449a3"
-  on-accent: "#fcfcfc"
+  canvas: "#f5edea"
+  surface: "#fff4f1"
+  surface-subtle: "#fff4f1"
+  surface-sunken: "#ede5e3"
+  surface-hover: "#ede5e3"
+  ink: "#13100f"
+  ink-muted: "#5a5453"
+  ink-subtle: "#67615f"
+  hairline: "#d6d0ce"
+  hairline-strong: "#78706e"
+  accent: "#c33a3f"
+  accent-ink: "#8e3334"
+  on-accent: "#fffffe"
   danger: "#c13c40"
   danger-ink: "#8d3435"
   success: "#2a873b"
-  warning: "#c96800"
-  focus-ring: "#6a6bff"
-  tooltip-surface: "#555558"
-  tooltip-ink: "#fcfcfc"
-  glass: "color-mix(in oklab, #fcfcfc 46%, transparent)"
-  glass-border: "color-mix(in oklab, #a3a3a7 45%, transparent)"
+  warning: "#c06f00"
+  focus-ring: "#e44349"
+  tooltip-surface: "#13100f"
+  tooltip-ink: "#fffffe"
+  glass: "color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent)"
+  glass-border: "color-mix(in oklab, var(--rdk-color-neutral-7) 45%, transparent)"
   card-face: "#1b1b1f"
   card-ink: "#f7f7f8"
 
@@ -260,30 +260,30 @@ radii do not scale, because shrinking text to fit more rows trades density for r
 
 Every colour exists in light and dark. The front matter holds the **light** values, because that is the schema
 getdesign reads; the dark scheme keeps the same names and changes the values, so a recipe written once works
-in both. The emitted variants are in `dist/themes/`: twelve families, two schemes, twenty-four files.
+in both. The emitted variants are in `dist/themes/`: thirteen families, two schemes, twenty-six files.
 
 | Token | Dark value |
 | --- | --- |
-| `canvas` | #0f0f10 |
-| `surface` | #18181a |
-| `surface-subtle` | #18181a |
-| `surface-sunken` | #0f0f10 |
-| `surface-hover` | #2b2b2f |
-| `ink` | #e7e7ec |
-| `ink-muted` | #babac0 |
-| `ink-subtle` | #9e9ea5 |
-| `hairline` | #35353a |
-| `hairline-strong` | #8b8b93 |
-| `accent` | #727aff |
-| `accent-ink` | #a9b4ff |
-| `on-accent` | #0f0f10 |
+| `canvas` | #140d0b |
+| `surface` | #1d1716 |
+| `surface-subtle` | #140d0b |
+| `surface-sunken` | #0b0504 |
+| `surface-hover` | #282321 |
+| `ink` | #ebe7e5 |
+| `ink-muted` | #bfb9b7 |
+| `ink-subtle` | #a39d9b |
+| `hairline` | #393433 |
+| `hairline-strong` | #928a88 |
+| `accent` | #e25858 |
+| `accent-ink` | #ff9a96 |
+| `on-accent` | #0b0504 |
 | `danger` | #e0595a |
 | `danger-ink` | #ff9b96 |
 | `success` | #49a355 |
 | `warning` | #985700 |
-| `focus-ring` | #5149e8 |
-| `tooltip-surface` | #424248 |
-| `tooltip-ink` | #e7e7ec |
+| `focus-ring` | #c1192d |
+| `tooltip-surface` | #47413f |
+| `tooltip-ink` | #ebe7e5 |
 | `glass` | color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent) |
 | `glass-border` | color-mix(in oklab, var(--rdk-color-neutral-7) 45%, transparent) |
 | `card-face` | #1b1b1f |

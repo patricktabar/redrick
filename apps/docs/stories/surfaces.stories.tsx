@@ -89,3 +89,115 @@ export const Glass: Story = {
     </div>
   ),
 };
+
+/**
+ * The background ladder, rendered rather than described. Five roles on four finely spaced ramp steps;
+ * nothing here uses a shadow, because a level that needs one to be seen is a token that is wrong.
+ */
+const roles = [
+  { token: 'raised', note: 'overlays, and a card inside a card' },
+  { token: 'surface', note: 'cards, tables, toolbars' },
+  { token: 'canvas', note: 'the page' },
+  { token: 'sunken', note: 'table headers, wells, code blocks' },
+  { token: 'field', note: 'single-line controls' },
+] as const;
+
+const Tile = ({ token, note }: { token: string; note: string }) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 'var(--rdk-space-200)',
+      blockSize: '3.5rem',
+      paddingInline: 'var(--rdk-space-300)',
+      borderRadius: 'var(--rdk-radius-sm)',
+      border: '1px solid var(--rdk-color-border-subtle)',
+      background: `var(--rdk-color-bg-${token})`,
+      color: 'var(--rdk-color-fg-default)',
+      fontFamily: 'var(--rdk-font-family-mono)',
+      fontSize: 'var(--rdk-font-size-body-sm)',
+    }}
+  >
+    <span>bg.{token}</span>
+    <span style={{ color: 'var(--rdk-color-fg-subtle)', fontFamily: 'var(--rdk-font-family-label)' }}>{note}</span>
+  </div>
+);
+
+export const Ladder: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxInlineSize: '34rem' }}>
+      {roles.map((role) => (
+        <Tile
+          key={role.token}
+          token={role.token}
+          note={role.note}
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** The ceiling is three nested levels: page → card → card-in-card, with a well and a field inside. */
+export const Nested: Story = {
+  render: () => (
+    <div
+      style={{
+        maxInlineSize: '34rem',
+        padding: 'var(--rdk-space-400)',
+        borderRadius: 'var(--rdk-radius-surface)',
+        background: 'var(--rdk-color-bg-canvas)',
+        color: 'var(--rdk-color-fg-default)',
+      }}
+    >
+      <p style={{ margin: '0 0 var(--rdk-space-200)', color: 'var(--rdk-color-fg-subtle)' }}>
+        page — bg.canvas
+      </p>
+      <div
+        style={{
+          padding: 'var(--rdk-space-400)',
+          borderRadius: 'var(--rdk-radius-surface)',
+          background: 'var(--rdk-color-bg-surface)',
+          border: '1px solid var(--rdk-color-border-subtle)',
+        }}
+      >
+        <p style={{ margin: '0 0 var(--rdk-space-200)', color: 'var(--rdk-color-fg-subtle)' }}>card — bg.surface</p>
+        <div
+          style={{
+            padding: 'var(--rdk-space-300)',
+            borderRadius: 'var(--rdk-radius-md)',
+            background: 'var(--rdk-color-bg-raised)',
+            border: '1px solid var(--rdk-color-border-subtle)',
+          }}
+        >
+          <p style={{ margin: '0 0 var(--rdk-space-150)', color: 'var(--rdk-color-fg-subtle)' }}>
+            card in card — bg.raised
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'var(--rdk-space-200)',
+              padding: 'var(--rdk-space-150) var(--rdk-space-300)',
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: 'var(--rdk-color-bg-sunken)',
+            }}
+          >
+            <span style={{ fontFamily: 'var(--rdk-font-family-mono)' }}>well — bg.sunken</span>
+            <span
+              style={{
+                marginInlineStart: 'auto',
+                padding: 'var(--rdk-space-100) var(--rdk-space-200)',
+                borderRadius: 'var(--rdk-radius-sm)',
+                border: '1px solid var(--rdk-color-border-default)',
+                background: 'var(--rdk-color-bg-field)',
+              }}
+            >
+              input — bg.field
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+};
