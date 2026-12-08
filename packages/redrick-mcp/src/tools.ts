@@ -391,9 +391,12 @@ export const handlers = {
    * It cannot see the rendered page, so it will not tell you a layout looks wrong. It can tell you when
    * the page contradicts its own pattern.
    */
-  check_plan(args: { code?: string; pattern?: string } = {}) {
+  check_plan(args: { code?: string; pattern?: string; sections?: Array<{ family?: string; name?: string; spacingAbove?: number | string }> } = {}) {
     const code = args.code ?? '';
-    if (!code.trim()) return asText({ error: 'code is required — pass the page or component you want checked' });
+    const declared = args.sections ?? [];
+    if (!code.trim() && declared.length === 0) {
+      return asText({ error: 'pass either code (a snippet) or sections (the plan you intend to build)' });
+    }
 
     const errors: string[] = [];
     const warnings: string[] = [];
@@ -434,12 +437,59 @@ export const handlers = {
       warnings.push(`${charts} chart(s) and no ChartTable — the same data as a table is the text alternative`);
     }
 
+    /*
+     * The structural half: a declared plan, checked against the archetype it names. Order is the part a
+     * person gets wrong — a table above the metrics, history above the content — and it is the one thing
+     * a snippet cannot show, because the snippet is already written.
+     */
+    const patterns = loadPatterns();
+    const pattern = args.pattern ? patterns.find((entry) => entry.id === args.pattern) : undefined;
+    if (declared.length > 0) {
+      if (!pattern) errors.push(`unknown pattern "${args.pattern ?? ''}" — call list_patterns`);
+
+      if (declared.length > 8) warnings.push(`${declared.length} blocks — a page with more than eight is two pages`);
+
+      const first = declared[0]!;
+      if (!/header|title/i.test(`${first.family ?? ''} ${first.name ?? ''}`)) {
+        errors.push('the first block is not a page header — every archetype opens with identity and the primary action');
+      }
+
+      // Order: each declared block is scored against the archetype's own list, and a block that matches an
+      // earlier stage than the block before it is out of order.
+      let furthest = -1;
+      for (const [index, block] of declared.entries()) {
+        const label = `${block.family ?? ''} ${block.name ?? ''}`.toLowerCase();
+        if (!label.trim()) continue;
+        const stage = pattern
+          ? pattern.sections.findIndex((section) => section.toLowerCase().split(/[^a-z]+/).some((word) => word.length > 3 && label.includes(word)))
+          : -1;
+        if (pattern && stage === -1) {
+          warnings.push(`block ${index + 1} (${label.trim()}) is not one of the stages of "${pattern.name}" — it may belong to another archetype`);
+          continue;
+        }
+        if (stage !== -1 && stage < furthest) {
+          warnings.push(`block ${index + 1} (${label.trim()}) is out of order: ${pattern!.sections[stage]!.split('—')[0]!.trim()} comes before ${pattern!.sections[furthest]!.split('—')[0]!.trim()}`);
+        }
+        furthest = Math.max(furthest, stage);
+      }
+
+      for (const [index, block] of declared.entries()) {
+        if (block.spacingAbove === undefined) continue;
+        const px = typeof block.spacingAbove === 'string' ? parseInt(block.spacingAbove, 10) : block.spacingAbove;
+        if (Number.isNaN(px)) continue;
+        if (!LADDER.includes(px)) {
+          const nearest = [...LADDER].sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0]!;
+          warnings.push(`block ${index + 1} spacing ${px}px is off the ladder; nearest is ${TOKEN(nearest)} (${nearest}px)`);
+        }
+      }
+    }
+
     return asText({
       ok: errors.length === 0,
-      pattern: args.pattern ?? null,
+      pattern: pattern?.id ?? args.pattern ?? null,
       errors,
       warnings,
-      measured: { primaryActions: primaries.length, charts },
+      measured: { primaryActions: primaries.length, charts, blocks: declared.length },
     });
   },
 

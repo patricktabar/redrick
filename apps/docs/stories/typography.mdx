@@ -70,6 +70,37 @@ being words.
 
 <Canvas of={Stories.GradientHeading} />
 
+## Matching the role to the content
+
+The role is chosen by what the text *is*, not by how big you want it. Four questions decide it:
+
+1. **Is it a name or a sentence?** A name is a title role; a sentence is a body role. A title that runs
+   three lines is a body paragraph that has been given a bigger size.
+2. **Does the user read it once or scan it?** Scanned text (table cells, descriptions, metadata) takes
+   `body-sm`; read text takes `body`.
+3. **Is it an identifier or a figure?** Identifiers and code take `code`; figures take `metric` at the
+   headline and `tabular-nums` in columns. Prose never takes either.
+4. **Does it label something?** Then it is `label` (controls) or `label-sm` (table headers, captions), and
+   it is never the largest thing on the surface it labels.
+
+| Content | Role | Why |
+| --- | --- | --- |
+| Page name | `title-lg` | one per page, the thing the URL is about |
+| Section group | `title-sm` | a heading inside the page, not a second title |
+| Card or plan name | `title-md` | a title for a block, not for the page |
+| Headline figure | `metric` | one number per surface earns the size |
+| Column of figures | `body-sm` + `tabular-nums` | digits align, the row keeps its rhythm |
+| Control label | `label` | fixed size, never scales with the field |
+| Table header, caption | `label-sm` | scanned, not read |
+| Description, metadata | `body-sm` in `fg-muted` | present, never competing |
+| Prose, message body | `body` | the default that is allowed to be read |
+| Code, IDs, token names | `code` | distinguishable at a glance from prose |
+| Marketing headline | `display-md` or `display-lg` | serif, one per page, never over body copy |
+
+Two families are not interchangeable by size: the serif is for titles and display, the sans for anything a
+user types or reads in a flow, the mono for values a machine produced. Setting a paragraph in the serif
+because it looks editorial is the most common way a page stops being a product and starts being a brochure.
+
 ## Numbers
 
 `numeric` turns on `tabular-nums`, so columns of figures line up. Use it for metrics, amounts and table

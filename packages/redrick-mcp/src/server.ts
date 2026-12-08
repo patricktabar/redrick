@@ -239,7 +239,13 @@ export function createServer() {
       title: 'Check a page against its pattern',
       description:
         'The rules the archetypes state, reduced to what code shows: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative. It cannot see the rendered page.',
-      inputSchema: { code: z.string(), pattern: z.string().optional() },
+      inputSchema: {
+        code: z.string().optional(),
+        pattern: z.string().optional(),
+        sections: z
+          .array(z.object({ family: z.string().optional(), name: z.string().optional(), spacingAbove: z.union([z.number(), z.string()]).optional() }))
+          .optional(),
+      },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.check_plan(args)) }] }),
   );

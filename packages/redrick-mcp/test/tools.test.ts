@@ -154,6 +154,38 @@ describe('redrick-mcp tools', () => {
     expect(out.errors).toEqual([]);
   });
 
+  it('checks a declared plan against its archetype: order, stages and rhythm', () => {
+    const out = parse(
+      handlers.check_plan({
+        pattern: 'dashboard',
+        sections: [
+          { family: 'Page.Header' },
+          { family: 'MetricsCard', spacingAbove: 32 },
+          { family: 'Banner', spacingAbove: 24 },
+          { family: 'DataTable', spacingAbove: 30 },
+          { name: 'Marketing footer', spacingAbove: 24 },
+        ],
+      }),
+    );
+    expect(out.ok).toBe(true);
+    expect(out.warnings.join(' | ')).toContain('out of order');
+    expect(out.warnings.join(' | ')).toContain('30px is off the ladder');
+    expect(out.warnings.join(' | ')).toContain('is not one of the stages of');
+    expect(out.measured.blocks).toBe(5);
+  });
+
+  it('refuses a plan whose first block is not a header', () => {
+    const out = parse(handlers.check_plan({ pattern: 'auth', sections: [{ family: 'TextField' }, { family: 'Button' }] }));
+    expect(out.ok).toBe(false);
+    expect(out.errors.join(' ')).toContain('not a page header');
+  });
+
+  it('names an unknown pattern instead of pretending to check it', () => {
+    const out = parse(handlers.check_plan({ pattern: 'nope', sections: [{ family: 'Page.Header' }] }));
+    expect(out.ok).toBe(false);
+    expect(out.errors.join(' ')).toContain('unknown pattern');
+  });
+
   it('admits when no archetype fits instead of guessing', () => {
     const out = parse(handlers.plan_page({ intent: 'zebra' }));
     expect(out.matched).toBeNull();
