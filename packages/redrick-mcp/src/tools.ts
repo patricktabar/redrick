@@ -154,6 +154,35 @@ export const handlers = {
       warnings.push('imports react-aria-components directly; import the Redrick family instead');
     }
 
+    /*
+     * The most common failure this tool used to be silent about: an agent invents the package name —
+     * `@redrick/ui`, `@patricktabar/redrick` — and every check passes, because the import never matched
+     * the pattern for a real family. A specifier that calls itself redrick and is not one of ours is an
+     * error, not a warning.
+     */
+    {
+      const shipped = /^@patricktabar\/redrick-[a-z-]+(\/[^'"]*)?$/;
+      for (const match of code.matchAll(/from\s+'([^']+)'/g)) {
+        const specifier = match[1]!;
+        if (specifier.startsWith('.') || shipped.test(specifier)) continue;
+        if (/redrick|rdk/i.test(specifier)) {
+          errors.push(`"${specifier}" is not a package Redrick ships — components come from @patricktabar/redrick-react/<family>`);
+          continue;
+        }
+        // A component name that belongs to us, imported from somewhere else, is the same mistake wearing
+        // a plausible package name.
+        const importNames = /import\s*\{([^}]+)\}/.exec(code)?.[1] ?? '';
+        const borrowed = importNames
+          .split(',')
+          .map((name) => name.trim().split(/\s+as\s+/)[0]!.trim())
+          .find((name) => listFamilies().some((family) => family.name === name));
+        if (borrowed) {
+          const family = listFamilies().find((candidate) => candidate.name === borrowed)!;
+          warnings.push(`${borrowed} comes from "${specifier}"; Redrick exports it from @patricktabar/redrick-react/${family.id}`);
+        }
+      }
+    }
+
     for (const match of code.matchAll(/<([A-Z][A-Za-z0-9]*)(\.[A-Z][A-Za-z0-9]*)?/g)) {
       const name = match[1]!;
       const part = match[2]?.slice(1);

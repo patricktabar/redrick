@@ -98,6 +98,20 @@ describe('redrick-mcp tools', () => {
     expect(out.errors[0]).toContain('not exported by Button');
   });
 
+  it('rejects a package name Redrick does not ship', () => {
+    for (const specifier of ['@redrick/ui', '@patricktabar/redrick', 'redrick-ui']) {
+      const out = parse(handlers.check_snippet({ code: `import { Button } from '${specifier}';` }));
+      expect(out.ok).toBe(false);
+      expect(out.errors[0]).toContain('is not a package Redrick ships');
+    }
+  });
+
+  it('warns when a Redrick component is imported from a foreign package', () => {
+    const out = parse(handlers.check_snippet({ code: "import { Button } from 'my-ui-kit';" }));
+    expect(out.errors).toEqual([]);
+    expect(out.warnings[0]).toContain('@patricktabar/redrick-react/button');
+  });
+
   it('returns one token by exact name', () => {
     const out = parse(handlers.get_token({ name: 'color-bg-canvas' }));
     expect(out.name).toBe('--rdk-color-bg-canvas');
