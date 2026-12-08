@@ -51,7 +51,9 @@ tarball — not the repo — for:
 All nine packages are MIT: the `LICENSE` file and the `license` field are part of the tarball, and
 `verify` fails a package that drops either.
 
-It writes `.release/manifest.json` with the size and sha512 of each tarball. Two kinds of finding come
+It writes `.release/manifest.json` with the size and sha512 of each tarball. `pnpm size` then compares
+each package's gzipped weight against `tools/size-budget.json`; a package without an entry fails, so a
+new one has to state its budget instead of inheriting whatever it happens to weigh. Two kinds of finding come
 out: **problems** (exit 1, fix them now) and **decisions** (licence, repository URL — questions for a
 person; they block `publish` but not the dry run).
 

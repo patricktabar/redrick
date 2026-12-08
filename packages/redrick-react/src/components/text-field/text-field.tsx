@@ -67,8 +67,11 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
         /* The toggle is the root's promise: drop `revealable` and the dots come back. */
         type={type === 'password' && revealable && revealed ? 'text' : type}
         maxLength={maxLength}
-        value={value}
-        defaultValue={defaultValue}
+        /*
+         * The mirrored value is always what the input renders, so `TextField.Clear` works in an
+         * uncontrolled field too: calling onChange('') without owning the value left the text on screen.
+         */
+        value={value ?? mirrored}
         onChange={(next) => {
           setMirrored(next);
           onChange?.(next);

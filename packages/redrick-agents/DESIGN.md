@@ -11,8 +11,8 @@ description: >-
 colors:
   canvas: "#f5edea"
   surface: "#fff4f1"
-  surface-subtle: "#fff4f1"
   surface-sunken: "#ede5e3"
+  surface-field: "#f5edea"
   surface-hover: "#ede5e3"
   ink: "#13100f"
   ink-muted: "#5a5453"
@@ -266,8 +266,8 @@ in both. The emitted variants are in `dist/themes/`: thirteen families, two sche
 | --- | --- |
 | `canvas` | #140d0b |
 | `surface` | #1d1716 |
-| `surface-subtle` | #140d0b |
 | `surface-sunken` | #0b0504 |
+| `surface-field` | #140d0b |
 | `surface-hover` | #282321 |
 | `ink` | #ebe7e5 |
 | `ink-muted` | #bfb9b7 |

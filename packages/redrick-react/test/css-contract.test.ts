@@ -33,6 +33,34 @@ describe('component CSS matches the DOM it styles', () => {
     expect(offenders.map((file) => file.slice(ROOT.length + 1))).toEqual([]);
   });
 
+  /*
+   * Direction is the stylesheet's half of RTL. A physical `margin-left` is a bug in an Arabic page, and
+   * it is invisible in every screenshot taken in English, so it is banned by machine rather than by
+   * review. The two exceptions measure physical boxes for a sliding indicator: the hook must know
+   * where the element actually is, in both directions.
+   */
+  it('uses logical properties for anything on a side', () => {
+    const SIDE = /(?:margin|padding|border)-(?:left|right)\b|text-align:\s*(?:left|right)\b/;
+    const PHYSICAL_SIDE = /^\s*(?:left|right):\s*([^;]+);/gm;
+    const MEASUREMENT_HOOKS = new Set([
+      'components/segmented-control/segmented-control.css',
+      'components/tabs/tabs.css',
+    ]);
+
+    const offenders = [];
+    for (const file of files) {
+      const id = file.slice(file.indexOf('/src/') + 5);
+      const css = readFileSync(file, 'utf8');
+      if (SIDE.test(css)) offenders.push(`${id} — physical side property`);
+      for (const match of css.matchAll(PHYSICAL_SIDE)) {
+        const value = match[1].trim();
+        if (value === '0' && MEASUREMENT_HOOKS.has(id)) continue;
+        offenders.push(`${id} — ${match[0].trim()}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it('never selects on a generated React Aria class name', () => {
     const offenders = files.filter((file) => /\.react-aria-/.test(readFileSync(file, 'utf8')));
     expect(offenders.map((file) => file.slice(ROOT.length + 1))).toEqual([]);
