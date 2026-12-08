@@ -40,6 +40,10 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
   chart, form, table, dialog, toast), a viewport switch that reflows it at 820px and 400px, the contrast
   audit always on screen with each pair's swatch and threshold, resolved values under every scale
   slider, and the gallery demoted to its own tab.
+- `tokens.css` now carries the default theme on `:root`, so a consumer who imports the stylesheet and
+  nothing else gets `redrick-light` rather than the primitive grey ramp; `data-rdk-theme` selects a
+  different theme instead of unlocking the first. Meters and progress bars fill with neutral ink by
+  default — an accent-filled gauge reads as a warning when the accent is red.
 - The default family is red: `redrick-light`/`redrick-dark` are generated from `#6f6764` (warm grey) and
   `#cc2936` (vermilion) instead of violet-grey and indigo, so the name stops being the only red thing
   in the system. Both schemes pass the audit, including 5.1:1 ink on the accent.

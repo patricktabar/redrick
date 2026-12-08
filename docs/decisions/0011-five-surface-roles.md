@@ -58,7 +58,10 @@ family's accent, so a red theme had cool grey cards and a tighter, greyer page t
 
 - Every preset regenerates: the first four steps move, so every surface value in every family changes.
   Before 1.0 that is a visual change with a changeset, not a migration.
-- `DESIGN.md`'s `:root` values mirror the light ladder, so a document that quotes token values and an app
-  that renders a light theme agree.
+- `:root` carries `redrick-light` itself, copied from the emitted variant at build time: importing
+  `tokens.css` alone gives the system's default, and `data-rdk-theme` is for choosing another one.
+  `DESIGN.md` reads both schemes from the emitted variants, so the document and the fallback agree.
+- Meters and progress bars fill with **neutral ink** by default. With a red accent, an accent-filled
+  gauge reads as a warning about itself; brand colour stays available as `tone='accent'`.
 - The studio's contrast audit covers text and boundaries, not surface separation. Judging a ladder is
   what the guide's live example is for.

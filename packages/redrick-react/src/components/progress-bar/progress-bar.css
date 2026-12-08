@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-progress {
-    --rdk-progress-fill: var(--rdk-tone-accent-solid);
+    --rdk-progress-fill: var(--rdk-tone-neutral-solid);
     --rdk-progress-height: calc(8px * var(--rdk-scale-space));
 
     display: grid;
@@ -10,6 +10,10 @@
 
   .rdk-progress[data-size='sm'] {
     --rdk-progress-height: calc(4px * var(--rdk-scale-space));
+  }
+
+  .rdk-progress[data-tone='accent'] {
+    --rdk-progress-fill: var(--rdk-tone-accent-solid);
   }
 
   .rdk-progress[data-tone='success'] {

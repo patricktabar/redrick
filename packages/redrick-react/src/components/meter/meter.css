@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-meter {
     --rdk-meter-height: calc(8px * var(--rdk-scale-space));
-    --rdk-meter-fill: var(--rdk-tone-accent-solid);
+    --rdk-meter-fill: var(--rdk-tone-neutral-solid);
 
     display: grid;
     gap: var(--rdk-space-100);
@@ -41,6 +41,11 @@
     block-size: 100%;
     border-radius: inherit;
     background: var(--rdk-meter-fill);
+  }
+
+  /* Brand fill is a choice, not the default: on a red theme an accent-filled gauge reads as alarm. */
+  .rdk-meter[data-tone='accent'] .rdk-meter__fill {
+    --rdk-meter-fill: var(--rdk-tone-accent-solid);
   }
 
   .rdk-meter__fill[data-high] {

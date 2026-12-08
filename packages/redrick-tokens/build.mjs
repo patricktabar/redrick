@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { SURFACE_LADDER } from '../redrick-themes/src/palette.ts';
+import { writeDefaultTheme } from './default-theme.mjs';
 import { StyleDictionary } from './formats.mjs';
 import { config, jsonConfig, mergeTokens } from './formats.mjs';
 
@@ -101,6 +102,12 @@ writeFileSync(
 );
 // 5. the manifest ships too: a switcher needs ids, families and schemes, not a copied list
 writeFileSync(new URL('./dist/presets.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
+
+// 4b. the default theme is the default: :root carries it, so tokens.css alone is enough.
+writeDefaultTheme(
+  new URL('./dist/tokens.css', import.meta.url),
+  new URL('./dist/themes/redrick-light.css', import.meta.url),
+);
 
 console.log('[tokens] done');
 

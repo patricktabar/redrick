@@ -37,11 +37,17 @@ Omit `value` (or pass `isIndeterminate`) and the fill sweeps instead of filling.
 
 <Canvas of={Stories.Tones} />
 
+## Tone
+
+`neutral` is the default — ink in range, and `success` / `warning` / `danger` when the value means
+something. `accent` paints the brand colour, which belongs on a headline metric, not on a quota that
+sits next to a brand-red button.
+
 ## Tokens
 
 | Variable                | Default                 |
 | ----------------------- | ----------------------- |
-| `--rdk-progress-fill`   | --rdk-tone-accent-solid |
+| `--rdk-progress-fill`   | --rdk-tone-neutral-solid (or the tone's solid) |
 | `--rdk-progress-height` | 8px (4px for sm)        |
 
 ## Accessibility

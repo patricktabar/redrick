@@ -7,6 +7,12 @@ export interface MeterProps extends Omit<RACMeterProps, 'children'> {
   label?: ReactNode;
   showValue?: boolean;
   size?: 'sm' | 'md';
+  /**
+   * `neutral` (default) keeps a quantity a quantity: ink in range, warning low, danger high. `accent`
+   * paints the in-range fill with the brand colour, which is right for a headline metric and wrong for
+   * a quota — on a red theme an accent gauge reads as a warning about itself.
+   */
+  tone?: 'neutral' | 'accent';
 }
 
 /**
@@ -14,13 +20,14 @@ export interface MeterProps extends Omit<RACMeterProps, 'children'> {
  * imply completion, so it never animates towards a goal.
  */
 export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
-  { className, label, showValue = false, size = 'md', ...props },
+  { className, label, showValue = false, size = 'md', tone = 'neutral', ...props },
   ref,
 ) {
   return (
     <RACMeter
       ref={ref}
       data-size={size}
+      data-tone={tone}
       className={(renderProps) => cx('rdk-meter', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >

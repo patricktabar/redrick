@@ -7,7 +7,7 @@ import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './progress-bar.css';
 
-export type ProgressTone = 'accent' | 'success' | 'warning' | 'danger';
+export type ProgressTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
 export interface ProgressBarProps extends Omit<RACProgressBarProps, 'children'> {
   label?: ReactNode;
@@ -21,7 +21,7 @@ export interface ProgressBarProps extends Omit<RACProgressBarProps, 'children'> 
  * `formatOptions`; omit `value` for an indeterminate bar.
  */
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function ProgressBar(
-  { className, label, showValue = false, tone = 'accent', size = 'md', isIndeterminate, value, ...props },
+  { className, label, showValue = false, tone = 'neutral', size = 'md', isIndeterminate, value, ...props },
   ref,
 ) {
   return (

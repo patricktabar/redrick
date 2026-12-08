@@ -33,7 +33,9 @@ import '@patricktabar/redrick-react/meter/styles.css';
 
 ## Thresholds
 
-Below 25% the fill turns warning, above 90% danger.
+Below 25% the fill turns warning, above 90% danger. In range it is **neutral ink**, not the accent:
+a gauge filled with the brand colour reads as a warning about itself on a red theme. `tone='accent'`
+paints it with the brand when the number is the headline rather than a quota.
 
 <Canvas of={Stories.Thresholds} />
 
@@ -41,7 +43,7 @@ Below 25% the fill turns warning, above 90% danger.
 
 | Variable             | Default                 |
 | -------------------- | ----------------------- |
-| `--rdk-meter-fill`   | --rdk-tone-accent-solid |
+| `--rdk-meter-fill`   | --rdk-tone-neutral-solid (or the tone's solid) |
 | `--rdk-meter-height` | 8px (4px for sm)        |
 
 ## Accessibility
