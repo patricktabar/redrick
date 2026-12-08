@@ -104,10 +104,10 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Clear button when filled | N (`allowClear`), C | **have** | `TextField.Clear`, shared `CloseButton` | — |
 | Leading / trailing icons | M, N | **have** | addons accept icons | — |
 | Character count | N (`showCount`), C | **have** | `TextField.Count` reads field state, warns at 90%, flags over-limit | — |
-| Password reveal | C, N | **none** | no password field | adopt |
-| Loading / validating state | N (`status`), M | **none** | no `isPending` on fields | adopt |
+| Password reveal | C, N | **have** | `revealable` on a password `TextField`; opt-in, value survives the flip | — |
+| Loading / validating state | N (`status`), M | **have** | `isPending` draws the spinner, sets `aria-busy`, field stays editable | — |
 | Date **and** time in one field | N (`showTime`) | **partial** | `time-field` is a separate family | deliberate |
-| Date range + presets | N (`presets`), M | **partial** | `date-range-picker` exists; no preset list | adopt |
+| Date range + presets | N (`presets`), M | **have** | `DateRangePicker.Presets`; ranges passed in, not computed | — |
 | Number: steppers, formatting, addons | N (`formatter`, `addonBefore`) | **partial** | steppers + addons, no formatter/parser | later |
 | Autocomplete: async, multiple with chips, creatable | M, N | **partial** | combobox exists; no async story, no multi-select chips | adopt |
 | Read-only vs disabled | all six | **partial** | React Aria `isReadOnly` passes through, undocumented | document |
@@ -204,7 +204,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | --- | --- | --- | --- | --- |
 | Emphasis × tone × size | all six | **have** | `emphasis`, `tone`, `size` | — |
 | Leading / trailing icons | M, N | **have** | `startIcon`, `endIcon` | — |
-| Loading / pending (busy, disabled, spinner) | N (`loading`), M (v6), C (`skeleton`) | **none** | no `isPending` | adopt |
+| Loading / pending (busy, disabled, spinner) | N (`loading`), M (v6), C (`skeleton`) | **have** | `isPending` on Button | — |
 | Icon-only shape (circle / square) | N (`shape`), C (`icon-only`) | **partial** | `isIconOnly` sizing, no shape prop | adopt |
 | Link that looks like a button (`href`) | C, M | **none** | compose `Button` inside a link instead | deliberate |
 | Split button (action + menu) | C, M (`ButtonGroup`) | **none** | — | later |
