@@ -8,11 +8,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./src/charts.css"
+    "./styles.css": "./dist/charts.css"
   },
   "files": [
-    "dist",
-    "src/charts.css"
+    "dist"
   ],
   "publishConfig": {
     "access": "public"

@@ -1,56 +1,84 @@
 # Releasing Redrick
 
-Six packages ship together at one version: `tokens`, `themes`, `fonts`, `react`, `react-charts`,
-`mcp`. The changeset `fixed` group enforces the lockstep; `docs`, `theme-studio` and `example` are
-private and never published.
+Nine packages ship together at one version: `tokens`, `themes`, `fonts`, `formats`, `data-table`,
+`react`, `react-charts`, `agents`, `mcp`. The changeset `fixed` group enforces the lockstep; `docs`,
+`theme-studio` and `example` are private and never published.
 
-Nothing here runs automatically. There is no CI and no publish pipeline — the gate is `pnpm check` and
-the release is a local command you run deliberately.
+There is still no CI. The gate is `pnpm check`, and the release is four commands you run deliberately.
+`tools/release.mjs` is the pipeline; it never publishes on its own.
 
-## Before the first publish
-
-- `npm login` with an account that owns the `@patricktabar` scope, and 2FA available.
-- `npm view @patricktabar/redrick-react` should 404 today; after publishing it must resolve.
-
-## The release
+## 1. What would ship
 
 ```bash
-pnpm install                 # lockfile in sync
-pnpm check                   # typecheck, tests, coverage, lint, build, docs, release, consumer, e2e
-pnpm version-packages        # consume changesets → 0.2.0 + CHANGELOGs
-git diff --stat              # review: every package bumped, changelog entries read correctly
-pnpm check                   # the gate again, on the bumped tree
-pnpm release                 # build everything, then changeset publish
+pnpm release:status
 ```
 
-`pnpm release` publishes in dependency order (tokens → themes → fonts → react → charts → mcp).
-`workspace:^` ranges are rewritten to the released version by pnpm at this point.
+Prints the version every package is on, the changesets waiting, whether the tree is clean, and whether
+any package is missing a licence. If versions are not in lockstep, nothing else in this file matters.
 
-## Verify the publish
+## 2. Version
 
 ```bash
+pnpm release:version
+```
+
+Refuses on a dirty tree, off `main`, or with no changesets — the bump should be the only thing in the
+diff. Consumes `.changeset/*.md` into versions and `CHANGELOG.md`s, then updates the lockfile.
+
+```bash
+git diff --stat     # every package bumped, changelogs read correctly
+pnpm check          # the full gate, on the bumped tree
+```
+
+## 3. Verify the artefact
+
+```bash
+pnpm release:verify
+```
+
+This is the step that matters. It runs `pnpm pack` for each package into `.release/` and then reads the
+tarball — not the repo — for:
+
+| Check | What breaks at install time without it |
+| --- | --- |
+| `README.md`, `LICENSE` in the tarball | npm shows an empty, unlicensed page |
+| `dist/` present when `files` claims it | install resolves, import 404s |
+| every `exports` target exists inside the tarball | the repo resolves it from `src`, the tarball does not |
+| no `src/`, `test/`, `tsconfig` | source and tests land in a consumer's `node_modules` |
+| no `workspace:` ranges, siblings at the released version | `ERR_PNPM_WORKSPACE_PKG_NOT_FOUND` on install |
+| `publishConfig.access: public` | a scoped package publishes private and nobody can install it |
+
+It writes `.release/manifest.json` with the size and sha512 of each tarball. Two kinds of finding come
+out: **problems** (exit 1, fix them now) and **decisions** (licence, repository URL — questions for a
+person; they block `publish` but not the dry run).
+
+## 4. Publish
+
+```bash
+npm login                        # an account that owns @patricktabar, with 2FA available
+pnpm release:publish             # dry run: prints the plan and stops
+REDRICK_RELEASE=1 pnpm release:publish --publish
+```
+
+It publishes the tarballs `verify` produced, in dependency order (tokens → themes → fonts → formats →
+data-table → react → charts → agents → mcp), so `workspace:^` ranges are rewritten by pnpm before the
+upload and never leak. `--tag-next` publishes under the `next` dist-tag instead of `latest`.
+
+## 5. After
+
+```bash
+git tag v0.2.0 && git push --follow-tags
 npm view @patricktabar/redrick-react version
-npm view @patricktabar/redrick-tokens version
-# a real consumer install, outside the monorepo:
+```
+
+Then a real consumer install outside the monorepo, because a tarball check cannot catch everything:
+
+```bash
 mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y
 npm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
 node -e "import('@patricktabar/redrick-react/button').then(m => console.log(!!m.Button))"
-ls node_modules/@patricktabar/redrick-react/dist/components/button   # index.js, index.d.ts, button.css
-ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l      # 24 variants
+ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l      # 26 variants
 ```
-
-If a stylesheet import fails, the export map is wrong — that is exactly what `node tools/release-check.mjs`
-exists to catch: it now verifies that every export target in the tarball surface resolves on disk.
-
-## After the release
-
-```bash
-git tag v0.2.0
-git push --follow-tags
-```
-
-Then update `ROADMAP.md` ("nothing is on npm yet" → published versions) and this file's first-publish
-note.
 
 ## If something is wrong
 
@@ -59,6 +87,11 @@ already resolved the bad version keep breaking, and the tarball stays in caches.
 
 ## What must not change without a major
 
-- token names (`--rdk-*`), component variables, part names, `data-*` state attributes;
+- any `--rdk-*` custom property name, and any `data-*` attribute the CSS selects on;
+- the `exports` subpaths (a family is addressed by its path);
 - the shape of `presets.json` (`families[].defaults`, `variants[]`) — switchers read it;
-- the export subpaths per family (`@patricktabar/redrick-react/<family>` and `/styles.css`).
+- the shape of `ThemeFacets` and the token JSON;
+- the parts a family exposes (`Button`, `Dialog.Root`, …). Adding is fine; renaming is not.
+
+Below 1.0, while nobody consumes the packages, the opposite rule applies: no deprecation layers, clean
+breaks. That ends the day the first version is published.
