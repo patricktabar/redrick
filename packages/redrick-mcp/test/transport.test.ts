@@ -51,10 +51,12 @@ describe('stdio transport', () => {
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
       child.stdin.write(rpc(3, 'tools/list'));
       const list = (await waitFor(3)) as { result: { tools: { name: string }[] } };
-      expect(list.result.tools).toHaveLength(14);
+      expect(list.result.tools).toHaveLength(17);
       const names = list.result.tools.map((t: { name: string }) => t.name);
       expect(names).toContain('search_docs');
       expect(names).toContain('get_parity');
+      expect(names).toContain('plan_page');
+      expect(names).toContain('migrate_html');
       expect(list.result.tools.map((tool) => tool.name)).toContain('check_snippet');
 
       child.stdin.write(rpc(4, 'tools/call', { name: 'get_token', arguments: { name: 'color-bg-canvas' } }));

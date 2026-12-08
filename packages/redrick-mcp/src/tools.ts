@@ -6,6 +6,7 @@ import {
   notYetFor,
   listGuides,
   loadDocsIndex,
+  loadPatterns,
   parityFor,
   findPreset,
   importSpecifier,
@@ -306,6 +307,72 @@ export const handlers = {
     return match
       ? asText({ family: key, md: match })
       : asText({ error: `no section for "${key}"`, sections: sections.filter((s) => s.startsWith('## ')).map((s) => s.split('\n')[0]) });
+  },
+
+  list_patterns() {
+    const patterns = loadPatterns();
+    return asText({
+      count: patterns.length,
+      patterns: patterns.map((pattern) => ({ id: pattern.id, name: pattern.name, when: pattern.when, intent: pattern.intent })),
+    });
+  },
+
+  /**
+   * The planning half. Given what the page is for, it returns the archetype that fits, the order of its
+   * blocks, the rhythm and the type roles, what to avoid — and, when nothing fits, the closest three with
+   * their scores rather than a confident wrong answer.
+   */
+  plan_page(args: { intent?: string } = {}) {
+    const intent = (args.intent ?? '').trim();
+    if (!intent) return asText({ error: 'intent is required, e.g. "a page to watch deploys and act on failures"' });
+
+    // Words every page has: they match every pattern and route to none.
+    const STOP = new Set(['the', 'and', 'for', 'with', 'page', 'pages', 'that', 'this', 'from', 'into', 'our', 'you', 'all', 'new', 'make', 'build', 'where', 'when', 'some', 'list', 'data']);
+    const words = intent
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length > 2 && !STOP.has(word));
+    const patterns = loadPatterns();
+    if (patterns.length === 0) return asText({ error: 'no patterns found — docs/patterns/ is not in this checkout' });
+
+    const scored = patterns
+      .map((pattern) => {
+        const intentHits = pattern.intent.filter((keyword) => words.includes(keyword)).length;
+        const bodyHits = words.filter((word) => pattern.body.toLowerCase().includes(word)).length;
+        const nameHits = words.filter((word) => pattern.name.toLowerCase().includes(word)).length;
+        // Curated routing words outrank prose: a domain term ("deploys") should beat a word that appears
+        // in six pattern files only because every page has it.
+        return { pattern, score: intentHits * 5 + nameHits * 3 + Math.min(bodyHits, 3) };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    const best = scored[0]!;
+    const alternatives = scored.slice(1, 3).map((entry) => ({ id: entry.pattern.id, name: entry.pattern.name, score: entry.score }));
+
+    if (best.score === 0) {
+      return asText({
+        intent,
+        matched: null,
+        alternatives,
+        note: 'nothing matched — this is a composition the system does not have a pattern for. Build from Guides/Composition and add the pattern when it settles.',
+      });
+    }
+
+    return asText({
+      intent,
+      matched: { id: best.pattern.id, name: best.pattern.name, score: best.score },
+      plan: {
+        when: best.pattern.when,
+        priority: best.pattern.priority,
+        sections: best.pattern.sections,
+        rhythm: best.pattern.rhythm,
+        type: best.pattern.type,
+        avoid: best.pattern.avoid,
+      },
+      checklist: best.pattern.checklist,
+      alternatives,
+      next: 'call get_family for each family named in the sections, then check_snippet on the result',
+    });
   },
 
   /**

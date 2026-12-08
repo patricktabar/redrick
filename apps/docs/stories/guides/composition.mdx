@@ -11,6 +11,10 @@ to "how do we build this here", not "what props does it take".
 Every recipe is a `##` section, which is the unit `search_docs` in the MCP server returns. If you are an
 agent: search for the shape you are about to build before you build it.
 
+A recipe is a block. A whole page — its order, its rhythm, its type roles, what not to do — lives in
+`docs/patterns/`, and the MCP server answers it with `plan_page`: give it an intent ("a page to watch
+deploys and act on failures") and it names the archetype, or says it has none rather than guessing.
+
 ## Product card
 
 A tile is the card: a face, a title, one line of description, and something in the corner. `interactive`

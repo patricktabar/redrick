@@ -213,6 +213,27 @@ export function createServer() {
   );
 
   server.registerTool(
+    'plan_page',
+    {
+      title: 'Plan a page from its intent',
+      description:
+        'Turns "a page to watch deploys and act on failures" into a page archetype: the order of its blocks, the rhythm between them, the type roles, what to avoid, and a checklist. Says so when nothing matches instead of guessing.',
+      inputSchema: { intent: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.plan_page(args)) }] }),
+  );
+
+  server.registerTool(
+    'list_patterns',
+    {
+      title: 'List page archetypes',
+      description: 'The page shapes the system knows — dashboard, list and detail, settings, first run, auth, form page — with what each is for.',
+      inputSchema: {},
+    },
+    async () => ({ content: [{ type: 'text', text: text(handlers.list_patterns()) }] }),
+  );
+
+  server.registerTool(
     'migrate_html',
     {
       title: 'Map existing HTML onto Redrick families',

@@ -112,6 +112,32 @@ describe('redrick-mcp tools', () => {
     expect(out.warnings[0]).toContain('@patricktabar/redrick-react/button');
   });
 
+  it('routes an intent to the page archetype that fits it', () => {
+    const dash = parse(handlers.plan_page({ intent: 'a page to watch deploys and act on failures' }));
+    expect(dash.matched.id).toBe('dashboard');
+    expect(dash.plan.sections[0]).toContain('Page.Header');
+    expect(dash.plan.rhythm).toContain('space-800');
+    expect(dash.checklist.length).toBeGreaterThan(2);
+
+    expect(parse(handlers.plan_page({ intent: 'sign in page' })).matched.id).toBe('auth');
+    expect(parse(handlers.plan_page({ intent: 'where do I change notification preferences' })).matched.id).toBe('settings');
+    expect(parse(handlers.plan_page({ intent: 'browse all customers' })).matched.id).toBe('list-detail');
+  });
+
+  it('admits when no archetype fits instead of guessing', () => {
+    const out = parse(handlers.plan_page({ intent: 'zebra' }));
+    expect(out.matched).toBeNull();
+    expect(out.note).toContain('does not have a pattern');
+  });
+
+  it('lists the archetypes with what each is for', () => {
+    const out = parse(handlers.list_patterns());
+    expect(out.count).toBeGreaterThanOrEqual(6);
+    expect(out.patterns.map((row: { id: string }) => row.id)).toEqual(
+      expect.arrayContaining(['dashboard', 'auth', 'settings', 'list-detail', 'first-run', 'form-page']),
+    );
+  });
+
   it('maps HTML elements onto families and names what does not map', () => {
     const out = parse(
       handlers.migrate_html({

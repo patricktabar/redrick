@@ -118,6 +118,11 @@ const docsDirs = [
   new URL('../../docs/stories/', import.meta.url),
 ];
 
+const patternsDirs = [
+  new URL('../../../docs/patterns/', import.meta.url),
+  new URL('../../docs/patterns/', import.meta.url),
+];
+
 const analysisDirs = [
   new URL('../../../docs/analysis/', import.meta.url),
   new URL('../../docs/analysis/', import.meta.url),
@@ -185,8 +190,88 @@ export function listGuides(): GuideEntry[] {
   return [];
 }
 
+export interface DesignPattern {
+  id: string;
+  name: string;
+  /** Words that should route an intent here, in priority order. */
+  intent: string[];
+  when: string;
+  priority: string;
+  sections: string[];
+  rhythm: string;
+  type: string;
+  avoid: string[];
+  checklist: string[];
+  body: string;
+}
+
+/**
+ * Page archetypes, read from `docs/patterns/`. This is the part of the server that knows how a page is
+ * put together: the order of its blocks, the rhythm between them, the type roles, and what not to do.
+ * It is authored knowledge, not inference — which is why it is a small number of files a person can fix.
+ */
+let patternsCache: DesignPattern[] | null = null;
+
+export function loadPatterns(): DesignPattern[] {
+  if (patternsCache) return patternsCache;
+  const found: DesignPattern[] = [];
+  for (const dir of patternsDirs) {
+    let folder: string;
+    try {
+      folder = fileURLToPath(dir);
+      readdirSync(folder);
+    } catch {
+      continue;
+    }
+    for (const file of readdirSync(folder)) {
+      if (!file.endsWith('.md')) continue;
+      const text = readFileSync(`${folder}/${file}`, 'utf8');
+      const lines = text.split('\n');
+      const name = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? file;
+      const field = (key: string) =>
+        new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(text)?.[1]?.trim() ?? '';
+      const list = (key: string) =>
+        field(key)
+          .split(/\s*,\s*/)
+          .map((entry) => entry.trim())
+          .filter(Boolean);
+
+      // `sections:` is a numbered list and `checklist:` a bulleted one; both end at the next blank line
+      // followed by a heading or field, so a small line walker is enough.
+      const block = (key: string, bullet: RegExp): string[] => {
+        const start = lines.findIndex((line) => line.startsWith(`${key}:`));
+        if (start === -1) return [];
+        const out: string[] = [];
+        for (const line of lines.slice(start + 1)) {
+          if (bullet.test(line)) out.push(line.replace(bullet, '').trim());
+          else if (line.trim() === '') break;
+          else break;
+        }
+        return out;
+      };
+
+      found.push({
+        id: file.replace(/\.md$/, ''),
+        name,
+        intent: list('intent'),
+        when: field('when'),
+        priority: field('priority'),
+        sections: block('sections', /^\d+\.\s+/),
+        rhythm: field('rhythm'),
+        type: field('type'),
+        avoid: list('avoid'),
+        checklist: block('checklist', /^-\s+/),
+        body: text,
+      });
+    }
+    break;
+  }
+  patternsCache = found.sort((a, b) => a.name.localeCompare(b.name));
+  return patternsCache;
+}
+
 export interface DocSection {
-  source: 'component' | 'guide' | 'analysis';
+  source: 'component' | 'guide' | 'analysis' | 'pattern';
   id: string;
   title: string;
   heading: string;
@@ -223,6 +308,7 @@ export function loadDocsIndex(): DocSection[] {
       }
     }
   };
+  collect(patternsDirs, 'pattern');
   collect(docsDirs, 'component');
   collect(docsDirs, 'guide', 'guides/');
   collect(analysisDirs, 'analysis');
