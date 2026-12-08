@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { Avatar } from '../src/components/avatar/avatar.tsx';
@@ -34,7 +35,7 @@ const audit = async (node: HTMLElement) => {
   return results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((n) => n.html).join(' | ')}`);
 };
 
-const fixtures: Array<[string, () => JSX.Element]> = [
+const fixtures: Array<[string, () => ReactElement]> = [
   ['Button', () => <Button>Deploy</Button>],
   [
     'TextField with an error',
@@ -112,9 +113,9 @@ const fixtures: Array<[string, () => JSX.Element]> = [
     'Breadcrumbs',
     () => (
       <Breadcrumbs.Root>
-        <Breadcrumbs.Item href='/'>Home</Breadcrumbs.Item>
-        <Breadcrumbs.Item href='/projects'>Projects</Breadcrumbs.Item>
-        <Breadcrumbs.Item>Redrick</Breadcrumbs.Item>
+        <Breadcrumbs.Item><Breadcrumbs.Link href='/'>Home</Breadcrumbs.Link></Breadcrumbs.Item>
+        <Breadcrumbs.Item><Breadcrumbs.Link href='/projects'>Projects</Breadcrumbs.Link></Breadcrumbs.Item>
+        <Breadcrumbs.Item><Breadcrumbs.Link>Redrick</Breadcrumbs.Link></Breadcrumbs.Item>
       </Breadcrumbs.Root>
     ),
   ],

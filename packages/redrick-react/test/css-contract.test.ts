@@ -53,7 +53,7 @@ describe('component CSS matches the DOM it styles', () => {
       const css = readFileSync(file, 'utf8');
       if (SIDE.test(css)) offenders.push(`${id} — physical side property`);
       for (const match of css.matchAll(PHYSICAL_SIDE)) {
-        const value = match[1].trim();
+        const value = (match[1] ?? '').trim();
         if (value === '0' && MEASUREMENT_HOOKS.has(id)) continue;
         offenders.push(`${id} — ${match[0].trim()}`);
       }
