@@ -47,9 +47,10 @@ Eighteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`
 weighing four times body hits. The corpus is a few hundred kilobytes, so it is scanned in memory on
 each call: there is no index to go stale, which is the usual failure mode of documentation search.
 
-The corpus is the component pages, `apps/docs/stories/guides/*.mdx` and
-`docs/analysis/component-parity.md`. In a published install those files are absent; the server then
-answers `get_docs` and `search_docs` with an explicit "not in this checkout" instead of silence.
+The corpus ships inside the package (`content/`): the component pages, the guides, the page archetypes in
+`docs/patterns/` and the parity analysis are copied at build time, so an installed server answers
+`search_docs`, `plan_page`, `get_guide` and `get_parity` without a repository next to it. In a checkout the
+repo copy wins, so editing a guide does not need a rebuild.
 
 ## Data sources
 

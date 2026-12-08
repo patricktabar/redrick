@@ -116,16 +116,21 @@ export function presetTokens(id: string): Record<string, string> {
 const docsDirs = [
   new URL('../../../apps/docs/stories/', import.meta.url),
   new URL('../../docs/stories/', import.meta.url),
+  // Shipped with the package: an install has no repo, and without this every doc tool answers
+  // "not in this checkout".
+  new URL('../content/stories/', import.meta.url),
 ];
 
 const patternsDirs = [
   new URL('../../../docs/patterns/', import.meta.url),
   new URL('../../docs/patterns/', import.meta.url),
+  new URL('../content/patterns/', import.meta.url),
 ];
 
 const analysisDirs = [
   new URL('../../../docs/analysis/', import.meta.url),
   new URL('../../docs/analysis/', import.meta.url),
+  new URL('../content/analysis/', import.meta.url),
 ];
 
 function readFirst(dirs: URL[], file: string): string | null {

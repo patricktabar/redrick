@@ -34,11 +34,14 @@ const bucketOf = (file) => {
   return 'assets';
 };
 
-/** `dist` when the package builds one; otherwise whatever its `files` list ships (agents ships markdown). */
+/**
+ * Everything the tarball ships: the `files` list, which is `dist` for most packages, `dist` + `content`
+ * for the MCP server and markdown for the agents package. Measuring only `dist` silently undercounts
+ * whatever else a package chooses to ship.
+ */
 const measureTargets = (pkg, dir) => {
-  const dist = join(dir, 'dist');
-  if (existsSync(dist)) return walk(dist);
-  return (pkg.files ?? []).flatMap((entry) => {
+  const listed = pkg.files?.length ? pkg.files : ['dist'];
+  return listed.flatMap((entry) => {
     const path = join(dir, entry);
     if (!existsSync(path)) return [];
     return statSync(path).isDirectory() ? walk(path) : [path];

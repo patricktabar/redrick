@@ -164,6 +164,12 @@ function verify() {
     if (!files.some((file) => /^package\/LICEN[CS]E/.test(file))) decisions.push(`${pkg.name}: tarball has no LICENSE file`);
     if (shipsDist && !has('dist/')) fail('tarball has no dist/');
 
+    // 1b. the knowledge the server reads at runtime: without it, doc tools answer "not in this checkout"
+    const REQUIRED_CONTENT = { '@patricktabar/redrick-mcp': ['content/patterns/', 'content/stories/', 'content/analysis/'] };
+    for (const required of REQUIRED_CONTENT[pkg.name] ?? []) {
+      if (!has(required)) fail(`tarball has no ${required} — the docs, patterns and parity analysis are missing from an install`);
+    }
+
     // 2. nothing that should not ship
     for (const forbidden of ['src/', 'test/', 'tsconfig.json', 'vitest.config.ts', 'node_modules/']) {
       if (files.some((file) => file === entry(forbidden) || file.startsWith(entry(forbidden)))) {

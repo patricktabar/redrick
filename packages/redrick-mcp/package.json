@@ -14,13 +14,14 @@
     "redrick-mcp": "./dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "content"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node build-content.mjs && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },

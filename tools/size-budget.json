@@ -22,7 +22,7 @@
   "redrick-mcp": {
     "js": 18432,
     "css": 0,
-    "assets": 3072
+    "assets": 196608
   },
   "redrick-react": {
     "js": 100352,
