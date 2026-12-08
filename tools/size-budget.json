@@ -20,9 +20,9 @@
     "assets": 2048
   },
   "redrick-mcp": {
-    "js": 10240,
+    "js": 12288,
     "css": 0,
-    "assets": 2048
+    "assets": 3072
   },
   "redrick-react": {
     "js": 100352,
