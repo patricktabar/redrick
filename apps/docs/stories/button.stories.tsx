@@ -31,6 +31,9 @@ export const Sizes: Story = {
   ),
 };
 
+const EMPHASES: Emphasis[] = ['solid', 'soft', 'surface', 'outline', 'ghost'];
+const TONES: Tone[] = ['neutral', 'accent', 'danger', 'success', 'warning'];
+
 export const EmphasisMatrix: Story = {
   render: (args) => (
     <table style={{ borderCollapse: 'collapse' }}>

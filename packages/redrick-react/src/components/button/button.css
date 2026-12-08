@@ -147,7 +147,7 @@
   .rdk-button--xl,
   .rdk-button[data-size='xl'] {
     --rdk-button-height: var(--rdk-space-control-height-xl);
-    --rdk-button-padding-x: var(--rdk-space-500);
+    --rdk-button-padding-x: var(--rdk-space-400);
     --rdk-button-font-size: var(--rdk-font-size-body);
   }
 
