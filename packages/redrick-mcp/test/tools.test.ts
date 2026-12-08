@@ -143,6 +143,23 @@ describe('redrick-mcp tools', () => {
     expect(out.warnings.join(' ')).toContain('ChartTable');
   });
 
+  it('catches type roles used against the role table', () => {
+    const out = parse(
+      handlers.check_plan({
+        code: `
+          <Text size='title-lg'>Projects</Text>
+          <Text size='display-lg'>A headline</Text>
+          <Text size='title-md'>This sentence is far too long to be a title role at eighty-one characters or more, which is the point</Text>
+          <Text size='code'>The build failed because the cache was empty</Text>
+        `,
+      }),
+    );
+    const all = out.warnings.join(' | ');
+    expect(all).toContain('page-title roles');
+    expect(all).toContain('that is a sentence');
+    expect(all).toContain('mono used for prose');
+  });
+
   it('passes a page that follows its pattern', () => {
     const out = parse(
       handlers.check_plan({

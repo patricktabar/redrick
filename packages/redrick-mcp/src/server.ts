@@ -238,7 +238,7 @@ export function createServer() {
     {
       title: 'Check a page against its pattern',
       description:
-        'The rules the archetypes state, reduced to what code shows: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative. It cannot see the rendered page.',
+        'The rules the archetypes state, reduced to what code shows: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative, more than one page title, a title role on a sentence, mono used for prose. Pass sections to check order and rhythm against an archetype. It cannot see the rendered page.',
       inputSchema: {
         code: z.string().optional(),
         pattern: z.string().optional(),

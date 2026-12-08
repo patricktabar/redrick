@@ -432,6 +432,27 @@ export const handlers = {
       if (!/aria-label|aria-labelledby/.test(match[1] ?? '')) errors.push('a DataTable without aria-label — the table needs a name');
     }
 
+    /*
+     * The type rules, reduced to what the markup shows: how many page titles there are, whether a title
+     * role was given to a sentence, and whether mono was used for prose. The role table in the typography
+     * guide is the argument; these are the three violations that are actually visible in code.
+     */
+    const pageTitles = [...code.matchAll(/size\s*=\s*['"](title-lg|display(?:-lg|-md|-sm)?)['"]/g)].length;
+    if (pageTitles > 1) warnings.push(`${pageTitles} page-title roles — one per page; sections take title-sm or title-md`);
+
+    for (const match of code.matchAll(/size\s*=\s*['"](title-lg|title-md|display(?:-lg|-md|-sm)?)['"][^>]*>([^<]{81,})</g)) {
+      warnings.push(`a title role on ${match[2]!.trim().length} characters — that is a sentence; a title that runs three lines is a paragraph with a bigger size`);
+      break;
+    }
+
+    for (const match of code.matchAll(/size\s*=\s*['"]code['"][^>]*>([^<]{30,})</g)) {
+      const text = match[1]!.trim();
+      if (/,|\s(and|the|because|when|which)\s/i.test(text)) {
+        warnings.push('mono used for prose — "code" is for identifiers and values, not sentences');
+        break;
+      }
+    }
+
     const charts = [...code.matchAll(/<(AreaChart|BarChart|LineChart|ScatterChart|ActivityRing)\b/g)].length;
     if (charts > 0 && !/ChartTable/.test(code)) {
       warnings.push(`${charts} chart(s) and no ChartTable — the same data as a table is the text alternative`);

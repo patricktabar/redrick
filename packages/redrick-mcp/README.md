@@ -33,8 +33,8 @@ about tokens, component families and theme generation.
 | `get_parity`     | `family?`           | what other systems do that Redrick does not, whole or one section                 |
 | `check_snippet`  | `code`              | errors and warnings: unknown families, parts, tokens and literal colours          |
 | `plan_page`      | `intent`            | the page archetype that fits: section order, rhythm, type roles, what to avoid, a checklist, sources |
-| `check_plan`     | `code`, `pattern?`  | the pattern's rules enforced on code: primary actions, ladder spacing, named tables, chart alternatives |
-| `list_patterns`  | —                   | the ten page shapes the system knows, and what each is for                        |
+| `check_plan`     | `code?`, `pattern?`, `sections?` | the pattern's rules on code or on a declared plan: order, rhythm, primary actions, type roles |
+| `list_patterns`  | —                   | the fourteen page shapes the system knows, and what each is for                        |
 | `migrate_html`   | `html`              | per element, the family it should become, what a family absorbs, what has no equivalent |
 
 Eighteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
