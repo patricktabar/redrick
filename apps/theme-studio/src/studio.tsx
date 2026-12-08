@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Copy, Download, ExternalLink, Moon, RotateCcw, Sun } from 'lucide-react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
+import { Copy, Download, ExternalLink, Link2, Moon, Redo2, RotateCcw, Sun, Undo2 } from 'lucide-react';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
@@ -9,6 +9,7 @@ import { TextField } from '@patricktabar/redrick-react/text-field';
 import { Text } from '@patricktabar/redrick-react/typography';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, type StudioState } from './theme.ts';
 import { ComponentGrid, PagePreview, TypeSpecimen } from './preview.tsx';
+import { decodeState, encodeState } from './share.ts';
 import './studio.css';
 
 type Tab = 'page' | 'components' | 'type' | 'tokens' | 'css';
@@ -175,18 +176,76 @@ function Tokens({ tokens }: { tokens: Record<string, string> }) {
 
 const CONSOLE_URL = 'http://localhost:3001';
 
+/**
+ * Every change is a step you can take back. A theme is a session of small decisions — a seed, then a
+ * scheme, then a scale — and the one you regret is always two sliders ago.
+ */
+type History = { past: StudioState[]; present: StudioState; future: StudioState[] };
+type HistoryAction = { type: 'set'; value: StudioState } | { type: 'undo' } | { type: 'redo' };
+
+const HISTORY_LIMIT = 60;
+
+function historyReducer(history: History, action: HistoryAction): History {
+  switch (action.type) {
+    case 'set': {
+      if (JSON.stringify(action.value) === JSON.stringify(history.present)) return history;
+      return { past: [...history.past, history.present].slice(-HISTORY_LIMIT), present: action.value, future: [] };
+    }
+    case 'undo': {
+      const previous = history.past[history.past.length - 1];
+      if (previous === undefined) return history;
+      return {
+        past: history.past.slice(0, -1),
+        present: previous,
+        future: [history.present, ...history.future].slice(0, HISTORY_LIMIT),
+      };
+    }
+    case 'redo': {
+      const [next, ...rest] = history.future;
+      if (next === undefined) return history;
+      return { past: [...history.past, history.present].slice(-HISTORY_LIMIT), present: next, future: rest };
+    }
+  }
+}
+
 export function ThemeStudio() {
-  const [state, setState] = useState<StudioState>(initialState);
+  // A shared link opens the studio with the theme already applied; a bad link falls back to the default.
+  const [history, dispatch] = useReducer(historyReducer, undefined, () => ({
+    past: [],
+    present: decodeState(window.location.hash) ?? initialState,
+    future: [],
+  }));
+  const state = history.present;
   const [tab, setTab] = useState<Tab>('page');
   const [viewport, setViewport] = useState<Viewport>('full');
+  const [shared, setShared] = useState<'idle' | 'copied'>('idle');
   const theme = useMemo(() => buildTheme(state), [state]);
 
   const set =
     <K extends keyof StudioState>(key: K) =>
     (value: StudioState[K]) =>
-      setState((current) => ({ ...current, [key]: value }));
+      dispatch({ type: 'set', value: { ...state, [key]: value } });
 
-  const applyPreset = (patch: Partial<StudioState>) => setState((current) => ({ ...current, ...patch }));
+  const applyPreset = (patch: Partial<StudioState>) => dispatch({ type: 'set', value: { ...state, ...patch } });
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z') return;
+      event.preventDefault();
+      dispatch({ type: event.shiftKey ? 'redo' : 'undo' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  /** Puts the decision in the address bar and on the clipboard, so a theme can be judged by someone else. */
+  const share = () => {
+    const url = encodeState(state, window.location.href);
+    window.history.replaceState(null, '', url);
+    void navigator.clipboard?.writeText(url).catch(() => undefined);
+    setShared('copied');
+    window.setTimeout(() => setShared('idle'), 1600);
+  };
 
   /**
    * The console runs on :3001 (the studio owns :3000). The theme travels in the URL hash as
@@ -248,6 +307,34 @@ export function ThemeStudio() {
         </div>
 
         <div className='topbar__actions'>
+          <Button
+            emphasis='ghost'
+            size='sm'
+            isDisabled={history.past.length === 0}
+            aria-label='Undo'
+            startIcon={<Undo2 size={14} />}
+            onPress={() => dispatch({ type: 'undo' })}
+          >
+            Undo
+          </Button>
+          <Button
+            emphasis='ghost'
+            size='sm'
+            isDisabled={history.future.length === 0}
+            aria-label='Redo'
+            startIcon={<Redo2 size={14} />}
+            onPress={() => dispatch({ type: 'redo' })}
+          >
+            Redo
+          </Button>
+          <Button
+            emphasis='ghost'
+            size='sm'
+            startIcon={<Link2 size={14} />}
+            onPress={share}
+          >
+            {shared === 'copied' ? 'Link copied' : 'Copy link'}
+          </Button>
           <Button
             emphasis='ghost'
             size='sm'

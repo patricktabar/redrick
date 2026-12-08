@@ -1,0 +1,82 @@
+import { initialState, type StudioState } from './theme.ts';
+
+/**
+ * A theme in a URL.
+ *
+ * The studio's output is a CSS block, but what a person wants to send a colleague is the *decision*: these
+ * seeds, this scheme, these scales. So the hash carries the state, compactly, and the link opens the studio
+ * with it already applied. base64url of JSON, because a hash has to survive being pasted into chat.
+ */
+const COLORS = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
+const SCALES = ['scale', 'radiusScale', 'fontScale'] as const;
+const FAMILIES = ['sans', 'serif', 'mono'] as const;
+const ALL = [...COLORS, 'scheme', ...SCALES, ...FAMILIES] as const;
+
+export const SHARE_PREFIX = '#s=';
+
+const toBase64Url = (text: string): string => {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+const fromBase64Url = (value: string): string => {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(padded + '='.repeat((4 - (padded.length % 4)) % 4));
+  return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
+};
+
+/** Only what differs from the default travels: most links carry two seeds and a scheme. */
+export function encodeState(state: StudioState, base = 'http://localhost/'): string {
+  const compact: Record<string, unknown> = {};
+  for (const field of ALL) {
+    if (state[field] !== initialState[field]) compact[field] = state[field];
+  }
+  return `${base.replace(/#.*$/, '')}${SHARE_PREFIX}${toBase64Url(JSON.stringify(compact))}`;
+}
+
+/**
+ * A malformed link returns null rather than a half-applied theme: a link that half-works is worse than one
+ * that says it did not work.
+ */
+export function decodeState(hash: string): StudioState | null {
+  const match = hash.match(/(?:^#|[?&#])s=([A-Za-z0-9_-]+)/);
+  if (!match) return null;
+
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(fromBase64Url(match[1]!)) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+
+  const next: StudioState = { ...initialState };
+
+  for (const [field, value] of Object.entries(parsed)) {
+    if (field === 'scheme') {
+      if (value !== 'light' && value !== 'dark') return null;
+      next.scheme = value;
+      continue;
+    }
+    if ((COLORS as readonly string[]).includes(field)) {
+      if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) return null;
+      next[field as (typeof COLORS)[number]] = value;
+      continue;
+    }
+    if ((FAMILIES as readonly string[]).includes(field)) {
+      if (typeof value !== 'string' || value.trim() === '') return null;
+      next[field as (typeof FAMILIES)[number]] = value;
+      continue;
+    }
+    if ((SCALES as readonly string[]).includes(field)) {
+      if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return null;
+      next[field as (typeof SCALES)[number]] = value;
+      continue;
+    }
+    // An unknown key is a link from a newer studio: ignore it rather than fail the whole theme.
+  }
+
+  return next;
+}
