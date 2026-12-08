@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addUseClient } from '../../tools/use-client.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkgPath = join(here, 'package.json');
@@ -31,6 +32,8 @@ function copyCss(dir) {
   }
 }
 copyCss('.');
+
+const banner = addUseClient(join(here, 'dist'));
 
 const families = readdirSync(join(here, 'src/components'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -56,4 +59,6 @@ pkg.main = './dist/index.js';
 pkg.types = './dist/index.d.ts';
 
 writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
-console.log(`redrick-react: built ${families.length} families, ${Object.keys(pkg.exports).length} export entries`);
+console.log(
+  `redrick-react: built ${families.length} families, ${Object.keys(pkg.exports).length} export entries, ${banner.patched} client modules`,
+);

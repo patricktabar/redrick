@@ -1,4 +1,6 @@
 import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { addUseClient } from '../../tools/use-client.mjs';
 
 /**
  * tsc emits JS and declarations but not CSS, and the component imports its stylesheet relatively.
@@ -12,3 +14,6 @@ for (const file of readdirSync(new URL('./src/', import.meta.url))) {
   copied += 1;
 }
 console.log(`[data-table] copied ${copied} stylesheet(s)`);
+
+const banner = addUseClient(fileURLToPath(new URL('./dist/', import.meta.url)));
+console.log(`redrick-data-table: ${banner.patched} client modules`);

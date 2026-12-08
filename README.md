@@ -23,9 +23,9 @@ A generalist, token-driven design system for React — built on React Aria, plai
 | `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built       |
 | `@patricktabar/redrick-fonts`        | Inter, Source Serif 4, JetBrains Mono (self-hosted, OFL)      | built       |
 | `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built       |
-| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 48 families |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 94 families |
 | `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | built       |
-| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 4 tools     |
+| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 14 tools    |
 | `apps/docs`                          | Storybook 10 on Rsbuild                                       | running     |
 | `apps/theme-studio`                  | Theme studio (authoring + validation)                         | running     |
 | `apps/example`                       | Consumer console: table, form, dialog, both schemes           | running     |
@@ -35,6 +35,10 @@ A generalist, token-driven design system for React — built on React Aria, plai
 ```bash
 pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens
 ```
+
+The order of the six stylesheets, the `data-rdk-theme` attribute, the React Server Component boundary
+(every family ships `'use client'`) and the Next / Vite / Remix snippets are in the Integration guide:
+`apps/docs/stories/guides/integration.mdx`.
 
 ```tsx
 import '@patricktabar/redrick-tokens/tokens.css';
