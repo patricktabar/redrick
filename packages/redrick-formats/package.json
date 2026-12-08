@@ -2,7 +2,8 @@
   "name": "@patricktabar/redrick-formats",
   "version": "0.1.0",
   "type": "module",
-  "description": "Intl, wrapped: numbers, currency, dates, bytes, durations — one set of defaults, no dependency.",
+  "description": "Intl, wrapped: numbers, currency, dates, bytes, durations \u2014 one set of defaults, no dependency.",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

@@ -66,5 +66,6 @@
       "version": "^12",
       "onFail": "warn"
     }
-  }
+  },
+  "license": "MIT"
 }

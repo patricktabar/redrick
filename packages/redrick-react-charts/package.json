@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Recharts wrappers coloured exclusively through Redrick chart tokens, with a table fallback per chart.",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

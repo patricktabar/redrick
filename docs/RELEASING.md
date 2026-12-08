@@ -48,6 +48,9 @@ tarball — not the repo — for:
 | no `workspace:` ranges, siblings at the released version | `ERR_PNPM_WORKSPACE_PKG_NOT_FOUND` on install |
 | `publishConfig.access: public` | a scoped package publishes private and nobody can install it |
 
+All nine packages are MIT: the `LICENSE` file and the `license` field are part of the tarball, and
+`verify` fails a package that drops either.
+
 It writes `.release/manifest.json` with the size and sha512 of each tarball. Two kinds of finding come
 out: **problems** (exit 1, fix them now) and **decisions** (licence, repository URL — questions for a
 person; they block `publish` but not the dry run).

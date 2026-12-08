@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Model Context Protocol server exposing Redrick tokens, families and theme generation.",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

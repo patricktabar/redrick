@@ -108,4 +108,4 @@ Requires Node ≥ 24 and pnpm 12.
 
 ## License
 
-Not decided yet. Do not publish before it is.
+MIT — see `LICENSE`. Every published package carries the same file and the same `license` field.

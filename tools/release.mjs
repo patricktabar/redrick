@@ -85,6 +85,12 @@ function status() {
     changelog: existsSync(join(ROOT, 'packages', pkg.name.slice(SCOPE.length), 'CHANGELOG.md')) ? 'yes' : 'no',
   }));
 
+  if (withoutSource.length) {
+    decisions.push(
+      `${withoutSource.length} packages have no "repository" or "homepage": set both once in the root package.json and every tarball inherits them`,
+    );
+  }
+
   console.table(rows);
   console.log(`lockstep:     ${versions.size === 1 ? `${[...versions][0]} across ${packages.length} packages` : `BROKEN — ${[...versions].join(', ')}`}`);
   console.log(`changesets:   ${pending.length} pending${pending.length ? ` (${pending.join(', ')})` : ''}`);
@@ -115,10 +121,16 @@ function verify() {
   // Decisions block a real publish but not the dry run: they are questions for a person
   // (licence, public repo), not defects in the packaging.
   const decisions = [];
+  const withoutSource = [];
   const rows = [];
   const packages = publishedPackages();
   const versions = new Set(packages.map((pkg) => pkg.version));
   if (versions.size !== 1) problems.push(`versions are not in lockstep: ${[...versions].join(', ')}`);
+
+  // One repository URL at the root closes the source link for every package, so the fix is a single
+  // edit rather than nine.
+  const rootPkg = readJson(join(ROOT, 'package.json'));
+  const rootSource = rootPkg.repository ?? rootPkg.homepage;
 
   for (const pkg of packages) {
     const dir = join(ROOT, 'packages', pkg.name.slice(SCOPE.length));
@@ -164,7 +176,7 @@ function verify() {
     if (packed.version !== pkg.version) fail(`packed version ${packed.version} differs from ${pkg.version}`);
     if (packed.publishConfig?.access !== 'public') fail('packed publishConfig.access is not "public"');
     if (!packed.license) decisions.push(`${pkg.name}: no "license" field — npm flags it, and an unlicensed package is not installable in most companies`);
-    if (!packed.repository && !packed.homepage) decisions.push(`${pkg.name}: no "repository" or "homepage" — the npm page has no source link`);
+    if (!packed.repository && !packed.homepage && !rootSource) withoutSource.push(pkg.name);
     for (const [name, range] of Object.entries(packed.dependencies ?? {})) {
       if (String(range).startsWith('workspace:')) fail(`dependency ${name} still says ${range} in the tarball`);
       if (name.startsWith(SCOPE) && !String(range).includes(pkg.version)) {
@@ -194,6 +206,12 @@ function verify() {
       packed: `${(bytes / 1024).toFixed(0)} kB`,
       shasum: createHash('sha512').update(readFileSync(tarball)).digest('hex').slice(0, 16),
     });
+  }
+
+  if (withoutSource.length) {
+    decisions.push(
+      `${withoutSource.length} packages have no "repository" or "homepage": set both once in the root package.json and every tarball inherits them`,
+    );
   }
 
   console.table(rows);

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "TanStack Table for the model, React Aria for the semantics, Redrick for the surface.",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
