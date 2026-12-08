@@ -25,7 +25,9 @@ describe('token build', () => {
   });
 
   it('keeps semantic aliases as var references', () => {
-    expect(css).toMatch(/--rdk-color-bg-canvas: var\(--rdk-color-neutral-1\)/);
+    // Which step backs a role is the ladder's business (`SURFACE_LADDER`), not this test's: what has to
+    // survive the build is the alias, so a theme can restate the step without touching component CSS.
+    expect(css).toMatch(/--rdk-color-bg-canvas: var\(--rdk-color-neutral-\d+\)/);
     expect(css).toMatch(/--rdk-tone-accent-solid: var\(--rdk-color-accent-9\)/);
   });
 
