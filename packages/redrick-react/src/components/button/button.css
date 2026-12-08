@@ -126,13 +126,28 @@
     cursor: not-allowed;
   }
 
+  .rdk-button--xs,
+  .rdk-button[data-size='xs'] {
+    --rdk-button-height: var(--rdk-space-control-height-xs);
+    --rdk-button-padding-x: var(--rdk-space-200);
+    --rdk-button-font-size: var(--rdk-font-size-label-sm);
+  }
+
   .rdk-button--sm {
     --rdk-button-height: var(--rdk-space-control-height-sm);
     --rdk-button-font-size: var(--rdk-font-size-label);
   }
 
-  .rdk-button--lg {
+  .rdk-button--lg,
+  .rdk-button[data-size='lg'] {
     --rdk-button-height: var(--rdk-space-control-height-lg);
+    --rdk-button-font-size: var(--rdk-font-size-body);
+  }
+
+  .rdk-button--xl,
+  .rdk-button[data-size='xl'] {
+    --rdk-button-height: var(--rdk-space-control-height-xl);
+    --rdk-button-padding-x: var(--rdk-space-500);
     --rdk-button-font-size: var(--rdk-font-size-body);
   }
 

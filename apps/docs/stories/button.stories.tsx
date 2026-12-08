@@ -21,31 +21,15 @@ export const Playground: Story = {};
 
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      <Button
-        {...args}
-        size='sm'
-      >
-        Small
-      </Button>
-      <Button
-        {...args}
-        size='md'
-      >
-        Medium
-      </Button>
-      <Button
-        {...args}
-        size='lg'
-      >
-        Large
-      </Button>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
+        <Button key={size} {...args} size={size} style={{ flex: 'none' }}>
+          {size}
+        </Button>
+      ))}
     </div>
   ),
 };
-
-const EMPHASES: Emphasis[] = ['solid', 'soft', 'surface', 'outline', 'ghost'];
-const TONES: Tone[] = ['neutral', 'accent', 'danger', 'success', 'warning'];
 
 export const EmphasisMatrix: Story = {
   render: (args) => (
@@ -176,7 +160,7 @@ export const Pending: Story = {
 export const IconOnly: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
         <div key={size} style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
           <Button isIconOnly size={size} emphasis='ghost' aria-label='Add' startIcon={<IconPlus />} />
           <Button isIconOnly size={size} emphasis='outline' aria-label='Search' startIcon={<IconSearch />} />

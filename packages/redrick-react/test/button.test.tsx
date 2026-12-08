@@ -91,4 +91,14 @@ describe('Button', () => {
     rerender(<Button>Add</Button>);
     expect(screen.getByRole('button', { name: 'Add' })).not.toHaveAttribute('data-icon-only');
   });
+
+  it('walks the whole control ladder, xs to xl', () => {
+    for (const size of ['xs', 'sm', 'md', 'lg', 'xl'] as const) {
+      const { unmount } = render(<Button size={size}>{size}</Button>);
+      const button = screen.getByRole('button', { name: size });
+      expect(button).toHaveAttribute('data-size', size);
+      expect(button.className).toContain(`rdk-button--${size}`);
+      unmount();
+    }
+  });
 });

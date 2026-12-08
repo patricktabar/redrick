@@ -9,8 +9,16 @@
     padding-inline: 0;
   }
 
-  .rdk-action-button[data-size='sm'].rdk-button {
+  .rdk-action-button[data-size='xs'].rdk-button {
     --rdk-action-size: var(--rdk-space-control-height-xs);
+  }
+
+  .rdk-action-button[data-size='xl'].rdk-button {
+    --rdk-action-size: var(--rdk-space-control-height-xl);
+  }
+
+  .rdk-action-button[data-size='sm'].rdk-button {
+    --rdk-action-size: var(--rdk-space-control-height-sm);
   }
 
   .rdk-action-button[data-size='lg'].rdk-button {

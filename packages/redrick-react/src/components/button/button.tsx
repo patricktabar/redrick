@@ -6,7 +6,8 @@ import './button.css';
 
 export type Emphasis = 'solid' | 'soft' | 'surface' | 'outline' | 'ghost' | 'gradient';
 export type Tone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
-export type Size = 'sm' | 'md' | 'lg';
+/** The control ladder: 24 / 28 / 32 / 40 / 48. `md` is the default. */
+export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   children?: ReactNode;

@@ -444,15 +444,10 @@
       "$value": "{space.800}",
       "$description": "Default block-size shared by every single-line control: field, select, combo box, date field, button."
     },
-    "control-height-2xs": {
-      "$type": "dimension",
-      "$value": "calc(24px * var(--rdk-scale-space))",
-      "$description": "Densest control: 24px. Chips and inline actions in a table row."
-    },
     "control-height-xs": {
       "$type": "dimension",
-      "$value": "calc(26px * var(--rdk-scale-space))",
-      "$description": "Below sm: 26px. An icon-only control beside a 28px field."
+      "$value": "calc(24px * var(--rdk-scale-space))",
+      "$description": "Densest control: 24px. A dense icon action, or a chip, in a table row."
     },
     "control-height-sm": {
       "$type": "dimension",
@@ -468,11 +463,6 @@
       "$type": "dimension",
       "$value": "calc(48px * var(--rdk-scale-space))",
       "$description": "Hero control: 48px. A single search field on an empty page."
-    },
-    "control-height-2xl": {
-      "$type": "dimension",
-      "$value": "calc(56px * var(--rdk-scale-space))",
-      "$description": "Largest control: 56px. One field, one page."
     }
   },
   "fontSize": {

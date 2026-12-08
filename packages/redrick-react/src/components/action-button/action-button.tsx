@@ -8,7 +8,7 @@ export interface ActionButtonProps {
   label: string;
   icon: ReactNode;
   onPress?: () => void;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /** `ghost` (default) is quiet until hovered; `outline` draws the edge, for a single action in a row. */
   emphasis?: 'ghost' | 'outline';
   tone?: 'neutral' | 'accent' | 'danger';
