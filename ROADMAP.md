@@ -40,6 +40,9 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
   chart, form, table, dialog, toast), a viewport switch that reflows it at 820px and 400px, the contrast
   audit always on screen with each pair's swatch and threshold, resolved values under every scale
   slider, and the gallery demoted to its own tab.
+- Support floor: Chrome/Edge 111, Firefox 113, Safari/iOS 16.4, React 19, Node 20.19 — written in
+  `browserslist`, guarded by `test/support-floor.test.ts`, documented on the Support guide. `:has()`
+  was removed from avatar, tag and data-table CSS so the floor is what the tokens need and nothing more.
 - `tokens.css` now carries the default theme on `:root`, so a consumer who imports the stylesheet and
   nothing else gets `redrick-light` rather than the primitive grey ramp; `data-rdk-theme` selects a
   different theme instead of unlocking the first. Meters and progress bars fill with neutral ink by

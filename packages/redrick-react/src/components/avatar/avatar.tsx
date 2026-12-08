@@ -53,6 +53,7 @@ const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
         data-size={size}
         data-shape={shape}
         data-state={state}
+        data-has-presence={presence ? 'true' : undefined}
         className={cx('rdk-avatar', className)}
         {...props}
       >

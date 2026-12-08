@@ -140,11 +140,11 @@
     object-fit: cover;
   }
 
-  .rdk-tag:has(.rdk-tag__avatar) {
+  .rdk-tag[data-has-avatar] {
     padding-inline-start: calc(2px * var(--rdk-scale-space));
   }
 
-  .rdk-tag:has(.rdk-tag__avatar) .rdk-tag__label {
+  .rdk-tag[data-has-avatar] .rdk-tag__label {
     padding-inline-start: calc(var(--rdk-space-50) * var(--rdk-scale-space));
   }
 

@@ -75,4 +75,21 @@ describe('Avatar', () => {
     );
     expect(screen.getByRole('group', { name: 'Reviewers' })).toBeInTheDocument();
   });
+
+  it('flags presence on the root so the CSS does not need :has()', () => {
+    const { rerender } = render(
+      <Avatar.Root presence='online'>
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar.Root>,
+    );
+    const root = document.querySelector('.rdk-avatar');
+    expect(root).toHaveAttribute('data-has-presence', 'true');
+
+    rerender(
+      <Avatar.Root>
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar.Root>,
+    );
+    expect(document.querySelector('.rdk-avatar')).not.toHaveAttribute('data-has-presence');
+  });
 });

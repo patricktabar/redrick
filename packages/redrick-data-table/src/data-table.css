@@ -88,11 +88,6 @@
     white-space: nowrap;
   }
 
-  /* Numeric columns carry their own alignment, whatever the column width ends up being. */
-  .rdk-data-table .rdk-table td:has(.rdk-data-table__number) {
-    text-align: end;
-  }
-
   .rdk-data-table__empty {
     color: var(--rdk-color-fg-subtle);
   }

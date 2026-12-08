@@ -71,4 +71,20 @@ describe('TagGroup', () => {
     );
     expect(screen.getByText('Paid').closest('.rdk-tag')).toHaveAttribute('data-tone', 'success');
   });
+
+  it('flags an avatar on the tag so the CSS does not need :has()', () => {
+    render(
+      <TagGroup.Root aria-label='People'>
+        <TagGroup.List>
+          <TagGroup.Tag
+            id='ada'
+            avatar={<span aria-hidden='true'>AL</span>}
+          >
+            Ada
+          </TagGroup.Tag>
+        </TagGroup.List>
+      </TagGroup.Root>,
+    );
+    expect(document.querySelector('.rdk-tag')).toHaveAttribute('data-has-avatar', 'true');
+  });
 });

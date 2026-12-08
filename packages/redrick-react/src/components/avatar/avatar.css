@@ -45,7 +45,7 @@
    * The dot sits outside the circle, so the avatar cannot clip it: `overflow: hidden` moves to the picture
    * and the fallback, which is where a photograph actually needs cropping.
    */
-  .rdk-avatar:has(.rdk-avatar__presence) {
+  .rdk-avatar[data-has-presence] {
     overflow: visible;
   }
 

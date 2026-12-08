@@ -29,7 +29,9 @@ export function statusCell<T>(context: CellContext<T, unknown>) {
 /** Numbers are right-aligned and tabular, so columns of figures line up digit by digit. */
 export function numberCell<T>(context: CellContext<T, unknown>) {
   const value = context.getValue();
-  if (value == null || value === '') return <span className='rdk-data-table__empty'>—</span>;
+  /* The em dash still right-aligns and keeps tabular figures: an empty cell in a numeric column is a
+     number that is missing, not text. */
+  if (value == null || value === '') return <span className='rdk-data-table__number rdk-data-table__empty'>—</span>;
   const format = (context.column.columnDef.meta as { format?: (value: number) => string } | undefined)?.format;
   const numeric = Number(value);
   return (

@@ -125,6 +125,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
       data-tone={tone}
       data-size={size ?? groupSize ?? 'md'}
       data-shape={shape}
+      data-has-avatar={avatar ? 'true' : undefined}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
