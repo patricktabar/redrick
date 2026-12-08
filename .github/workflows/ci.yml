@@ -1,0 +1,56 @@
+name: ci
+
+# The same gate as `pnpm check`, on the machine that is not yours. It is written for GitHub Actions
+# because that is where the repository is going; nothing here runs until the repo is pushed.
+#
+# Deliberately not in this file: publishing. A release is four deliberate commands (see docs/RELEASING.md),
+# and a workflow that can publish is a workflow that can publish by accident.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Browser for the e2e specs
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Gate
+        run: pnpm check
+
+      # The four e2e specs run against the built example; `pnpm check` already starts and stops it.
+      - name: Upload the storybook when the gate fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+          retention-days: 3
