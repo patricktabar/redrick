@@ -224,11 +224,12 @@ stay inside the product, and an arrow on an internal route is a lie. Where a row
 
 ## Not yet
 
-- **Async loading.** No spinner row and no "load more" item.
-- **Link items.** Items perform actions; `href` is not a supported item prop.
-- **Empty state.** An empty menu renders as an empty popover.
-- **Context menu.** No right-click wrapper family.
-- **Density.** The density scale applies; there is no `size` on items.
+- **Context menu.** No right-click wrapper family; `Menu.Trigger` is a press trigger only.
+- **Density.** The density scale applies globally; there is no per-item `size`.
+
+Async loading has shipped (`Menu.Loading`, `Menu.LoadMore`), link items render an anchor, and
+`Menu.EmptyState` is what an empty collection shows — this list said otherwise until the parity audit
+was re-read against the source.
 
 ## Related
 

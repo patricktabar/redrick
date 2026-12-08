@@ -54,4 +54,26 @@ describe('Menu', () => {
     await userEvent.keyboard('{ArrowDown}');
     expect(await screen.findByRole('menu')).toBeInTheDocument();
   });
+
+  it('renders an item with href as a link, not a button', async () => {
+    render(
+      <Menu.Trigger>
+        <Button>Actions</Button>
+        <Menu.Popover>
+          <Menu.Root>
+            <Menu.Item
+              href='/settings'
+              textValue='Settings'
+            >
+              Settings
+            </Menu.Item>
+          </Menu.Root>
+        </Menu.Popover>
+      </Menu.Trigger>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const link = await screen.findByRole('menuitem', { name: 'Settings' });
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '/settings');
+  });
 });

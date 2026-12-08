@@ -43,6 +43,14 @@ block, surface has a border, outline has only a border, ghost is text. That is w
 
 <Canvas of={Stories.EmphasisMatrixGreyscale} />
 
+## Icon-only
+
+`isIconOnly` squares the box to the control height, so a lone icon lines up with the text buttons beside
+it at every size; `shape='circle'` keeps the same box with a full radius. An icon-only button needs
+`aria-label` — its child is decorative, and a button with no accessible name is announced as "button".
+
+<Canvas of={Stories.IconOnly} />
+
 ## Pending
 
 `isPending` keeps the box and drops the content: the spinner replaces the label **and** the icons,

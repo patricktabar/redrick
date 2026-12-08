@@ -17,10 +17,17 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   size?: Size;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
+  /**
+   * A square as wide as it is tall, for a single icon. The label has to come from `aria-label`:
+   * a button with no text and no name is a button a screen reader announces as "button".
+   */
+  isIconOnly?: boolean;
+  /** Corner treatment of an icon-only button. `square` follows the control ladder, `circle` is round. */
+  shape?: 'square' | 'circle';
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { emphasis, variant, tone = 'accent', size = 'md', className, children, startIcon, endIcon, isPending, ...props },
+  { emphasis, variant, tone = 'accent', size = 'md', className, children, startIcon, endIcon, isPending, isIconOnly = false, shape = 'square', ...props },
   ref,
 ) {
   const resolved = emphasis ?? variant ?? 'solid';
@@ -46,6 +53,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       }
       data-tone={tone}
       data-size={size}
+      data-icon-only={isIconOnly ? 'true' : undefined}
+      data-shape={isIconOnly ? shape : undefined}
       className={(renderProps) =>
         cx(
           'rdk-button',

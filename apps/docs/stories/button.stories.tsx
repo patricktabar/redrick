@@ -1,4 +1,5 @@
 import { Button, type Emphasis, type Tone } from '@patricktabar/redrick-react/button';
+import { IconCheck, IconMore, IconPlus, IconSearch, IconX } from '@patricktabar/redrick-react/icons';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -164,6 +165,29 @@ export const Pending: Story = {
       <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
         Width is measured from the hidden label
       </span>
+    </div>
+  ),
+};
+
+/**
+ * Icon-only: same control ladder, square box. `aria-label` is the name — a button with an icon and no
+ * text has nothing else to announce.
+ */
+export const IconOnly: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <div key={size} style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
+          <Button isIconOnly size={size} emphasis='ghost' aria-label='Add' startIcon={<IconPlus />} />
+          <Button isIconOnly size={size} emphasis='outline' aria-label='Search' startIcon={<IconSearch />} />
+          <Button isIconOnly size={size} emphasis='solid' aria-label='Confirm' startIcon={<IconCheck />} />
+          <Button isIconOnly size={size} shape='circle' emphasis='ghost' aria-label='More' startIcon={<IconMore />} />
+          <Button isIconOnly size={size} shape='circle' emphasis='solid' tone='danger' aria-label='Dismiss' startIcon={<IconX />} />
+          <Button size={size} startIcon={<IconPlus />}>
+            Add workspace
+          </Button>
+        </div>
+      ))}
     </div>
   ),
 };

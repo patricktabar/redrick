@@ -32,6 +32,20 @@
       border-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /*
+   * Icon-only: a square whose side is the control height, so it lines up with the text buttons beside it
+   * at every size. The circle is the same box with a full radius — the shape changes, the ladder does not.
+   */
+  .rdk-button[data-icon-only] {
+    inline-size: var(--rdk-button-height);
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  .rdk-button[data-icon-only][data-shape='circle'] {
+    border-radius: var(--rdk-radius-full);
+  }
+
   /* Pending: same box, same fill, only the light says "working". */
   .rdk-button {
     position: relative;

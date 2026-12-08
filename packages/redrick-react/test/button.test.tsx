@@ -67,4 +67,28 @@ describe('Button', () => {
     expect(el).toHaveAttribute('data-size', 'sm');
     expect(el.className).toContain('rdk-button--sm');
   });
+
+  it('drops the inline padding for an icon-only button and keeps its name', () => {
+    render(
+      <Button
+        isIconOnly
+        shape='circle'
+        aria-label='Open settings'
+      >
+        <svg aria-hidden='true' />
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Open settings' });
+    expect(button).toHaveAttribute('data-icon-only', 'true');
+    expect(button).toHaveAttribute('data-shape', 'circle');
+    expect(button).not.toHaveAttribute('data-shape', 'square');
+  });
+
+  it('is a square by default and not icon-only unless asked', () => {
+    const { rerender } = render(<Button isIconOnly aria-label='Add'>+</Button>);
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('data-shape', 'square');
+
+    rerender(<Button>Add</Button>);
+    expect(screen.getByRole('button', { name: 'Add' })).not.toHaveAttribute('data-icon-only');
+  });
 });

@@ -21,6 +21,21 @@ The verdict column is the decision this analysis asks for: **adopt** (we should 
 **document** (it exists, it is just invisible), **deliberate** (a composition choice, not a prop),
 **later** (real, but behind the publish milestone).
 
+## Re-audit, same day
+
+Twelve of the thirteen rows below were already built when they were marked `adopt`: the analysis was read
+against a tree that had moved on (checked the day the icon-only shape landed). Each row was re-read in the
+family source, not from the previous table, and the ones that were invisible are now named in the docs:
+`Menu.Loading`, `Menu.LoadMore`, `Menu.EmptyState`, `href` on menu items, `size` on `Dialog.Panel`,
+`maxItems` on `TagGroup.List`, `avatar` on a tag, `toast.promise`, `shape='circle'` on `Skeleton`,
+`Disclosure.Group`, `selectionMode`/`showCheckboxes` on `Tree`, `isIconOnly`/`shape` on `Button`.
+
+Two are newly covered by tests rather than by prose: link items (`menu.test.tsx`) and the icon-only box
+(`button.test.tsx`).
+
+The lesson is in the method column: a status read from a snapshot is a claim about the snapshot, not the
+system. Anything below marked `have` now points at a prop, a part or a test.
+
 ## Sources
 
 | Code | System | Page |
@@ -44,7 +59,7 @@ The verdict column is the decision this analysis asks for: **adopt** (we should 
 | Title / description wired to `aria-labelledby` | all six | **have** | `Dialog.Title`, `Dialog.Description` | — |
 | Close button | R, M, N | **have** | `closeButton` prop, shared `CloseButton` at 28px | — |
 | Full-screen / sheet placements | M (`fullScreen`), N (`centered`) | **partial** | separate `sheet` family rather than a dialog prop | deliberate |
-| Sizes / max width | M (`maxWidth` xs–xl), N (`width`) | **partial** | panel width via CSS variable, no size prop | adopt |
+| Sizes / max width | M (`maxWidth` xs–xl), N (`width`) | **have** | `size` on `Dialog.Panel`, a ladder (`sm`/`md`/`lg`/`xl`/`full`) mapping to tokens | — |
 | Scroll behaviour (`scroll=body / paper`) | M, N | **none** | body scroll is locked, panel scrolls as one block | later |
 | Nested dialogs | R, A | **partial** | React Aria supports it; nothing tests it | document |
 | Outside click / escape control | R (`onInteractOutside`), M (`disableEscapeKeyDown`) | **partial** | `isDismissable`, `isKeyboardDismissDisabled` pass through | document |
@@ -66,9 +81,9 @@ attribute is absent, not that the word did not appear in a grep.
 | Shortcuts column | R (manual), A (`Keyboard`) | **have** | `Menu.Keyboard`, position fixed trailing | — |
 | Icons, indicator side as a parameter | A | **have** | `iconSide`, `indicatorSide` | — |
 | Destructive item + hover fill | R, A | **have** | `tone='danger'`, documented as a guideline | — |
-| Async loading (spinner row + load more) | A | **none** | no `Loading` or `LoadMore` part | adopt |
-| Link items (`href`) | A, N | **none** | items are actions only | adopt |
-| Empty state | A | **none** | — | adopt |
+| Async loading (spinner row + load more) | A | **have** | `Menu.Loading` and `Menu.LoadMore` | — |
+| Link items (`href`) | A, N | **have** | `href`/`target`/`rel` pass to React Aria, which renders an anchor; pinned by `menu.test.tsx` | — |
+| Empty state | A | **have** | `Menu.EmptyState` keeps the panel's padding when the collection is empty | — |
 | Typeahead | R, A | **have** | React Aria's collection typeahead | — |
 | Context menu | R, A | **none** | no wrapper family | later |
 | Placement / collision handling | R, N | **partial** | popover placement props, undocumented for menus | document |
@@ -109,7 +124,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Date **and** time in one field | N (`showTime`) | **partial** | `time-field` is a separate family | deliberate |
 | Date range + presets | N (`presets`), M | **have** | `DateRangePicker.Presets`; ranges passed in, not computed | — |
 | Number: steppers, formatting, addons | N (`formatter`, `addonBefore`) | **partial** | steppers + addons, no formatter/parser | later |
-| Autocomplete: async, multiple with chips, creatable | M, N | **partial** | combobox exists; no async story, no multi-select chips | adopt |
+| Autocomplete: async, multiple with chips, creatable | M, N | **partial** | `ComboBox` passes `allowsCustomValue` and `isLoading` through; no story, and multi-select-with-chips is a different family, not a prop | later |
 | Read-only vs disabled | all six | **partial** | React Aria `isReadOnly` passes through, undocumented | document |
 
 ## 5. Tags
@@ -119,11 +134,11 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Sizes | M, C, N | **have** | `size` sm/md/lg + icon per size | — |
 | Tone / colour | M, N, C | **have** | `tone` | — |
 | Leading icon | M, N, C | **have** | `icon` | — |
-| Avatar in tag | M (`Chip avatar`) | **none** | — | adopt |
+| Avatar in tag | M (`Chip avatar`) | **have** | `avatar` prop on `TagGroup.Tag`; sets `data-has-avatar` for its padding | — |
 | Remove / dismiss | all | **have** | `slot='remove'` | — |
 | Shape: pill vs square | M (`variant`) | **have** | `shape` | — |
 | Selection (filter / checkable tag) | C (`filter`), N (`CheckableTag`) | **partial** | `TagGroup` selection mode, no single-tag checklist story | document |
-| Overflow (`+N`) | — (products do it: Linear, Jira) | **partial** | count logic in story, not a part | adopt |
+| Overflow (`+N`) | — (products do it: Linear, Jira) | **have** | `maxItems` on `TagGroup.List` folds the rest behind a `+N` button that opens the hidden tags | — |
 | Inline edit | — | **none** | out of scope | deliberate |
 
 ## 6. Feedback
@@ -136,7 +151,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Stacking with a fold counter | sonner (`expand`), A | **have** | `maxVisible`, `data-hidden`, fold counter | — |
 | Glass surface | — | **have** | `variant='glass'` | — |
 | Action / undo button | sonner (`action`), C, N | **have** | `ToastContent.action` + `showToast` (5s default), `closeButton` prop | — |
-| Promise toast (`loading → success/error`) | sonner | **none** | — | adopt |
+| Promise toast (`loading → success/error`) | sonner | **have** | `toast.promise(promise, { loading, success, error })` replaces the loading toast in place | — |
 | Pause on hover / focus | sonner (`duration`), A | **have** | `pauseAll`/`resumeAll` on pointer and focus | — |
 | Position (6 placements) | sonner, N | **partial** | fixed to bottom-end by CSS | later |
 
@@ -156,7 +171,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Tones | A, C | **have** | `tone` | — |
 | Segmented / stepped progress | C, N | **none** | — | later |
 | Meter thresholds | A, C | **have** | meter thresholds | — |
-| Skeleton: text lines, block, circle | M, C | **partial** | lines and block; no circle/avatar shape | adopt |
+| Skeleton: text lines, block, circle | M, C | **have** | `lines` for paragraphs, `width`/`height`/`radius` for a block, `shape='circle'` for avatars | — |
 
 ## 7. Navigation
 
@@ -176,7 +191,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Feature | Documented by | Redrick | Verdict |
 | --- | --- | --- | --- |
 | Header, panel, chevron, hover, reduced motion | A, C | **have** | — |
-| Accordion grouping (single open) | A (`DisclosureGroup`) | **partial** | `<details>`-style multiple, no single-open group | adopt |
+| Accordion grouping (single open) | A (`DisclosureGroup`) | **have** | `Disclosure.Group` closes the open panel by default; `allowsMultipleExpanded` opts out | — |
 
 ### Breadcrumbs
 
@@ -191,8 +206,8 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Feature | Documented by | Redrick | Verdict |
 | --- | --- | --- | --- |
 | Caret, keyboard expand/collapse | A, N | **have** | `ExpandButton` (added this cycle) | — |
-| Multi-select with keyboard | A, N (`multiple`) | **none** | single selection only | adopt |
-| Checkbox selection | N (`checkable`) | **none** | — | adopt |
+| Multi-select with keyboard | A, N (`multiple`) | **have** | `Tree` exposes `selectionMode`; the row is the only interactive target | — |
+| Checkbox selection | N (`checkable`) | **have** | `showCheckboxes` draws a checkbox per row, controlled by the tree so `aria-selected` cannot disagree | — |
 | Async child loading | N (`loadData`) | **none** | — | later |
 | Drag and drop | N (`draggable`) | **none** | — | later |
 | Virtualised long lists | N (`virtual`) | **none** | — | later |
@@ -205,7 +220,7 @@ row-as-page, wrap, and drag ordering. Those are three separate builds, not one.
 | Emphasis × tone × size | all six | **have** | `emphasis`, `tone`, `size` | — |
 | Leading / trailing icons | M, N | **have** | `startIcon`, `endIcon` | — |
 | Loading / pending (busy, disabled, spinner) | N (`loading`), M (v6), C (`skeleton`) | **have** | `isPending` on Button | — |
-| Icon-only shape (circle / square) | N (`shape`), C (`icon-only`) | **partial** | `isIconOnly` sizing, no shape prop | adopt |
+| Icon-only shape (circle / square) | N (`shape`), C (`icon-only`) | **have** | `isIconOnly` squares the box to the control height; `shape='circle'` rounds it | — |
 | Link that looks like a button (`href`) | C, M | **none** | compose `Button` inside a link instead | deliberate |
 | Split button (action + menu) | C, M (`ButtonGroup`) | **none** | — | later |
 | Block / full width | N (`block`) | **partial** | CSS, not a prop | deliberate |
