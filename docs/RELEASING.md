@@ -57,6 +57,23 @@ new one has to state its budget instead of inheriting whatever it happens to wei
 out: **problems** (exit 1, fix them now) and **decisions** (licence, repository URL — questions for a
 person; they block `publish` but not the dry run).
 
+## Moving the repository
+
+The URL lives in one place — the root `package.json` — and every package inherits it through `verify`.
+
+```bash
+node tools/release.mjs repo https://github.com/<owner>/<name>
+git remote add origin https://github.com/<owner>/<name>.git
+git push -u origin main --follow-tags
+pnpm release:verify
+```
+
+`verify` refuses to pass while the URL is missing, so a tarball never reaches npm without a source link.
+Two things worth knowing before the first push: the history is 34.5 MiB, of which 37 MB on disk is
+`design-shots/` (408 PNGs) — fine for GitHub, but it is review evidence, not library code, so moving it to
+release assets later is a legitimate cleanup. And `.hermes/` (plans and decisions in progress) is ignored
+on purpose: it is the working notebook, not the record.
+
 ## 4. Publish
 
 ```bash

@@ -5,6 +5,7 @@
  * Four commands, in the order you run them:
  *
  *   status    what would be released, and whether the tree is in a state to release it
+   repo      set the repository URL once, in the root package.json, for every package
  *   version   consume changesets into versions and CHANGELOGs (needs a clean tree on main)
  *   verify    pack every published package and inspect the tarball — the thing npm would receive
  *   publish   ship the tarballs verify produced, in dependency order (refuses without an explicit flag)
@@ -278,6 +279,30 @@ function fail(message) {
 
 /* ---------------------------------------------------------------------------------------------- */
 
+/**
+ * `repo <url>` — one command for the day the repository gets an address.
+ *
+ * The URL lives in the root package.json and every package inherits it through `verify`, so this is the
+ * only edit the move needs on the packaging side. It refuses anything that is not http(s) and it prints
+ * the git commands instead of running them: pushing is a decision, not a cleanup step.
+ */
+function repo(url) {
+  if (!url) fail('usage: node tools/release.mjs repo https://github.com/<owner>/<name>');
+  if (!/^https?:\/\/[^\s]+$/.test(url)) fail(`"${url}" is not an http(s) URL`);
+
+  const path = join(ROOT, 'package.json');
+  const pkg = readJson(path);
+  pkg.repository = { type: 'git', url: url.replace(/\.git$/, '') };
+  pkg.homepage = `${url.replace(/\.git$/, '').replace(/#.*$/, '')}#readme`;
+  writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
+
+  console.log(`repository → ${pkg.repository.url}`);
+  console.log('\nnext, if the remote does not exist yet:');
+  console.log('  git remote add origin ' + url);
+  console.log('  git push -u origin main --follow-tags');
+  console.log('\nthen: pnpm release:verify  (the open decision should be gone)');
+}
+
 switch (command) {
   case 'status':
     status();
@@ -290,6 +315,9 @@ switch (command) {
     break;
   case 'publish':
     publish();
+    break;
+  case 'repo':
+    repo(argv[1]);
     break;
   default:
     fail(`unknown command "${command}" — expected status | version | verify | publish`);
