@@ -112,6 +112,19 @@ describe('redrick-mcp tools', () => {
     expect(out.warnings[0]).toContain('@patricktabar/redrick-react/button');
   });
 
+  it('maps HTML elements onto families and names what does not map', () => {
+    const out = parse(
+      handlers.migrate_html({
+        html: `<div class="card"><button class="btn">Save</button><input type="email" style="color:#333" /><table><tr><td>1</td></tr></table><blink>x</blink></div>`,
+      }),
+    );
+    const families = out.mapped.map((row: { family: string }) => row.family);
+    expect(families).toEqual(expect.arrayContaining(['Button', 'TextField', 'DataTable']));
+    expect(out.absorbed).toEqual(expect.arrayContaining(['tr', 'td']));
+    expect(out.gaps[0]).toContain('<blink>');
+    expect(out.warnings.join(' ')).toContain('inline style');
+  });
+
   it('returns one token by exact name', () => {
     const out = parse(handlers.get_token({ name: 'color-bg-canvas' }));
     expect(out.name).toBe('--rdk-color-bg-canvas');

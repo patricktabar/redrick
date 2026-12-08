@@ -32,8 +32,9 @@ about tokens, component families and theme generation.
 | `get_guide`      | `id`                | one guide's MDX                                                                   |
 | `get_parity`     | `family?`           | what other systems do that Redrick does not, whole or one section                 |
 | `check_snippet`  | `code`              | errors and warnings: unknown families, parts, tokens and literal colours          |
+| `migrate_html`   | `html`              | per element, the family it should become, what a family absorbs, what has no equivalent |
 
-Fourteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
+Fifteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
 `redrick://docs/{id}`, `redrick://AGENTS.md`, `redrick://DESIGN.md`) and two prompts (`build_screen`,
 `audit_palette`).
 

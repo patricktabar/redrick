@@ -308,6 +308,112 @@ export const handlers = {
       : asText({ error: `no section for "${key}"`, sections: sections.filter((s) => s.startsWith('## ')).map((s) => s.split('\n')[0]) });
   },
 
+  /**
+   * Reads an existing HTML fragment and says which family each element should become. It is a mapping,
+   * not a rewrite: the shapes are stable ("a button is a Button"), the classes are not, so what comes
+   * back is a proposal per element plus the things a family cannot do.
+   */
+  migrate_html(args: { html?: string } = {}) {
+    const html = (args.html ?? '').trim();
+    if (!html) return asText({ error: 'html is required — pass the fragment you want mapped' });
+
+    type Rule = { family: string; parts: string[]; note: string };
+    const bySignature = (tag: string, attrs: string): Rule | null => {
+      const type = /type\s*=\s*['"]([a-z]+)['"]/i.exec(attrs)?.[1]?.toLowerCase();
+      const role = /role\s*=\s*['"]([a-z]+)['"]/i.exec(attrs)?.[1]?.toLowerCase();
+      if (role === 'dialog') return { family: 'Dialog', parts: ['Trigger', 'Overlay', 'Panel', 'Title'], note: 'focus trap, scroll lock and Escape stop being your code' };
+      if (role === 'listbox') return { family: 'ListBox', parts: [], note: 'options become a collection, not children' };
+      if (role === 'tablist') return { family: 'Tabs', parts: ['List', 'Tab', 'Panel'], note: 'arrow keys and aria wiring come with it' };
+      switch (tag) {
+        case 'button':
+          return { family: 'Button', parts: ['Button'], note: 'onPress replaces onClick; class names become emphasis and tone' };
+        case 'a':
+          return { family: 'Link', parts: ['Link'], note: 'tone replaces the class; external links add target and a glyph' };
+        case 'form':
+          return { family: 'Form', parts: ['Form'], note: 'validation state moves into the fields' };
+        case 'input':
+          if (type === 'checkbox') return { family: 'Checkbox', parts: ['Checkbox'], note: 'the label is a child, not a sibling' };
+          if (type === 'radio') return { family: 'RadioGroup', parts: ['Root', 'Radio'], note: 'radios belong to a group that names itself' };
+          if (type === 'range') return { family: 'Slider', parts: ['Root', 'Track', 'Thumb'], note: 'value and arrow keys are owned by the slider' };
+          if (type === 'search') return { family: 'SearchField', parts: ['Root', 'Label', 'Control'], note: 'a search field clears itself and announces results' };
+          if (type === 'password') return { family: 'TextField', parts: ['Root', 'Group', 'Control', 'Reveal'], note: 'revealable is opt-in' };
+          return { family: 'TextField', parts: ['Root', 'Label', 'Group', 'Control'], note: 'the label is a part, so it cannot drift from the input' };
+        case 'select':
+          return { family: 'Select', parts: ['Root', 'Trigger', 'Popover', 'ListBox'], note: 'options are a collection with keyboard typeahead' };
+        case 'textarea':
+          return { family: 'TextArea', parts: ['Root', 'Label', 'Control'], note: 'autosize and counter are props' };
+        case 'table':
+          return { family: 'DataTable', parts: ['DataTable'], note: 'columns are data, not markup; use numberCell and statusCell' };
+        case 'dialog':
+          return { family: 'Dialog', parts: ['Trigger', 'Overlay', 'Panel'], note: 'modal semantics, focus restore and Escape are included' };
+        case 'details':
+          return { family: 'Disclosure', parts: ['Root', 'Trigger', 'Panel'], note: 'one open at a time inside a Disclosure.Group' };
+        case 'nav':
+          return { family: 'Breadcrumbs', parts: ['Root', 'Item', 'Link'], note: 'a sidebar is NavigationTree instead; a trail is Breadcrumbs' };
+        case 'progress':
+          return { family: 'ProgressBar', parts: ['ProgressBar'], note: 'tone replaces ad-hoc colours; neutral is the default' };
+        case 'mark':
+          return { family: 'Badge', parts: ['Badge'], note: 'emphasis and tone replace the class' };
+        case 'hr':
+          return { family: 'Separator', parts: ['Separator'], note: 'logical, so it mirrors in RTL' };
+        case 'img':
+          return { family: 'Avatar', parts: ['Root', 'Image', 'Fallback'], note: 'a round image with a fallback is an avatar; anything else stays an img' };
+        case 'h1':
+        case 'h2':
+        case 'h3':
+          return { family: 'Typography', parts: [], note: 'type roles replace heading tags; keep the semantic level' };
+        default:
+          return null;
+      }
+    };
+
+    const LAYOUT = new Set(['div', 'section', 'main', 'header', 'footer', 'article', 'aside', 'p', 'span']);
+    // Parts of a family that has already been proposed: they do not need their own row, they need to be
+    // inside it. A <tr> is not a gap, it is a DataTable waiting to happen.
+    const ABSORBED = new Set(['label', 'option', 'optgroup', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'caption', 'li', 'ul', 'ol', 'summary', 'br', 'strong', 'em', 'small', 'time']);
+    const mapped: { element: string; family: string; parts: string[]; note: string }[] = [];
+    const layout: string[] = [];
+    const absorbed: string[] = [];
+    const gaps: string[] = [];
+    const warnings: string[] = [];
+    const seen = new Set<string>();
+
+    for (const match of html.matchAll(/<([a-z][a-z0-9-]*)(\s[^>]*)?>/gi)) {
+      const tag = match[1]!.toLowerCase();
+      const attrs = match[2] ?? '';
+      const rule = bySignature(tag, attrs);
+      const signature = `${tag}${attrs}`.replace(/\s+/g, ' ').slice(0, 80);
+      if (rule) {
+        if (!seen.has(rule.family)) {
+          seen.add(rule.family);
+          mapped.push({ element: `<${tag}${/type\s*=\s*['"]([a-z]+)['"]/i.exec(attrs) ? ` type="${/type\s*=\s*['"]([a-z]+)['"]/i.exec(attrs)![1]}"` : ''}>`, ...rule });
+        }
+      } else if (LAYOUT.has(tag)) {
+        if (!layout.includes(tag)) layout.push(tag);
+      } else if (ABSORBED.has(tag)) {
+        if (!absorbed.includes(tag)) absorbed.push(tag);
+      } else if (!seen.has(tag)) {
+        seen.add(tag);
+        gaps.push(`<${tag}> has no family — keep it as markup, or say what behaviour it carries`);
+      }
+      if (/\sstyle\s*=/.test(attrs)) warnings.push(`inline style on <${tag}>: literal colours and spacing are what a theme cannot repaint`);
+      if (/class\s*=\s*['"][^'"]*\b(btn|button|card|input|modal|dropdown|chip)\b/i.test(attrs)) {
+        warnings.push(`class names on <${tag}> describe a component ("${/class\s*=\s*['"]([^'"]+)['"]/i.exec(attrs)?.[1] ?? ''}") — after the swap the class should not be needed`);
+      }
+      if (signature.length > 120) break;
+    }
+
+    return asText({
+      summary: { families: mapped.length, layoutOnly: layout.length, absorbed: absorbed.length, gaps: gaps.length },
+      mapped,
+      layoutOnly: layout,
+      absorbed,
+      gaps,
+      warnings: [...new Set(warnings)],
+      next: 'call get_family or get_docs for each mapped family, and check_snippet on the result',
+    });
+  },
+
   get_token(args: { name: string }) {
     const name = args.name.startsWith('--') ? args.name : `--rdk-${args.name}`;
     const token = tokensFor().find((entry) => entry.name === name);

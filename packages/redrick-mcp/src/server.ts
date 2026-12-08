@@ -213,6 +213,17 @@ export function createServer() {
   );
 
   server.registerTool(
+    'migrate_html',
+    {
+      title: 'Map existing HTML onto Redrick families',
+      description:
+        'Reads an HTML fragment and says which family each element should become, which elements a family absorbs, and which have no equivalent. Use it before rewriting a page: the shapes are stable, the class names are not.',
+      inputSchema: { html: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.migrate_html(args)) }] }),
+  );
+
+  server.registerTool(
     'audit_theme',
     {
       title: 'Audit two brand colours',
