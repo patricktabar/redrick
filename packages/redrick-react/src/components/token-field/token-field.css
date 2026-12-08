@@ -39,7 +39,7 @@
     padding: var(--rdk-space-50) var(--rdk-space-150);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
     font-size: var(--rdk-font-size-label-sm);
   }
 

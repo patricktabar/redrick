@@ -19,20 +19,12 @@
       "field": {
         "$type": "color",
         "$value": "{color.neutral.3}",
-        "$description": "Fill for single-line controls. Same step as the canvas, so an input reads as a hole in the card it sits on."
+        "$description": "The fill of a single-line control: a window to the page, so it takes the canvas step. Its own name because a theme may want fields to diverge from the page later."
       },
       "sunken": {
         "$type": "color",
         "$value": "{color.neutral.4}",
         "$description": "Recessed content: table headers, wells, code blocks. Step 4 in light, step 1 in dark."
-      },
-      "subtle": {
-        "$type": "color",
-        "$value": "{color.neutral.2}"
-      },
-      "inset": {
-        "$type": "color",
-        "$value": "{color.neutral.3}"
       },
       "hover": {
         "$type": "color",

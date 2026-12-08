@@ -75,8 +75,6 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const semantics: Record<string, string> = {
     'color.bg.canvas': canvas,
     'color.bg.surface': at('neutral', ladder.surface),
-    'color.bg.subtle': at('neutral', ladder.surface),
-    'color.bg.inset': at('neutral', 3),
     'color.bg.hover': at('neutral', 4),
     'color.bg.active': at('neutral', 5),
     'color.fg.default': ensureContrast(at('neutral', 12), canvas, 7),

@@ -10,9 +10,9 @@
     border-radius: var(--rdk-radius-sm);
     background: linear-gradient(
       90deg,
-      var(--rdk-color-bg-inset) 0%,
+      var(--rdk-color-bg-sunken) 0%,
       var(--rdk-color-bg-hover) 50%,
-      var(--rdk-color-bg-inset) 100%
+      var(--rdk-color-bg-sunken) 100%
     );
     background-size: 200% 100%;
     animation: rdk-skeleton-shimmer 1.6s linear infinite;

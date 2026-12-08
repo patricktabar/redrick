@@ -109,7 +109,7 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
     color: var(--rdk-color-fg-muted);
     cursor: pointer;
     flex: none;

@@ -166,7 +166,7 @@
     inline-size: 20px;
     block-size: 20px;
     border-radius: 50%;
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
     color: var(--rdk-color-fg-muted);
     font-size: 10px;
     font-weight: 600;
@@ -201,13 +201,13 @@
 
   .rdk-data-table__detail {
     padding: var(--rdk-space-200) var(--rdk-space-300) var(--rdk-space-300);
-    background: var(--rdk-color-bg-subtle);
+    background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-muted);
   }
 
   /* A group row is a summary, not a record: quieter fill, heavier label, and a count that reads as a unit. */
   .rdk-data-table__group-row > [role='gridcell'] {
-    background: var(--rdk-color-bg-subtle);
+    background: var(--rdk-color-bg-surface);
   }
 
   .rdk-data-table__group-row {

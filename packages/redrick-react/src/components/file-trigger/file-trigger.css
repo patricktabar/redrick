@@ -11,7 +11,7 @@
     padding: var(--rdk-space-400);
     border: 1px dashed var(--rdk-color-border-strong);
     border-radius: var(--rdk-radius-surface);
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-md);
     text-align: center;

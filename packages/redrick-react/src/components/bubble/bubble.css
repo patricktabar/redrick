@@ -4,7 +4,7 @@
    * column read as one person speaking rather than three boxes.
    */
   .rdk-bubble {
-    --rdk-bubble-bg: var(--rdk-color-bg-subtle);
+    --rdk-bubble-bg: var(--rdk-color-bg-surface);
     --rdk-bubble-fg: var(--rdk-color-fg-default);
     --rdk-bubble-border: transparent;
 
@@ -43,7 +43,7 @@
   }
 
   .rdk-bubble[data-variant='muted'] {
-    --rdk-bubble-bg: var(--rdk-color-bg-muted, var(--rdk-color-bg-subtle));
+    --rdk-bubble-bg: var(--rdk-color-bg-muted, var(--rdk-color-bg-surface));
     --rdk-bubble-fg: var(--rdk-color-fg-muted);
   }
 

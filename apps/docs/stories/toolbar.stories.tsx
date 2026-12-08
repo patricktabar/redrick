@@ -108,7 +108,7 @@ export const GlassBar: Story = {
               alignItems: 'center',
               padding: '0 var(--rdk-space-200)',
               borderRadius: 'var(--rdk-radius-sm)',
-              background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-subtle)',
+              background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
               color: 'var(--rdk-color-fg-muted)',
               fontFamily: 'var(--rdk-font-family-label-md)',
               fontSize: 'var(--rdk-font-size-label-md)',

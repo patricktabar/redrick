@@ -16,7 +16,7 @@ const Slide = ({ n }: { n: number }) => (
       placeItems: 'center',
       blockSize: 180,
       borderRadius: 'var(--rdk-radius-lg)',
-      background: 'var(--rdk-color-bg-subtle)',
+      background: 'var(--rdk-color-bg-surface)',
       color: 'var(--rdk-color-fg-muted)',
       fontFamily: 'var(--rdk-font-family-title-sm)',
     }}

@@ -9,7 +9,7 @@
     display: inline-flex;
     padding: 2px;
     border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
 
     --rdk-segmented-height: calc(28px * var(--rdk-scale-space));
     --rdk-segmented-font: var(--rdk-font-size-label-sm);

@@ -49,7 +49,7 @@
   }
 
   details > .rdk-trace__line:hover {
-    background: var(--rdk-color-bg-subtle);
+    background: var(--rdk-color-bg-surface);
   }
 
   details > .rdk-trace__line:focus-visible {

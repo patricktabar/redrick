@@ -19,7 +19,7 @@ const DARK = [0.128, 0.168, 0.212, 0.26, 0.33, 0.38, 0.44, 0.52, 0.64, 0.7, 0.79
  */
 export const SURFACE_LADDER = {
   light: { raised: 1, surface: 2, canvas: 3, field: 3, sunken: 4 },
-  dark: { sunken: 1, canvas: 2, surface: 3, raised: 4, field: 4 },
+  dark: { sunken: 1, canvas: 2, surface: 3, raised: 4, field: 2 },
 } as const;
 
 /** Hue of a colour in OKLCH degrees, so a ramp can lean toward another. */

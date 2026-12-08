@@ -71,8 +71,8 @@ const darkValue = (name) => themedValue(darkCss, name);
 const COLORS = [
   ['canvas', 'color.bg.canvas'],
   ['surface', 'color.bg.surface'],
-  ['surface-subtle', 'color.bg.subtle'],
   ['surface-sunken', 'color.bg.sunken'],
+  ['surface-field', 'color.bg.field'],
   ['surface-hover', 'color.bg.hover'],
   ['ink', 'color.fg.default'],
   ['ink-muted', 'color.fg.muted'],

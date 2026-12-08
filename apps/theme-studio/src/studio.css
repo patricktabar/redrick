@@ -371,7 +371,7 @@ body {
   gap: 2px;
   padding: 2px;
   border-radius: var(--rdk-radius-sm);
-  background: var(--rdk-color-bg-subtle);
+  background: var(--rdk-color-bg-surface);
 }
 
 .stage__tab {
@@ -407,7 +407,7 @@ body {
   scrollbar-gutter: stable both-edges;
   padding: var(--gutter);
   background:
-    linear-gradient(var(--rdk-color-bg-subtle), var(--rdk-color-bg-subtle)) padding-box,
+    linear-gradient(var(--rdk-color-bg-surface), var(--rdk-color-bg-surface)) padding-box,
     var(--rdk-color-bg-canvas);
 }
 
@@ -528,7 +528,7 @@ body {
   padding: var(--rdk-space-300) var(--gutter);
   border: 1px solid var(--rdk-color-border-subtle);
   border-radius: var(--rdk-radius-surface);
-  background: var(--rdk-color-bg-subtle);
+  background: var(--rdk-color-bg-surface);
 }
 
 .preview-strip-actions {
@@ -731,12 +731,12 @@ body {
 }
 
 .specimen-candidate:hover {
-  background: var(--rdk-color-bg-subtle);
+  background: var(--rdk-color-bg-surface);
 }
 
 .specimen-candidate[data-selected='true'] {
   border-color: var(--rdk-color-accent-8);
-  background: var(--rdk-color-bg-subtle);
+  background: var(--rdk-color-bg-surface);
 }
 
 .specimen-name {

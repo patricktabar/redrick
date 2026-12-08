@@ -3,7 +3,7 @@
     --rdk-switch-track-w: calc(36px * var(--rdk-scale-space));
     --rdk-switch-track-h: calc(20px * var(--rdk-scale-space));
     --rdk-switch-thumb: calc(16px * var(--rdk-scale-space));
-    --rdk-switch-bg: var(--rdk-color-bg-inset);
+    --rdk-switch-bg: var(--rdk-color-bg-sunken);
     --rdk-switch-bg-on: var(--rdk-tone-accent-solid);
 
     display: inline-flex;

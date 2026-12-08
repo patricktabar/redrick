@@ -16,7 +16,7 @@
     overflow: hidden;
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-radius-md);
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
   }
 
   .rdk-code__bar {
@@ -26,7 +26,7 @@
     gap: var(--rdk-space-200);
     padding: var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-100) var(--rdk-space-300);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
-    background: var(--rdk-color-bg-subtle);
+    background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);

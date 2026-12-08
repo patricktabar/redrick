@@ -67,7 +67,7 @@ function buildTheme(host: HTMLElement): Extension {
         color: readVar(host, '--rdk-color-fg-subtle'),
         border: 'none',
       },
-      '.cm-activeLine': { backgroundColor: readVar(host, '--rdk-color-bg-subtle') },
+      '.cm-activeLine': { backgroundColor: readVar(host, '--rdk-color-bg-surface') },
       '.cm-activeLineGutter': { backgroundColor: 'transparent' },
       '&.cm-focused': { outline: `2px solid ${readVar(host, '--rdk-color-focus-ring')}`, outlineOffset: '-2px' },
       '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': {

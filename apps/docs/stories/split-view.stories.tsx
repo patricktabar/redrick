@@ -11,7 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Pane = ({ side }: { side: string }) => (
-  <div style={{ padding: 'var(--rdk-space-300)', blockSize: '100%', background: 'var(--rdk-color-bg-subtle)' }}>
+  <div style={{ padding: 'var(--rdk-space-300)', blockSize: '100%', background: 'var(--rdk-color-bg-surface)' }}>
     {side}
   </div>
 );

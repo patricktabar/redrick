@@ -57,7 +57,7 @@
   }
 
   .rdk-link--surface {
-    --rdk-link-bg: var(--rdk-color-bg-subtle);
+    --rdk-link-bg: var(--rdk-color-bg-surface);
     --rdk-link-bg-hover: var(--rdk-color-bg-hover);
     --rdk-link-fg: var(--rdk-color-fg-default);
     --rdk-link-border: var(--rdk-color-border-subtle);

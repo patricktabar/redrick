@@ -74,7 +74,7 @@
   }
 
   .rdk-button[data-emphasis='surface'] {
-    --rdk-button-bg: var(--rdk-color-bg-subtle);
+    --rdk-button-bg: var(--rdk-color-bg-surface);
     --rdk-button-bg-hover: var(--rdk-color-bg-hover);
     --rdk-button-fg: var(--rdk-color-fg-default);
     --rdk-button-border: var(--rdk-color-border-subtle);

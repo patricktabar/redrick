@@ -13,7 +13,7 @@
     gap: var(--rdk-space-25);
     padding: var(--rdk-space-25);
     border-radius: var(--rdk-radius-control);
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
   }
 
   .rdk-toggle-group[data-orientation='vertical'] {

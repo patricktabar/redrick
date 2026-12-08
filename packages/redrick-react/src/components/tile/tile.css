@@ -17,7 +17,7 @@
     place-items: center;
     aspect-ratio: 16 / 9;
     border-radius: var(--rdk-radius-md);
-    background: var(--rdk-color-bg-subtle);
+    background: var(--rdk-color-bg-surface);
     overflow: hidden;
   }
 

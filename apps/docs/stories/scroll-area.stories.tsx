@@ -35,7 +35,7 @@ export const Horizontal: Story = {
         {Array.from({ length: 12 }, (_, i) => (
           <div
             key={i}
-            style={{ width: 120, height: 80, background: 'var(--rdk-color-bg-inset)' }}
+            style={{ width: 120, height: 80, background: 'var(--rdk-color-bg-sunken)' }}
           />
         ))}
       </div>

@@ -59,7 +59,7 @@
 
   /* Filled header: the row sits on a quiet grey, the way our tracks and table heads do. */
   .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__trigger {
-    background: var(--rdk-color-bg-inset);
+    background: var(--rdk-color-bg-sunken);
   }
 
   .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__trigger[data-hovered] {
