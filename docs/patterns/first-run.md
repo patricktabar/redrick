@@ -11,6 +11,7 @@ sections:
 rhythm: 64px (space-1200) above the block, 16px between title, description and actions, 32px to secondary paths.
 type: headline display-md or title-lg, body body in fg-muted, one accent element on the page and it is the primary action.
 avoid: a tour with five steps on top of an empty page; a checklist of ten things; an empty table with column headers and no rows; "no data found".
+sources: govuk-patterns
 checklist:
 - The first action is reachable in one click from here.
 - The page explains what will appear, not what is missing.

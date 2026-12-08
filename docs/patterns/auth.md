@@ -11,6 +11,7 @@ sections:
 rhythm: 32px from title to form, 16px between fields, 8px from field to its error, 24px to the secondary actions.
 type: title title-lg, labels label, helper body-sm in fg-muted, error body-sm in danger.
 avoid: two primary buttons; a remember-me checkbox that changes the security model without saying so; errors that appear only at the top of the page; a password field with no reveal.
+sources: nng-form-space, wcag-name-role
 checklist:
 - The error sits under the field it belongs to and the field keeps the user's input.
 - The primary action is disabled only while a request is in flight, never until the form is "valid".

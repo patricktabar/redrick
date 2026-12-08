@@ -1,6 +1,6 @@
 # Settings — a page of decisions
 
-intent: settings preferences configuration configure account profile admin options toggles permissions members billing
+intent: settings preferences preference configuration configure account profile admin options toggles notification notifications permissions members billing
 when: the user changes how the product behaves. Nothing here is content; everything is a decision with a consequence.
 priority: the decision that is most often changed first, then the ones with consequences, then the ones nobody touches.
 sections:
@@ -11,6 +11,7 @@ sections:
 rhythm: between sections 40px (space-1000), between rows 0 with a 1px border-subtle and 16px inside, label to description 2px.
 type: section heading title-sm, row label body medium, description body-sm in fg-muted, values in mono only when they are identifiers.
 avoid: a card per setting; a save button per row when a page-level save is available; a switch that needs a modal to explain itself; settings that save silently with no confirmation of what changed.
+sources: nng-form-space, govuk-patterns
 checklist:
 - Every row says what changes if the switch flips.
 - Saving is either per page or per row, never both on one screen.

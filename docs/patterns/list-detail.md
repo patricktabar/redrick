@@ -12,6 +12,7 @@ sections:
 rhythm: header to table 16px (space-400), between filters and table 8px (space-200), inside the detail 16px blocks (space-400).
 type: page title title-lg, count label-sm in fg-muted, row primary body-sm medium, row secondary body-sm in fg-muted, detail title title-md.
 avoid: a detail that replaces the list with no way back; a modal on top of a table on top of a page; actions that only exist inside the detail when they apply to the whole list.
+sources: nng-proximity, govuk-patterns
 checklist:
 - The list keeps working while the detail is open (no lost scroll, no lost selection).
 - Selection survives filtering; the count says what is selected.

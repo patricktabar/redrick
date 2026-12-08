@@ -202,6 +202,8 @@ export interface DesignPattern {
   type: string;
   avoid: string[];
   checklist: string[];
+  /** Ids from `_sources.md`: what the rules in this file were read from. */
+  sources: string[];
   body: string;
 }
 
@@ -224,7 +226,8 @@ export function loadPatterns(): DesignPattern[] {
       continue;
     }
     for (const file of readdirSync(folder)) {
-      if (!file.endsWith('.md')) continue;
+      // `_` files are the index of sources, not a pattern.
+      if (!file.endsWith('.md') || file.startsWith('_')) continue;
       const text = readFileSync(`${folder}/${file}`, 'utf8');
       const lines = text.split('\n');
       const name = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? file;
@@ -261,6 +264,7 @@ export function loadPatterns(): DesignPattern[] {
         type: field('type'),
         avoid: list('avoid'),
         checklist: block('checklist', /^-\s+/),
+        sources: list('sources'),
         body: text,
       });
     }
@@ -268,6 +272,33 @@ export function loadPatterns(): DesignPattern[] {
   }
   patternsCache = found.sort((a, b) => a.name.localeCompare(b.name));
   return patternsCache;
+}
+
+export interface PatternSource {
+  id: string;
+  title: string;
+  url: string;
+}
+
+/** The citation index: `- \`id\` — Title, Publisher — https://…`. Unlisted ids resolve to themselves. */
+export function loadSources(): Record<string, PatternSource> {
+  const map: Record<string, PatternSource> = {};
+  for (const dir of patternsDirs) {
+    let text: string;
+    try {
+      text = readFileSync(`${fileURLToPath(dir)}/_sources.md`, 'utf8');
+    } catch {
+      continue;
+    }
+    for (const line of text.split('\n')) {
+      const match = /^-\s+`([a-z0-9-]+)`\s+—\s+(.+?)\s+—\s+(https?:\S+)$/.exec(line.trim());
+      if (!match) continue;
+      const [, id, title, url] = match;
+      map[id!] = { id: id!, title: title!.replace(/\s+/g, ' '), url: url! };
+    }
+    break;
+  }
+  return map;
 }
 
 export interface DocSection {

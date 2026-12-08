@@ -12,6 +12,7 @@ sections:
 rhythm: page header to first block 32px (space-800), between blocks 24px (space-600), between cards 12px (space-300), inside a card 8px (space-200).
 type: page title title-lg, metric value metric, metric label label-sm, section heading title-sm, table body body-sm, secondary text body-sm in fg-muted.
 avoid: a card inside a card; two primary buttons; a chart without its time window; a metric without comparison; more than one accent-coloured action above the fold.
+sources: nng-hierarchy, nng-proximity, m3-spacing
 checklist:
 - Every number answers "compare to what?" — delta, unit, or a sparkline.
 - Something is the page's single most important element, and it is above the fold.

@@ -234,6 +234,17 @@ export function createServer() {
   );
 
   server.registerTool(
+    'check_plan',
+    {
+      title: 'Check a page against its pattern',
+      description:
+        'The rules the archetypes state, reduced to what code shows: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative. It cannot see the rendered page.',
+      inputSchema: { code: z.string(), pattern: z.string().optional() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.check_plan(args)) }] }),
+  );
+
+  server.registerTool(
     'migrate_html',
     {
       title: 'Map existing HTML onto Redrick families',

@@ -124,6 +124,36 @@ describe('redrick-mcp tools', () => {
     expect(parse(handlers.plan_page({ intent: 'browse all customers' })).matched.id).toBe('list-detail');
   });
 
+  it('checks a page against the rules its pattern states', () => {
+    const out = parse(
+      handlers.check_plan({
+        code: `
+          <Button>Save</Button><Button emphasis='solid'>Publish</Button><Button>Delete</Button>
+          <DataTable data={rows} columns={cols} />
+          <AreaChart data={d} />
+          <div style={{ marginTop: 13, color: '#ff0000' }} />
+        `,
+      }),
+    );
+    expect(out.ok).toBe(false);
+    expect(out.errors.join(' ')).toContain('3 primary actions');
+    expect(out.errors.join(' ')).toContain('#ff0000');
+    expect(out.errors.join(' ')).toContain('aria-label');
+    expect(out.warnings.join(' ')).toContain('off the space ladder');
+    expect(out.warnings.join(' ')).toContain('ChartTable');
+  });
+
+  it('passes a page that follows its pattern', () => {
+    const out = parse(
+      handlers.check_plan({
+        code: `<Button emphasis='solid'>Create project</Button>
+               <DataTable data={rows} columns={cols} aria-label='Projects' />
+               <AreaChart data={d} /><ChartTable data={d} />`,
+      }),
+    );
+    expect(out.errors).toEqual([]);
+  });
+
   it('admits when no archetype fits instead of guessing', () => {
     const out = parse(handlers.plan_page({ intent: 'zebra' }));
     expect(out.matched).toBeNull();
@@ -133,6 +163,7 @@ describe('redrick-mcp tools', () => {
   it('lists the archetypes with what each is for', () => {
     const out = parse(handlers.list_patterns());
     expect(out.count).toBeGreaterThanOrEqual(6);
+    expect(out.patterns.every((row: { sources: string[] }) => row.sources.length > 0)).toBe(true);
     expect(out.patterns.map((row: { id: string }) => row.id)).toEqual(
       expect.arrayContaining(['dashboard', 'auth', 'settings', 'list-detail', 'first-run', 'form-page']),
     );

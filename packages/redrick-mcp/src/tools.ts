@@ -7,6 +7,7 @@ import {
   listGuides,
   loadDocsIndex,
   loadPatterns,
+  loadSources,
   parityFor,
   findPreset,
   importSpecifier,
@@ -313,7 +314,13 @@ export const handlers = {
     const patterns = loadPatterns();
     return asText({
       count: patterns.length,
-      patterns: patterns.map((pattern) => ({ id: pattern.id, name: pattern.name, when: pattern.when, intent: pattern.intent })),
+      patterns: patterns.map((pattern) => ({
+        id: pattern.id,
+        name: pattern.name,
+        when: pattern.when,
+        sections: pattern.sections.length,
+        sources: pattern.sources,
+      })),
     });
   },
 
@@ -370,8 +377,69 @@ export const handlers = {
         avoid: best.pattern.avoid,
       },
       checklist: best.pattern.checklist,
+      sources: best.pattern.sources.map((id) => loadSources()[id] ?? { id, title: id, url: '' }),
       alternatives,
       next: 'call get_family for each family named in the sections, then check_snippet on the result',
+    });
+  },
+
+  /**
+   * The gate the patterns describe. Every rule here is one an archetype states in prose, reduced to the
+   * part a machine can see in the code: how many primary actions there are, whether spacing came from the
+   * ladder, whether a chart has a text alternative, whether a table has a name.
+   *
+   * It cannot see the rendered page, so it will not tell you a layout looks wrong. It can tell you when
+   * the page contradicts its own pattern.
+   */
+  check_plan(args: { code?: string; pattern?: string } = {}) {
+    const code = args.code ?? '';
+    if (!code.trim()) return asText({ error: 'code is required — pass the page or component you want checked' });
+
+    const errors: string[] = [];
+    const warnings: string[] = [];
+    const LADDER = [0, 1, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64];
+    const TOKEN = (px: number) => `space-${([0, 25, 50, 100, 150, 200, 300, 400, 600, 800, 1200, 1600][LADDER.indexOf(px)] ?? '?')}`;
+
+    // One primary action per screen is the rule every pattern repeats.
+    const primaries = [...code.matchAll(/<(Button|Link|SplitButton)\b([^>]*)>/g)].filter(([, , attrs]) => {
+      const emphasis = /emphasis\s*=\s*['"]([a-z]+)['"]/.exec(attrs ?? '')?.[1];
+      return emphasis === undefined || emphasis === 'solid';
+    });
+    if (primaries.length > 2) errors.push(`${primaries.length} primary actions — a screen has one, two if one of them is a confirm/cancel pair`);
+    else if (primaries.length === 2) warnings.push('two primary-weight actions; make sure one of them is the cancel of the other');
+
+    // Spacing written by hand is the other thing the patterns forbid: the rhythm is a token, not a number.
+    for (const match of code.matchAll(/\b(margin|padding|gap)[A-Za-z]*\s*:\s*['"]?(\d+)(px)?['"]?/g)) {
+      const px = Number(match[2]);
+      if (!LADDER.includes(px)) {
+        const nearest = [...LADDER].sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0]!;
+        warnings.push(`${match[0]} is off the space ladder; nearest is ${TOKEN(nearest)} (${nearest}px)`);
+      }
+    }
+
+    for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+      errors.push(`literal colour ${match[0]} — a theme cannot repaint it`);
+    }
+
+    if (/(<Tile\b[\s\S]{0,400}<Tile\b)|(className=['"][^'"]*\bcard\b[^'"]*['"][\s\S]{0,200}<div[^>]*className=['"][^'"]*\bcard\b)/.test(code)) {
+      warnings.push('a card inside a card — the patterns put nesting at page → card → raised and no deeper');
+    }
+
+    for (const match of code.matchAll(/<DataTable\b([^>]*)>/g)) {
+      if (!/aria-label|aria-labelledby/.test(match[1] ?? '')) errors.push('a DataTable without aria-label — the table needs a name');
+    }
+
+    const charts = [...code.matchAll(/<(AreaChart|BarChart|LineChart|ScatterChart|ActivityRing)\b/g)].length;
+    if (charts > 0 && !/ChartTable/.test(code)) {
+      warnings.push(`${charts} chart(s) and no ChartTable — the same data as a table is the text alternative`);
+    }
+
+    return asText({
+      ok: errors.length === 0,
+      pattern: args.pattern ?? null,
+      errors,
+      warnings,
+      measured: { primaryActions: primaries.length, charts },
     });
   },
 
