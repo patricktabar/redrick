@@ -68,6 +68,22 @@ A description is persistent help; an error replaces it while the field is invali
 
 <Canvas of={Stories.Disabled} />
 
+## Waiting and revealing
+
+Two states a hand-rolled field always gets wrong, so they are props:
+
+| Prop              | On                          | What it does |
+| ----------------- | --------------------------- | ------------ |
+| `isPending`       | `TextField.Root`            | spinner at the trailing edge, `aria-busy` on the control, field stays editable — freezing input on every round trip is a field nobody can type in |
+| `revealable`      | `TextField.Root`, `type='password'` | adds a show/hide toggle with `aria-pressed`; the value survives the flip. Opt-in, because revealing a credential is a policy, not a nicety |
+
+`TextField.Pending` and `TextField.Reveal` still exist: place one yourself and the root stops drawing
+its own, which is what you want when the affordance belongs somewhere else in the group.
+
+<Canvas of={Stories.Pending} />
+
+<Canvas of={Stories.Password} />
+
 ## Tokens
 
 | Variable                 | Default                      |

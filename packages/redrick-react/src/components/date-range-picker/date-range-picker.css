@@ -13,6 +13,42 @@
     padding: 0;
   }
 
+  /* Quick ranges: a row of chips at the top of the popover, separated from the calendar by a hairline. */
+  .rdk-daterange__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-50);
+    padding: var(--rdk-space-100);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-daterange__preset {
+    padding: var(--rdk-space-50) var(--rdk-space-150);
+    font: inherit;
+    font-size: var(--rdk-font-size-body-sm);
+    color: var(--rdk-color-fg-muted);
+    background: var(--rdk-color-bg-surface);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-full);
+    cursor: pointer;
+  }
+
+  .rdk-daterange__preset:hover {
+    color: var(--rdk-color-fg-default);
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-daterange__preset[aria-pressed='true'] {
+    color: var(--rdk-tone-accent-text);
+    background: var(--rdk-tone-accent-subtle);
+    border-color: var(--rdk-tone-accent-border-quiet);
+  }
+
+  .rdk-daterange__preset:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   /* Same ladder as every other control: 28 / 32 / 40. */
   .rdk-daterange[data-size='sm'] .rdk-date__group {
     block-size: var(--rdk-space-control-height-sm);

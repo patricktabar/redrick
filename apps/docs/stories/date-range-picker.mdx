@@ -43,6 +43,28 @@ import '@patricktabar/redrick-react/date-range-picker/styles.css';
 
 <Canvas of={Stories.Playground} />
 
+## Presets
+
+Quick ranges are chips at the top of the popover. The ranges are **passed in**, not computed: "this month"
+means a calendar month, "last 7 days" means seven including or excluding today — those are product
+decisions, and a primitive that guesses them is a primitive you have to fight.
+
+```tsx
+<DateRangePicker.Popover>
+  <DateRangePicker.Presets
+    presets={[
+      { id: 'week', label: 'Last 7 days', start: parseDate('2026-05-04'), end: parseDate('2026-05-10') },
+    ]}
+  />
+  <RangeCalendar.Root>…</RangeCalendar.Root>
+</DateRangePicker.Popover>
+```
+
+Pressing a chip sets the value through the picker's state and closes the popover; the chip reads
+`aria-pressed` while its exact range is the selected one.
+
+<Canvas of={Stories.WithPresets} />
+
 ## Empty
 
 <Canvas of={Stories.Empty} />

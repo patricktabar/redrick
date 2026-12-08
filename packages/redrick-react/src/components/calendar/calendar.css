@@ -76,8 +76,7 @@
     outline: none;
   }
 
-  .rdk-calendar__cell > div,
-  .rdk-calendar__cell .react-aria-CalendarCell {
+  .rdk-calendar__cell {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,32 +87,32 @@
     cursor: pointer;
   }
 
-  .rdk-calendar__cell[data-outside-month] > div {
+  .rdk-calendar__cell[data-outside-month] {
     color: var(--rdk-color-fg-subtle);
   }
 
-  .rdk-calendar__cell[data-hovered] > div {
+  .rdk-calendar__cell[data-hovered] {
     background: var(--rdk-color-bg-hover);
   }
 
-  .rdk-calendar__cell[data-selected] > div {
+  .rdk-calendar__cell[data-selected] {
     background: var(--rdk-tone-accent-solid);
     color: var(--rdk-tone-accent-on-solid);
     font-weight: var(--rdk-font-weight-label-md);
   }
 
-  .rdk-calendar__cell[data-focus-visible] > div {
+  .rdk-calendar__cell[data-focus-visible] {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 1px;
   }
 
-  .rdk-calendar__cell[data-unavailable] > div {
+  .rdk-calendar__cell[data-unavailable] {
     color: var(--rdk-color-fg-subtle);
     text-decoration: line-through;
     cursor: not-allowed;
   }
 
-  .rdk-calendar__cell[data-disabled] > div {
+  .rdk-calendar__cell[data-disabled] {
     color: var(--rdk-color-fg-subtle);
     cursor: not-allowed;
   }

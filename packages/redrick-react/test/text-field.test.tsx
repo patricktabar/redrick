@@ -76,4 +76,60 @@ describe('TextField', () => {
     );
     expect(screen.getByLabelText('X').className).toMatch(/mine$/);
   });
+
+  it('reveals a password only when the field asks for it', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <TextField.Root
+        type='password'
+        revealable
+        defaultValue='hunter2'
+      >
+        <TextField.Label>Password</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+        </TextField.Group>
+      </TextField.Root>,
+    );
+    const input = screen.getByLabelText('Password');
+    expect(input).toHaveAttribute('type', 'password');
+
+    const toggle = screen.getByRole('button', { name: 'Show password' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await user.click(toggle);
+
+    // The value survives the flip: type changes, the field does not reset.
+    expect(input).toHaveAttribute('type', 'text');
+    expect(input).toHaveValue('hunter2');
+    expect(screen.getByRole('button', { name: 'Hide password' })).toHaveAttribute('aria-pressed', 'true');
+
+    rerender(
+      <TextField.Root
+        type='password'
+        defaultValue='hunter2'
+      >
+        <TextField.Label>Password</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+        </TextField.Group>
+      </TextField.Root>,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(input).toHaveAttribute('type', 'password');
+  });
+
+  it('shows the wait inside the field without disabling it', () => {
+    render(
+      <TextField.Root isPending>
+        <TextField.Label>Slug</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+        </TextField.Group>
+      </TextField.Root>,
+    );
+    const input = screen.getByLabelText('Slug');
+    expect(input).toHaveAttribute('aria-busy', 'true');
+    expect(input).not.toBeDisabled();
+    expect(document.querySelector('.rdk-field__pending')).not.toBeNull();
+  });
 });

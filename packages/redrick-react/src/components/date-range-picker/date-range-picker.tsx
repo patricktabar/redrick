@@ -2,6 +2,7 @@ import {
   Button as RACButton,
   DateInput as RACDateInput,
   DateRangePicker as RACDateRangePicker,
+  DateRangePickerStateContext,
   DateSegment as RACDateSegment,
   FieldError as RACFieldError,
   Group as RACGroup,
@@ -18,7 +19,7 @@ import {
   type TextProps,
 } from 'react-aria-components';
 import type { DateValue } from '@internationalized/date';
-import { forwardRef } from 'react';
+import { forwardRef, useContext, type ReactNode } from 'react';
 import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
@@ -152,6 +153,53 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function DateRangePicke
   );
 });
 
+export interface DatePreset {
+  id: string;
+  label: ReactNode;
+  start: DateValue;
+  end: DateValue;
+}
+
+/**
+ * Chips that jump to a range. A preset is a product decision — "this month" means a calendar month,
+ * "last 7 days" means seven — so the ranges are passed in rather than computed here. Place it inside
+ * `<DateRangePicker.Popover>`, above the calendar.
+ */
+const Presets = forwardRef<HTMLDivElement, { className?: string; presets: DatePreset[]; label?: string }>(
+  function DateRangePickerPresets({ className, presets, label = 'Quick ranges', ...props }, ref) {
+    const state = useContext(DateRangePickerStateContext);
+    if (!state) return null;
+    const { start, end } = state.value;
+    return (
+      <div
+        ref={ref}
+        role='group'
+        aria-label={label}
+        className={cx('rdk-daterange__presets', className)}
+        {...props}
+      >
+        {presets.map((preset) => {
+          const active = Boolean(start && end && start.compare(preset.start) === 0 && end.compare(preset.end) === 0);
+          return (
+            <button
+              key={preset.id}
+              type='button'
+              className='rdk-daterange__preset'
+              aria-pressed={active}
+              onClick={() => {
+                state.setValue({ start: preset.start, end: preset.end });
+                state.close();
+              }}
+            >
+              {preset.label}
+            </button>
+          );
+        })}
+      </div>
+    );
+  },
+);
+
 const Description = forwardRef<HTMLElement, TextProps>(function DateRangePickerDescription(
   { className, ...props },
   ref,
@@ -187,6 +235,7 @@ export const DateRangePicker = {
   Segment,
   Button: ButtonSlot,
   Popover,
+  Presets,
   Description,
   Error,
 };

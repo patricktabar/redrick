@@ -13,6 +13,8 @@ export interface FieldStateValue {
   maxLength?: number;
   /** The field is waiting for the server: it says so instead of looking idle. */
   pending?: boolean;
+  /** The field offers a show/hide toggle: a password field with `revealable`. */
+  revealable?: boolean;
   /** Whether a password field is showing what it holds. */
   revealed?: boolean;
   toggleReveal?: () => void;

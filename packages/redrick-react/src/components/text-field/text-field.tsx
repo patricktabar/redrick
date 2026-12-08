@@ -10,7 +10,7 @@ import {
   type TextFieldProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef, useState, type ReactNode } from 'react';
+import { Children, forwardRef, isValidElement, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { FieldStateProvider, useFieldState } from '../../lib/field-state.tsx';
@@ -25,8 +25,13 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
    * freezes on every keystroke's round trip is a field nobody can type in.
    */
   isPending?: boolean;
+  /**
+   * Adds the show/hide toggle to a password field. Off by default and it stays the consumer's call:
+   * some products forbid revealing a credential, and a reveal button is a policy, not a nicety.
+   */
+  revealable?: boolean;
 }>(function TextFieldRoot(
-  { className, size = 'md', type, onChange, value, defaultValue, maxLength, isPending = false, children, ...props },
+  { className, size = 'md', type, onChange, value, defaultValue, maxLength, isPending = false, revealable = false, children, ...props },
   ref,
 ) {
   const [revealed, setRevealed] = useState(false);
@@ -48,6 +53,7 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
         length: current.length,
         maxLength,
         pending: isPending,
+        revealable: revealable && type === 'password',
         revealed,
         toggleReveal: () => setRevealed((prev) => !prev),
       }}
@@ -58,7 +64,8 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
         data-size={size}
         data-pending={isPending ? 'true' : undefined}
         /* The type has to change here: the root owns it, so an input that sets its own is ignored. */
-        type={type === 'password' && revealed ? 'text' : type}
+        /* The toggle is the root's promise: drop `revealable` and the dots come back. */
+        type={type === 'password' && revealable && revealed ? 'text' : type}
         maxLength={maxLength}
         value={value}
         defaultValue={defaultValue}
@@ -76,16 +83,23 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
 
 /** Wraps the input when the field carries addons, an icon or a clear button. */
 const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(function TextFieldGroup(
-  { className, ...props },
+  { className, children, ...props },
   ref,
 ) {
+  const { pending, revealable } = useFieldState();
+  const kids = Children.toArray(children);
+  const placed = (slot: unknown) => kids.some((kid) => isValidElement(kid) && kid.type === slot);
   return (
     <div
       ref={ref}
       data-rdk-sheen='true'
       className={cx('rdk-field__group', className)}
       {...props}
-    />
+    >
+      {children}
+      {revealable && !placed(Reveal) ? <Reveal /> : null}
+      {pending && !placed(Pending) ? <Pending /> : null}
+    </div>
   );
 });
 

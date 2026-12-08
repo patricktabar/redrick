@@ -103,7 +103,7 @@ export const Sizes: Story = {
   ),
 };
 
-/** A field waiting on the server: still editable, visibly busy. */
+/** A field waiting on the server: still editable, visibly busy. `isPending` draws the spinner itself. */
 export const Pending: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', maxWidth: 320 }}>
@@ -116,7 +116,6 @@ export const Pending: Story = {
         <TextField.Group>
           <TextField.Addon>acme.app/</TextField.Addon>
           <TextField.Control />
-          <TextField.Pending />
         </TextField.Group>
         <TextField.Description>Checking whether this slug is taken…</TextField.Description>
       </TextField.Root>
@@ -124,19 +123,22 @@ export const Pending: Story = {
   ),
 };
 
-/** A password field that can show what it holds — a toggle, and a label that says what happens next. */
+/**
+ * A password field that can show what it holds. `revealable` adds the toggle and keeps the value; the
+ * decision to allow it stays with the product, which is why it is opt-in.
+ */
 export const Password: Story = {
   render: () => (
     <div style={{ maxWidth: 320 }}>
       <TextField.Root
         type='password'
+        revealable
         defaultValue='correct-horse-battery'
         aria-label='Password'
       >
         <TextField.Label>Password</TextField.Label>
         <TextField.Group>
           <TextField.Control />
-          <TextField.Reveal />
         </TextField.Group>
       </TextField.Root>
     </div>
