@@ -28,6 +28,9 @@
   .rdk-status[data-tone='accent'] .rdk-status__dot {
     background: var(--rdk-color-accent-bg);
   }
+  .rdk-status[data-tone='info'] .rdk-status__dot {
+    background: var(--rdk-tone-info-solid);
+  }
 
   .rdk-status[data-tone='success'] .rdk-status__dot {
     background: var(--rdk-tone-success-solid);

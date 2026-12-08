@@ -11,6 +11,10 @@ export const facetsSchema = z.object({
       .string()
       .regex(/^#[0-9a-f]{6}$/i)
       .optional(),
+    info: z
+      .string()
+      .regex(/^#[0-9a-f]{6}$/i)
+      .optional(),
     success: z
       .string()
       .regex(/^#[0-9a-f]{6}$/i)

@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './badge.css';
 
-export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 export type BadgeEmphasis = 'subtle' | 'solid' | 'outline';
 export type BadgeSize = '2xs' | 'xs' | 'sm';
 

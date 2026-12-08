@@ -9,7 +9,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const tones: BadgeTone[] = ['neutral', 'accent', 'success', 'warning', 'danger'];
+const tones: BadgeTone[] = ['neutral', 'accent', 'info', 'success', 'warning', 'danger'];
 
 export const Playground: Story = {};
 

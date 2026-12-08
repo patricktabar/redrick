@@ -22,6 +22,17 @@
     --rdk-t-border-quiet: var(--rdk-tone-accent-border-quiet);
     --rdk-t-on-fill: var(--rdk-tone-accent-on-solid);
   }
+  [data-tone='info'] {
+    --rdk-t-fill: var(--rdk-tone-info-solid);
+    --rdk-t-fill-hover: var(--rdk-tone-info-solid-hover);
+    --rdk-t-subtle: var(--rdk-tone-info-subtle);
+    --rdk-t-subtle-hover: var(--rdk-tone-info-subtle-hover);
+    --rdk-t-border: var(--rdk-tone-info-border);
+    --rdk-t-text: var(--rdk-tone-info-text);
+    --rdk-t-on-subtle: var(--rdk-tone-info-on-subtle);
+    --rdk-t-border-quiet: var(--rdk-tone-info-border-quiet);
+    --rdk-t-on-fill: var(--rdk-tone-info-on-solid);
+  }
 
   [data-tone='danger'] {
     --rdk-t-fill: var(--rdk-tone-danger-solid);

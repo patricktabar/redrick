@@ -62,6 +62,11 @@
     border-color: var(--rdk-tone-accent-border-quiet);
     color: var(--rdk-tone-accent-on-subtle);
   }
+  .rdk-tag[data-tone='info'] {
+    background: var(--rdk-tone-info-subtle);
+    border-color: var(--rdk-tone-info-border-quiet);
+    color: var(--rdk-tone-info-on-subtle);
+  }
   .rdk-tag[data-tone='success'] {
     background: var(--rdk-tone-success-subtle);
     border-color: var(--rdk-tone-success-border-quiet);

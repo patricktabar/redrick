@@ -310,6 +310,68 @@
         "$description": "oklch(0.178 0.0673 32.1)"
       }
     },
+    "info": {
+      "1": {
+        "$type": "color",
+        "$value": "#feffff",
+        "$description": "oklch(0.999 0.0011 197.1)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#f1f8ff",
+        "$description": "oklch(0.976 0.0120 247.9)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#e3f0ff",
+        "$description": "oklch(0.950 0.0246 251.9)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#d6eaff",
+        "$description": "oklch(0.929 0.0357 249.5)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#b0d6ff",
+        "$description": "oklch(0.863 0.0701 250.6)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#92c6ff",
+        "$description": "oklch(0.811 0.0978 251.3)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#5ca8f8",
+        "$description": "oklch(0.717 0.1398 251.4)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#2a88e1",
+        "$description": "oklch(0.618 0.1593 251.3)"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#2674c0",
+        "$description": "oklch(0.551 0.1397 251.6)"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#2565a4",
+        "$description": "oklch(0.498 0.1196 251.3)"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#26588b",
+        "$description": "oklch(0.452 0.0996 251.4)"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#001126",
+        "$description": "oklch(0.176 0.0512 251)"
+      }
+    },
     "absolute": {
       "white": {
         "$type": "color",

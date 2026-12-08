@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './info-state.css';
 
-export type InfoStateTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type InfoStateTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 
 export interface InfoStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The mark above the title: an icon, or an illustration when the screen has room for one. */

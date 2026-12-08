@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './timeline.css';
 
-export type TimelineTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type TimelineTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 
 export interface TimelineItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'title'> {
   title: ReactNode;

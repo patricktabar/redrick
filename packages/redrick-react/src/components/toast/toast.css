@@ -103,6 +103,11 @@
     --rdk-toast-border: var(--rdk-tone-accent-border-quiet);
     --rdk-toast-ink: var(--rdk-tone-accent-on-subtle);
   }
+  .rdk-toast[data-tone='info'] {
+    --rdk-toast-bg: var(--rdk-tone-info-subtle);
+    --rdk-toast-border: var(--rdk-tone-info-border-quiet);
+    --rdk-toast-ink: var(--rdk-tone-info-on-subtle);
+  }
 
   .rdk-toast[data-tone]:not([data-tone='neutral']) {
     background: var(--rdk-toast-bg);

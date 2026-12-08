@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './status.css';
 
-export type StatusTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type StatusTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 
 export interface StatusProps extends HTMLAttributes<HTMLSpanElement> {
   /** The colour of the dot, and the meaning it carries. */

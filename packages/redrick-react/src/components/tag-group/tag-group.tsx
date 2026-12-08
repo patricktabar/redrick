@@ -104,7 +104,7 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
 
 export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   children?: ReactNode | ((renderProps: TagRenderProps) => ReactNode);
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
   size?: ControlSize;
   /** `pill` reads as a status chip; `rounded` reads as a label that belongs to a field. */
   shape?: 'pill' | 'rounded';

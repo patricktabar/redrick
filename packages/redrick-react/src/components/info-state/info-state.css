@@ -42,6 +42,10 @@
     background: var(--rdk-tone-accent-subtle);
     color: var(--rdk-tone-accent-text);
   }
+  .rdk-info-state[data-tone='info'] .rdk-info-state__icon {
+    background: var(--rdk-tone-info-subtle);
+    color: var(--rdk-tone-info-text);
+  }
 
   .rdk-info-state[data-tone='success'] .rdk-info-state__icon {
     background: var(--rdk-tone-success-subtle);

@@ -67,6 +67,9 @@
   .rdk-timeline__item[data-tone='accent'] .rdk-timeline__dot {
     background: var(--rdk-color-accent-bg);
   }
+  .rdk-timeline__item[data-tone='info'] .rdk-timeline__dot {
+    background: var(--rdk-tone-info-solid);
+  }
 
   .rdk-timeline__item[data-tone='success'] .rdk-timeline__dot {
     background: var(--rdk-tone-success-solid);

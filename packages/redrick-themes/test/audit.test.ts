@@ -11,6 +11,8 @@ const theme = (overrides: Record<string, string> = {}) => {
     'color.accent.fg': '#ffffff',
     'color.border.default': '#858589',
     'color.focus.ring': '#5a5ce4',
+    'tone.info.solid': '#2674c0',
+    'tone.info.on-solid': '#ffffff',
   };
   return (path: string) => ({ ...base, ...overrides })[path];
 };

@@ -53,6 +53,10 @@
     --rdk-badge-bg: var(--rdk-tone-accent-subtle);
     --rdk-badge-fg: var(--rdk-tone-accent-text);
   }
+  .rdk-badge[data-tone='info'] {
+    --rdk-badge-bg: var(--rdk-tone-info-subtle);
+    --rdk-badge-fg: var(--rdk-tone-info-text);
+  }
 
   .rdk-badge[data-tone='success'] {
     --rdk-badge-bg: var(--rdk-tone-success-subtle);
@@ -78,6 +82,9 @@
   .rdk-badge[data-emphasis='solid'][data-tone='accent'] {
     --rdk-badge-bg: var(--rdk-tone-accent-solid);
   }
+  .rdk-badge[data-emphasis='solid'][data-tone='info'] {
+    --rdk-badge-bg: var(--rdk-tone-info-solid);
+  }
 
   .rdk-badge[data-emphasis='solid'][data-tone='success'] {
     --rdk-badge-bg: var(--rdk-tone-success-solid);
@@ -99,6 +106,10 @@
   .rdk-badge[data-emphasis='outline'][data-tone='accent'] {
     --rdk-badge-border: var(--rdk-tone-accent-border);
     --rdk-badge-fg: var(--rdk-tone-accent-text);
+  }
+  .rdk-badge[data-emphasis='outline'][data-tone='info'] {
+    --rdk-badge-border: var(--rdk-tone-info-border);
+    --rdk-badge-fg: var(--rdk-tone-info-text);
   }
 
   .rdk-badge[data-emphasis='outline'][data-tone='success'] {

@@ -21,7 +21,7 @@ export interface ToastAction {
 export interface ToastContent {
   title: ReactNode;
   description?: ReactNode;
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
   action?: ToastAction;
   /** Work is in flight: the icon slot holds a spinner and the toast announces itself as busy. */
   pending?: boolean;

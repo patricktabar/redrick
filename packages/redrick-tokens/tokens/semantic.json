@@ -67,6 +67,10 @@
       "warning": {
         "$type": "color",
         "$value": "{color.warning.11}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.info.11}"
       }
     },
     "border": {
@@ -355,6 +359,46 @@
       "border-quiet": {
         "$type": "color",
         "$value": "{color.warning.7}",
+        "$description": "Decorative boundary for subtle chips and banners. Below the 3:1 of tone.border on purpose: it separates without shouting, and never marks a control boundary."
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "{color.neutral.1}"
+      }
+    },
+    "info": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.info.3}"
+      },
+      "subtle-hover": {
+        "$type": "color",
+        "$value": "{color.info.4}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.info.8}"
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.info.9}"
+      },
+      "solid-hover": {
+        "$type": "color",
+        "$value": "{color.info.10}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.info.11}"
+      },
+      "on-subtle": {
+        "$type": "color",
+        "$value": "{color.info.10}",
+        "$description": "Text and icons on the subtle fill: one step lighter than tone.text so a chip reads as tinted, not as dark coloured text on a pale box. Passes 4.5:1 on the subtle fill."
+      },
+      "border-quiet": {
+        "$type": "color",
+        "$value": "{color.info.7}",
         "$description": "Decorative boundary for subtle chips and banners. Below the 3:1 of tone.border on purpose: it separates without shouting, and never marks a control boundary."
       },
       "on-solid": {

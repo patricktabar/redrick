@@ -10,7 +10,7 @@ import {
 } from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
 
-const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
+const TONES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as const;
 type Tone = (typeof TONES)[number];
 
 /** Steps that back each tone role, per the 12-step contract. */
@@ -27,6 +27,8 @@ const DEFAULT_SEEDS: Record<Exclude<Tone, 'neutral' | 'accent'>, string> = {
   danger: '#e5484d',
   success: '#2f9e44',
   warning: '#f08c00',
+  /* Information is the one tone that must not follow the family: a warm blue stops reading as "notice". */
+  info: '#1c7ed6',
 };
 
 export interface GeneratedTheme {
@@ -54,6 +56,7 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     danger: synthesizeScale(facets.palette.danger ?? DEFAULT_SEEDS.danger, scheme),
     success: synthesizeScale(facets.palette.success ?? DEFAULT_SEEDS.success, scheme),
     warning: synthesizeScale(facets.palette.warning ?? DEFAULT_SEEDS.warning, scheme),
+    info: synthesizeScale(facets.palette.info ?? DEFAULT_SEEDS.info, scheme),
   };
 
   const tokens: Record<string, string> = {};
@@ -129,7 +132,7 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
 
   // The same trap one level up: ink on a solid tone and the tone's own text colour.
   semantics['color.fg.on-accent'] = ensureContrast(at('neutral', 1), at('accent', 9), 4.5);
-  for (const tone of ['danger', 'success', 'warning'] as const) {
+  for (const tone of ['danger', 'success', 'warning', 'info'] as const) {
     semantics[`color.fg.${tone}`] = ensureContrast(at(tone, 11), canvas, 4.5);
   }
 

@@ -18,8 +18,8 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   children?: ReactNode;
 }
 
-const TONE_ROLE: Record<BannerTone, 'accent' | 'success' | 'warning' | 'danger'> = {
-  info: 'accent',
+const TONE_ROLE: Record<BannerTone, BannerTone> = {
+  info: 'info',
   success: 'success',
   warning: 'warning',
   danger: 'danger',

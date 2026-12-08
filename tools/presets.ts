@@ -36,7 +36,7 @@ const FAMILIES: Family[] = [
 ];
 
 const SCHEMES = ['light', 'dark'] as const;
-const TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
+const TONES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as const;
 
 type Node = { [key: string]: Node | { $type: string; $value: string; $description?: string } };
 
