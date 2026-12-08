@@ -29,3 +29,11 @@ Semantic tones are `neutral`, `accent`, `danger`, `success`, `warning` and `info
 `surface`, `canvas`, `sunken`, with `field` on the canvas step. Nothing is inline-styled and no class
 names are generated at runtime: the CSS is static, so it works behind a strict CSP and with SSR without
 a flash.
+
+## Pairs with
+
+`@patricktabar/redrick-tokens` and `@patricktabar/redrick-fonts` are required; `@patricktabar/redrick-data-table` and `@patricktabar/redrick-react-charts` are separate because of their weight.
+
+---
+
+Part of Redrick. MIT.

@@ -33,3 +33,11 @@ theme.css;        // a scoped block: [data-rdk-theme="my-product"] { --rdk-color
 Semantic tones — `danger`, `success`, `warning`, `info` — keep their own hue by default: a warm blue
 stops reading as "notice". The one thing a family always controls is the neutral ramp, which is where
 the accent tint on surfaces comes from.
+
+## Pairs with
+
+`@patricktabar/redrick-tokens` — `generateTheme` writes the same token names the stylesheet defines, so a generated theme and a shipped one are interchangeable.
+
+---
+
+Part of Redrick. MIT.

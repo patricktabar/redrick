@@ -22,3 +22,11 @@ import '@patricktabar/redrick-react-charts/styles.css';
 
 Categorical colours are derived from the theme's accent at render time — hue-rotated, chroma floored and
 kept at 3:1 against the canvas — so no theme can draw another theme's lines.
+
+## Pairs with
+
+`@patricktabar/redrick-react` for the cards and chrome around a chart, `@patricktabar/redrick-formats` for the numbers in the tooltip.
+
+---
+
+Part of Redrick. MIT.

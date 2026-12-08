@@ -32,3 +32,11 @@ import design from '@patricktabar/redrick-agents/DESIGN.md?raw';
 
 The MCP server (`@patricktabar/redrick-mcp`) serves the same two documents as resources, for an agent that
 has the server but not the files.
+
+## Pairs with
+
+`@patricktabar/redrick-react` is the inventory these documents describe; `@patricktabar/redrick-mcp` serves the same two documents as MCP resources.
+
+---
+
+Part of Redrick. MIT.

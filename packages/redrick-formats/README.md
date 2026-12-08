@@ -19,3 +19,11 @@ formatRelativeTime(new Date(Date.now() - 3_600_000)); // "1 hour ago"
 
 Built on `Intl`, so a locale and a currency are arguments rather than a rewrite. There is no state and
 no React dependency: it works in a server component, a test or a script.
+
+## Pairs with
+
+`@patricktabar/redrick-data-table` and `@patricktabar/redrick-react-charts` — both call these functions for their cells and tooltips, so your markup and theirs format the same way.
+
+---
+
+Part of Redrick. MIT.

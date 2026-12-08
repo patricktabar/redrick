@@ -20,16 +20,22 @@ about tokens, component families and theme generation.
 | ---------------- | ------------------- | --------------------------------------------------------------------------------- |
 | `list_families`  | `tier?`, `status?`  | every family with parts, status and import specifier                              |
 | `get_family`     | `id`                | parts, React Aria exports, axes, CSS variables, import paths and the not-yet list |
+| `get_docs`       | `id`                | the family's MDX page: purpose, anatomy, usage, recipes, accessibility            |
 | `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                      |
+| `get_token`      | `name`              | one token's exact value, by name with or without the `--rdk-` prefix              |
+| `list_presets`   | —                   | the 26 shipped variants (13 families, light and dark) with their seeds            |
+| `get_preset`     | `id`                | the DTCG tokens a preset overrides and the selector that applies it               |
 | `generate_theme` | `neutral`, `accent` | OKLCH ramps, contrast audit result and a CSS block                                |
+| `audit_theme`    | `neutral`, `accent`, `scheme?` | every contrast pair with its ratio and requirement, no CSS              |
 | `search_docs`    | `query`, `limit?`   | matching sections of every page, guide and the parity analysis                    |
 | `list_guides`    | —                   | the cross-family guides with their titles                                         |
 | `get_guide`      | `id`                | one guide's MDX                                                                   |
 | `get_parity`     | `family?`           | what other systems do that Redrick does not, whole or one section                 |
 | `check_snippet`  | `code`              | errors and warnings: unknown families, parts, tokens and literal colours          |
 
-Fourteen tools in total; resources (`redrick://family/{id}`, `preset`, `tokens`, `docs`) and prompts
-(`build_screen`, `audit_palette`) cover the read-only and sequenced cases.
+Fourteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
+`redrick://docs/{id}`, `redrick://AGENTS.md`, `redrick://DESIGN.md`) and two prompts (`build_screen`,
+`audit_palette`).
 
 ## Documentation search
 

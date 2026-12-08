@@ -22,3 +22,11 @@ const columns = [
 
 State and `items` must be identity-stable between renders: TanStack memoises its row model against both,
 and a fresh object literal on every render is an infinite re-render, not an optimisation.
+
+## Pairs with
+
+`@patricktabar/redrick-react` for the surrounding page, `@patricktabar/redrick-tokens` for the stylesheet, `@patricktabar/redrick-formats` for date and currency cells.
+
+---
+
+Part of Redrick. MIT.

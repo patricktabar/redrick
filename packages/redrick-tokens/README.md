@@ -27,3 +27,11 @@ import '@patricktabar/redrick-tokens/themes/redrick-light.css'; // only when cho
 Surfaces come in four steps — `raised`, `surface`, `canvas`, `sunken` — plus `field`, which takes the
 canvas step because a control is a window to the page. Text and borders stay on the neutral hue while
 surfaces lean toward the accent, so a card in this theme is a bed of pale red, not a grey box.
+
+## Pairs with
+
+`@patricktabar/redrick-react` consumes these variables, and `@patricktabar/redrick-fonts` provides the three families the type tokens name.
+
+---
+
+Part of Redrick. MIT.
