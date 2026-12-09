@@ -1,6 +1,17 @@
 {
   "name": "@patricktabar/redrick-fonts",
   "version": "0.1.0",
+  "description": "The orchestrated serif/sans/mono trio Redrick uses, as @font-face CSS and font files.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-fonts"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-fonts#readme",
   "type": "module",
   "exports": {
     "./crimson-pro-latin-wght-italic.woff2": "./dist/crimson-pro-latin-wght-italic.woff2",
@@ -50,5 +61,14 @@
   "scripts": {
     "build": "node build.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "fonts",
+    "typography",
+    "design-system",
+    "serif",
+    "sans-serif",
+    "monospace",
+    "font-face"
+  ]
 }

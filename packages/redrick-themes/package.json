@@ -1,6 +1,17 @@
 {
   "name": "@patricktabar/redrick-themes",
   "version": "0.1.0",
+  "description": "Redrick themes: ready-made light and dark palettes built on 12-step OKLCH scales.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-themes"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-themes#readme",
   "type": "module",
   "exports": {
     ".": {
@@ -32,5 +43,13 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "themes",
+    "oklch",
+    "dark-mode",
+    "light-mode",
+    "css-variables"
+  ]
 }
