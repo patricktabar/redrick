@@ -86,12 +86,6 @@ function status() {
     changelog: existsSync(join(ROOT, 'packages', pkg.name.slice(SCOPE.length), 'CHANGELOG.md')) ? 'yes' : 'no',
   }));
 
-  if (withoutSource.length) {
-    decisions.push(
-      `${withoutSource.length} packages have no "repository" or "homepage": set both once in the root package.json and every tarball inherits them`,
-    );
-  }
-
   console.table(rows);
   console.log(`lockstep:     ${versions.size === 1 ? `${[...versions][0]} across ${packages.length} packages` : `BROKEN — ${[...versions].join(', ')}`}`);
   console.log(`changesets:   ${pending.length} pending${pending.length ? ` (${pending.join(', ')})` : ''}`);
