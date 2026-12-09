@@ -1,6 +1,17 @@
 {
   "name": "@patricktabar/redrick-react",
   "version": "0.1.0",
+  "description": "Redrick's React component families — React Aria semantics, plain CSS surfaces, token-driven styling.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-react"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-react#readme",
   "type": "module",
   "exports": {
     ".": {
@@ -538,5 +549,15 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "react-19",
+    "react-aria",
+    "react-aria-components",
+    "design-system",
+    "component-library",
+    "accessibility",
+    "css-variables"
+  ]
 }

@@ -1,8 +1,26 @@
 {
   "name": "@patricktabar/redrick-react-charts",
   "version": "0.1.0",
-  "type": "module",
   "description": "Recharts wrappers coloured exclusively through Redrick chart tokens, with a table fallback per chart.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-react-charts"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-react-charts#readme",
+  "type": "module",
+  "keywords": [
+    "react",
+    "recharts",
+    "charts",
+    "data-visualization",
+    "design-system",
+    "accessibility"
+  ],
   "license": "MIT",
   "exports": {
     ".": {

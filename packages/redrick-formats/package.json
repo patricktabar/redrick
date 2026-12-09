@@ -1,8 +1,27 @@
 {
   "name": "@patricktabar/redrick-formats",
   "version": "0.1.0",
+  "description": "Intl, wrapped: numbers, currency, dates, bytes, durations — one set of defaults, no dependency.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-formats"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-formats#readme",
   "type": "module",
-  "description": "Intl, wrapped: numbers, currency, dates, bytes, durations \u2014 one set of defaults, no dependency.",
+  "keywords": [
+    "intl",
+    "i18n",
+    "formatting",
+    "dates",
+    "currency",
+    "bytes",
+    "durations"
+  ],
   "license": "MIT",
   "exports": {
     ".": {

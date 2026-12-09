@@ -1,8 +1,26 @@
 {
   "name": "@patricktabar/redrick-mcp",
   "version": "0.1.0",
-  "type": "module",
   "description": "Model Context Protocol server exposing Redrick tokens, families and theme generation.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-mcp#readme",
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "design-tokens",
+    "ai",
+    "claude"
+  ],
   "license": "MIT",
   "exports": {
     ".": {

@@ -1,8 +1,27 @@
 {
   "name": "@patricktabar/redrick-data-table",
   "version": "0.1.0",
-  "type": "module",
   "description": "TanStack Table for the model, React Aria for the semantics, Redrick for the surface.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-data-table"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-data-table#readme",
+  "type": "module",
+  "keywords": [
+    "react",
+    "tanstack-table",
+    "table",
+    "data-grid",
+    "react-aria",
+    "design-system",
+    "accessibility"
+  ],
   "license": "MIT",
   "exports": {
     ".": {

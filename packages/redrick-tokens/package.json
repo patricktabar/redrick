@@ -1,6 +1,17 @@
 {
   "name": "@patricktabar/redrick-tokens",
   "version": "0.1.0",
+  "description": "Redrick design tokens: DTCG JSON compiled by Style Dictionary into CSS custom properties, JS and the schema design tools read.",
+  "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patricktabar/redrick.git",
+    "directory": "packages/redrick-tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/patricktabar/redrick/issues"
+  },
+  "homepage": "https://github.com/patricktabar/redrick/tree/main/packages/redrick-tokens#readme",
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",
@@ -31,5 +42,14 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "style-dictionary",
+    "css-variables",
+    "oklch",
+    "theme"
+  ]
 }
