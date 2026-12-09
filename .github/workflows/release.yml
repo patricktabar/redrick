@@ -1,0 +1,100 @@
+name: release
+
+# Publishing from CI, deliberately: this workflow runs only when a person starts it from the
+# Actions tab, only from `main`, and only after typing "publish" into the confirmation field.
+# It does not invent a second release pipeline — it runs the same four commands as
+# docs/RELEASING.md (status → build → release-check → verify → publish), so a release from
+# here and a release from a terminal produce the same bytes.
+#
+# Auth: NPM_TOKEN is a repository secret holding an npm token that owns @patricktabar.
+# A granular token with "Read and write" on the @patricktabar scope (and 2FA bypass enabled)
+# is enough. The token is never printed; setup-node writes it into .npmrc from the env.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist-tag:
+        description: "npm dist-tag to publish under"
+        type: choice
+        options: [latest, next]
+        default: latest
+      confirm:
+        description: 'Type "publish" to confirm'
+        type: string
+        required: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # tag the release and create the GitHub Release
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      REDRICK_RELEASE: "1"
+
+    steps:
+      - name: Confirm the intent
+        if: inputs.confirm != 'publish'
+        run: |
+          echo "::error::refusing to publish: type \"publish\" into the confirmation field"
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        # no `version:` — the action reads the packageManager pin from package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: What would ship
+        run: pnpm release:status
+
+      - name: Build
+        run: pnpm build
+
+      - name: Guard the source tree
+        run: node tools/release-check.mjs
+
+      - name: Pack and inspect every tarball
+        run: node tools/release.mjs verify
+
+      - name: Publish the verified tarballs
+        run: node tools/release.mjs publish --publish ${{ inputs.dist-tag == 'next' && '--tag-next' || '' }}
+
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
+          TAG="v${VERSION}"
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "::error::tag ${TAG} already exists — publish happened, but the tag was not created"
+            exit 1
+          fi
+          git tag -a "$TAG" -m "Nine packages published in lockstep at ${VERSION} (dist-tag: ${{ inputs.dist-tag }})"
+          git push origin "$TAG"
+          gh release create "$TAG" --generate-notes --title "$TAG"
+
+      - name: Smoke-test the published packages
+        run: |
+          VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
+          mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y >/dev/null
+          npm add "@patricktabar/redrick-react@${VERSION}" "@patricktabar/redrick-tokens@${VERSION}" "@patricktabar/redrick-fonts@${VERSION}"
+          node -e "import('@patricktabar/redrick-react/button').then(m => console.log('Button exported:', !!m.Button))"
+          echo "token themes: $(ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l)"
