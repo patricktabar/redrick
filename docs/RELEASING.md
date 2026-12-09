@@ -4,8 +4,9 @@ Nine packages ship together at one version: `tokens`, `themes`, `fonts`, `format
 `react`, `react-charts`, `agents`, `mcp`. The changeset `fixed` group enforces the lockstep; `docs`,
 `theme-studio` and `example` are private and never published.
 
-There is still no CI. The gate is `pnpm check`, and the release is four commands you run deliberately.
-`tools/release.mjs` is the pipeline; it never publishes on its own.
+The gate runs in CI (`.github/workflows/ci.yml`, the same `pnpm check` on every push and pull request).
+The release is still four deliberate commands, and `tools/release.mjs` never publishes on its own.
+The `release` workflow (see §4) wraps exactly those commands for the day you would rather press a button.
 
 ## 1. What would ship
 
@@ -85,6 +86,23 @@ REDRICK_RELEASE=1 pnpm release:publish --publish
 It publishes the tarballs `verify` produced, in dependency order (tokens → themes → fonts → formats →
 data-table → react → charts → agents → mcp), so `workspace:^` ranges are rewritten by pnpm before the
 upload and never leak. `--tag-next` publishes under the `next` dist-tag instead of `latest`.
+
+### From GitHub Actions
+
+`.github/workflows/release.yml` runs the same pipeline — status, build, `release-check`, `verify`,
+`publish` — and then tags `v<version>` and creates the GitHub Release. It runs only when a person
+starts it (Actions → release → Run workflow), only on `main`, and only after typing `publish` into the
+confirmation field.
+
+One-time setup: add a repository secret `NPM_TOKEN` holding an npm token that can publish
+`@patricktabar/*` (a granular token with read/write on the scope, 2FA bypass enabled). The workflow
+writes it into `.npmrc` through `setup-node` and never prints it.
+
+The workflow ends with the same consumer smoke test as below, run against the exact version it just
+published, so a broken tarball fails the release instead of a consumer's first `npm add`.
+
+Not enabled: `npm publish --provenance`. Provenance needs a public source repository; while this repo
+is private, publishing carries no attestation. Revisit when it goes public.
 
 ## 5. After
 
