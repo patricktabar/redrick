@@ -12,6 +12,11 @@ registry: https://registry.npmjs.org/
 # so a checkout behaves the same everywhere, and keep it at the Windows-safe length.
 virtualStoreDirMaxLength: 60
 
+# Fail loudly at install time when a machine runs an unsupported package-manager version,
+# instead of letting it silently produce a node_modules that breaks at dev/build time.
+# (The root `preinstall` script covers package managers that predate this setting.)
+engineStrict: true
+
 # pnpm 10+ blocks postinstall scripts by default; esbuild needs its binary link.
 allowBuilds:
   esbuild: true
