@@ -127,7 +127,6 @@ export function DataTable<T>({
 
   // TanStack returns functions that React Compiler cannot memoize safely; the compiler skips this
   // component, which is the documented trade-off for headless table state.
-  // eslint-disable-next-line react-hooks/incompatible-library
   /*
    * TanStack memoizes its row model against the identity of `state` and of the arrays inside it. A
    * fresh object literal per render (and `groupBy ?? []`) made every render look like a state change:
