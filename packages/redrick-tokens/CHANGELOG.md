@@ -1,0 +1,124 @@
+# @patricktabar/redrick-tokens
+
+## 0.2.0
+
+### Minor Changes
+
+- 7027a05: Adds **Atelier**: a warm paper-and-terracotta theme family (neutral `#887052`, accent `#c25e3e`, olive
+  success `#7a8a3c`), in light and dark. The library is now 26 audited variants across 13 families.
+  
+  ```
+  import '@patricktabar/redrick-tokens/themes/atelier-light.css';
+  document.documentElement.dataset.rdkTheme = 'atelier-light';
+  ```
+  
+  Every preset also gains `color.overlay`, which the theme block previously left to `:root`.
+- 54784fb: Every single-line form family accepts `size` (`sm` / `md` / `lg`), published as `data-size` and mapped
+  onto `--rdk-space-control-height-sm|md|lg` — 28 / 32 / 40px, the heights the buttons already use. It
+  covers TextField, TextArea, SearchField, NumberField, ComboBox, Select, DateField, TokenField,
+  Checkbox, Radio and Switch (the toggles scale their box or track: 14/16/20px, 28×16/36×20/44×24);
+  `select`'s `size` prop previously existed but changed nothing.
+  
+  Inline padding stays at `--rdk-space-control-x` at all three sizes, so the box grows without the
+  horizontal rhythm drifting.
+- 5bc8702: `@patricktabar/redrick-tokens/density.css` ships three density levels — `compact`, `comfortable`,
+  `spacious` — as `data-rdk-density` rules that set `--rdk-scale-space` (28px, 32px and 36px controls).
+  The rules are unlayered so a theme preset cannot pin the scale back to 1, and they leave type size and
+  radii alone. The layer order in `redrick-react/styles.css` now names `rdk.density` for consumers who
+  place it inside a layer of their own.
+- bb7d752: Dialogs gain `Dialog.Header`, an opt-in `dividers` panel that runs full-bleed rules under the header
+  and over the footer, a `glass` panel fill, and a `shade` on the overlay: `flat`, `blend` (top-to-bottom
+  gradient) or `glass` (frosted scrim). The title is sans — `title-lg` no longer inherits the headline
+  serif, because a dialog title announces a task rather than setting a scene.
+  
+  Surfaces become shared behaviour: `data-rdk-surface='glass|glass-thin'`,
+  `data-rdk-scrim='flat|blend|glass'` and two gradient washes, backed by a real blur scale
+  (`--rdk-blur-sm|md|lg|xl`) plus glass fill, glass highlight, and scrim top/bottom stops.
+- ee8e5af: `--rdk-color-bg-field` gives single-line controls a fill one step off the surface they sit on (light
+  neutral 2, dark neutral 3), so a text field, select, combo box, date field, number stepper, token field
+  and text area read as controls before they are focused. Previously they were white on white with a
+  single border. Select and combo-box triggers had also picked up the popover surface by mistake and now
+  use the field fill.
+- 057359c: Iconography is a system concern now.
+  
+  - `--rdk-icon-size-sm|md|lg|xl` (12/16/20/24px) join the token set, and a `.rdk-icon` utility maps
+    them to a data attribute. Icons are always `currentColor`, so a tone on the parent is the whole API.
+  - Every hand-rolled SVG and text glyph inside the families is now a Lucide icon: select and combo-box
+    chevrons, search magnifier and clear, tag remove, toast and banner dismiss, date-picker calendar,
+    calendar navigation and the menu submenu caret. `⋯` in the example's row actions became
+    `MoreHorizontal`.
+  - Lucide is an internal implementation detail: slots stay typed as `ReactNode`, so consumers can pass
+    their own icon set without fighting ours.
+- df9a482: The preset library is real: **24 audited variants** across 12 families (redrick, kanagawa, rose-pine,
+  forest, ember, ocean, plum, slate, sand, crimson, carbon, violet), each in light and dark.
+  
+  - `tools/presets.ts` generates every variant from two seeds, writes the DTCG override files and the
+    manifest, and exits non-zero if any variant fails the contrast audit.
+  - `@patricktabar/redrick-tokens/themes/index.css` imports all variants in one line, and
+    `presets.json` ships the manifest so a theme switcher reads ids and schemes from the package.
+  - The engine now falls back to pure black or white when a hue-preserving contrast nudge stalls; two
+    accent-on-solid pairs (forest, carbon) were stuck at 4.06:1 against a 4.5 requirement.
+  - `apps/example` switches themes from the rail using that manifest, so a preset change is visible
+    across every page instead of in swatches.
+- e8e1cbd: **The default theme is red.** `redrick-light` and `redrick-dark` are generated from `#6f6764` (warm grey)
+  and `#cc2936` (vermilion) instead of violet-grey and indigo: accent `#c33a3f` light and `#e25858` dark,
+  ink `#13100f`, and 5.1:1 on the accent. Nothing consumes the packages yet, so this is a visual change, not
+  a migration — but every screenshot, `DESIGN.md` and preset in `apps/` moves with it.
+  
+  **Surfaces take a cast from the accent.** `synthesizeScale` accepts an optional `SurfaceTint`; the theme
+  generator passes the accent hue, leans the whole neutral ramp 35% toward it and adds chroma to the first
+  four steps. Redrick's page becomes `#fef3f0` with `#fffbfa` cards; Kanagawa's surfaces come out cool
+  blue. Borders lean with the surfaces, because a pink card beside a violet border reads as two greys.
+- 0ef6dea: Four background roles instead of two: `--rdk-color-bg-canvas`, `-surface`, `-raised` and `-sunken`,
+  resolved per scheme at build time (light 2/1/1/3, dark 1/2/3/1). Dialogs, sheets, popovers, menus,
+  toasts, selects and combo boxes move to `-raised`; table headers to `-sunken`; the page is the canvas
+  and cards are surfaces. Previously canvas and surface held one value, so hierarchy could only come
+  from borders. See ADR 0009.
+- a658644: Subtle colour surfaces get their own ink: `--rdk-tone-<x>-on-subtle` (ramp step 10) and
+  `--rdk-tone-<x>-border-quiet` (step 7). Tags and banners now use them, so a chip reads as tinted
+  rather than as near-black text inside a pale box with a loud border. `tone.text` (step 11) stays the
+  role for coloured text on the canvas — links, selected rows, validation messages — where 6:1+ on a
+  light background is the point. Contrast on the subtle fill: 4.9–5.4:1 for the new ink, 2.0:1 for the
+  quiet border, which is decorative and never marks a control boundary.
+- ca802e8: Typography: three orchestrated families and a real text-colour scale.
+  
+  - **`@patricktabar/redrick-fonts` (new).** Self-hosted variable fonts with their OFL licences: Inter for
+    UI, Source Serif 4 for prose, JetBrains Mono for identifiers. Import `inter.css`, `serif.css`,
+    `mono.css`; the token stack falls back to system fonts when they are absent.
+  - **Headings and display roles are now 600** (`ui` profile), so a page title anchors the hierarchy
+    instead of just being large.
+  - **Text colour has importance levels and tone accents.** `fg-default` / `fg-muted` / `fg-subtle` cover
+    primary, secondary and tertiary text, and `fg-accent`, `fg-success`, `fg-warning`, `fg-danger` carry
+    meaning. `TextTone` gains `success` and `warning`.
+  - **`Text` accepts `family='sans' | 'serif' | 'mono'`**, so prose, UI copy and identifiers share one
+    component. `strong` inside text is 600 rather than 700, and body roles use `text-wrap: pretty` to
+    avoid widows.
+
+### Patch Changes
+
+- d8eafe5: Two defects found by composing the families into a real screen (`apps/example`):
+  
+  - **Dialog backdrop was invisible.** `dialog.css` read `--rdk-color-overlay`, which no token file ever
+    emitted, so the overlay computed to `rgba(0,0,0,0)`. There is now a semantic `color.overlay` token
+    (40% of `neutral-12`, 60% of `neutral-1` in the dark preset), exposed on the component as the
+    documented `--rdk-dialog__overlay` variable.
+  - **Single-line controls disagreed on height.** Text field, number field and search field were 32px
+    while select, combo box and date field hardcoded 36px. All of them now read the new
+    `--rdk-space-control-height` token (32px at the default scale), so a form's controls share one height.
+- 2973463: `presets.json` now carries each family's palette seeds (`neutral`, `accent`) beside its defaults, so an
+  authoring tool can start from the same values the shipped CSS was generated from. The theme studio
+  builds its preset list from the manifest instead of holding its own copy; verified that clicking
+  Kanagawa, Forest and Crimson changes the generated accent (`#5971a3` → `#2a873b` → `#be3b62`).
+- 384501b: Selected and disabled states read as states instead of tints:
+  
+  - A `ToggleButtonGroup` is a track (`bg-inset`, 2px inset) with the selected segment on `bg-surface`
+    plus the surface elevation, so a segmented control is legible at a glance. Buttons gained
+    `--rdk-button-shadow` for that lift.
+  - Untoned tags use `tone.neutral.border-quiet`, matching their toned siblings in the same row.
+  - Disabled controls render at 65% instead of 50% opacity, which keeps the label above 4.5:1 while the
+    mark stays muted.
+  - `space.field-gap` is 8px (was 6), the same step as `control-y`.
+- c750698: Serif belongs to headings, not body copy. `display-*` and `headline-*` roles now resolve to Source
+  Serif 4 while `title-*`, `body-*` and `label-*` stay on Inter and `code` stays on JetBrains Mono, so a
+  page title reads as editorial without turning paragraphs into book text. Metrics stay sans: pass
+  `family='sans'` with `numeric` on the `Text` component for large tabular values.
