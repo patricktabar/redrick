@@ -1,0 +1,154 @@
+# @patricktabar/redrick-react
+
+## 0.2.0
+
+### Minor Changes
+
+- f46f3f9: New `Avatar` family: `Avatar.Root`, `Avatar.Image`, `Avatar.Fallback` and `Avatar.Group`.
+  
+  - Sizes are roles (`sm` 24px, `md` 32px, `lg` 40px, `xl` 48px) driven by `--rdk-avatar-size`; shape is
+    `circle` for people and `rounded` for workspaces.
+  - The root publishes `data-state` (`loading` / `loaded` / `error`): the image stays hidden until it
+    loads, and the fallback (initials or an icon) shows while loading and on failure, so a broken URL
+    never renders an empty box.
+  - `Avatar.Fallback` is always `aria-hidden` and `Avatar.Group` takes an `aria-label`, because the
+    person's name belongs in the adjacent text, not in a second announcement.
+  - Component variables: `--rdk-avatar-size`, `--rdk-avatar-bg`, `--rdk-avatar-fg`, `--rdk-avatar-ring`.
+- 54784fb: Every single-line form family accepts `size` (`sm` / `md` / `lg`), published as `data-size` and mapped
+  onto `--rdk-space-control-height-sm|md|lg` — 28 / 32 / 40px, the heights the buttons already use. It
+  covers TextField, TextArea, SearchField, NumberField, ComboBox, Select, DateField, TokenField,
+  Checkbox, Radio and Switch (the toggles scale their box or track: 14/16/20px, 28×16/36×20/44×24);
+  `select`'s `size` prop previously existed but changed nothing.
+  
+  Inline padding stays at `--rdk-space-control-x` at all three sizes, so the box grows without the
+  horizontal rhythm drifting.
+- bb7d752: Dialogs gain `Dialog.Header`, an opt-in `dividers` panel that runs full-bleed rules under the header
+  and over the footer, a `glass` panel fill, and a `shade` on the overlay: `flat`, `blend` (top-to-bottom
+  gradient) or `glass` (frosted scrim). The title is sans — `title-lg` no longer inherits the headline
+  serif, because a dialog title announces a task rather than setting a scene.
+  
+  Surfaces become shared behaviour: `data-rdk-surface='glass|glass-thin'`,
+  `data-rdk-scrim='flat|blend|glass'` and two gradient washes, backed by a real blur scale
+  (`--rdk-blur-sm|md|lg|xl`) plus glass fill, glass highlight, and scrim top/bottom stops.
+- ee8e5af: `--rdk-color-bg-field` gives single-line controls a fill one step off the surface they sit on (light
+  neutral 2, dark neutral 3), so a text field, select, combo box, date field, number stepper, token field
+  and text area read as controls before they are focused. Previously they were white on white with a
+  single border. Select and combo-box triggers had also picked up the popover surface by mistake and now
+  use the field fill.
+- 057359c: Iconography is a system concern now.
+  
+  - `--rdk-icon-size-sm|md|lg|xl` (12/16/20/24px) join the token set, and a `.rdk-icon` utility maps
+    them to a data attribute. Icons are always `currentColor`, so a tone on the parent is the whole API.
+  - Every hand-rolled SVG and text glyph inside the families is now a Lucide icon: select and combo-box
+    chevrons, search magnifier and clear, tag remove, toast and banner dismiss, date-picker calendar,
+    calendar navigation and the menu submenu caret. `⋯` in the example's row actions became
+    `MoreHorizontal`.
+  - Lucide is an internal implementation detail: slots stay typed as `ReactNode`, so consumers can pass
+    their own icon set without fighting ours.
+- 2c49128: `Menu.Item` gains `icon`, `shortcut` and `emphasis='danger'`, and renders a trailing selection
+  indicator whose shape follows the role React Aria assigns (checkbox for multiple, radio for single).
+  Rows use the control height so the density scale reaches menus, the highlight radius is derived from
+  the surface radius minus the menu inset, presses squeeze 2%, and destructive items take a danger
+  hover. `data-rdk-texture='grain'` and `data-rdk-gradient='accent-soft|neutral-soft'` join the shared
+  surface utilities.
+  
+  The icon set now exports from the package root, and includes `IconCopy`.
+- 384501b: Selected and disabled states read as states instead of tints:
+  
+  - A `ToggleButtonGroup` is a track (`bg-inset`, 2px inset) with the selected segment on `bg-surface`
+    plus the surface elevation, so a segmented control is legible at a glance. Buttons gained
+    `--rdk-button-shadow` for that lift.
+  - Untoned tags use `tone.neutral.border-quiet`, matching their toned siblings in the same row.
+  - Disabled controls render at 65% instead of 50% opacity, which keeps the label above 4.5:1 while the
+    mark stays muted.
+  - `space.field-gap` is 8px (was 6), the same step as `control-y`.
+- 0ef6dea: Four background roles instead of two: `--rdk-color-bg-canvas`, `-surface`, `-raised` and `-sunken`,
+  resolved per scheme at build time (light 2/1/1/3, dark 1/2/3/1). Dialogs, sheets, popovers, menus,
+  toasts, selects and combo boxes move to `-raised`; table headers to `-sunken`; the page is the canvas
+  and cards are surfaces. Previously canvas and surface held one value, so hierarchy could only come
+  from borders. See ADR 0009.
+- a658644: Subtle colour surfaces get their own ink: `--rdk-tone-<x>-on-subtle` (ramp step 10) and
+  `--rdk-tone-<x>-border-quiet` (step 7). Tags and banners now use them, so a chip reads as tinted
+  rather than as near-black text inside a pale box with a loud border. `tone.text` (step 11) stays the
+  role for coloured text on the canvas — links, selected rows, validation messages — where 6:1+ on a
+  light background is the point. Contrast on the subtle fill: 4.9–5.4:1 for the new ink, 2.0:1 for the
+  quiet border, which is decorative and never marks a control boundary.
+- ca802e8: Typography: three orchestrated families and a real text-colour scale.
+  
+  - **`@patricktabar/redrick-fonts` (new).** Self-hosted variable fonts with their OFL licences: Inter for
+    UI, Source Serif 4 for prose, JetBrains Mono for identifiers. Import `inter.css`, `serif.css`,
+    `mono.css`; the token stack falls back to system fonts when they are absent.
+  - **Headings and display roles are now 600** (`ui` profile), so a page title anchors the hierarchy
+    instead of just being large.
+  - **Text colour has importance levels and tone accents.** `fg-default` / `fg-muted` / `fg-subtle` cover
+    primary, secondary and tertiary text, and `fg-accent`, `fg-success`, `fg-warning`, `fg-danger` carry
+    meaning. `TextTone` gains `success` and `warning`.
+  - **`Text` accepts `family='sans' | 'serif' | 'mono'`**, so prose, UI copy and identifiers share one
+    component. `strong` inside text is 600 rather than 700, and body roles use `text-wrap: pretty` to
+    avoid widows.
+
+### Patch Changes
+
+- d8eafe5: Two defects found by composing the families into a real screen (`apps/example`):
+  
+  - **Dialog backdrop was invisible.** `dialog.css` read `--rdk-color-overlay`, which no token file ever
+    emitted, so the overlay computed to `rgba(0,0,0,0)`. There is now a semantic `color.overlay` token
+    (40% of `neutral-12`, 60% of `neutral-1` in the dark preset), exposed on the component as the
+    documented `--rdk-dialog__overlay` variable.
+  - **Single-line controls disagreed on height.** Text field, number field and search field were 32px
+    while select, combo box and date field hardcoded 36px. All of them now read the new
+    `--rdk-space-control-height` token (32px at the default scale), so a form's controls share one height.
+- 5bc8702: `@patricktabar/redrick-tokens/density.css` ships three density levels — `compact`, `comfortable`,
+  `spacious` — as `data-rdk-density` rules that set `--rdk-scale-space` (28px, 32px and 36px controls).
+  The rules are unlayered so a theme preset cannot pin the scale back to 1, and they leave type size and
+  radii alone. The layer order in `redrick-react/styles.css` now names `rdk.density` for consumers who
+  place it inside a layer of their own.
+- 142ed90: Single-line controls share one inline padding and one height: text, search, number, select, combo,
+  date and token fields now read `--rdk-space-control-x`, and the token field's hardcoded 36px box is
+  `--rdk-space-control-height` like every other control. Text areas follow the same inline padding.
+- f4974b3: Focus is visible again inside grouped fields. Search, combo box, number field, date field and token
+  field drew their ring from `[data-focus-within]`, which React Aria 1.22 does not emit on those
+  wrappers — keyboard focus inside them had no indicator. The selectors now match `:focus-within` as
+  well, so the ring appears whether or not the data attribute is there.
+  
+  Sheet and toast close buttons and menu items also gained explicit `:focus-visible` rings, and the
+  date-range-picker carries the date-picker trigger rule it was missing because it never imports that
+  stylesheet.
+- f7f9f77: Three defects the sizes grid surfaced:
+  
+  - `RadioGroup` never forwarded its size to the options, so a group asked for `sm` or `lg` rendered
+    `md` boxes. `Radio` now inherits from the group and may still override it.
+  - The search field had no `lg` rule and silently fell back to `md`; the whole control ladder is now
+    28 / 32 / 40 like every other single-line field.
+  - `NumberField.Increment` and `NumberField.Decrement` were the same component with no `slot`, so
+    rendering a number field threw "a slot prop is required".
+- ba55353: Three more defects found by the component gallery in `apps/example`:
+  
+  - **Slider thumbs floated 8px above the track.** Redrick's `translate: -50% -50%` was applied on top of
+    the `transform: translate(-50%,-50%)` React Aria already writes inline, doubling the offset. The
+    component no longer declares its own translate; the thumb sits centred on the track.
+  - **Off switches had no visible boundary.** The track fill is `bg-inset`, roughly 1.1:1 against a card,
+    below the 3:1 WCAG 1.4.11 requires for a control indicator. The track now carries an inset ring from
+    `--rdk-color-border-default` (overridable as `--rdk-switch-track-border`), like every other control.
+  - **Search fields were a fixed 240px and clipped their placeholder.** The field is now block-level and
+    fluid with the old value as a minimum, matching how every other single-line control fills a form.
+- 370f851: `TagGroup.Tag`, `ListBox.Item` and `GridList.Item` now default `textValue` to their string children.
+  Redrick wraps labels in a span, so React Aria saw non-plain children and warned that type-to-select
+  was unsupported on every plain-text item. Consumers no longer need to repeat the label in `textValue`;
+  pass it explicitly only for rich children.
+- Updated dependencies [7027a05]
+- Updated dependencies [d8eafe5]
+- Updated dependencies [54784fb]
+- Updated dependencies [5bc8702]
+- Updated dependencies [bb7d752]
+- Updated dependencies [ee8e5af]
+- Updated dependencies [057359c]
+- Updated dependencies [df9a482]
+- Updated dependencies [2973463]
+- Updated dependencies [e8e1cbd]
+- Updated dependencies [384501b]
+- Updated dependencies [c750698]
+- Updated dependencies [0ef6dea]
+- Updated dependencies [a658644]
+- Updated dependencies [ca802e8]
+  - @patricktabar/redrick-tokens@0.2.0

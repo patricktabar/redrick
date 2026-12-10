@@ -1,0 +1,37 @@
+# @patricktabar/redrick-react-charts
+
+## 0.2.0
+
+### Minor Changes
+
+- dad9eae: Charts follow document direction: under `<html dir="rtl">` the time axis runs right-to-left and the
+  value axis moves to the right edge, with the plot margins mirrored to match. Direction is read from
+  the document and re-read if `dir` changes.
+- 9aa1d6e: - `ScatterChart` for two measured values against each other, with the same axes, tooltip, legend and
+    table fallback as the other shapes, and the same RTL mirroring.
+  - `sequential` on `BarChart` colours ordered bars with the five-step sequential ramp, so intensity
+    can carry meaning without leaving the palette.
+  - `sequentialStep(index, total)` maps a position in an ordered series onto that ramp.
+
+### Patch Changes
+
+- 384501b: Value-axis ticks format through the first series' `format`, falling back to `Intl` thousands
+  separators, so an axis reads `$32,000` where it used to read `32000`. The data-table disclosure draws
+  its own arrow (it inherits colour, rotates on open and respects reduced motion) instead of showing the
+  native `<details>` triangle.
+- Updated dependencies [7027a05]
+- Updated dependencies [d8eafe5]
+- Updated dependencies [54784fb]
+- Updated dependencies [5bc8702]
+- Updated dependencies [bb7d752]
+- Updated dependencies [ee8e5af]
+- Updated dependencies [057359c]
+- Updated dependencies [df9a482]
+- Updated dependencies [2973463]
+- Updated dependencies [e8e1cbd]
+- Updated dependencies [384501b]
+- Updated dependencies [c750698]
+- Updated dependencies [0ef6dea]
+- Updated dependencies [a658644]
+- Updated dependencies [ca802e8]
+  - @patricktabar/redrick-tokens@0.2.0
