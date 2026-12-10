@@ -115,10 +115,16 @@ Then a real consumer install outside the monorepo, because a tarball check canno
 
 ```bash
 mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y
-npm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-node -e "import('@patricktabar/redrick-react/button').then(m => console.log(!!m.Button))"
-ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l      # 26 variants
+npm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts react@19 react-dom@19
+printf "import { Button } from '@patricktabar/redrick-react/button';\nconsole.log(typeof Button);\n" > entry.jsx
+npx -y esbuild entry.jsx --bundle --format=esm --outfile=out.js --log-level=error
+ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l      # 27 theme files
 ```
+
+Bundle it; do not `import` the entry in bare Node. The component entries import their CSS, and Node
+cannot load a `.css` file — a bundler is how a consumer resolves them, so an `esbuild --bundle` is the
+honest version of this check. (The first publish taught this: the install worked and the bare `node -e`
+died on `ERR_UNKNOWN_FILE_EXTENSION` for `spinner.css`.)
 
 ## If something is wrong
 

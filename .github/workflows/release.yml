@@ -97,6 +97,10 @@ jobs:
         run: |
           VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
           mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y >/dev/null
-          npm add "@patricktabar/redrick-react@${VERSION}" "@patricktabar/redrick-tokens@${VERSION}" "@patricktabar/redrick-fonts@${VERSION}"
-          node -e "import('@patricktabar/redrick-react/button').then(m => console.log('Button exported:', !!m.Button))"
+          npm add "@patricktabar/redrick-react@${VERSION}" "@patricktabar/redrick-tokens@${VERSION}" \
+            "@patricktabar/redrick-fonts@${VERSION}" react@19 react-dom@19 >/dev/null
+          # Bundle, do not import in bare Node: the component entries import CSS, which Node
+          # cannot load — a bundler is how a consumer resolves them.
+          printf "import { Button } from '@patricktabar/redrick-react/button';\nconsole.log(typeof Button);\n" > entry.jsx
+          npx -y esbuild entry.jsx --bundle --format=esm --outfile=/tmp/rdk-smoke/out.js --log-level=error
           echo "token themes: $(ls node_modules/@patricktabar/redrick-tokens/dist/themes | wc -l)"
