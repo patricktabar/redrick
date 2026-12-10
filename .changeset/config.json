@@ -6,15 +6,21 @@
     [
       "@patricktabar/redrick-tokens",
       "@patricktabar/redrick-themes",
+      "@patricktabar/redrick-fonts",
+      "@patricktabar/redrick-formats",
+      "@patricktabar/redrick-data-table",
       "@patricktabar/redrick-react",
       "@patricktabar/redrick-react-charts",
-      "@patricktabar/redrick-mcp",
-      "@patricktabar/redrick-fonts"
+      "@patricktabar/redrick-agents",
+      "@patricktabar/redrick-mcp"
     ]
   ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["docs", "@patricktabar/redrick-theme-studio"]
+  "ignore": [
+    "docs",
+    "@patricktabar/redrick-theme-studio"
+  ]
 }
