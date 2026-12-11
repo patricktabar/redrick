@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { SURFACE_LADDER } from '../redrick-themes/src/palette.ts';
 import { writeDefaultTheme } from './default-theme.mjs';
+import postcss from 'postcss';
 import { StyleDictionary } from './formats.mjs';
 import { config, jsonConfig, mergeTokens } from './formats.mjs';
 
@@ -108,6 +109,35 @@ writeDefaultTheme(
   new URL('./dist/tokens.css', import.meta.url),
   new URL('./dist/themes/redrick-light.css', import.meta.url),
 );
+
+/**
+ * A dist that does not parse cannot be shipped. The default-theme block is assembled by hand, and 0.3.0
+ * went out with one `}` too many: `tokens.css` was unparseable for any consumer that runs a real parser
+ * (Tailwind v4 stopped on `Missing opening {`), while every token still resolved in a browser that
+ * tolerates it.
+ */
+const cssFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const url = new URL(entry.name, dir);
+    if (entry.isDirectory()) return cssFiles(new URL(`${entry.name}/`, dir));
+    return entry.name.endsWith('.css') ? [url] : [];
+  });
+
+for (const file of cssFiles(new URL('./dist/', import.meta.url))) {
+  const css = readFileSync(file, 'utf8');
+  let depth = 0;
+  for (const char of css) {
+    if (char === '{') depth += 1;
+    else if (char === '}') depth -= 1;
+    if (depth < 0) throw new Error(`${file.pathname}: a closing brace with nothing to close`);
+  }
+  if (depth !== 0) throw new Error(`${file.pathname}: ${depth} unclosed block(s)`);
+  try {
+    postcss.parse(css, { from: file.pathname });
+  } catch (error) {
+    throw new Error(`${file.pathname}: ${error.message}`, { cause: error });
+  }
+}
 
 console.log('[tokens] done');
 

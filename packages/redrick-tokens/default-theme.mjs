@@ -9,14 +9,30 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const SELECTOR = '[data-rdk-theme="redrick-light"] {';
 
+/**
+ * The declarations of the block that opens at `start`, found by matching braces rather than by looking for
+ * the last `}` in the file: the variant file is wrapped in `@layer rdk.theme.variant`, so the last `}` is
+ * the layer's, and slicing to it swallowed the selector's own close — one `}` too many in the shipped file.
+ */
+function blockBody(css, start) {
+  let depth = 1;
+  for (let index = start; index < css.length; index += 1) {
+    const char = css[index];
+    if (char === '{') depth += 1;
+    else if (char === '}') {
+      depth -= 1;
+      if (depth === 0) return css.slice(start, index);
+    }
+  }
+  throw new Error('the default variant block is not closed');
+}
+
 export function writeDefaultTheme(tokensUrl, themeUrl) {
   const themeCss = readFileSync(themeUrl, 'utf8');
   const start = themeCss.indexOf(SELECTOR);
   if (start === -1) throw new Error('the default variant has no declaration block');
   const bodyStart = start + SELECTOR.length;
-  const bodyEnd = themeCss.lastIndexOf('\n}');
-  if (bodyEnd < bodyStart) throw new Error('the default variant block is malformed');
-  const declarations = themeCss.slice(bodyStart, bodyEnd).trimEnd();
+  const declarations = blockBody(themeCss, bodyStart).trimEnd();
 
   const tokensCss = readFileSync(tokensUrl, 'utf8');
   writeFileSync(
@@ -33,7 +49,8 @@ export function writeDefaultTheme(tokensUrl, themeUrl) {
       ' * scheme.',
       ' */',
       '@layer rdk.theme.default {',
-      `:root {${declarations}`,
+      ':root {',
+      declarations,
       '}',
       '}',
       '',
