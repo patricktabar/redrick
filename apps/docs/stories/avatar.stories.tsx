@@ -1,5 +1,6 @@
 import { Avatar, type AvatarRootProps } from '@patricktabar/redrick-react/avatar';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Avatar',
@@ -145,3 +146,30 @@ export const Presence: Story = {
     </div>
   ),
 };
+
+/** Three people on a real project: initials, name, and the role that explains why they are on it. */
+function AvatarRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
+      {copy.people.map((person) => (
+        <div
+          key={person.name}
+          style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-200)' }}
+        >
+          <Avatar.Root size='md'>
+            <Avatar.Fallback>{person.initials}</Avatar.Fallback>
+          </Avatar.Root>
+          <div style={{ display: 'grid' }}>
+            <span>{person.name}</span>
+            <span style={{ color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+              {person.role}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <AvatarRealContent /> };

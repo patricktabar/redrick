@@ -1,5 +1,6 @@
 import { Checkbox, CheckboxGroup } from '@patricktabar/redrick-react/checkbox';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -35,3 +36,16 @@ export const Group: Story = {
 };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+/** A consent sentence and a preference: the two checkboxes a quote form actually has. */
+function CheckboxRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', maxWidth: 620 }}>
+      <Checkbox defaultSelected>{copy.consent}</Checkbox>
+      <Checkbox>{copy.reminder}</Checkbox>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <CheckboxRealContent /> };

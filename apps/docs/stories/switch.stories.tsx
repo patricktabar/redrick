@@ -1,5 +1,6 @@
 import { Switch } from '@patricktabar/redrick-react/switch';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Switch',
@@ -47,3 +48,16 @@ export const InSettingsRow: Story = {
     </div>
   ),
 };
+
+/** Two preferences a person sets once and forgets: both need the sentence, not the verb. */
+function SwitchRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
+      <Switch defaultSelected>{copy.reminder}</Switch>
+      <Switch>{copy.digest}</Switch>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <SwitchRealContent /> };

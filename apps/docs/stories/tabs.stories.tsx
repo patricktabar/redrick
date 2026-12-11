@@ -1,5 +1,6 @@
 import { Tabs } from '@patricktabar/redrick-react/tabs';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Tabs', component: Tabs.Root } satisfies Meta<typeof Tabs.Root>;
 export default meta;
@@ -150,3 +151,32 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/** Four sections with Italian labels, one of them long enough to change the tab strip. */
+function TabsRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Tabs.Root defaultSelectedKey={copy.tabs.items[0]?.id ?? 'quote'}>
+      <Tabs.List aria-label={copy.tabs.label}>
+        {copy.tabs.items.map((item) => (
+          <Tabs.Tab
+            key={item.id}
+            id={item.id}
+          >
+            {item.label}
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
+      {copy.tabs.items.map((item) => (
+        <Tabs.Panel
+          key={item.id}
+          id={item.id}
+        >
+          {item.body}
+        </Tabs.Panel>
+      ))}
+    </Tabs.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <TabsRealContent /> };

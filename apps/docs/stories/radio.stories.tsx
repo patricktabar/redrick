@@ -1,5 +1,6 @@
 import { Radio, RadioGroup } from '@patricktabar/redrick-react/radio';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Radio',
@@ -83,3 +84,25 @@ export const InCard: Story = {
     </RadioGroup>
   ),
 };
+
+/** Payment methods, each with the clause that makes it different from the others. */
+function RadioRealContent() {
+  const copy = useRealCopy();
+  return (
+    <RadioGroup
+      aria-label={copy.payment.label}
+      defaultValue='p0'
+    >
+      {copy.payment.options.map((option, index) => (
+        <Radio
+          key={option}
+          value={`p${index}`}
+        >
+          {option}
+        </Radio>
+      ))}
+    </RadioGroup>
+  );
+}
+
+export const RealContent: Story = { render: () => <RadioRealContent /> };
