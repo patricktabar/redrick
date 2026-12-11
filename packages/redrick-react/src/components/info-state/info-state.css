@@ -92,4 +92,19 @@
     gap: var(--rdk-space-150);
     margin-block-start: var(--rdk-space-100);
   }
+
+  /*
+   * «Non ancora». A state rather than a semantic tone: it borrows the canvas surface and the muted ink, and
+   * says with a dashed edge that the thing is coming. Never hidden, never disabled to the point of
+   * unreadable — the copy is the point.
+   */
+  .rdk-info-state[data-tone='pending'] {
+    border-style: dashed;
+    border-color: var(--rdk-color-border-default);
+    background: var(--rdk-color-bg-canvas);
+  }
+
+  .rdk-info-state[data-tone='pending'] .rdk-info-state__title {
+    color: var(--rdk-color-fg-muted);
+  }
 }

@@ -57,3 +57,15 @@ export const Waiting: Story = {
 export const Small: Story = {
   args: { size: 'sm', title: 'Nothing here', description: 'This panel fills in as the job runs.' },
 };
+
+/**
+ * «Non ancora»: the state the job cycle needs — what will arrive, and what to do meanwhile. Dashed and
+ * muted, never hidden: the copy is the point.
+ */
+export const NotYet: Story = {
+  args: {
+    tone: 'pending',
+    title: 'Non ancora',
+    description: 'La fattura arriva quando il cantiere è chiuso. Nel frattempo puoi allegare i rapportini.',
+  },
+};

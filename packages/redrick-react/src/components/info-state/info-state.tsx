@@ -2,7 +2,15 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './info-state.css';
 
-export type InfoStateTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export type InfoStateTone =
+  | 'neutral'
+  | 'accent'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info'
+  /** «Non ancora»: present and announced, visibly not actionable yet. A state, not a semantic tone. */
+  | 'pending';
 
 export interface InfoStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The mark above the title: an icon, or an illustration when the screen has room for one. */
