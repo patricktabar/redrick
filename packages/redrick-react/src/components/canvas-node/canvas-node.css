@@ -1,40 +1,66 @@
 @layer rdk.components {
   /*
-   * Position relative, because the handles are absolutely placed on the edges: a flow engine positions the
-   * node, this positions the anchors, and neither has to know about the other.
+   * Position relative, because the ports are absolutely placed on the edges: a flow engine positions
+   * the node, this positions the anchors, and neither has to know about the other.
    */
   .rdk-canvas-node {
+    --rdk-canvas-node-bg: var(--rdk-color-bg-surface);
+    --rdk-canvas-node-border: var(--rdk-color-border-subtle);
+    --rdk-canvas-node-port: var(--rdk-color-border-strong, var(--rdk-color-fg-subtle));
+
     position: relative;
     display: grid;
     gap: var(--rdk-space-150);
     inline-size: 220px;
     padding: var(--rdk-space-300);
-    border: 1px solid var(--rdk-color-border-subtle);
+    border: 1px solid var(--rdk-canvas-node-border);
     border-radius: var(--rdk-radius-md);
-    background: var(--rdk-color-bg-surface);
+    background: var(--rdk-canvas-node-bg);
     box-shadow: var(--rdk-elevation-surface);
   }
 
-  .rdk-canvas-node[data-selected] {
+  /*
+   * The focus ring must survive the engine: inside React Flow the card sits in a transform-scaled
+   * canvas, so the ring is drawn outside the box with outline (never clipped by overflow) and the
+   * offset keeps it clear of the border.
+   */
+  .rdk-canvas-node:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-canvas-node[data-tone='selected'] {
     border-color: var(--rdk-tone-accent-border);
     box-shadow: 0 0 0 2px var(--rdk-tone-accent-subtle), var(--rdk-elevation-surface);
   }
 
-  .rdk-canvas-node[data-status='error'] {
-    border-color: var(--rdk-tone-danger-border);
+  .rdk-canvas-node[data-tone='done'] {
+    border-color: var(--rdk-tone-success-border);
   }
 
-  .rdk-canvas-node__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--rdk-space-150);
+  .rdk-canvas-node[data-tone='money'] {
+    border-color: var(--rdk-tone-warning-border);
   }
 
-  .rdk-canvas-node__heading {
-    display: grid;
-    gap: 2px;
-    min-inline-size: 0;
+  /* «Non ancora»: present, announced, and visibly not actionable — never hidden. */
+  .rdk-canvas-node[data-tone='pending'] {
+    border-style: dashed;
+    border-color: var(--rdk-color-border-default);
+    background: var(--rdk-color-bg-canvas);
+    opacity: 0.72;
+  }
+
+  .rdk-canvas-node[data-tone='pending']:hover {
+    opacity: 1;
+  }
+
+  .rdk-canvas-node__kicker {
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .rdk-canvas-node__title {
@@ -48,7 +74,7 @@
     white-space: nowrap;
   }
 
-  .rdk-canvas-node__description {
+  .rdk-canvas-node__meta {
     overflow: hidden;
     margin: 0;
     color: var(--rdk-color-fg-subtle);
@@ -59,41 +85,30 @@
   }
 
   .rdk-canvas-node__status {
-    display: grid;
-    place-items: center;
-    flex: none;
-    inline-size: 16px;
-    block-size: 16px;
-    color: var(--rdk-color-fg-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    justify-self: start;
+    padding-block: 2px;
+    padding-inline: var(--rdk-space-100);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-canvas);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
   }
 
-  .rdk-canvas-node__status[data-status='done'] {
+  .rdk-canvas-node[data-tone='done'] .rdk-canvas-node__status {
+    border-color: var(--rdk-tone-success-border);
+    background: var(--rdk-tone-success-subtle);
     color: var(--rdk-tone-success-text);
   }
 
-  .rdk-canvas-node__status[data-status='error'] {
-    color: var(--rdk-tone-danger-text);
-  }
-
-  .rdk-canvas-node__pulse {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-color-accent-solid, var(--rdk-color-fg-muted));
-    animation: rdk-canvas-node-pulse 1.2s ease-in-out infinite;
-  }
-
-  @keyframes rdk-canvas-node-pulse {
-    50% {
-      opacity: 0.35;
-      scale: 0.75;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rdk-canvas-node__pulse {
-      animation: none;
-    }
+  .rdk-canvas-node[data-tone='money'] .rdk-canvas-node__status {
+    border-color: var(--rdk-tone-warning-border);
+    background: var(--rdk-tone-warning-subtle);
+    color: var(--rdk-tone-warning-text);
   }
 
   .rdk-canvas-node__body {
@@ -114,40 +129,46 @@
   }
 
   /* The anchors: a hole with a ring, so a wire ends on a target the eye can find. */
-  .rdk-canvas-node__handle {
+  .rdk-canvas-node__port {
     position: absolute;
-    inset-block-start: 50%;
     display: grid;
     place-items: center;
     inline-size: 10px;
     block-size: 10px;
-    translate: 0 -50%;
-    border: 2px solid var(--rdk-color-bg-surface);
+    border: 2px solid var(--rdk-canvas-node-bg);
     border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-color-border-strong, var(--rdk-color-fg-subtle));
+    background: var(--rdk-canvas-node-port);
   }
 
-  .rdk-canvas-node__handle--in {
+  .rdk-canvas-node__port[data-side='left'] {
+    inset-block-start: 50%;
     inset-inline-start: -6px;
+    translate: 0 -50%;
   }
 
-  .rdk-canvas-node__handle--out {
+  .rdk-canvas-node__port[data-side='right'] {
+    inset-block-start: 50%;
     inset-inline-end: -6px;
+    translate: 0 -50%;
   }
 
-  /* A flow engine renders its own handle inside the slot; it must fill the anchor, not the node. */
-  .rdk-canvas-node__handle > * {
+  /* Vertical flow: the wire arrives from above and leaves below. */
+  .rdk-canvas-node__port[data-side='top'] {
+    inset-block-start: -6px;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  .rdk-canvas-node__port[data-side='bottom'] {
+    inset-block-end: -6px;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  /* A flow engine renders its own handle inside the anchor; it must fill it, not the node. */
+  .rdk-canvas-node__port > * {
     inline-size: 100%;
     block-size: 100%;
     border-radius: inherit;
-  }
-
-  .rdk-canvas-node__sr {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }
