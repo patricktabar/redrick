@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * The dark-scheme visual pass.
+ *
+ * `audit_theme` proves the tokens contrast; it says nothing about whether a component *renders* in dark.
+ * This suite screenshots the stories that paint a colour surface, in both schemes, and compares against a
+ * committed baseline.
+ *
+ * The curated list is deliberate: 391 stories × 2 schemes is ten minutes and a baseline that churns on every
+ * text tweak. These are the surfaces where a dark regression is born — fills, borders, overlays, states.
+ * The full matrix (every story, both schemes) is a follow-up: it needs a generated story list, and the
+ * curated set is where the regressions actually are.
+ */
+const SURFACES = [
+  'components-banner--tones',
+  'components-badge--tones',
+  'components-toast--stacked',
+  'components-datatable--playground',
+  'components-infostate--waiting',
+  'components-canvasnode--tones',
+  'components-canvasnode--schemes',
+  'components-button--emphasis-matrix',
+  'components-tabs--playground',
+  'components-dialog--playground',
+  'components-menu--playground',
+  'components-textfield--playground',
+  'components-metricscard--playground',
+  'components-skeleton--card',
+  'components-spinner--variants',
+  'components-segmentedcontrol--playground',
+  'components-pattern--all',
+  'components-status--playground',
+  'components-tile--playground',
+];
+
+const SCHEMES = ['ember-light', 'ember-dark'] as const;
+
+test.describe('scheme surfaces', () => {
+  for (const id of SURFACES) {
+    for (const scheme of SCHEMES) {
+      test(`${id} · ${scheme}`, async ({ page }) => {
+        await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${scheme}`);
+        await page.waitForTimeout(200); // fonts and the theme attribute settle
+        await expect(page).toHaveScreenshot(`${id.replace(/[^a-z0-9]+/gi, '-')}-${scheme}.png`, {
+          fullPage: true,
+          animations: 'disabled',
+        });
+      });
+    }
+  }
+});

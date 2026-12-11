@@ -51,6 +51,16 @@ jobs:
       - name: Clean-room MCP (packed tarballs, no monorepo)
         run: node tools/cleanroom-mcp.mjs
 
+      # Dark-scheme visual pass. It only blocks once baselines are committed — generate them with the
+      # `visual-baselines` workflow (it runs in the same image as CI, which is what makes the pixels match).
+      - name: Dark-scheme visual pass
+        run: |
+          if [ -d e2e/visual.spec.ts-snapshots ]; then
+            pnpm test:visual
+          else
+            echo "::notice::no visual baselines committed yet — run the visual-baselines workflow"
+          fi
+
       # The four e2e specs run against the built example; `pnpm check` already starts and stops it.
       - name: Upload the storybook when the gate fails
         if: failure()
