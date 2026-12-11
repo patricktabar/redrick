@@ -6,7 +6,7 @@ import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control'
 import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { Toast } from '@patricktabar/redrick-react/toast';
+import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, type StudioState } from './theme.ts';
 import { DashboardPage } from './pages/dashboard.tsx';
@@ -34,6 +34,9 @@ const PAGES: { id: DemoPage; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'settings', label: 'Settings' },
 ];
+
+/** Long enough to see the skeleton breathe, short enough not to be a joke. */
+const LOADING_MS = 1600;
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -232,7 +235,33 @@ export function ThemeStudio() {
   const [page, setPage] = useState<DemoPage>('console');
   const [viewport, setViewport] = useState<Viewport>('full');
   const [shared, setShared] = useState<'idle' | 'copied'>('idle');
+  const [loading, setLoading] = useState(false);
   const theme = useMemo(() => buildTheme(state), [state]);
+
+  /*
+   * The loading demo is one timer and one promise: the pages draw skeletons for a realistic interval, the
+   * toast says the work is in flight, and both resolve together. It lives here rather than in a page so
+   * switching pages mid-load does not leave a pending toast nobody will ever close.
+   */
+  useEffect(() => {
+    if (!loading) return;
+    let settle!: () => void;
+    const promise = new Promise<void>((resolve) => {
+      settle = resolve;
+    });
+    const timer = window.setTimeout(() => {
+      setLoading(false);
+      settle();
+    }, LOADING_MS);
+
+    void showPromiseToast(studioToasts, promise, {
+      loading: { title: 'Aggiornamento del progetto', description: 'Deploy, metriche e attività' },
+      success: () => ({ title: 'Progetto aggiornato', description: '4 deploy · 3 in coda', tone: 'success' }),
+      error: () => ({ title: 'Aggiornamento non riuscito', tone: 'danger' }),
+    });
+
+    return () => window.clearTimeout(timer);
+  }, [loading]);
 
   const set =
     <K extends keyof StudioState>(key: K) =>
@@ -686,6 +715,15 @@ export function ThemeStudio() {
                     </SegmentedControl.Item>
                   ))}
                 </SegmentedControl.Root>
+
+                <Button
+                  emphasis='outline'
+                  size='sm'
+                  isPending={loading}
+                  onPress={() => setLoading(true)}
+                >
+                  Replay loading
+                </Button>
               </div>
             ) : null}
           </div>
@@ -709,10 +747,9 @@ export function ThemeStudio() {
               data-rdk-scheme={state.scheme}
             >
               <div className='canvas__inner'>
-                <Toast queue={studioToasts} />
-                {tab === 'page' && page === 'console' ? <PagePreview /> : null}
-                {tab === 'page' && page === 'dashboard' ? <DashboardPage /> : null}
-                {tab === 'page' && page === 'settings' ? <SettingsPage /> : null}
+                {tab === 'page' && page === 'console' ? <PagePreview loading={loading} /> : null}
+                {tab === 'page' && page === 'dashboard' ? <DashboardPage loading={loading} /> : null}
+                {tab === 'page' && page === 'settings' ? <SettingsPage loading={loading} /> : null}
                 {tab === 'components' ? <ComponentGrid /> : null}
                 {tab === 'type' ? (
                   <TypeSpecimen
@@ -730,6 +767,13 @@ export function ThemeStudio() {
           </div>
         </main>
       </div>
+
+      {/*
+       * The toast is fixed to the viewport, so it cannot live inside the canvas. It also cannot be themed by
+       * the preview: RAC portals the region to <body> (see #49), which puts it outside the canvas scope, so
+       * it wears the studio chrome's tokens — which is where it sits anyway.
+       */}
+      <Toast queue={studioToasts} />
     </div>
   );
 }
