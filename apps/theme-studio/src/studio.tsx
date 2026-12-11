@@ -6,14 +6,19 @@ import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control'
 import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
+import { Toast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, type StudioState } from './theme.ts';
+import { DashboardPage } from './pages/dashboard.tsx';
+import { SettingsPage } from './pages/settings.tsx';
 import { ComponentGrid, PagePreview, TypeSpecimen } from './preview.tsx';
 import { decodeState, encodeState } from './share.ts';
+import { studioToasts } from './toasts.ts';
 import './studio.css';
 
 type Tab = 'page' | 'components' | 'type' | 'tokens' | 'css';
 type Viewport = 'full' | 'tablet' | 'mobile';
+type DemoPage = 'console' | 'dashboard' | 'settings';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'page', label: 'Page' },
@@ -21,6 +26,13 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'type', label: 'Type' },
   { id: 'tokens', label: 'Tokens' },
   { id: 'css', label: 'CSS' },
+];
+
+/** The three screens a consumer actually builds, so a token is judged on a product page. */
+const PAGES: { id: DemoPage; label: string }[] = [
+  { id: 'console', label: 'Console' },
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'settings', label: 'Settings' },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -217,6 +229,7 @@ export function ThemeStudio() {
   }));
   const state = history.present;
   const [tab, setTab] = useState<Tab>('page');
+  const [page, setPage] = useState<DemoPage>('console');
   const [viewport, setViewport] = useState<Viewport>('full');
   const [shared, setShared] = useState<'idle' | 'copied'>('idle');
   const theme = useMemo(() => buildTheme(state), [state]);
@@ -594,31 +607,36 @@ export function ThemeStudio() {
 
         <main className='stage'>
           <div className='stage__bar'>
-            <div
-              className='stage__tabs'
-              role='tablist'
-              aria-label='Studio views'
-            >
-              {TABS.map((entry) => (
-                <button
-                  key={entry.id}
-                  type='button'
-                  role='tab'
-                  aria-selected={tab === entry.id}
-                  className='stage__tab'
-                  onClick={() => setTab(entry.id)}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
+            <div className='stage__bar-row'>
+              <div
+                className='stage__tabs'
+                role='tablist'
+                aria-label='Studio views'
+              >
+                {TABS.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type='button'
+                    role='tab'
+                    aria-selected={tab === entry.id}
+                    className='stage__tab'
+                    onClick={() => setTab(entry.id)}
+                  >
+                    {entry.label}
+                  </button>
+                ))}
+              </div>
 
-            <div className='stage__controls'>
+              <div className='stage__controls'>
               <SegmentedControl.Root
                 aria-label='Preview width'
                 selectionMode='single'
+                disallowEmptySelection
                 selectedKeys={[viewport]}
-                onSelectionChange={(keys) => setViewport([...keys][0] as Viewport)}
+                onSelectionChange={(keys) => {
+                  const [next] = [...keys];
+                  if (next) setViewport(next as Viewport);
+                }}
               >
                 <SegmentedControl.Item id='full'>Full</SegmentedControl.Item>
                 <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
@@ -628,8 +646,12 @@ export function ThemeStudio() {
               <SegmentedControl.Root
                 aria-label='Scheme'
                 selectionMode='single'
+                disallowEmptySelection
                 selectedKeys={[state.scheme]}
-                onSelectionChange={(keys) => set('scheme')([...keys][0] as 'light' | 'dark')}
+                onSelectionChange={(keys) => {
+                  const [next] = [...keys];
+                  if (next) set('scheme')(next as 'light' | 'dark');
+                }}
               >
                 <SegmentedControl.Item id='light'>
                   <Sun size={14} />
@@ -640,7 +662,32 @@ export function ThemeStudio() {
                   Dark
                 </SegmentedControl.Item>
               </SegmentedControl.Root>
+              </div>
             </div>
+
+            {tab === 'page' ? (
+              <div className='stage__subbar'>
+                <SegmentedControl.Root
+                  aria-label='Demo page'
+                  selectionMode='single'
+                  disallowEmptySelection
+                  selectedKeys={[page]}
+                  onSelectionChange={(keys) => {
+                    const [next] = [...keys];
+                    if (next) setPage(next as DemoPage);
+                  }}
+                >
+                  {PAGES.map((entry) => (
+                    <SegmentedControl.Item
+                      key={entry.id}
+                      id={entry.id}
+                    >
+                      {entry.label}
+                    </SegmentedControl.Item>
+                  ))}
+                </SegmentedControl.Root>
+              </div>
+            ) : null}
           </div>
 
           <div className='stage__scroll'>
@@ -662,7 +709,10 @@ export function ThemeStudio() {
               data-rdk-scheme={state.scheme}
             >
               <div className='canvas__inner'>
-                {tab === 'page' ? <PagePreview /> : null}
+                <Toast queue={studioToasts} />
+                {tab === 'page' && page === 'console' ? <PagePreview /> : null}
+                {tab === 'page' && page === 'dashboard' ? <DashboardPage /> : null}
+                {tab === 'page' && page === 'settings' ? <SettingsPage /> : null}
                 {tab === 'components' ? <ComponentGrid /> : null}
                 {tab === 'type' ? (
                   <TypeSpecimen

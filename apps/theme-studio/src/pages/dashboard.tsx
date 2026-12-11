@@ -1,0 +1,256 @@
+import { ChevronRight } from 'lucide-react';
+import { Banner } from '@patricktabar/redrick-react/banner';
+import { Badge } from '@patricktabar/redrick-react/badge';
+import { Button } from '@patricktabar/redrick-react/button';
+import { LineChart } from '@patricktabar/redrick-react-charts';
+import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
+import { Page } from '@patricktabar/redrick-react/page';
+import { Status, type StatusTone } from '@patricktabar/redrick-react/status';
+import { TagGroup } from '@patricktabar/redrick-react/tag-group';
+import { TimelineList } from '@patricktabar/redrick-react/timeline';
+import { Text } from '@patricktabar/redrick-react/typography';
+import { studioToasts } from '../toasts.ts';
+
+const week = [
+  { day: 'Lun', deploy: 14, rollback: 1 },
+  { day: 'Mar', deploy: 18, rollback: 0 },
+  { day: 'Mer', deploy: 11, rollback: 2 },
+  { day: 'Gio', deploy: 21, rollback: 1 },
+  { day: 'Ven', deploy: 17, rollback: 0 },
+  { day: 'Sab', deploy: 6, rollback: 0 },
+  { day: 'Dom', deploy: 4, rollback: 0 },
+];
+
+const series = [
+  { key: 'deploy', label: 'Deploy' },
+  { key: 'rollback', label: 'Rollback' },
+];
+
+interface CycleStep {
+  id: string;
+  label: string;
+  tone: StatusTone;
+  pulse?: boolean;
+}
+
+const cycle: CycleStep[] = [
+  { id: 'build', label: 'Build', tone: 'success' },
+  { id: 'test', label: 'Test', tone: 'success' },
+  { id: 'promote', label: 'Promozione', tone: 'accent', pulse: true },
+  { id: 'live', label: 'Live', tone: 'neutral' },
+];
+
+const activity = [
+  {
+    time: '4 min',
+    title: 'Deploy promosso in produzione',
+    description: 'apl-8f3c2 · main',
+    actor: 'Ada Lovelace',
+    tone: 'success' as const,
+  },
+  {
+    time: '12 min',
+    title: 'Preview creata per feat/radius',
+    description: 'apl-9c1e4 · 6 commit',
+    actor: 'Grace Hopper',
+    tone: 'accent' as const,
+  },
+  {
+    time: '1 h',
+    title: 'Deploy fallito su staging',
+    description: 'comet-3d81f · fix/checkout · errore di build',
+    actor: 'Emily Adams',
+    tone: 'danger' as const,
+  },
+  {
+    time: '2 h',
+    title: 'Revisione aperta',
+    description: 'fix/menu-focus · 3 file',
+    actor: 'Linus Park',
+    tone: 'neutral' as const,
+  },
+];
+
+/**
+ * The page the consumer ratified: a greeting instead of a title, three numbers where one is the reason
+ * you are here, and the state of the cycle that produced them. Every family on it is one the system
+ * ships — no mock markup standing in for a component.
+ */
+export function DashboardPage() {
+  return (
+    <div className='preview'>
+      <Page.Root>
+        <Page.Header
+          title='Buongiorno, Ada'
+          description='Venerdì 11 dicembre · un deploy richiede attenzione'
+          metadata={
+            <TagGroup.Root aria-label='Stato del progetto'>
+              <TagGroup.List>
+                <TagGroup.Tag tone='success'>Sano</TagGroup.Tag>
+                <TagGroup.Tag tone='warning'>1 avviso</TagGroup.Tag>
+                <TagGroup.Tag tone='neutral'>Piano Team</TagGroup.Tag>
+              </TagGroup.List>
+            </TagGroup.Root>
+          }
+          actions={
+            <>
+              <Button emphasis='outline'>Invita</Button>
+              <Button
+                onPress={() =>
+                  studioToasts.add({ title: 'Deploy in coda', description: 'apl-9c1e4 · main', tone: 'success' })
+                }
+              >
+                Nuovo deploy
+              </Button>
+            </>
+          }
+        />
+
+        <Page.Content>
+          <Banner
+            tone='warning'
+            title='Il deploy di stanotte è fallito'
+            action={
+              <Button
+                emphasis='outline'
+                size='sm'
+              >
+                Apri il log
+              </Button>
+            }
+          >
+            Apollo · produzione non ha ricevuto l’ultimo commit di main. Gli altri ambienti sono aggiornati.
+          </Banner>
+
+          <div className='preview-kpis'>
+            <MetricsCard
+              className='preview-kpi--accent'
+              label='Deploy riusciti'
+              value='98'
+              unit='%'
+              delta={{ value: '+2,4%', tone: 'success', direction: 'up' }}
+              comparison='184 su 187, ultimi 30 giorni'
+            />
+            <MetricsCard
+              label='Tempo medio di build'
+              value='41'
+              unit='s'
+              delta={{ value: '6s', tone: 'success', direction: 'down' }}
+              comparison='rispetto alla settimana scorsa'
+            />
+            <MetricsCard
+              label='In coda'
+              value='3'
+              delta={{ value: '+2', tone: 'warning', direction: 'up' }}
+              comparison='in attesa di un runner'
+            />
+          </div>
+
+          <section className='preview-panel'>
+            <div className='cycle-row'>
+              <div className='preview-panel-titles'>
+                <Text
+                  size='title-sm'
+                  as='strong'
+                >
+                  Ciclo di deploy
+                </Text>
+                <Badge
+                  tone='accent'
+                  size='2xs'
+                >
+                  in corso
+                </Badge>
+              </div>
+
+              <ol
+                className='cycle'
+                aria-label='Fasi del ciclo di deploy'
+              >
+                {cycle.map((step, index) => (
+                  <li
+                    key={step.id}
+                    className='cycle__step'
+                  >
+                    <Status
+                      tone={step.tone}
+                      size='sm'
+                      pulse={step.pulse}
+                    >
+                      {step.label}
+                    </Status>
+                    {index < cycle.length - 1 ? (
+                      <ChevronRight
+                        className='cycle__chevron'
+                        size={12}
+                        aria-hidden='true'
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+
+              <Text
+                size='body-sm'
+                tone='muted'
+                className='cycle-meta'
+              >
+                apl-9c1e4 · 4 commit da main
+              </Text>
+            </div>
+          </section>
+
+          <div className='preview-split'>
+            <section className='preview-panel'>
+              <LineChart
+                title='Deploy e rollback'
+                description='Ultimi sette giorni, per ambiente di produzione'
+                data={week}
+                series={series}
+                xKey='day'
+                xLabel='Giorno'
+              />
+            </section>
+
+            <section className='preview-panel'>
+              <header className='preview-panel-head'>
+                <Text
+                  size='title-sm'
+                  as='strong'
+                >
+                  Attività recente
+                </Text>
+                <Status
+                  size='sm'
+                  tone='success'
+                  pulse
+                >
+                  su main
+                </Status>
+              </header>
+
+              <TimelineList.Root aria-label='Attività recente'>
+                {activity.map((entry, index) => (
+                  <TimelineList.Item
+                    key={entry.title}
+                    time={entry.time}
+                    title={entry.title}
+                    description={entry.description}
+                    actor={entry.actor}
+                    tone={entry.tone}
+                    isLast={index === activity.length - 1}
+                  />
+                ))}
+              </TimelineList.Root>
+            </section>
+          </div>
+
+          <p className='preview-credits'>
+            Composta da 10 famiglie: page, tag, banner, button, metrics card, chart, badge, status, timeline,
+            toast.
+          </p>
+        </Page.Content>
+      </Page.Root>
+    </div>
+  );
+}

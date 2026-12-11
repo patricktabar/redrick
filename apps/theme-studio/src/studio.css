@@ -358,12 +358,25 @@ body {
 
 .stage__bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rdk-space-300);
+  flex-direction: column;
+  gap: var(--rdk-space-150);
   padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-canvas);
+}
+
+.stage__bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rdk-space-300);
+}
+
+/* The demo pages are a second axis under the views: a page is chosen, then the scheme it is judged in. */
+.stage__subbar {
+  display: flex;
+  align-items: center;
+  gap: var(--rdk-space-200);
 }
 
 .stage__tabs {
@@ -421,7 +434,8 @@ body {
   color: var(--rdk-color-fg-default);
   font-family: var(--rdk-font-family-body-md);
   box-shadow: var(--rdk-elevation-overlay, var(--rdk-elevation-surface));
-  overflow: hidden;
+  /* `clip`, not `hidden`: hidden makes the canvas a scroll container and the settings save bar stops sticking. */
+  overflow: clip;
   transition: max-inline-size 220ms ease;
 }
 
@@ -457,6 +471,101 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--rdk-space-300);
+}
+
+/*
+ * One card carries the page. An accent edge and no fill: the number stays the loudest thing on the
+ * card, and the card is still a card rather than a button.
+ */
+.preview-kpi--accent {
+  border-color: var(--rdk-tone-accent-border);
+  box-shadow: inset 3px 0 0 var(--rdk-tone-accent-border);
+}
+
+/* A compact cycle: four states in one line, the current one the only one that moves. */
+.cycle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rdk-space-200) var(--rdk-space-300);
+}
+
+.cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rdk-space-100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cycle-meta {
+  margin-inline-start: auto;
+}
+
+.cycle__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdk-space-100);
+}
+
+.cycle__chevron {
+  color: var(--rdk-color-fg-subtle);
+}
+
+/* ── the settings form ──────────────────────────────────────────────────────────────────────── */
+.settings {
+  display: grid;
+  gap: var(--rdk-space-300);
+}
+
+.settings__section {
+  display: grid;
+  gap: var(--stack);
+  padding: var(--gutter);
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-surface);
+  background: var(--rdk-color-bg-surface);
+}
+
+.settings__head {
+  display: grid;
+  gap: var(--rdk-space-50);
+}
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rdk-space-300);
+  align-items: start;
+}
+
+.settings__switches {
+  display: grid;
+  gap: var(--rdk-space-150);
+}
+
+/* The bar is the screen's own state, so it follows the scroll instead of living at the bottom of a page
+   nobody reaches. It appears only when the form and the server disagree. */
+.settings__bar {
+  position: sticky;
+  inset-block-end: var(--rdk-space-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rdk-space-300);
+  margin-block-start: var(--rdk-space-300);
+  padding: var(--rdk-space-200) var(--rdk-space-300);
+  border: 1px solid var(--rdk-tone-accent-border);
+  border-radius: var(--rdk-radius-surface);
+  background: var(--rdk-color-bg-raised);
+  box-shadow: var(--rdk-elevation-overlay, var(--rdk-elevation-surface));
+}
+
+.settings__bar-actions {
+  display: flex;
+  gap: var(--rdk-space-100);
 }
 
 .preview-split {
@@ -585,11 +694,20 @@ body {
   .preview-split {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .settings__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @container (max-width: 520px) {
   .preview-kpis {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings__bar {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
