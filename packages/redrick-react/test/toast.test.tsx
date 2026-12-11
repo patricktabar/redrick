@@ -22,3 +22,19 @@ describe('Toast', () => {
     expect(screen.queryByText('Saved')).not.toBeInTheDocument();
   });
 });
+
+describe('Toast region', () => {
+  it('renders the region inside the stack, where the fixed geometry lives', async () => {
+    const queue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+    const { container } = render(<Toast queue={queue} />);
+    queue.add({ title: 'Region in the stack' });
+    await screen.findByText('Region in the stack');
+
+    const stack = container.querySelector('.rdk-toast__stack');
+    const region = container.querySelector('.rdk-toast__region');
+    expect(stack).not.toBeNull();
+    expect(region).not.toBeNull();
+    // RAC's default is a portal to <body>; the stack's fixed geometry only applies when the region is inside it.
+    expect(region?.closest('.rdk-toast__stack')).toBe(stack);
+  });
+});
