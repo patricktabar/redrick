@@ -20,12 +20,18 @@ import { cx } from '../../lib/cx.ts';
 import './table.css';
 
 const Root = forwardRef<HTMLTableElement, TableProps>(function TableRoot({ className, ...props }, ref) {
+  /*
+   * A table cannot shrink below its columns' min-content width, so at a narrow viewport it widens the page
+   * instead of itself. The wrapper is the scroll container; the table keeps its class and its ref.
+   */
   return (
-    <RACTable
-      ref={ref}
-      className={(renderProps) => cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)}
-      {...props}
-    />
+    <div className='rdk-table__scroll'>
+      <RACTable
+        ref={ref}
+        className={(renderProps) => cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)}
+        {...props}
+      />
+    </div>
   );
 });
 

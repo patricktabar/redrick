@@ -1,4 +1,10 @@
 @layer rdk.components {
+  /* The scroll lives on a wrapper: a table cannot shrink below its min-content width. */
+  .rdk-table__scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
   .rdk-table {
     --rdk-table-row-height: calc(40px * var(--rdk-scale-space));
     /* There is no `--rdk-space-250`; the invalid value made every cell padding 0 until a host overrode it. */

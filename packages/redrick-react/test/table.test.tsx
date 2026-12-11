@@ -47,3 +47,13 @@ describe('Table', () => {
     expect(screen.getByText('Paused')).toBeInTheDocument();
   });
 });
+
+describe('Table scroll container', () => {
+  it('wraps the table so a narrow page scrolls the table, not the document', () => {
+    const { container } = renderTable();
+    const scroll = container.querySelector('.rdk-table__scroll');
+    expect(scroll).not.toBeNull();
+    expect(scroll?.querySelector('table.rdk-table')).not.toBeNull();
+  });
+});
+

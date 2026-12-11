@@ -112,7 +112,7 @@ function TableRealContent() {
           >
             <Table.Cell>{row.client}</Table.Cell>
             <Table.Cell>{row.work}</Table.Cell>
-            <Table.Cell style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{row.amount}</Table.Cell>
+            <Table.Cell style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{row.amount}</Table.Cell>
             <Table.Cell>{row.state}</Table.Cell>
             <Table.Cell>{row.due}</Table.Cell>
           </Table.Row>
