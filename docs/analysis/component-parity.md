@@ -248,6 +248,22 @@ column that nobody can satisfy.
 The two rows that are worth turning into parts one day are **overflowing tags** and **drag columns**;
 the rest are application decisions this system should document rather than own.
 
+## 10. Data volume
+
+The rows above measure features per family. This one measures behaviour under load, because the first
+consumer runs keyset-paginated lists of 400+ rows and a table that is complete at 20 rows can be unusable at
+400. Verified against the source, not against a story.
+
+| Feature | Documented by | Redrick | Evidence | Verdict |
+| --- | --- | --- | --- | --- |
+| Virtualisation | S (TanStack), M, N | **have** | `data-table.tsx` imports React Aria's `Virtualizer` and exposes `virtualized?: boolean` (default scroll height 24rem) | — |
+| Column resize | R, M, N, S | **have** | `Table.ResizableContainer` + `Table.Resizer` wrap RAC's resizable container; resize happens inside the scroll container | — |
+| Sticky header under scroll | M, N, S | **none** | `table.css` has no `position: sticky` on the header; the header scrolls away | later — a `stickyHeader` prop on `Table.Root` |
+| Long strings | all six | **partial** | cells truncate with `text-overflow: ellipsis` + `white-space: nowrap` (deliberate for dense rows); there is no wrap mode, so a long reference or a client name is cut, not wrapped | document — `wrap` on `Table.Cell` is the natural prop |
+
+The honest reading: two of four are shipped, one is a deliberate truncation that needs an escape hatch, and
+the sticky header is the gap a 400-row list notices first.
+
 ## The ranked gap list
 
 Cost is the honest estimate to ship it inside this system's conventions (part or prop, CSS,
