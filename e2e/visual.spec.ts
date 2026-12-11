@@ -61,6 +61,16 @@ const SURFACES = [
   'components-searchfield--real-content',
   'components-numberfield--real-content',
   'components-tokenfield--real-content',
+  'components-link--real-content',
+  'components-form--real-content',
+  'components-filetrigger--real-content',
+  'components-listbox--real-content',
+  'components-gridlist--real-content',
+  'components-separator--real-content',
+  'components-keyboard--real-content',
+  'components-tooltip--real-content',
+  'components-popover--real-content',
+  'components-colorpicker--real-content',
 ];
 
 const SCHEMES = ['ember-light', 'ember-dark'] as const;

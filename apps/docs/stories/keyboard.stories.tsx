@@ -1,5 +1,6 @@
 import { Keyboard } from '@patricktabar/redrick-react/keyboard';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Keyboard',
@@ -21,3 +22,16 @@ export const Shortcuts: Story = {
     </div>
   ),
 };
+
+/** A shortcut next to what it does, at the size a help row uses. */
+function KeyboardRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-200)' }}>
+      <Keyboard>{copy.keys.combo}</Keyboard>
+      <span>{copy.keys.action}</span>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <KeyboardRealContent /> };

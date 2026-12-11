@@ -1,6 +1,7 @@
 import { Button } from '@patricktabar/redrick-react/button';
 import { Tooltip } from '@patricktabar/redrick-react/tooltip';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Tooltip', component: Tooltip.Root } satisfies Meta<typeof Tooltip.Root>;
 export default meta;
@@ -57,3 +58,16 @@ export const Placements: Story = {
     </div>
   ),
 };
+
+/** A tooltip that explains a number, open on mount so the screenshot pass sees the bubble. */
+function TooltipRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Tooltip.Trigger defaultOpen>
+      <Button emphasis='outline'>{copy.tip.label}</Button>
+      <Tooltip.Root>{copy.tip.body}</Tooltip.Root>
+    </Tooltip.Trigger>
+  );
+}
+
+export const RealContent: Story = { render: () => <TooltipRealContent /> };

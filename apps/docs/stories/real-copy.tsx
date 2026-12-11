@@ -63,6 +63,16 @@ export interface RealCopy {
     priority: { label: string; values: string[] };
     people: { label: string };
   };
+  links: { detail: string; file: string };
+  issue: { intro: string; submit: string };
+  files: { label: string; hint: string; browse: string; name: string; size: string };
+  list: { label: string; active: string; archived: string };
+  grid: { label: string };
+  sections: { done: string; next: string };
+  keys: { combo: string; action: string };
+  tip: { label: string; body: string };
+  popover: { title: string; filters: string[] };
+  colors: { label: string };
   page: { crumbs: string[]; title: string; description: string; tiles: { title: string; description: string; meta: string }[] };
 }
 
@@ -202,6 +212,28 @@ const it: RealCopy = {
     priority: { label: 'Priorità', values: ['Alta', 'Media', 'Bassa'] },
     people: { label: 'Assegnatari del preventivo' },
   },
+  links: {
+    detail: 'Vedi il preventivo completo',
+    file: 'Apri la visura catastale (PDF, 240 kB)',
+  },
+  issue: { intro: 'Compila i dati del committente per emettere il preventivo.', submit: 'Emetti il preventivo' },
+  files: {
+    label: 'Allega il computo metrico',
+    hint: 'PDF o XLSX, massimo 10 MB',
+    browse: 'Scegli un file',
+    name: 'computo-querceta-2026.pdf',
+    size: '1,2 MB',
+  },
+  list: { label: 'Preventivi aperti', active: 'In lavorazione', archived: 'Archiviati' },
+  grid: { label: 'Documenti del cantiere' },
+  sections: { done: 'Lavori eseguiti', next: 'Lavori da eseguire' },
+  keys: { combo: '⌘ K', action: 'Cerca un preventivo' },
+  tip: { label: 'Totale IVA inclusa', body: '€ 9.880,00 più IVA al 10%: € 10.868,00' },
+  popover: {
+    title: 'Filtri sui preventivi',
+    filters: ['Solo in revisione', 'Assegnati a me', 'Scaduti questa settimana'],
+  },
+  colors: { label: 'Colore dell’etichetta' },
   page: {
     crumbs: ['Preventivi', 'Condominio Querceta'],
     title: 'Preventivo PRV-2026-0417',
@@ -346,6 +378,28 @@ const en: RealCopy = {
     priority: { label: 'Priority', values: ['High', 'Medium', 'Low'] },
     people: { label: 'Quote assignees' },
   },
+  links: {
+    detail: 'See the full quote',
+    file: 'Open the land registry extract (PDF, 240 kB)',
+  },
+  issue: { intro: 'Fill in the client details to issue the quote.', submit: 'Issue the quote' },
+  files: {
+    label: 'Attach the bill of quantities',
+    hint: 'PDF or XLSX, up to 10 MB',
+    browse: 'Choose a file',
+    name: 'querceta-boq-2026.pdf',
+    size: '1.2 MB',
+  },
+  list: { label: 'Open quotes', active: 'In progress', archived: 'Archived' },
+  grid: { label: 'Site documents' },
+  sections: { done: 'Work completed', next: 'Work to do' },
+  keys: { combo: '⌘ K', action: 'Search quotes' },
+  tip: { label: 'Total including VAT', body: '€ 9,880.00 plus 10% VAT: € 10,868.00' },
+  popover: {
+    title: 'Quote filters',
+    filters: ['Only in review', 'Assigned to me', 'Expiring this week'],
+  },
+  colors: { label: 'Label colour' },
   page: {
     crumbs: ['Quotes', 'Querceta Condominium'],
     title: 'Quote QTE-2026-0417',
