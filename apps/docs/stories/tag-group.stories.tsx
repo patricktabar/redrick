@@ -1,6 +1,7 @@
 import { IconCalendar, IconCheck, IconSearch, IconX } from '@patricktabar/redrick-react';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/TagGroup', component: TagGroup.Root } satisfies Meta<typeof TagGroup.Root>;
 export default meta;
@@ -118,3 +119,26 @@ export const Assignees: Story = {
     </TagGroup.Root>
   ),
 };
+
+/** The states of a practice, with the tones the product gives them. */
+function TagGroupRealContent() {
+  const copy = useRealCopy();
+  const tones = ['accent', 'success', 'danger', 'neutral', 'warning'] as const;
+  return (
+    <TagGroup.Root aria-label={copy.table.caption}>
+      <TagGroup.List>
+        {copy.tags.map((tag, index) => (
+          <TagGroup.Tag
+            key={tag}
+            id={tag}
+            tone={tones[index]}
+          >
+            {tag}
+          </TagGroup.Tag>
+        ))}
+      </TagGroup.List>
+    </TagGroup.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <TagGroupRealContent /> };

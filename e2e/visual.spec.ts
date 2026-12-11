@@ -32,6 +32,15 @@ const SURFACES = [
   'components-pattern--all',
   'components-status--playground',
   'components-tile--playground',
+  // Real-content stories (#22): the Italian copy is where a column width or a chip breaks.
+  'components-page--real-content',
+  'components-button--real-content',
+  'components-textfield--real-content',
+  'components-select--real-content',
+  'components-table--real-content',
+  'components-dialog--real-content',
+  'components-banner--real-content',
+  'components-taggroup--real-content',
 ];
 
 const SCHEMES = ['ember-light', 'ember-dark'] as const;

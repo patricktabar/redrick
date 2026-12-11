@@ -2,6 +2,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { Dialog } from '@patricktabar/redrick-react/dialog';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Dialog', component: Dialog.Panel } satisfies Meta<typeof Dialog.Panel>;
 export default meta;
@@ -256,3 +257,48 @@ export const NoCornerClose: Story = {
     </Dialog.Trigger>
   ),
 };
+
+/**
+ * The dialog opens on mount: a screenshot pass cannot click, and the confirmation is the part worth seeing.
+ */
+function DialogRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Dialog.Trigger defaultOpen>
+      <Button
+        emphasis='outline'
+        tone='danger'
+      >
+        {copy.actions.delete}
+      </Button>
+      <Dialog.Overlay isDismissable>
+        <Dialog.Panel role='alertdialog'>
+          {({ close }) => (
+            <>
+              <Dialog.Header>
+                <Dialog.Title>{copy.dialog.title}</Dialog.Title>
+                <Dialog.Description>{copy.dialog.body}</Dialog.Description>
+              </Dialog.Header>
+              <Dialog.Footer>
+                <Button
+                  emphasis='ghost'
+                  onPress={close}
+                >
+                  {copy.dialog.cancel}
+                </Button>
+                <Button
+                  tone='danger'
+                  onPress={close}
+                >
+                  {copy.dialog.confirm}
+                </Button>
+              </Dialog.Footer>
+            </>
+          )}
+        </Dialog.Panel>
+      </Dialog.Overlay>
+    </Dialog.Trigger>
+  );
+}
+
+export const RealContent: Story = { render: () => <DialogRealContent /> };

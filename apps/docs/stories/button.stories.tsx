@@ -1,6 +1,7 @@
 import { Button, type Emphasis, type Tone } from '@patricktabar/redrick-react/button';
 import { IconCheck, IconMore, IconPlus, IconSearch, IconX } from '@patricktabar/redrick-react/icons';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Button',
@@ -199,3 +200,25 @@ export const Gradient: Story = {
     </div>
   ),
 };
+
+/**
+ * The action row of a real quote screen: one primary, one outline, one ghost, and the sentence that says
+ * what happens next. The strings come from the language toolbar.
+ */
+function ButtonRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
+        <Button emphasis='solid'>{copy.actions.send}</Button>
+        <Button emphasis='outline'>{copy.actions.saveDraft}</Button>
+        <Button emphasis='ghost'>{copy.actions.cancel}</Button>
+      </div>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.practice.next} · {copy.practice.amount}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <ButtonRealContent /> };
