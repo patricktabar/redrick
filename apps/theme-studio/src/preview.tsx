@@ -11,6 +11,7 @@ import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
 import { Page } from '@patricktabar/redrick-react/page';
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
 import { Select } from '@patricktabar/redrick-react/select';
+import { Skeleton } from '@patricktabar/redrick-react/skeleton';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { Status } from '@patricktabar/redrick-react/status';
 import { Switch } from '@patricktabar/redrick-react/switch';
@@ -103,12 +104,37 @@ const toneFor = (status: Deployment['status']): Tone =>
   status === 'Ready' ? 'success' : status === 'Failed' ? 'danger' : status === 'Building' ? 'accent' : 'neutral';
 
 // ── the sample page ─────────────────────────────────────────────────────────────────────────────
+/** The console with its data still arriving: the metric row and the table it is built around. */
+function ConsoleSkeleton() {
+  return (
+    <>
+      <div className='preview-kpis'>
+        {[0, 1, 2].map((card) => (
+          <div
+            key={card}
+            className='preview-panel'
+          >
+            <Skeleton width='55%' height='12px' />
+            <Skeleton width='38%' height='30px' />
+            <Skeleton width='45%' height='12px' />
+          </div>
+        ))}
+      </div>
+
+      <div className='preview-panel'>
+        <Skeleton width='26%' height='14px' />
+        <Skeleton lines={6} />
+      </div>
+    </>
+  );
+}
+
 /**
  * The preview is a product page, not a component gallery: every knob in the inspector has to be
  * judged on the kind of screen the tokens were made for. The gallery is still there, one tab over,
  * for when a specific component is the question.
  */
-export function PagePreview() {
+export function PagePreview({ loading = false }: { loading?: boolean }) {
   const [range, setRange] = useState<string>('30d');
 
   return (
@@ -143,6 +169,7 @@ export function PagePreview() {
             <>
               <Button emphasis='outline'>Invite</Button>
               <Button
+                isPending={loading}
                 onPress={() =>
                   toasts.add({ title: 'Deployment queued', description: 'apl-9c1e4 · main', tone: 'success' })
                 }
@@ -153,7 +180,11 @@ export function PagePreview() {
           }
         />
 
-        <Page.Content>
+        <Page.Content aria-busy={loading || undefined}>
+          {loading ? (
+            <ConsoleSkeleton />
+          ) : (
+            <>
           <div className='preview-kpis'>
             <MetricsCard
               label='Successful deploys'
@@ -417,6 +448,8 @@ export function PagePreview() {
             Composited from 18 families: page, breadcrumbs, tag, badge, status, button, avatar, metrics card,
             chart, text field, select, slider, switch, checkbox, segmented control, table, dialog, toast.
           </p>
+            </>
+          )}
         </Page.Content>
       </Page.Root>
     </div>

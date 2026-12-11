@@ -5,6 +5,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { LineChart } from '@patricktabar/redrick-react-charts';
 import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
 import { Page } from '@patricktabar/redrick-react/page';
+import { Skeleton } from '@patricktabar/redrick-react/skeleton';
 import { Status, type StatusTone } from '@patricktabar/redrick-react/status';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { TimelineList } from '@patricktabar/redrick-react/timeline';
@@ -72,11 +73,58 @@ const activity = [
 ];
 
 /**
+ * The same page with the content still arriving: the shapes are the ones the real blocks occupy, so the
+ * resolve does not jump the layout.
+ */
+function DashboardSkeleton() {
+  return (
+    <>
+      <div className='preview-panel'>
+        <Skeleton width='32%' height='14px' />
+        <Skeleton width='68%' height='12px' />
+      </div>
+
+      <div className='preview-kpis'>
+        {[0, 1, 2].map((card) => (
+          <div
+            key={card}
+            className='preview-panel'
+          >
+            <Skeleton width='55%' height='12px' />
+            <Skeleton width='38%' height='30px' />
+            <Skeleton width='45%' height='12px' />
+          </div>
+        ))}
+      </div>
+
+      <div className='preview-panel'>
+        <Skeleton width='18%' height='14px' />
+        <Skeleton width='62%' height='12px' />
+      </div>
+
+      <div className='preview-split'>
+        <div className='preview-panel'>
+          <Skeleton width='34%' height='14px' />
+          <Skeleton height='300px' radius='surface' />
+        </div>
+        <div className='preview-panel'>
+          <Skeleton width='44%' height='14px' />
+          <Skeleton lines={2} width='86%' />
+          <Skeleton lines={2} width='74%' />
+          <Skeleton lines={2} width='80%' />
+          <Skeleton lines={2} width='68%' />
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
  * The page the consumer ratified: a greeting instead of a title, three numbers where one is the reason
  * you are here, and the state of the cycle that produced them. Every family on it is one the system
  * ships — no mock markup standing in for a component.
  */
-export function DashboardPage() {
+export function DashboardPage({ loading = false }: { loading?: boolean }) {
   return (
     <div className='preview'>
       <Page.Root>
@@ -96,6 +144,7 @@ export function DashboardPage() {
             <>
               <Button emphasis='outline'>Invita</Button>
               <Button
+                isPending={loading}
                 onPress={() =>
                   studioToasts.add({ title: 'Deploy in coda', description: 'apl-9c1e4 · main', tone: 'success' })
                 }
@@ -106,7 +155,11 @@ export function DashboardPage() {
           }
         />
 
-        <Page.Content>
+        <Page.Content aria-busy={loading || undefined}>
+          {loading ? (
+            <DashboardSkeleton />
+          ) : (
+            <>
           <Banner
             tone='warning'
             title='Il deploy di stanotte è fallito'
@@ -249,6 +302,8 @@ export function DashboardPage() {
             Composta da 10 famiglie: page, tag, banner, button, metrics card, chart, badge, status, timeline,
             toast.
           </p>
+            </>
+          )}
         </Page.Content>
       </Page.Root>
     </div>

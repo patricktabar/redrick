@@ -5,6 +5,7 @@ import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import { Form } from '@patricktabar/redrick-react/form';
 import { Page } from '@patricktabar/redrick-react/page';
 import { Select } from '@patricktabar/redrick-react/select';
+import { Skeleton } from '@patricktabar/redrick-react/skeleton';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { Switch } from '@patricktabar/redrick-react/switch';
 import { TextArea } from '@patricktabar/redrick-react/text-area';
@@ -29,11 +30,34 @@ const validateWebhook = (value: string) => {
   }
 };
 
+/** Three sections with the field shapes, so the form does not redraw itself when the data lands. */
+function SettingsSkeleton() {
+  return (
+    <div className='settings'>
+      {[0, 1, 2].map((section) => (
+        <section
+          key={section}
+          className='settings__section'
+        >
+          <div className='settings__head'>
+            <Skeleton width='24%' height='14px' />
+            <Skeleton width='56%' height='12px' />
+          </div>
+          <div className='settings__grid'>
+            <Skeleton lines={2} />
+            <Skeleton lines={2} />
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /**
  * The settings screen exists in the studio to show the part of a form a gallery cannot: the field that
  * refuses a value, and the bar that appears because the screen no longer matches what the server has.
  */
-export function SettingsPage() {
+export function SettingsPage({ loading = false }: { loading?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const [dirty, setDirty] = useState(false);
   const [attempted, setAttempted] = useState(false);
@@ -57,7 +81,10 @@ export function SettingsPage() {
           actions={<Button emphasis='ghost'>Documentazione</Button>}
         />
 
-        <Page.Content>
+        <Page.Content aria-busy={loading || undefined}>
+          {loading ? (
+            <SettingsSkeleton />
+          ) : (
           <Form.Root
             ref={form}
             validationBehavior='aria'
@@ -319,6 +346,7 @@ export function SettingsPage() {
               </div>
             ) : null}
           </Form.Root>
+          )}
 
           <p className='preview-credits'>
             Composta da 9 famiglie: page, form, text field, text area, select, combo box, slider, switch,

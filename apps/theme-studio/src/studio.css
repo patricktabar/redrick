@@ -376,6 +376,7 @@ body {
 .stage__subbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--rdk-space-200);
 }
 
@@ -460,6 +461,20 @@ body {
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/*
+ * Workaround for #49: RAC 1.22 portals the toast region to <body>, so the fixed geometry on
+ * .rdk-toast__stack never applies and the toast renders at the end of the document instead of the corner.
+ * The studio never folds a stack (one toast at a time), so restating the box on the region is enough here.
+ * A consumer cannot do this: the family needs the fix, not a stylesheet.
+ */
+body > .rdk-toast__region {
+  position: fixed;
+  inset-block-end: var(--rdk-space-400);
+  inset-inline-end: var(--rdk-space-400);
+  z-index: var(--rdk-z-index-toast);
+  inline-size: min(360px, calc(100vw - 2 * var(--rdk-space-400)));
 }
 
 /* ── the sample page ─────────────────────────────────────────────────────────────────────────── */
