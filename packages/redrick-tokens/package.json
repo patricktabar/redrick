@@ -19,8 +19,7 @@
     "./tokens.json": "./dist/tokens.json",
     "./themes/index.css": "./dist/themes/index.css",
     "./presets.json": "./dist/presets.json",
-    "./density.css": "./dist/density.css",
-    "./presets/*": "./presets/*"
+    "./density.css": "./dist/density.css"
   },
   "files": [
     "dist",
