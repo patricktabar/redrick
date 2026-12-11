@@ -22,7 +22,8 @@
     "./density.css": "./dist/density.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "presets"
   ],
   "sideEffects": [
     "**/*.css"

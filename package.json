@@ -51,6 +51,7 @@
     "test:e2e": "playwright test",
     "install:npm": "pnpm install --registry https://registry.npmjs.org/",
     "check:consumer": "node tools/consumer-check.mjs",
+    "check:cleanroom": "node tools/cleanroom-mcp.mjs",
     "release:status": "node tools/release.mjs status",
     "release:version": "node tools/release.mjs version",
     "release:verify": "pnpm build && node tools/release.mjs verify",
