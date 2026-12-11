@@ -18,10 +18,8 @@ import { Table } from '@patricktabar/redrick-react/table';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import { Text } from '@patricktabar/redrick-react/typography';
-import { Toast, ToastQueue, type ToastContent } from '@patricktabar/redrick-react/toast';
+import { studioToasts as toasts } from './toasts.ts';
 import type { StudioState } from './theme.ts';
-
-const toasts = new ToastQueue<ToastContent>({ maxVisibleToasts: 2 });
 
 // ── data ─────────────────────────────────────────────────────────────────────────────────────────
 const monthly = [
@@ -115,8 +113,6 @@ export function PagePreview() {
 
   return (
     <div className='preview'>
-      <Toast queue={toasts} />
-
       <Page.Root>
         <Page.Header
           breadcrumbs={
