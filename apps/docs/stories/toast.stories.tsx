@@ -9,6 +9,8 @@ import {
 } from '@patricktabar/redrick-react/toast';
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
+import { useMemo } from 'react';
 
 const meta = { title: 'Components/Toast' } satisfies Meta;
 export default meta;
@@ -296,3 +298,27 @@ const PromiseDemo = () => {
 
 /* `Promise` would shadow the built-in inside this module — the first version constructed a Story. */
 export const PromiseToast: Story = { render: () => <PromiseDemo /> };
+
+/**
+ * A real toast with an undo: the send that can still be taken back. It is raised on mount and never times
+ * out, so the screenshot pass sees the sentence, not an empty corner.
+ */
+function ToastRealContent() {
+  const copy = useRealCopy();
+  const queue = useMemo(() => new ToastQueue<ToastContent>({ maxVisibleToasts: 2 }), []);
+  useEffect(() => {
+    showToast(
+      queue,
+      {
+        title: copy.toast.title,
+        description: copy.toast.body,
+        tone: 'success',
+        action: { label: copy.toast.action, onAction: () => queue.clear() },
+      },
+      { timeout: null },
+    );
+  }, [queue, copy]);
+  return <Toast queue={queue} />;
+}
+
+export const RealContent: Story = { render: () => <ToastRealContent /> };
