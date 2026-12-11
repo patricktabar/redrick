@@ -1,0 +1,61 @@
+@layer rdk.components {
+  /*
+   * The scheme control. A button, not a switch: three states do not fit a two-position control, and the
+   * label says which of the three is on, so the glyph never has to carry the meaning alone.
+   */
+  .rdk-theme-toggle {
+    --rdk-theme-toggle-bg: var(--rdk-color-bg-surface);
+    --rdk-theme-toggle-border: var(--rdk-color-border-default);
+    --rdk-theme-toggle-glyph: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    block-size: var(--rdk-space-control-height);
+    padding-inline: var(--rdk-space-200);
+    border: 1px solid var(--rdk-theme-toggle-border);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-theme-toggle-bg);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    cursor: pointer;
+  }
+
+  .rdk-theme-toggle[data-size='sm'] {
+    block-size: var(--rdk-space-control-height-sm);
+    padding-inline: var(--rdk-space-150);
+  }
+
+  .rdk-theme-toggle[data-size='lg'] {
+    block-size: var(--rdk-space-control-height-lg);
+    padding-inline: var(--rdk-space-300);
+  }
+
+  .rdk-theme-toggle:hover {
+    border-color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-theme-toggle:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* The glyph is drawn from the current state: a disc for light, a crescent for dark, a frame for system. */
+  .rdk-theme-toggle__icon {
+    inline-size: var(--rdk-theme-toggle-glyph);
+    block-size: var(--rdk-theme-toggle-glyph);
+    border: 1.5px solid currentColor;
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-theme-toggle__icon[data-state='dark'] {
+    border-inline-end-color: transparent;
+    rotate: -20deg;
+  }
+
+  .rdk-theme-toggle__icon[data-state='system'] {
+    border-radius: var(--rdk-radius-sm);
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+}

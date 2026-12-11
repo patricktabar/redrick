@@ -436,6 +436,11 @@
       "import": "./dist/components/text-field/index.js"
     },
     "./text-field/styles.css": "./dist/components/text-field/text-field.css",
+    "./theme-toggle": {
+      "types": "./dist/components/theme-toggle/index.d.ts",
+      "import": "./dist/components/theme-toggle/index.js"
+    },
+    "./theme-toggle/styles.css": "./dist/components/theme-toggle/theme-toggle.css",
     "./tile": {
       "types": "./dist/components/tile/index.d.ts",
       "import": "./dist/components/tile/index.js"
