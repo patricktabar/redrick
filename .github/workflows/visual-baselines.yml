@@ -1,0 +1,45 @@
+name: visual-baselines
+
+# Generates the dark-scheme screenshot baselines, in the same image CI uses.
+#
+# Why a workflow and not a local run: Playwright compares pixels, and the pixels differ between a developer
+# machine and a runner (font rendering, antialiasing). Baselines generated locally fail in CI forever, which
+# is the failure mode this avoids. Dispatch this once, download the artefact, commit the folder, and the
+# `ci` workflow's visual step starts blocking.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the docs (the visual pass screenshots Storybook)
+        run: pnpm build && pnpm docs:build
+
+      - name: Write the baselines
+        run: pnpm test:visual --update-snapshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: e2e/visual.spec.ts-snapshots
+          retention-days: 14
