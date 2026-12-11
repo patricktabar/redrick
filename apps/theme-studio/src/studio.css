@@ -827,3 +827,40 @@ body {
     padding: var(--rdk-space-200);
   }
 }
+
+/* Curated pairings: the set that was read, above the free-mixing selects. */
+.ins__pairings {
+  display: grid;
+  gap: var(--rdk-space-100);
+}
+
+.ins__pairing {
+  display: grid;
+  gap: 2px;
+  padding: var(--rdk-space-150);
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-md);
+  background: var(--rdk-color-bg-surface);
+  color: var(--rdk-color-fg-default);
+  font-family: var(--rdk-font-family-label-sm);
+  font-size: var(--rdk-font-size-label-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ins__pairing:hover {
+  border-color: var(--rdk-color-border-strong);
+}
+
+.ins__pairing[data-active] {
+  border-color: var(--rdk-tone-accent-border);
+  background: var(--rdk-tone-accent-subtle);
+}
+
+.ins__pairing-label {
+  font-weight: 600;
+}
+
+.ins__pairing-note {
+  color: var(--rdk-color-fg-subtle);
+}
