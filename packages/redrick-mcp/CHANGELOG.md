@@ -1,5 +1,52 @@
 # @patricktabar/redrick-mcp
 
+## 0.3.0
+
+### Minor Changes
+
+- d8c4867: `check_plan` stops passing code it cannot measure. A snippet is linted and the result now carries
+  `structural: false` with an `ok: false` unless a declared `sections` plan is passed, because order, rhythm
+  and blocked slots are not in a snippet — the false green the tool shipped with. Two ratified composition
+  rules join the lint: a destructive menu item must be last, and a form keeps one label capitalisation.
+- 2bb1513: `diff_families({ from_version })`: what changed between a released version and the running one — families whose
+  status flipped, families added or removed, and parts added or removed. The snapshots ship with the package
+  (`inventory/<version>.json`, generated from the registry as code, not parsed from source) and the release
+  workflow writes one per release, so the next release can always be diffed against the last.
+- 6a349df: `migrate_classes({ code, consumer })`: the mechanical half of a migration. Reads `className` strings, returns
+  the imports to add (exact specifier per family, from the same element table `migrate_html` uses), the
+  class→token substitutions from the consumer mapping, and the classes it could not map — listed separately,
+  never dropped. The caller applies the diff.
+- 4a12d4b: `plan_page` now answers "can I build this today?" per slot: each section carries the family that fills it and
+  that family's status, `blocked` names the slots that cannot be built (no family exists, or every candidate
+  is `planned`), and `buildable` says whether the page can be finished. The consumer was auditing 94 families
+  by hand to learn that a list page has no pagination, filter bar or empty state.
+- 1ddc44b: Neutral chroma is a facet. `neutralChroma` (0–1, default 1) multiplies the OKLCH chroma of the neutral
+  ramp only — accent, success, warning, danger and info keep theirs — and is applied before the gamut clamp.
+  At the default every shipped preset regenerates byte-identical, so existing themes, links and token sheets
+  do not move; at 0 the neutrals are a true grey (C ≤ 0.002).
+  
+  Shipping with it: **`vercel`** (light + dark), the neutral reference — near-zero chroma neutrals, thin
+  borders, one restrained accent (`#737373` / `#0070f3`). The preset library is now 28 variants across 14
+  families, and the regenerated preset files pick up the `info` ramp the emitter gained after 0.2.0 — that
+  diff is a catch-up, not a colour change to the existing families. The Studio gains a «Neutral chroma»
+  slider that travels in the share link, the DTCG export and Copy CSS; `generate_theme` accepts the facet
+  and `get_preset` reports the value the family was generated with.
+
+### Patch Changes
+
+- Updated dependencies [b53d0f6]
+- Updated dependencies [57bebb8]
+- Updated dependencies [1ddc44b]
+- Updated dependencies [29b4b68]
+- Updated dependencies [40b09af]
+- Updated dependencies [accc2ea]
+- Updated dependencies [ca87073]
+- Updated dependencies [2cffeac]
+- Updated dependencies [984e58b]
+  - @patricktabar/redrick-react@0.3.0
+  - @patricktabar/redrick-themes@0.3.0
+  - @patricktabar/redrick-tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

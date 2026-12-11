@@ -1,5 +1,33 @@
 # @patricktabar/redrick-tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- 1ddc44b: Neutral chroma is a facet. `neutralChroma` (0–1, default 1) multiplies the OKLCH chroma of the neutral
+  ramp only — accent, success, warning, danger and info keep theirs — and is applied before the gamut clamp.
+  At the default every shipped preset regenerates byte-identical, so existing themes, links and token sheets
+  do not move; at 0 the neutrals are a true grey (C ≤ 0.002).
+  
+  Shipping with it: **`vercel`** (light + dark), the neutral reference — near-zero chroma neutrals, thin
+  borders, one restrained accent (`#737373` / `#0070f3`). The preset library is now 28 variants across 14
+  families, and the regenerated preset files pick up the `info` ramp the emitter gained after 0.2.0 — that
+  diff is a catch-up, not a colour change to the existing families. The Studio gains a «Neutral chroma»
+  slider that travels in the share link, the DTCG export and Copy CSS; `generate_theme` accepts the facet
+  and `get_preset` reports the value the family was generated with.
+- 29b4b68: The theme runtime moved to where the dependency graph wants it: **`@patricktabar/redrick-tokens/runtime`**
+  (`applyTheme`, `applyThemeScript`, `resolveScheme`, `storedScheme`, `setScheme`). It had landed in
+  `redrick-themes`, but `useTheme` has to live in `redrick-react`, and making the component library depend on the
+  generator would pull `culori` and `zod` into every consumer of a button. `redrick-tokens` is already a
+  dependency of both. **`@patricktabar/redrick-themes/runtime` is removed** (pre-1.0, no external consumer).
+  
+  New: **`@patricktabar/redrick-react/theme`** — `useTheme({ storageKey, attribute? })`, hydration-safe: it starts
+  on `system` and applies the stored choice in an effect, so the server and the first client render agree.
+- 984e58b: Touch floor as a system property. `--rdk-space-touch-floor` (44 px) ships as a token, and under
+  `@media (pointer: coarse)` the default and small control heights resolve to it — so every field, select,
+  combo box, date field and button reaches the platform's minimum target without a consumer stylesheet
+  patching it. `xs` (24 px) stays for dense table rows, which are their own target.
+
 ## 0.2.0
 
 ### Minor Changes
