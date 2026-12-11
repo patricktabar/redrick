@@ -33,6 +33,8 @@ const DEFAULT_SEEDS: Record<Exclude<Tone, 'neutral' | 'accent'>, string> = {
 
 export interface GeneratedTheme {
   facets: ThemeFacets;
+  /** The primitive tokens this theme resolved, kept so a pair emitter can rebuild the same declarations. */
+  primitives: Record<string, string>;
   /** flat token map: `color.neutral.1` → `#fcfcfc` */
   tokens: Record<string, string>;
   audit: AuditResult;
@@ -139,7 +141,7 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const merged = { ...tokens, ...semantics };
   const audit = auditTheme((path) => merged[path]);
 
-  return { facets, tokens: merged, audit, css: toCss(facets, merged, tokens) };
+  return { facets, primitives: tokens, tokens: merged, audit, css: toCss(facets, merged, tokens) };
 }
 
 interface BuiltToken {
@@ -200,13 +202,18 @@ function cssDecls(map: Record<string, string>): string {
     .join('\n');
 }
 
-function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Record<string, string>): string {
+function toCss(
+  facets: ThemeFacets,
+  all: Record<string, string>,
+  primitives: Record<string, string>,
+  selector = `[data-rdk-theme="${facets.id}"]`,
+): string {
   const semantic = Object.fromEntries(Object.entries(all).filter(([path]) => !(path in primitives)));
   const referenced = Object.fromEntries(Object.entries(semantic).map(([path, value]) => [path, value]));
   return [
     `/* Redrick theme: ${facets.name} (${facets.id}, ${facets.scheme}) */`,
     `@layer rdk.theme.variant {`,
-    `[data-rdk-theme="${facets.id}"] {`,
+    `${selector} {`,
     cssDecls(primitives),
     cssDecls(referenced),
     ...scaleDeclarations(facets),
@@ -222,6 +229,33 @@ function toCss(facets: ThemeFacets, all: Record<string, string>, primitives: Rec
     `}`,
     ``,
   ].join('\n');
+}
+
+/**
+ * One stylesheet for a theme family: light on the theme attribute, dark on the same attribute plus the
+ * scheme, `color-scheme` per block.
+ *
+ * The per-scheme `css` from `generateTheme` is still what a two-file consumer gets; this is the shape a
+ * consumer wants when it has to switch at runtime, because the two schemes then share one file and one
+ * attribute contract instead of two files with colliding selectors.
+ */
+export function emitThemePair(input: {
+  id: string;
+  name?: string;
+  light: ThemeFacetsInput;
+  dark: ThemeFacetsInput;
+}): { css: string; light: GeneratedTheme; dark: GeneratedTheme } {
+  const light = generateTheme({ ...input.light, id: input.id, scheme: 'light' });
+  const dark = generateTheme({ ...input.dark, id: input.id, scheme: 'dark' });
+  const lightBlock = toCss(light.facets, light.tokens, light.primitives, `[data-rdk-theme="${input.id}"]`);
+  const darkBlock = toCss(
+    dark.facets,
+    dark.tokens,
+    dark.primitives,
+    `[data-rdk-theme="${input.id}"][data-rdk-scheme="dark"]`,
+  );
+  const header = `/* Redrick theme: ${input.name ?? input.id} — light and dark in one stylesheet */`;
+  return { css: `${header}\n${lightBlock}${darkBlock}`, light, dark };
 }
 
 /** Validates without emitting CSS errors; used by the studio's export gate. */
