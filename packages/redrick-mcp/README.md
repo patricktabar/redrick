@@ -37,8 +37,9 @@ about tokens, component families and theme generation.
 | `list_patterns`  | —                   | the fourteen page shapes the system knows, and what each is for                        |
 | `migrate_html`   | `html`              | per element, the family it should become, what a family absorbs, what has no equivalent |
 | `diff_families`  | `from_version`      | what changed since a release: statuses flipped, families added/removed, parts added/removed |
+| `migrate_classes`| `code`, `consumer?` | imports to add, class→token substitutions from the consumer mapping, and the classes it cannot map |
 
-Nineteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
+Twenty tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
 `redrick://mappings/{consumer}`,
 `redrick://docs/{id}`, `redrick://AGENTS.md`, `redrick://DESIGN.md`) and two prompts (`build_screen`,
 `audit_palette`).

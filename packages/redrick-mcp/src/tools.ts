@@ -700,6 +700,66 @@ export const handlers = {
    * not a rewrite: the shapes are stable ("a button is a Button"), the classes are not, so what comes
    * back is a proposal per element plus the things a family cannot do.
    */
+  /**
+   * The mechanical half of a migration: class strings in, substitutions out. `migrate_html` maps elements to
+   * families; this maps the semantic classes the migration actually carries, using the same consumer data
+   * check_snippet reads. Mechanical output beats smart output — the caller applies the diff.
+   */
+  migrate_classes(args: { code?: string; consumer?: string } = {}) {
+    const code = args.code ?? '';
+    if (!code.trim()) return asText({ error: 'code is required — pass the .tsx or HTML fragment to migrate' });
+    const consumer = args.consumer ?? 'franco';
+    const mapping = loadMapping(consumer);
+    if (!mapping) {
+      return asText({ error: `no mapping for "${consumer}"`, known: listMappingConsumers() });
+    }
+
+    const classStrings = [...code.matchAll(/className\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)].map(
+      (match) => match[1] ?? match[2] ?? match[3] ?? '',
+    );
+
+    const substitutions: Record<string, Record<string, string>> = {};
+    const unmapped = new Set<string>();
+    const passthrough = mapping.passthrough ?? [];
+    for (const cls of classStrings.flatMap((value) => value.split(/\s+/)).filter(Boolean)) {
+      const entry = mapping.classes[cls];
+      if (entry) {
+        substitutions[cls] = entry.properties ?? {};
+        continue;
+      }
+      const neutral = passthrough.some((pattern) =>
+        pattern.endsWith('-') || pattern.endsWith(':') ? cls.startsWith(pattern) : cls === pattern,
+      );
+      if (!neutral) unmapped.add(cls);
+    }
+
+    // Imports come from the same element table migrate_html uses, so the two tools cannot disagree.
+    const elements = JSON.parse(handlers.migrate_html({ html: code }).content[0]!.text) as {
+      mapped?: { family: string }[];
+    };
+    const imports = [
+      ...new Map(
+        (elements.mapped ?? [])
+          .map((entry) => findFamily(entry.family))
+          .filter((family): family is NonNullable<typeof family> => Boolean(family))
+          .map((family) => [family.id, importSpecifier(family)]),
+      ).values(),
+    ];
+
+    return asText({
+      consumer,
+      imports,
+      substitutions,
+      unmapped: [...unmapped],
+      summary: {
+        classes: Object.keys(substitutions).length,
+        unmapped: unmapped.size,
+        imports: imports.length,
+      },
+      next: 'apply the imports and the substitutions; for each unmapped class either add it to the mapping or replace it with a --rdk-* token',
+    });
+  },
+
   migrate_html(args: { html?: string } = {}) {
     const html = (args.html ?? '').trim();
     if (!html) return asText({ error: 'html is required — pass the fragment you want mapped' });

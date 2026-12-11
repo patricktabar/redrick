@@ -282,6 +282,17 @@ export function createServer() {
   );
 
   server.registerTool(
+    'migrate_classes',
+    {
+      title: 'Migrate class strings to tokens',
+      description:
+        'The mechanical half of a migration: reads className strings, returns the imports to add (exact specifier per family), the class→token substitutions from the consumer mapping, and the classes it could not map, listed separately. Call migrate_html for element→family.',
+      inputSchema: { code: z.string(), consumer: z.string().optional() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.migrate_classes(args)) }] }),
+  );
+
+  server.registerTool(
     'migrate_html',
     {
       title: 'Map existing HTML onto Redrick families',
