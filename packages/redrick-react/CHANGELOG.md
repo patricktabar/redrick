@@ -1,5 +1,46 @@
 # @patricktabar/redrick-react
 
+## 0.3.0
+
+### Minor Changes
+
+- b53d0f6: CanvasNode grows up for vertical flows: a `position` axis (`horizontal`, `vertical`, `all`) with a
+  documented port contract (`left`/`right`/`top`/`bottom` ids), the consumer anatomy as parts (`Root`,
+  `Kicker`, `Title`, `Meta`, `Status`, `Footer`), and the tone axis (`default`, `selected`, `done`, `money`,
+  `pending`). Breaking: the card is now a compound component — `CanvasNode.Root` — and the `input`/`output`
+  handle slots are replaced by `renderPort`, so the engine's `Handle` receives its id from the card instead of
+  being hand-wired. The family moves to `tested`.
+- 57bebb8: `InfoState` gains the `pending` tone — «non ancora»: dashed border, canvas surface, muted title, copy still
+  readable. It is a state rather than a semantic tone, so the token layer is untouched and the tone draws
+  from existing tokens. The story and the state table name it.
+- 29b4b68: The theme runtime moved to where the dependency graph wants it: **`@patricktabar/redrick-tokens/runtime`**
+  (`applyTheme`, `applyThemeScript`, `resolveScheme`, `storedScheme`, `setScheme`). It had landed in
+  `redrick-themes`, but `useTheme` has to live in `redrick-react`, and making the component library depend on the
+  generator would pull `culori` and `zod` into every consumer of a button. `redrick-tokens` is already a
+  dependency of both. **`@patricktabar/redrick-themes/runtime` is removed** (pre-1.0, no external consumer).
+  
+  New: **`@patricktabar/redrick-react/theme`** — `useTheme({ storageKey, attribute? })`, hydration-safe: it starts
+  on `system` and applies the stored choice in an effect, so the server and the first client render agree.
+- 2cffeac: `ThemeToggle` — the three-state scheme control (light → dark → system), built on `useTheme` and the runtime so
+  there is one copy of the state. `storageKey` is required, the accessible name announces both the current state
+  and the next action, and `labels` lets the consumer speak its own language. The family ships `tested`, with
+  `--rdk-theme-toggle-bg`, `-border` and `-glyph` as its variables.
+- 984e58b: Touch floor as a system property. `--rdk-space-touch-floor` (44 px) ships as a token, and under
+  `@media (pointer: coarse)` the default and small control heights resolve to it — so every field, select,
+  combo box, date field and button reaches the platform's minimum target without a consumer stylesheet
+  patching it. `xs` (24 px) stays for dense table rows, which are their own target.
+
+### Patch Changes
+
+- 40b09af: `Spinner` is `tested`: its component variables were already in the CSS (`--rdk-spinner-size`,
+  `--rdk-spinner-thickness`, `--rdk-spinner-tone-b`), the registry simply never declared them, so the family
+  read `planned` while shipping. Three tests cover the decorative/announced split, the shape/size/tone
+  attributes and the part count per variant.
+- Updated dependencies [1ddc44b]
+- Updated dependencies [29b4b68]
+- Updated dependencies [984e58b]
+  - @patricktabar/redrick-tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

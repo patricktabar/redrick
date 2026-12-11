@@ -1,5 +1,47 @@
 # @patricktabar/redrick-themes
 
+## 0.3.0
+
+### Minor Changes
+
+- 1ddc44b: Neutral chroma is a facet. `neutralChroma` (0–1, default 1) multiplies the OKLCH chroma of the neutral
+  ramp only — accent, success, warning, danger and info keep theirs — and is applied before the gamut clamp.
+  At the default every shipped preset regenerates byte-identical, so existing themes, links and token sheets
+  do not move; at 0 the neutrals are a true grey (C ≤ 0.002).
+  
+  Shipping with it: **`vercel`** (light + dark), the neutral reference — near-zero chroma neutrals, thin
+  borders, one restrained accent (`#737373` / `#0070f3`). The preset library is now 28 variants across 14
+  families, and the regenerated preset files pick up the `info` ramp the emitter gained after 0.2.0 — that
+  diff is a catch-up, not a colour change to the existing families. The Studio gains a «Neutral chroma»
+  slider that travels in the share link, the DTCG export and Copy CSS; `generate_theme` accepts the facet
+  and `get_preset` reports the value the family was generated with.
+- 29b4b68: The theme runtime moved to where the dependency graph wants it: **`@patricktabar/redrick-tokens/runtime`**
+  (`applyTheme`, `applyThemeScript`, `resolveScheme`, `storedScheme`, `setScheme`). It had landed in
+  `redrick-themes`, but `useTheme` has to live in `redrick-react`, and making the component library depend on the
+  generator would pull `culori` and `zod` into every consumer of a button. `redrick-tokens` is already a
+  dependency of both. **`@patricktabar/redrick-themes/runtime` is removed** (pre-1.0, no external consumer).
+  
+  New: **`@patricktabar/redrick-react/theme`** — `useTheme({ storageKey, attribute? })`, hydration-safe: it starts
+  on `system` and applies the stored choice in an effect, so the server and the first client render agree.
+- accc2ea: `@patricktabar/redrick-themes/runtime`: the half a generator cannot own. `applyTheme(choice, { storageKey })`
+  paints `data-rdk-scheme` and `color-scheme` on the root, keeps a live listener while the choice is `system`,
+  and returns a teardown; `applyThemeScript(...)` is the same rule as a string for a pre-paint inline `<script>`,
+  so the first paint is already the right scheme. `storageKey` is required — a multi-tenant consumer namespaces
+  it, and a library that picks a global key collides with the next one. No React and no DOM at import time.
+- ca87073: `emitThemePair({ id, light, dark })`: one stylesheet for a theme family, with the scheme contract the runtime
+  will use — `[data-rdk-theme="<id>"]` for light, `[data-rdk-theme="<id>"][data-rdk-scheme="dark"]` for dark,
+  and `color-scheme` declared in each block. Two files with the same selector cannot be told apart, which is why
+  every consumer was hand-wrapping the switch. The per-scheme `css` from `generateTheme` is unchanged, so the
+  two-file output stays available. `GeneratedTheme` also exposes the `primitives` it resolved, which is what
+  lets the pair emitter rebuild the same declarations.
+
+### Patch Changes
+
+- Updated dependencies [1ddc44b]
+- Updated dependencies [29b4b68]
+- Updated dependencies [984e58b]
+  - @patricktabar/redrick-tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
