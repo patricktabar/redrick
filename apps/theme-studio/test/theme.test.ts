@@ -39,4 +39,15 @@ describe('theme studio', () => {
     }
     expect(new Set(TYPE_PAIRINGS.map((pairing) => pairing.id)).size).toBe(TYPE_PAIRINGS.length);
   });
+
+  /* The export is the pair; the stage is one scheme. */
+  it('exports both schemes in one stylesheet and previews one', () => {
+    const theme = buildTheme(initialState);
+    expect(theme.css).toContain('[data-rdk-theme="studio"] {');
+    expect(theme.css).toContain('[data-rdk-theme="studio"][data-rdk-scheme="dark"] {');
+    expect(theme.css).toContain('color-scheme: light;');
+    expect(theme.css).toContain('color-scheme: dark;');
+    // the preview block must not carry the dark selector, or the stage would flip itself
+    expect(theme.preview).not.toContain('data-rdk-scheme');
+  });
 });

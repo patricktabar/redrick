@@ -273,7 +273,8 @@ export function ThemeStudio() {
 
   return (
     <div className='studio'>
-      <style dangerouslySetInnerHTML={{ __html: theme.css }} />
+      {/* The stage renders one scheme; the pair is what Copy CSS and Download hand over. */}
+      <style dangerouslySetInnerHTML={{ __html: theme.preview }} />
 
       <header className='topbar'>
         <div className='topbar__brand'>
