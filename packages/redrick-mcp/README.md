@@ -36,8 +36,9 @@ about tokens, component families and theme generation.
 | `check_plan`     | `code?`, `pattern?`, `sections?` | a snippet is linted (colours, spacing, table names, destructive-last, label capitalisation); a declared `sections` plan is checked for order, rhythm and blocked slots — code alone returns `ok: false, structural: false`, never a false green |
 | `list_patterns`  | —                   | the fourteen page shapes the system knows, and what each is for                        |
 | `migrate_html`   | `html`              | per element, the family it should become, what a family absorbs, what has no equivalent |
+| `diff_families`  | `from_version`      | what changed since a release: statuses flipped, families added/removed, parts added/removed |
 
-Eighteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
+Nineteen tools, plus resources (`redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens`,
 `redrick://mappings/{consumer}`,
 `redrick://docs/{id}`, `redrick://AGENTS.md`, `redrick://DESIGN.md`) and two prompts (`build_screen`,
 `audit_palette`).
