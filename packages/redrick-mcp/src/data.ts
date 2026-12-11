@@ -79,6 +79,64 @@ export interface PresetManifest {
 
 const presetsPath = fileURLToPath(new URL('../../redrick-tokens/presets/manifest.json', import.meta.url));
 
+/**
+ * Consumer mappings: a legacy app's semantic classes → Redrick tokens.
+ *
+ * This is data, not documentation — check_snippet reads it and the resource
+ * `redrick://mappings/{consumer}` serves it. A new consumer is a new JSON file next to franco.json,
+ * never a fork of the server.
+ */
+export interface ClassMapping {
+  properties?: Record<string, string>;
+  note?: string;
+}
+
+export interface ConsumerMapping {
+  consumer: string;
+  description?: string;
+  classes: Record<string, ClassMapping>;
+  /** Utility classes that carry no colour or type decision and need no mapping. */
+  passthrough?: string[];
+}
+
+const mappingDirs = [
+  // the checked-in source wins in a checkout, so editing a mapping needs no rebuild
+  new URL('../mappings/', import.meta.url),
+  // and this is what an install has
+  new URL('../content/mappings/', import.meta.url),
+];
+
+const mappingCache = new Map<string, ConsumerMapping | null>();
+
+export function listMappingConsumers(): string[] {
+  const seen = new Set<string>();
+  for (const dir of mappingDirs) {
+    try {
+      for (const file of readdirSync(fileURLToPath(dir))) {
+        if (file.endsWith('.json')) seen.add(file.replace(/\.json$/, ''));
+      }
+    } catch {
+      continue;
+    }
+  }
+  return [...seen].sort();
+}
+
+export function loadMapping(consumer: string): ConsumerMapping | null {
+  if (mappingCache.has(consumer)) return mappingCache.get(consumer) ?? null;
+  let mapping: ConsumerMapping | null = null;
+  for (const dir of mappingDirs) {
+    try {
+      mapping = JSON.parse(readFileSync(fileURLToPath(new URL(`${consumer}.json`, dir)), 'utf8')) as ConsumerMapping;
+      break;
+    } catch {
+      continue;
+    }
+  }
+  mappingCache.set(consumer, mapping);
+  return mapping;
+}
+
 let presetsCache: PresetManifest | null = null;
 
 export function loadPresets(): PresetManifest {

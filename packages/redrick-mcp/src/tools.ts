@@ -12,6 +12,8 @@ import {
   findPreset,
   importSpecifier,
   listFamilies,
+  listMappingConsumers,
+  loadMapping,
   loadPresets,
   presetTokens,
   tokensFor,
@@ -111,7 +113,16 @@ export const handlers = {
    * from the behaviour library, unexported parts and literal colours are exactly the mistakes an
    * agent makes when it writes from memory.
    */
-  check_snippet(args: { code: string }) {
+  /** The mapping as a resource: the same data check_snippet reads, served whole. */
+  get_mapping(args: { consumer: string }) {
+    const mapping = loadMapping(args.consumer);
+    if (!mapping) {
+      return asText({ error: `no mapping for "${args.consumer}"`, known: listMappingConsumers() });
+    }
+    return asText(mapping);
+  },
+
+  check_snippet(args: { code: string; consumer?: string }) {
     const code = args.code ?? '';
     const errors: string[] = [];
     const warnings: string[] = [];
@@ -233,13 +244,55 @@ export const handlers = {
     }
 
     for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-      warnings.push(`literal colour ${match[0]}; use a --rdk-* token or a theme variable`);
+      errors.push(`literal colour ${match[0]}; use a --rdk-* token or a theme variable`);
     }
     if (/style=\{\{[^}]*color:/.test(code)) {
       warnings.push('inline colour style; prefer tone props or component variables');
     }
 
-    return asText({ ok: errors.length === 0, errors, warnings });
+    /*
+     * The migration surface is Tailwind class strings, not hex: `bg-canvas` carries a colour
+     * decision, and before this the tool answered ok:true on it. The mapping is consumer data
+     * (mappings/<consumer>.json), so a new consumer adds a file instead of forking the server.
+     */
+    const consumer = args.consumer ?? 'franco';
+    const mapping = loadMapping(consumer);
+    const classStrings = [...code.matchAll(/className\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)].map(
+      (match) => match[1] ?? match[2] ?? match[3] ?? '',
+    );
+    const mapped: Record<string, Record<string, string>> = {};
+    if (classStrings.length > 0) {
+      if (!mapping) {
+        warnings.push(
+          `no mapping for consumer "${consumer}" (known: ${listMappingConsumers().join(', ') || 'none'}) — semantic classes were not checked`,
+        );
+      } else {
+        const unmapped = new Set<string>();
+        const passthrough = mapping.passthrough ?? [];
+        for (const cls of classStrings.flatMap((value) => value.split(/\s+/)).filter(Boolean)) {
+          const entry = mapping.classes[cls];
+          if (entry) {
+            mapped[cls] = entry.properties ?? {};
+            if (entry.note) warnings.push(`${cls}: ${entry.note}`);
+            continue;
+          }
+          const neutral = passthrough.some((pattern) =>
+            pattern.endsWith('-') || pattern.endsWith(':') ? cls.startsWith(pattern) : cls === pattern,
+          );
+          if (!neutral) unmapped.add(cls);
+        }
+        for (const cls of unmapped) {
+          warnings.push(`unmapped class "${cls}" — no Redrick equivalent in the ${consumer} mapping; map it or use a --rdk-* token`);
+        }
+      }
+    }
+
+    return asText({
+      ok: errors.length === 0,
+      errors,
+      warnings,
+      ...(Object.keys(mapped).length > 0 ? { mapped } : {}),
+    });
   },
   /**
    * Section-level search over the component pages, the guides and the parity analysis. The whole

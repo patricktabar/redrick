@@ -1,0 +1,71 @@
+{
+  "consumer": "franco",
+  "description": "Legacy Tailwind semantic utilities of the Franco app, mapped to Redrick tokens. This is data, not documentation: check_snippet reads it, and the resource redrick://mappings/franco serves it. Add a consumer by adding a file next to this one.",
+  "classes": {
+    "bg-canvas": { "properties": { "background-color": "--rdk-color-bg-canvas" } },
+    "bg-canvas-raised": { "properties": { "background-color": "--rdk-color-bg-raised" } },
+    "bg-canvas-sunken": { "properties": { "background-color": "--rdk-color-bg-sunken" } },
+    "bg-surface": { "properties": { "background-color": "--rdk-color-bg-surface" } },
+    "text-ink": { "properties": { "color": "--rdk-color-fg-default" } },
+    "text-ink-muted": { "properties": { "color": "--rdk-color-fg-muted" } },
+    "text-ink-subtle": { "properties": { "color": "--rdk-color-fg-subtle" } },
+    "text-eyebrow": {
+      "properties": { "color": "--rdk-color-fg-muted", "font-family": "--rdk-font-family-label" },
+      "note": "eyebrow is a style, not only a colour: uppercase label at the label family"
+    },
+    "border-line": { "properties": { "border-color": "--rdk-color-border-default" } },
+    "rounded-card": { "properties": { "border-radius": "--rdk-radius-surface" } },
+    "rounded-button": { "properties": { "border-radius": "--rdk-radius-control" } },
+    "bg-accent": { "properties": { "background-color": "--rdk-color-accent-bg" } },
+    "text-accent": { "properties": { "color": "--rdk-color-fg-accent" } },
+    "state-pending": {
+      "properties": {
+        "background-color": "--rdk-tone-warning-subtle",
+        "color": "--rdk-tone-warning-text",
+        "border-color": "--rdk-tone-warning-border"
+      }
+    },
+    "state-pending-soft": {
+      "properties": {
+        "background-color": "--rdk-tone-warning-subtle",
+        "color": "--rdk-tone-warning-text",
+        "border-color": "--rdk-tone-warning-border-quiet"
+      }
+    },
+    "state-review": {
+      "properties": {
+        "background-color": "--rdk-tone-info-subtle",
+        "color": "--rdk-tone-info-text",
+        "border-color": "--rdk-tone-info-border"
+      }
+    },
+    "state-review-soft": {
+      "properties": {
+        "background-color": "--rdk-tone-info-subtle",
+        "color": "--rdk-tone-info-text",
+        "border-color": "--rdk-tone-info-border-quiet"
+      }
+    },
+    "font-serif": { "properties": { "font-family": "--rdk-font-family-serif" } },
+    "font-display": { "properties": { "font-family": "--rdk-font-family-display" } },
+    "wordmark": {
+      "properties": { "font-family": "--rdk-font-family-display" },
+      "note": "the wordmark is display type at its heaviest weight"
+    }
+  },
+  "passthrough": [
+    "flex", "inline-flex", "grid", "inline-grid", "block", "inline-block", "inline", "hidden", "contents", "table",
+    "relative", "absolute", "fixed", "sticky", "static", "inset-", "top-", "right-", "bottom-", "left-", "z-",
+    "items-", "justify-", "content-", "self-", "place-", "order-", "flex-", "basis-", "grow", "shrink",
+    "gap-", "space-", "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "m-", "mx-", "my-", "mt-", "mr-", "mb-", "ml-",
+    "w-", "h-", "min-", "max-", "size-", "aspect-", "object-", "overflow-",
+    "col-", "row-", "grid-", "auto-", "justify-items-", "text-left", "text-center", "text-right", "text-balance", "text-pretty",
+    "truncate", "line-clamp-", "whitespace-", "break-", "hyphens-", "align-", "leading-", "tracking-",
+    "text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl", "text-3xl", "text-4xl", "text-5xl",
+    "font-normal", "font-medium", "font-semibold", "font-bold", "uppercase", "lowercase", "capitalize", "italic", "not-italic", "tabular-nums",
+    "opacity-", "shadow-", "ring-", "outline-", "transition", "transition-", "duration-", "delay-", "ease-", "animate-",
+    "cursor-", "select-", "pointer-events-", "resize-", "scroll-", "snap-", "touch-", "appearance-",
+    "sr-only", "not-sr-only", "group", "peer", "divide-", "border", "border-0", "border-2", "border-4", "border-t", "border-b", "border-l", "border-r",
+    "focus:", "focus-visible:", "hover:", "active:", "disabled:", "group-hover:", "peer-focus:", "md:", "lg:", "xl:", "sm:", "dark:"
+  ]
+}

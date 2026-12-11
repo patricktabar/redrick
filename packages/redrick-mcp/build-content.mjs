@@ -26,6 +26,8 @@ const copies = [
   [join(root, 'apps', 'docs', 'stories', 'guides'), join(content, 'stories', 'guides'), (file) => file.endsWith('.mdx')],
   [join(root, 'docs', 'patterns'), join(content, 'patterns'), (file) => file.endsWith('.md')],
   [join(root, 'docs', 'analysis'), join(content, 'analysis'), (file) => file.endsWith('.md')],
+  // consumer mappings: data the semantic-class check reads. A new consumer is a new file here.
+  [join(here, 'mappings'), join(content, 'mappings'), (file) => file.endsWith('.json')],
 ];
 
 let total = 0;
