@@ -2,6 +2,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { Sheet } from '@patricktabar/redrick-react/sheet';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Sheet', component: Sheet.Panel } satisfies Meta<typeof Sheet.Panel>;
 export default meta;
@@ -113,3 +114,54 @@ export const Glass: Story = {
     </div>
   ),
 };
+
+/** The filter sheet, open on mount: three real filters and the actions that close it. */
+function SheetRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Sheet.Trigger defaultOpen>
+      <Button>{copy.popover.title}</Button>
+      <Sheet.Overlay
+        isDismissable
+        side='right'
+      >
+        <Sheet.Panel>
+          {({ close }) => (
+            <>
+              <Sheet.Header>
+                <Sheet.Title>{copy.popover.title}</Sheet.Title>
+                <Sheet.Close
+                  aria-label={copy.actions.cancel}
+                  onPress={close}
+                >
+                  ×
+                </Sheet.Close>
+              </Sheet.Header>
+              <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', alignContent: 'start' }}>
+                {copy.popover.filters.map((filter, index) => (
+                  <Checkbox
+                    key={filter}
+                    defaultSelected={index === 0}
+                  >
+                    {filter}
+                  </Checkbox>
+                ))}
+              </div>
+              <Sheet.Footer>
+                <Button
+                  emphasis='ghost'
+                  onPress={close}
+                >
+                  {copy.actions.cancel}
+                </Button>
+                <Button onPress={close}>{copy.actions.detail}</Button>
+              </Sheet.Footer>
+            </>
+          )}
+        </Sheet.Panel>
+      </Sheet.Overlay>
+    </Sheet.Trigger>
+  );
+}
+
+export const RealContent: Story = { render: () => <SheetRealContent /> };

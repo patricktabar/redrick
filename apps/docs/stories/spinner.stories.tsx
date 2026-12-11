@@ -1,6 +1,7 @@
 import { Button } from '@patricktabar/redrick-react/button';
 import { Spinner } from '@patricktabar/redrick-react/spinner';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Spinner', component: Spinner } satisfies Meta<typeof Spinner>;
 export default meta;
@@ -96,3 +97,16 @@ export const DuoTone: Story = {
     </div>
   ),
 };
+
+/** A spinner with the sentence it is standing in for. */
+function SpinnerRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-200)' }}>
+      <Spinner aria-label={copy.loading.quotes} />
+      <span>{copy.loading.quotes}</span>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <SpinnerRealContent /> };

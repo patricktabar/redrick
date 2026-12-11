@@ -4,6 +4,7 @@ import { DatePicker } from '@patricktabar/redrick-react/date-picker';
 import { today, getLocalTimeZone } from '@internationalized/date';
 import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/DatePicker', component: DatePicker.Root } satisfies Meta<typeof DatePicker.Root>;
 export default meta;
@@ -97,3 +98,24 @@ export const Presets: Story = {
     );
   },
 };
+
+/** A picker with a date in it and the promise the date carries. */
+function DatePickerRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxWidth: 280 }}>
+      <DatePicker.Root defaultValue={parseDate('2026-12-18')}>
+        <DatePicker.Label>{copy.visit.label}</DatePicker.Label>
+        <DatePicker.Group>
+          <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
+          <DatePicker.Button aria-label={copy.calendar.open} />
+        </DatePicker.Group>
+      </DatePicker.Root>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.visit.hint}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <DatePickerRealContent /> };

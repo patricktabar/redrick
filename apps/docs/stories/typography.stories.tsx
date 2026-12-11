@@ -9,6 +9,7 @@ import {
   type TextRole,
 } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Typography',
@@ -243,3 +244,33 @@ export const Footnotes: Story = {
     </div>
   ),
 };
+
+/** A real block: a serif title, a body paragraph, and the identifier in mono. */
+function TypographyRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', maxWidth: 620 }}>
+      <Heading
+        level={2}
+        size='title-lg'
+      >
+        {copy.type.title}
+      </Heading>
+      <Text
+        as='p'
+        size='body-md'
+      >
+        {copy.type.body}
+      </Text>
+      <Text
+        as='code'
+        size='code'
+        family='mono'
+      >
+        {copy.type.code}
+      </Text>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <TypographyRealContent /> };

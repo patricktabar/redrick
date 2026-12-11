@@ -64,6 +64,13 @@ export interface RealCopy {
     people: { label: string };
   };
   links: { detail: string; file: string };
+  schedule: { selected: string; note: string };
+  calendar: { previous: string; next: string; open: string };
+  time: { label: string; hint: string };
+  node: { kicker: string; meta: string };
+  type: { title: string; body: string; code: string };
+  loading: { quotes: string; card: string };
+  toggles: string[];
   issue: { intro: string; submit: string };
   files: { label: string; hint: string; browse: string; name: string; size: string };
   list: { label: string; active: string; archived: string };
@@ -234,6 +241,17 @@ const it: RealCopy = {
     filters: ['Solo in revisione', 'Assegnati a me', 'Scaduti questa settimana'],
   },
   colors: { label: 'Colore dell’etichetta' },
+  schedule: { selected: '18 dicembre 2026', note: 'Sopralluogo confermato con il tecnico del condominio.' },
+  calendar: { previous: 'Mese precedente', next: 'Mese successivo', open: 'Apri il calendario' },
+  time: { label: 'Orario di accesso al cantiere', hint: 'Il portone resta aperto fino alle 12:30.' },
+  node: { kicker: 'Preventivo', meta: 'in revisione · 12 giorni' },
+  type: {
+    title: 'Ristrutturazione della facciata',
+    body: 'Il ponteggio resta montato dodici giorni. La rasatura copre 420 metri quadri e la tinteggiatura usa la tinta approvata dall’assemblea.',
+    code: 'PRV-2026-0417',
+  },
+  loading: { quotes: 'Caricamento dei preventivi…', card: 'Caricamento del preventivo' },
+  toggles: ['In revisione', 'Firmati', 'Scaduti'],
   page: {
     crumbs: ['Preventivi', 'Condominio Querceta'],
     title: 'Preventivo PRV-2026-0417',
@@ -400,6 +418,17 @@ const en: RealCopy = {
     filters: ['Only in review', 'Assigned to me', 'Expiring this week'],
   },
   colors: { label: 'Label colour' },
+  schedule: { selected: '18 December 2026', note: 'Survey confirmed with the building technician.' },
+  calendar: { previous: 'Previous month', next: 'Next month', open: 'Open the calendar' },
+  time: { label: 'Site access time', hint: 'The front door stays open until 12:30.' },
+  node: { kicker: 'Quote', meta: 'in review · 12 days' },
+  type: {
+    title: 'Facade renovation',
+    body: 'The scaffolding stays up for twelve days. Rendering covers 420 square metres and the paint is the one the assembly approved.',
+    code: 'QTE-2026-0417',
+  },
+  loading: { quotes: 'Loading quotes…', card: 'Loading the quote' },
+  toggles: ['In review', 'Signed', 'Expired'],
   page: {
     crumbs: ['Quotes', 'Querceta Condominium'],
     title: 'Quote QTE-2026-0417',
