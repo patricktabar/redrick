@@ -1,5 +1,6 @@
 import { ScrollArea } from '@patricktabar/redrick-react/scroll-area';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ScrollArea',
@@ -42,3 +43,30 @@ export const Horizontal: Story = {
     </ScrollArea>
   ),
 };
+
+/** Twelve quotes in a fixed-height area: the list a screen keeps short so the page stays scannable. */
+function ScrollAreaRealContent() {
+  const copy = useRealCopy();
+  const rows = Array.from({ length: 12 }, (_, index) => ({
+    client: copy.table.rows[index % copy.table.rows.length]?.client ?? '',
+    amount: copy.table.rows[index % copy.table.rows.length]?.amount ?? '',
+    due: copy.table.rows[index % copy.table.rows.length]?.due ?? '',
+  }));
+  return (
+    <div style={{ maxWidth: 360 }}>
+      <ScrollArea maxHeight='200px'>
+        {rows.map((row, index) => (
+          <p
+            key={`${row.client}-${index}`}
+            style={{ display: 'flex', justifyContent: 'space-between', gap: 12, margin: '8px 0' }}
+          >
+            <span>{row.client}</span>
+            <span style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{row.amount}</span>
+          </p>
+        ))}
+      </ScrollArea>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <ScrollAreaRealContent /> };

@@ -1,6 +1,7 @@
 import { parseTime } from '@internationalized/date';
 import { TimeField } from '@patricktabar/redrick-react/time-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/TimeField', component: TimeField.Root } satisfies Meta<typeof TimeField.Root>;
 export default meta;
@@ -30,3 +31,19 @@ export const WithSeconds: Story = {
     </div>
   ),
 };
+
+/** The access time, with the sentence that explains why it matters. */
+function TimeFieldRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxWidth: 320 }}>
+      <TimeField.Root defaultValue={parseTime('08:30')}>
+        <TimeField.Label>{copy.time.label}</TimeField.Label>
+        <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
+        <TimeField.Description>{copy.time.hint}</TimeField.Description>
+      </TimeField.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <TimeFieldRealContent /> };

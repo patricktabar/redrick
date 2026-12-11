@@ -1,5 +1,6 @@
 import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ToggleButton',
@@ -88,3 +89,26 @@ export const Pill: Story = {
     </ToggleButtonGroup>
   ),
 };
+
+/** The three states of a queue as a filter: one on, two off, real words. */
+function ToggleButtonRealContent() {
+  const copy = useRealCopy();
+  return (
+    <ToggleButtonGroup
+      selectionMode='single'
+      aria-label={copy.list.label}
+      defaultSelectedKeys={['t0']}
+    >
+      {copy.toggles.map((label, index) => (
+        <ToggleButton
+          key={label}
+          id={`t${index}`}
+        >
+          {label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
+  );
+}
+
+export const RealContent: Story = { render: () => <ToggleButtonRealContent /> };

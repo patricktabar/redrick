@@ -1,5 +1,6 @@
 import { CanvasNode } from '@patricktabar/redrick-react/canvas-node';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/CanvasNode',
@@ -73,3 +74,21 @@ export const VerticalFlow: Story = {
     </div>
   ),
 };
+
+/** A node on a board, with the copy a real board carries. */
+function CanvasNodeRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 320 }}>
+      <CanvasNode.Root
+        kicker={copy.node.kicker}
+        title={copy.project.name}
+        meta={copy.node.meta}
+        status={copy.practice.state}
+        selected
+      />
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <CanvasNodeRealContent /> };
