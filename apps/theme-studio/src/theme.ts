@@ -1,4 +1,4 @@
-import { generateTheme, type ThemeFacetsInput } from '@patricktabar/redrick-themes';
+import { emitThemePair, generateTheme, type ThemeFacetsInput } from '@patricktabar/redrick-themes';
 import manifest from '@patricktabar/redrick-tokens/presets.json';
 
 export interface StudioState {
@@ -137,8 +137,20 @@ export const TYPE_PAIRINGS: {
 /** Runs the generator and keeps the audit alongside the CSS, so the UI can refuse to export a bad theme. */
 export function buildTheme(state: StudioState) {
   const theme = generateTheme(toFacets(state));
+  /*
+   * What a consumer pastes into its app is the pair, not the scheme being previewed: light on the theme
+   * attribute, dark on the theme attribute plus the scheme, in one file. `preview` stays the single-scheme
+   * block the stage renders.
+   */
+  const pair = emitThemePair({
+    id: 'studio',
+    name: 'Studio theme',
+    light: { ...toFacets(state), scheme: 'light' },
+    dark: { ...toFacets(state), scheme: 'dark' },
+  });
   return {
-    css: theme.css,
+    css: pair.css,
+    preview: theme.css,
     audit: theme.audit,
     tokens: theme.tokens,
     ok: theme.audit.ok,
