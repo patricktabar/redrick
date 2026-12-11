@@ -1,5 +1,6 @@
 import { Badge, type BadgeTone } from '@patricktabar/redrick-react/badge';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Badge',
@@ -51,3 +52,19 @@ export const InContext: Story = {
     </div>
   ),
 };
+
+/** The count with the word that explains it: «In revisione · 3» is what a queue looks like. */
+function BadgeRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
+      <Badge tone='accent'>{copy.tags[0]} · 3</Badge>
+      <Badge tone='success'>{copy.tags[1]} · 12</Badge>
+      <Badge tone='danger'>{copy.tags[2]} · 2</Badge>
+      <Badge tone='warning'>{copy.tags[4]}</Badge>
+      <Badge tone='neutral'>{copy.tags[3]}</Badge>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <BadgeRealContent /> };

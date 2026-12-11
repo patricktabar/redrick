@@ -1,5 +1,6 @@
 import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/ComboBox', component: ComboBox.Root } satisfies Meta<typeof ComboBox.Root>;
 export default meta;
@@ -80,3 +81,36 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+/** A municipality picker with the hint that says what the choice changes. */
+function ComboBoxRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-150)', maxWidth: 440 }}>
+      <ComboBox.Root defaultSelectedKey={copy.town.options[0]}>
+        <ComboBox.Label>{copy.town.label}</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input />
+          <ComboBox.Toggle />
+        </ComboBox.Group>
+        <ComboBox.Popover>
+          <ComboBox.List>
+            {copy.town.options.map((option) => (
+              <ComboBox.Item
+                key={option}
+                id={option}
+              >
+                {option}
+              </ComboBox.Item>
+            ))}
+          </ComboBox.List>
+        </ComboBox.Popover>
+      </ComboBox.Root>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.town.hint}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <ComboBoxRealContent /> };

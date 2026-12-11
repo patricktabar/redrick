@@ -1,6 +1,7 @@
 import { parseDate } from '@internationalized/date';
 import { DateField } from '@patricktabar/redrick-react/date-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/DateField', component: DateField.Root } satisfies Meta<typeof DateField.Root>;
 export default meta;
@@ -40,3 +41,19 @@ export const Invalid: Story = {
     </div>
   ),
 };
+
+/** A survey date with the promise attached to it. */
+function DateFieldRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 360 }}>
+      <DateField.Root defaultValue={parseDate('2026-12-18')}>
+        <DateField.Label>{copy.visit.label}</DateField.Label>
+        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
+        <DateField.Description>{copy.visit.hint}</DateField.Description>
+      </DateField.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <DateFieldRealContent /> };

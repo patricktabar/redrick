@@ -40,6 +40,15 @@ export interface RealCopy {
   dialog: { title: string; body: string; confirm: string; cancel: string };
   banner: { title: string; body: string; action: string };
   tags: string[];
+  people: { name: string; role: string; initials: string }[];
+  consent: string;
+  payment: { label: string; options: string[] };
+  reminder: string;
+  digest: string;
+  notes: { label: string; hint: string; value: string };
+  town: { label: string; hint: string; options: string[] };
+  visit: { label: string; hint: string };
+  tabs: { label: string; items: { id: string; label: string; body: string }[] };
   page: { crumbs: string[]; title: string; description: string; tiles: { title: string; description: string; meta: string }[] };
 }
 
@@ -111,6 +120,44 @@ const it: RealCopy = {
     action: 'Sollecita i clienti',
   },
   tags: ['In revisione', 'Firmato', 'Scaduto', 'Bozza', 'Da sollecitare'],
+  people: [
+    { name: 'Marta Bellini', role: 'Amministratrice di condominio', initials: 'MB' },
+    { name: 'Gianni Ferretti', role: 'Tecnico del condominio', initials: 'GF' },
+    { name: 'Sara Conti', role: 'Ufficio preventivi', initials: 'SC' },
+  ],
+  consent:
+    'Acconsento al trattamento dei dati per la gestione del preventivo, del sopralluogo e delle comunicazioni successive.',
+  payment: {
+    label: 'Modalità di pagamento',
+    options: [
+      'Bonifico bancario a 30 giorni dalla firma',
+      'Rimessa diretta in cantiere, con ricevuta del caposquadra',
+      'Carta di credito dell’amministratore, una rata per unità',
+    ],
+  },
+  reminder: 'Invia un promemoria il giorno prima del sopralluogo',
+  digest: 'Riassumi i preventivi aperti ogni lunedì mattina',
+  notes: {
+    label: 'Note per il cantiere',
+    hint: 'Le legge chi esegue i lavori: orari, accessi, materiali.',
+    value:
+      'Accesso dal cortile interno, citofono al numero 7. Il ponteggio va montato dopo le 8:30 per non bloccare il portone. Materiali da depositare nel garage al piano -1, non in strada.',
+  },
+  town: {
+    label: 'Comune del cantiere',
+    hint: 'Decide la tariffa di trasferta e il permesso di occupazione del suolo pubblico.',
+    options: ['Firenze', 'Fiesole', 'Bagno a Ripoli', 'Scandicci', 'Sesto Fiorentino'],
+  },
+  visit: { label: 'Data del sopralluogo', hint: 'Il tecnico conferma entro 48 ore.' },
+  tabs: {
+    label: 'Sezioni del preventivo',
+    items: [
+      { id: 'quote', label: 'Preventivo', body: 'Ristrutturazione della facciata, 42 unità immobiliari. Importo € 9.880,00, IVA al 10% inclusa.' },
+      { id: 'items', label: 'Voci di spesa', body: 'Ponteggio 12 giorni, rasatura e tinteggiatura, sostituzione di due pluviali.' },
+      { id: 'files', label: 'Allegati', body: 'Planimetria, computo metrico estimativo, visura catastale.' },
+      { id: 'history', label: 'Cronologia', body: 'Bozza creata il 4 marzo, inviata il 6, sollecitata il 9.' },
+    ],
+  },
   page: {
     crumbs: ['Preventivi', 'Condominio Querceta'],
     title: 'Preventivo PRV-2026-0417',
@@ -187,6 +234,44 @@ const en: RealCopy = {
     action: 'Remind clients',
   },
   tags: ['In review', 'Signed', 'Expired', 'Draft', 'Needs a nudge'],
+  people: [
+    { name: 'Marta Bellini', role: 'Building administrator', initials: 'MB' },
+    { name: 'Gianni Ferretti', role: 'Building technician', initials: 'GF' },
+    { name: 'Sara Conti', role: 'Quotes desk', initials: 'SC' },
+  ],
+  consent:
+    'I agree to the processing of my data for the quote, the site survey and any follow-up communication.',
+  payment: {
+    label: 'Payment method',
+    options: [
+      'Bank transfer, 30 days from signature',
+      'Direct payment on site, with the foreman’s receipt',
+      'The administrator’s card, one instalment per unit',
+    ],
+  },
+  reminder: 'Send a reminder the day before the survey',
+  digest: 'Summarise open quotes every Monday morning',
+  notes: {
+    label: 'Site notes',
+    hint: 'Read by whoever does the work: hours, access, materials.',
+    value:
+      'Access through the inner courtyard, buzzer number 7. The scaffolding goes up after 8:30 so the front door stays clear. Materials go in the basement garage, not on the street.',
+  },
+  town: {
+    label: 'Site municipality',
+    hint: 'Sets the travel rate and the permit for occupying public land.',
+    options: ['Florence', 'Fiesole', 'Bagno a Ripoli', 'Scandicci', 'Sesto Fiorentino'],
+  },
+  visit: { label: 'Survey date', hint: 'The technician confirms within 48 hours.' },
+  tabs: {
+    label: 'Quote sections',
+    items: [
+      { id: 'quote', label: 'Quote', body: 'Facade renovation, 42 units. € 9,880.00, 10% VAT included.' },
+      { id: 'items', label: 'Line items', body: 'Scaffolding for 12 days, rendering and painting, two downpipes replaced.' },
+      { id: 'files', label: 'Attachments', body: 'Floor plan, bill of quantities, land registry extract.' },
+      { id: 'history', label: 'History', body: 'Draft created 4 March, sent 6 March, reminded 9 March.' },
+    ],
+  },
   page: {
     crumbs: ['Quotes', 'Querceta Condominium'],
     title: 'Quote QTE-2026-0417',

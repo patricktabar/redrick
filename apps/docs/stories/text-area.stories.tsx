@@ -1,5 +1,6 @@
 import { TextArea } from '@patricktabar/redrick-react/text-area';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/TextArea',
@@ -75,3 +76,21 @@ export const Disabled: Story = {
     </TextArea.Root>
   ),
 };
+
+/** Site notes with the counter: the text is long enough that the limit is a real constraint. */
+function TextAreaRealContent() {
+  const copy = useRealCopy();
+  return (
+    <TextArea.Root
+      defaultValue={copy.notes.value}
+      maxLength={400}
+    >
+      <TextArea.Label>{copy.notes.label}</TextArea.Label>
+      <TextArea.Control rows={5} />
+      <TextArea.Description>{copy.notes.hint}</TextArea.Description>
+      <TextArea.Count />
+    </TextArea.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <TextAreaRealContent /> };

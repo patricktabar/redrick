@@ -1,5 +1,6 @@
 import { Status } from '@patricktabar/redrick-react/status';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Status', component: Status } satisfies Meta<typeof Status>;
 export default meta;
@@ -34,3 +35,22 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/** Three states with the sentence that qualifies them, not a single word. */
+function StatusRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)' }}>
+      <Status tone='success'>{copy.project.status}</Status>
+      <Status
+        tone='warning'
+        pulse
+      >
+        {copy.practice.next}
+      </Status>
+      <Status tone='danger'>{copy.tags[2]}</Status>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <StatusRealContent /> };
