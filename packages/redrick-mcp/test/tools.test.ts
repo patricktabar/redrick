@@ -387,6 +387,29 @@ describe('redrick-mcp tools', () => {
     expect(out.warnings.join(' ')).toContain('labels mix capitalisation');
   });
 
+  /*
+   * A consumer planning a list page must see what cannot be built today without auditing 94 families.
+   */
+  it('names every slot, its family status, and what blocks the page', () => {
+    const out = parse(handlers.plan_page({ intent: 'a page to list invoices and open one' }));
+    expect(Array.isArray(out.slots)).toBe(true);
+    expect(out.slots.length).toBeGreaterThan(2);
+    for (const slot of out.slots) {
+      expect(typeof slot.slot).toBe('string');
+      expect(Array.isArray(slot.families)).toBe(true);
+      expect(typeof slot.blocked).toBe('boolean');
+      for (const family of slot.families) {
+        expect(['planned', 'styled', 'tested']).toContain(family.status);
+      }
+    }
+    // The blocked list is exactly the blocked slots, and it decides whether the page is buildable.
+    expect(out.blocked).toEqual(out.slots.filter((slot: { blocked: boolean }) => slot.blocked).map((slot: { slot: string }) => slot.slot));
+    expect(out.buildable).toBe(out.blocked.length === 0);
+    for (const slot of out.slots.filter((entry: { blocked: boolean }) => entry.blocked)) {
+      expect(slot.reason).toMatch(/planned|no family/);
+    }
+  });
+
   it('has a docs page for every family', () => {
     const missing = listFamilies()
       .filter((family) => docsFor(family.id) === null)

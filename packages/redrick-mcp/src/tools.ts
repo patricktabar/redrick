@@ -423,9 +423,38 @@ export const handlers = {
       });
     }
 
+    /*
+     * Every slot, with the family that fills it and whether that family can be used today. A consumer
+     * planning a list page must see "this page cannot be fully built because X is planned" without
+     * auditing 94 families by hand — that is the question the plan exists to answer.
+     */
+    const families = listFamilies();
+    const slots = best.pattern.sections.map((section) => {
+      const text = section.toLowerCase();
+      const label = section.split('—')[0]!.trim();
+      const matches = families.filter(
+        (family) => text.includes(family.name.toLowerCase()) || text.includes(family.id),
+      );
+      const blocked = matches.length === 0 || matches.every((family) => family.status === 'planned');
+      return {
+        slot: label,
+        families: matches.map((family) => ({ id: family.id, status: family.status })),
+        blocked,
+        reason: blocked
+          ? matches.length === 0
+            ? 'no family exists for this slot yet'
+            : `every family that fills it is planned (${matches.map((family) => family.id).join(', ')})`
+          : undefined,
+      };
+    });
+    const blocked = slots.filter((slot) => slot.blocked).map((slot) => slot.slot);
+
     return asText({
       intent,
       matched: { id: best.pattern.id, name: best.pattern.name, score: best.score },
+      slots,
+      blocked,
+      buildable: blocked.length === 0,
       plan: {
         when: best.pattern.when,
         priority: best.pattern.priority,

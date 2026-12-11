@@ -237,7 +237,7 @@ export function createServer() {
     {
       title: 'Plan a page from its intent',
       description:
-        'Turns "a page to watch deploys and act on failures" into a page archetype: the order of its blocks, the rhythm between them, the type roles, what to avoid, and a checklist. Says so when nothing matches instead of guessing.',
+        'Turns "a page to watch deploys and act on failures" into a page archetype: the order of its blocks, the rhythm between them, the type roles, what to avoid, and a checklist. Every slot names the family that fills it and that family status, plus an explicit `blocked` list and `buildable`, so a page that cannot be finished today says so instead of looking ready. Says so when nothing matches instead of guessing.',
       inputSchema: { intent: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.plan_page(args)) }] }),
