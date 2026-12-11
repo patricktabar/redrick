@@ -1,37 +1,75 @@
 import { CanvasNode } from '@patricktabar/redrick-react/canvas-node';
-import { Badge } from '@patricktabar/redrick-react/badge';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
   title: 'Components/CanvasNode',
-  component: CanvasNode,
+  component: CanvasNode.Root,
   parameters: { layout: 'centered' },
-  args: { title: 'Process data', description: 'Transform input', status: 'running' },
-} satisfies Meta<typeof CanvasNode>;
+  args: {
+    kicker: 'Preventivo',
+    title: 'Offerta 128',
+    meta: '3 allegati · 12.400 €',
+    status: 'In review',
+    tone: 'default',
+    position: 'horizontal',
+  },
+} satisfies Meta<typeof CanvasNode.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The anatomy a job-cycle card needs: kicker, title, one meta line, a status chip, a footer. */
 export const Playground: Story = {
-  args: { children: 'Validating 1,234 records and applying business rules.', footer: <Badge size='2xs'>1.2s</Badge> },
+  args: { children: 'Cliente: Rossi Costruzioni. Scadenza 12/01.', footer: '2 documenti collegati' },
 };
 
-/** Three states on one board: idle, running, failed. */
-export const States: Story = {
+/** The five tones. `pending` is «non ancora»: present and announced, visibly not actionable. */
+export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 'var(--rdk-space-500)' }}>
-      <CanvasNode title='Start' description='Triggered by the user' status='done' />
-      <CanvasNode title='Process data' description='Transform input' status='running' footer={<Badge size='2xs'>running</Badge>} />
-      <CanvasNode title='Decision point' description='Route by condition' status='error'>status === 'valid'</CanvasNode>
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-500)', alignItems: 'flex-start' }}>
+      <CanvasNode.Root kicker='Richiesta' title='Nuova richiesta' meta='aperta oggi' status='Bozza' />
+      <CanvasNode.Root kicker='Preventivo' title='Offerta 128' meta='in review' status='In review' selected />
+      <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='consegnato' status='Consegnato' tone='done' />
+      <CanvasNode.Root kicker='Fattura' title='Fattura 44' meta='12.400 €' status='Da incassare' tone='money' />
+      <CanvasNode.Root kicker='Credito' title='Incasso' meta='non ancora' status='Non ancora' tone='pending' aria-disabled='true' />
     </div>
   ),
 };
 
-/** The handles are slots: a flow engine puts its own into them, a static diagram leaves them plain. */
-export const Handles: Story = {
+/**
+ * The ports contract. Horizontal is the default; a vertical flow takes top and bottom; `all` is for a
+ * flow that runs vertically and branches back in from the side.
+ */
+export const Ports: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-800)', alignItems: 'center' }}>
-      <CanvasNode title='Fetch' description='read the row' input={<span />} output={<span />} />
-      <CanvasNode title='Transform' description='map the shape' input={<span />} output={<span />} selected />
+      <CanvasNode.Root title='Horizontal' meta='left → right' position='horizontal' />
+      <CanvasNode.Root title='Vertical' meta='top → bottom' position='vertical' />
+      <CanvasNode.Root title='All' meta='every side' position='all' />
+    </div>
+  ),
+};
+
+/** The same card in both schemes: it is token-driven, so the surface follows the theme, never a light assumption. */
+export const Schemes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-500)' }}>
+      <div data-rdk-theme='ember-light' style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}>
+        <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='in corso' status='Attivo' tone='money' />
+      </div>
+      <div data-rdk-theme='ember-dark' style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}>
+        <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='in corso' status='Attivo' tone='money' />
+      </div>
+    </div>
+  ),
+};
+
+/** A vertical flow with a branch: the spine runs top-to-bottom, the branch re-enters from the side. */
+export const VerticalFlow: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-600)', justifyItems: 'center' }}>
+      <CanvasNode.Root kicker='Richiesta' title='Richiesta 12' meta='oggi' status='Aperta' position='all' />
+      <CanvasNode.Root kicker='Preventivo' title='Offerta 128' meta='in review' status='In review' position='all' tone='money' />
+      <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='non ancora' status='Non ancora' position='all' tone='pending' aria-disabled='true' />
     </div>
   ),
 };
