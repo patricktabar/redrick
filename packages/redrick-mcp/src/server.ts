@@ -190,6 +190,26 @@ export function createServer() {
     }),
   );
 
+  server.registerResource(
+    'mappings',
+    new ResourceTemplate('redrick://mappings/{consumer}', { list: undefined }),
+    {
+      title: 'Consumer class mapping',
+      description:
+        'Legacy semantic classes of one consumer app mapped to Redrick tokens, e.g. redrick://mappings/franco. Data, not prose: check_snippet reads the same file.',
+      mimeType: 'application/json',
+    },
+    async (uri, { consumer }) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: 'application/json',
+          text: text(handlers.get_mapping({ consumer: String(consumer) })),
+        },
+      ],
+    }),
+  );
+
   server.registerTool(
     'get_token',
     {

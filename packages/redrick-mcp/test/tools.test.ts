@@ -78,7 +78,7 @@ describe('redrick-mcp tools', () => {
     expect(out.ok).toBe(false);
     expect(out.errors.join(' ')).toContain('unknown family');
     expect(out.warnings.join(' ')).toContain('react-aria-components');
-    expect(out.warnings.join(' ')).toContain('#ff0000');
+    expect(out.errors.join(' ')).toContain('#ff0000');
   });
 
   it('accepts a correct snippet', () => {
@@ -288,6 +288,44 @@ describe('redrick-mcp tools', () => {
     expect(bad.warnings.join(' ')).toContain('unknown token --rdk-color-nope');
     const good = parse(handlers.check_snippet({ code: 'const s = { color: var(--rdk-color-fg-default) };' }));
     expect(good.warnings.filter((w: string) => w.includes('unknown token'))).toEqual([]);
+  });
+
+  /*
+   * The semantic-class layer. The migration surface is Tailwind class strings; before this the
+   * exact snippet below answered ok:true with warnings:[] because only hex was inspected.
+   */
+  it('maps the consumer semantic classes instead of ignoring them', () => {
+    const out = parse(
+      handlers.check_snippet({ code: '<button className="bg-canvas text-ink border border-line">Go</button>' }),
+    );
+    expect(out.ok).toBe(true);
+    expect(out.mapped['bg-canvas']).toEqual({ 'background-color': '--rdk-color-bg-canvas' });
+    expect(out.mapped['text-ink']).toEqual({ color: '--rdk-color-fg-default' });
+    expect(out.mapped['border-line']).toEqual({ 'border-color': '--rdk-color-border-default' });
+  });
+
+  it('warns on a semantic class the mapping does not know', () => {
+    const out = parse(handlers.check_snippet({ code: '<div className="bg-brand-500">x</div>' }));
+    expect(out.warnings.join(' ')).toContain('unmapped class "bg-brand-500"');
+  });
+
+  it('does not warn on neutral layout utilities', () => {
+    const out = parse(
+      handlers.check_snippet({ code: '<div className="flex items-center gap-4 p-2 text-sm font-medium">x</div>' }),
+    );
+    expect(out.warnings.filter((warning: string) => warning.includes('unmapped class'))).toEqual([]);
+  });
+
+  it('warns when the consumer has no mapping at all', () => {
+    const out = parse(handlers.check_snippet({ code: '<div className="bg-canvas">x</div>', consumer: 'nope' }));
+    expect(out.warnings.join(' ')).toContain('no mapping for consumer "nope"');
+  });
+
+  it('serves the mapping as data', () => {
+    const mapping = parse(handlers.get_mapping({ consumer: 'franco' }));
+    expect(mapping.consumer).toBe('franco');
+    expect(mapping.classes['state-review-soft'].properties['border-color']).toBe('--rdk-tone-info-border-quiet');
+    expect(parse(handlers.get_mapping({ consumer: 'nope' })).error).toMatch(/no mapping/);
   });
 
   it('has a docs page for every family', () => {

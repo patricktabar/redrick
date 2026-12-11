@@ -12,17 +12,16 @@ describe('check_snippet fixtures', () => {
     ['bad-unknown-family.tsx', 'unknown family'],
     ['bad-invented-part.tsx', 'not a part of'],
     ['bad-unknown-tag.tsx', 'not exported by'],
+    // an off-token snippet must not pass green: literal colours are errors, not advice
+    ['bad-literal-colour.tsx', 'literal colour'],
+    ['bad-inline-colour.tsx', 'literal colour'],
   ])('%s fails', (file, reason) => {
     const out = parse(handlers.check_snippet({ code: fixture(file) }));
     expect(out.ok).toBe(false);
     expect(out.errors.join(' ')).toContain(reason);
   });
 
-  it.each([
-    ['bad-rac-import.tsx', 'react-aria-components'],
-    ['bad-literal-colour.tsx', 'literal colour'],
-    ['bad-inline-colour.tsx', 'literal colour'],
-  ])('%s warns', (file, reason) => {
+  it.each([['bad-rac-import.tsx', 'react-aria-components']])('%s warns', (file, reason) => {
     const out = parse(handlers.check_snippet({ code: fixture(file) }));
     expect(out.warnings.join(' ')).toContain(reason);
   });
