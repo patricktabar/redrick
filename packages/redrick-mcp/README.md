@@ -33,7 +33,7 @@ about tokens, component families and theme generation.
 | `get_parity`     | `family?`           | what other systems do that Redrick does not, whole or one section                 |
 | `check_snippet`  | `code`, `consumer?` | errors and warnings: unknown families, parts, tokens, literal colours; maps the consumer's semantic classes (`bg-canvas` → `--rdk-color-bg-canvas`) and warns on the ones it cannot map |
 | `plan_page`      | `intent`            | the page archetype that fits: section order, rhythm, type roles, what to avoid, a checklist, sources |
-| `check_plan`     | `code?`, `pattern?`, `sections?` | the pattern's rules on code or on a declared plan: order, rhythm, primary actions, type roles |
+| `check_plan`     | `code?`, `pattern?`, `sections?` | a snippet is linted (colours, spacing, table names, destructive-last, label capitalisation); a declared `sections` plan is checked for order, rhythm and blocked slots — code alone returns `ok: false, structural: false`, never a false green |
 | `list_patterns`  | —                   | the fourteen page shapes the system knows, and what each is for                        |
 | `migrate_html`   | `html`              | per element, the family it should become, what a family absorbs, what has no equivalent |
 

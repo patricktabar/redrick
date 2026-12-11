@@ -258,7 +258,7 @@ export function createServer() {
     {
       title: 'Check a page against its pattern',
       description:
-        'The rules the archetypes state, reduced to what code shows: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative, more than one page title, a title role on a sentence, mono used for prose. Pass sections to check order and rhythm against an archetype. It cannot see the rendered page.',
+        'Two halves. A snippet is LINTED: primary-action count, spacing off the ladder, literal colours, card-in-card, an unnamed table, a chart with no table alternative, more than one page title, a title role on a sentence, mono used for prose, a destructive menu item that is not last, mixed label capitalisation. A declared `sections` plan is CHECKED: order, stages, rhythm, blocked slots. Code alone cannot answer the structural half, so it returns `ok: false` with `structural: false` instead of a false green — pass sections for a pass.',
       inputSchema: {
         code: z.string().optional(),
         pattern: z.string().optional(),
