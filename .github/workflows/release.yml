@@ -73,6 +73,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # The pair files are generated after both halves are built — see tools/theme-pairs.mjs.
+      - name: Theme pairs
+        run: node tools/theme-pairs.mjs
+
       - name: Guard the source tree
         run: node tools/release-check.mjs
 

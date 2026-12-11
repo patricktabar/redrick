@@ -28,7 +28,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && pnpm docs:build && node tools/release-check.mjs && node tools/release.mjs verify && node tools/size-budget.mjs && pnpm check:consumer && pnpm test:e2e",
+    "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && node tools/theme-pairs.mjs && pnpm docs:build && node tools/release-check.mjs && node tools/release.mjs verify && node tools/size-budget.mjs && pnpm check:consumer && pnpm test:e2e",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -57,7 +57,8 @@
     "release:version": "node tools/release.mjs version",
     "release:verify": "pnpm build && node tools/release.mjs verify",
     "release:publish": "node tools/release.mjs publish",
-    "size": "node tools/size-budget.mjs"
+    "size": "node tools/size-budget.mjs",
+    "theme:pairs": "node tools/theme-pairs.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
