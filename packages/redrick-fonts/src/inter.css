@@ -5,11 +5,22 @@
  * Import this before the component stylesheets. The token stack already names Inter first, so this
  * file is the only thing standing between the system stack and Inter: without it the browser falls
  * back silently, with it every role renders in Inter.
+ *
+ * The italic is a real variable face, not a synthetic oblique: a body sans without one renders every
+ * <em> as a slanted copy of the roman, which is the tell that a type system was never finished.
  */
 @font-face {
   font-family: 'Inter';
   src: url('./inter-latin-wght.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./inter-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
   font-display: swap;
 }

@@ -1,5 +1,7 @@
 /**
- * Spectral, static ital with latin subset: 400, 400 italic, 600.
+ * Spectral, static with latin subset: 400, 500, 600 and their italics. There is no variable
+ * Spectral upstream (Google ships static instances only), so the family is completed as statics
+ * rather than pretending a variable axis exists.
  * SIL Open Font License 1.1 (OFL-spectral.txt) — keep the licence next to the font when redistributing.
  *
  * The technical serif of the set: low stroke contrast, slightly tight, so a display heading above a
@@ -25,6 +27,30 @@
   font-family: 'Spectral';
   src: url('./spectral-latin-italic-400.woff2') format('woff2');
   font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-italic-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  src: url('./spectral-latin-italic-600.woff2') format('woff2');
+  font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
