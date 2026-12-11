@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { SURFACE_LADDER } from '../redrick-themes/src/palette.ts';
+import { emitThemePair } from '../redrick-themes/src/index.ts';
 import { writeDefaultTheme } from './default-theme.mjs';
 import { StyleDictionary } from './formats.mjs';
 import { config, jsonConfig, mergeTokens } from './formats.mjs';
@@ -93,6 +94,24 @@ for (const variant of manifest.variants) {
     config({ tokens: themeTokens, destination: `themes/${variant.id}.css`, blocks }),
   ).buildAllPlatforms();
   console.log(`[tokens] theme ${variant.id}`);
+}
+
+// 3b. one stylesheet per theme family: light and dark in one file, keyed on the scheme attribute.
+// Additive on purpose — the per-variant files above stay, so an app that imports one of them does not move.
+for (const family of manifest.families) {
+  const light = manifest.variants.find((variant) => variant.id === family.defaults.light);
+  const dark = manifest.variants.find((variant) => variant.id === family.defaults.dark);
+  if (!light || !dark) continue;
+  const facets = (variant) => ({
+    id: family.id,
+    name: family.name,
+    scheme: variant.scheme,
+    palette: family.palette,
+    ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+  });
+  const pair = emitThemePair({ id: family.id, name: family.name, light: facets(light), dark: facets(dark) });
+  writeFileSync(new URL(`./dist/themes/${family.id}.css`, import.meta.url), pair.css);
+  console.log(`[tokens] pair ${family.id}`);
 }
 
 // 4. one import for every variant, so an app can offer a theme switcher without 24 imports

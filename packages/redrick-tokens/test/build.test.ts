@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const packageRoot = new URL('..', import.meta.url).pathname;
@@ -72,5 +72,16 @@ describe('density output', () => {
   it('touches space only', () => {
     expect(densityCss).not.toContain('--rdk-scale-font');
     expect(densityCss).not.toContain('--rdk-scale-radius');
+  });
+
+  /* One stylesheet per family, both schemes, the scheme attribute — additive to the per-variant files. */
+  it('writes a pair per family with both schemes and distinct selectors', () => {
+    const ember = readFileSync(new URL('../dist/themes/ember.css', import.meta.url), 'utf8');
+    expect(ember).toContain('[data-rdk-theme="ember"] {');
+    expect(ember).toContain('[data-rdk-theme="ember"][data-rdk-scheme="dark"] {');
+    expect(ember).toContain('color-scheme: light;');
+    expect(ember).toContain('color-scheme: dark;');
+    // the per-variant files are still there, so nothing that imports one has to move
+    expect(existsSync(new URL('../dist/themes/ember-light.css', import.meta.url))).toBe(true);
   });
 });
