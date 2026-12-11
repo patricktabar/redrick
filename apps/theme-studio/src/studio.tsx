@@ -360,7 +360,7 @@ export function ThemeStudio() {
             isDisabled={!theme.ok}
             onPress={openInConsole}
           >
-            Open in console
+            Open demo app ↗
           </Button>
         </div>
       </header>
@@ -419,12 +419,16 @@ export function ThemeStudio() {
               onChange={set('accent')}
             />
             <Scale
-              label='Neutral chroma'
+              label='Tint'
               value={state.neutralChroma}
               min={0}
               max={1}
               step={0.05}
-              resolved={state.neutralChroma === 0 ? 'true grey' : `${Math.round(state.neutralChroma * 100)}% of the seed's tint`}
+              resolved={
+                state.neutralChroma === 0
+                  ? 'gray'
+                  : `gray ↔ seed's hue · ${Math.round(state.neutralChroma * 100)}%`
+              }
               onChange={set('neutralChroma')}
             />
           </Group>

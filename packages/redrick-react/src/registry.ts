@@ -429,6 +429,7 @@ const shipped: Record<string, string[]> = {
   slider: ['--rdk-slider-track-h', '--rdk-slider-thumb', '--rdk-slider-fill'],
   banner: ['--rdk-banner-bg', '--rdk-banner-border', '--rdk-banner-fg', '--rdk-banner-padding'],
   'canvas-node': ['--rdk-canvas-node-bg', '--rdk-canvas-node-border', '--rdk-canvas-node-port'],
+  spinner: ['--rdk-spinner-size', '--rdk-spinner-thickness', '--rdk-spinner-tone-b'],
   form: ['--rdk-form__actions', '--rdk-form__error'],
   dialog: ['--rdk-dialog__overlay', '--rdk-dialog__panel'],
   tooltip: ['--rdk-tooltip-bg', '--rdk-tooltip-fg'],
