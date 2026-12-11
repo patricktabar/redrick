@@ -73,6 +73,8 @@ export interface PresetManifest {
     name: string;
     defaults: Record<string, string>;
     palette?: { neutral: string; accent: string };
+    /** Neutral-ramp chroma multiplier the family was generated with; absent means the palette's tint. */
+    neutralChroma?: number;
   }[];
   variants: PresetVariant[];
 }

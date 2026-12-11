@@ -69,7 +69,9 @@ export const handlers = {
     return asText({ count: rows.length, tokens: rows });
   },
 
-  generate_theme(args: { neutral?: string; accent?: string; scheme?: 'light' | 'dark' } = {}) {
+  generate_theme(
+    args: { neutral?: string; accent?: string; scheme?: 'light' | 'dark'; neutralChroma?: number } = {},
+  ) {
     if (!args.neutral || !args.accent) {
       return asText({ error: 'neutral and accent are required, e.g. "#71717a" and "#4f46e5"' });
     }
@@ -79,6 +81,7 @@ export const handlers = {
         name: 'Custom theme',
         scheme: args.scheme ?? 'light',
         palette: { neutral: args.neutral, accent: args.accent },
+        ...(args.neutralChroma === undefined ? {} : { neutralChroma: args.neutralChroma }),
       });
       return asText({ ok: theme.audit.ok, failures: theme.audit.failures, css: theme.css });
     } catch (error) {
@@ -101,8 +104,10 @@ export const handlers = {
   get_preset(args: { id: string }) {
     const variant = findPreset(args.id);
     if (!variant) return asText({ error: `unknown preset "${args.id}"` });
+    const family = loadPresets().families.find((entry) => entry.id === variant.family);
     return asText({
       ...variant,
+      ...(family?.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
       selector: `[data-rdk-theme="${variant.id}"]`,
       tokens: presetTokens(variant.id),
     });

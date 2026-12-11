@@ -51,7 +51,7 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const surfaceTint = { hue: hueOf(facets.palette.accent) };
 
   const ramps: Record<Tone, string[]> = {
-    neutral: synthesizeScale(facets.palette.neutral, scheme, surfaceTint),
+    neutral: synthesizeScale(facets.palette.neutral, scheme, surfaceTint, facets.neutralChroma),
     accent: synthesizeScale(facets.palette.accent, scheme),
     danger: synthesizeScale(facets.palette.danger ?? DEFAULT_SEEDS.danger, scheme),
     success: synthesizeScale(facets.palette.success ?? DEFAULT_SEEDS.success, scheme),

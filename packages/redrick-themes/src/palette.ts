@@ -47,7 +47,7 @@ export interface SurfaceTint {
  * tint (step 1 fully, step 5 not at all), because by the hover step the surface must already read as
  * the same neutral as the rest of the page.
  */
-export function synthesizeScale(seed: string, scheme: Scheme, tint?: SurfaceTint): string[] {
+export function synthesizeScale(seed: string, scheme: Scheme, tint?: SurfaceTint, chromaScale = 1): string[] {
   const base = oklch(seed);
   if (!base) throw new Error(`invalid colour seed: ${seed}`);
   const lightness = scheme === 'light' ? LIGHT : DARK;
@@ -64,7 +64,9 @@ export function synthesizeScale(seed: string, scheme: Scheme, tint?: SurfaceTint
     const step = index + 1;
     const weight = Math.max(0.1, 1 - Math.abs(step - 8) / 8);
     const surface = tint ? Math.max(0, 1 - (step - 1) / 4) : 0;
-    const chroma = Math.min(peak * weight, peak) + surface * tintChroma;
+    // The neutral ramp is the only caller that passes a scale; the clamp stays last, so a dialled-down
+    // ramp is still gamut-safe.
+    const chroma = (Math.min(peak * weight, peak) + surface * tintChroma) * chromaScale;
     const hex = formatHex(clampChroma({ mode: 'oklch', l, c: Math.max(0, chroma), h: hue }, 'oklch'));
     if (!hex) throw new Error(`out of gamut at step ${step}`);
     return hex;

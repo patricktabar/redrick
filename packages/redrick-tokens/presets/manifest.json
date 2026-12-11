@@ -155,6 +155,19 @@
         "neutral": "#71717a",
         "accent": "#7048e8"
       }
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "defaults": {
+        "light": "vercel-light",
+        "dark": "vercel-dark"
+      },
+      "palette": {
+        "neutral": "#737373",
+        "accent": "#0070f3"
+      },
+      "neutralChroma": 0
     }
   ],
   "variants": [
@@ -313,6 +326,18 @@
       "family": "violet",
       "scheme": "dark",
       "file": "violet/dark.json"
+    },
+    {
+      "id": "vercel-light",
+      "family": "vercel",
+      "scheme": "light",
+      "file": "vercel/light.json"
+    },
+    {
+      "id": "vercel-dark",
+      "family": "vercel",
+      "scheme": "dark",
+      "file": "vercel/dark.json"
     }
   ]
 }

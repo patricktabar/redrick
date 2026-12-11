@@ -10,7 +10,7 @@ Redrick is a token-driven, generalist design system for React: React Aria behavi
 
 | Surface                              | State                                                                                                                          |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `@patricktabar/redrick-tokens`       | 12-step OKLCH ramps, semantic + tone layers, 26 preset variants (13 families × light/dark), `themes/index.css`, `presets.json` |
+| `@patricktabar/redrick-tokens`       | 12-step OKLCH ramps, semantic + tone layers, 28 preset variants (14 families × light/dark), `themes/index.css`, `presets.json` |
 | `@patricktabar/redrick-themes`       | palette synthesis, contrast audit with 3:1 boundary checks, theme emitter                                                      |
 | `@patricktabar/redrick-fonts`        | self-hosted variable Inter (UI), Source Serif 4 (display/headline roles), JetBrains Mono (code), OFL licences                  |
 | `@patricktabar/redrick-react`        | 94 families as subpaths, compound parts, `data-*` states, documented component variables                                       |

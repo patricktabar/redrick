@@ -1,5 +1,5 @@
 /**
- * Regenerates the preset library: 13 families × light/dark = 26 audited variants.
+ * Regenerates the preset library: 14 families × light/dark = 28 audited variants.
  *
  * Each preset is written as a DTCG override file next to the base tokens, and the manifest is rebuilt
  * from the same list so a theme file can never exist without an entry. Run with:
@@ -12,6 +12,8 @@ interface Family {
   id: string;
   name: string;
   palette: NonNullable<ThemeFacetsInput['palette']>;
+  /** Neutral-ramp chroma multiplier; absent means the palette's own tint (every older family). */
+  neutralChroma?: number;
 }
 
 const FAMILIES: Family[] = [
@@ -33,6 +35,9 @@ const FAMILIES: Family[] = [
   { id: 'crimson', name: 'Crimson', palette: { neutral: '#6d646c', accent: '#c2255c' } },
   { id: 'carbon', name: 'Carbon', palette: { neutral: '#3f4a48', accent: '#0ca678' } },
   { id: 'violet', name: 'Violet', palette: { neutral: '#71717a', accent: '#7048e8' } },
+  // The neutral reference: a true grey next to an accent, at chroma 0. Deliberately the opposite end of
+  // the range from atelier and ember.
+  { id: 'vercel', name: 'Vercel', palette: { neutral: '#737373', accent: '#0070f3' }, neutralChroma: 0 },
 ];
 
 const SCHEMES = ['light', 'dark'] as const;
@@ -57,6 +62,7 @@ const families: {
   name: string;
   defaults: Record<string, string>;
   palette: { neutral: string; accent: string };
+  neutralChroma?: number;
 }[] = [];
 const variants: { id: string; family: string; scheme: string; file: string }[] = [];
 const failures: string[] = [];
@@ -70,6 +76,7 @@ for (const family of FAMILIES) {
       name: `${family.name} ${scheme}`,
       scheme,
       palette: family.palette,
+      ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
     });
 
     const tree: Node = { color: {} };
@@ -96,6 +103,7 @@ for (const family of FAMILIES) {
     name: family.name,
     defaults,
     palette: { neutral: family.palette.neutral!, accent: family.palette.accent! },
+    ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
   });
 }
 

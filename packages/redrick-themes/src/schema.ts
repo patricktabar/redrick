@@ -25,6 +25,12 @@ export const facetsSchema = z.object({
       .optional(),
   }),
   scale: z.number().min(0.75).max(1.5).default(1),
+  /**
+   * Multiplier on the OKLCH chroma of the **neutral** ramp only. 1 keeps the palette's own tint (every
+   * artefact shipped before this field existed is byte-identical); 0 is a true grey. Accent and status
+   * ramps ignore it — their identity is the colour.
+   */
+  neutralChroma: z.number().min(0).max(1).default(1),
   radiusScale: z.number().min(0).max(2).default(1),
   fontScale: z.number().min(0.8).max(1.4).default(1),
   typography: z

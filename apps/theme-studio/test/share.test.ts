@@ -32,6 +32,16 @@ describe('a theme in a URL', () => {
     });
   });
 
+  it('carries the neutral-chroma facet, including its zero', () => {
+    for (const value of [0, 0.5, 1]) {
+      const url = encodeState({ ...initialState, neutralChroma: value });
+      expect(decodeState(url)?.neutralChroma).toBe(value);
+    }
+    // 0 is a real value (a true grey); 1 is the default and does not travel.
+    expect(encodeState({ ...initialState, neutralChroma: 1 })).not.toContain('neutralChroma');
+    expect(decodeState('#s=' + btoa('{"neutralChroma":1.4}').replace(/=+$/, ''))).toBeNull();
+  });
+
   it('rejects a scale that cannot be rendered', () => {
     expect(decodeState('#s=' + btoa('{"scale":-1}').replace(/=+$/, ''))).toBeNull();
     expect(decodeState('#s=' + btoa('{"scheme":"purple"}').replace(/=+$/, ''))).toBeNull();

@@ -23,7 +23,7 @@ about tokens, component families and theme generation.
 | `get_docs`       | `id`                | the family's MDX page: purpose, anatomy, usage, recipes, accessibility            |
 | `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                      |
 | `get_token`      | `name`              | one token's exact value, by name with or without the `--rdk-` prefix              |
-| `list_presets`   | —                   | the 26 shipped variants (13 families, light and dark) with their seeds            |
+| `list_presets`   | —                   | the 28 shipped variants (14 families, light and dark) with their seeds            |
 | `get_preset`     | `id`                | the DTCG tokens a preset overrides and the selector that applies it               |
 | `generate_theme` | `neutral`, `accent` | OKLCH ramps, contrast audit result and a CSS block                                |
 | `audit_theme`    | `neutral`, `accent`, `scheme?` | every contrast pair with its ratio and requirement, no CSS              |
