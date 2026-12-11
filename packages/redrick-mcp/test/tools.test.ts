@@ -160,7 +160,7 @@ describe('redrick-mcp tools', () => {
     expect(all).toContain('mono used for prose');
   });
 
-  it('passes a page that follows its pattern', () => {
+  it('lints a snippet without errors, and still says it cannot measure the plan', () => {
     const out = parse(
       handlers.check_plan({
         code: `<Button emphasis='solid'>Create project</Button>
@@ -168,7 +168,12 @@ describe('redrick-mcp tools', () => {
                <AreaChart data={d} /><ChartTable data={d} />`,
       }),
     );
-    expect(out.errors).toEqual([]);
+    // the snippet itself is clean — no literal colour, no missing table name, no chart without its table
+    expect(out.errors.join(' ')).not.toContain('literal colour');
+    expect(out.errors.join(' ')).not.toContain('aria-label');
+    // …but order, rhythm and blocked slots are not in a snippet, so this is not a pass
+    expect(out.ok).toBe(false);
+    expect(out.structural).toBe(false);
   });
 
   it('checks a declared plan against its archetype: order, stages and rhythm', () => {
@@ -326,6 +331,60 @@ describe('redrick-mcp tools', () => {
     expect(mapping.consumer).toBe('franco');
     expect(mapping.classes['state-review-soft'].properties['border-color']).toBe('--rdk-tone-info-border-quiet');
     expect(parse(handlers.get_mapping({ consumer: 'nope' })).error).toMatch(/no mapping/);
+  });
+
+  /*
+   * check_plan used to answer ok:true, primaryActions:0, blocks:0 on real JSX it could not measure.
+   * The contract now: a snippet is linted, the plan must be declared.
+   */
+  it('refuses to bless a snippet it cannot measure', () => {
+    const out = parse(
+      handlers.check_plan({
+        pattern: 'list-detail',
+        code: `<header className="flex items-center justify-between"><h1>Commesse</h1><button>Nuovo</button></header>
+               <table><tbody><tr><td>Via Roma 4</td></tr></tbody></table>`,
+      }),
+    );
+    expect(out.ok).toBe(false);
+    expect(out.structural).toBe(false);
+    expect(out.errors.join(' ')).toContain('cannot measure the plan from a code snippet');
+  });
+
+  it('checks a declared plan for real', () => {
+    const out = parse(
+      handlers.check_plan({
+        pattern: 'list-detail',
+        sections: [
+          { family: 'page-header', name: 'Commesse' },
+          { family: 'data-table', name: 'Elenco commesse', spacingAbove: 400 },
+        ],
+      }),
+    );
+    expect(out.structural).toBe(true);
+    expect(out.ok).toBe(true);
+    expect(out.measured.blocks).toBe(2);
+  });
+
+  it('warns when a destructive menu item is not last', () => {
+    const out = parse(
+      handlers.check_plan({
+        pattern: 'list-detail',
+        sections: [{ family: 'page-header', name: 'Commesse' }],
+        code: `<Menu><MenuItem>Modifica</MenuItem><MenuItem tone="danger">Elimina</MenuItem><MenuItem>Esporta</MenuItem></Menu>`,
+      }),
+    );
+    expect(out.warnings.join(' ')).toContain('destructive comes last');
+  });
+
+  it('warns when a form mixes label capitalisation', () => {
+    const out = parse(
+      handlers.check_plan({
+        pattern: 'list-detail',
+        sections: [{ family: 'page-header', name: 'Commesse' }],
+        code: `<Label>Cliente</Label><Label>data di inizio</Label>`,
+      }),
+    );
+    expect(out.warnings.join(' ')).toContain('labels mix capitalisation');
   });
 
   it('has a docs page for every family', () => {

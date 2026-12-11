@@ -558,9 +558,46 @@ export const handlers = {
       }
     }
 
+    /*
+     * Two of the consumer's ratified composition rules survive a regex: destructive last in a menu, and one
+     * capitalisation style across a form's labels. The symmetric field skeleton needs the tree, so it waits
+     * for the parser rather than pretending here.
+     */
+    const menuItems = [...code.matchAll(/<MenuItem\b([^>]*)>([\s\S]*?)(?=<MenuItem\b|<\/Menu)/g)];
+    const destructive = menuItems.filter(([, attrs]) => /destructive|danger/i.test(attrs ?? ''));
+    if (destructive.length > 0) {
+      const last = menuItems[menuItems.length - 1];
+      if (last && !/destructive|danger/i.test(last[1] ?? '')) {
+        warnings.push('a destructive item is not last in its menu — destructive comes last, after the safe actions');
+      }
+    }
+
+    const labels = [...code.matchAll(/<Label[^>]*>([^<]{2,40})<\/Label>|label\s*=\s*['"]([^'"]{2,40})['"]/g)]
+      .map((match) => (match[1] ?? match[2] ?? '').trim())
+      .filter((label) => /[a-z]/i.test(label));
+    if (labels.length > 1) {
+      const styles = new Set(labels.map((label) => (/^[A-Z]/.test(label) ? 'upper' : 'lower')));
+      if (styles.size > 1) {
+        warnings.push(`labels mix capitalisation (${labels.slice(0, 3).join(', ')}…) — one form keeps one style`);
+      }
+    }
+
+    /*
+     * A gate that silently passes is worse than no gate. A snippet is already written: order, rhythm and
+     * the blocked slots are not in it, so reporting `ok: true, blocks: 0` on raw JSX was a false green —
+     * the exact failure this tool shipped with. The structural half needs the declared plan.
+     */
+    const structural = declared.length > 0;
+    if (!structural) {
+      errors.push(
+        'cannot measure the plan from a code snippet: pass `sections` (family/name/spacingAbove per block) so order, rhythm and blocked slots can be checked. The snippet was only linted.',
+      );
+    }
+
     return asText({
       ok: errors.length === 0,
       pattern: pattern?.id ?? args.pattern ?? null,
+      structural,
       errors,
       warnings,
       measured: { primaryActions: primaries.length, charts, blocks: declared.length },
