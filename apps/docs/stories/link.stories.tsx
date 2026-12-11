@@ -1,6 +1,7 @@
 import { Link, type LinkEmphasis } from '@patricktabar/redrick-react/link';
 import { Text } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Link',
@@ -88,3 +89,16 @@ export const Sizes: Story = {
 };
 
 export const Disabled: Story = { args: { isDisabled: true, emphasis: 'outline' } };
+
+/** Two links from a real page: one to the thing, one to the attachment that proves it. */
+function LinkRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)' }}>
+      <Link href='#'>{copy.links.detail}</Link>
+      <Link href='#'>{copy.links.file}</Link>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <LinkRealContent /> };

@@ -1,5 +1,6 @@
 import { GridList } from '@patricktabar/redrick-react/grid-list';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/GridList', component: GridList.Root } satisfies Meta<typeof GridList.Root>;
 export default meta;
@@ -40,3 +41,31 @@ export const Sections: Story = {
     </GridList.Root>
   ),
 };
+
+/** The documents of a site as a grid: three tiles with a date and an amount, the widths real labels need. */
+function GridListRealContent() {
+  const copy = useRealCopy();
+  return (
+    <GridList.Root
+      aria-label={copy.grid.label}
+      selectionMode='single'
+    >
+      {copy.page.tiles.map((tile, index) => (
+        <GridList.Item
+          key={tile.title}
+          id={`doc-${index}`}
+          textValue={tile.title}
+        >
+          <div style={{ display: 'grid', gap: 2 }}>
+            <span>{tile.title}</span>
+            <span style={{ color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+              {tile.meta}
+            </span>
+          </div>
+        </GridList.Item>
+      ))}
+    </GridList.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <GridListRealContent /> };

@@ -1,6 +1,7 @@
 import { parseColor } from 'react-aria-components';
 import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/ColorPicker' } satisfies Meta;
 export default meta;
@@ -59,3 +60,21 @@ export const SwatchesOnly: Story = {
     </div>
   ),
 };
+
+/** A label colour on a real palette, with the hex the consumer will paste. */
+function ColorPickerRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 260 }}>
+      <ColorPicker.Root defaultValue={parseColor('#b4232f')}>
+        <ColorPicker.Label>{copy.colors.label}</ColorPicker.Label>
+        <ColorPicker.Trigger>
+          <ColorPicker.Swatch />
+          <span>#B4232F</span>
+        </ColorPicker.Trigger>
+      </ColorPicker.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <ColorPickerRealContent /> };
