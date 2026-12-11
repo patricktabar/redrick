@@ -418,6 +418,15 @@ export function ThemeStudio() {
               value={state.accent}
               onChange={set('accent')}
             />
+            <Scale
+              label='Neutral chroma'
+              value={state.neutralChroma}
+              min={0}
+              max={1}
+              step={0.05}
+              resolved={state.neutralChroma === 0 ? 'true grey' : `${Math.round(state.neutralChroma * 100)}% of the seed's tint`}
+              onChange={set('neutralChroma')}
+            />
           </Group>
 
           <Group title='Status'>

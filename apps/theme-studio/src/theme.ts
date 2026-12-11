@@ -11,6 +11,8 @@ export interface StudioState {
   scale: number;
   radiusScale: number;
   fontScale: number;
+  /** Neutral-ramp chroma multiplier: 1 is the palette's own tint, 0 a true grey. */
+  neutralChroma: number;
   sans: string;
   serif: string;
   mono: string;
@@ -26,12 +28,15 @@ export const initialState: StudioState = {
   scale: 1,
   radiusScale: 1,
   fontScale: 1,
+  neutralChroma: 1,
   sans: 'Inter',
   serif: 'Source Serif 4',
   mono: 'JetBrains Mono',
 };
 
-const families = (manifest as { families: { id: string; name: string; palette: { neutral: string; accent: string } }[] })
+const families = (manifest as {
+  families: { id: string; name: string; palette: { neutral: string; accent: string }; neutralChroma?: number }[];
+})
   .families;
 
 /**
@@ -42,7 +47,11 @@ export const PRESETS: { id: string; label: string; state: Partial<StudioState> }
   ...families.map((family) => ({
     id: family.id,
     label: family.name,
-    state: { neutral: family.palette.neutral, accent: family.palette.accent },
+    state: {
+      neutral: family.palette.neutral,
+      accent: family.palette.accent,
+      ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+    },
   })),
   { id: 'sharp', label: 'Sharp corners', state: { radiusScale: 0 } },
   { id: 'round', label: 'Round', state: { radiusScale: 2 } },
@@ -63,6 +72,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   scale: state.scale,
   radiusScale: state.radiusScale,
   fontScale: state.fontScale,
+  neutralChroma: state.neutralChroma,
   typography: {
     sans: `"${state.sans}", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`,
     serif: `"${state.serif}", Georgia, "Times New Roman", serif`,

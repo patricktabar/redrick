@@ -250,6 +250,56 @@
         "$value": "#ffe2c9"
       }
     },
+    "info": {
+      "1": {
+        "$type": "color",
+        "$value": "#03070e"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#02101f"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#011933"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#002447"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#003665"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#00437b"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#005396"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#006abc"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#4390dd"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#63a3e6"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#8abff9"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#d8eaff"
+      }
+    },
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #e7e7ec 40%, transparent)"
@@ -400,6 +450,36 @@
       "text": {
         "$type": "color",
         "$value": "#ebac72"
+      },
+      "on-solid": {
+        "$type": "color",
+        "$value": "#07060c"
+      }
+    },
+    "info": {
+      "subtle": {
+        "$type": "color",
+        "$value": "#011933"
+      },
+      "subtle-hover": {
+        "$type": "color",
+        "$value": "#002447"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#006abc"
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "#4390dd"
+      },
+      "solid-hover": {
+        "$type": "color",
+        "$value": "#63a3e6"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#8abff9"
       },
       "on-solid": {
         "$type": "color",

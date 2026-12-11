@@ -8,7 +8,7 @@ import { initialState, type StudioState } from './theme.ts';
  * with it already applied. base64url of JSON, because a hash has to survive being pasted into chat.
  */
 const COLORS = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
-const SCALES = ['scale', 'radiusScale', 'fontScale'] as const;
+const SCALES = ['scale', 'radiusScale', 'fontScale', 'neutralChroma'] as const;
 const FAMILIES = ['sans', 'serif', 'mono'] as const;
 const ALL = [...COLORS, 'scheme', ...SCALES, ...FAMILIES] as const;
 
@@ -71,7 +71,9 @@ export function decodeState(hash: string): StudioState | null {
       continue;
     }
     if ((SCALES as readonly string[]).includes(field)) {
-      if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return null;
+      if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+      // The neutral-chroma multiplier has a meaningful 0 (a true grey); every other scale must stay > 0.
+      if (field === 'neutralChroma' ? value < 0 || value > 1 : value <= 0) return null;
       next[field as (typeof SCALES)[number]] = value;
       continue;
     }

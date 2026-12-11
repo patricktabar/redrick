@@ -51,7 +51,7 @@ export function createServer() {
       title: 'Generate a theme from two brand colours',
       description:
         'Builds OKLCH ramps for every tone from a neutral and an accent colour, audits text contrast, and returns a CSS block scoped to [data-rdk-theme].',
-      inputSchema: { neutral: z.string(), accent: z.string(), scheme: z.enum(['light', 'dark']).optional() },
+      inputSchema: { neutral: z.string(), accent: z.string(), scheme: z.enum(['light', 'dark']).optional(), neutralChroma: z.number().min(0).max(1).optional() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.generate_theme(args)) }] }),
   );
@@ -61,7 +61,7 @@ export function createServer() {
     {
       title: 'List shipped theme presets',
       description:
-        'Lists every preset variant (26: 13 families in light and dark) with its seeds, so a theme can be named instead of invented.',
+        'Lists every preset variant (28: 14 families in light and dark) with its seeds, so a theme can be named instead of invented.',
       inputSchema: {},
     },
     async () => ({ content: [{ type: 'text', text: text(handlers.list_presets()) }] }),
