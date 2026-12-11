@@ -429,6 +429,29 @@ describe('redrick-mcp tools', () => {
     expect(out.available.length).toBeGreaterThan(0);
   });
 
+  /* migrate_html maps elements; this maps the classes the migration actually carries. */
+  it('migrates class strings into imports, substitutions and leftovers', () => {
+    const out = parse(
+      handlers.migrate_classes({
+        code: `<button className="bg-canvas text-ink border-line rounded-button px-4">Nuovo</button>`,
+      }),
+    );
+    expect(out.consumer).toBe('franco');
+    expect(out.substitutions['bg-canvas']).toEqual({ 'background-color': '--rdk-color-bg-canvas' });
+    expect(out.substitutions['text-ink']).toEqual({ color: '--rdk-color-fg-default' });
+    expect(out.imports.map((entry: { package: string }) => entry.package)).toContain(
+      '@patricktabar/redrick-react/button',
+    );
+    // px-4 is a neutral utility, not a leftover
+    expect(out.unmapped).toEqual([]);
+  });
+
+  it('lists the classes it cannot map, separately', () => {
+    const out = parse(handlers.migrate_classes({ code: `<div className="bg-brand-500 bg-canvas">x</div>` }));
+    expect(out.unmapped).toEqual(['bg-brand-500']);
+    expect(out.substitutions['bg-canvas']).toBeDefined();
+  });
+
   it('has a docs page for every family', () => {
     const missing = listFamilies()
       .filter((family) => docsFor(family.id) === null)
