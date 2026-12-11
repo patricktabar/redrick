@@ -160,9 +160,22 @@ function verify() {
     if (shipsDist && !has('dist/')) fail('tarball has no dist/');
 
     // 1b. the knowledge the server reads at runtime: without it, doc tools answer "not in this checkout"
-    const REQUIRED_CONTENT = { '@patricktabar/redrick-mcp': ['content/patterns/', 'content/stories/', 'content/analysis/'] };
+    const REQUIRED_CONTENT = {
+      '@patricktabar/redrick-mcp': ['content/patterns/', 'content/stories/', 'content/analysis/'],
+      // the MCP resolves presets from the installed tokens package (sibling path), so the presets
+      // must ship; they did not in 0.1.0/0.2.0 and list_presets died with ENOENT on every install
+      '@patricktabar/redrick-tokens': ['presets/manifest.json'],
+    };
     for (const required of REQUIRED_CONTENT[pkg.name] ?? []) {
       if (!has(required)) fail(`tarball has no ${required} — the docs, patterns and parity analysis are missing from an install`);
+    }
+
+    // 1c. every preset the manifest names must be inside the tarball, not just the manifest
+    if (pkg.name === '@patricktabar/redrick-tokens') {
+      const manifest = readJson(join(dir, 'presets/manifest.json'));
+      for (const variant of manifest.variants ?? []) {
+        if (!has(`presets/${variant.file}`)) fail(`tarball has no presets/${variant.file} — the manifest names a preset that an install cannot load`);
+      }
     }
 
     // 2. nothing that should not ship

@@ -45,6 +45,12 @@ jobs:
       - name: Gate
         run: pnpm check
 
+      # The packed server, installed into an empty project: the unit and transport tests run against
+      # the checkout, where every sibling package is a directory next door. This is the check that
+      # would have caught the presets missing from the tokens tarball.
+      - name: Clean-room MCP (packed tarballs, no monorepo)
+        run: node tools/cleanroom-mcp.mjs
+
       # The four e2e specs run against the built example; `pnpm check` already starts and stops it.
       - name: Upload the storybook when the gate fails
         if: failure()

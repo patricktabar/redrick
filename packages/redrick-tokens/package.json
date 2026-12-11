@@ -19,10 +19,12 @@
     "./tokens.json": "./dist/tokens.json",
     "./themes/index.css": "./dist/themes/index.css",
     "./presets.json": "./dist/presets.json",
-    "./density.css": "./dist/density.css"
+    "./density.css": "./dist/density.css",
+    "./presets/*": "./presets/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "presets"
   ],
   "sideEffects": [
     "**/*.css"
