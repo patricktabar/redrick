@@ -64,6 +64,9 @@ export interface RealCopy {
     people: { label: string };
   };
   links: { detail: string; file: string };
+  range: { label: string; presets: { id: string; label: string }[] };
+  toast: { title: string; body: string; action: string };
+  theme: { light: string; dark: string; system: string; nextLight: string; nextDark: string; nextSystem: string };
   schedule: { selected: string; note: string };
   calendar: { previous: string; next: string; open: string };
   time: { label: string; hint: string };
@@ -252,6 +255,27 @@ const it: RealCopy = {
   },
   loading: { quotes: 'Caricamento dei preventivi…', card: 'Caricamento del preventivo' },
   toggles: ['In revisione', 'Firmati', 'Scaduti'],
+  range: {
+    label: 'Periodo di consegna dei lavori',
+    presets: [
+      { id: 'week', label: 'Questa settimana' },
+      { id: 'month', label: 'Questo mese' },
+      { id: 'quarter', label: 'Ultimi 90 giorni' },
+    ],
+  },
+  toast: {
+    title: 'Preventivo inviato',
+    body: 'Il committente riceverà una copia entro un minuto. Puoi annullare l’invio fino a quando non la apre.',
+    action: 'Annulla invio',
+  },
+  theme: {
+    light: 'Chiaro',
+    dark: 'Scuro',
+    system: 'Sistema',
+    nextLight: 'Passa a chiaro',
+    nextDark: 'Passa a scuro',
+    nextSystem: 'Segui il sistema',
+  },
   page: {
     crumbs: ['Preventivi', 'Condominio Querceta'],
     title: 'Preventivo PRV-2026-0417',
@@ -429,6 +453,27 @@ const en: RealCopy = {
   },
   loading: { quotes: 'Loading quotes…', card: 'Loading the quote' },
   toggles: ['In review', 'Signed', 'Expired'],
+  range: {
+    label: 'Work delivery period',
+    presets: [
+      { id: 'week', label: 'This week' },
+      { id: 'month', label: 'This month' },
+      { id: 'quarter', label: 'Last 90 days' },
+    ],
+  },
+  toast: {
+    title: 'Quote sent',
+    body: 'The client will get a copy within a minute. You can cancel the send until they open it.',
+    action: 'Cancel send',
+  },
+  theme: {
+    light: 'Light',
+    dark: 'Dark',
+    system: 'System',
+    nextLight: 'Switch to light',
+    nextDark: 'Switch to dark',
+    nextSystem: 'Follow the system',
+  },
   page: {
     crumbs: ['Quotes', 'Querceta Condominium'],
     title: 'Quote QTE-2026-0417',

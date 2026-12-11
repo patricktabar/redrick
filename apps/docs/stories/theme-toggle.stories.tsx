@@ -1,5 +1,6 @@
 import { ThemeToggle } from '@patricktabar/redrick-react/theme-toggle';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ThemeToggle',
@@ -26,3 +27,16 @@ export const Italian: Story = {
     },
   },
 };
+
+/** The scheme control in the story's language, with the labels a product ships. */
+function ThemeToggleRealContent() {
+  const copy = useRealCopy();
+  return (
+    <ThemeToggle
+      storageKey='storybook.real-content.theme'
+      labels={copy.theme}
+    />
+  );
+}
+
+export const RealContent: Story = { render: () => <ThemeToggleRealContent /> };
