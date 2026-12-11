@@ -1,5 +1,8 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { Button } from '../button/button.tsx';
+import { Menu } from '../menu/menu.tsx';
+import { IconMore } from '../../lib/icons.tsx';
 import './page.css';
 
 export interface PageProps extends HTMLAttributes<HTMLDivElement> {
@@ -35,6 +38,13 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   metadata?: ReactNode;
   /** Buttons. One primary at most. */
   actions?: ReactNode;
+  /**
+   * Everything that is not the one action: `Menu.Item` children, rendered behind an icon-only trigger after
+   * `actions`. A header with two buttons beside a long title has nowhere to put them at 400px.
+   */
+  overflowActions?: ReactNode;
+  /** Accessible name of the overflow trigger. */
+  overflowLabel?: string;
   /** Tabs or a filter bar, directly under the title, touching the divider. */
   tabs?: ReactNode;
   /** Show the hairline between header and content. On by default: a page needs a horizon. */
@@ -42,7 +52,7 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
 }
 
 const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHeader(
-  { className, breadcrumbs, title, description, metadata, actions, tabs, divider = true, ...props },
+  { className, breadcrumbs, title, description, metadata, actions, overflowActions, overflowLabel, tabs, divider = true, ...props },
   ref,
 ) {
   return (
@@ -58,7 +68,25 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
           <h1 className='rdk-page__title'>{title}</h1>
           {description ? <p className='rdk-page__description'>{description}</p> : null}
         </div>
-        {actions ? <div className='rdk-page__actions'>{actions}</div> : null}
+        {actions || overflowActions ? (
+          <div className='rdk-page__actions'>
+            {actions}
+            {overflowActions ? (
+              <Menu.Trigger>
+                <Button
+                  emphasis='outline'
+                  isIconOnly
+                  aria-label={overflowLabel ?? 'More actions'}
+                >
+                  <IconMore />
+                </Button>
+                <Menu.Popover>
+                  <Menu.Root>{overflowActions}</Menu.Root>
+                </Menu.Popover>
+              </Menu.Trigger>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       {metadata ? <div className='rdk-page__metadata'>{metadata}</div> : null}
       {tabs ? <div className='rdk-page__tabs'>{tabs}</div> : null}

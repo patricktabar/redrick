@@ -1,3 +1,4 @@
+import { Menu } from '@patricktabar/redrick-react/menu';
 import { Page } from '@patricktabar/redrick-react/page';
 import { Button } from '@patricktabar/redrick-react/button';
 import { Status } from '@patricktabar/redrick-react/status';
@@ -92,10 +93,18 @@ function PageRealContent() {
             </Status>
           </>
         }
-        actions={
+        actions={<Button>{copy.actions.send}</Button>}
+        overflowActions={
           <>
-            <Button emphasis='outline'>{copy.actions.saveDraft}</Button>
-            <Button>{copy.actions.send}</Button>
+            <Menu.Item id='draft'>{copy.actions.saveDraft}</Menu.Item>
+            <Menu.Item id='duplicate'>{copy.menu.items[1]?.label}</Menu.Item>
+            <Menu.Separator />
+            <Menu.Item
+              id='delete'
+              emphasis='danger'
+            >
+              {copy.actions.delete}
+            </Menu.Item>
           </>
         }
       />
