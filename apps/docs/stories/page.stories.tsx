@@ -3,6 +3,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { Status } from '@patricktabar/redrick-react/status';
 import { Tile } from '@patricktabar/redrick-react/tile';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Page',
@@ -70,3 +71,46 @@ export const Wide: Story = {
     </Page.Root>
   ),
 };
+
+/** A quote page with the header, the states and the three tiles a person reads before signing. */
+function PageRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Page.Root>
+      <Page.Header
+        breadcrumbs={<span>{copy.page.crumbs.join(' / ')}</span>}
+        title={copy.page.title}
+        description={copy.page.description}
+        metadata={
+          <>
+            <Status tone='accent'>{copy.practice.state}</Status>
+            <Status
+              size='sm'
+              tone='neutral'
+            >
+              {copy.project.deadline}
+            </Status>
+          </>
+        }
+        actions={
+          <>
+            <Button emphasis='outline'>{copy.actions.saveDraft}</Button>
+            <Button>{copy.actions.send}</Button>
+          </>
+        }
+      />
+      <Page.Content layout='grid'>
+        {copy.page.tiles.map((tile) => (
+          <Tile
+            key={tile.title}
+            title={tile.title}
+            description={tile.description}
+            meta={tile.meta}
+          />
+        ))}
+      </Page.Content>
+    </Page.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <PageRealContent /> };

@@ -1,5 +1,6 @@
 import { Select } from '@patricktabar/redrick-react/select';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Select', component: Select.Root } satisfies Meta<typeof Select.Root>;
 export default meta;
@@ -75,3 +76,35 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+/** The select of a real form: a long option set, a chosen value and the hint that explains it. */
+function SelectRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-150)', maxWidth: 440 }}>
+      <Select.Root defaultSelectedKey='facade'>
+        <Select.Label>{copy.select.label}</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            {copy.select.options.map((option, index) => (
+              <Select.Item
+                key={option}
+                id={index === 0 ? 'facade' : `work-${index}`}
+              >
+                {option}
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.select.hint}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <SelectRealContent /> };

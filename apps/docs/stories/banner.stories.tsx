@@ -1,5 +1,7 @@
 import { Banner } from '@patricktabar/redrick-react/banner';
+import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Banner',
@@ -59,3 +61,19 @@ export const Dismissible: Story = {
 export const Outline: Story = {
   args: { emphasis: 'outline', tone: 'warning', children: 'Two seats are unassigned.' },
 };
+
+/** A warning with the sentence a person would actually write, and one action that fixes it. */
+function BannerRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Banner
+      tone='warning'
+      title={copy.banner.title}
+      action={<Button emphasis='outline'>{copy.banner.action}</Button>}
+    >
+      {copy.banner.body}
+    </Banner>
+  );
+}
+
+export const RealContent: Story = { render: () => <BannerRealContent /> };

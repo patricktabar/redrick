@@ -1,6 +1,7 @@
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Table } from '@patricktabar/redrick-react/table';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Table', component: Table.Root } satisfies Meta<typeof Table.Root>;
 export default meta;
@@ -86,3 +87,39 @@ export const Empty: Story = {
     </Table.Root>
   ),
 };
+
+/** Four quotes with real amounts and state words: the widths a column gets when the copy is not `Item 1`. */
+function TableRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Table.Root aria-label={copy.table.caption}>
+      <Table.Header>
+        {copy.table.columns.map((column, index) => (
+          <Table.Column
+            key={column}
+            isRowHeader={index === 0}
+            style={index === 2 ? { textAlign: 'end' } : undefined}
+          >
+            {column}
+          </Table.Column>
+        ))}
+      </Table.Header>
+      <Table.Body>
+        {copy.table.rows.map((row) => (
+          <Table.Row
+            key={`${row.client}-${row.work}`}
+            id={`${row.client}-${row.work}`}
+          >
+            <Table.Cell>{row.client}</Table.Cell>
+            <Table.Cell>{row.work}</Table.Cell>
+            <Table.Cell style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{row.amount}</Table.Cell>
+            <Table.Cell>{row.state}</Table.Cell>
+            <Table.Cell>{row.due}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <TableRealContent /> };

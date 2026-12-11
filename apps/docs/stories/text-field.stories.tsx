@@ -1,5 +1,6 @@
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/TextField',
@@ -144,3 +145,35 @@ export const Password: Story = {
     </div>
   ),
 };
+
+/** Three fields from a real form: one filled, one refusing a value, one with a long hint. */
+function TextFieldRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxWidth: 560 }}>
+      <TextField.Root
+        defaultValue={copy.project.client}
+        isRequired
+      >
+        <TextField.Label>{copy.form.company}</TextField.Label>
+        <TextField.Control />
+        <TextField.Description>{copy.form.companyHint}</TextField.Description>
+      </TextField.Root>
+      <TextField.Root
+        defaultValue='061234567'
+        isInvalid
+      >
+        <TextField.Label>{copy.form.vat}</TextField.Label>
+        <TextField.Control />
+        <TextField.Error>{copy.form.vatError}</TextField.Error>
+      </TextField.Root>
+      <TextField.Root defaultValue={copy.project.address}>
+        <TextField.Label>{copy.form.address}</TextField.Label>
+        <TextField.Control />
+        <TextField.Description>{copy.form.addressHint}</TextField.Description>
+      </TextField.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <TextFieldRealContent /> };

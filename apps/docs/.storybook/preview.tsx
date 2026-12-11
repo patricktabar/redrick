@@ -6,6 +6,7 @@ import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
 import type { Decorator } from '@storybook/react';
+import { RealCopyProvider, type RealLang } from '../stories/real-copy.tsx';
 import './preview.css';
 
 interface PresetManifest {
@@ -21,8 +22,21 @@ const familyName = (id: string) => manifest.families.find((family) => family.id 
  * never reviewed in one theme by accident, and adding a preset needs no change here.
  */
 const preview = {
-  initialGlobals: { theme: 'redrick-light' },
+  initialGlobals: { theme: 'redrick-light', lang: 'it' },
   globalTypes: {
+    lang: {
+      name: 'Language',
+      description: 'Content language of the real-content stories',
+      toolbar: {
+        icon: 'globe',
+        items: [
+          { value: 'it', title: 'Italiano' },
+          { value: 'en', title: 'English' },
+        ],
+        showName: true,
+        dynamicTitle: true,
+      },
+    },
     theme: {
       name: 'Theme',
       description: 'Shipped preset variant',
@@ -51,14 +65,20 @@ const preview = {
     ((Story, context) => {
       const id = (context.globals.theme as string) ?? 'redrick-light';
       const scheme = manifest.variants.find((variant) => variant.id === id)?.scheme ?? 'light';
+      const lang = ((context.globals.lang as string) ?? 'it') as RealLang;
       if (typeof document !== 'undefined') {
         document.documentElement.dataset.rdkTheme = id;
         document.documentElement.dataset.rdkScheme = scheme;
         document.documentElement.dataset.rdkDensity = (context.globals.density as string) ?? 'comfortable';
+        document.documentElement.lang = lang;
         document.body.style.background = 'var(--rdk-color-bg-canvas)';
         document.body.style.color = 'var(--rdk-color-fg-default)';
       }
-      return <Story />;
+      return (
+        <RealCopyProvider lang={lang}>
+          <Story />
+        </RealCopyProvider>
+      );
     }) as Decorator,
   ],
   parameters: { controls: { expanded: true } },
