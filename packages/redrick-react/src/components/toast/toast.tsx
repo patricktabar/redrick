@@ -5,7 +5,8 @@ import {
   UNSTABLE_ToastQueue as RACToastQueue,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { UNSAFE_PortalProvider } from 'react-aria';
 import { cx } from '../../lib/cx.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
@@ -149,6 +150,12 @@ export function Toast({
   const [paused, setPaused] = useState(false);
   // The queue is an event emitter, not React state: subscribe so the counter follows it.
   const [visible, setVisible] = useState(() => [...queue.visibleToasts]);
+  /*
+   * RAC portals the region to <body>, which leaves this stack an empty box and hands the fixed geometry to
+   * nobody. Point the portal back at the stack: the CSS, the fold counter and pause-on-hover all assume the
+   * region lives here.
+   */
+  const stackRef = useRef<HTMLDivElement>(null);
   useEffect(() => queue.subscribe(() => setVisible([...queue.visibleToasts])), [queue]);
   useEffect(() => {
     // A browser bundle has no `process`: read it off globalThis and treat absence as development.
@@ -170,6 +177,7 @@ export function Toast({
 
   return (
     <div
+      ref={stackRef}
       className={cx('rdk-toast__stack', className)}
       data-expanded={isOpen ? 'true' : undefined}
       data-paused={paused ? 'true' : undefined}
@@ -198,11 +206,12 @@ export function Toast({
         queue.resumeAll();
       }}
     >
-      <RACToastRegion
-        queue={queue}
-        aria-label={ariaLabel}
-        className='rdk-toast__region'
-      >
+      <UNSAFE_PortalProvider getContainer={() => stackRef.current}>
+        <RACToastRegion
+          queue={queue}
+          aria-label={ariaLabel}
+          className='rdk-toast__region'
+        >
         {({ toast }) => {
           const index = visible.findIndex((queued) => queued.key === toast.key);
           const hidden = folded && !expanded && index < hiddenCount;
@@ -277,7 +286,8 @@ export function Toast({
             </RACToast>
           );
         }}
-      </RACToastRegion>
+        </RACToastRegion>
+      </UNSAFE_PortalProvider>
 
       {hiddenCount > 0 && !expanded ? (
         <button
