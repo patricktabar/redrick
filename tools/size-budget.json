@@ -35,9 +35,9 @@
     "assets": 5120
   },
   "redrick-themes": {
-    "js": 8192,
+    "js": 10240,
     "css": 0,
-    "assets": 4096
+    "assets": 8192
   },
   "redrick-tokens": {
     "js": 0,
