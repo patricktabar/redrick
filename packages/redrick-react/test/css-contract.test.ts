@@ -75,3 +75,17 @@ describe('component CSS matches the DOM it styles', () => {
     expect(tokens).toContain('--rdk-space-touch-floor');
   });
 });
+
+describe('layer order', () => {
+  it('puts the default theme below the variants', () => {
+    const layers = readFileSync(join(ROOT, 'src/styles/layers.css'), 'utf8');
+    const declared = layers.match(/@layer\s+([^;]+);/)?.[1] ?? '';
+    const order = declared.split(',').map((entry) => entry.trim());
+    expect(order).toContain('rdk.tokens');
+    expect(order).toContain('rdk.theme.default');
+    expect(order).toContain('rdk.theme.variant');
+    expect(order.indexOf('rdk.theme.default')).toBeGreaterThan(order.indexOf('rdk.tokens'));
+    expect(order.indexOf('rdk.theme.default')).toBeLessThan(order.indexOf('rdk.theme.variant'));
+  });
+});
+

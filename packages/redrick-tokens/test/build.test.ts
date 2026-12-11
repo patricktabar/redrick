@@ -74,3 +74,15 @@ describe('density output', () => {
     expect(densityCss).not.toContain('--rdk-scale-radius');
   });
 });
+
+describe('default theme layer', () => {
+  it('writes the :root default inside rdk.theme.default, below the variants', () => {
+    // Unlayered, this block beats every `[data-rdk-theme]` rule (unlayered styles win over layered
+    // ones), so a consumer importing styles.css could never switch scheme.
+    expect(css).toMatch(/@layer rdk\.theme\.default \{\s*:root \{/);
+    const tail = css.slice(css.lastIndexOf('@layer rdk.theme.default'));
+    expect(tail).toContain(':root {');
+    expect(tail.trimEnd().endsWith('}')).toBe(true);
+  });
+});
+
