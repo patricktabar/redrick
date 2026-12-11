@@ -19,7 +19,11 @@
     "./tokens.json": "./dist/tokens.json",
     "./themes/index.css": "./dist/themes/index.css",
     "./presets.json": "./dist/presets.json",
-    "./density.css": "./dist/density.css"
+    "./density.css": "./dist/density.css",
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    }
   },
   "files": [
     "dist",
@@ -32,7 +36,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "design:md": "node design-md.mjs"
