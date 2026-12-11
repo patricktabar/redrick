@@ -7,7 +7,7 @@ import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
 import { Text } from '@patricktabar/redrick-react/typography';
-import { buildTheme, FONT_CHOICES, initialState, PRESETS, type StudioState } from './theme.ts';
+import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, type StudioState } from './theme.ts';
 import { ComponentGrid, PagePreview, TypeSpecimen } from './preview.tsx';
 import { decodeState, encodeState } from './share.ts';
 import './studio.css';
@@ -494,6 +494,31 @@ export function ThemeStudio() {
               resolved={`body ${(BODY_MD * state.fontScale).toFixed(1)}px`}
               onChange={set('fontScale')}
             />
+          </Group>
+
+          <Group title='Curated pairings'>
+            <div className='ins__pairings'>
+              {TYPE_PAIRINGS.map((pairing) => {
+                const active =
+                  state.sans === pairing.sans && state.serif === pairing.serif && state.mono === pairing.mono;
+                return (
+                  <button
+                    key={pairing.id}
+                    type='button'
+                    className='ins__pairing'
+                    data-active={active}
+                    title={pairing.note}
+                    onClick={() =>
+                      applyPreset({ sans: pairing.sans, serif: pairing.serif, mono: pairing.mono })
+                    }
+                  >
+                    <span className='ins__pairing-label'>{pairing.label}</span>
+                    <span className='ins__pairing-note'>{pairing.note}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className='ins__hint'>Four combinations that were set and read. The selects below still mix freely.</p>
           </Group>
 
           <Group title='Typefaces'>

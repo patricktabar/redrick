@@ -87,6 +87,53 @@ export const FONT_CHOICES = {
   mono: ['JetBrains Mono', 'Geist Mono', 'IBM Plex Mono', 'ui-monospace', 'Menlo'],
 } as const;
 
+/**
+ * Curated pairings, not a 6×6×5 matrix. A type system is a decision about a display face against a body face;
+ * the combinations that were actually set and read are worth shipping as data, and free mixing stays
+ * available underneath for the person who wants to explore.
+ */
+export const TYPE_PAIRINGS: {
+  id: string;
+  label: string;
+  sans: string;
+  serif: string;
+  mono: string;
+  note: string;
+}[] = [
+  {
+    id: 'figtree-source-serif',
+    label: 'Figtree · Source Serif 4',
+    sans: 'Figtree',
+    serif: 'Source Serif 4',
+    mono: 'JetBrains Mono',
+    note: 'the pair tested in production',
+  },
+  {
+    id: 'instrument-newsreader',
+    label: 'Instrument Sans · Newsreader',
+    sans: 'Instrument Sans',
+    serif: 'Newsreader',
+    mono: 'JetBrains Mono',
+    note: 'a warmer serif with a tighter sans',
+  },
+  {
+    id: 'instrument-literata',
+    label: 'Instrument Sans · Literata',
+    sans: 'Instrument Sans',
+    serif: 'Literata',
+    mono: 'JetBrains Mono',
+    note: 'the reading serif: longest lines, lowest fatigue',
+  },
+  {
+    id: 'inter-source-serif',
+    label: 'Inter · Source Serif 4',
+    sans: 'Inter',
+    serif: 'Source Serif 4',
+    mono: 'JetBrains Mono',
+    note: 'the neutral sans with the technical serif',
+  },
+];
+
 /** Runs the generator and keeps the audit alongside the CSS, so the UI can refuse to export a bad theme. */
 export function buildTheme(state: StudioState) {
   const theme = generateTheme(toFacets(state));

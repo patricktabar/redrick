@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTheme, initialState, PRESETS, toFacets } from '../src/theme.ts';
+import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, toFacets } from '../src/theme.ts';
 
 describe('theme studio', () => {
   it('builds a theme from the initial state', () => {
@@ -27,5 +27,16 @@ describe('theme studio', () => {
       expect(theme.css.length).toBeGreaterThan(1000);
       expect(theme.audit.pairs.length).toBeGreaterThan(3);
     }
+  });
+
+  /* A curated pairing is only a promise if every family in it is one the package ships. */
+  it('names only shipped families in the curated pairings', () => {
+    for (const pairing of TYPE_PAIRINGS) {
+      expect(FONT_CHOICES.sans).toContain(pairing.sans);
+      expect(FONT_CHOICES.serif).toContain(pairing.serif);
+      expect(FONT_CHOICES.mono).toContain(pairing.mono);
+      expect(pairing.note.length).toBeGreaterThan(10);
+    }
+    expect(new Set(TYPE_PAIRINGS.map((pairing) => pairing.id)).size).toBe(TYPE_PAIRINGS.length);
   });
 });
