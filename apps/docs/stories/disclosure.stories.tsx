@@ -1,5 +1,6 @@
 import { Disclosure } from '@patricktabar/redrick-react/disclosure';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Disclosure', component: Disclosure.Root } satisfies Meta<typeof Disclosure.Root>;
 export default meta;
@@ -146,3 +147,20 @@ export const Filled: Story = {
     </div>
   ),
 };
+
+/** A collapsed disclosure with a sentence long enough to be worth collapsing. */
+function DisclosureRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 560 }}>
+      <Disclosure.Root>
+        <Disclosure.Heading>
+          <Disclosure.Trigger>{copy.disclosure.title}</Disclosure.Trigger>
+        </Disclosure.Heading>
+        <Disclosure.Panel>{copy.disclosure.body}</Disclosure.Panel>
+      </Disclosure.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <DisclosureRealContent /> };

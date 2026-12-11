@@ -1,5 +1,6 @@
 import { SearchField } from '@patricktabar/redrick-react/search-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/SearchField',
@@ -39,3 +40,19 @@ export const InToolbar: Story = {
     </div>
   ),
 };
+
+/** A search with a real term in it, at the width a page header gives it. */
+function SearchFieldRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 420 }}>
+      <SearchField
+        label={copy.inputs.search.label}
+        placeholder={copy.inputs.search.placeholder}
+        defaultValue={copy.inputs.search.value}
+      />
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <SearchFieldRealContent /> };

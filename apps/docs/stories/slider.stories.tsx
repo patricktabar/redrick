@@ -1,5 +1,6 @@
 import { Slider } from '@patricktabar/redrick-react/slider';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Slider',
@@ -56,3 +57,32 @@ export const Disabled: Story = {
   args: { isDisabled: true },
   render: Playground.render,
 };
+
+/** A deposit as a percentage, with the sentence that says when the rest is due. */
+function SliderRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxWidth: 460 }}>
+      <Slider.Root
+        defaultValue={0.3}
+        minValue={0}
+        maxValue={1}
+        step={0.05}
+        formatOptions={{ style: 'percent' }}
+        aria-label={copy.measures.deposit.label}
+      >
+        <Slider.Label>{copy.measures.deposit.label}</Slider.Label>
+        <Slider.Output />
+        <Slider.Track>
+          <Slider.Fill />
+          <Slider.Thumb />
+        </Slider.Track>
+      </Slider.Root>
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.measures.deposit.hint}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <SliderRealContent /> };

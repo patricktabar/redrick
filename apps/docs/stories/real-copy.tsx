@@ -49,6 +49,20 @@ export interface RealCopy {
   town: { label: string; hint: string; options: string[] };
   visit: { label: string; hint: string };
   tabs: { label: string; items: { id: string; label: string; body: string }[] };
+  menu: { label: string; items: { id: string; label: string; shortcut: string }[] };
+  disclosure: { title: string; body: string };
+  toolbar: { label: string; actions: string[] };
+  measures: {
+    done: { label: string; value: number; description: string };
+    budget: { label: string; value: number; max: number; description: string };
+    deposit: { label: string; hint: string };
+  };
+  inputs: {
+    search: { label: string; placeholder: string; value: string };
+    units: { label: string; hint: string };
+    priority: { label: string; values: string[] };
+    people: { label: string };
+  };
   page: { crumbs: string[]; title: string; description: string; tiles: { title: string; description: string; meta: string }[] };
 }
 
@@ -157,6 +171,36 @@ const it: RealCopy = {
       { id: 'files', label: 'Allegati', body: 'Planimetria, computo metrico estimativo, visura catastale.' },
       { id: 'history', label: 'Cronologia', body: 'Bozza creata il 4 marzo, inviata il 6, sollecitata il 9.' },
     ],
+  },
+  menu: {
+    label: 'Azioni sul preventivo',
+    items: [
+      { id: 'open', label: 'Apri il preventivo', shortcut: '⌘O' },
+      { id: 'duplicate', label: 'Duplica per un altro condominio', shortcut: '⌘D' },
+      { id: 'assign', label: 'Assegna al tecnico', shortcut: '⌘A' },
+      { id: 'delete', label: 'Elimina la bozza', shortcut: '⌘⌫' },
+    ],
+  },
+  disclosure: {
+    title: 'Dettagli del sopralluogo',
+    body: 'Il tecnico ha rilevato due pluviali da sostituire e una crepa sulla facciata sud. La stima include già la rasatura e la tinteggiatura, ma non il rifacimento dei davanzali.',
+  },
+  toolbar: { label: 'Azioni di progetto', actions: ['Modifica', 'Duplica', 'Archivia'] },
+  measures: {
+    done: { label: 'Lavori completati', value: 68, description: 'Ponteggio montato e facciata sud rasata' },
+    budget: {
+      label: 'Budget impegnato',
+      value: 32400,
+      max: 48500,
+      description: 'Su € 48.500,00 approvati dall’assemblea',
+    },
+    deposit: { label: 'Acconto richiesto', hint: 'Il saldo alla consegna dei lavori, entro il 30 giugno.' },
+  },
+  inputs: {
+    search: { label: 'Cerca', placeholder: 'Committente o numero di preventivo', value: 'Querceta' },
+    units: { label: 'Unità immobiliari', hint: 'Serve per calcolare la quota per unità.' },
+    priority: { label: 'Priorità', values: ['Alta', 'Media', 'Bassa'] },
+    people: { label: 'Assegnatari del preventivo' },
   },
   page: {
     crumbs: ['Preventivi', 'Condominio Querceta'],
@@ -271,6 +315,36 @@ const en: RealCopy = {
       { id: 'files', label: 'Attachments', body: 'Floor plan, bill of quantities, land registry extract.' },
       { id: 'history', label: 'History', body: 'Draft created 4 March, sent 6 March, reminded 9 March.' },
     ],
+  },
+  menu: {
+    label: 'Quote actions',
+    items: [
+      { id: 'open', label: 'Open the quote', shortcut: '⌘O' },
+      { id: 'duplicate', label: 'Duplicate for another building', shortcut: '⌘D' },
+      { id: 'assign', label: 'Assign to the technician', shortcut: '⌘A' },
+      { id: 'delete', label: 'Delete the draft', shortcut: '⌘⌫' },
+    ],
+  },
+  disclosure: {
+    title: 'Survey details',
+    body: 'The technician found two downpipes to replace and a crack on the south facade. The estimate already covers rendering and painting, but not the sills.',
+  },
+  toolbar: { label: 'Project actions', actions: ['Edit', 'Duplicate', 'Archive'] },
+  measures: {
+    done: { label: 'Work completed', value: 68, description: 'Scaffolding up and the south facade rendered' },
+    budget: {
+      label: 'Budget committed',
+      value: 32400,
+      max: 48500,
+      description: 'Of € 48,500.00 approved by the assembly',
+    },
+    deposit: { label: 'Deposit requested', hint: 'The balance on completion, by 30 June.' },
+  },
+  inputs: {
+    search: { label: 'Search', placeholder: 'Client or quote number', value: 'Querceta' },
+    units: { label: 'Units', hint: 'Used to work out the share per unit.' },
+    priority: { label: 'Priority', values: ['High', 'Medium', 'Low'] },
+    people: { label: 'Quote assignees' },
   },
   page: {
     crumbs: ['Quotes', 'Querceta Condominium'],

@@ -2,6 +2,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { IconCopy, IconMore, IconSearch, IconX } from '@patricktabar/redrick-react';
 import { Menu } from '@patricktabar/redrick-react/menu';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 import { useState } from 'react';
 
 const meta = { title: 'Components/Menu', component: Menu.Root } satisfies Meta<typeof Menu.Root>;
@@ -316,3 +317,43 @@ export const Links: Story = {
     </Menu.Trigger>
   ),
 };
+
+/**
+ * The actions of a quote, with the one that cannot be undone separated at the bottom. The menu opens on
+ * mount: a screenshot pass cannot click, and the panel is the part worth seeing.
+ */
+function MenuRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Menu.Trigger defaultOpen>
+      <Button emphasis='outline'>{copy.menu.label}</Button>
+      <Menu.Popover>
+        <Menu.Root>
+          <Menu.Section aria-label={copy.menu.label}>
+            {copy.menu.items.slice(0, 3).map((item) => (
+              <Menu.Item
+                key={item.id}
+                id={item.id}
+                shortcut={item.shortcut}
+              >
+                {item.label}
+              </Menu.Item>
+            ))}
+          </Menu.Section>
+          <Menu.Separator />
+          <Menu.Section aria-label={copy.tags[2]}>
+            <Menu.Item
+              id='delete'
+              emphasis='danger'
+              shortcut={copy.menu.items[3]?.shortcut}
+            >
+              {copy.menu.items[3]?.label}
+            </Menu.Item>
+          </Menu.Section>
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.Trigger>
+  );
+}
+
+export const RealContent: Story = { render: () => <MenuRealContent /> };

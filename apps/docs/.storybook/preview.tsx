@@ -6,6 +6,7 @@ import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
 import type { Decorator } from '@storybook/react';
+import { I18nProvider } from 'react-aria-components';
 import { RealCopyProvider, type RealLang } from '../stories/real-copy.tsx';
 import './preview.css';
 
@@ -76,7 +77,10 @@ const preview = {
       }
       return (
         <RealCopyProvider lang={lang}>
-          <Story />
+          {/* The language is not only the strings: a date and a currency format with it. */}
+          <I18nProvider locale={lang === 'it' ? 'it-IT' : 'en-US'}>
+            <Story />
+          </I18nProvider>
         </RealCopyProvider>
       );
     }) as Decorator,

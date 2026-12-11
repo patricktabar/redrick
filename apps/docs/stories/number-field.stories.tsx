@@ -1,5 +1,6 @@
 import { NumberField } from '@patricktabar/redrick-react/number-field';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/NumberField',
@@ -50,3 +51,27 @@ export const Invalid: Story = {
     </NumberField.Root>
   ),
 };
+
+/** A quantity with a unit that matters: the hint explains what the number is used for. */
+function NumberFieldRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ maxWidth: 320 }}>
+      <NumberField.Root
+        defaultValue={42}
+        minValue={1}
+        maxValue={200}
+      >
+        <NumberField.Label>{copy.inputs.units.label}</NumberField.Label>
+        <NumberField.Group>
+          <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
+          <NumberField.Input />
+          <NumberField.Increment slot='increment'>+</NumberField.Increment>
+        </NumberField.Group>
+        <NumberField.Description>{copy.inputs.units.hint}</NumberField.Description>
+      </NumberField.Root>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <NumberFieldRealContent /> };

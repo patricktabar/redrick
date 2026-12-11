@@ -1,5 +1,6 @@
 import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Breadcrumbs', component: Breadcrumbs.Root } satisfies Meta<typeof Breadcrumbs.Root>;
 export default meta;
@@ -72,3 +73,20 @@ export const Collapsed: Story = {
     </Breadcrumbs.Root>
   ),
 };
+
+/** A real trail: two levels of context and the quote number you are actually looking at. */
+function BreadcrumbsRealContent() {
+  const copy = useRealCopy();
+  const trail = [...copy.page.crumbs, copy.practice.number];
+  return (
+    <Breadcrumbs.Root>
+      {trail.map((crumb, index) => (
+        <Breadcrumbs.Item key={crumb}>
+          {index < trail.length - 1 ? <Breadcrumbs.Link href='#'>{crumb}</Breadcrumbs.Link> : <Breadcrumbs.Link>{crumb}</Breadcrumbs.Link>}
+        </Breadcrumbs.Item>
+      ))}
+    </Breadcrumbs.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <BreadcrumbsRealContent /> };
