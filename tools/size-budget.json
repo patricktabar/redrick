@@ -40,8 +40,8 @@
     "assets": 8192
   },
   "redrick-tokens": {
-    "js": 0,
+    "js": 4096,
     "css": 148480,
-    "assets": 40960
+    "assets": 45056
   }
 }

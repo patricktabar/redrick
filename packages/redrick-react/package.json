@@ -27,6 +27,10 @@
       "types": "./dist/lib/icons.d.ts",
       "import": "./dist/lib/icons.js"
     },
+    "./theme": {
+      "types": "./dist/lib/theme.d.ts",
+      "import": "./dist/lib/theme.js"
+    },
     "./action-button": {
       "types": "./dist/components/action-button/index.d.ts",
       "import": "./dist/components/action-button/index.js"
