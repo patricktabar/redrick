@@ -410,6 +410,25 @@ describe('redrick-mcp tools', () => {
     }
   });
 
+  /* The migration rule is "a slot migrates when its status flips" — this is the tool that says which did. */
+  it('diffs the inventory against a released version', () => {
+    const out = parse(handlers.diff_families({ from_version: '0.1.0' }));
+    expect(out.from_version).toBe('0.1.0');
+    expect(out.summary.statuses).toBeGreaterThan(0);
+    const flipped = out.statusChanged.map((entry: { id: string }) => entry.id);
+    // canvas-node and spinner shipped after 0.1.0 and both declare their variables now.
+    expect(flipped).toContain('canvas-node');
+    expect(flipped).toContain('spinner');
+    expect(out.added).toEqual([]);
+    expect(out.removed).toEqual([]);
+  });
+
+  it('reports an unknown version instead of guessing', () => {
+    const out = parse(handlers.diff_families({ from_version: '9.9.9' }));
+    expect(out.error).toMatch(/no snapshot/);
+    expect(out.available.length).toBeGreaterThan(0);
+  });
+
   it('has a docs page for every family', () => {
     const missing = listFamilies()
       .filter((family) => docsFor(family.id) === null)

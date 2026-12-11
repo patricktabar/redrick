@@ -28,6 +28,8 @@ const copies = [
   [join(root, 'docs', 'analysis'), join(content, 'analysis'), (file) => file.endsWith('.md')],
   // consumer mappings: data the semantic-class check reads. A new consumer is a new file here.
   [join(here, 'mappings'), join(content, 'mappings'), (file) => file.endsWith('.json')],
+  // inventory snapshots: what each released version shipped, for diff_families
+  [join(here, 'inventory'), join(content, 'inventory'), (file) => file.endsWith('.json')],
 ];
 
 let total = 0;

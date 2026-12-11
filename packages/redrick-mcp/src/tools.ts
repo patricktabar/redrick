@@ -12,7 +12,10 @@ import {
   findPreset,
   importSpecifier,
   listFamilies,
+  currentVersion,
+  listInventoryVersions,
   listMappingConsumers,
+  loadInventory,
   loadMapping,
   loadPresets,
   presetTokens,
@@ -118,6 +121,60 @@ export const handlers = {
    * from the behaviour library, unexported parts and literal colours are exactly the mistakes an
    * agent makes when it writes from memory.
    */
+  /**
+   * What changed between a released version and this one. The migration rule is "a slot migrates when its
+   * status flips", and until now the only way to learn what flipped was to re-read 94 families by hand.
+   */
+  diff_families(args: { from_version?: string } = {}) {
+    const version = (args.from_version ?? '').trim();
+    const available = listInventoryVersions();
+    if (!version) {
+      return asText({ error: 'from_version is required, e.g. "0.1.0"', available });
+    }
+    const snapshot = loadInventory(version);
+    if (!snapshot) {
+      return asText({ error: `no snapshot for "${version}"`, available });
+    }
+
+    const before = new Map(snapshot.families.map((family) => [family.id, family]));
+    const after = new Map(listFamilies().map((family) => [family.id, family]));
+
+    const statusChanged = [...after.entries()]
+      .filter(([id, family]) => before.has(id) && before.get(id)!.status !== family.status)
+      .map(([id, family]) => ({ id, name: family.name, from: before.get(id)!.status, to: family.status }));
+
+    const added = [...after.keys()].filter((id) => !before.has(id)).map((id) => ({ id, name: after.get(id)!.name }));
+    const removed = [...before.keys()].filter((id) => !after.has(id)).map((id) => ({ id, name: before.get(id)!.name }));
+
+    const partsChanged = [...after.entries()]
+      .filter(([id]) => before.has(id))
+      .map(([id, family]) => {
+        const old = new Set(before.get(id)!.parts);
+        const now = new Set(family.parts);
+        const addedParts = family.parts.filter((part) => !old.has(part));
+        const removedParts = [...old].filter((part) => !now.has(part));
+        return addedParts.length || removedParts.length
+          ? { id, name: family.name, added: addedParts, removed: removedParts }
+          : null;
+      })
+      .filter(Boolean);
+
+    return asText({
+      from_version: snapshot.version,
+      to_version: currentVersion(),
+      statusChanged,
+      added,
+      removed,
+      partsChanged,
+      summary: {
+        statuses: statusChanged.length,
+        added: added.length,
+        removed: removed.length,
+        parts: partsChanged.length,
+      },
+    });
+  },
+
   /** The mapping as a resource: the same data check_snippet reads, served whole. */
   get_mapping(args: { consumer: string }) {
     const mapping = loadMapping(args.consumer);

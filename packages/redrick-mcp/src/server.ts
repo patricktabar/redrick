@@ -24,6 +24,17 @@ export function createServer() {
   );
 
   server.registerTool(
+    'diff_families',
+    {
+      title: 'What changed since a release',
+      description:
+        'Compares the running inventory with the one a released version shipped: families whose status flipped, families added or removed, and parts added or removed. The migration rule is "a slot migrates when its status flips" — this is how you learn which ones did without re-reading 94 families.',
+      inputSchema: { from_version: z.string() },
+    },
+    async (args) => ({ content: [{ type: 'text', text: text(handlers.diff_families(args)) }] }),
+  );
+
+  server.registerTool(
     'get_family',
     {
       title: 'Describe one component family',

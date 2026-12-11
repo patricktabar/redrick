@@ -1,0 +1,1701 @@
+{
+  "version": "0.1.0",
+  "generatedFrom": "v0.1.0",
+  "families": [
+    {
+      "id": "action-button",
+      "name": "ActionButton",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Group"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "agent",
+      "name": "Agent",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "attachment",
+      "name": "Attachment",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "audio-player",
+      "name": "AudioPlayer",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Image",
+        "Fallback",
+        "Group"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-avatar-size",
+        "--rdk-avatar-bg",
+        "--rdk-avatar-fg",
+        "--rdk-avatar-ring"
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Title",
+        "Action",
+        "Dismiss"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-banner-bg",
+        "--rdk-banner-border",
+        "--rdk-banner-fg",
+        "--rdk-banner-padding"
+      ]
+    },
+    {
+      "id": "breadcrumbs",
+      "name": "Breadcrumbs",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Item",
+        "Separator"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-breadcrumbs__link"
+      ]
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "tier": "A",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-button-bg",
+        "--rdk-button-fg",
+        "--rdk-button-radius",
+        "--rdk-button-height"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Heading",
+        "Grid",
+        "Cell"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-calendar-cell"
+      ]
+    },
+    {
+      "id": "canvas-node",
+      "name": "CanvasNode",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Box",
+        "Label",
+        "Group"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-checkbox-size",
+        "--rdk-checkbox-radius",
+        "--rdk-checkbox-bg-on"
+      ]
+    },
+    {
+      "id": "clipboard",
+      "name": "ClipboardButton",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "close-button",
+      "name": "CloseButton",
+      "tier": "A",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "tier": "B",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "code-editor",
+      "name": "CodeEditor",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "color-picker",
+      "name": "ColorPicker",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Popover",
+        "Area",
+        "Slider",
+        "Field",
+        "Swatch",
+        "Wheel"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-color__swatch",
+        "--rdk-color__area",
+        "--rdk-color__thumb"
+      ]
+    },
+    {
+      "id": "combo-box",
+      "name": "ComboBox",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Input",
+        "Toggle",
+        "Popover",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-combobox__group",
+        "--rdk-combobox__input"
+      ]
+    },
+    {
+      "id": "comment",
+      "name": "Comment",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "commit",
+      "name": "Commit",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "contextual-help",
+      "name": "ContextualHelp",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "credit-card",
+      "name": "CreditCard",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "date-field",
+      "name": "DateField",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Group",
+        "Segment"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-date__input",
+        "--rdk-date__segment"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "name": "DatePicker",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Group",
+        "Button",
+        "Popover",
+        "Calendar"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-datepicker__group"
+      ]
+    },
+    {
+      "id": "date-range-picker",
+      "name": "DateRangePicker",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Group",
+        "Button",
+        "Popover",
+        "RangeCalendar"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-datepicker__group"
+      ]
+    },
+    {
+      "id": "description-list",
+      "name": "DescriptionList",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Overlay",
+        "Content",
+        "Title",
+        "Close"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-dialog__overlay",
+        "--rdk-dialog__panel"
+      ]
+    },
+    {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Panel",
+        "Group"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-disclosure__trigger",
+        "--rdk-disclosure__panel"
+      ]
+    },
+    {
+      "id": "file-trigger",
+      "name": "FileTrigger",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Trigger",
+        "DropTarget"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-dropzone",
+        "--rdk-dropzone__label"
+      ]
+    },
+    {
+      "id": "floating-panel",
+      "name": "FloatingPanel",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Error"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-form__actions",
+        "--rdk-form__error"
+      ]
+    },
+    {
+      "id": "grid-list",
+      "name": "GridList",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item",
+        "Section",
+        "Header"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-grid-list__item"
+      ]
+    },
+    {
+      "id": "info-state",
+      "name": "InfoState",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": true
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-kbd"
+      ]
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "tier": "A",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-link-fg",
+        "--rdk-link-bg",
+        "--rdk-link-border",
+        "--rdk-link-decoration"
+      ]
+    },
+    {
+      "id": "list-box",
+      "name": "ListBox",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item",
+        "Section"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-listbox__item"
+      ]
+    },
+    {
+      "id": "marker",
+      "name": "Marker",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "marquee",
+      "name": "Marquee",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "masonry",
+      "name": "Masonry",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Item",
+        "Section"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-menu__item",
+        "--rdk-menu__popover"
+      ]
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "message-scroller",
+      "name": "MessageScroller",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Track",
+        "Fill",
+        "Label",
+        "Value"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-meter-fill",
+        "--rdk-meter-height"
+      ]
+    },
+    {
+      "id": "metrics-card",
+      "name": "MetricsCard",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "navigation-tree",
+      "name": "NavigationTree",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item",
+        "Section",
+        "Header"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "number-field",
+      "name": "NumberField",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Group",
+        "Input",
+        "Stepper"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-number__group",
+        "--rdk-number__stepper"
+      ]
+    },
+    {
+      "id": "page",
+      "name": "Page",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Header",
+        "Content"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "pattern",
+      "name": "Pattern",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "persona",
+      "name": "Persona",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "pin-input",
+      "name": "PinInput",
+      "tier": "B",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Arrow"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-popover__panel"
+      ]
+    },
+    {
+      "id": "progress-bar",
+      "name": "ProgressBar",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Track",
+        "Fill",
+        "Label",
+        "Value"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-progress-fill",
+        "--rdk-progress-height"
+      ]
+    },
+    {
+      "id": "prompt-input",
+      "name": "PromptInput",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "qr-code",
+      "name": "QRCode",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Circle",
+        "Label",
+        "Group"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-radio-size",
+        "--rdk-radio-border",
+        "--rdk-radio-on"
+      ]
+    },
+    {
+      "id": "range-calendar",
+      "name": "RangeCalendar",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Grid",
+        "Cell"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-calendar-cell"
+      ]
+    },
+    {
+      "id": "rating",
+      "name": "Rating",
+      "tier": "B",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "scroll-area",
+      "name": "ScrollArea",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Viewport"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-scrollbar-size"
+      ]
+    },
+    {
+      "id": "scroll-field",
+      "name": "ScrollField",
+      "tier": "B",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "search-field",
+      "name": "SearchField",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Input",
+        "Clear"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-search__input",
+        "--rdk-search__clear"
+      ]
+    },
+    {
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Label",
+        "Trigger",
+        "Value",
+        "Popover",
+        "Item"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-select__trigger",
+        "--rdk-select__item"
+      ]
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-color-border-subtle"
+      ]
+    },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Overlay",
+        "Content"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-sheet__panel",
+        "--rdk-sheet__overlay"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-skeleton__line"
+      ]
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Track",
+        "Fill",
+        "Thumb",
+        "Output"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-slider-track-h",
+        "--rdk-slider-thumb",
+        "--rdk-slider-fill"
+      ]
+    },
+    {
+      "id": "speech-input",
+      "name": "SpeechInput",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "tier": "A",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "split-button",
+      "name": "SplitButton",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "split-view",
+      "name": "SplitView",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": true
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Track",
+        "Thumb"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-switch-track-w",
+        "--rdk-switch-thumb",
+        "--rdk-switch-bg-on"
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Header",
+        "Column",
+        "Body",
+        "Row",
+        "Cell",
+        "Resizer",
+        "Footer"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-table-row-height",
+        "--rdk-table-cell-padding"
+      ]
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "List",
+        "Tab",
+        "Panel"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-tabs-indicator"
+      ]
+    },
+    {
+      "id": "tag-group",
+      "name": "TagGroup",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "List",
+        "Tag",
+        "Remove"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-tag",
+        "--rdk-tag__remove"
+      ]
+    },
+    {
+      "id": "tags-input",
+      "name": "TagsInput",
+      "tier": "B",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "text-area",
+      "name": "TextArea",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Label",
+        "Control",
+        "Description",
+        "Error",
+        "Count"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-textarea-min-height"
+      ]
+    },
+    {
+      "id": "text-field",
+      "name": "TextField",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Label",
+        "Group",
+        "Addon",
+        "Control",
+        "Clear",
+        "Description",
+        "Error",
+        "Count"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-field-border",
+        "--rdk-field-radius",
+        "--rdk-field-height"
+      ]
+    },
+    {
+      "id": "tile",
+      "name": "Tile",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "time-field",
+      "name": "TimeField",
+      "tier": "D",
+      "parts": [
+        "Root",
+        "Group",
+        "Segment"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-date__input"
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": true
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "tier": "C",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "tier": "B",
+      "parts": [
+        "Region",
+        "Root",
+        "Title",
+        "Description",
+        "Close"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-toast__region",
+        "--rdk-toast"
+      ]
+    },
+    {
+      "id": "toggle-button",
+      "name": "ToggleButton",
+      "tier": "A",
+      "parts": [
+        "Root",
+        "Group"
+      ],
+      "axes": {
+        "size": true,
+        "variant": true,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-button-bg",
+        "--rdk-button-fg"
+      ]
+    },
+    {
+      "id": "token-field",
+      "name": "TokenField",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Input",
+        "Token",
+        "Value"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-token-field__input",
+        "--rdk-token-field__token"
+      ]
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Group"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-toolbar__group",
+        "--rdk-toolbar__separator"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Arrow"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-tooltip-bg",
+        "--rdk-tooltip-fg"
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Item",
+        "Section",
+        "ExpandButton"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    },
+    {
+      "id": "typography",
+      "name": "Typography",
+      "tier": "A",
+      "parts": [
+        "Heading",
+        "Text",
+        "Header",
+        "Label",
+        "Blockquote",
+        "Mark",
+        "Highlight"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": true
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-font-size-body-md",
+        "--rdk-line-height-body-md",
+        "--rdk-font-weight-body-md"
+      ]
+    },
+    {
+      "id": "video-player",
+      "name": "VideoPlayer",
+      "tier": "D",
+      "parts": [
+        "Root"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "planned",
+      "vars": []
+    }
+  ]
+}

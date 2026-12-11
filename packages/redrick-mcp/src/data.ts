@@ -101,6 +101,67 @@ export interface ConsumerMapping {
   passthrough?: string[];
 }
 
+/**
+ * Inventory snapshots, one per released version: the family list and its statuses as that version shipped.
+ * `diff_families` compares against one of these — the running registry cannot remember what it used to be.
+ */
+const inventoryDirs = [
+  new URL('../inventory/', import.meta.url),
+  new URL('../content/inventory/', import.meta.url),
+];
+
+export interface InventoryFamily {
+  id: string;
+  name: string;
+  tier: string;
+  parts: string[];
+  axes: Record<string, boolean>;
+  status: string;
+  vars: string[];
+}
+
+export interface InventorySnapshot {
+  version: string;
+  generatedFrom: string;
+  families: InventoryFamily[];
+}
+
+const inventoryCache = new Map<string, InventorySnapshot | null>();
+
+export function loadInventory(version: string): InventorySnapshot | null {
+  if (inventoryCache.has(version)) return inventoryCache.get(version) ?? null;
+  let snapshot: InventorySnapshot | null = null;
+  for (const dir of inventoryDirs) {
+    try {
+      snapshot = JSON.parse(readFileSync(fileURLToPath(new URL(`${version}.json`, dir)), 'utf8')) as InventorySnapshot;
+      break;
+    } catch {
+      continue;
+    }
+  }
+  inventoryCache.set(version, snapshot);
+  return snapshot;
+}
+
+/** The running package version — the "to" side of a diff. */
+export function currentVersion(): string {
+  return (JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version;
+}
+
+export function listInventoryVersions(): string[] {
+  const seen = new Set<string>();
+  for (const dir of inventoryDirs) {
+    try {
+      for (const file of readdirSync(fileURLToPath(dir))) {
+        if (file.endsWith('.json')) seen.add(file.replace(/\.json$/, ''));
+      }
+    } catch {
+      continue;
+    }
+  }
+  return [...seen].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+
 const mappingDirs = [
   // the checked-in source wins in a checkout, so editing a mapping needs no rebuild
   new URL('../mappings/', import.meta.url),

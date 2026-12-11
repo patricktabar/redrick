@@ -65,6 +65,11 @@ jobs:
       - name: What would ship
         run: pnpm release:status
 
+      # The snapshot ships inside the package, so it has to exist before the build copies content/.
+      # From now on every release carries its own inventory and the next one can diff against it.
+      - name: Snapshot the inventory for this version
+        run: node tools/inventory.mjs "$(node -p "require('./packages/redrick-mcp/package.json').version")"
+
       - name: Build
         run: pnpm build
 

@@ -51,7 +51,7 @@ describe('stdio transport', () => {
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
       child.stdin.write(rpc(3, 'tools/list'));
       const list = (await waitFor(3)) as { result: { tools: { name: string }[] } };
-      expect(list.result.tools).toHaveLength(18);
+      expect(list.result.tools).toHaveLength(19);
       const names = list.result.tools.map((t: { name: string }) => t.name);
       expect(names).toContain('search_docs');
       expect(names).toContain('get_parity');
