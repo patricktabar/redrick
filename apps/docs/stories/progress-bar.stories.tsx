@@ -1,5 +1,6 @@
 import { ProgressBar } from '@patricktabar/redrick-react/progress-bar';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ProgressBar',
@@ -45,3 +46,22 @@ export const Tones: Story = {
     </div>
   ),
 };
+
+/** Progress with the sentence that says what «68%» actually means on site. */
+function ProgressBarRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxWidth: 460 }}>
+      <ProgressBar
+        label={copy.measures.done.label}
+        value={copy.measures.done.value}
+        showValue
+      />
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.measures.done.description}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <ProgressBarRealContent /> };

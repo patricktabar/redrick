@@ -1,5 +1,6 @@
 import { Meter } from '@patricktabar/redrick-react/meter';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Meter',
@@ -33,3 +34,24 @@ export const Thresholds: Story = {
     </div>
   ),
 };
+
+/** A budget, not a progress: the meter shows how much of what was approved is already committed. */
+function MeterRealContent() {
+  const copy = useRealCopy();
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-100)', maxWidth: 460 }}>
+      <Meter
+        label={copy.measures.budget.label}
+        value={copy.measures.budget.value}
+        maxValue={copy.measures.budget.max}
+        showValue
+        formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }}
+      />
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}>
+        {copy.measures.budget.description}
+      </p>
+    </div>
+  );
+}
+
+export const RealContent: Story = { render: () => <MeterRealContent /> };

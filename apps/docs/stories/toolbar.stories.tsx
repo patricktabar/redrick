@@ -2,6 +2,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Components/Toolbar', component: Toolbar.Root } satisfies Meta<typeof Toolbar.Root>;
 export default meta;
@@ -140,3 +141,24 @@ export const GlassBar: Story = {
     </div>
   ),
 };
+
+/** The toolbar of a quote screen: three actions and nothing that needs a tooltip to be understood. */
+function ToolbarRealContent() {
+  const copy = useRealCopy();
+  return (
+    <Toolbar.Root aria-label={copy.toolbar.label}>
+      <Toolbar.Group>
+        {copy.toolbar.actions.map((action) => (
+          <Button
+            key={action}
+            emphasis='ghost'
+          >
+            {action}
+          </Button>
+        ))}
+      </Toolbar.Group>
+    </Toolbar.Root>
+  );
+}
+
+export const RealContent: Story = { render: () => <ToolbarRealContent /> };
