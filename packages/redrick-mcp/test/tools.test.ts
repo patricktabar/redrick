@@ -419,7 +419,8 @@ describe('redrick-mcp tools', () => {
     // canvas-node and spinner shipped after 0.1.0 and both declare their variables now.
     expect(flipped).toContain('canvas-node');
     expect(flipped).toContain('spinner');
-    expect(out.added).toEqual([]);
+    // Families added since the snapshot — this is the list that grows as the system does.
+    expect(out.added.map((entry: { id: string }) => entry.id)).toContain('theme-toggle');
     expect(out.removed).toEqual([]);
   });
 

@@ -1,0 +1,28 @@
+import { ThemeToggle } from '@patricktabar/redrick-react/theme-toggle';
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta = {
+  title: 'Components/ThemeToggle',
+  component: ThemeToggle,
+  parameters: { layout: 'centered' },
+  args: { storageKey: 'storybook.theme.scheme', size: 'md' },
+} satisfies Meta<typeof ThemeToggle>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** light → dark → system → light, announced: the state now and the action next. */
+export const Playground: Story = {};
+
+export const Italian: Story = {
+  args: {
+    storageKey: 'storybook.theme.scheme.it',
+    labels: {
+      light: 'Chiaro',
+      dark: 'Scuro',
+      system: 'Sistema',
+      nextLight: 'Passa a chiaro',
+      nextDark: 'Passa a scuro',
+      nextSystem: 'Segui il sistema',
+    },
+  },
+};

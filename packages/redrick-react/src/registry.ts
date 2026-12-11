@@ -350,6 +350,7 @@ const rows: Row[] = [
   ],
   ['separator', 'Separator', 'C', ['Separator'], ['Root'], { size: false, variant: false, tone: false }],
   ['keyboard', 'Keyboard', 'C', ['Keyboard'], ['Root'], { size: true, variant: false, tone: false }],
+  ['theme-toggle', 'ThemeToggle', 'C', [], ['Root'], { size: true, variant: false, tone: false }],
   ['skeleton', 'Skeleton', 'C', [], ['Root'], { size: true, variant: false, tone: false }],
   ['scroll-area', 'ScrollArea', 'C', [], ['Root', 'Viewport'], { size: false, variant: false, tone: false }],
   [
@@ -430,6 +431,7 @@ const shipped: Record<string, string[]> = {
   banner: ['--rdk-banner-bg', '--rdk-banner-border', '--rdk-banner-fg', '--rdk-banner-padding'],
   'canvas-node': ['--rdk-canvas-node-bg', '--rdk-canvas-node-border', '--rdk-canvas-node-port'],
   spinner: ['--rdk-spinner-size', '--rdk-spinner-thickness', '--rdk-spinner-tone-b'],
+  'theme-toggle': ['--rdk-theme-toggle-bg', '--rdk-theme-toggle-border', '--rdk-theme-toggle-glyph'],
   form: ['--rdk-form__actions', '--rdk-form__error'],
   dialog: ['--rdk-dialog__overlay', '--rdk-dialog__panel'],
   tooltip: ['--rdk-tooltip-bg', '--rdk-tooltip-fg'],

@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './theme-toggle.stories';
+
+<Meta of={Stories} />
+
+# ThemeToggle
+
+The three-state scheme control: **light → dark → system**, the order every consumer ships and the one users
+expect. It owns the cycle and the announcement; the theme itself comes from `useTheme` and the runtime, so this
+is the only place the order is written down.
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## The contract
+
+- **`storageKey` is required.** A multi-tenant app namespaces it (`franco.theme.scheme`); a component that
+  picks a global key collides with the next one that does.
+- **Both halves are announced**: what it is now and what pressing it does — «Dark. Follow the system». A glyph
+  alone says neither.
+- **`labels` speaks the product's language.** The defaults are English; pass Italian and the accessible name
+  follows.
+- It reads the choice through `useTheme`, so it stays in step with `applyTheme` and the pre-paint script
+  instead of keeping a second copy of the state.
+
+## Paired with
+
+- `Guides/Accessibility` — the focus ring and the touch floor.
+- `@patricktabar/redrick-tokens/runtime` — `applyTheme`, `applyThemeScript`.
+- `@patricktabar/redrick-react/theme` — `useTheme`.
