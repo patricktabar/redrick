@@ -6,23 +6,27 @@ import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control'
 import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
+import { I18nProvider } from 'react-aria-components';
 import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
 import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, type StudioState } from './theme.ts';
 import { DashboardPage } from './pages/dashboard.tsx';
 import { SettingsPage } from './pages/settings.tsx';
-import { ComponentGrid, PagePreview, TypeSpecimen } from './preview.tsx';
+import { IconsTab } from './icons-tab.tsx';
+import { GalleryTab } from './gallery.tsx';
+import { PagePreview, TypeSpecimen } from './preview.tsx';
 import { decodeState, encodeState } from './share.ts';
 import { studioToasts } from './toasts.ts';
 import './studio.css';
 
-type Tab = 'page' | 'components' | 'type' | 'tokens' | 'css';
+type Tab = 'page' | 'components' | 'icons' | 'type' | 'tokens' | 'css';
 type Viewport = 'full' | 'tablet' | 'mobile';
 type DemoPage = 'console' | 'dashboard' | 'settings';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'page', label: 'Page' },
   { id: 'components', label: 'Components' },
+  { id: 'icons', label: 'Icons' },
   { id: 'type', label: 'Type' },
   { id: 'tokens', label: 'Tokens' },
   { id: 'css', label: 'CSS' },
@@ -747,10 +751,12 @@ export function ThemeStudio() {
               data-rdk-scheme={state.scheme}
             >
               <div className='canvas__inner'>
+                <I18nProvider locale='it-IT'>
                 {tab === 'page' && page === 'console' ? <PagePreview loading={loading} /> : null}
                 {tab === 'page' && page === 'dashboard' ? <DashboardPage loading={loading} /> : null}
                 {tab === 'page' && page === 'settings' ? <SettingsPage loading={loading} /> : null}
-                {tab === 'components' ? <ComponentGrid /> : null}
+                {tab === 'components' ? <GalleryTab /> : null}
+                {tab === 'icons' ? <IconsTab /> : null}
                 {tab === 'type' ? (
                   <TypeSpecimen
                     state={state}
@@ -762,6 +768,7 @@ export function ThemeStudio() {
                 {tab === 'css' ? (
                   <pre className='canvas__code'>{theme.css}</pre>
                 ) : null}
+                </I18nProvider>
               </div>
             </div>
           </div>
