@@ -29,3 +29,22 @@ Redrick does not implement accessibility — React Aria does. The system's job i
 - Unit: roles, accessible names, `aria-*` wiring (what the 167 tests do today).
 - Storybook: `@storybook/addon-a11y` runs axe on every story; a violation there is a bug, not a warning to ignore.
 - Manual, once per release: keyboard-only pass through the docs site, and one screen-reader pass (VoiceOver or NVDA) on Dialog, Menu and the form family.
+
+## Touch floor
+
+A pointer with no hover and no precision needs a bigger target than a mouse does. Redrick carries the
+floor as a token, `--rdk-space-touch-floor` (44 px, the platform convention), and applies it where the
+pointer is coarse:
+
+```css
+@media (pointer: coarse) {
+  :root {
+    --rdk-space-control-height: var(--rdk-space-touch-floor);
+    --rdk-space-control-height-sm: var(--rdk-space-touch-floor);
+  }
+}
+```
+
+The default and small control heights grow to 44 px; `xs` stays at 24 px, because a dense table row is
+its own target and a 44 px row in a table is a different design. A consumer no longer patches this in its
+own stylesheet — it is a property of the system, and the mobile stories are where it is checked.

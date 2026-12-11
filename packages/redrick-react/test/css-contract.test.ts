@@ -65,4 +65,13 @@ describe('component CSS matches the DOM it styles', () => {
     const offenders = files.filter((file) => /\.react-aria-/.test(readFileSync(file, 'utf8')));
     expect(offenders.map((file) => file.slice(ROOT.length + 1))).toEqual([]);
   });
+
+  it('raises interactive controls to the touch floor on a coarse pointer', () => {
+    const base = readFileSync(join(ROOT, 'src/styles/base.css'), 'utf8');
+    const coarse = /@media \(pointer: coarse\) \{[\s\S]*--rdk-space-control-height: var\(--rdk-space-touch-floor\)/.test(base);
+    expect(coarse).toBe(true);
+    // The token itself must exist in the built sheet, or the rule resolves to nothing.
+    const tokens = readFileSync(join(ROOT, '..', 'redrick-tokens', 'dist', 'tokens.css'), 'utf8');
+    expect(tokens).toContain('--rdk-space-touch-floor');
+  });
 });

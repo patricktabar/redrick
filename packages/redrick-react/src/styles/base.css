@@ -45,4 +45,17 @@
     inline-size: var(--rdk-icon-size-xl);
     block-size: var(--rdk-icon-size-xl);
   }
+
+  /*
+   * Touch floor. A pointer with no hover and no precision needs a bigger target than a mouse does, and
+   * every consumer otherwise patches this in its own stylesheet. The default and small control heights
+   * grow to the floor; `xs` stays, because a 44px row in a dense table is a different design, and a table
+   * row is reachable without a 44px target (the row itself is the target).
+   */
+  @media (pointer: coarse) {
+    :root {
+      --rdk-space-control-height: var(--rdk-space-touch-floor);
+      --rdk-space-control-height-sm: var(--rdk-space-touch-floor);
+    }
+  }
 }

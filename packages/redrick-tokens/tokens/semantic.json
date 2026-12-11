@@ -463,6 +463,11 @@
       "$type": "dimension",
       "$value": "calc(48px * var(--rdk-scale-space))",
       "$description": "Hero control: 48px. A single search field on an empty page."
+    },
+    "touch-floor": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Minimum interactive target on touch. Applied under `pointer: coarse` to the default and small control heights; 44px is the platform convention (HIG) and the behaviour the first consumer ratified."
     }
   },
   "fontSize": {
