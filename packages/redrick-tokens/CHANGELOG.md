@@ -1,5 +1,28 @@
 # @patricktabar/redrick-tokens
 
+## 0.4.0
+
+### Patch Changes
+
+- da80470: The default theme on `:root` moves into `@layer rdk.theme.default`. It was written unlayered, and
+  unlayered styles win over every layered one, so the `[data-rdk-theme]` variants could never override it:
+  a consumer importing `redrick-react/styles.css` (which imports `tokens.css`) got redrick-light and no
+  scheme switch, whatever the attribute said. Measured in the docs Storybook: with
+  `data-rdk-theme="redrick-dark"` on `<html>`, `--rdk-color-neutral-2` still resolved to `#fff4f1`.
+  
+  `layers.css` now declares `rdk.theme.default` between `rdk.tokens` and `rdk.theme.family`, so importing
+  tokens.css alone still gives redrick-light and a variant still wins over it. A test in the tokens package
+  asserts the block is layered, and the css contract asserts the order.
+- 0c402ae: `dist/tokens.css` parses again. The default-theme block was copied from the variant by slicing to the last
+  `}` in `redrick-light.css` — which is the `@layer rdk.theme.variant` block's — so the emitted file carried
+  one `}` too many. Browsers recover from it; a real parser does not: Tailwind v4 stopped on
+  `tokens.css:824:1: Missing opening {`, and the consumer lost the type scale from that line on
+  (`headline-lg` at 16px instead of 32px).
+  
+  The slice now matches braces instead of guessing, and `build.mjs` refuses to write a dist whose CSS does not
+  parse: brace depth must be 0 at EOF and `postcss.parse` must accept every emitted file. The tests assert the
+  same over `dist/`, so the guard cannot be bypassed by skipping the build step.
+
 ## 0.3.0
 
 ### Minor Changes

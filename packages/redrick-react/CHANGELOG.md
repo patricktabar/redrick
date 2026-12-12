@@ -1,5 +1,40 @@
 # @patricktabar/redrick-react
 
+## 0.4.0
+
+### Minor Changes
+
+- 7942c46: `Page.Header` gains `overflowActions` (and `overflowLabel`): the actions that are not the one primary are
+  rendered behind an icon-only menu trigger, so a long title keeps its measure at 400px instead of being
+  painted over by a second button. The primary stays in `actions`; everything else is `Menu.Item` children.
+
+### Patch Changes
+
+- da80470: The default theme on `:root` moves into `@layer rdk.theme.default`. It was written unlayered, and
+  unlayered styles win over every layered one, so the `[data-rdk-theme]` variants could never override it:
+  a consumer importing `redrick-react/styles.css` (which imports `tokens.css`) got redrick-light and no
+  scheme switch, whatever the attribute said. Measured in the docs Storybook: with
+  `data-rdk-theme="redrick-dark"` on `<html>`, `--rdk-color-neutral-2` still resolved to `#fff4f1`.
+  
+  `layers.css` now declares `rdk.theme.default` between `rdk.tokens` and `rdk.theme.family`, so importing
+  tokens.css alone still gives redrick-light and a variant still wins over it. A test in the tokens package
+  asserts the block is layered, and the css contract asserts the order.
+- e98de4e: `Table.Root` wraps the table in its own scroll container. A table cannot shrink below its columns'
+  min-content width, so at a narrow viewport it widened the **page** instead of scrolling itself: the
+  real-content story measured a 449px table in a 390px viewport with the document at 465px. The wrapper
+  (`.rdk-table__scroll`) takes `overflow-x: auto`; the table keeps `.rdk-table` and its ref, so selectors and
+  `scrollIntoView` are unaffected.
+- ea6479e: The toast region renders inside its stack again. RAC 1.22 portals `ToastRegion` to `<body>`, which left
+  `.rdk-toast__stack` an empty box and moved every toast to the end of the document — invisible on any page
+  taller than the viewport, and outside the theme scope it was raised in. `UNSAFE_PortalProvider` points the
+  portal back at the stack, so the fixed geometry, the fold counter and pause-on-hover work as written.
+  
+  `react-aria` joins the dependencies at the version `react-aria-components` already resolves (3.53.1); the
+  module was in the bundle already, so nothing new is downloaded.
+- Updated dependencies [da80470]
+- Updated dependencies [0c402ae]
+  - @patricktabar/redrick-tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
