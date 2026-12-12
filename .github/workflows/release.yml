@@ -105,14 +105,19 @@ jobs:
       - name: Smoke-test the published packages
         run: |
           VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
-          # npm indexes a fresh publish asynchronously (the publish step says so itself);
-          # the smoke test used to ask for the version seconds later and die on ETARGET.
-          for i in $(seq 1 30); do
-            if npm view "@patricktabar/redrick-react@${VERSION}" version >/dev/null 2>&1; then
-              echo "registry has ${VERSION} after $((i-1)) wait(s)"; break
-            fi
-            [ "$i" = "30" ] && { echo "::error::${VERSION} never appeared on the registry"; exit 1; }
-            echo "waiting for ${VERSION} on the registry ($i/30)…"; sleep 20
+          PACKAGES=$(node -p "require('./.release/manifest.json').packages.map((entry) => entry.package).join(' ')")
+          # npm indexes a fresh publish asynchronously (the publish step says so itself), and it does not index
+          # nine packages in the same instant. Waiting for one of them is not enough: 0.4.0's smoke test saw
+          # redrick-react and then died on ETARGET for redrick-fonts, which it installs in the same breath.
+          for PACKAGE in $PACKAGES; do
+            for i in $(seq 1 30); do
+              if npm view "${PACKAGE}@${VERSION}" version >/dev/null 2>&1; then
+                echo "${PACKAGE} ${VERSION} on the registry after $((i-1)) wait(s)"
+                break
+              fi
+              [ "$i" = "30" ] && { echo "::error::${PACKAGE}@${VERSION} never appeared on the registry"; exit 1; }
+              echo "waiting for ${PACKAGE}@${VERSION} ($i/30)…"; sleep 10
+            done
           done
           mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y >/dev/null
           npm add "@patricktabar/redrick-react@${VERSION}" "@patricktabar/redrick-tokens@${VERSION}" \
