@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 
 const packageRoot = new URL('..', import.meta.url).pathname;
@@ -75,14 +76,33 @@ describe('density output', () => {
   });
 });
 
-describe('default theme layer', () => {
-  it('writes the :root default inside rdk.theme.default, below the variants', () => {
-    // Unlayered, this block beats every `[data-rdk-theme]` rule (unlayered styles win over layered
-    // ones), so a consumer importing styles.css could never switch scheme.
-    expect(css).toMatch(/@layer rdk\.theme\.default \{\s*:root \{/);
-    const tail = css.slice(css.lastIndexOf('@layer rdk.theme.default'));
-    expect(tail).toContain(':root {');
-    expect(tail.trimEnd().endsWith('}')).toBe(true);
+describe('emitted CSS', () => {
+  const dist = new URL('../dist/', import.meta.url);
+
+  it('balances every file in dist', () => {
+    for (const file of readdirSync(dist).filter((name) => name.endsWith('.css'))) {
+      const css = readFileSync(new URL(file, dist), 'utf8');
+      let depth = 0;
+      for (const char of css) {
+        if (char === '{') depth += 1;
+        else if (char === '}') depth -= 1;
+      }
+      expect(depth, `${file} brace depth`).toBe(0);
+    }
+  });
+
+  it('parses every file in dist with postcss', () => {
+    // 0.3.0 shipped tokens.css with one `}` too many: browsers tolerated it, Tailwind v4 did not.
+    for (const file of readdirSync(dist).filter((name) => name.endsWith('.css'))) {
+      const css = readFileSync(new URL(file, dist), 'utf8');
+      expect(() => postcss.parse(css, { from: file }), file).not.toThrow();
+    }
+  });
+
+  it('carries the default theme in its own layer, below the variants', () => {
+    expect(css).toMatch(/@layer rdk\.tokens \{/);
+    expect(css).toMatch(/@layer rdk\.theme\.default \{\n:root \{/);
+    // The layer's close is the file's last brace, so nothing follows the default block.
+    expect(css.trimEnd().endsWith('}')).toBe(true);
   });
 });
-
