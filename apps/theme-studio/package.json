@@ -14,6 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@patricktabar/redrick-fonts": "workspace:^",
     "@patricktabar/redrick-react": "workspace:^",
     "@patricktabar/redrick-react-charts": "workspace:^",
@@ -21,17 +22,18 @@
     "@patricktabar/redrick-tokens": "workspace:^",
     "lucide-react": "^1.84.0",
     "react": "19.3.1",
+    "react-aria-components": "1.22.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@rsbuild/core": "2.3.4",
     "@rsbuild/plugin-react": "2.1.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.10",
     "@types/react": "19.3.2",
     "@types/react-dom": "19.2.2",
     "jsdom": "31.0.1",
-    "@testing-library/react": "16.3.3",
     "typescript": "6.0.3",
-    "vitest": "5.1.2",
-    "@types/node": "26.6.10"
+    "vitest": "5.1.2"
   }
 }
