@@ -337,14 +337,26 @@ export function ThemeStudio() {
             >
               Theme studio
             </Text>
-            <p className='topbar__sub'>Ramps, tokens and contrast from the same code the packages ship.</p>
+            <p className='topbar__sub'>
+              Change a seed on the left — every ramp re-derives in OKLCH and the audit re-runs live. Export only
+              when AA holds.
+            </p>
           </div>
         </div>
 
         <div className='topbar__middle'>
-          <span className={failing === 0 ? 'pill pill--ok' : 'pill pill--fail'}>
+          <button
+            type='button'
+            className={failing === 0 ? 'pill pill--ok' : 'pill pill--fail'}
+            aria-controls='audit'
+            onClick={() => {
+              const audit = document.getElementById('audit');
+              audit?.scrollIntoView({ block: 'nearest' });
+              audit?.focus({ preventScroll: true });
+            }}
+          >
             {failing === 0 ? 'Contrast passes AA' : `${failing} ${failing === 1 ? 'pair fails' : 'pairs fail'} AA`}
-          </span>
+          </button>
           <Badge
             tone='neutral'
             size='xs'
@@ -611,7 +623,9 @@ export function ThemeStudio() {
             }
           >
             <ul
+              id='audit'
               className='audit'
+              tabIndex={-1}
               aria-live='polite'
             >
               {theme.audit.pairs.map((pair) => (
