@@ -61,6 +61,16 @@ jobs:
             echo "::notice::no visual baselines committed yet — run the visual-baselines workflow"
           fi
 
+      # Four visual cycles were spent guessing which pixels moved, because the diff images lived only on the
+      # runner. Playwright writes them to test-results/ — upload them with the storybook.
+      - name: Upload the visual diffs when the pass fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: test-results
+          retention-days: 7
+
       # The four e2e specs run against the built example; `pnpm check` already starts and stops it.
       - name: Upload the storybook when the gate fails
         if: failure()
