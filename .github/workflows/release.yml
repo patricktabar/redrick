@@ -96,13 +96,14 @@ jobs:
           TAG="v${VERSION}"
           if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
             # A resumed run: publish skips what is already on the registry, so the tag it created is correct.
-            # It still has to point at this commit — anything else is a tag from a different tree.
+            # It cannot point at HEAD — a resumed run happens on a later commit than the one that tagged — so
+            # the question is whether this tree contains the release, not whether it is the release.
             TAG_SHA=$(git rev-list -n 1 "$TAG")
-            if [ "$TAG_SHA" != "$(git rev-parse HEAD)" ]; then
-              echo "::error::tag ${TAG} points at ${TAG_SHA}, not at this commit"
+            if ! git merge-base --is-ancestor "$TAG_SHA" HEAD; then
+              echo "::error::tag ${TAG} points at ${TAG_SHA}, which is not in this history"
               exit 1
             fi
-            echo "${TAG} already exists at this commit — keeping it"
+            echo "${TAG} already exists at ${TAG_SHA}, in this history — keeping it"
           else
             git tag -a "$TAG" -m "Nine packages published in lockstep at ${VERSION} (dist-tag: ${{ inputs.dist-tag }})"
             git push origin "$TAG"
