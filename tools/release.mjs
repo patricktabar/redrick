@@ -270,12 +270,23 @@ function publish() {
   console.log(`publishing ${manifest.packages.length} packages as ${whoami}, version ${manifest.versions.join(', ')}`);
 
   const tag = flags.has('--tag-next') ? 'next' : 'latest';
+  const version = manifest.versions[0];
+  let skipped = 0;
   for (const { package: name } of manifest.packages) {
+    // A release that shipped eight of nine and then died has to be resumable: npm refuses a version that is
+    // already on the registry (E403), so a plain re-run stops on the first package it published yesterday —
+    // and the failure that stopped it (a smoke test, an index lag) is exactly the one a re-run would clear.
+    if (tryRun('npm', ['view', `${name}@${version}`, 'version'])) {
+      console.log(`· ${name}@${version} is already on the registry — skipped`);
+      skipped += 1;
+      continue;
+    }
     const tarball = readdirSync(RELEASE_DIR).find((file) => file.startsWith(name.replace(`${SCOPE}`, 'patricktabar-')) && file.endsWith('.tgz'));
     if (!tarball) fail(`no tarball for ${name}`);
-    console.log(`→ ${name}@${manifest.versions[0]} (dist-tag: ${tag})`);
+    console.log(`→ ${name}@${version} (dist-tag: ${tag})`);
     run('npm', ['publish', join(RELEASE_DIR, tarball), '--access', 'public', '--tag', tag], { stdio: 'inherit' });
   }
+  if (skipped === manifest.packages.length) console.log('every package was already published — this run changed nothing');
   console.log(`\npublished. Tag the release: git tag v${manifest.versions[0]} && git push --follow-tags`);
 }
 
