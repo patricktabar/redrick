@@ -106,6 +106,10 @@ test.describe('scheme surfaces', () => {
         await expect(page).toHaveScreenshot(`${id.replace(/[^a-z0-9]+/gi, '-')}-${scheme}.png`, {
           fullPage: true,
           animations: 'disabled',
+          // The sliding tab indicator is placed by JS from a measured track, so its edges land on different
+          // subpixels between runs: five pixels on a 900×700 surface, and never in the same place twice. A
+          // regression worth catching moves hundreds; eight is the noise floor, not a tolerance for drift.
+          maxDiffPixels: 8,
         });
       });
     }
