@@ -1,11 +1,16 @@
 name: visual-baselines
 
-# Generates the dark-scheme screenshot baselines, in the same image CI uses.
+# Generates the dark-scheme screenshot baselines, in the environment CI compares in.
 #
 # Why a workflow and not a local run: Playwright compares pixels, and the pixels differ between a developer
 # machine and a runner (font rendering, antialiasing). Baselines generated locally fail in CI forever, which
 # is the failure mode this avoids. Dispatch this once, download the artefact, commit the folder, and the
 # `ci` workflow's visual step starts blocking.
+#
+# Why no `container:`: the comparison runs in the `ci` workflow's job, which is a plain ubuntu-latest runner
+# with `playwright install --with-deps chromium`. Generating inside mcr.microsoft.com/playwright puts the
+# baselines in a different font stack — 107 of 142 surfaces differed by a pixel or two. This job must mirror
+# the comparison's environment step for step, not a more reproducible one.
 
 on:
   workflow_dispatch:
@@ -17,8 +22,6 @@ jobs:
   baselines:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +34,9 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Install the browser the comparison uses
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Build the docs (the visual pass screenshots Storybook)
         run: pnpm build && pnpm docs:build

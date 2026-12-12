@@ -94,7 +94,15 @@ test.describe('scheme surfaces', () => {
     for (const scheme of SCHEMES) {
       test(`${id} · ${scheme}`, async ({ page }) => {
         await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${scheme}`);
-        await page.waitForTimeout(200); // fonts and the theme attribute settle
+        // Fonts, the theme attribute, and the two components that position themselves after mount: the tab
+        // indicator measures its track in a rAF, and a popover moves once its collision detection runs. A flat
+        // 200ms caught them mid-flight on four stories (21px, the width of the indicator's first frame).
+        await page.evaluate(() =>
+          document.fonts.ready.then(
+            () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+          ),
+        );
+        await page.waitForTimeout(250);
         await expect(page).toHaveScreenshot(`${id.replace(/[^a-z0-9]+/gi, '-')}-${scheme}.png`, {
           fullPage: true,
           animations: 'disabled',
