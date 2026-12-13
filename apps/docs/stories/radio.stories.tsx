@@ -50,7 +50,29 @@ export const Selected: Story = {
   ),
 };
 
-export const Disabled: Story = { args: { isDisabled: true } };
+/**
+ * A bare `Radio` outside a group throws — React Aria's Radio reads `selectedValue` from the group context —
+ * so an args-only story cannot render this component. It is wrapped like every other story in the file.
+ */
+export const Disabled: Story = {
+  render: (args) => (
+    <RadioGroup aria-label='Plan'>
+      <Radio
+        {...args}
+        value='team'
+      >
+        Team — 5 seats
+      </Radio>
+      <Radio
+        value='solo'
+        isDisabled
+      >
+        Solo — 1 seat
+      </Radio>
+    </RadioGroup>
+  ),
+  args: { isDisabled: true },
+};
 
 export const InCard: Story = {
   render: () => (

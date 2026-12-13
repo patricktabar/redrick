@@ -20,29 +20,29 @@ export const Indeterminate: Story = {
   args: { value: undefined, showValue: false, label: 'Syncing' },
 };
 
+/**
+ * The four tones, each labelled with its own name: a Tones story whose bars all say "Uploading" documents
+ * the colours and hides the vocabulary — the reader cannot tell which bar is `warning` and which `danger`.
+ */
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
-      <ProgressBar
-        {...args}
-        tone='accent'
-        value={30}
-      />
-      <ProgressBar
-        {...args}
-        tone='success'
-        value={100}
-      />
-      <ProgressBar
-        {...args}
-        tone='warning'
-        value={70}
-      />
-      <ProgressBar
-        {...args}
-        tone='danger'
-        value={95}
-      />
+      {(
+        [
+          ['accent', 30],
+          ['success', 100],
+          ['warning', 70],
+          ['danger', 95],
+        ] as const
+      ).map(([tone, value]) => (
+        <ProgressBar
+          {...args}
+          key={tone}
+          tone={tone}
+          label={tone}
+          value={value}
+        />
+      ))}
     </div>
   ),
 };
