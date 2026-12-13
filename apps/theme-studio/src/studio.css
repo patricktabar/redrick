@@ -125,7 +125,9 @@ body {
 .rail {
   display: grid;
   gap: var(--rdk-space-200);
-  padding: var(--rdk-space-200) var(--rdk-space-600);
+  /* The same gutter as the topbar above and the stage bar below: the family chips are the third row of a
+   * single left edge, not a block with a margin of its own. */
+  padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-surface);
 }
@@ -467,8 +469,10 @@ body {
   min-block-size: 2rem;
 }
 
-.stage__bar-row > .rdk-segmented-control:first-of-type {
-  /* The views are the coarser choice; the demo pages read as a second group on the same line. */
+.stage__bar-row > .rdk-segmented:first-child {
+  /* The control draws 2px of its own padding before the first pill. Pull it back so the Page pill, the
+   * family chips and the brand mark share one left edge at the gutter. */
+  margin-inline-start: -2px;
   flex: 0 0 auto;
 }
 
