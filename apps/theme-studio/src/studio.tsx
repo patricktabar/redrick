@@ -52,10 +52,12 @@ const BODY_MD = 16;
 function Group({
   title,
   aside,
+  description,
   children,
 }: {
   title: string;
   aside?: React.ReactNode;
+  description?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -64,6 +66,7 @@ function Group({
         <h2 className='ins__group-title'>{title}</h2>
         {aside}
       </header>
+      {description ? <p className='ins__hint'>{description}</p> : null}
       {children}
     </section>
   );
@@ -355,8 +358,18 @@ export function ThemeStudio() {
               audit?.focus({ preventScroll: true });
             }}
           >
-            {failing === 0 ? 'Contrast passes AA' : `${failing} ${failing === 1 ? 'pair fails' : 'pairs fail'} AA`}
+            {failing === 0
+              ? `${theme.audit.pairs.length} pairs · all pass AA`
+              : `${failing} ${failing === 1 ? 'pair fails' : 'pairs fail'} AA · ${theme.audit.failures[0]?.label ?? ''}`}
           </button>
+          <p
+            id='export-gate'
+            className='visually-hidden'
+          >
+            {theme.ok
+              ? 'Exports are enabled: every contrast pair passes AA.'
+              : `Exports are disabled until every pair passes AA. ${failing} ${failing === 1 ? 'pair fails' : 'pairs fail'}.`}
+          </p>
           <Badge
             tone='neutral'
             size='xs'
@@ -398,6 +411,8 @@ export function ThemeStudio() {
             emphasis='ghost'
             size='sm'
             startIcon={<Copy size={14} />}
+            isDisabled={!theme.ok}
+            aria-describedby='export-gate'
             onPress={() => {
               void navigator.clipboard?.writeText(theme.css);
             }}
@@ -409,6 +424,7 @@ export function ThemeStudio() {
             size='sm'
             startIcon={<Download size={14} />}
             isDisabled={!theme.ok}
+            aria-describedby='export-gate'
             onPress={download}
           >
             Download
@@ -616,6 +632,7 @@ export function ThemeStudio() {
 
           <Group
             title='Contrast'
+            description='Every foreground is nudged by the generator until it clears its target, so the audit re-measures a result that is AA by construction. A failing pair would mean the generator regressed — not that a seed was badly chosen.'
             aside={
               <span className={failing === 0 ? 'pill pill--ok' : 'pill pill--fail'}>
                 {failing === 0 ? 'AA' : `${failing} fail`}
