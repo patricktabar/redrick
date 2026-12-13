@@ -110,6 +110,11 @@ jobs:
             gh release create "$TAG" --generate-notes --title "$TAG"
           fi
 
+      - name: Clean stale dist-tags
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node tools/dist-tags.mjs
+
       - name: Smoke-test the published packages
         run: |
           VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
