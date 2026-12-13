@@ -544,6 +544,10 @@
     "bold": {
       "$type": "number",
       "$value": "700"
+    },
+    "light": {
+      "$type": "number",
+      "$value": "350"
     }
   },
   "fontFamily": {
