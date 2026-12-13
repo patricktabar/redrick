@@ -342,7 +342,7 @@ export function ThemeStudio() {
               Theme studio
             </Text>
             <p className='topbar__sub'>
-              Change a seed on the left — every ramp re-derives in OKLCH and the audit re-runs live. Export only
+              Change a seed in More settings — every ramp re-derives in OKLCH and the audit re-runs live. Export only
               when AA holds.
             </p>
           </div>
@@ -473,7 +473,18 @@ export function ThemeStudio() {
               })}
             </div>
 
+            <Button
+              emphasis='ghost'
+              size='sm'
+              className='rail__more'
+              aria-expanded={panel}
+              onPress={() => setPanel((open) => !open)}
+            >
+              More settings
+            </Button>
+
             <SegmentedControl.Root
+              className='rail__scheme'
               aria-label='Scheme'
               selectionMode='single'
               disallowEmptySelection
@@ -487,30 +498,7 @@ export function ThemeStudio() {
               <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
             </SegmentedControl.Root>
 
-            <span
-              className='rail__status'
-              title='The family status seeds'
-            >
-              {(['success', 'warning', 'danger'] as const).map((tone) => (
-                <span
-                  key={tone}
-                  className='rail__dot'
-                  style={{ background: state[tone] }}
-                  aria-label={tone}
-                  role='img'
-                />
-              ))}
-            </span>
 
-            <Button
-              emphasis='ghost'
-              size='sm'
-              className='rail__more'
-              aria-expanded={panel}
-              onPress={() => setPanel((open) => !open)}
-            >
-              More settings
-            </Button>
           </div>
 
         </div>
@@ -761,25 +749,6 @@ export function ThemeStudio() {
                 <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
               </SegmentedControl.Root>
 
-              <SegmentedControl.Root
-                aria-label='Scheme'
-                selectionMode='single'
-                disallowEmptySelection
-                selectedKeys={[state.scheme]}
-                onSelectionChange={(keys) => {
-                  const [next] = [...keys];
-                  if (next) set('scheme')(next as 'light' | 'dark');
-                }}
-              >
-                <SegmentedControl.Item id='light'>
-                  <Sun size={14} />
-                  Light
-                </SegmentedControl.Item>
-                <SegmentedControl.Item id='dark'>
-                  <Moon size={14} />
-                  Dark
-                </SegmentedControl.Item>
-              </SegmentedControl.Root>
               </div>
             </div>
 
