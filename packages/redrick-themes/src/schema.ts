@@ -31,6 +31,14 @@ export const facetsSchema = z.object({
    * ramps ignore it — their identity is the colour.
    */
   neutralChroma: z.number().min(0).max(1).default(1),
+  /**
+   * The step of the **neutral** ramp the accent is pinned to, for a grayscale family. When set, the
+   * accent is not a seed at all: `accent.1…7` are the matching neutral steps (the tints a subtle chip
+   * and a quiet border sit on) and `accent.8…12` are `neutral.<step>` — so a solid button, a link, a
+   * focus ring and a selected tab are the same ink as the text. `palette.accent` is then only the
+   * status-band anchor, not a ramp of its own.
+   */
+  accentAlias: z.number().int().min(8).max(12).optional(),
   radiusScale: z.number().min(0).max(2).default(1),
   fontScale: z.number().min(0.8).max(1.4).default(1),
   typography: z

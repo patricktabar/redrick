@@ -276,9 +276,22 @@ export function ThemeStudio() {
   const set =
     <K extends keyof StudioState>(key: K) =>
     (value: StudioState[K]) =>
-      dispatch({ type: 'set', value: { ...state, [key]: value } });
+      dispatch({
+        type: 'set',
+        value: {
+          ...state,
+          // Choosing the accent by hand is a statement that no family's pointer applies any more;
+          // keeping the alias would silently ignore the new colour. Every other control — the scheme
+          // included — leaves the pointer where the family put it.
+          ...(key === 'accent' ? { accentAlias: undefined } : {}),
+          [key]: value,
+        },
+      });
 
-  const applyPreset = (patch: Partial<StudioState>) => dispatch({ type: 'set', value: { ...state, ...patch } });
+  const applyPreset = (patch: Partial<StudioState>) =>
+    // A preset that does not carry a pointer clears the current one, or graphite's alias would follow
+    // the next family the person picks.
+    dispatch({ type: 'set', value: { ...state, accentAlias: undefined, ...patch } });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -516,7 +529,7 @@ export function ThemeStudio() {
             />
             <Colour
               label='Accent'
-              role='primary actions, focus'
+              role={state.accentAlias ? `alias of neutral.${state.accentAlias} — the text ink` : 'primary actions, focus'}
               value={state.accent}
               onChange={set('accent')}
             />

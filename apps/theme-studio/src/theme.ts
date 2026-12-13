@@ -15,6 +15,8 @@ export interface StudioState {
   fontScale: number;
   /** Neutral-ramp chroma multiplier: 1 is the palette's own tint, 0 a true grey. */
   neutralChroma: number;
+  /** The neutral step the accent aliases for a grayscale family; absent means a ramp of its own. */
+  accentAlias?: number;
   sans: string;
   serif: string;
   mono: string;
@@ -25,6 +27,7 @@ interface ManifestFamily {
   name: string;
   palette: { neutral: string; accent: string; info?: string; success?: string; warning?: string; danger?: string };
   neutralChroma?: number;
+  accentAlias?: number;
 }
 
 const families = (manifest as { families: ManifestFamily[] }).families;
@@ -42,6 +45,7 @@ const paletteOf = (family: ManifestFamily): Partial<StudioState> => ({
   ...(family.palette.warning === undefined ? {} : { warning: family.palette.warning }),
   ...(family.palette.info === undefined ? {} : { info: family.palette.info }),
   ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+  ...(family.accentAlias === undefined ? {} : { accentAlias: family.accentAlias }),
 });
 
 /** The studio opens on the identity family, not on a hand-written palette. */
@@ -146,6 +150,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   radiusScale: state.radiusScale,
   fontScale: state.fontScale,
   neutralChroma: state.neutralChroma,
+  ...(state.accentAlias === undefined ? {} : { accentAlias: state.accentAlias }),
   typography: {
     sans: stackFor(state.sans, 'sans'),
     serif: stackFor(state.serif, 'serif'),

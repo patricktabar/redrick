@@ -81,6 +81,42 @@ export function synthesizeScale(seed: string, scheme: Scheme, tint?: SurfaceTint
 }
 
 /**
+ * The accent ramp of a grayscale family: not a second ramp but a pointer into the neutral one.
+ *
+ * Steps 1–7 are the matching neutral steps (the tints a subtle chip, a hover fill and a quiet border
+ * read from), and 8–12 are all `neutral.<inkStep>`. The roof is what makes the theme grayscale in the
+ * only place it matters — `accent.9` backs the solid button, `accent.11` the link ink and `accent.8`
+ * the focus ring, so every one of them is the text's own colour instead of a mid grey.
+ */
+export function aliasAccentRamp(neutral: string[], inkStep: number): string[] {
+  const ink = neutral[inkStep - 1];
+  if (!ink) throw new Error(`no neutral step ${inkStep} to alias the accent to`);
+  return neutral.map((hex, index) => (index + 1 <= 7 ? hex : ink));
+}
+
+/**
+ * A categorical set for a chrome that has no hue to rotate: eight greys, spaced from the ink's own
+ * lightness to the lightest (darkest, in dark) step that still clears 3:1 against the canvas. Reading
+ * the neutral ramp's steps instead would collapse the set — a light ramp only has five steps above the
+ * 3:1 floor — and two series would arrive at almost the same grey.
+ */
+export function monochromeCategorical(canvas: string): string[] {
+  const canvasL = oklch(canvas)?.l ?? 1;
+  const lightCanvas = canvasL > 0.5;
+  const inkL = lightCanvas ? 0.176 : 0.93;
+  const grey = (l: number) => formatHex({ mode: 'oklch', l, c: 0, h: 0 })!;
+  // Bisect the 3:1 boundary: the last series sits exactly on it, the first on the text ink.
+  let passing = inkL;
+  let failing = lightCanvas ? 1 : 0;
+  for (let i = 0; i < 40; i += 1) {
+    const mid = (passing + failing) / 2;
+    if (wcagContrast(grey(mid), canvas) >= 3) passing = mid;
+    else failing = mid;
+  }
+  return Array.from({ length: 8 }, (_, index) => grey(inkL + ((passing - inkL) * index) / 7));
+}
+
+/**
  * Eight categorical hues for charts, rotated off the theme's accent so a series set belongs to the
  * palette it is drawn in. The offsets are wide enough to stay apart at 2px, and chroma has a floor:
  * a family with a near-grey accent would otherwise draw eight grey lines.

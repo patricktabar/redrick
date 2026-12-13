@@ -230,13 +230,14 @@
       },
       "palette": {
         "neutral": "#737373",
-        "accent": "#0070f3",
+        "accent": "#111111",
         "info": "#197cb3",
         "success": "#00896a",
         "warning": "#ad5d00",
         "danger": "#bf425b"
       },
-      "neutralChroma": 0
+      "neutralChroma": 0,
+      "accentAlias": 12
     }
   ],
   "variants": [
