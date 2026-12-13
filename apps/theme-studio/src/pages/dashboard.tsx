@@ -183,6 +183,48 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
           </div>
         </header>
 
+        <section className='block'>
+          <p className='block__kicker'>Materials</p>
+          <h2 className='block__display'>Gradient, glass, pattern — surfaces, not decorations.</h2>
+          <p className='block__lead'>
+            A block carries the gradient of its tone; a pane over another goes glass; a whole-day event is
+            hatched. Each one is a token with a parameter, so a consumer asks for it instead of rebuilding it.
+          </p>
+          <div className='materials'>
+            <div className='materials__demo'>
+              <div className='materials__glass'>
+                <strong>Glass surface · 14px</strong>
+                <p>A translucent layer for modals, command palettes and floating panels.</p>
+                <code>blur(14px) · 55% surface · 1px hairline</code>
+              </div>
+            </div>
+            <div className='materials__swatches'>
+              {[
+                ['gradient.linear', '135deg · accent → accent-11', 'linear'],
+                ['gradient.mesh', 'two radial stops · accent, info', 'mesh'],
+                ['pattern.grid', '1px dot · neutral-8 · 12px', 'grid'],
+                ['pattern.hatch', '45deg · accent-9', 'hatch'],
+              ].map(([name, note, kind]) => (
+                <div
+                  key={name}
+                  className='materials__sw'
+                >
+                  <span
+                    className='materials__chip'
+                    data-kind={kind}
+                  />
+                  <strong>{name}</strong>
+                  <span>{note}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className='block__foot'>
+            <span>--rdk-material-gradient-mesh · --rdk-pattern-grid · --rdk-pattern-hatch</span>
+            <span>4 tokens</span>
+          </div>
+        </section>
+
         <Page.Content aria-busy={loading || undefined}>
           {loading ? (
             <DashboardSkeleton />
