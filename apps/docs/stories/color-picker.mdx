@@ -13,10 +13,10 @@ An accessible colour picker: a trigger swatch, an area, channel sliders, a hex f
 
 | Part                                           | RAC export                  | Responsibility                                              |
 | ---------------------------------------------- | --------------------------- | ----------------------------------------------------------- |
-| `ColorPicker.Root`                             | `ColorPicker`               | value, popover state; renders the box RAC does not accept   |
+| `ColorPicker.Root`                             | `ColorPicker`               | value, open state and the trigger ref; renders the box RAC does not accept |
 | `ColorPicker.Label`                            | `Label`                     | names the control                                           |
-| `ColorPicker.Trigger`                          | `Button`                    | the button that opens the popover; holds the current swatch |
-| `ColorPicker.Popover`                          | `Popover`                   | anchored surface for the picker parts                       |
+| `ColorPicker.Trigger`                          | `Button`                    | the button that opens the popover; holds the current swatch and publishes `aria-expanded` |
+| `ColorPicker.Popover`                          | `Popover`                   | anchored surface for the picker parts; named by the trigger |
 | `ColorPicker.Area`                             | `ColorArea`                 | 2-D saturation/lightness surface                            |
 | `ColorPicker.Slider / .SliderTrack`            | `ColorSlider / SliderTrack` | one channel, usually hue                                    |
 | `ColorPicker.Thumb`                            | `ColorThumb`                | the draggable handle                                        |
@@ -46,6 +46,11 @@ import '@patricktabar/redrick-react/color-picker/styles.css';
     <ColorPicker.Field>
       <ColorPicker.FieldInput />
     </ColorPicker.Field>
+    <ColorPicker.SwatchPicker aria-label='Presets'>
+      <ColorPicker.SwatchPickerItem color='#4f46e5'>
+        <ColorPicker.Swatch />
+      </ColorPicker.SwatchPickerItem>
+    </ColorPicker.SwatchPicker>
   </ColorPicker.Popover>
 </ColorPicker.Root>;
 ```
@@ -69,7 +74,8 @@ A preset grid is the fastest path for brand colours and needs no area, slider or
 ## Accessibility
 
 - The area and sliders are keyboard operable: arrows adjust by one step, Shift+arrow by a larger one.
-- RAC 1.22 does not set `aria-expanded` on the trigger, so do not rely on it in tests or CSS.
+- `Trigger` and `Popover` are one pair: the trigger publishes `aria-expanded`, and the popover is named by the trigger (`aria-labelledby`). Escape and an outside press close it and return focus to the trigger.
+- RAC 1.22's `ColorSwatchPickerItem` renders the swatch you pass it, so give each item a `ColorPicker.Swatch` child; an item with no children is an empty 0×0 box.
 - Always pair the picker with a readable value (hex or token name) — colour alone is not a label.
 
 ## Composition recipes
@@ -82,7 +88,9 @@ A preset grid is the fastest path for brand colours and needs no area, slider or
 **Preset only**
 
 ```tsx
-<ColorPicker.SwatchPicker aria-label="Status"><ColorPicker.SwatchPickerItem color="#22c55e" /></ColorPicker.SwatchPicker>```
+<ColorPicker.SwatchPicker aria-label="Status">
+  <ColorPicker.SwatchPickerItem color="#22c55e"><ColorPicker.Swatch /></ColorPicker.SwatchPickerItem>
+</ColorPicker.SwatchPicker>```
 
 **With a hex field**
 

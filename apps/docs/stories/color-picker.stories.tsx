@@ -18,12 +18,14 @@ export const Playground: Story = {
         </ColorPicker.Trigger>
         <ColorPicker.Popover>
           <ColorPicker.Area
+            colorSpace='hsb'
             xChannel='saturation'
-            yChannel='lightness'
+            yChannel='brightness'
           >
             <ColorPicker.Thumb />
           </ColorPicker.Area>
           <ColorPicker.Slider
+            colorSpace='hsb'
             channel='hue'
             aria-label='Hue'
           >
@@ -35,9 +37,15 @@ export const Playground: Story = {
             <ColorPicker.FieldInput />
           </ColorPicker.Field>
           <ColorPicker.SwatchPicker aria-label='Presets'>
-            <ColorPicker.SwatchPickerItem color='#4f46e5' />
-            <ColorPicker.SwatchPickerItem color='#0ea5e9' />
-            <ColorPicker.SwatchPickerItem color='#ef4444' />
+            <ColorPicker.SwatchPickerItem color='#4f46e5'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
+            <ColorPicker.SwatchPickerItem color='#0ea5e9'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
+            <ColorPicker.SwatchPickerItem color='#ef4444'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
           </ColorPicker.SwatchPicker>
         </ColorPicker.Popover>
       </ColorPicker.Root>
@@ -51,10 +59,18 @@ export const SwatchesOnly: Story = {
       <ColorPicker.Root defaultValue={parseColor('#0ea5e9')}>
         <ColorPicker.Label>Status colour</ColorPicker.Label>
         <ColorPicker.SwatchPicker aria-label='Status colours'>
-          <ColorPicker.SwatchPickerItem color='#0ea5e9' />
-          <ColorPicker.SwatchPickerItem color='#22c55e' />
-          <ColorPicker.SwatchPickerItem color='#eab308' />
-          <ColorPicker.SwatchPickerItem color='#ef4444' />
+          <ColorPicker.SwatchPickerItem color='#0ea5e9'>
+            <ColorPicker.Swatch />
+          </ColorPicker.SwatchPickerItem>
+          <ColorPicker.SwatchPickerItem color='#22c55e'>
+            <ColorPicker.Swatch />
+          </ColorPicker.SwatchPickerItem>
+          <ColorPicker.SwatchPickerItem color='#eab308'>
+            <ColorPicker.Swatch />
+          </ColorPicker.SwatchPickerItem>
+          <ColorPicker.SwatchPickerItem color='#ef4444'>
+            <ColorPicker.Swatch />
+          </ColorPicker.SwatchPickerItem>
         </ColorPicker.SwatchPicker>
       </ColorPicker.Root>
     </div>
@@ -76,12 +92,14 @@ function ColorPickerRealContent() {
           * rather than as an incomplete one. */}
         <ColorPicker.Popover>
           <ColorPicker.Area
+            colorSpace='hsb'
             xChannel='saturation'
-            yChannel='lightness'
+            yChannel='brightness'
           >
             <ColorPicker.Thumb />
           </ColorPicker.Area>
           <ColorPicker.Slider
+            colorSpace='hsb'
             channel='hue'
             aria-label='Hue'
           >
@@ -93,9 +111,15 @@ function ColorPickerRealContent() {
             <ColorPicker.FieldInput />
           </ColorPicker.Field>
           <ColorPicker.SwatchPicker aria-label='Presets'>
-            <ColorPicker.SwatchPickerItem color='#b4232f' />
-            <ColorPicker.SwatchPickerItem color='#d97706' />
-            <ColorPicker.SwatchPickerItem color='#0ea5e9' />
+            <ColorPicker.SwatchPickerItem color='#b4232f'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
+            <ColorPicker.SwatchPickerItem color='#d97706'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
+            <ColorPicker.SwatchPickerItem color='#0ea5e9'>
+              <ColorPicker.Swatch />
+            </ColorPicker.SwatchPickerItem>
           </ColorPicker.SwatchPicker>
         </ColorPicker.Popover>
       </ColorPicker.Root>
