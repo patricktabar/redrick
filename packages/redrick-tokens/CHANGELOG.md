@@ -1,5 +1,52 @@
 # @patricktabar/redrick-tokens
 
+## 0.7.0
+
+### Minor Changes
+
+- c80367c: `graphite` is a grayscale theme now, not a grey theme with a blue accent.
+  
+  Its accent is no longer a ramp of its own. A new facet — `accentAlias: 12` — makes the generator read the
+  accent out of the neutral ramp: `accent.1…7` are the matching neutral steps, `accent.8…12` are all
+  `neutral.12`. The emitted file carries that as an alias rather than a hex,
+  `--rdk-color-accent-9: var(--rdk-color-neutral-12)`, so a primary button, a link, a focus ring and a
+  selected tab are the same ink as the text (`--rdk-color-fg-default`, also `neutral.12`). The chart series,
+  the sequential ramp and the mesh material follow: eight greys spaced from the ink to the 3:1 floor, a
+  neutral wash, and status colours as the only hue on the page. AA holds in both schemes — body text
+  16.42:1 light / 15.64:1 dark, muted 6.38 / 9.88, control border 3.21 / 3.49, focus ring 16.42 / 15.64.
+  
+  The theme emitter also makes the per-variant files self-contained per scheme, and the claim is now
+  guarded: a build test walks all 28 `*-light.css` / `*-dark.css` files, requires every role `tokens.css`
+  declares on `:root` to be declared in the theme's own block, resolves the `var(--rdk-…)` chains inside
+  that block, and reads `bg-canvas`, `fg-default`, `border-default` and `bg-field` back as hexes — a block
+  that left a role to `:root` now fails by name instead of rendering light on a dark page. Each file also
+  declares `color-scheme` (the pair files already did), which is the one part of "dark" a ramp cannot
+  paint: native controls, scrollbars and `light-dark()` in a 0.6.0 dark theme resolved to `color-scheme:
+  normal`, i.e. light.
+  
+  Every other family's emitted colour values are unchanged — regenerating the presets changed only
+  `graphite/{light,dark}.json`, and the tokens CSS stays within its budget (203.1 kB against 224 kB). All
+  28 variant files gain the `color-scheme` declaration; nothing else in them changed.
+
+### Patch Changes
+
+- 4840cc1: Inner surfaces now take their corner from the surface they sit in.
+  
+  Nested radius is `outer − padding`, so the step is a family, not one number:
+  
+  - `--rdk-radius-inset-surface` (`radius.surface − space.100`, 8px) for a select or list-box option in
+    a 12px popover with a 4px list padding. The two rules used `--rdk-radius-inset` (the 4px control
+    step), which is the right arithmetic for a *control* container, not for a popover.
+  - Menu items already used `surface − space.100`; unchanged.
+  - Enclosed tabs derive the segment from the track (`pill − space.100`) instead of restating `pill`.
+  - Menu, table and calendar keep their own expression where the padding is not `space.100`: the
+    calendar pads its popover by 12, so its day cells are `surface − space.300` (0px), not a guessed 4.
+  - The data table paints a row's highlight on its cells, so the header and the last row carry the
+    frame's radius; the highlight no longer depends on the scroll box clipping it into shape.
+  
+  `tools/size-budget.json`: redrick-react CSS 82.0k → 83.0k. Main was already 0.26k over the old
+  budget; this family adds 0.28k (gzip) and the check is green again.
+
 ## 0.6.0
 
 ### Minor Changes
