@@ -15,10 +15,16 @@ body {
   line-height: var(--rdk-line-height-body-md);
 }
 
+/*
+ * The shell is the viewport, not the document: the rail and the topbar hold still and the main column is
+ * the only thing that scrolls. With `min-block-size` the page itself grew and the rail scrolled away with
+ * it, so the footer that belongs at the bottom of the screen ended up at the bottom of the content.
+ */
 .example-shell {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  min-block-size: 100vb;
+  block-size: 100vb;
+  overflow: clip;
 }
 
 /* --- rail --- */
@@ -29,6 +35,9 @@ body {
   padding: var(--rdk-space-600) var(--rdk-space-400);
   background: var(--rdk-color-bg-sunken);
   border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  /* Its own box: the rail never scrolls with the main column, and the footer stays at the bottom. */
+  min-block-size: 0;
+  overflow: hidden;
 }
 
 .example-brand {
@@ -60,6 +69,9 @@ body {
   margin: 0;
   padding: 0;
   list-style: none;
+  /* A long nav scrolls inside the rail instead of pushing the footer off the screen. */
+  min-block-size: 0;
+  overflow-y: auto;
 }
 
 .example-nav-item {
@@ -102,6 +114,9 @@ body {
   display: grid;
   grid-template-rows: auto 1fr;
   min-inline-size: 0;
+  /* The 1fr row may shrink below its content: that is what lets the content column own the scrollbar. */
+  min-block-size: 0;
+  overflow: hidden;
 }
 
 .example-topbar {
@@ -126,7 +141,11 @@ body {
   gap: var(--rdk-space-600);
   align-content: start;
   min-inline-size: 0;
+  min-block-size: 0;
+  /* The one scroller in the shell, and a column that sits in the middle of its pane. */
+  overflow-y: auto;
   inline-size: min(70rem, 100%);
+  margin-inline: auto;
   padding: var(--rdk-space-600) var(--rdk-space-800) var(--rdk-space-1200);
 }
 
