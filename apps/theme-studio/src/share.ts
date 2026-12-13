@@ -10,7 +10,7 @@ import { initialState, type StudioState } from './theme.ts';
 const COLORS = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
 const SCALES = ['scale', 'radiusScale', 'fontScale', 'neutralChroma'] as const;
 const FAMILIES = ['sans', 'serif', 'mono'] as const;
-const ALL = [...COLORS, 'scheme', ...SCALES, ...FAMILIES] as const;
+const ALL = [...COLORS, 'scheme', ...SCALES, 'accentAlias', ...FAMILIES] as const;
 
 export const SHARE_PREFIX = '#s=';
 
@@ -68,6 +68,12 @@ export function decodeState(hash: string): StudioState | null {
     if ((FAMILIES as readonly string[]).includes(field)) {
       if (typeof value !== 'string' || value.trim() === '') return null;
       next[field as (typeof FAMILIES)[number]] = value;
+      continue;
+    }
+    if (field === 'accentAlias') {
+      // A grayscale family's accent pointer: an integer ramp step, never a seed.
+      if (typeof value !== 'number' || !Number.isInteger(value) || value < 8 || value > 12) return null;
+      next.accentAlias = value;
       continue;
     }
     if ((SCALES as readonly string[]).includes(field)) {

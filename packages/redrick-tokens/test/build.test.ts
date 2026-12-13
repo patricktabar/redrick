@@ -78,7 +78,6 @@ describe('density output', () => {
 
 describe('emitted CSS', () => {
   const dist = new URL('../dist/', import.meta.url);
-
   it('balances every file in dist', () => {
     for (const file of readdirSync(dist).filter((name) => name.endsWith('.css'))) {
       const css = readFileSync(new URL(file, dist), 'utf8');
@@ -130,5 +129,138 @@ describe('material tokens', () => {
   it('carries the display weight, one step below regular', () => {
     expect(css).toContain('--rdk-font-weight-light: 350;');
     expect(css).toContain('--rdk-font-weight-display: var(--rdk-font-weight-light);');
+  });
+});
+
+/**
+ * A theme file is loaded *instead of* the default one, on a page whose `:root` may carry nothing else.
+ * Every role a component reads therefore has to be declared inside the theme's own block and resolve
+ * from the theme's own ramp — a semantic alias left to `:root` keeps the light value on a dark page
+ * (the defect that shipped as a graphite specimen whose dark half was not dark).
+ */
+type Declarations = Map<string, string>;
+
+function declarationsOf(css: string, selector: string): Declarations {
+  const out: Declarations = new Map();
+  postcss.parse(css).walkRules((rule) => {
+    if (rule.selector !== selector) return;
+    rule.walkDecls((decl) => {
+      out.set(decl.prop, decl.value.trim());
+    });
+  });
+  return out;
+}
+
+/** Resolves `var(--rdk-…)` chains inside one block. Throws when a reference leaves the block. */
+function resolve(name: string, declarations: Declarations, seen: Set<string> = new Set()): string {
+  const value = declarations.get(name);
+  if (value === undefined) throw new Error(`${name} is not declared in this block`);
+  if (seen.has(name)) throw new Error(`${name} refers to itself`);
+  // One branch per reference: two stops of one gradient legitimately name the same step.
+  const branch = new Set(seen).add(name);
+  return value.replace(/var\((--rdk-[a-z0-9-]+)\)/g, (_, reference: string) =>
+    resolve(reference, declarations, branch),
+  );
+}
+
+const luminance = (hex: string): number => {
+  const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  const [r, g, b] = channels.map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+/**
+ * The guard. `rootNames` is what `tokens.css` declares on :root, so a role added to the token set is
+ * covered here without editing the test; `scheme` comes from the file's own name and is asserted
+ * against `color-scheme`, which a dark file must carry or native controls stay light.
+ */
+function assertSelfContained(id: string, declarations: Declarations, rootNames: Set<string>, scheme: 'light' | 'dark') {
+  const missing = [...rootNames].filter((name) => !declarations.has(name));
+  expect(missing, `${id} leaves ${missing.length} role(s) to :root`).toEqual([]);
+  expect(declarations.get('color-scheme'), `${id} declares the wrong color-scheme`).toBe(scheme);
+
+  for (const [name, value] of declarations) {
+    if (!value.includes('var(')) continue;
+    expect(() => resolve(name, declarations), `${name} points outside its own block`).not.toThrow();
+  }
+
+  const canvas = resolve('--rdk-color-bg-canvas', declarations);
+  const ink = resolve('--rdk-color-fg-default', declarations);
+  const border = resolve('--rdk-color-border-default', declarations);
+  const field = resolve('--rdk-color-bg-field', declarations);
+  for (const [role, value] of Object.entries({ canvas, ink, border, field })) {
+    expect(value, `${id} ${role} is not a resolved colour`).toMatch(/^#[0-9a-f]{6}$/i);
+  }
+
+  // The scheme is readable from the values, not only from the filename.
+  if (scheme === 'dark') {
+    expect(luminance(canvas), `${id} canvas is light`).toBeLessThan(0.1);
+    expect(luminance(ink), `${id} ink is not light`).toBeGreaterThan(0.5);
+  } else {
+    expect(luminance(canvas), `${id} canvas is dark`).toBeGreaterThan(0.7);
+    expect(luminance(ink), `${id} ink is not dark`).toBeLessThan(0.15);
+  }
+  // A field surface is a window to the page in both schemes; it must not fall back to a default.
+  expect(field, `${id} field surface does not follow the ladder`).toBe(canvas);
+}
+
+describe('theme self-containment', () => {
+  const themesDir = new URL('../dist/themes/', import.meta.url);
+  const rootNames = new Set([...declarationsOf(css, ':root').keys()].filter((name) => name.startsWith('--rdk-')));
+  const variantFiles = readdirSync(themesDir).filter((name) => /-(light|dark)\.css$/.test(name));
+
+  it('covers every variant', () => {
+    expect(variantFiles.length).toBe(28);
+    expect(rootNames.size).toBeGreaterThan(300);
+  });
+
+  it.each(variantFiles)('%s declares every role and resolves its own scheme', (file) => {
+    const id = file.replace(/\.css$/, '');
+    const source = readFileSync(new URL(file, themesDir), 'utf8');
+    const scheme = id.endsWith('-dark') ? 'dark' : 'light';
+    assertSelfContained(id, declarationsOf(source, `[data-rdk-theme="${id}"]`), rootNames, scheme);
+  });
+
+  it('gives the palette-scheme selector the same declarations', () => {
+    const family = 'graphite';
+    for (const scheme of ['light', 'dark'] as const) {
+      const source = readFileSync(new URL(`${family}-${scheme}.css`, themesDir), 'utf8');
+      const themed = declarationsOf(source, `[data-rdk-theme="${family}-${scheme}"]`);
+      const palette = declarationsOf(source, `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`);
+      expect(palette).toEqual(themed);
+    }
+  });
+
+  it('would fail on the defect the ticket reported', () => {
+    // The guard only matters if it bites: a block that keeps the ramps and drops the semantic
+    // mappings is exactly what shipped, and it must fail on the very first missing role.
+    const source = readFileSync(new URL('graphite-dark.css', themesDir), 'utf8');
+    const rampsOnly = declarationsOf(source, '[data-rdk-theme="graphite-dark"]');
+    for (const name of [...rampsOnly.keys()]) {
+      if (name.startsWith('--rdk-color-neutral-') || name.startsWith('--rdk-color-accent-')) continue;
+      rampsOnly.delete(name);
+    }
+    expect(() => assertSelfContained('graphite-dark', rampsOnly, rootNames, 'dark')).toThrow();
+  });
+
+  it('aliases graphite’s accent to the text ink, and nothing else', () => {
+    for (const scheme of ['light', 'dark'] as const) {
+      const declarations = declarationsOf(
+        readFileSync(new URL(`graphite-${scheme}.css`, themesDir), 'utf8'),
+        `[data-rdk-theme="graphite-${scheme}"]`,
+      );
+      expect(declarations.get('--rdk-color-accent-9')).toBe('var(--rdk-color-neutral-12)');
+      expect(declarations.get('--rdk-color-accent-11')).toBe('var(--rdk-color-neutral-12)');
+      expect(resolve('--rdk-color-accent-9', declarations)).toBe(resolve('--rdk-color-fg-default', declarations));
+      expect(resolve('--rdk-color-focus-ring', declarations)).toBe(resolve('--rdk-color-fg-default', declarations));
+    }
+
+    // Another family keeps a ramp of its own: the alias is a family facet, not a global behaviour.
+    const ember = declarationsOf(
+      readFileSync(new URL('ember-dark.css', themesDir), 'utf8'),
+      '[data-rdk-theme="ember-dark"]',
+    );
+    expect(ember.get('--rdk-color-accent-9')).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(ember.get('--rdk-color-accent-9')).not.toBe('var(--rdk-color-neutral-12)');
   });
 });

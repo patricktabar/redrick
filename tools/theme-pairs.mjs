@@ -36,6 +36,7 @@ for (const family of manifest.families) {
     scheme: variant.scheme,
     palette: family.palette,
     ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+    ...(family.accentAlias === undefined ? {} : { accentAlias: family.accentAlias }),
   });
 
   const { css } = emitThemePair({ id: family.id, name: family.name, light: facets(light), dark: facets(dark) });

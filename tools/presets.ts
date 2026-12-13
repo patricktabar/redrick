@@ -14,6 +14,8 @@ interface Family {
   palette: NonNullable<ThemeFacetsInput['palette']>;
   /** Neutral-ramp chroma multiplier; absent means the palette's own tint (every older family). */
   neutralChroma?: number;
+  /** The neutral step a grayscale family's accent is pinned to; absent means a ramp of its own. */
+  accentAlias?: number;
 }
 
 /**
@@ -118,10 +120,27 @@ const FAMILIES: Family[] = [
   { id: 'crimson', name: 'Crimson', palette: { neutral: '#6d646c', accent: '#c2255c' } },
   { id: 'jade', name: 'Jade', palette: { neutral: '#3f4a48', accent: '#0ca678' } },
   { id: 'violet', name: 'Violet', palette: { neutral: '#71717a', accent: '#7048e8' } },
-  // The neutral reference: a true grey next to an accent, at chroma 0. Deliberately the opposite end of
-  // the range from atelier and ember. The id is a material, not a product — the palette never cites a
-  // company, and this one is the black-and-white end of the set.
-  { id: 'graphite', name: 'Graphite', palette: { neutral: '#737373', accent: '#0070f3' }, neutralChroma: 0 },
+  // The neutral reference: a true grey, at chroma 0, with **no accent ramp of its own** — the accent
+  // is a pointer into the neutral ramp at step 12, so a primary button, a link, a focus ring and a
+  // selected tab are the text's own ink and the only colour on a graphite page is a status. Its accent
+  // seed is the ink as well: nothing derives a hue from it, and a blue one would leak into a chart or a
+  // material the moment a role forgot to follow the alias. The status seeds are pinned rather than
+  // recomputed, because recomputing them from a neutral accent would move a status hue the family has
+  // already shipped.
+  {
+    id: 'graphite',
+    name: 'Graphite',
+    palette: {
+      neutral: '#737373',
+      accent: '#111111',
+      info: '#197cb3',
+      success: '#00896a',
+      warning: '#ad5d00',
+      danger: '#bf425b',
+    },
+    neutralChroma: 0,
+    accentAlias: 12,
+  },
 ];
 
 /** The shipped families keep a cast, not a wash: a third of the palette's own neutral chroma. */
@@ -167,6 +186,7 @@ const families: {
   defaults: Record<string, string>;
   palette: { neutral: string; accent: string; info?: string; success?: string; warning?: string; danger?: string };
   neutralChroma?: number;
+  accentAlias?: number;
 }[] = [];
 const variants: { id: string; family: string; scheme: string; file: string }[] = [];
 const failures: string[] = [];
@@ -181,19 +201,47 @@ for (const family of withStatus) {
       scheme,
       palette: family.palette,
       ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+      ...(family.accentAlias === undefined ? {} : { accentAlias: family.accentAlias }),
     });
 
     const tree: Node = { color: {} };
     for (const tone of TONES) {
       for (let step = 1; step <= 12; step += 1) {
         const value = theme.tokens[`color.${tone}.${step}`];
-        if (value) setPath(tree, ['color', tone, String(step)], { $type: 'color', $value: value });
+        if (!value) continue;
+        // A grayscale family's accent is a pointer, not a ramp: write the reference the CSS should
+        // carry (`var(--rdk-color-neutral-12)`) rather than the hex it currently resolves to, or the
+        // file loses the only evidence that accent and text are the same ink.
+        if (tone === 'accent' && family.accentAlias !== undefined) {
+          const target = step <= 7 ? step : family.accentAlias;
+          if (value !== theme.tokens[`color.neutral.${target}`]) {
+            throw new Error(
+              `${id}: accent.${step} is ${value}, expected neutral.${target} (${theme.tokens[`color.neutral.${target}`]})`,
+            );
+          }
+          setPath(tree, ['color', tone, String(step)], { $type: 'color', $value: `{color.neutral.${target}}` });
+          continue;
+        }
+        setPath(tree, ['color', tone, String(step)], { $type: 'color', $value: value });
       }
     }
     for (const [path, value] of Object.entries(theme.tokens)) {
       if (path.startsWith('color.') && path.split('.').length === 3) continue; // ramps above
       if (!path.startsWith('color.') && !path.startsWith('tone.') && !path.startsWith('chart.')) continue;
       setPath(tree, path.split('.'), { $type: 'color', $value: value });
+    }
+
+    if (family.accentAlias !== undefined) {
+      /*
+       * The mesh's second stop is `color.info.9` — a status blue used as decoration, which is the one
+       * chromatic pixel that would survive the alias. A grayscale family keeps the material's shape
+       * and drops the hue: a wash of the ink over a neutral step.
+       */
+      setPath(tree, ['material', 'gradient', 'mesh'], {
+        $type: 'string',
+        $value:
+          'radial-gradient(60% 60% at 20% 15%, {color.accent.9}, transparent 65%), radial-gradient(55% 55% at 85% 80%, {color.neutral.8}, transparent 62%)',
+      });
     }
 
     mkdirSync(`${presetsDir}/${family.id}`, { recursive: true });
@@ -215,6 +263,7 @@ for (const family of withStatus) {
       danger: family.palette.danger!,
     },
     ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+    ...(family.accentAlias === undefined ? {} : { accentAlias: family.accentAlias }),
   });
 }
 

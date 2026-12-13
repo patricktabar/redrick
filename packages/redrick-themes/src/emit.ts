@@ -1,8 +1,10 @@
 import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 import { auditTheme, type AuditResult } from './audit.ts';
 import {
+  aliasAccentRamp,
   ensureContrast,
   hueOf,
+  monochromeCategorical,
   SURFACE_LADDER,
   synthesizeCategorical,
   synthesizeScale,
@@ -52,9 +54,21 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
    */
   const surfaceTint = { hue: hueOf(facets.palette.accent) };
 
+  const neutral = synthesizeScale(facets.palette.neutral, scheme, surfaceTint, facets.neutralChroma);
+
+  /*
+   * A grayscale family does not have a second ramp: `accentAlias` says which neutral step is the ink,
+   * and the accent is that ramp read under a second name. Everything downstream — the solid button,
+   * the link, the focus ring, the selected tab — follows without a per-role exception.
+   */
+  const accentRamp =
+    facets.accentAlias === undefined
+      ? synthesizeScale(facets.palette.accent, scheme)
+      : aliasAccentRamp(neutral, facets.accentAlias);
+
   const ramps: Record<Tone, string[]> = {
-    neutral: synthesizeScale(facets.palette.neutral, scheme, surfaceTint, facets.neutralChroma),
-    accent: synthesizeScale(facets.palette.accent, scheme),
+    neutral,
+    accent: accentRamp,
     danger: synthesizeScale(facets.palette.danger ?? DEFAULT_SEEDS.danger, scheme),
     success: synthesizeScale(facets.palette.success ?? DEFAULT_SEEDS.success, scheme),
     warning: synthesizeScale(facets.palette.warning ?? DEFAULT_SEEDS.warning, scheme),
@@ -123,8 +137,13 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
    * Charts are the one palette a theme cannot inherit: `--rdk-chart-*` points at primitives on
    * :root, so every preset drew the default indigo series over its own colours. The categorical set
    * rotates off the accent hue so a themed chart belongs to the theme; the chrome stays neutral.
+   * A grayscale family has no hue to rotate, so its series are neutral steps held to the same 3:1.
    */
-  synthesizeCategorical(facets.palette.accent, scheme, canvas).forEach((hex, index) => {
+  const categorical =
+    facets.accentAlias === undefined
+      ? synthesizeCategorical(facets.palette.accent, scheme, canvas)
+      : monochromeCategorical(canvas);
+  categorical.forEach((hex, index) => {
     semantics[`chart.${index + 1}`] = hex;
   });
   semantics['chart.grid'] = at('neutral', 4);

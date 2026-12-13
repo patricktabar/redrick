@@ -20,9 +20,9 @@ A preset is a theme plus the decisions around it: it is the thing a product pick
 | `crimson`   | `#6d646c`    | `#c2255c`   | magenta-red, confident             |
 | `jade`      | `#3f4a48`    | `#0ca678`   | dark-neutral, jade green           |
 | `violet`    | `#71717a`    | `#7048e8`   | zinc, strong violet                |
-| `graphite`  | `#737373`    | `#0070f3`   | true grey, the neutral reference   |
+| `graphite`  | `#737373`    | `#111111`   | true grey; the accent *is* `neutral.12` |
 
-Every variant is generated from its two seeds by the OKLCH engine, then audited: text on canvas, text on solid, control boundaries at 3:1, focus ring. A variant that fails the audit never reaches the manifest.
+Every variant is generated from its two seeds by the OKLCH engine — except `graphite`, whose accent is not a seed at all: it is a pointer into the neutral ramp at step 12, so `--rdk-color-accent-9` **is** `--rdk-color-neutral-12` and a primary button, a link, a focus ring and a selected tab are the same ink as the text. Then each variant is audited: text on canvas, text on solid, control boundaries at 3:1, focus ring. A variant that fails the audit never reaches the manifest.
 
 ## Using them
 
