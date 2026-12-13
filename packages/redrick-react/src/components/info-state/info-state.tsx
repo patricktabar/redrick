@@ -2,15 +2,18 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './info-state.css';
 
-export type InfoStateTone =
-  | 'neutral'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
+export const INFO_STATE_TONES = [
+  'neutral',
+  'accent',
+  'success',
+  'warning',
+  'danger',
+  'info',
   /** «Non ancora»: present and announced, visibly not actionable yet. A state, not a semantic tone. */
-  | 'pending';
+  'pending',
+] as const;
+export type InfoStateTone = (typeof INFO_STATE_TONES)[number];
+export const INFO_STATE_SIZES = ['sm', 'md'] as const;
 
 export interface InfoStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The mark above the title: an icon, or an illustration when the screen has room for one. */
@@ -20,7 +23,7 @@ export interface InfoStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   /** Buttons. One primary at most — a state offers the way out, not a menu. */
   actions?: ReactNode;
   tone?: InfoStateTone;
-  size?: 'sm' | 'md';
+  size?: (typeof INFO_STATE_SIZES)[number];
 }
 
 /**

@@ -1,1 +1,1 @@
-export { Keyboard, type RedrickKeyboardProps } from './keyboard.tsx';
+export { Keyboard, KEYBOARD_SIZES, type RedrickKeyboardProps } from './keyboard.tsx';

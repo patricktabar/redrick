@@ -1,17 +1,20 @@
 import { Link as RACLink, type LinkProps as RACLinkProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
-import type { Emphasis, Tone } from '../button/button.tsx';
+import { BUTTON_EMPHASES, BUTTON_TONES, type Tone } from '../button/button.tsx';
 import './link.css';
 
-export type LinkEmphasis = Emphasis | 'inline';
+export const LINK_EMPHASES = ['inline', ...BUTTON_EMPHASES] as const;
+export type LinkEmphasis = (typeof LINK_EMPHASES)[number];
+export const LINK_SIZES = ['sm', 'md', 'lg'] as const;
+export const LINK_TONES = BUTTON_TONES;
 
 export interface LinkProps extends Omit<RACLinkProps, 'children'> {
   children?: ReactNode;
   /** `inline` is body text with an underline affordance; the rest mirror Button. */
   emphasis?: LinkEmphasis;
   tone?: Tone;
-  size?: 'sm' | 'md' | 'lg';
+  size?: (typeof LINK_SIZES)[number];
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }

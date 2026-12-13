@@ -5,6 +5,7 @@ import {
   showToast,
   Toast,
   ToastQueue,
+  TOAST_TONES,
   type ToastContent,
 } from '@patricktabar/redrick-react/toast';
 import { useEffect, useState } from 'react';
@@ -278,15 +279,31 @@ const PromiseDemo = () => {
     showPromiseToast(queue, work, {
       loading: 'Deploying to production…',
       success: (value) => ({ title: `Deployed ${value}`, description: 'Took 1.2s', tone: 'success' }),
-      error: () => ({ title: "Couldn't deploy", description: 'Network down — try again.', action: { label: 'Retry', onAction: () => run(false) } }),
+      error: () => ({
+        title: "Couldn't deploy",
+        description: 'Network down — try again.',
+        action: { label: 'Retry', onAction: () => run(false) },
+      }),
     }).catch(() => {});
   };
 
   return (
     <>
       <div style={{ display: 'flex', gap: 'var(--rdk-space-200)' }}>
-        <button className='rdk-button' data-emphasis='solid' onClick={() => run(false)}>Deploy (succeeds)</button>
-        <button className='rdk-button' data-emphasis='outline' onClick={() => run(true)}>Deploy (fails)</button>
+        <button
+          className='rdk-button'
+          data-emphasis='solid'
+          onClick={() => run(false)}
+        >
+          Deploy (succeeds)
+        </button>
+        <button
+          className='rdk-button'
+          data-emphasis='outline'
+          onClick={() => run(true)}
+        >
+          Deploy (fails)
+        </button>
       </div>
       <Toast
         queue={queue}
@@ -322,3 +339,30 @@ function ToastRealContent() {
 }
 
 export const RealContent: Story = { render: () => <ToastRealContent /> };
+
+/** Every tone the content can carry. The controls table has no `tone` row because a toast's tone lives on
+ * the queued content, not on the region; this story is where the vocabulary is visible. */
+export const Tones: Story = {
+  render: () => {
+    const q = new ToastQueue<ToastContent>({ maxVisibleToasts: 6 });
+    return (
+      <>
+        <Toast
+          queue={q}
+          maxVisible={6}
+        />
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {TOAST_TONES.map((tone) => (
+            <Button
+              key={tone}
+              emphasis='outline'
+              onClick={() => q.add({ title: tone, description: 'Tap another tone to compare.', tone })}
+            >
+              {tone}
+            </Button>
+          ))}
+        </div>
+      </>
+    );
+  },
+};

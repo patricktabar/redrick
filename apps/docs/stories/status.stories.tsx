@@ -1,8 +1,18 @@
-import { Status } from '@patricktabar/redrick-react/status';
+import { Status, STATUS_SIZES, STATUS_TONES } from '@patricktabar/redrick-react/status';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Status', component: Status } satisfies Meta<typeof Status>;
+const meta = {
+  title: 'Components/Status',
+  component: Status,
+  argTypes: controls({
+    tone: STATUS_TONES,
+    size: STATUS_SIZES,
+    pulse: { control: 'boolean', description: 'A breathing dot, for something that is being watched right now.' },
+    label: { type: 'ReactNode' },
+  }),
+} satisfies Meta<typeof Status>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -30,7 +40,12 @@ export const Live: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-150)' }}>
-      <Status size='sm' tone='success'>Small</Status>
+      <Status
+        size='sm'
+        tone='success'
+      >
+        Small
+      </Status>
       <Status tone='success'>Medium</Status>
     </div>
   ),

@@ -1,7 +1,9 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './progress-bar.stories';
 
 <Meta of={Stories} />
+
+<Controls of={Stories.Playground} />
 
 ## ProgressBar
 
@@ -45,10 +47,10 @@ sits next to a brand-red button.
 
 ## Tokens
 
-| Variable                | Default                 |
-| ----------------------- | ----------------------- |
+| Variable                | Default                                        |
+| ----------------------- | ---------------------------------------------- |
 | `--rdk-progress-fill`   | --rdk-tone-neutral-solid (or the tone's solid) |
-| `--rdk-progress-height` | 8px (4px for sm)        |
+| `--rdk-progress-height` | 8px (4px for sm)                               |
 
 ## Accessibility
 

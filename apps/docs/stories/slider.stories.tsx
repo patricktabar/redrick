@@ -1,12 +1,18 @@
 import { Slider } from '@patricktabar/redrick-react/slider';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Slider',
   component: Slider.Root,
   args: { defaultValue: 40, minValue: 0, maxValue: 100, step: 1 },
-  argTypes: { minValue: { control: 'number' }, maxValue: { control: 'number' }, step: { control: 'number' } },
+  argTypes: controls({
+    minValue: { control: 'number' },
+    maxValue: { control: 'number' },
+    step: { control: 'number' },
+    isDisabled: { control: 'boolean' },
+  }),
 } satisfies Meta<typeof Slider.Root>;
 
 export default meta;

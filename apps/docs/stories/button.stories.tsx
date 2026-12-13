@@ -1,18 +1,20 @@
-import { Button, type Emphasis, type Tone } from '@patricktabar/redrick-react/button';
+import { Button, BUTTON_EMPHASES, BUTTON_SHAPES, BUTTON_SIZES, BUTTON_TONES } from '@patricktabar/redrick-react/button';
 import { IconCheck, IconMore, IconPlus, IconSearch, IconX } from '@patricktabar/redrick-react/icons';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Button',
   component: Button,
   args: { children: 'Continue', emphasis: 'solid', tone: 'accent', size: 'md' },
-  argTypes: {
-    emphasis: { control: 'inline-radio', options: ['solid', 'soft', 'surface', 'outline', 'ghost', 'gradient'] },
-    tone: { control: 'inline-radio', options: ['neutral', 'accent', 'danger', 'success', 'warning'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+  argTypes: controls({
+    emphasis: BUTTON_EMPHASES,
+    tone: BUTTON_TONES,
+    size: BUTTON_SIZES,
+    shape: BUTTON_SHAPES,
     isDisabled: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -23,8 +25,13 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
-        <Button key={size} {...args} size={size} style={{ flex: 'none' }}>
+      {BUTTON_SIZES.map((size) => (
+        <Button
+          key={size}
+          {...args}
+          size={size}
+          style={{ flex: 'none' }}
+        >
           {size}
         </Button>
       ))}
@@ -32,8 +39,8 @@ export const Sizes: Story = {
   ),
 };
 
-const EMPHASES: Emphasis[] = ['solid', 'soft', 'surface', 'outline', 'ghost'];
-const TONES: Tone[] = ['neutral', 'accent', 'danger', 'success', 'warning'];
+const EMPHASES = BUTTON_EMPHASES;
+const TONES = BUTTON_TONES;
 
 export const EmphasisMatrix: Story = {
   render: (args) => (
@@ -164,14 +171,53 @@ export const Pending: Story = {
 export const IconOnly: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
-      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
-        <div key={size} style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
-          <Button isIconOnly size={size} emphasis='ghost' aria-label='Add' startIcon={<IconPlus />} />
-          <Button isIconOnly size={size} emphasis='outline' aria-label='Search' startIcon={<IconSearch />} />
-          <Button isIconOnly size={size} emphasis='solid' aria-label='Confirm' startIcon={<IconCheck />} />
-          <Button isIconOnly size={size} shape='circle' emphasis='ghost' aria-label='More' startIcon={<IconMore />} />
-          <Button isIconOnly size={size} shape='circle' emphasis='solid' tone='danger' aria-label='Dismiss' startIcon={<IconX />} />
-          <Button size={size} startIcon={<IconPlus />}>
+      {BUTTON_SIZES.map((size) => (
+        <div
+          key={size}
+          style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}
+        >
+          <Button
+            isIconOnly
+            size={size}
+            emphasis='ghost'
+            aria-label='Add'
+            startIcon={<IconPlus />}
+          />
+          <Button
+            isIconOnly
+            size={size}
+            emphasis='outline'
+            aria-label='Search'
+            startIcon={<IconSearch />}
+          />
+          <Button
+            isIconOnly
+            size={size}
+            emphasis='solid'
+            aria-label='Confirm'
+            startIcon={<IconCheck />}
+          />
+          <Button
+            isIconOnly
+            size={size}
+            shape='circle'
+            emphasis='ghost'
+            aria-label='More'
+            startIcon={<IconMore />}
+          />
+          <Button
+            isIconOnly
+            size={size}
+            shape='circle'
+            emphasis='solid'
+            tone='danger'
+            aria-label='Dismiss'
+            startIcon={<IconX />}
+          />
+          <Button
+            size={size}
+            startIcon={<IconPlus />}
+          >
             Add workspace
           </Button>
         </div>

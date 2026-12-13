@@ -12,10 +12,12 @@ import './canvas-node.css';
  * inside. Nothing here imports `@xyflow/react`, so the card works in a static diagram too.
  */
 
-export type CanvasNodeTone = 'default' | 'selected' | 'done' | 'money' | 'pending';
+export const CANVAS_NODE_TONES = ['default', 'selected', 'done', 'money', 'pending'] as const;
+export type CanvasNodeTone = (typeof CANVAS_NODE_TONES)[number];
 
 /** Which sides carry ports. `all` is for a flow that runs vertically and branches in from the side. */
-export type CanvasNodePosition = 'horizontal' | 'vertical' | 'all';
+export const CANVAS_NODE_POSITIONS = ['horizontal', 'vertical', 'all'] as const;
+export type CanvasNodePosition = (typeof CANVAS_NODE_POSITIONS)[number];
 
 export type CanvasNodeSide = 'top' | 'right' | 'bottom' | 'left';
 
@@ -99,7 +101,12 @@ const Root = forwardRef<HTMLDivElement, CanvasNodeRootProps>(function CanvasNode
       {...props}
     >
       {CANVAS_NODE_PORTS[position].map((port) => (
-        <span key={port.id} className='rdk-canvas-node__port' data-port={port.id} data-side={port.side}>
+        <span
+          key={port.id}
+          className='rdk-canvas-node__port'
+          data-port={port.id}
+          data-side={port.side}
+        >
           {renderPort?.(port)}
         </span>
       ))}
@@ -118,21 +125,39 @@ const Kicker = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(func
   { className, ...props },
   ref,
 ) {
-  return <span ref={ref} className={cx('rdk-canvas-node__kicker', className)} {...props} />;
+  return (
+    <span
+      ref={ref}
+      className={cx('rdk-canvas-node__kicker', className)}
+      {...props}
+    />
+  );
 });
 
 const Title = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(function CanvasNodeTitle(
   { className, ...props },
   ref,
 ) {
-  return <h4 ref={ref} className={cx('rdk-canvas-node__title', className)} {...props} />;
+  return (
+    <h4
+      ref={ref}
+      className={cx('rdk-canvas-node__title', className)}
+      {...props}
+    />
+  );
 });
 
 const Meta = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(function CanvasNodeMeta(
   { className, ...props },
   ref,
 ) {
-  return <p ref={ref} className={cx('rdk-canvas-node__meta', className)} {...props} />;
+  return (
+    <p
+      ref={ref}
+      className={cx('rdk-canvas-node__meta', className)}
+      {...props}
+    />
+  );
 });
 
 /**
@@ -144,14 +169,26 @@ const Status = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(func
   { className, ...props },
   ref,
 ) {
-  return <span ref={ref} className={cx('rdk-canvas-node__status', className)} {...props} />;
+  return (
+    <span
+      ref={ref}
+      className={cx('rdk-canvas-node__status', className)}
+      {...props}
+    />
+  );
 });
 
 const Footer = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(function CanvasNodeFooter(
   { className, ...props },
   ref,
 ) {
-  return <footer ref={ref} className={cx('rdk-canvas-node__footer', className)} {...props} />;
+  return (
+    <footer
+      ref={ref}
+      className={cx('rdk-canvas-node__footer', className)}
+      {...props}
+    />
+  );
 });
 
 export const CanvasNode = { Root, Kicker, Title, Meta, Status, Footer };

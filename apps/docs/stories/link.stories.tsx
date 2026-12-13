@@ -1,18 +1,19 @@
-import { Link, type LinkEmphasis } from '@patricktabar/redrick-react/link';
+import { Link, LINK_EMPHASES, LINK_SIZES, LINK_TONES } from '@patricktabar/redrick-react/link';
 import { Text } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Link',
   component: Link,
   args: { children: 'Read the docs', href: '#docs', emphasis: 'inline', tone: 'accent', size: 'md' },
-  argTypes: {
-    emphasis: { control: 'inline-radio', options: ['inline', 'solid', 'soft', 'surface', 'outline', 'ghost'] },
-    tone: { control: 'inline-radio', options: ['neutral', 'accent', 'danger', 'success', 'warning'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+  argTypes: controls({
+    emphasis: LINK_EMPHASES,
+    tone: LINK_TONES,
+    size: LINK_SIZES,
     isDisabled: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof Link>;
 
 export default meta;
@@ -20,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-const EMPHASES: LinkEmphasis[] = ['inline', 'solid', 'soft', 'surface', 'outline', 'ghost'];
+const EMPHASES = LINK_EMPHASES;
 
 export const Emphases: Story = {
   render: (args) => (

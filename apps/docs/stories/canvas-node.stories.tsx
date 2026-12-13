@@ -1,5 +1,6 @@
-import { CanvasNode } from '@patricktabar/redrick-react/canvas-node';
+import { CanvasNode, CANVAS_NODE_POSITIONS, CANVAS_NODE_TONES } from '@patricktabar/redrick-react/canvas-node';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
@@ -14,6 +15,16 @@ const meta = {
     tone: 'default',
     position: 'horizontal',
   },
+  argTypes: controls({
+    tone: CANVAS_NODE_TONES,
+    position: CANVAS_NODE_POSITIONS,
+    kicker: { type: 'ReactNode' },
+    title: { type: 'ReactNode' },
+    meta: { type: 'ReactNode' },
+    status: { type: 'ReactNode' },
+    footer: { type: 'ReactNode' },
+    renderPort: { type: '(port: CanvasNodePort) => ReactNode' },
+  }),
 } satisfies Meta<typeof CanvasNode.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -27,11 +38,41 @@ export const Playground: Story = {
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-500)', alignItems: 'flex-start' }}>
-      <CanvasNode.Root kicker='Richiesta' title='Nuova richiesta' meta='aperta oggi' status='Bozza' />
-      <CanvasNode.Root kicker='Preventivo' title='Offerta 128' meta='in review' status='In review' selected />
-      <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='consegnato' status='Consegnato' tone='done' />
-      <CanvasNode.Root kicker='Fattura' title='Fattura 44' meta='12.400 €' status='Da incassare' tone='money' />
-      <CanvasNode.Root kicker='Credito' title='Incasso' meta='non ancora' status='Non ancora' tone='pending' aria-disabled='true' />
+      <CanvasNode.Root
+        kicker='Richiesta'
+        title='Nuova richiesta'
+        meta='aperta oggi'
+        status='Bozza'
+      />
+      <CanvasNode.Root
+        kicker='Preventivo'
+        title='Offerta 128'
+        meta='in review'
+        status='In review'
+        selected
+      />
+      <CanvasNode.Root
+        kicker='Cantiere'
+        title='Via Roma 4'
+        meta='consegnato'
+        status='Consegnato'
+        tone='done'
+      />
+      <CanvasNode.Root
+        kicker='Fattura'
+        title='Fattura 44'
+        meta='12.400 €'
+        status='Da incassare'
+        tone='money'
+      />
+      <CanvasNode.Root
+        kicker='Credito'
+        title='Incasso'
+        meta='non ancora'
+        status='Non ancora'
+        tone='pending'
+        aria-disabled='true'
+      />
     </div>
   ),
 };
@@ -43,9 +84,21 @@ export const Tones: Story = {
 export const Ports: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-800)', alignItems: 'center' }}>
-      <CanvasNode.Root title='Horizontal' meta='left → right' position='horizontal' />
-      <CanvasNode.Root title='Vertical' meta='top → bottom' position='vertical' />
-      <CanvasNode.Root title='All' meta='every side' position='all' />
+      <CanvasNode.Root
+        title='Horizontal'
+        meta='left → right'
+        position='horizontal'
+      />
+      <CanvasNode.Root
+        title='Vertical'
+        meta='top → bottom'
+        position='vertical'
+      />
+      <CanvasNode.Root
+        title='All'
+        meta='every side'
+        position='all'
+      />
     </div>
   ),
 };
@@ -54,11 +107,29 @@ export const Ports: Story = {
 export const Schemes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-500)' }}>
-      <div data-rdk-theme='ember-light' style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}>
-        <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='in corso' status='Attivo' tone='money' />
+      <div
+        data-rdk-theme='ember-light'
+        style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}
+      >
+        <CanvasNode.Root
+          kicker='Cantiere'
+          title='Via Roma 4'
+          meta='in corso'
+          status='Attivo'
+          tone='money'
+        />
       </div>
-      <div data-rdk-theme='ember-dark' style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}>
-        <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='in corso' status='Attivo' tone='money' />
+      <div
+        data-rdk-theme='ember-dark'
+        style={{ background: 'var(--rdk-color-bg-canvas)', padding: 'var(--rdk-space-400)' }}
+      >
+        <CanvasNode.Root
+          kicker='Cantiere'
+          title='Via Roma 4'
+          meta='in corso'
+          status='Attivo'
+          tone='money'
+        />
       </div>
     </div>
   ),
@@ -68,9 +139,30 @@ export const Schemes: Story = {
 export const VerticalFlow: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-600)', justifyItems: 'center' }}>
-      <CanvasNode.Root kicker='Richiesta' title='Richiesta 12' meta='oggi' status='Aperta' position='all' />
-      <CanvasNode.Root kicker='Preventivo' title='Offerta 128' meta='in review' status='In review' position='all' tone='money' />
-      <CanvasNode.Root kicker='Cantiere' title='Via Roma 4' meta='non ancora' status='Non ancora' position='all' tone='pending' aria-disabled='true' />
+      <CanvasNode.Root
+        kicker='Richiesta'
+        title='Richiesta 12'
+        meta='oggi'
+        status='Aperta'
+        position='all'
+      />
+      <CanvasNode.Root
+        kicker='Preventivo'
+        title='Offerta 128'
+        meta='in review'
+        status='In review'
+        position='all'
+        tone='money'
+      />
+      <CanvasNode.Root
+        kicker='Cantiere'
+        title='Via Roma 4'
+        meta='non ancora'
+        status='Non ancora'
+        position='all'
+        tone='pending'
+        aria-disabled='true'
+      />
     </div>
   ),
 };

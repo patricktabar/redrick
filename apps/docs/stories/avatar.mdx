@@ -1,7 +1,9 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './avatar.stories';
 
 <Meta of={Stories} />
+
+<Controls of={Stories.Playground} />
 
 ## Avatar
 
@@ -11,12 +13,12 @@ A face, logo or pair of initials for a person, team or workspace. Its job is rec
 
 ## Anatomy
 
-| Part               | RAC export | Responsibility                                                        |
-| ------------------ | ---------- | --------------------------------------------------------------------- |
-| `Avatar.Root`      | —          | size, shape and the `data-state` (`loading` / `loaded` / `error`)     |
-| `Avatar.Image`     | —          | the portrait; hidden until it loads, `alt` required (may be `''`)     |
-| `Avatar.Fallback`  | —          | initials or an icon, `aria-hidden`, shown while loading or on failure |
-| `Avatar.Group`     | —          | stacked avatars with a surface-coloured ring between them             |
+| Part              | RAC export | Responsibility                                                        |
+| ----------------- | ---------- | --------------------------------------------------------------------- |
+| `Avatar.Root`     | —          | size, shape and the `data-state` (`loading` / `loaded` / `error`)     |
+| `Avatar.Image`    | —          | the portrait; hidden until it loads, `alt` required (may be `''`)     |
+| `Avatar.Fallback` | —          | initials or an icon, `aria-hidden`, shown while loading or on failure |
+| `Avatar.Group`    | —          | stacked avatars with a surface-coloured ring between them             |
 
 ## Usage
 
@@ -25,7 +27,10 @@ import { Avatar } from '@patricktabar/redrick-react/avatar';
 import '@patricktabar/redrick-react/avatar/styles.css';
 
 <Avatar.Root>
-  <Avatar.Image src='/avatars/ada.jpg' alt='Ada Lovelace' />
+  <Avatar.Image
+    src='/avatars/ada.jpg'
+    alt='Ada Lovelace'
+  />
   <Avatar.Fallback>AL</Avatar.Fallback>
 </Avatar.Root>;
 ```
@@ -54,21 +59,21 @@ Four roles, `md` by default. `sm` is for dense rows (table cells, feed items), `
 
 The root publishes `data-state` so a consumer can style each phase:
 
-| State     | Image            | Fallback         |
-| --------- | ---------------- | ---------------- |
-| `loading` | hidden           | shown            |
-| `loaded`  | shown            | removed from DOM |
-| `error`   | hidden           | shown            |
+| State     | Image  | Fallback         |
+| --------- | ------ | ---------------- |
+| `loading` | hidden | shown            |
+| `loaded`  | shown  | removed from DOM |
+| `error`   | hidden | shown            |
 
 <Canvas of={Stories.Fallback} />
 
 ## Tokens
 
-| Variable            | Default                      | Controls                       |
-| ------------------- | ---------------------------- | ------------------------------ |
-| `--rdk-avatar-size` | `var(--rdk-space-800)` (32px) | box size, set by the size role |
-| `--rdk-avatar-bg`   | `var(--rdk-tone-neutral-subtle)` | fallback background        |
-| `--rdk-avatar-fg`   | `var(--rdk-tone-neutral-text)`   | initials colour            |
+| Variable            | Default                          | Controls                         |
+| ------------------- | -------------------------------- | -------------------------------- |
+| `--rdk-avatar-size` | `var(--rdk-space-800)` (32px)    | box size, set by the size role   |
+| `--rdk-avatar-bg`   | `var(--rdk-tone-neutral-subtle)` | fallback background              |
+| `--rdk-avatar-fg`   | `var(--rdk-tone-neutral-text)`   | initials colour                  |
 | `--rdk-avatar-ring` | `var(--rdk-color-bg-surface)`    | the ring between stacked avatars |
 
 Set `--rdk-avatar-ring` to the surface the group sits on; on a canvas-coloured page that is the canvas, not the card.

@@ -1,12 +1,19 @@
 import { SearchField } from '@patricktabar/redrick-react/search-field';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/SearchField',
   component: SearchField,
   args: { label: 'Search invoices', placeholder: 'Invoice ID or customer', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] }, isDisabled: { control: 'boolean' } },
+  argTypes: controls({
+    size: CONTROL_SIZES,
+    isDisabled: { control: 'boolean' },
+    label: { type: 'ReactNode' },
+    placeholder: { type: 'string' },
+  }),
 } satisfies Meta<typeof SearchField>;
 
 export default meta;

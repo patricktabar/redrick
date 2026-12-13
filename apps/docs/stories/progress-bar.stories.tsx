@@ -1,15 +1,18 @@
-import { ProgressBar } from '@patricktabar/redrick-react/progress-bar';
+import { ProgressBar, PROGRESS_SIZES, PROGRESS_TONES } from '@patricktabar/redrick-react/progress-bar';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ProgressBar',
   component: ProgressBar,
   args: { label: 'Uploading', value: 40, showValue: true, tone: 'accent', size: 'md' },
-  argTypes: {
-    tone: { control: 'inline-radio', options: ['accent', 'success', 'warning', 'danger'] },
-    size: { control: 'inline-radio', options: ['sm', 'md'] },
-  },
+  argTypes: controls({
+    tone: PROGRESS_TONES,
+    size: PROGRESS_SIZES,
+    showValue: { control: 'boolean' },
+    label: { type: 'ReactNode' },
+  }),
 } satisfies Meta<typeof ProgressBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;

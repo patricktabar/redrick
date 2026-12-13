@@ -1,16 +1,18 @@
 import { Checkbox, CheckboxGroup } from '@patricktabar/redrick-react/checkbox';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
   args: { children: 'Email me about releases', size: 'md' },
-  argTypes: {
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+  argTypes: controls({
+    size: CONTROL_SIZES,
     isDisabled: { control: 'boolean' },
     isIndeterminate: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

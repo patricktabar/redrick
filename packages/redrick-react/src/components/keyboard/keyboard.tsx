@@ -3,9 +3,11 @@ import { forwardRef, type ComponentProps } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './keyboard.css';
 
+export const KEYBOARD_SIZES = ['sm', 'md'] as const;
+
 export interface RedrickKeyboardProps extends Omit<ComponentProps<typeof RACKeyboard>, 'className'> {
   className?: string;
-  size?: 'sm' | 'md';
+  size?: (typeof KEYBOARD_SIZES)[number];
 }
 
 /** Renders a key or shortcut, styled as a keycap. */

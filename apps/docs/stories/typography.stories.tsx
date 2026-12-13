@@ -6,40 +6,27 @@ import {
   Highlight,
   Mark,
   Text,
-  type TextRole,
+  TEXT_FAMILIES,
+  TEXT_ROLES,
+  TEXT_TONES,
 } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Typography',
   component: Text,
   args: { children: 'The quick brown fox jumps over the lazy dog', size: 'body-md', tone: 'default' },
-  argTypes: {
-    size: {
-      control: 'select',
-      options: [
-        'display-lg',
-        'display-md',
-        'display-sm',
-        'headline-lg',
-        'headline-md',
-        'headline-sm',
-        'title-lg',
-        'title-md',
-        'title-sm',
-        'body-lg',
-        'body-md',
-        'body-sm',
-        'label-lg',
-        'label-md',
-        'label-sm',
-        'code',
-      ],
+  argTypes: controls({
+    size: TEXT_ROLES,
+    tone: TEXT_TONES,
+    family: {
+      options: TEXT_FAMILIES,
+      description: 'Defaults to sans except for the `code` role, which is always mono.',
     },
-    tone: { control: 'inline-radio', options: ['default', 'muted', 'subtle', 'accent', 'danger', 'inverse'] },
     numeric: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof Text>;
 
 export default meta;
@@ -47,24 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-const ROLES: TextRole[] = [
-  'display-lg',
-  'display-md',
-  'display-sm',
-  'headline-lg',
-  'headline-md',
-  'headline-sm',
-  'title-lg',
-  'title-md',
-  'title-sm',
-  'body-lg',
-  'body-md',
-  'body-sm',
-  'label-lg',
-  'label-md',
-  'label-sm',
-  'code',
-];
+const ROLES = TEXT_ROLES;
 
 /** The whole Material 3 scale, in order, at real sizes. */
 export const Roles: Story = {
@@ -201,8 +171,8 @@ export const Marked: Story = {
   render: () => (
     <Text>
       Deploys that <Mark tone='success'>finished</Mark> are green, ones that <Mark tone='warning'>queued</Mark> are
-      amber, and the one that <Mark tone='danger'>failed</Mark> is red — <Mark tone='neutral'>neutral</Mark> is
-      for anything else worth finding again.
+      amber, and the one that <Mark tone='danger'>failed</Mark> is red — <Mark tone='neutral'>neutral</Mark> is for
+      anything else worth finding again.
     </Text>
   ),
 };
@@ -228,12 +198,12 @@ export const Footnotes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxWidth: 560 }}>
       <Text>
-        Density presets scale every spacing token<Footnote id='1' />, so a compact table keeps the same
-        rhythm as a comfortable one.
+        Density presets scale every spacing token
+        <Footnote id='1' />, so a compact table keeps the same rhythm as a comfortable one.
       </Text>
       <Text>
-        Contrast is judged per pair<Footnote id='2' />, not per palette — a token can pass on the canvas and
-        fail on a tinted surface.
+        Contrast is judged per pair
+        <Footnote id='2' />, not per palette — a token can pass on the canvas and fail on a tinted surface.
       </Text>
       <FootnoteList
         items={[

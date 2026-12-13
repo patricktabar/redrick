@@ -22,8 +22,10 @@ import './schedule.css';
  * is how calendars drift a half hour apart on the first density change.
  */
 
-export type ScheduleView = 'day' | 'week' | 'month';
-export type ScheduleTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export const SCHEDULE_VIEWS = ['day', 'week', 'month'] as const;
+export type ScheduleView = (typeof SCHEDULE_VIEWS)[number];
+export const SCHEDULE_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+export type ScheduleTone = (typeof SCHEDULE_TONES)[number];
 
 export interface ScheduleEvent {
   id: string;
@@ -80,8 +82,7 @@ const addDays = (date: Date, days: number) => {
   return next;
 };
 
-const addMonths = (date: Date, months: number) =>
-  new Date(date.getFullYear(), date.getMonth() + months, 1);
+const addMonths = (date: Date, months: number) => new Date(date.getFullYear(), date.getMonth() + months, 1);
 
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -518,41 +519,42 @@ export interface ScheduleViewSwitcherProps {
   labels?: Partial<Pick<ScheduleLabels, 'day' | 'week' | 'month'>>;
 }
 
-export const ScheduleViewSwitcher = forwardRef<HTMLDivElement, ScheduleViewSwitcherProps>(
-  function ScheduleViewSwitcher({ className, labels }, ref) {
-    const api = useScheduleApi('ViewSwitcher');
-    const views: ScheduleView[] = ['day', 'week', 'month'];
-    return (
-      <div
-        ref={ref}
-        className={cx('rdk-schedule__switch', className)}
-        role='tablist'
-        aria-label={api.title}
-        onKeyDown={(event) => {
-          const index = views.indexOf(api.view);
-          const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-          if (!step) return;
-          const next = views[(index + step + views.length) % views.length];
-          if (next) api.setView(next);
-        }}
-      >
-        {views.map((view) => (
-          <button
-            key={view}
-            type='button'
-            role='tab'
-            className='rdk-schedule__switch-tab'
-            aria-selected={api.view === view}
-            tabIndex={api.view === view ? 0 : -1}
-            onClick={() => api.setView(view)}
-          >
-            {labels?.[view] ?? api.labels[view]}
-          </button>
-        ))}
-      </div>
-    );
-  },
-);
+export const ScheduleViewSwitcher = forwardRef<HTMLDivElement, ScheduleViewSwitcherProps>(function ScheduleViewSwitcher(
+  { className, labels },
+  ref,
+) {
+  const api = useScheduleApi('ViewSwitcher');
+  const views: ScheduleView[] = ['day', 'week', 'month'];
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-schedule__switch', className)}
+      role='tablist'
+      aria-label={api.title}
+      onKeyDown={(event) => {
+        const index = views.indexOf(api.view);
+        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = views[(index + step + views.length) % views.length];
+        if (next) api.setView(next);
+      }}
+    >
+      {views.map((view) => (
+        <button
+          key={view}
+          type='button'
+          role='tab'
+          className='rdk-schedule__switch-tab'
+          aria-selected={api.view === view}
+          tabIndex={api.view === view ? 0 : -1}
+          onClick={() => api.setView(view)}
+        >
+          {labels?.[view] ?? api.labels[view]}
+        </button>
+      ))}
+    </div>
+  );
+});
 
 ScheduleViewSwitcher.displayName = 'Schedule.ViewSwitcher';
 
@@ -563,79 +565,68 @@ export interface ScheduleMonthGridProps extends HTMLAttributes<HTMLDivElement> {
   renderDay?: (day: Date, events: PositionedEvent[]) => ReactNode;
 }
 
-export const ScheduleMonthGrid = forwardRef<HTMLDivElement, ScheduleMonthGridProps>(
-  function ScheduleMonthGrid({ className, maxPerDay = 2, renderDay, ...props }, ref) {
-    const api = useScheduleApi('MonthGrid');
-    const weekdays = api.days.slice(0, 7).map((day) =>
-      new Intl.DateTimeFormat(api.locale, { weekday: 'short' }).format(day),
-    );
-    return (
+export const ScheduleMonthGrid = forwardRef<HTMLDivElement, ScheduleMonthGridProps>(function ScheduleMonthGrid(
+  { className, maxPerDay = 2, renderDay, ...props },
+  ref,
+) {
+  const api = useScheduleApi('MonthGrid');
+  const weekdays = api.days
+    .slice(0, 7)
+    .map((day) => new Intl.DateTimeFormat(api.locale, { weekday: 'short' }).format(day));
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-schedule__month', className)}
+      {...props}
+    >
       <div
-        ref={ref}
-        className={cx('rdk-schedule__month', className)}
-        {...props}
+        className='rdk-schedule__weekdays'
+        aria-hidden='true'
       >
-        <div
-          className='rdk-schedule__weekdays'
-          aria-hidden='true'
-        >
-          {weekdays.map((label) => (
-            <span key={label}>{label}</span>
-          ))}
-        </div>
-        <div className='rdk-schedule__weeks'>
-          {api.weeks.map((week) => (
-            <div
-              key={week[0]?.toISOString() ?? 'week'}
-              className='rdk-schedule__week'
-              role='row'
-            >
-              {week.map((day) => {
-                const dayEvents = api.positioned.filter(
-                  (event) => api.days[event.dayIndex]?.getTime() === day.getTime(),
-                );
-                if (renderDay) {
-                  return (
-                    <div
-                      key={day.toISOString()}
-                      className='rdk-schedule__day'
-                      role='gridcell'
-                    >
-                      {renderDay(day, dayEvents)}
-                    </div>
-                  );
-                }
-                return (
-                  <MonthDay
-                    key={day.toISOString()}
-                    day={day}
-                    events={dayEvents}
-                    max={maxPerDay}
-                    api={api}
-                  />
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        {weekdays.map((label) => (
+          <span key={label}>{label}</span>
+        ))}
       </div>
-    );
-  },
-);
+      <div className='rdk-schedule__weeks'>
+        {api.weeks.map((week) => (
+          <div
+            key={week[0]?.toISOString() ?? 'week'}
+            className='rdk-schedule__week'
+            role='row'
+          >
+            {week.map((day) => {
+              const dayEvents = api.positioned.filter((event) => api.days[event.dayIndex]?.getTime() === day.getTime());
+              if (renderDay) {
+                return (
+                  <div
+                    key={day.toISOString()}
+                    className='rdk-schedule__day'
+                    role='gridcell'
+                  >
+                    {renderDay(day, dayEvents)}
+                  </div>
+                );
+              }
+              return (
+                <MonthDay
+                  key={day.toISOString()}
+                  day={day}
+                  events={dayEvents}
+                  max={maxPerDay}
+                  api={api}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+});
 
 ScheduleMonthGrid.displayName = 'Schedule.MonthGrid';
 
-function MonthDay({
-  day,
-  events,
-  max,
-  api,
-}: {
-  day: Date;
-  events: PositionedEvent[];
-  max: number;
-  api: ScheduleApi;
-}) {
+function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEvent[]; max: number; api: ScheduleApi }) {
   const outside = day.getMonth() !== api.anchor.getMonth();
   const shown = events.slice(0, max);
   const hidden = events.length - shown.length;
@@ -672,9 +663,7 @@ function MonthDay({
           );
         })}
         {hidden > 0 ? (
-          <span className='rdk-schedule__more'>
-            {api.labels.more.replace('{n}', String(hidden))}
-          </span>
+          <span className='rdk-schedule__more'>{api.labels.more.replace('{n}', String(hidden))}</span>
         ) : null}
       </div>
       <div
@@ -688,9 +677,7 @@ function MonthDay({
             data-tone={event.tone ?? 'neutral'}
           />
         ))}
-        {events.length > 3 ? (
-          <span className='rdk-schedule__dot-more'>+{events.length - 3}</span>
-        ) : null}
+        {events.length > 3 ? <span className='rdk-schedule__dot-more'>+{events.length - 3}</span> : null}
       </div>
     </div>
   );
@@ -698,58 +685,54 @@ function MonthDay({
 
 export type ScheduleWeekGridProps = HTMLAttributes<HTMLDivElement>;
 
-export const ScheduleWeekGrid = forwardRef<HTMLDivElement, ScheduleWeekGridProps>(
-  function ScheduleWeekGrid({ className, ...props }, ref) {
-    const api = useScheduleApi('WeekGrid');
-    const hours = Array.from(
-      { length: api.dayEnd - api.dayStart },
-      (_, index) => api.dayStart + index,
-    );
-    return (
+export const ScheduleWeekGrid = forwardRef<HTMLDivElement, ScheduleWeekGridProps>(function ScheduleWeekGrid(
+  { className, ...props },
+  ref,
+) {
+  const api = useScheduleApi('WeekGrid');
+  const hours = Array.from({ length: api.dayEnd - api.dayStart }, (_, index) => api.dayStart + index);
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-schedule__week-grid', className)}
+      style={{ '--rdk-schedule-hour-height': `${api.hourHeight}px` } as React.CSSProperties}
+      {...props}
+    >
       <div
-        ref={ref}
-        className={cx('rdk-schedule__week-grid', className)}
-        style={{ '--rdk-schedule-hour-height': `${api.hourHeight}px` } as React.CSSProperties}
-        {...props}
+        className='rdk-schedule__hours'
+        aria-hidden='true'
       >
-        <div
-          className='rdk-schedule__hours'
-          aria-hidden='true'
-        >
-          {hours.map((hour) => (
-            <span key={hour}>{String(hour).padStart(2, '0')}:00</span>
-          ))}
-        </div>
-        {api.days.map((day, dayIndex) => (
-          <div
-            key={day.toISOString()}
-            className='rdk-schedule__col'
-            data-today={api.isToday(day) ? '' : undefined}
-            data-weekend={day.getDay() === 0 || day.getDay() === 6 ? '' : undefined}
-          >
-            {api.positioned
-              .filter((event) => event.dayIndex === dayIndex)
-              .map((event) => (
-                <ScheduleEventBlock
-                  key={event.id}
-                  event={event}
-                  api={api}
-                />
-              ))}
-            {api.isToday(day) ? <ScheduleNowLine api={api} /> : null}
-          </div>
+        {hours.map((hour) => (
+          <span key={hour}>{String(hour).padStart(2, '0')}:00</span>
         ))}
       </div>
-    );
-  },
-);
+      {api.days.map((day, dayIndex) => (
+        <div
+          key={day.toISOString()}
+          className='rdk-schedule__col'
+          data-today={api.isToday(day) ? '' : undefined}
+          data-weekend={day.getDay() === 0 || day.getDay() === 6 ? '' : undefined}
+        >
+          {api.positioned
+            .filter((event) => event.dayIndex === dayIndex)
+            .map((event) => (
+              <ScheduleEventBlock
+                key={event.id}
+                event={event}
+                api={api}
+              />
+            ))}
+          {api.isToday(day) ? <ScheduleNowLine api={api} /> : null}
+        </div>
+      ))}
+    </div>
+  );
+});
 
 ScheduleWeekGrid.displayName = 'Schedule.WeekGrid';
 
 export function ScheduleEventBlock({ event, api }: { event: PositionedEvent; api: ScheduleApi }) {
-  const time = new Intl.DateTimeFormat(api.locale, { hour: '2-digit', minute: '2-digit' }).format(
-    event.start,
-  );
+  const time = new Intl.DateTimeFormat(api.locale, { hour: '2-digit', minute: '2-digit' }).format(event.start);
   return (
     <div
       className='rdk-schedule__event'
@@ -785,44 +768,45 @@ function ScheduleNowLine({ api }: { api: ScheduleApi }) {
 
 export type ScheduleAllDayRowProps = HTMLAttributes<HTMLDivElement>;
 
-export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowProps>(
-  function ScheduleAllDayRow({ className, ...props }, ref) {
-    const api = useScheduleApi('AllDayRow');
-    return (
-      <div
-        ref={ref}
-        className={cx('rdk-schedule__allday', className)}
-        {...props}
-      >
-        <span className='rdk-schedule__allday-label'>{api.labels.allDay}</span>
-        {api.days.map((day, dayIndex) => (
-          <div
-            key={day.toISOString()}
-            className='rdk-schedule__allday-cell'
-          >
-            {api.allDay
-              .filter((event) => event.dayIndex === dayIndex)
-              .map((event) => (
+export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowProps>(function ScheduleAllDayRow(
+  { className, ...props },
+  ref,
+) {
+  const api = useScheduleApi('AllDayRow');
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-schedule__allday', className)}
+      {...props}
+    >
+      <span className='rdk-schedule__allday-label'>{api.labels.allDay}</span>
+      {api.days.map((day, dayIndex) => (
+        <div
+          key={day.toISOString()}
+          className='rdk-schedule__allday-cell'
+        >
+          {api.allDay
+            .filter((event) => event.dayIndex === dayIndex)
+            .map((event) => (
+              <span
+                key={event.id}
+                className='rdk-schedule__chip rdk-schedule__chip--allday'
+                data-tone={event.tone ?? 'neutral'}
+                title={event.title}
+                tabIndex={0}
+              >
                 <span
-                  key={event.id}
-                  className='rdk-schedule__chip rdk-schedule__chip--allday'
-                  data-tone={event.tone ?? 'neutral'}
-                  title={event.title}
-                  tabIndex={0}
-                >
-                  <span
-                    className='rdk-schedule__chip-dot'
-                    aria-hidden='true'
-                  />
-                  <span className='rdk-schedule__chip-label'>{event.title}</span>
-                </span>
-              ))}
-          </div>
-        ))}
-      </div>
-    );
-  },
-);
+                  className='rdk-schedule__chip-dot'
+                  aria-hidden='true'
+                />
+                <span className='rdk-schedule__chip-label'>{event.title}</span>
+              </span>
+            ))}
+        </div>
+      ))}
+    </div>
+  );
+});
 
 ScheduleAllDayRow.displayName = 'Schedule.AllDayRow';
 

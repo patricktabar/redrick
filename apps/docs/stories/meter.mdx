@@ -1,7 +1,9 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './meter.stories';
 
 <Meta of={Stories} />
+
+<Controls of={Stories.Playground} />
 
 ## Meter
 
@@ -41,10 +43,10 @@ paints it with the brand when the number is the headline rather than a quota.
 
 ## Tokens
 
-| Variable             | Default                 |
-| -------------------- | ----------------------- |
+| Variable             | Default                                        |
+| -------------------- | ---------------------------------------------- |
 | `--rdk-meter-fill`   | --rdk-tone-neutral-solid (or the tone's solid) |
-| `--rdk-meter-height` | 8px (4px for sm)        |
+| `--rdk-meter-height` | 8px (4px for sm)                               |
 
 ## Accessibility
 

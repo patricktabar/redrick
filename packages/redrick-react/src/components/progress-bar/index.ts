@@ -1,1 +1,7 @@
-export { ProgressBar, type ProgressBarProps, type ProgressTone } from './progress-bar.tsx';
+export {
+  ProgressBar,
+  PROGRESS_SIZES,
+  PROGRESS_TONES,
+  type ProgressBarProps,
+  type ProgressTone,
+} from './progress-bar.tsx';

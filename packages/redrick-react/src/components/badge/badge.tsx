@@ -2,9 +2,12 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './badge.css';
 
-export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
-export type BadgeEmphasis = 'subtle' | 'solid' | 'outline' | 'surface';
-export type BadgeSize = '2xs' | 'xs' | 'sm';
+export const BADGE_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+export type BadgeTone = (typeof BADGE_TONES)[number];
+export const BADGE_EMPHASES = ['subtle', 'solid', 'outline', 'surface'] as const;
+export type BadgeEmphasis = (typeof BADGE_EMPHASES)[number];
+export const BADGE_SIZES = ['2xs', 'xs', 'sm'] as const;
+export type BadgeSize = (typeof BADGE_SIZES)[number];
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   children: ReactNode;
@@ -26,7 +29,15 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
  * It is not a `Status` (dot + word, for a state that changes) and not a `Tag` (removable, for user data).
  * A badge is a fact about a thing, and it never does anything when clicked.
  */
-export function Badge({ children, tone = 'neutral', emphasis = 'subtle', size = 'sm', suffix, className, ...props }: BadgeProps) {
+export function Badge({
+  children,
+  tone = 'neutral',
+  emphasis = 'subtle',
+  size = 'sm',
+  suffix,
+  className,
+  ...props
+}: BadgeProps) {
   return (
     <span
       className={cx('rdk-badge', className)}

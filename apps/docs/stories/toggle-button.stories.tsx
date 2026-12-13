@@ -1,16 +1,24 @@
-import { ToggleButton, ToggleButtonGroup } from '@patricktabar/redrick-react/toggle-button';
+import {
+  ToggleButton,
+  ToggleButtonGroup,
+  TOGGLE_BUTTON_EMPHASES,
+  TOGGLE_BUTTON_SIZES,
+  TOGGLE_BUTTON_TONES,
+} from '@patricktabar/redrick-react/toggle-button';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ToggleButton',
   component: ToggleButton,
   args: { children: 'Bold', emphasis: 'outline', tone: 'neutral', size: 'md' },
-  argTypes: {
-    emphasis: { control: 'inline-radio', options: ['solid', 'soft', 'surface', 'outline', 'ghost'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+  argTypes: controls({
+    emphasis: TOGGLE_BUTTON_EMPHASES,
+    tone: TOGGLE_BUTTON_TONES,
+    size: TOGGLE_BUTTON_SIZES,
     isDisabled: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof ToggleButton>;
 
 export default meta;

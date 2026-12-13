@@ -1,5 +1,6 @@
 export { cx } from './lib/cx.ts';
 export { Slot } from './lib/slot.tsx';
+export { CONTROL_SIZES, type ControlSize } from './lib/types.ts';
 export {
   IconAlert,
   IconCalendar,

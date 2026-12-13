@@ -2,8 +2,12 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './spinner.css';
 
-export type SpinnerVariant = 'arc' | 'dots' | 'comet' | 'pulse';
-export type SpinnerSize = 'sm' | 'md' | 'lg';
+export const SPINNER_VARIANTS = ['arc', 'dots', 'comet', 'pulse'] as const;
+export type SpinnerVariant = (typeof SPINNER_VARIANTS)[number];
+export const SPINNER_SIZES = ['sm', 'md', 'lg'] as const;
+export type SpinnerSize = (typeof SPINNER_SIZES)[number];
+export const SPINNER_TONES = ['mono', 'duo'] as const;
+export type SpinnerTone = (typeof SPINNER_TONES)[number];
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /**
@@ -17,7 +21,7 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
    * tail, a track, the dots that are waiting their turn. The second tone defaults to 32% of the
    * current colour, so it follows the control's ink and therefore the colour mode.
    */
-  tone?: 'mono' | 'duo';
+  tone?: SpinnerTone;
   /**
    * Accessible name. Leave it out inside a button or a field, where the surrounding control already
    * says what is happening: the spinner is then hidden from the accessibility tree.

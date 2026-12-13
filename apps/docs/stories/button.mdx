@@ -1,7 +1,9 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './button.stories';
 
 <Meta of={Stories} />
+
+<Controls of={Stories.Playground} />
 
 # Button
 
@@ -84,13 +86,13 @@ are two primary actions, which is no primary action.
 
 ## Sizes
 
-| Size | Height | Where |
-| --- | --- | --- |
-| `xs` | 24px | dense rows, toolbars, a chip-sized action |
-| `sm` | 28px | secondary actions in a card header |
-| `md` | 32px | the default; lines up with every single-line field |
-| `lg` | 40px | a form's submit, a page header |
-| `xl` | 48px | one action on an otherwise empty page |
+| Size | Height | Where                                              |
+| ---- | ------ | -------------------------------------------------- |
+| `xs` | 24px   | dense rows, toolbars, a chip-sized action          |
+| `sm` | 28px   | secondary actions in a card header                 |
+| `md` | 32px   | the default; lines up with every single-line field |
+| `lg` | 40px   | a form's submit, a page header                     |
+| `xl` | 48px   | one action on an otherwise empty page              |
 
 All multiplied by `--rdk-scale-space`, so density changes stay consistent. Fields stop at `lg`: a 24px
 text field is not dense, it is untypeable — so `xs` and `xl` exist on buttons and actions, not on inputs.
@@ -178,7 +180,7 @@ Font roles follow: `label` → `control` → `body`.
 
 - **Icon-only shape.** Sizing supports an icon-only button; a circle or square shape variant is not a
   prop yet.
-- **Gradient text.** Buttons take a gradient fill; a gradient *label* inside a button does not exist
+- **Gradient text.** Buttons take a gradient fill; a gradient _label_ inside a button does not exist
   and should not: the text sits on a coloured fill.
 - **Split button.** An action with a menu attached is composed from `Button` and `Menu.Trigger`
   today, with no shared part.

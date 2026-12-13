@@ -1,12 +1,14 @@
 import { Radio, RadioGroup } from '@patricktabar/redrick-react/radio';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Radio',
   component: Radio,
   args: { children: 'Monthly billing', value: 'monthly', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, isDisabled: { control: 'boolean' } },
+  argTypes: controls({ size: CONTROL_SIZES, isDisabled: { control: 'boolean' } }),
 } satisfies Meta<typeof Radio>;
 
 export default meta;

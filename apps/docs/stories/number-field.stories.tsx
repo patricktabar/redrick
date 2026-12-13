@@ -1,12 +1,20 @@
 import { NumberField } from '@patricktabar/redrick-react/number-field';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/NumberField',
   component: NumberField.Root,
   args: { defaultValue: 2, minValue: 0, maxValue: 10, isDisabled: false },
-  argTypes: { minValue: { control: 'number' }, maxValue: { control: 'number' }, isDisabled: { control: 'boolean' } },
+  argTypes: controls({
+    size: CONTROL_SIZES,
+    minValue: { control: 'number' },
+    maxValue: { control: 'number' },
+    step: { control: 'number' },
+    isDisabled: { control: 'boolean' },
+  }),
 } satisfies Meta<typeof NumberField.Root>;
 
 export default meta;

@@ -4,10 +4,14 @@ import { Spinner } from '../spinner/spinner.tsx';
 import { cx } from '../../lib/cx.ts';
 import './button.css';
 
-export type Emphasis = 'solid' | 'soft' | 'surface' | 'outline' | 'ghost' | 'gradient';
-export type Tone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
+export const BUTTON_EMPHASES = ['solid', 'soft', 'surface', 'outline', 'ghost', 'gradient'] as const;
+export type Emphasis = (typeof BUTTON_EMPHASES)[number];
+export const BUTTON_TONES = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
+export type Tone = (typeof BUTTON_TONES)[number];
 /** The control ladder: 24 / 28 / 32 / 40 / 48. `md` is the default. */
-export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export const BUTTON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type Size = (typeof BUTTON_SIZES)[number];
+export const BUTTON_SHAPES = ['square', 'circle'] as const;
 
 export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   children?: ReactNode;
@@ -24,11 +28,24 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
    */
   isIconOnly?: boolean;
   /** Corner treatment of an icon-only button. `square` follows the control ladder, `circle` is round. */
-  shape?: 'square' | 'circle';
+  shape?: (typeof BUTTON_SHAPES)[number];
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { emphasis, variant, tone = 'accent', size = 'md', className, children, startIcon, endIcon, isPending, isIconOnly = false, shape = 'square', ...props },
+  {
+    emphasis,
+    variant,
+    tone = 'accent',
+    size = 'md',
+    className,
+    children,
+    startIcon,
+    endIcon,
+    isPending,
+    isIconOnly = false,
+    shape = 'square',
+    ...props
+  },
   ref,
 ) {
   const resolved = emphasis ?? variant ?? 'solid';

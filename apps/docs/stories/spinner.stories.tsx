@@ -1,14 +1,27 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { Spinner, type SpinnerVariant } from '@patricktabar/redrick-react/spinner';
+import { Spinner, SPINNER_SIZES, SPINNER_TONES, SPINNER_VARIANTS } from '@patricktabar/redrick-react/spinner';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 import { VariantGrid, VariantRow } from './story-grid.tsx';
 
-const meta = { title: 'Components/Spinner', component: Spinner } satisfies Meta<typeof Spinner>;
+const meta = {
+  title: 'Components/Spinner',
+  component: Spinner,
+  argTypes: controls({
+    variant: SPINNER_VARIANTS,
+    size: SPINNER_SIZES,
+    tone: SPINNER_TONES,
+    label: {
+      type: 'string',
+      description: 'The accessible name; leave it out inside a control that already announces the work.',
+    },
+  }),
+} satisfies Meta<typeof Spinner>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const VARIANTS: SpinnerVariant[] = ['arc', 'dots', 'comet', 'pulse'];
+const VARIANTS = SPINNER_VARIANTS;
 
 /** Four shapes, each with a different meaning. Same keyframes, same durations. */
 export const Variants: Story = {
@@ -19,9 +32,18 @@ export const Variants: Story = {
           key={variant}
           caption={variant}
         >
-          <Spinner variant={variant} size='sm' />
-          <Spinner variant={variant} size='md' />
-          <Spinner variant={variant} size='lg' />
+          <Spinner
+            variant={variant}
+            size='sm'
+          />
+          <Spinner
+            variant={variant}
+            size='md'
+          />
+          <Spinner
+            variant={variant}
+            size='lg'
+          />
         </VariantRow>
       ))}
     </VariantGrid>
@@ -83,9 +105,20 @@ export const DuoTone: Story = {
           key={variant}
           caption={variant}
         >
-          <Spinner variant={variant} size='lg' />
-          <Spinner variant={variant} size='lg' tone='duo' />
-          <Spinner variant={variant} size='md' tone='duo' />
+          <Spinner
+            variant={variant}
+            size='lg'
+          />
+          <Spinner
+            variant={variant}
+            size='lg'
+            tone='duo'
+          />
+          <Spinner
+            variant={variant}
+            size='md'
+            tone='duo'
+          />
           <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-subtle)' }}>
             mono · duo · duo
           </span>
