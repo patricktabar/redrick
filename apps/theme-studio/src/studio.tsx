@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
-import { ChevronDown, Copy, Download, ExternalLink, Link2, Moon, Redo2, RotateCcw, Sun, Undo2 } from 'lucide-react';
+import { ChevronDown, Copy, Download, ExternalLink, Link2, Redo2, RotateCcw, Undo2 } from 'lucide-react';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
