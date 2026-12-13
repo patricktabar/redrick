@@ -69,7 +69,12 @@ function buildTheme(host: HTMLElement): Extension {
       },
       '.cm-activeLine': { backgroundColor: readVar(host, '--rdk-color-bg-surface') },
       '.cm-activeLineGutter': { backgroundColor: 'transparent' },
-      '&.cm-focused': { outline: `2px solid ${readVar(host, '--rdk-color-focus-ring')}`, outlineOffset: '-2px' },
+      /*
+       * No outline here. CodeMirror draws it on `.cm-editor`, which has its own (absent) corner radius and
+       * sits inside a wrapper that clips: the ring came out rounded differently from the block and cut off
+       * at the edges. The ring belongs to the wrapper, where the radius is (see code-editor.css).
+       */
+      '&.cm-focused': { outline: 'none' },
       '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': {
         backgroundColor: readVar(host, '--rdk-tone-accent-subtle'),
       },
