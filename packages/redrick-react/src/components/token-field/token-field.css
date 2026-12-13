@@ -51,6 +51,22 @@
   .rdk-token-field__token[data-disabled] {
     opacity: 0.65;
   }
+
+  /*
+   * The caret's slot.
+   *
+   * `TokenInput` is one contenteditable div, not a flex row with a nested `<input>`: react-aria-components
+   * 1.22 wraps every token in `[data-react-aria-token]`, pads it with a zero-width space on each side, and
+   * the browser can only put a caret in that text. At the end of the value the caret therefore lands inside
+   * the *last* token's wrapper, at the chip's right edge — the container `gap` separates flex items, and the
+   * trailing zero-width space is part of the last item. The result reads as the caret sitting on the chip.
+   *
+   * Give the trailing slot the space the container gap plus an input's inline padding would have given it,
+   * so the caret clears the last chip. Logical sides, because the slot is at the end in both directions.
+   */
+  .rdk-token-field__input > [data-react-aria-token]:last-child > .rdk-token-field__token {
+    margin-inline-end: calc(var(--rdk-space-100) + var(--rdk-space-50));
+  }
 }
 
 @layer rdk.components {
