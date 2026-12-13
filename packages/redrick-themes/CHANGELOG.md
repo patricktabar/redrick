@@ -1,5 +1,39 @@
 # @patricktabar/redrick-themes
 
+## 0.6.0
+
+### Minor Changes
+
+- a1e6b37: Status colours now belong to the family instead of being one constant set shared by all fourteen. Each
+  family picks its temperature inside a hue band — info 235–270°, success 135–170°, warning 58–88°, danger
+  12–42° — staying at least 18° from its own accent and 30° from another status; the shipped neutral ramp
+  keeps a third of its cast (`neutralChroma` 0.35) so the canvas comes back to near-neutral.
+  
+  `vercel` is now `graphite` and `carbon` is now `jade`: the palette names a material, not a company.
+  
+  `redrick-themes` exports `seedAtHue` and `hueOf`, the two primitives the preset generator uses to place a
+  status seed.
+- d0eed6e: The text ramp is three steps, not two names for the same grey.
+  
+  `--rdk-color-fg-subtle` moves from neutral-10 (5.3:1 on the canvas) to **neutral-9 (4.2:1)** and becomes the
+  tertiary step for **large text only** — 24px and above, or 18.66px bold, where AA asks 3:1. The ramp now
+  reads 16.4 → 6.4 → 4.2, and each step is visibly its own.
+  
+  Everything smaller that used `fg-subtle` — 52 declarations across 29 component stylesheets, almost all of
+  them 11–12px meta text — now uses `fg-muted`, because 4.2:1 is under the 4.5 small-text floor. The
+  `Text` tone API keeps `tone="subtle"`; that is what the token is for, and it is the caller's job to use it
+  at a size where it is legible.
+  
+  The audit gains a pair — `tertiary text on canvas (large)` at 3:1 — so the rule is measured rather than
+  described, and `auditTheme` now rejects a tertiary step below that floor.
+
+### Patch Changes
+
+- Updated dependencies [3c3e30c]
+- Updated dependencies [a1e6b37]
+- Updated dependencies [d0eed6e]
+  - @patricktabar/redrick-tokens@0.6.0
+
 ## 0.5.0
 
 ### Patch Changes

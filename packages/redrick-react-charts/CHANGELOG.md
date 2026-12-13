@@ -1,5 +1,14 @@
 # @patricktabar/redrick-react-charts
 
+## 0.6.0
+
+### Patch Changes
+
+- Updated dependencies [3c3e30c]
+- Updated dependencies [a1e6b37]
+- Updated dependencies [d0eed6e]
+  - @patricktabar/redrick-tokens@0.6.0
+
 ## 0.5.0
 
 ### Patch Changes
