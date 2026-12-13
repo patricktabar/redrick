@@ -11,8 +11,13 @@
     color: var(--rdk-color-fg-default);
   }
 
-  .rdk-date__group,
-  .rdk-date__input {
+  /*
+   * One box, not two. The group is the control — border, field background, focus ring — and the input
+   * inside it is a bare row of segments. Styling both drew a rounded box inside a rounded box, with two
+   * focus rings when the field was focused: the DatePicker screenshot that prompted this had four red
+   * arcs for one control.
+   */
+  .rdk-date__group {
     display: inline-flex;
     align-items: center;
     gap: 1px;
@@ -25,16 +30,50 @@
   }
 
   .rdk-date__group[data-focus-within],
-  .rdk-date__group:focus-within,
+  .rdk-date__group:focus-within {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* A field that is its own control (no group around it) keeps the box and the ring. */
+  .rdk-date__input {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    block-size: var(--rdk-space-control-height);
+    padding-inline: var(--rdk-space-control-x);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-field);
+    font-variant-numeric: tabular-nums;
+  }
+
   .rdk-date__input[data-focus-within],
   .rdk-date__input:focus-within {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 1px;
   }
 
+  .rdk-date__group .rdk-date__input {
+    block-size: auto;
+    padding-inline: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+  }
+
+  .rdk-date__group .rdk-date__input[data-focus-within],
+  .rdk-date__group .rdk-date__input:focus-within {
+    outline: none;
+  }
+
   .rdk-date__group[data-invalid],
   .rdk-date__input[data-invalid] {
     border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-date__group[data-invalid] .rdk-date__input {
+    border-color: transparent;
   }
 
   .rdk-date__segment {
