@@ -47,6 +47,13 @@ const paletteOf = (family: ManifestFamily): Partial<StudioState> => ({
 /** The studio opens on the identity family, not on a hand-written palette. */
 const identity = families.find((family) => family.id === 'redrick') ?? families[0]!;
 
+/**
+ * The cast a palette gives its own ramp. A family preset carries it, so the studio has to open on it too:
+ * opening on the raw multiplier (1) previewed a theme more charged than the one the packages ship, and the
+ * `example` app — which loads the presets — looked like a different palette.
+ */
+const identityTint = identity.neutralChroma ?? 1;
+
 export const initialState: StudioState = {
   neutral: identity.palette.neutral,
   accent: identity.palette.accent,
@@ -58,7 +65,7 @@ export const initialState: StudioState = {
   scale: 1,
   radiusScale: 1,
   fontScale: 1,
-  neutralChroma: 1,
+  neutralChroma: identityTint,
   sans: 'Inter',
   serif: 'Source Serif 4',
   mono: 'JetBrains Mono',
@@ -78,6 +85,17 @@ export const PRESETS: { id: string; label: string; state: Partial<StudioState> }
   { id: 'round', label: 'Round', state: { radiusScale: 2 } },
   { id: 'compact', label: 'Compact', state: { scale: 0.875, fontScale: 0.95 } },
 ];
+
+/**
+ * The tint a theme is *supposed* to have: the cast of the family its accent belongs to, or the studio's own
+ * default when the accent was hand-picked. `Reset` restores this rather than the raw multiplier, because a
+ * graphite theme reset to 1 would stop being grey.
+ */
+export function ownTint(state: Pick<StudioState, 'accent'>): number {
+  const accent = state.accent.toLowerCase();
+  const family = families.find((candidate) => candidate.palette.accent.toLowerCase() === accent);
+  return family?.neutralChroma ?? identityTint;
+}
 
 type FamilyRole = 'sans' | 'serif' | 'mono';
 

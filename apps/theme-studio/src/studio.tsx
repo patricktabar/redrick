@@ -9,7 +9,15 @@ import { TextField } from '@patricktabar/redrick-react/text-field';
 import { I18nProvider } from 'react-aria-components';
 import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
-import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, type StudioState } from './theme.ts';
+import {
+  buildTheme,
+  FONT_CHOICES,
+  initialState,
+  ownTint,
+  PRESETS,
+  TYPE_PAIRINGS,
+  type StudioState,
+} from './theme.ts';
 import { DashboardPage } from './pages/dashboard.tsx';
 import { SettingsPage } from './pages/settings.tsx';
 import { IconsTab } from './icons-tab.tsx';
@@ -489,7 +497,7 @@ export function ThemeStudio() {
               }
               onPress={() => setPanel((open) => !open)}
             >
-              More settings
+              {panel ? 'Less settings' : 'More settings'}
             </Button>
 
 
@@ -529,7 +537,7 @@ export function ThemeStudio() {
                 emphasis='ghost'
                 size='sm'
                 startIcon={<RotateCcw size={13} />}
-                onPress={() => applyPreset({ scale: 1, radiusScale: 1, fontScale: 1 })}
+                onPress={() => applyPreset({ scale: 1, radiusScale: 1, fontScale: 1, neutralChroma: ownTint(state) })}
               >
                 Reset
               </Button>

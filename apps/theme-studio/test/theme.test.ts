@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTheme, FONT_CHOICES, initialState, PRESETS, TYPE_PAIRINGS, toFacets } from '../src/theme.ts';
+import { buildTheme, FONT_CHOICES, initialState, ownTint, PRESETS, TYPE_PAIRINGS, toFacets } from '../src/theme.ts';
 
 describe('theme studio', () => {
   it('builds a theme from the initial state', () => {
@@ -7,6 +7,22 @@ describe('theme studio', () => {
     expect(theme.ok).toBe(true);
     expect(theme.css).toContain('[data-rdk-theme');
     expect(Object.keys(theme.tokens).length).toBeGreaterThan(50);
+  });
+
+  it('opens on the identity palette and its own cast, not on the raw multiplier', () => {
+    // The packages ship 0.35 on the cast families; the studio previewed 1, so its theme was more charged
+    // than the one `example` loads from the same presets.
+    expect(initialState.neutralChroma).toBe(0.35);
+    expect(toFacets(initialState).neutralChroma).toBe(0.35);
+  });
+
+  it('resets a tint to the cast of the palette, not to 1', () => {
+    const graphite = PRESETS.find((preset) => preset.id === 'graphite');
+    expect(graphite?.state.neutralChroma).toBe(0);
+    expect(ownTint({ accent: graphite!.state.accent! })).toBe(0);
+    expect(ownTint(initialState)).toBe(0.35);
+    // a hand-picked accent has no family to read a cast from: the studio's own default is the answer
+    expect(ownTint({ accent: '#123456' })).toBe(0.35);
   });
 
   it('maps state to facets the generator accepts', () => {
