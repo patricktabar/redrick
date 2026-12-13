@@ -6,8 +6,10 @@
  *    devtools theme — a fixed white is white-on-white, a fixed black is black-on-black;
  *  - the accent is chosen per scheme (`#b3232d` on light, `#ff7b7b` on dark), because one red fails one of the
  *    two, and it is re-applied when the scheme changes;
- *  - the emoji is decorative and conditional: console text has no GitHub mark, so the octopus is the nearest
- *    thing, but it is a system font — on a machine without one it renders as a tofu box, which reads as a bug;
+ *  - no emoji. The octopus was the candidate for a GitHub mark that console text cannot draw, and the
+ *    rendered banner settled it the other way: the line is the wordmark, the version and the URL. The
+ *    emoji probe stays exported as a guard for the next time an icon is wanted, but the watermark does not
+ *    consult it;
  *  - the version is stamped into `dist/devtools/version.js` by the build, never typed, so the banner cannot
  *    report the previous release after a bump.
  *
@@ -100,11 +102,10 @@ export function printBanner(options: BannerOptions = {}): () => void {
 
   const render = (scheme: Scheme) => {
     const accent = accentFor(scheme);
-    const link = emojiSupported() ? `${EMOJI} ${repository}` : repository;
 
     target.log(`%c${WORDMARK}`, ART_STYLE);
     target.log(
-      `%c@patricktabar/redrick %cv${version}%c — %c${link}`,
+      `%c@patricktabar/redrick %cv${version}%c — %c${repository}`,
       'color: inherit;',
       `color: ${accent}; font-weight: 600;`,
       'color: inherit;',

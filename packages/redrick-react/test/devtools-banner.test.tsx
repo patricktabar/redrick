@@ -93,7 +93,7 @@ describe('emojiSupported', () => {
     expect(calls[1]?.[0]).not.toContain('🐙');
   });
 
-  it('asks each family on its own, and keeps the glyph when the canvas draws it', () => {
+  it('asks each family on its own, and still prints no glyph — the probe is a guard, not a switch', () => {
     const check = vi.fn((font: string) => font.includes('"Noto Color Emoji"'));
     Object.defineProperty(document, 'fonts', { value: { check }, configurable: true });
     const measureText = vi.fn((text: string) => ({ width: text === '🐙' ? 16 : 8 }));
@@ -113,7 +113,9 @@ describe('emojiSupported', () => {
     const { calls, target } = capture();
     const stop = printBanner({ target, version: '1.2.3' });
     stop();
-    expect(calls[1]?.[0]).toContain('🐙 github.com/patricktabar/redrick');
+    // The rendered banner settled on wordmark, version, URL: a machine with an emoji font prints the same line.
+    expect(calls[1]?.[0]).toContain('%cgithub.com/patricktabar/redrick');
+    expect(calls[1]?.[0]).not.toContain('🐙');
   });
 });
 
