@@ -1304,3 +1304,112 @@ body {
   font-size: var(--rdk-font-size-xs);
   color: var(--rdk-color-fg-subtle);
 }
+
+/* ── materials ────────────────────────────────────────────────────────────────
+ * The four surfaces as the tokens define them: nothing here re-declares a
+ * gradient or a dot size, so the specimen cannot drift from what ships.
+ */
+.materials {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.materials__demo {
+  position: relative;
+  min-block-size: 190px;
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-lg);
+  overflow: clip;
+  background-image: var(--rdk-material-gradient-mesh), var(--rdk-material-pattern-grid);
+  background-size: auto, var(--rdk-material-pattern-grid-size) var(--rdk-material-pattern-grid-size);
+  background-color: var(--rdk-color-bg-sunken);
+}
+
+.materials__glass {
+  position: absolute;
+  inset-inline: 24px;
+  inset-block-start: 32px;
+  padding: 14px;
+  border-radius: var(--rdk-radius-lg);
+  border: 1px solid color-mix(in oklab, var(--rdk-color-fg-default) 14%, transparent);
+  background: color-mix(in oklab, var(--rdk-material-glass-surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(var(--rdk-material-glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--rdk-material-glass-blur)) saturate(140%);
+  box-shadow: var(--rdk-elevation-overlay);
+}
+
+.materials__glass strong {
+  display: block;
+  font-size: var(--rdk-font-size-body-sm);
+  margin-block-end: 2px;
+}
+
+.materials__glass p {
+  margin: 0;
+  font-size: var(--rdk-font-size-body-sm);
+  color: var(--rdk-color-fg-muted);
+}
+
+.materials__glass code {
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-subtle);
+}
+
+.materials__swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.materials__sw {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-md);
+  background: var(--rdk-color-bg-surface);
+}
+
+.materials__sw strong {
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-muted);
+}
+
+.materials__sw span:last-child {
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-subtle);
+}
+
+.materials__chip {
+  display: block;
+  block-size: 44px;
+  border-radius: var(--rdk-radius-sm);
+  margin-block-end: 4px;
+}
+
+.materials__chip[data-kind='linear'] {
+  background-image: var(--rdk-material-gradient-linear);
+}
+
+.materials__chip[data-kind='mesh'] {
+  background-image: var(--rdk-material-gradient-mesh);
+  background-color: var(--rdk-color-bg-sunken);
+}
+
+.materials__chip[data-kind='grid'] {
+  background-image: var(--rdk-material-pattern-grid);
+  background-size: var(--rdk-material-pattern-grid-size) var(--rdk-material-pattern-grid-size);
+}
+
+.materials__chip[data-kind='hatch'] {
+  background-image: var(--rdk-material-pattern-hatch);
+}
+
+@media (max-width: 900px) {
+  .materials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
