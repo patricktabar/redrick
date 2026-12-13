@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react';
+import { Avatar } from '@patricktabar/redrick-react/avatar';
 import { Banner } from '@patricktabar/redrick-react/banner';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
@@ -128,32 +129,59 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
   return (
     <div className='preview'>
       <Page.Root>
-        <Page.Header
-          title='Buongiorno, Ada'
-          description='Venerdì 11 dicembre · un deploy richiede attenzione'
-          metadata={
-            <TagGroup.Root aria-label='Stato del progetto'>
+        {/*
+          * The first section is a composed block, not a page header: identity with its state, a kicker, a
+          * display line, a lead, the two actions, and a mono footer that carries the id. The same anatomy
+          * repeats down the page, which is what makes a screen look authored instead of assembled.
+          */}
+        <header className='block'>
+          <div className='block__head'>
+            <Avatar.Root
+              size='md'
+              presence='online'
+            >
+              <Avatar.Fallback>AL</Avatar.Fallback>
+            </Avatar.Root>
+            <span className='block__who'>
+              <strong>Ada Lovelace</strong>
+              <span>Platform · on call this week</span>
+            </span>
+            <TagGroup.Root
+              aria-label='Project status'
+              className='block__status'
+            >
               <TagGroup.List>
-                <TagGroup.Tag tone='success'>Sano</TagGroup.Tag>
-                <TagGroup.Tag tone='warning'>1 avviso</TagGroup.Tag>
-                <TagGroup.Tag tone='neutral'>Piano Team</TagGroup.Tag>
+                <TagGroup.Tag tone='success'>Healthy</TagGroup.Tag>
+                <TagGroup.Tag tone='warning'>1 warning</TagGroup.Tag>
+                <TagGroup.Tag tone='neutral'>Plan: Team</TagGroup.Tag>
               </TagGroup.List>
             </TagGroup.Root>
-          }
-          actions={
-            <>
-              <Button emphasis='outline'>Invita</Button>
-              <Button
-                isPending={loading}
-                onPress={() =>
-                  studioToasts.add({ title: 'Deploy in coda', description: 'apl-9c1e4 · main', tone: 'success' })
-                }
-              >
-                Nuovo deploy
-              </Button>
-            </>
-          }
-        />
+          </div>
+
+          <p className='block__kicker'>Console · Apollo</p>
+          <h2 className='block__display'>
+            Deployment health, <em>with the trail</em> that goes with it.
+          </h2>
+          <p className='block__lead'>
+            Every environment reports here, and the audit keeps who did what. Nothing on this page is a
+            mock-up: these are the same families a consumer composes.
+          </p>
+          <div className='block__actions'>
+            <Button emphasis='outline'>Invite</Button>
+            <Button
+              isPending={loading}
+              onPress={() =>
+                studioToasts.add({ title: 'Deploy queued', description: 'apl-9c1e4 · main', tone: 'success' })
+              }
+            >
+              New deploy
+            </Button>
+          </div>
+          <div className='block__foot'>
+            <span>console.apollo · PRV-2026-0417</span>
+            <span>12 Dec · 09:14</span>
+          </div>
+        </header>
 
         <Page.Content aria-busy={loading || undefined}>
           {loading ? (

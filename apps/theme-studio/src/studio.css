@@ -1197,3 +1197,103 @@ body {
   font-family: var(--rdk-font-family-mono);
   font-size: var(--rdk-font-size-label-sm);
 }
+
+/* ── a section is a block, not a box with a title ─────────────────────────────
+ * Identity, kicker, display, lead, actions, mono footer. The display line is the
+ * only place the accent gradient is allowed: it is above 2rem, where AA asks 3:1.
+ */
+.block {
+  display: grid;
+  gap: 12px;
+  padding-block-end: 18px;
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.block__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.block__who {
+  display: grid;
+  line-height: 1.25;
+}
+
+.block__who strong {
+  font-size: var(--rdk-font-size-body-sm);
+  font-weight: var(--rdk-font-weight-semibold);
+  color: var(--rdk-color-fg-default);
+}
+
+.block__who span {
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-muted);
+}
+
+.block__status {
+  margin-inline-start: auto;
+}
+
+.block__kicker {
+  margin: 0;
+  font-size: var(--rdk-font-size-xs);
+  font-weight: var(--rdk-font-weight-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rdk-color-fg-accent);
+}
+
+.block__display {
+  margin: 0;
+  font-family: var(--rdk-font-family-serif);
+  font-weight: var(--rdk-font-weight-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  color: var(--rdk-color-fg-default);
+}
+
+.block__display em {
+  font-style: italic;
+  color: var(--rdk-color-fg-accent);
+}
+
+@supports (background-clip: text) {
+  .block__display {
+    background-image: var(--rdk-material-gradient-linear);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .block__display em {
+    background: none;
+    -webkit-text-fill-color: var(--rdk-color-fg-accent);
+    color: var(--rdk-color-fg-accent);
+  }
+}
+
+.block__lead {
+  margin: 0;
+  max-inline-size: 68ch;
+  font-size: var(--rdk-font-size-body-sm);
+  line-height: var(--rdk-line-height-relaxed);
+  color: var(--rdk-color-fg-muted);
+}
+
+.block__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.block__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-subtle);
+}
