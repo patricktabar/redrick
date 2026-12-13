@@ -1,57 +1,52 @@
 /**
- * The console watermark: an octopus, the version of the package actually running, and the repository.
+ * The console watermark: the REDRICK wordmark, the version of the package actually running, the repository.
  *
- * The art is generated from a photograph by `tools/image-to-ascii.mjs` — cropped to the subject's bounding
- * box, thresholded to a silhouette, then mapped onto ` ░▒▓█`. It is not drawn by hand: hand-drawn octopuses
- * read as snowmen, and a silhouette reads at 10px where detail does not.
+ * Four rules, each earned by a render that failed:
+ *  - the art carries no colour, so it inherits the console's own ink and is readable on a light and a dark
+ *    devtools theme — a fixed white is white-on-white, a fixed black is black-on-black;
+ *  - the accent is chosen per scheme (`#b3232d` on light, `#ff7b7b` on dark), because one red fails one of the
+ *    two, and it is re-applied when the scheme changes;
+ *  - the emoji is decorative and conditional: console text has no GitHub mark, so the octopus is the nearest
+ *    thing, but it is a system font — on a machine without one it renders as a tofu box, which reads as a bug;
+ *  - the version is stamped into `dist/devtools/version.js` by the build, never typed, so the banner cannot
+ *    report the previous release after a bump.
  *
- * Rules this module keeps, each for a reason measured in a rendered draft:
- *  - the art carries no colour, so it inherits the console's own ink and is readable on a light or a dark
- *    devtools theme;
- *  - the accent is chosen per scheme, because one red fails one of the two;
- *  - the version is injected at build time, never typed, so the banner cannot lie after a bump;
- *  - nothing is printed unless the app asks for it.
+ * Nothing here runs on import. The module is printed by `<RedrickProvider banner />` or by calling
+ * `printBanner()` — a design system does not write to the console of an app that did not ask.
  */
+import { REDRICK_VERSION } from './version.ts';
 
-export const OCTOPUS = String.raw`
-                                                            ░░     ▓▒░░                                     ░▓█████▓▒
-                                                            █████████████▒                                ░████▓▓█████▓
-                                                     ░  ░▒▓██░░▓▓▒█████████                              ░██▒░▒▓▓▓▓▓▓███
-                                                  ░▒▓██████░░░▒▓▓░ ▒███████▓░                            █▒   ▓▒░▒▓▓▓░██▒
-                                              ▒▓████████▒░ ▒███████▓░▓████████▓▒                        ░█▒ ▒░  ▒▓▒░█▒██░        ░▒▓████████▓▒░
-                                         ▒▒▒████████████▓░ ███▓█████▒▓███████████▓▓░                    █▓ ▒█▒  ████▓▒▓░        ▓███████████████▓▒
-                                        ▒████████████████████░░ ▒▒▒███████████▓▓██████▓               ░██▓▒██▓▒  ░░            ▒███▓▒▒▓▓ ▒████████▓
-                                      ▒███████▓██▓▓▓███▒   ░▒▓█▒█▓░▒▓██▒░█████▓▒▒████████▓▒░        ▒▓██████▓▓▒                 ░▓██████░▒█████████▓
-                                     ███████████▒ ▓▓██▓█   ▓▒▓▓▓▓  ░██▓▒  ░████████████████████▓▓███████████▓▒░                    ░▒▓▓▓███████████▓
-                                   ░█▓▒▓▒░███████░ ▓▓█░ ██░▓▒▒░░░   ░░▓▓    ░▒███████████████████████████▓▒░▒          ░░░▒▒▒▓▓▓██████████████████▓░
-                                 ░██▓ ░▓░▒███████▓▒  ▓█▒▒░██▒ ▒░░     ██░ ░░  ▓████████████████████████████▓▓▓▓▓▓▓███████████████████████████▓██▒▒
-                                 ▒████████▒▒▒▓██████▒░░█░ ██▓░░  ▒   ▓███░░█░░▓▒▓▓██████▓▓███████████████████████████████████████████▓█▓░█▓░▒▓ ▒
-                                ▓█▒██▓▓██▓▓▒▒██████████▓█▒     ▒█░░▓█▓████▒ ░░█▒▒░▒███████▓▓██████████████████████████████████▓▓█░░█▓ ▒▒  ░
-                               ▓█████▓▓█▓▒░▒▒▓▓████████▓ ▒  ░ ▓█▓░▓▓▒ ░▒███▓░░▒░▒▓▒▒▒▓███████▒▓██████▓░░░░░▒▒▓▓▓▓▓▓▓▓█▓░░░  ██ ░▒
-                               ░████▒▒█▓░░▒▓  ░████████▒  ░░  ██▓░░░▓▒▓████▓▓▒▓   ░░░▒▓▓██████▓▓▓▓▓███░       ▒░      ▒  ░  ░
-                                ▓██▓▓▓█████▒░▒▒▓█▓▓█▓▒   ░░ ▒██▓▒▓▒▒███████▓▓▒▒▒█▒▒░▒▒▓▒▓▓▓███████▓▒▒███▒░    ▒░  ░
-                                  ░██████▓▒░▓█▒▒░░   ░░░▒▒▒░█▓█▓▓█▒ ▓███████▓██▒▓▓▓█▓▓▓▒░▒░░▓██████████████▓░
-          ░▓██████▓░                ▒░▒▓▓▓▓▓▓▒░░░░▒▓████▓▓██▓░███▒▒▓█████████████████████▓▒▒▓░░▒███████████████▓▒░
-        ░▓██████████▓░              ░▒▓▓▓▓▓▓▒▓██████▓▓▓▒░█▓▓▓████▓▓████████████████▓▓▓▓▓█████▓█▓█▓▓▓████████████████▓▒▒░
-       ░▓█▓ ▓▓░░░ ░▒██           ░▓█████▓██░  ░░▒▒▒░▒█████▒████████████████▓▓▒░░  ░▒▒░     ░░▒▒▓▓▓████▓▒▓█████████████████▓▒░░
-      ░▒▒█ ░█ ▒▒░░  ██           ▓████████▓▓███████████▓▓▓▒▓█████████████▓▒░        ░▓▓           ░▒▒░░▒▓▓██████████████████████▓▓█▒░▒
-      ░░▒█▓▓█ ▒▓░░▒▓▓░    ░▒▓▓██████████████████████████████████████████████▒ ▒░                 ▒░ ░▒░ ▓▓█▒▒▓█████████████████████████▓█░
-      ░░░█████▒▒▒▒▒░  ░▒▓████████████▓███████████████████████████████████████░                       ▓░ ░██▒▒▓█▓▓▒██▓▓▓████▓▒▓█████████████▓
-       ▒▒███████▓███████▓▒▒▒▒████░▒█░▓█▓▓█████████████████████████████████▓██▒                           ░▒   ▒░  ░   ░   ░░▒▓██▓▓░░█▓███████▓
-        ▒▒████████████▒  ▓▓█▓▓▓▒▓▒█▓▒██ ▓█▒░▒█▓▓▒▓███▓▒████▓▓██████████▓██▓░                                                    ▒▓██▓░░▓██████▓
-          ░▒▓█▓▓████░ ░▒▓▒░          ░░░██░▒██  ▒█░ ░▒░▒▓██░ ████░▒███░ ▓░                                                         ▒██▓▒▓█████▓░
-       ▒▓    ░▒▓██▒  ▒░░                   ░░▒ ▒▓█░ ▒▓▓  ░▓▓░ ░▒▒  ░░                                                                ██████████▓
-    ░▓██  ░▒▓███▒   ░                                    ░░░░                                                                        █████████▓▒
-  ░▓███▓▓████▓░                                                                                                      ▒▓██▓▓░        ▓█████████▓░
-▒██████▓▓▒▒                                                                                                        ░███▓▒░▒█▓     ▒██████████▓▒
-▓▓▒▒░                                                                                                              ▒██░░█░░█▓ ░▒▓██████████▓▒░
-                                                                                                                    ▓██▒░▒▒░▓███████████▓▓░░
-                                                                                                                     ▒██████████████▓█▒▒
-                                                                                                                       ░▓▓█████▓▓▒▒░
+/**
+ * The wordmark, drawn with the block-letter form the rendered draft settled on. It is stored verbatim: the
+ * shapes are the drawing, and re-wrapping or trimming a line changes the letterform.
+ */
+export const WORDMARK = String.raw`
+██████╗ ███████╗██████╗ ██████╗ ██╗ ██████╗██╗  ██╗
+██╔══██╗██╔════╝██╔══██╗██╔══██╗██║██╔════╝██║ ██╔╝
+██████╔╝█████╗  ██║  ██║██████╔╝██║██║     █████╔╝
+██╔══██╗██╔══╝  ██║  ██║██╔══██╗██║██║     ██╔═██╗
+██║  ██║███████╗██████╔╝██║  ██║██║╚██████╗██║  ██╗
+╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚═╝ ╚═════╝╚═╝  ╚═╝
 `;
 
+/** The decorative glyph. Chosen because console text has no GitHub mark; printed only when a font can draw it. */
+const EMOJI = '🐙';
+
+/** A private-use character no font is expected to cover: its width is the platform's tofu box. */
+const MISSING_GLYPH = '\uE000';
+
+const EMOJI_FAMILIES = ['"Apple Color Emoji"', '"Segoe UI Emoji"', '"Noto Color Emoji"'];
+
+const ACCENT_LIGHT = '#b3232d';
+const ACCENT_DARK = '#ff7b7b';
+
+const REPOSITORY = 'github.com/patricktabar/redrick';
+
+const ART_STYLE =
+  'font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 10px; line-height: 1.1; white-space: pre;';
+
 export interface BannerOptions {
-  /** Injected by the build (e.g. define: { __REDRICK_VERSION__ }). Falls back to 'dev'. */
+  /** Defaults to the version stamped by the build. Passing one is for tests and previews. */
   version?: string;
   /** Where the link points. */
   repository?: string;
@@ -59,41 +54,57 @@ export interface BannerOptions {
   target?: Pick<Console, 'log'>;
 }
 
-const ACCENT_LIGHT = '#b3232d';
-const ACCENT_DARK = '#ff7b7b';
+export type Scheme = 'light' | 'dark';
 
-function accentFor(scheme: 'light' | 'dark'): string {
+function accentFor(scheme: Scheme): string {
   return scheme === 'dark' ? ACCENT_DARK : ACCENT_LIGHT;
 }
 
-function currentScheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+function currentScheme(): Scheme {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'light';
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 /**
- * Prints the watermark. Call it from the app, once, where it makes sense — a design system should not write
- * to the console of an application that did not ask for it.
+ * Whether the platform has a real emoji font, checked before the octopus is printed.
+ *
+ * `document.fonts.check('16px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"')` is the obvious
+ * test and it is wrong: `check()` passes only if *every* family in the list is available, and Apple Color
+ * Emoji exists only on Apple platforms, so the comma list reports "no emoji" on Windows and Linux even when
+ * the glyph renders. Each family is asked on its own instead, and the answer is confirmed by measuring a real
+ * emoji against a private-use character: a drawn glyph is wider than the tofu box it would otherwise share.
+ */
+export function emojiSupported(): boolean {
+  if (typeof document === 'undefined') return false;
+  const fonts = document.fonts;
+  if (typeof fonts?.check !== 'function') return false;
+  if (!EMOJI_FAMILIES.some((family) => fonts.check(`16px ${family}`))) return false;
+
+  const context = document.createElement('canvas').getContext?.('2d');
+  if (!context) return false;
+  context.font = `16px ${EMOJI_FAMILIES.join(', ')}, monospace`;
+  const emoji = context.measureText(EMOJI).width;
+  const tofu = context.measureText(MISSING_GLYPH).width;
+  return emoji > 0 && Math.abs(emoji - tofu) > 0.5;
+}
+
+/**
+ * Prints the watermark. Call it once from the app — a design system should not write to the console of an
+ * application that did not ask. Returns the unsubscribe for the scheme listener, for the caller that owns
+ * the lifetime.
  */
 export function printBanner(options: BannerOptions = {}): () => void {
-  const version = options.version ?? (typeof __REDRICK_VERSION__ === 'string' ? __REDRICK_VERSION__ : 'dev');
-  const repository = options.repository ?? 'github.com/patricktabar/redrick';
+  const version = options.version ?? REDRICK_VERSION;
+  const repository = options.repository ?? REPOSITORY;
   const target = options.target ?? console;
 
-  const render = (scheme: 'light' | 'dark') => {
+  const render = (scheme: Scheme) => {
     const accent = accentFor(scheme);
-    /*
-     * On a light console the animal wears the accent: red on white is a mark, and the brand is the only thing
-     * the banner has to say. On a dark console it keeps the console's own ink — a saturated red on near-black
-     * is heavy, and the silhouette already reads without help.
-     */
-    const artInk = scheme === 'light' ? accent : 'inherit';
+    const link = emojiSupported() ? `${EMOJI} ${repository}` : repository;
+
+    target.log(`%c${WORDMARK}`, ART_STYLE);
     target.log(
-      `%c${OCTOPUS}`,
-      `font-family: ui-monospace, monospace; font-size: 10px; line-height: 1; color: ${artInk};`,
-    );
-    target.log(
-      `%c@patricktabar/redrick %cv${version}%c — %c${repository}`,
+      `%c@patricktabar/redrick %cv${version}%c — %c${link}`,
       'color: inherit;',
       `color: ${accent}; font-weight: 600;`,
       'color: inherit;',
@@ -104,11 +115,9 @@ export function printBanner(options: BannerOptions = {}): () => void {
   render(currentScheme());
 
   // Re-print when the scheme flips, so the accent never sits at the wrong contrast.
-  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {};
   const query = window.matchMedia('(prefers-color-scheme: dark)');
   const onChange = () => render(query.matches ? 'dark' : 'light');
   query.addEventListener('change', onChange);
   return () => query.removeEventListener('change', onChange);
 }
-
-declare const __REDRICK_VERSION__: string | undefined;

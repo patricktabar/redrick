@@ -18,6 +18,16 @@ const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
 
 execFileSync('pnpm', ['exec', 'tsc', '-p', 'tsconfig.build.json'], { cwd: here, stdio: 'inherit' });
 
+/**
+ * Stamp the version into the compiled module. `src/devtools/version.ts` holds a placeholder so `tsc` can
+ * resolve the import; the number shipped is the one in this manifest at build time, so a banner cannot report
+ * the previous release after a bump, and nobody has to remember a second copy of it.
+ */
+writeFileSync(
+  join(here, 'dist/devtools/version.js'),
+  `export const REDRICK_VERSION = ${JSON.stringify(pkg.version)};\n`,
+);
+
 /** Copy every stylesheet into the compiled tree, keeping the component folder structure. */
 function copyCss(dir) {
   for (const entry of readdirSync(join(here, 'src', dir), { withFileTypes: true })) {
@@ -46,9 +56,9 @@ pkg.exports = {
   './styles.css': './dist/styles.css',
   './icons': { types: './dist/lib/icons.d.ts', import: './dist/lib/icons.js' },
   './theme': { types: './dist/lib/theme.d.ts', import: './dist/lib/theme.js' },
-  /* Not a component family, so it cannot come from the directory scan: the console banner is a tool an app
+  /* Not a component family, so it cannot come from the directory scan: the console watermark is a tool an app
    * imports on purpose, and it must not be pulled in by the barrel. */
-  './devtools': { types: './dist/devtools/banner.d.ts', import: './dist/devtools/banner.js' },
+  './devtools': { types: './dist/devtools/index.d.ts', import: './dist/devtools/index.js' },
 };
 for (const family of families) {
   pkg.exports[`./${family}`] = {
