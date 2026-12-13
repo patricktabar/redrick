@@ -41,21 +41,21 @@
     outline-offset: 2px;
   }
 
-  /* The glyph is drawn from the current state: a disc for light, a crescent for dark, a frame for system. */
+  /*
+   * The glyph is drawn from the current state — sun, crescent, monitor — and the svg carries the family: one
+   * grid, one stroke, one pair of joins. This only sets the box it is drawn in, and that box is what makes the
+   * 1.714-unit stroke land on 1.5px. The slot is fixed so no state changes the control's metrics.
+   */
   .rdk-theme-toggle__icon {
     inline-size: var(--rdk-theme-toggle-glyph);
     block-size: var(--rdk-theme-toggle-glyph);
-    border: 1.5px solid currentColor;
-    border-radius: var(--rdk-radius-pill);
+    flex: none;
   }
 
-  .rdk-theme-toggle__icon[data-state='dark'] {
-    border-inline-end-color: transparent;
-    rotate: -20deg;
-  }
-
-  .rdk-theme-toggle__icon[data-state='system'] {
-    border-radius: var(--rdk-radius-sm);
-    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  /* A consumer's icon fills the same slot, at the same size, without having to know it. */
+  .rdk-theme-toggle__icon > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
   }
 }
