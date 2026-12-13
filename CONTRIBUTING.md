@@ -177,16 +177,17 @@ pnpm --filter @patricktabar/redrick-react test   # baseline
 
 ## Gates
 
-| Gate     | Command               | Fails when                                                           |
-| -------- | --------------------- | -------------------------------------------------------------------- |
-| Types    | `pnpm typecheck`      | any TS error                                                         |
-| Tests    | `pnpm test`           | any failing test                                                     |
-| Coverage | `pnpm check:coverage` | a React Aria export is neither wrapped nor allowlisted with a reason |
-| Tokens   | `pnpm build`          | a reference does not resolve, or a theme file fails to emit          |
-| Docs     | `pnpm docs:build`     | a story or MDX page fails to compile                                 |
-| Release  | `pnpm check:release`  | a published package lacks `files`, `types`, or a built `dist`        |
-| Consumer | `pnpm check:consumer` | a tarball install fails to resolve a subpath, a type or a stylesheet |
-| Browser  | `pnpm test:e2e`       | tree/navigation-tree keyboard contract, real layout, both viewports  |
+| Gate         | Command               | Fails when                                                                        |
+| ------------ | --------------------- | --------------------------------------------------------------------------------- |
+| Types        | `pnpm typecheck`      | any TS error                                                                      |
+| Tests        | `pnpm test`           | any failing test                                                                  |
+| Coverage     | `pnpm check:coverage` | a React Aria export is neither wrapped nor allowlisted with a reason              |
+| Tokens       | `pnpm build`          | a reference does not resolve, or a theme file fails to emit                       |
+| Docs         | `pnpm docs:build`     | a story or MDX page fails to compile                                              |
+| Docs runtime | `pnpm test:docs`      | a `--docs` page throws while rendering (missing import, bad `of=`, invalid story) |
+| Release      | `pnpm check:release`  | a published package lacks `files`, `types`, or a built `dist`                     |
+| Consumer     | `pnpm check:consumer` | a tarball install fails to resolve a subpath, a type or a stylesheet              |
+| Browser      | `pnpm test:e2e`       | tree/navigation-tree keyboard contract, real layout, both viewports               |
 
 Never allowlist a real component to make the coverage gate pass. Allowlist entries are for contexts, providers
 and RAC internals, each with a one-line reason in `tools/coverage.allowlist.json`.
