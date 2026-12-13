@@ -522,34 +522,6 @@ export function ThemeStudio() {
             />
           </Group>
 
-          <Group title='Status'>
-            <Colour
-              label='Success'
-              role='healthy, ready, saved'
-              value={state.success}
-              onChange={set('success')}
-            />
-            <Colour
-              label='Warning'
-              role='degraded, pending'
-              value={state.warning}
-              onChange={set('warning')}
-            />
-            <Colour
-              label='Danger'
-              role='failed, destructive'
-              value={state.danger}
-              onChange={set('danger')}
-            />
-            <Colour
-              label='Info'
-              role='neutral notice, context'
-              value={state.info}
-              onChange={set('info')}
-            />
-          </Group>
-          </div>
-
           <Group
             title='Shape and scale'
             aside={
@@ -600,6 +572,36 @@ export function ThemeStudio() {
               onChange={set('fontScale')}
             />
           </Group>
+
+          </div>
+
+          <Group title='Status'>
+            <Colour
+              label='Success'
+              role='healthy, ready, saved'
+              value={state.success}
+              onChange={set('success')}
+            />
+            <Colour
+              label='Warning'
+              role='degraded, pending'
+              value={state.warning}
+              onChange={set('warning')}
+            />
+            <Colour
+              label='Danger'
+              role='failed, destructive'
+              value={state.danger}
+              onChange={set('danger')}
+            />
+            <Colour
+              label='Info'
+              role='neutral notice, context'
+              value={state.info}
+              onChange={set('info')}
+            />
+          </Group>
+
 
           <Group title='Typefaces'>
             {(['sans', 'serif', 'mono'] as const).map((role) => (
