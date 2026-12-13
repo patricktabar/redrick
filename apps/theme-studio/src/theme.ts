@@ -1,5 +1,6 @@
 import { emitThemePair, generateTheme, type ThemeFacetsInput } from '@patricktabar/redrick-themes';
 import manifest from '@patricktabar/redrick-tokens/presets.json';
+import tokenList from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 
 export interface StudioState {
   neutral: string;
@@ -78,6 +79,57 @@ export const PRESETS: { id: string; label: string; state: Partial<StudioState> }
   { id: 'compact', label: 'Compact', state: { scale: 0.875, fontScale: 0.95 } },
 ];
 
+type FamilyRole = 'sans' | 'serif' | 'mono';
+
+/** The stacks the package ships, read from the tokens it publishes rather than retyped here. */
+const BASE_STACK = Object.fromEntries(
+  (['sans', 'serif', 'mono'] as const).map((role) => [
+    role,
+    String(
+      (tokenList as { name: string; value: string | number }[]).find(
+        (token) => token.name === `--rdk-font-family-${role}`,
+      )?.value ?? '',
+    ),
+  ]),
+) as Record<FamilyRole, string>;
+
+/**
+ * The generic families are keywords, not names. Quoted, `"system-ui"` is a *named* family that nobody
+ * registers, so the browser skips it and paints the next item of the stack: the list offered `system-ui`
+ * and the page showed `ui-sans-serif`.
+ */
+const CSS_GENERIC = new Set([
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+  'fantasy',
+  'system-ui',
+  'ui-serif',
+  'ui-sans-serif',
+  'ui-monospace',
+  'ui-rounded',
+  'math',
+  'emoji',
+  'fangsong',
+]);
+
+const cssFamily = (family: string): string => {
+  const name = family.trim();
+  return CSS_GENERIC.has(name.toLowerCase()) ? name.toLowerCase() : `"${name.replace(/["\\]/g, '\\$&')}"`;
+};
+
+/**
+ * A choice is one family, not a new stack. Replacing the first family of the token's own stack keeps the
+ * fallback tail the package promises (`"Helvetica Neue", Arial, "Noto Sans"`, `Consolas`, …); the
+ * hand-written stacks this replaces dropped half of it, so picking a face also changed what it fell back to.
+ */
+const stackFor = (family: string, role: FamilyRole): string => {
+  const base = BASE_STACK[role];
+  const comma = base.indexOf(',');
+  return comma === -1 ? cssFamily(family) : `${cssFamily(family)}${base.slice(comma)}`;
+};
+
 export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   id: 'studio',
   name: 'Studio theme',
@@ -95,9 +147,9 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   fontScale: state.fontScale,
   neutralChroma: state.neutralChroma,
   typography: {
-    sans: `"${state.sans}", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`,
-    serif: `"${state.serif}", Georgia, "Times New Roman", serif`,
-    mono: `"${state.mono}", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`,
+    sans: stackFor(state.sans, 'sans'),
+    serif: stackFor(state.serif, 'serif'),
+    mono: stackFor(state.mono, 'mono'),
   },
 });
 
