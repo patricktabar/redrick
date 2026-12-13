@@ -20,7 +20,7 @@
     justify-content: space-between;
     gap: var(--rdk-space-200);
     padding: var(--rdk-space-200);
-    border-radius: var(--rdk-radius-sm);
+    border-radius: var(--rdk-radius-inset);
     color: var(--rdk-color-fg-default);
     cursor: pointer;
     outline: none;

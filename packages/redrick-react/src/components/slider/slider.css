@@ -45,6 +45,18 @@
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-color-bg-surface);
     box-shadow: var(--rdk-elevation-inset-ring);
+    /* A handle is something you take hold of: the cursor has to say so before the press, and say it is
+     * held while the value is being dragged. */
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .rdk-slider__thumb[data-dragging] {
+    cursor: grabbing;
+  }
+
+  .rdk-slider__thumb[data-disabled] {
+    cursor: not-allowed;
   }
 
   .rdk-slider__thumb[data-focus-visible] {

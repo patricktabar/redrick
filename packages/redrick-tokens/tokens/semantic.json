@@ -419,6 +419,11 @@
     "pill": {
       "$type": "dimension",
       "$value": "{radius.full}"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "calc({radius.md} - {space.100})",
+      "$description": "A child surface inside a rounded container: the outer radius minus the padding it sits in, so the two arcs stay parallel."
     }
   },
   "space": {
