@@ -25,7 +25,7 @@
   ],
   "scripts": {
     "preinstall": "node tools/check-toolchain.mjs",
-    "build": "turbo run build",
+    "build": "node tools/clean-dist.mjs && turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "check": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint && pnpm build && node tools/theme-pairs.mjs && pnpm docs:build && pnpm test:docs && node tools/release-check.mjs && node tools/release.mjs verify && node tools/size-budget.mjs && pnpm check:consumer && pnpm test:e2e",
