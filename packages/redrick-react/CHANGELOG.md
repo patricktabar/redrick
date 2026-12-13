@@ -1,5 +1,176 @@
 # @patricktabar/redrick-react
 
+## 0.7.0
+
+### Minor Changes
+
+- 4bd3c74: `Avatar` gains `tone` and `variant`, and draws itself as ring → gap → fill.
+  
+  The fallback used to be `tone-neutral-subtle` on the page canvas: two greys a few points apart, so an
+  avatar without a photograph read as an empty circle with a smudge in it, and no family accent could reach
+  it. Now:
+  
+  - `tone` — `accent | info | success | warning | danger | neutral` (default `neutral`).
+  - `variant` — `subtle` (default) fills with the tone's wash and inks `*-text`; `solid` fills with the tone
+    and prints `on-solid`.
+  - The circle is three layers: a **ring** (`box-shadow`, so nothing can clip it), a **2px gap** in the
+    surface behind the avatar (`--rdk-avatar-gap-color`, default `bg-surface`, override it on another
+    surface), and the **fill** — the photograph or the initials.
+  - The ring width scales with the size (1px at xs/sm, 1.5px at md/lg, 2px at xl): a 1.5px ring on a 20px
+    circle is a smudge, and a 1px ring on 56px disappears.
+  - `Avatar.Group` keeps its overlap, now with the gap colour between the circles instead of a border.
+- 66dc27d: `Badge` gains a fourth emphasis: **`surface`**.
+  
+  It is `outline`'s edge and `subtle`'s ink on the page's own surface instead of a transparent or tinted
+  fill — the badge for a busy background (a row of coloured pills, a photograph, a tinted panel), where
+  `subtle` disappears into what is behind it and `outline` lets the background through.
+  
+  The same slice closes a gap: `outline` had no `warning` rule, so a warning chip wore the neutral edge.
+- dace682: A console watermark you opt into: `<RedrickProvider banner />` from `@patricktabar/redrick-react/devtools`.
+  
+  It prints the REDRICK wordmark, the version of the package that is actually running, and the repository — once,
+  on mount, and only when `banner` is set. Importing the subpath or rendering the provider without the prop writes
+  nothing; the entry is not in the barrel, so an app that never asks does not download it.
+  
+  The block is built to survive the place it lands in:
+  
+  - **The art carries no colour.** It inherits the devtools foreground, which is the only ink that is readable on
+    both a white and a near-black console. The accent goes on the version and the link: `#b3232d` on light,
+    `#ff7b7b` on dark, chosen with `matchMedia` and re-printed when the scheme changes.
+  - **The octopus is conditional.** Console text has no GitHub mark, so 🐙 is the nearest thing — but it is a
+    system font, and a machine without one draws a tofu box that reads as a bug. Each emoji family is checked
+    individually (the obvious comma-list `document.fonts.check()` asks for all three at once and reports "no
+    emoji" on two of the three platforms) and confirmed with a canvas width comparison; without a real glyph the
+    line prints without it.
+  - **The version is stamped at build time.** `build.mjs` writes the manifest's version into
+    `dist/devtools/version.js`; nothing is typed by hand, so a release cannot ship a banner that names the
+    previous one.
+  
+  `printBanner()` remains available for an app that wants the block on demand, and returns the unsubscribe for
+  the scheme listener.
+- 0cf3303: Prop vocabularies are exported, so a story can declare the same list the component accepts.
+  
+  Every family that owns a closed set of string values now exports it as a `const` array and derives its
+  type from that array — `BUTTON_TONES` / `type Tone`, `BADGE_EMPHASES` / `type BadgeEmphasis`,
+  `TEXT_ROLES` / `type TextRole`, `CONTROL_SIZES` / `type ControlSize`, and so on. The docs stories import
+  those arrays for their Storybook `argTypes`, so a control cannot drift from the union.
+  
+  The new values are additive; the type aliases keep their names and their members.
+- ec7fba7: The dialog scrim is pale instead of dark: the family's hue at 30% saturation and 95% lightness, over the
+  blur, so the page behind grays out rather than going black. A plain `--rdk-color-overlay` is declared
+  first, so a browser without relative colour syntax still gets a scrim.
+  
+  The corner close button moves to the panel's own padding, so the gap above it matches the gap the footer
+  buttons keep from the bottom edge.
+- 12847f8: `Spinner`: `comet` replaces `orbit`, the pulse dot is round and centred, and `variant` loses a value.
+  
+  **Breaking:** `variant="orbit"` is gone. A ring with a satellite on it read as a gear at 20px rather than
+  as loading, so `comet` takes its meaning (waiting on something external): one short arc, a head at full
+  ink and a tail that fades to nothing. `orbit` was the only value removed; `arc`, `dots` and `pulse` are
+  unchanged. Under 0.x a breaking change lands as a minor, and the changesets fixed group moves the other
+  packages with it.
+  
+  - `comet` is a conic gradient masked into a ring — the same machinery as `arc`, so the tail fades *along*
+    the arc instead of stepping — with the head dot on the ring's centreline, drawn outside the mask so it
+    caps the arc. `tone='duo'` puts the second tone in the tail and keeps the head at full ink.
+  - `pulse` now renders its dot as a real `.rdk-spinner__core` element instead of `::before`. The old
+    percentage height resolved against a second grid row created by the rings, so a 28px pulse drew a
+    15.39 × 7.69px ellipse sitting above the centre; the core is square by `aspect-ratio` and placed by
+    `place-items: center`. Measured after the fix: 15.39 × 15.39px, centre off the spinner's centre by
+    0.00px.
+  - The reduced-motion block in `spinner.css` had been pasted over itself: it repainted the arc, the dots
+    and the orbit ring with the second tone and nested the pulse rules inside a selector list. It now stops
+    the animations and hides only the pulse rings.
+  
+  `tools/size-budget.json`: `redrick-react` js 107.5k → 109.0k, css 83.0k → 84.0k. Main was already 0.4k
+  over the js budget and 0.1k over the css one before this change; the comet and the pulse core add 0.2k
+  and 0.4k on top.
+- dfcaad2: `ThemeToggle`'s three glyphs are now one family, and the control takes `icons` and `labels` overrides.
+  
+  System was a filled half-disc with square corners, light a thin ring, dark a crescent: three stroke weights and
+  three fills in a row, reading as three components instead of three states of one.
+  
+  - **One grid, one weight.** All three are drawn on the kit's 16-unit icon grid, inscribed in a 12-unit box, with a
+    single 1.5px stroke (1.714 units at the 14px the control renders), one `stroke-linecap`, one `stroke-linejoin`,
+    no fill. The stroke is set once on the `<svg>`; it cannot drift between states.
+  - **Light** is a circle with eight rays; **dark** is a crescent whose outer arc is the circle the rays end on
+    (r=6); **system** is a screen and its stand, 12 units wide like the other two.
+  - They are drawn for 14px, the size the control actually renders — a 24-unit outline shrunk to a third turns its
+    rays and its stand to mush.
+  
+  `icons?: { light?, dark?, system? }` and `labels?: { … }` replace a state at a time: pass `icons.light` and light
+  alone changes. Both are optional — with neither, the rendered markup is byte-for-byte the shipped one — and every
+  `labels` key is now optional, so a product renaming one word keeps the rest of the defaults.
+
+### Patch Changes
+
+- 0d45d77: The checkbox tick is drawn with a mask instead of a rotated L of borders.
+  
+  The L was 4×8px with fixed offsets, so it neither scaled with the box nor sat in its centre: at 20px it read
+  as a small mark in the corner, at 14px it overflowed. The mask is centred by construction and scales with
+  `--rdk-checkbox-size` at any size; the indeterminate bar is now a fraction of the box instead of 2px.
+  
+  The `size` control in the docs was also missing `lg`, which the stylesheet has always supported.
+- 63ac569: `CodeEditor` draws its focus ring on the block, not on CodeMirror's inner editor.
+  
+  The theme put a 2px outline on `.cm-editor` with `outline-offset: -2px`. That element has no corner radius
+  and sits inside a wrapper that clips, so the ring was a square-cornered rectangle cut off inside the
+  rounded block: a rounded box with a rectangle floating in it, flush to the border instead of standing
+  outside it. The ring is now on `.rdk-code-editor:focus-within` — 2px, offset 2px, following the block's
+  `--rdk-radius-md` — and the theme sets `outline: none` on `.cm-editor.cm-focused`.
+- 5c5564e: `ColorPicker.Trigger` now opens `ColorPicker.Popover`.
+  
+  React Aria 1.22's `ColorPicker` is a state provider and nothing more — its props are
+  `StatelyColorPickerProps & SlotProps` and it renders the colour/area/slider/field/swatch contexts, with
+  no `DialogTrigger` inside it. The trigger was therefore a plain `<button>` that no popover had been
+  introduced to: on the built docs, `aria-expanded` was absent before **and** after a click and the
+  `[role=dialog]` count stayed at 0. `Root` now owns the pair — open state, the trigger ref, the ids — so
+  the trigger reports `aria-expanded`, and the popover is anchored to it and named by it
+  (`aria-labelledby`). Measured on the same page after the fix: `aria-expanded="false"` → `"true"` on click,
+  one `role="dialog"` element at 122 × 257px, presets at 24 × 24, and Escape returns both to closed.
+  
+  Wrapping the whole family in a `DialogTrigger` would have been shorter but wrong: its `PressResponder`
+  reaches every pressable in the subtree, so the preset swatches inside the popover would have fired the
+  trigger's `onPress` as well. Picking a preset now leaves the popover open.
+  
+  Two defects in the docs examples only became visible once the popover could mount, and are fixed with it:
+  `ColorArea` asked for `saturation`/`lightness` and `ColorSlider` for `hue` on an RGB value, which throws
+  `Unknown color channel` — both now run in `colorSpace='hsb'`; and `ColorSwatchPickerItem` renders the
+  swatch it is handed rather than making one, so each story item now carries a `ColorPicker.Swatch` (the
+  preset row was three 0 × 0 empty boxes).
+- 7db388c: `DateField`, `DatePicker`, `DateRangePicker` and `TimeField` draw **one** box and **one** focus ring.
+  
+  The stylesheet gave `.rdk-date__group` and `.rdk-date__input` the same border, field background and focus
+  outline, and the input lives inside the group: a rounded box inside a rounded box, with two red rings on
+  focus. The group is the control now, and an input inside it is a bare row of segments. A field that is its
+  own control keeps the box and the ring.
+- 748a303: A menu section label takes the accent (`*-text`) instead of `fg-muted`: it is a heading for the items under
+  it, and in a menu it is the one place where colour does structural work.
+- 4840cc1: Inner surfaces now take their corner from the surface they sit in.
+  
+  Nested radius is `outer − padding`, so the step is a family, not one number:
+  
+  - `--rdk-radius-inset-surface` (`radius.surface − space.100`, 8px) for a select or list-box option in
+    a 12px popover with a 4px list padding. The two rules used `--rdk-radius-inset` (the 4px control
+    step), which is the right arithmetic for a *control* container, not for a popover.
+  - Menu items already used `surface − space.100`; unchanged.
+  - Enclosed tabs derive the segment from the track (`pill − space.100`) instead of restating `pill`.
+  - Menu, table and calendar keep their own expression where the padding is not `space.100`: the
+    calendar pads its popover by 12, so its day cells are `surface − space.300` (0px), not a guessed 4.
+  - The data table paints a row's highlight on its cells, so the header and the last row carry the
+    frame's radius; the highlight no longer depends on the scroll box clipping it into shape.
+  
+  `tools/size-budget.json`: redrick-react CSS 82.0k → 83.0k. Main was already 0.26k over the old
+  budget; this family adds 0.28k (gzip) and the check is green again.
+- 015fb92: The slider handle shows `cursor: grab`, `grabbing` while it is being dragged, and `not-allowed` when the
+  slider is disabled. A handle is something you take hold of, and the cursor has to say so before the press.
+- 5cf2fb9: The token field's caret gets a slot of its own. At the end of the value the caret sat in the zero-width space
+  inside the last token's wrapper, so it read as part of the chip; it now clears the last chip by the container gap
+  plus an input's inline padding (6px at the default scale).
+- Updated dependencies [c80367c]
+- Updated dependencies [4840cc1]
+  - @patricktabar/redrick-tokens@0.7.0
+
 ## 0.6.0
 
 ### Minor Changes
