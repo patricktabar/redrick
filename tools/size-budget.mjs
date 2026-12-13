@@ -54,18 +54,18 @@ const measureTargets = (pkg, dir) => {
  * consumer pay for a module they do not load. The exclusion is declared per package in size-budget.json, so it
  * is reviewable rather than hidden in this file.
  */
-const excluded = (pkg, file) => {
-  const patterns = pkg.__budget?.exclude ?? [];
+const excluded = (budget, file) => {
+  const patterns = budget?.exclude ?? [];
   return patterns.some((pattern) => {
     const prefix = pattern.replace(/\*+$/, '');
-    return file.split(sep).join('/').includes(prefix);
+    return file.replaceAll('\\', '/').includes(prefix);
   });
 };
 
-const measure = (pkg, dir) => {
+const measure = (pkg, dir, budget) => {
   const totals = { js: 0, css: 0, assets: 0 };
   for (const file of measureTargets(pkg, dir)) {
-    if (excluded(pkg, file)) continue;
+    if (excluded(budget, file)) continue;
     totals[bucketOf(file)] += gzipSync(readFileSync(file)).length;
   }
   return totals;
@@ -86,7 +86,7 @@ const rows = [];
 const problems = [];
 
 for (const { name, dir, pkg } of packages) {
-  const totals = measure(pkg, dir);
+  const totals = measure(pkg, dir, declared[name]);
   measured[name] = totals;
   const budget = declared[name];
   if (!budget) {
