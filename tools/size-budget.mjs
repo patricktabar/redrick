@@ -48,9 +48,24 @@ const measureTargets = (pkg, dir) => {
   });
 };
 
+/**
+ * Opt-in modules do not belong in a package's default budget. `dist/devtools` is imported by path, never by
+ * the barrel, so an app that does not ask for it never receives it — counting it here would make every other
+ * consumer pay for a module they do not load. The exclusion is declared per package in size-budget.json, so it
+ * is reviewable rather than hidden in this file.
+ */
+const excluded = (pkg, file) => {
+  const patterns = pkg.__budget?.exclude ?? [];
+  return patterns.some((pattern) => {
+    const prefix = pattern.replace(/\*+$/, '');
+    return file.split(sep).join('/').includes(prefix);
+  });
+};
+
 const measure = (pkg, dir) => {
   const totals = { js: 0, css: 0, assets: 0 };
   for (const file of measureTargets(pkg, dir)) {
+    if (excluded(pkg, file)) continue;
     totals[bucketOf(file)] += gzipSync(readFileSync(file)).length;
   }
   return totals;

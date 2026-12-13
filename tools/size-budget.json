@@ -27,7 +27,11 @@
   "redrick-react": {
     "js": 111616,
     "css": 86016,
-    "assets": 72704
+    "assets": 72704,
+    "note": "devtools is opt-in: imported by path, never by the barrel",
+    "exclude": [
+      "dist/devtools/"
+    ]
   },
   "redrick-react-charts": {
     "js": 8192,
