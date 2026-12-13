@@ -195,8 +195,10 @@ body {
   padding: var(--rdk-space-400) var(--rdk-space-600) var(--rdk-space-600);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-surface);
-  max-block-size: 46vh;
-  overflow-y: auto;
+  /* The panel takes the height it needs. A 46vh cap with its own scrollbar made the section a second
+   * window inside the page — and the columns below the fold were unreachable without hunting for it. */
+  max-block-size: none;
+  overflow: visible;
 }
 
 .theme-panel__grid {
@@ -314,10 +316,14 @@ body {
 }
 
 .ins__colour {
+  /* Label above the field, the way the columns to the right read. The 38px column was left over from when
+   * the swatch stood beside the input: the head was being squeezed into it and the field overflowed the
+   * column. The swatch lives inside the field now, so there is one column. */
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--rdk-space-200);
+  gap: var(--rdk-space-100);
+  min-inline-size: 0;
 }
 
 .ins__swatch-wrap {
