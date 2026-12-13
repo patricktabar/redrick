@@ -22,6 +22,16 @@
     block-size: 100%;
   }
 
+  /*
+   * The focus ring belongs to the block, not to CodeMirror's inner editor: drawn there it took the inner
+   * element's corner radius and was clipped by the wrapper, so it read as a rounded rectangle floating
+   * inside a square one. On the wrapper it follows the same radius as the border, and sits outside it.
+   */
+  .rdk-code-editor:focus-within {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-code-editor .cm-editor.cm-focused {
     outline: none;
   }
