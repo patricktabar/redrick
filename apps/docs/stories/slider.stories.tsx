@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Slider',
+  title: 'Forms/Slider',
   component: Slider.Root,
   args: { defaultValue: 40, minValue: 0, maxValue: 100, step: 1 },
   argTypes: controls({

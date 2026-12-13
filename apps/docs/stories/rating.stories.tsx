@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
 const meta = {
-  title: 'Components/Rating',
+  title: 'Forms/Rating',
   component: Rating,
   // `label` is required, so the stories that only render must still satisfy the type.
   args: { label: 'Quality' },

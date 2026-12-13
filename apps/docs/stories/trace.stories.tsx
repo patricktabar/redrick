@@ -3,7 +3,7 @@ import { CodeBlock } from '@patricktabar/redrick-react/code-block';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Trace',
+  title: 'Data & AI/Trace',
   component: Trace,
   parameters: { layout: 'centered' },
   args: { children: null },

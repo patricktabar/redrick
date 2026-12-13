@@ -2,7 +2,7 @@ import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/ComboBox', component: ComboBox.Root } satisfies Meta<typeof ComboBox.Root>;
+const meta = { title: 'Forms/ComboBox', component: ComboBox.Root } satisfies Meta<typeof ComboBox.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

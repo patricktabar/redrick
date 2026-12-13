@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Link',
+  title: 'Navigation/Link',
   component: Link,
   args: { children: 'Read the docs', href: '#docs', emphasis: 'inline', tone: 'accent', size: 'md' },
   argTypes: controls({

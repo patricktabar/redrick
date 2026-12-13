@@ -6,7 +6,7 @@ import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/DatePicker', component: DatePicker.Root } satisfies Meta<typeof DatePicker.Root>;
+const meta = { title: 'Pickers/DatePicker', component: DatePicker.Root } satisfies Meta<typeof DatePicker.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

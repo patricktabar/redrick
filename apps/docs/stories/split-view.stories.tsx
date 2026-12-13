@@ -2,7 +2,7 @@ import { SplitView } from '@patricktabar/redrick-react/split-view';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/SplitView',
+  title: 'Navigation/SplitView',
   component: SplitView,
   parameters: { layout: 'fullscreen' },
   args: { label: 'Resize panels', children: [null, null] },

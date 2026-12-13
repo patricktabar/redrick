@@ -1,7 +1,7 @@
 import { CloseButton } from '@patricktabar/redrick-react/close-button';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/CloseButton', component: CloseButton } satisfies Meta<typeof CloseButton>;
+const meta = { title: 'Actions/CloseButton', component: CloseButton } satisfies Meta<typeof CloseButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

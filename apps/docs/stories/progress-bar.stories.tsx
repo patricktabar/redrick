@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/ProgressBar',
+  title: 'Feedback & status/ProgressBar',
   component: ProgressBar,
   args: { label: 'Uploading', value: 40, showValue: true, tone: 'accent', size: 'md' },
   argTypes: controls({

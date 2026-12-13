@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Keyboard',
+  title: 'Content/Keyboard',
   component: Keyboard,
   args: { children: 'K', size: 'md' },
   argTypes: controls({ size: KEYBOARD_SIZES }),

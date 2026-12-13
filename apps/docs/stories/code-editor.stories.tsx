@@ -4,7 +4,7 @@ import { CodeEditor } from '@patricktabar/redrick-react/code-editor';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/CodeEditor',
+  title: 'Content/CodeEditor',
   component: CodeEditor,
   parameters: { layout: 'centered' },
   args: { label: 'Configuration', height: 240 },

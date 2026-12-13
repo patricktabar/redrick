@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/TagGroup',
+  title: 'Collections/TagGroup',
   // `Tag` carries the tone and shape; the root only owns the group. Point the docs table at the part
   // whose vocabulary a reader is looking for.
   component: TagGroup.Tag,

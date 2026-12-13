@@ -3,7 +3,7 @@ import { Table } from '@patricktabar/redrick-react/table';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Table', component: Table.Root } satisfies Meta<typeof Table.Root>;
+const meta = { title: 'Collections/Table', component: Table.Root } satisfies Meta<typeof Table.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -30,7 +30,7 @@ function silentWav(seconds = 3, rate = 8000): string {
 const CLIP = silentWav(3);
 
 const meta = {
-  title: 'Components/AudioPlayer',
+  title: 'Media/AudioPlayer',
   component: AudioPlayer,
   parameters: { layout: 'centered' },
   args: { src: CLIP, title: 'Reply · retention policy', description: 'assistant · 0:03' },

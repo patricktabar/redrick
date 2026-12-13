@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 import { Text } from '@patricktabar/redrick-react/typography';
 
-const meta = { title: 'Components/Separator', component: Separator } satisfies Meta<typeof Separator>;
+const meta = { title: 'Layout/Separator', component: Separator } satisfies Meta<typeof Separator>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

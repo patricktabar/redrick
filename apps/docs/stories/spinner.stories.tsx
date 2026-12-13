@@ -6,7 +6,7 @@ import { useRealCopy } from './real-copy.tsx';
 import { VariantGrid, VariantRow } from './story-grid.tsx';
 
 const meta = {
-  title: 'Components/Spinner',
+  title: 'Feedback & status/Spinner',
   component: Spinner,
   argTypes: controls({
     variant: SPINNER_VARIANTS,

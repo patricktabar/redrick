@@ -4,7 +4,7 @@ import { IconCheck } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Marker',
+  title: 'Content/Marker',
   component: Marker,
   args: { children: 'Yesterday' },
 } satisfies Meta<typeof Marker>;

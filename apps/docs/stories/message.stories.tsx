@@ -7,7 +7,7 @@ import { IconCopy, IconMore } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Message',
+  title: 'Content/Message',
   component: Message,
   // `children` is required on Message, so it belongs in meta: a story that only passes `render` still has
   // to satisfy the args type.

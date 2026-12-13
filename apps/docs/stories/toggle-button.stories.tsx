@@ -10,7 +10,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/ToggleButton',
+  title: 'Actions/ToggleButton',
   component: ToggleButton,
   args: { children: 'Bold', emphasis: 'outline', tone: 'neutral', size: 'md' },
   argTypes: controls({

@@ -2,7 +2,7 @@ import { Carousel } from '@patricktabar/redrick-react/carousel';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Carousel',
+  title: 'Collections/Carousel',
   component: Carousel,
   args: { label: 'Deployment screenshots' },
 } satisfies Meta<typeof Carousel>;

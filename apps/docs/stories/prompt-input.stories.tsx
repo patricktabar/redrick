@@ -6,7 +6,7 @@ import { IconFile, IconPlus } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/PromptInput',
+  title: 'Data & AI/PromptInput',
   component: PromptInput,
   args: { onSubmit: () => {}, label: 'Message' },
   parameters: { layout: 'centered' },

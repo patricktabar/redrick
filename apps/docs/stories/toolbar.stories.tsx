@@ -4,7 +4,7 @@ import { Toolbar } from '@patricktabar/redrick-react/toolbar';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Toolbar', component: Toolbar.Root } satisfies Meta<typeof Toolbar.Root>;
+const meta = { title: 'Actions/Toolbar', component: Toolbar.Root } satisfies Meta<typeof Toolbar.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

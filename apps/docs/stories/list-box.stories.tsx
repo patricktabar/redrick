@@ -2,7 +2,7 @@ import { ListBox } from '@patricktabar/redrick-react/list-box';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/ListBox', component: ListBox.Root } satisfies Meta<typeof ListBox.Root>;
+const meta = { title: 'Collections/ListBox', component: ListBox.Root } satisfies Meta<typeof ListBox.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

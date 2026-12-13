@@ -2,7 +2,7 @@ import { PinInput } from '@patricktabar/redrick-react/pin-input';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
-const meta = { title: 'Components/PinInput', component: PinInput } satisfies Meta<typeof PinInput>;
+const meta = { title: 'Forms/PinInput', component: PinInput } satisfies Meta<typeof PinInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

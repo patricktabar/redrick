@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Feedback & status/Badge',
   component: Badge,
   args: { children: 'claude-sonnet-4.5', tone: 'neutral' },
   argTypes: controls({

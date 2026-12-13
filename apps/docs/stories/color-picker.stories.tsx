@@ -3,7 +3,7 @@ import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/ColorPicker' } satisfies Meta;
+const meta = { title: 'Pickers/ColorPicker' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 
 const meta = {
-  title: 'Components/Timeline',
+  title: 'Layout/Timeline',
   // The item is the part with a tone; the list only owns the time column.
   component: TimelineList.Item,
   args: { title: 'Deployed' },

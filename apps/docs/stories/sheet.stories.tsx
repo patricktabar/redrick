@@ -4,7 +4,7 @@ import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Sheet', component: Sheet.Panel } satisfies Meta<typeof Sheet.Panel>;
+const meta = { title: 'Overlays/Sheet', component: Sheet.Panel } satisfies Meta<typeof Sheet.Panel>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -3,7 +3,7 @@ import { DateField } from '@patricktabar/redrick-react/date-field';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/DateField', component: DateField.Root } satisfies Meta<typeof DateField.Root>;
+const meta = { title: 'Pickers/DateField', component: DateField.Root } satisfies Meta<typeof DateField.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

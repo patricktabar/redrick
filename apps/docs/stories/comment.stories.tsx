@@ -3,7 +3,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Comment',
+  title: 'Content/Comment',
   component: Comment,
   args: { author: { name: 'Ada Lovelace' }, children: 'Body' },
 } satisfies Meta<typeof Comment>;

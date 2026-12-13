@@ -4,7 +4,7 @@ import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Popover', component: Popover.Panel } satisfies Meta<typeof Popover.Panel>;
+const meta = { title: 'Overlays/Popover', component: Popover.Panel } satisfies Meta<typeof Popover.Panel>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

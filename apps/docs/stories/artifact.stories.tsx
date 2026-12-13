@@ -5,7 +5,7 @@ import { IconX } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Artifact',
+  title: 'Data & AI/Artifact',
   component: Artifact,
   parameters: { layout: 'centered' },
   args: {

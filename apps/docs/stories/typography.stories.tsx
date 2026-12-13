@@ -15,7 +15,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Typography',
+  title: 'Content/Typography',
   component: Text,
   args: { children: 'The quick brown fox jumps over the lazy dog', size: 'body-md', tone: 'default' },
   argTypes: controls({

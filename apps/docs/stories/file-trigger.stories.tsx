@@ -3,7 +3,7 @@ import { DropZone, FileTrigger } from '@patricktabar/redrick-react/file-trigger'
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/FileTrigger', component: FileTrigger } satisfies Meta<typeof FileTrigger>;
+const meta = { title: 'Forms/FileTrigger', component: FileTrigger } satisfies Meta<typeof FileTrigger>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -3,7 +3,7 @@ import { SpeechInput } from '@patricktabar/redrick-react/speech-input';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/SpeechInput',
+  title: 'Data & AI/SpeechInput',
   component: SpeechInput,
   parameters: { layout: 'centered' },
   args: { hint: 'Hold a thought and speak it' },

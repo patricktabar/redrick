@@ -3,7 +3,7 @@ import { TimeField } from '@patricktabar/redrick-react/time-field';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/TimeField', component: TimeField.Root } satisfies Meta<typeof TimeField.Root>;
+const meta = { title: 'Pickers/TimeField', component: TimeField.Root } satisfies Meta<typeof TimeField.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

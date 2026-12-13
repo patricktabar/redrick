@@ -73,7 +73,7 @@ const columns: ColumnDef<Deployment, never>[] = [
 
 const base = { label: 'Deployments', data: rows, columns, rowHeaderColumn: 'name' } as const;
 
-const meta = { title: 'Components/DataTable' } satisfies Meta;
+const meta = { title: 'Collections/DataTable' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

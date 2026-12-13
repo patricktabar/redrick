@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Page',
+  title: 'Layout/Page',
   component: Page.Root,
   parameters: { layout: 'fullscreen' },
 

@@ -41,7 +41,7 @@ const measure = (element: HTMLElement) => {
 };
 
 test('the caret clears the last token in both directions', async ({ page }) => {
-  await page.goto('/iframe.html?id=components-tokenfield--playground&viewMode=story');
+  await page.goto('/iframe.html?id=forms-tokenfield--playground&viewMode=story');
   const field = page.locator('.rdk-token-field__input');
   await expect(field).toBeVisible();
 

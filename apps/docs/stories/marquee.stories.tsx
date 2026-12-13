@@ -1,7 +1,7 @@
 import { Marquee } from '@patricktabar/redrick-react/marquee';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/Marquee', component: Marquee } satisfies Meta<typeof Marquee>;
+const meta = { title: 'Layout/Marquee', component: Marquee } satisfies Meta<typeof Marquee>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

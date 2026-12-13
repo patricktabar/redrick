@@ -2,7 +2,7 @@ import { Bubble, type BubbleVariant } from '@patricktabar/redrick-react/bubble';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Bubble',
+  title: 'Media/Bubble',
   component: Bubble,
   args: { children: 'I checked the registry output and removed the stale route.' },
 } satisfies Meta<typeof Bubble>;

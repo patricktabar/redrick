@@ -7,7 +7,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/MessageScroller',
+  title: 'Media/MessageScroller',
   component: MessageScroller,
   parameters: { layout: 'centered' },
   args: { children: null },

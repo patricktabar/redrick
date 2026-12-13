@@ -75,7 +75,7 @@ const events: ScheduleEvent[] = [
  * surface, so binding the meta to those props would only describe a component no story renders.
  */
 const meta = {
-  title: 'Components/Schedule',
+  title: 'Pickers/Schedule',
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;

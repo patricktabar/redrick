@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Banner',
+  title: 'Feedback & status/Banner',
   component: Banner,
   args: { tone: 'info', emphasis: 'soft', children: 'Your trial ends in 5 days.', dismissible: false },
   argTypes: controls({
