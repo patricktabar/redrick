@@ -342,7 +342,7 @@ export function ThemeStudio() {
               Theme studio
             </Text>
             <p className='topbar__sub'>
-              Change a seed on the left — every ramp re-derives in OKLCH and the audit re-runs live. Export only
+              Change a seed in More settings — every ramp re-derives in OKLCH and the audit re-runs live. Export only
               when AA holds.
             </p>
           </div>
@@ -444,20 +444,6 @@ export function ThemeStudio() {
       <div className='studio__body'>
         <div className='rail'>
           <div className='rail__row'>
-            <SegmentedControl.Root
-              aria-label='Scheme'
-              selectionMode='single'
-              disallowEmptySelection
-              selectedKeys={[state.scheme]}
-              onSelectionChange={(keys) => {
-                const [next] = [...keys];
-                if (next) set('scheme')(next as 'light' | 'dark');
-              }}
-            >
-              <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
-              <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
-            </SegmentedControl.Root>
-
             <div
               className='rail__families'
               role='group'
@@ -487,21 +473,6 @@ export function ThemeStudio() {
               })}
             </div>
 
-            <span
-              className='rail__status'
-              title='The family status seeds'
-            >
-              {(['success', 'warning', 'danger'] as const).map((tone) => (
-                <span
-                  key={tone}
-                  className='rail__dot'
-                  style={{ background: state[tone] }}
-                  aria-label={tone}
-                  role='img'
-                />
-              ))}
-            </span>
-
             <Button
               emphasis='ghost'
               size='sm'
@@ -509,39 +480,27 @@ export function ThemeStudio() {
               aria-expanded={panel}
               onPress={() => setPanel((open) => !open)}
             >
-              Theme…
+              More settings
             </Button>
+
+            <SegmentedControl.Root
+              className='rail__scheme'
+              aria-label='Scheme'
+              selectionMode='single'
+              disallowEmptySelection
+              selectedKeys={[state.scheme]}
+              onSelectionChange={(keys) => {
+                const [next] = [...keys];
+                if (next) set('scheme')(next as 'light' | 'dark');
+              }}
+            >
+              <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
+              <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
+            </SegmentedControl.Root>
+
+
           </div>
 
-          <div className='rail__row rail__row--scale'>
-            <Scale
-              label='Tint'
-              value={state.neutralChroma}
-              min={0}
-              max={1}
-              step={0.05}
-              resolved={`${Math.round(state.neutralChroma * 100)}% cast`}
-              onChange={set('neutralChroma')}
-            />
-            <Scale
-              label='Density'
-              value={state.scale}
-              min={0.75}
-              max={1.5}
-              step={0.125}
-              resolved={`md control ${Math.round(CONTROL_MD * state.scale)}px`}
-              onChange={set('scale')}
-            />
-            <Scale
-              label='Radius'
-              value={state.radiusScale}
-              min={0}
-              max={2}
-              step={0.25}
-              resolved={`md corner ${Math.round(RADIUS_MD * state.radiusScale)}px`}
-              onChange={set('radiusScale')}
-            />
-          </div>
         </div>
 
         {panel ? (
@@ -613,6 +572,15 @@ export function ThemeStudio() {
               </Button>
             }
           >
+            <Scale
+              label='Tint'
+              value={state.neutralChroma}
+              min={0}
+              max={1}
+              step={0.05}
+              resolved={`${Math.round(state.neutralChroma * 100)}% cast`}
+              onChange={set('neutralChroma')}
+            />
             <Scale
               label='Density'
               value={state.scale}
@@ -781,25 +749,6 @@ export function ThemeStudio() {
                 <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
               </SegmentedControl.Root>
 
-              <SegmentedControl.Root
-                aria-label='Scheme'
-                selectionMode='single'
-                disallowEmptySelection
-                selectedKeys={[state.scheme]}
-                onSelectionChange={(keys) => {
-                  const [next] = [...keys];
-                  if (next) set('scheme')(next as 'light' | 'dark');
-                }}
-              >
-                <SegmentedControl.Item id='light'>
-                  <Sun size={14} />
-                  Light
-                </SegmentedControl.Item>
-                <SegmentedControl.Item id='dark'>
-                  <Moon size={14} />
-                  Dark
-                </SegmentedControl.Item>
-              </SegmentedControl.Root>
               </div>
             </div>
 

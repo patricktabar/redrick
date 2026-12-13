@@ -1570,9 +1570,13 @@ body {
 
 /* In the rail the three scales sit side by side: a slider that spans the window is a slider nobody
  * can aim, and three of them stacked made the rail taller than the canvas. */
-.rail__row--scale > * {
-  flex: 0 1 15rem;
-  min-inline-size: 11rem;
+/* One row: the families and More settings on the left, the scheme pushed to the far right. */
+.rail__row {
+  justify-content: flex-start;
+}
+
+.rail__scheme {
+  margin-inline-start: auto;
 }
 
 .rail__row--scale .ins__scale-value {
