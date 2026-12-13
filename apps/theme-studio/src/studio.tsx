@@ -774,6 +774,7 @@ export function ThemeStudio() {
                 {tab === 'type' ? (
                   <TypeSpecimen
                     state={state}
+                    tokens={theme.tokens}
                     choices={FONT_CHOICES.serif}
                     onPick={(serif) => set('serif')(serif)}
                   />

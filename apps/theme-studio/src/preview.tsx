@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { contrastRatio } from '@patricktabar/redrick-themes';
 import { ChevronRight } from 'lucide-react';
 import { LineChart } from '@patricktabar/redrick-react-charts';
 import { Avatar } from '@patricktabar/redrick-react/avatar';
@@ -590,12 +591,52 @@ export function ComponentGrid() {
 }
 
 // ── type specimen ───────────────────────────────────────────────────────────────────────────────
+const RAMP: { token: string; label: string }[] = [
+  { token: 'color.fg.default', label: 'fg' },
+  { token: 'color.fg.muted', label: 'muted' },
+  { token: 'color.fg.subtle', label: 'subtle' },
+  { token: 'color.fg.accent', label: 'accent' },
+  { token: 'color.border.subtle', label: 'border' },
+];
+
+/**
+ * The ramp with its numbers. The hexes and the ratios are read from the theme the studio just built, not
+ * typed into the markup: a specimen that states its own contrast is a claim, and this one is a measurement.
+ */
+function Ramp({ tokens }: { tokens: Record<string, string> }) {
+  const canvas = tokens['color.bg.canvas'];
+  return (
+    <ul className='ramp'>
+      {RAMP.map(({ token, label }) => {
+        const value = tokens[token];
+        const ratio = value && canvas && token.startsWith('color.fg.') ? contrastRatio(value, canvas) : null;
+        return (
+          <li
+            key={token}
+            className='ramp__sw'
+          >
+            <span
+              className='ramp__chip'
+              style={{ background: value }}
+            />
+            <b>{label}</b>
+            <span className='ramp__hex'>{value}</span>
+            <span className='ramp__ratio'>{ratio === null ? '—' : `${ratio.toFixed(1)}:1`}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function TypeSpecimen({
   state,
+  tokens,
   onPick,
   choices,
 }: {
   state: StudioState;
+  tokens: Record<string, string>;
   onPick: (serif: string) => void;
   choices: readonly string[];
 }) {
@@ -610,6 +651,7 @@ export function TypeSpecimen({
           average across the fleet.
         </p>
         <p className='specimen-mono'>apl-8f3c2 · feat/checkout-v2 · 202 accepted</p>
+        <Ramp tokens={tokens} />
         <p className='specimen-caption'>
           display and headline → <b>{state.serif}</b> · body and controls → <b>{state.sans}</b> · identifiers →{' '}
           <b>{state.mono}</b>

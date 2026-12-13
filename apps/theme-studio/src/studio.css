@@ -797,9 +797,22 @@ body {
   margin: 0;
   font-family: var(--rdk-font-family-display);
   font-size: var(--rdk-font-size-display-sm);
-  font-weight: var(--rdk-font-weight-semibold, 600);
+  /* The display role is light, not semibold: at this size the serif carries the weight by itself. */
+  font-weight: var(--rdk-font-weight-display, 350);
   line-height: 1.15;
   letter-spacing: -0.01em;
+  /* background-clip:text paints the border box, so the box has to hold the glyphs (see .block__display). */
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+@supports (background-clip: text) {
+  .specimen-display {
+    background-image: var(--rdk-material-gradient-linear);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .specimen-headline {
@@ -1412,4 +1425,49 @@ body {
   .materials {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ── the text ramp ────────────────────────────────────────────────────────────
+ * Four text steps and the border, each with its hex and its measured ratio on the
+ * canvas. The ratio is computed from the emitted theme, so it cannot be stale.
+ */
+.ramp {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.ramp__sw {
+  display: grid;
+  gap: 2px;
+}
+
+.ramp__chip {
+  display: block;
+  block-size: 34px;
+  border-radius: var(--rdk-radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-fg-default) 12%, transparent);
+  margin-block-end: 4px;
+}
+
+.ramp__sw b {
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  font-weight: var(--rdk-font-weight-medium);
+  color: var(--rdk-color-fg-default);
+}
+
+.ramp__hex {
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-color-fg-subtle);
+}
+
+.ramp__ratio {
+  font-family: var(--rdk-font-family-mono);
+  font-size: var(--rdk-font-size-xs);
+  color: var(--rdk-tone-success-on-subtle);
 }
