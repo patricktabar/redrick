@@ -481,7 +481,7 @@ export function ThemeStudio() {
               className='rail__more'
               aria-expanded={panel}
               aria-controls='theme-panel'
-              startIcon={
+              endIcon={
                 <ChevronDown
                   size={14}
                   className='rail__chevron'
@@ -492,20 +492,6 @@ export function ThemeStudio() {
               More settings
             </Button>
 
-            <SegmentedControl.Root
-              className='rail__scheme'
-              aria-label='Scheme'
-              selectionMode='single'
-              disallowEmptySelection
-              selectedKeys={[state.scheme]}
-              onSelectionChange={(keys) => {
-                const [next] = [...keys];
-                if (next) set('scheme')(next as 'light' | 'dark');
-              }}
-            >
-              <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
-              <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
-            </SegmentedControl.Root>
 
 
           </div>
@@ -788,6 +774,21 @@ export function ThemeStudio() {
                   <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
                   <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
                 </SegmentedControl.Root>
+
+                <SegmentedControl.Root
+                  aria-label='Scheme'
+                  selectionMode='single'
+                  disallowEmptySelection
+                  selectedKeys={[state.scheme]}
+                  onSelectionChange={(keys) => {
+                    const [next] = [...keys];
+                    if (next) set('scheme')(next as 'light' | 'dark');
+                  }}
+                >
+                  <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
+                  <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
+                    </SegmentedControl.Root>
+
               </div>
             </div>
           </div>
