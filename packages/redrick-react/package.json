@@ -331,6 +331,11 @@
       "import": "./dist/components/rating/index.js"
     },
     "./rating/styles.css": "./dist/components/rating/rating.css",
+    "./schedule": {
+      "types": "./dist/components/schedule/index.d.ts",
+      "import": "./dist/components/schedule/index.js"
+    },
+    "./schedule/styles.css": "./dist/components/schedule/schedule.css",
     "./scroll-area": {
       "types": "./dist/components/scroll-area/index.d.ts",
       "import": "./dist/components/scroll-area/index.js"

@@ -1,0 +1,619 @@
+/*
+ * Schedule — month, week and day on one set of tokens.
+ *
+ * Three decisions this sheet encodes:
+ *
+ * 1. The time scale is not here. `--rdk-schedule-hour-height` is written by the component from
+ *    `useSchedule({ hourHeight })`, and the same number positions the blocks. A grid in CSS and
+ *    positions in JS drift the moment one of them changes without the other.
+ * 2. Texture marks the block, never the canvas: a shallow gradient of the block's own tone, top to
+ *    bottom, so the surface stays quiet and an event still reads as an object.
+ * 3. Two events in one slot either split or stack. Split when the starts differ, stack (glass) when
+ *    they are the same, because a 50/50 split of two identical starts leaves neither title readable.
+ */
+
+.rdk-schedule {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  background: var(--rdk-color-bg-surface);
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-surface);
+  box-shadow: var(--rdk-shadow-surface);
+  overflow: clip;
+  color: var(--rdk-color-fg-default);
+  font-size: var(--rdk-font-size-body-sm);
+}
+
+/* ── header ──────────────────────────────────────────────────────────────────────────────────── */
+
+.rdk-schedule__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rdk-space-200);
+  padding: var(--rdk-space-300) var(--rdk-space-600);
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__title {
+  margin: 0;
+  min-inline-size: 0;
+  font-family: var(--rdk-font-family-serif);
+  font-size: var(--rdk-font-size-title-md);
+  font-weight: var(--rdk-font-weight-title-md);
+  letter-spacing: -0.01em;
+}
+
+.rdk-schedule__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--rdk-space-100);
+  margin-inline-start: auto;
+}
+
+.rdk-schedule__step,
+.rdk-schedule__today {
+  block-size: var(--rdk-space-control-height);
+  font: inherit;
+  color: var(--rdk-color-fg-default);
+  background: var(--rdk-color-bg-surface);
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-control);
+  cursor: pointer;
+}
+
+.rdk-schedule__step {
+  inline-size: var(--rdk-space-control-height);
+  display: grid;
+  place-items: center;
+}
+
+.rdk-schedule__today {
+  padding-inline: var(--rdk-space-150);
+  font-weight: var(--rdk-font-weight-label-md);
+}
+
+.rdk-schedule__step:hover,
+.rdk-schedule__today:hover {
+  background: var(--rdk-color-bg-hover);
+}
+
+.rdk-schedule__step:focus-visible,
+.rdk-schedule__today:focus-visible,
+.rdk-schedule__switch-tab:focus-visible,
+.rdk-schedule__chip:focus-visible,
+.rdk-schedule__event:focus-visible {
+  outline: 2px solid var(--rdk-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.rdk-schedule__chevron {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.rdk-schedule__switch {
+  display: inline-flex;
+  gap: var(--rdk-space-25);
+  padding: 2px;
+  background: var(--rdk-color-bg-sunken);
+  border-radius: var(--rdk-radius-control);
+}
+
+.rdk-schedule__switch-tab {
+  font: inherit;
+  font-weight: var(--rdk-font-weight-label-md);
+  color: var(--rdk-color-fg-muted);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--rdk-radius-control) - 2px);
+  padding-block: var(--rdk-space-100);
+  padding-inline: var(--rdk-space-150);
+  cursor: pointer;
+}
+
+.rdk-schedule__switch-tab[aria-selected='true'] {
+  background: var(--rdk-color-bg-surface);
+  color: var(--rdk-color-fg-default);
+  box-shadow: var(--rdk-shadow-surface);
+}
+
+/* ── month ───────────────────────────────────────────────────────────────────────────────────── */
+
+.rdk-schedule__views {
+  min-inline-size: 0;
+}
+
+.rdk-schedule__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__weekdays span {
+  padding: var(--rdk-space-100) var(--rdk-space-150);
+  font-size: var(--rdk-font-size-label-sm);
+  font-weight: var(--rdk-font-weight-label-sm);
+  color: var(--rdk-color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rdk-schedule__weeks {
+  display: flex;
+  flex-direction: column;
+}
+
+.rdk-schedule__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-block-size: 7rem;
+}
+
+.rdk-schedule__day {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-inline-size: 0;
+  padding: var(--rdk-space-100);
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__weeks > .rdk-schedule__week:last-child .rdk-schedule__day {
+  border-block-end: 0;
+}
+
+.rdk-schedule__day:nth-child(7n) {
+  border-inline-end: 0;
+}
+
+.rdk-schedule__day[data-outside] {
+  background: var(--rdk-color-bg-sunken);
+  color: var(--rdk-color-fg-subtle);
+}
+
+.rdk-schedule__day-number {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: var(--rdk-radius-full);
+  font-size: var(--rdk-font-size-label-sm);
+  font-weight: var(--rdk-font-weight-label-sm);
+  color: var(--rdk-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rdk-schedule__day[data-today] .rdk-schedule__day-number {
+  background: var(--rdk-color-fg-accent);
+  color: var(--rdk-color-fg-on-accent);
+}
+
+.rdk-schedule__chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-inline-size: 0;
+}
+
+.rdk-schedule__chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 0;
+  padding: 3px 6px;
+  border-radius: var(--rdk-radius-sm);
+  font-size: var(--rdk-font-size-label-sm);
+  font-weight: var(--rdk-font-weight-label-sm);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  background: var(--rdk-schedule-tone-surface, var(--rdk-tone-neutral-subtle));
+  color: var(--rdk-schedule-tone-ink, var(--rdk-tone-neutral-on-subtle));
+}
+
+.rdk-schedule__chip[data-tone='info'],
+.rdk-schedule__event[data-tone='info'] {
+  --rdk-schedule-tone-surface: var(--rdk-tone-info-subtle);
+  --rdk-schedule-tone-ink: var(--rdk-tone-info-on-subtle);
+}
+
+.rdk-schedule__chip[data-tone='success'],
+.rdk-schedule__event[data-tone='success'] {
+  --rdk-schedule-tone-surface: var(--rdk-tone-success-subtle);
+  --rdk-schedule-tone-ink: var(--rdk-tone-success-on-subtle);
+}
+
+.rdk-schedule__chip[data-tone='warning'],
+.rdk-schedule__event[data-tone='warning'] {
+  --rdk-schedule-tone-surface: var(--rdk-tone-warning-subtle);
+  --rdk-schedule-tone-ink: var(--rdk-tone-warning-on-subtle);
+}
+
+.rdk-schedule__chip[data-tone='danger'],
+.rdk-schedule__event[data-tone='danger'] {
+  --rdk-schedule-tone-surface: var(--rdk-tone-danger-subtle);
+  --rdk-schedule-tone-ink: var(--rdk-tone-danger-on-subtle);
+}
+
+.rdk-schedule__chip[data-tone='accent'],
+.rdk-schedule__event[data-tone='accent'] {
+  --rdk-schedule-tone-surface: var(--rdk-color-accent-bg);
+  --rdk-schedule-tone-ink: var(--rdk-color-fg-on-accent);
+}
+
+.rdk-schedule__chip-dot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--rdk-radius-full);
+  background: currentColor;
+}
+
+.rdk-schedule__chip-time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.rdk-schedule__chip-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdk-schedule__more {
+  padding-inline: 6px;
+  font-size: var(--rdk-font-size-label-sm);
+  color: var(--rdk-color-fg-muted);
+}
+
+/* A chip has no column to widen into: the state spends a second line instead. */
+.rdk-schedule__chip:hover,
+.rdk-schedule__chip:focus-visible {
+  align-items: flex-start;
+  white-space: normal;
+  overflow: visible;
+}
+
+.rdk-schedule__chip:hover .rdk-schedule__chip-label,
+.rdk-schedule__chip:focus-visible .rdk-schedule__chip-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+.rdk-schedule__dots {
+  display: none;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+
+.rdk-schedule__dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: var(--rdk-radius-full);
+  background: var(--rdk-schedule-tone-ink, var(--rdk-tone-neutral-on-subtle));
+}
+
+.rdk-schedule__dot[data-tone='info'] {
+  --rdk-schedule-tone-ink: var(--rdk-tone-info-on-subtle);
+}
+
+.rdk-schedule__dot[data-tone='success'] {
+  --rdk-schedule-tone-ink: var(--rdk-tone-success-on-subtle);
+}
+
+.rdk-schedule__dot[data-tone='warning'] {
+  --rdk-schedule-tone-ink: var(--rdk-tone-warning-on-subtle);
+}
+
+.rdk-schedule__dot[data-tone='danger'] {
+  --rdk-schedule-tone-ink: var(--rdk-tone-danger-on-subtle);
+}
+
+.rdk-schedule__dot-more {
+  font-size: var(--rdk-font-size-label-sm);
+  color: var(--rdk-color-fg-muted);
+}
+
+/* ── week and day ────────────────────────────────────────────────────────────────────────────── */
+
+.rdk-schedule__cols-head,
+.rdk-schedule__allday,
+.rdk-schedule__week-grid {
+  display: grid;
+  grid-template-columns: var(--rdk-schedule-gutter, 3.5rem) repeat(var(--rdk-schedule-columns, 7), minmax(0, 1fr));
+}
+
+.rdk-schedule__cols-head {
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__cols-gutter {
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__col-head {
+  padding-block: var(--rdk-space-100);
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  text-align: center;
+}
+
+.rdk-schedule__col-head:last-child {
+  border-inline-end: 0;
+}
+
+.rdk-schedule__col-head b {
+  display: block;
+  font-size: var(--rdk-font-size-label-sm);
+  font-weight: var(--rdk-font-weight-label-sm);
+  color: var(--rdk-color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rdk-schedule__col-head span {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-block-start: 2px;
+  border-radius: var(--rdk-radius-full);
+  font-weight: var(--rdk-font-weight-label-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.rdk-schedule__col-head[data-today] span {
+  background: var(--rdk-color-fg-accent);
+  color: var(--rdk-color-fg-on-accent);
+}
+
+.rdk-schedule__allday {
+  border-block-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__allday-label {
+  padding: var(--rdk-space-50) var(--rdk-space-100);
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  font-size: var(--rdk-font-size-label-sm);
+  color: var(--rdk-color-fg-subtle);
+}
+
+.rdk-schedule__allday-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-block-size: 1.75rem;
+  padding: 3px;
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__allday-cell:last-child {
+  border-inline-end: 0;
+}
+
+.rdk-schedule__week-grid {
+  block-size: calc(var(--rdk-schedule-hour-height, 44px) * 12);
+  overflow-y: auto;
+}
+
+.rdk-schedule__hours {
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+}
+
+.rdk-schedule__hours span {
+  display: block;
+  block-size: var(--rdk-schedule-hour-height, 44px);
+  padding-block-start: 2px;
+  padding-inline-end: 6px;
+  text-align: end;
+  font-size: var(--rdk-font-size-label-sm);
+  color: var(--rdk-color-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.rdk-schedule__col {
+  position: relative;
+  min-inline-size: 0;
+  border-inline-end: 1px solid var(--rdk-color-border-subtle);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--rdk-color-border-subtle) 0 1px,
+    transparent 1px var(--rdk-schedule-hour-height, 44px)
+  );
+}
+
+.rdk-schedule__col:last-child {
+  border-inline-end: 0;
+}
+
+.rdk-schedule__col[data-weekend] {
+  background-color: color-mix(in oklab, var(--rdk-color-bg-sunken) 55%, transparent);
+}
+
+.rdk-schedule__event {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 3px;
+  padding: 3px 6px;
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--rdk-radius-sm);
+  font-size: var(--rdk-font-size-label-sm);
+  line-height: 1.2;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--rdk-schedule-tone-ink, var(--rdk-tone-neutral-on-subtle));
+  background-color: var(--rdk-schedule-tone-surface, var(--rdk-tone-neutral-subtle));
+  background-image: linear-gradient(
+    180deg,
+    var(--rdk-schedule-tone-surface, var(--rdk-tone-neutral-subtle)) 0%,
+    color-mix(
+        in oklab,
+        var(--rdk-schedule-tone-surface, var(--rdk-tone-neutral-subtle)) 88%,
+        var(--rdk-schedule-tone-ink, var(--rdk-tone-neutral-on-subtle)) 12%
+      )
+      100%
+  );
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 90ms ease;
+}
+
+.rdk-schedule__event-title,
+.rdk-schedule__event-meta {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdk-schedule__event-title {
+  font-weight: var(--rdk-font-weight-label-md);
+}
+
+.rdk-schedule__event-meta {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* A block of 45 minutes or less has room for one line: the meta line is the one that goes. */
+.rdk-schedule__event[data-short] {
+  padding-block: 2px;
+}
+
+.rdk-schedule__event[data-short] .rdk-schedule__event-meta {
+  display: none;
+}
+
+.rdk-schedule__event[data-lane='left'] {
+  inset-inline-end: calc(50% + 2px);
+}
+
+.rdk-schedule__event[data-lane='right'] {
+  inset-inline-start: calc(50% + 2px);
+}
+
+/* Same start: the second block is glass, so the first is still visible under it. */
+.rdk-schedule__event[data-lane='stack'] {
+  inset-inline-start: 28px;
+  z-index: 2;
+  background-color: color-mix(in oklab, var(--rdk-schedule-tone-surface) 52%, transparent);
+  background-image: none;
+  -webkit-backdrop-filter: blur(5px) saturate(150%);
+  backdrop-filter: blur(5px) saturate(150%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, currentColor 18%, transparent),
+    0 2px 10px rgb(0 0 0 / 0.14);
+}
+
+/* The state gives the block back the width the neighbour took away. */
+.rdk-schedule__event:hover,
+.rdk-schedule__event:focus-visible,
+.rdk-schedule__event[data-selected] {
+  inset-inline: 0;
+  z-index: 6;
+  background-color: var(--rdk-schedule-tone-surface, var(--rdk-tone-neutral-subtle));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, currentColor 20%, transparent),
+    0 8px 22px rgb(0 0 0 / 0.16);
+}
+
+.rdk-schedule__event:hover .rdk-schedule__event-title,
+.rdk-schedule__event:focus-visible .rdk-schedule__event-title,
+.rdk-schedule__event[data-selected] .rdk-schedule__event-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+/* Selection is not hover: it stays, so the surface deepens one step in its own tone. */
+.rdk-schedule__event[data-selected] {
+  background-color: color-mix(in oklab, var(--rdk-schedule-tone-surface) 88%, var(--rdk-schedule-tone-ink) 12%);
+}
+
+.rdk-schedule__event:active {
+  transform: scale(0.995);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.16);
+}
+
+/* Above the block's fill, under its words: an hour marker, not a strikethrough. */
+.rdk-schedule__now {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  border-block-start: 1px solid var(--rdk-color-fg-danger);
+}
+
+.rdk-schedule__now::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -4px;
+  inset-block-start: -4px;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: var(--rdk-radius-full);
+  background: var(--rdk-color-fg-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdk-schedule__event {
+    transition: none;
+  }
+}
+
+/* ── narrow viewports ───────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 720px) {
+  .rdk-schedule__header {
+    padding: var(--rdk-space-200) var(--rdk-space-300);
+  }
+
+  .rdk-schedule__weekdays span {
+    padding-inline: 6px;
+    font-size: 0.625rem;
+  }
+
+  .rdk-schedule__week {
+    min-block-size: 4.5rem;
+  }
+
+  .rdk-schedule__day {
+    padding: 4px;
+    gap: 2px;
+  }
+
+  /* A chip of 46px has no room for a title: the dots row takes over. */
+  .rdk-schedule__chips {
+    display: none;
+  }
+
+  .rdk-schedule__dots {
+    display: flex;
+  }
+
+  .rdk-schedule__cols-head,
+  .rdk-schedule__allday,
+  .rdk-schedule__week-grid {
+    grid-template-columns: var(--rdk-schedule-gutter, 2.5rem) repeat(
+        var(--rdk-schedule-columns, 7),
+        minmax(0, 1fr)
+      );
+  }
+
+  .rdk-schedule__event {
+    padding: 2px 4px;
+  }
+
+  .rdk-schedule__event-title,
+  .rdk-schedule__event-meta {
+    font-size: 0.625rem;
+  }
+}

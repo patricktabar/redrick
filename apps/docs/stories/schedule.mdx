@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './schedule.stories';
+
+<Meta of={Stories} />
+
+# Schedule
+
+A month, a week and a day, for anything with a start: appointments, deadlines, shifts.
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## One hook, and parts that do not calculate
+
+`useSchedule` returns the window, the days, every event already placed on its day and its lane, the
+title in the caller's locale, and the navigation. The parts render that answer and nothing else:
+
+| Part | Job |
+| --- | --- |
+| `Schedule` | the shell; provides the hook's answer through context |
+| `Schedule.Header` / `.Title` / `.Nav` / `.ViewSwitcher` | the chrome |
+| `Schedule.Views` | month grid, or the all-day row and the week grid |
+| `Schedule.MonthGrid` / `.WeekGrid` / `.AllDayRow` | the three surfaces |
+| `Schedule.EventBlock` | one block: tone, lane, short, selected |
+
+The consumer owns the event model. A `ScheduleEvent` is `{ id, title, start, end, allDay?, tone?, meta? }` —
+no calendar library types, no `CalendarDate` in the middle of your database rows.
+
+## The scale is declared once
+
+```ts
+const schedule = useSchedule({ events, hourHeight: 44, dayStart: 7, dayEnd: 19 });
+```
+
+`hourHeight` is written to `--rdk-schedule-hour-height` and used to position every block. Change it and the
+grid, the labels and the blocks move together. A grid in CSS and positions in JS is how a calendar drifts
+half an hour apart on the first density change.
+
+## Two events in one slot have one rule
+
+- **Different starts** → side by side: the stagger already gives each one a readable band.
+- **The same start** → the second stacks over the first, and the pane goes glass (`backdrop-filter`), so the
+  block underneath still shows through. A 50/50 split of two identical starts leaves neither title readable.
+
+The state gives the block back the width the neighbour took away: hover, keyboard focus and selection all
+take the full column and widen the title to two lines. Selection is the consumer's state — pass
+`selectedId` and `onSelect` — and it renders as one step deeper in the block's own tone, not as a ring.
+
+## Narrow viewports
+
+```ts
+useSchedule({ events, weekDays: 3 }); // a week of seven 46px columns is not a week
+```
+
+Seven columns at 390px leave 46px each: the month chips become dots, and the week starts on the day you are
+looking at. Pass `weekDays: 3` from a media query in the app — the hook does not sniff the viewport.
+
+## Rules
+
+- **Texture on the block, never on the canvas.** A shallow gradient of the block's own tone; the surface
+  stays quiet and an event still reads as an object.
+- **The hour line goes over the block, under its words.** A marker that hides behind an event is not a
+  marker; one that strikes the title is a bug.
+- **`labels` is the caller's.** The component ships English defaults and nothing else.
+- **Regressions here are pixels, not snapshots.** The four stories — month, week, day, narrow — are the
+  surface to screenshot when a token moves.
