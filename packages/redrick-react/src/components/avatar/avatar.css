@@ -1,23 +1,99 @@
 @layer rdk.components {
+  /*
+   * Ring, gap, fill — three layers in one circle. The root paints the ring (a box-shadow, so it cannot be
+   * clipped) and the gap (its own background, showing the surface behind); the picture or the fallback
+   * paints the fill inside it.
+   *
+   * The gap is a variable because the colour behind an avatar is not always the page: on a card it must be
+   * the card's surface, or the cut-out reads as a hole punched through the layout.
+   */
   .rdk-avatar {
     --rdk-avatar-size: var(--rdk-space-800);
+    --rdk-avatar-gap: 2px;
+    --rdk-avatar-ring-width: 1px;
+    --rdk-avatar-gap-color: var(--rdk-color-bg-surface);
     --rdk-avatar-bg: var(--rdk-tone-neutral-subtle);
     --rdk-avatar-fg: var(--rdk-tone-neutral-text);
-    --rdk-avatar-ring: var(--rdk-color-bg-surface);
+    --rdk-avatar-ring: var(--rdk-tone-neutral-border);
 
     position: relative;
     display: inline-grid;
     flex: none;
     place-items: center;
-    overflow: hidden;
     inline-size: var(--rdk-avatar-size);
     block-size: var(--rdk-avatar-size);
     border-radius: var(--rdk-radius-pill);
-    background: var(--rdk-avatar-bg);
+    padding: var(--rdk-avatar-gap);
+    background: var(--rdk-avatar-gap-color);
+    box-shadow: 0 0 0 var(--rdk-avatar-ring-width) var(--rdk-avatar-ring);
     color: var(--rdk-avatar-fg);
     font-size: calc(var(--rdk-avatar-size) * 0.375);
     font-weight: var(--rdk-font-weight-label-md);
     line-height: 1;
+  }
+
+  /*
+   * A tone is five values; a variant picks three of them. Written as two rule families instead of twelve
+   * because CSS cannot index a custom property by another one.
+   */
+  .rdk-avatar[data-tone='accent'] {
+    --rdk-avatar-solid: var(--rdk-tone-accent-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-accent-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-accent-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-accent-text);
+    --rdk-avatar-edge: var(--rdk-tone-accent-border);
+  }
+
+  .rdk-avatar[data-tone='info'] {
+    --rdk-avatar-solid: var(--rdk-tone-info-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-info-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-info-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-info-text);
+    --rdk-avatar-edge: var(--rdk-tone-info-border);
+  }
+
+  .rdk-avatar[data-tone='success'] {
+    --rdk-avatar-solid: var(--rdk-tone-success-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-success-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-success-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-success-text);
+    --rdk-avatar-edge: var(--rdk-tone-success-border);
+  }
+
+  .rdk-avatar[data-tone='warning'] {
+    --rdk-avatar-solid: var(--rdk-tone-warning-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-warning-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-warning-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-warning-text);
+    --rdk-avatar-edge: var(--rdk-tone-warning-border);
+  }
+
+  .rdk-avatar[data-tone='danger'] {
+    --rdk-avatar-solid: var(--rdk-tone-danger-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-danger-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-danger-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-danger-text);
+    --rdk-avatar-edge: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-avatar[data-tone='neutral'] {
+    --rdk-avatar-solid: var(--rdk-tone-neutral-solid);
+    --rdk-avatar-on-solid: var(--rdk-tone-neutral-on-solid);
+    --rdk-avatar-wash: var(--rdk-tone-neutral-subtle);
+    --rdk-avatar-ink: var(--rdk-tone-neutral-text);
+    --rdk-avatar-edge: var(--rdk-tone-neutral-border);
+  }
+
+  .rdk-avatar[data-variant='solid'] {
+    --rdk-avatar-bg: var(--rdk-avatar-solid);
+    --rdk-avatar-fg: var(--rdk-avatar-on-solid);
+    --rdk-avatar-ring: var(--rdk-avatar-solid);
+  }
+
+  .rdk-avatar[data-variant='subtle'] {
+    --rdk-avatar-bg: var(--rdk-avatar-wash);
+    --rdk-avatar-fg: var(--rdk-avatar-ink);
+    --rdk-avatar-ring: var(--rdk-avatar-edge);
   }
 
   .rdk-avatar[data-shape='rounded'] {
@@ -27,6 +103,21 @@
   /* 20px: there is no primitive at this step, so it is derived rather than invented as a literal. */
   .rdk-avatar[data-size='xs'] {
     --rdk-avatar-size: calc(var(--rdk-space-400) * 1.25);
+  }
+
+  /* A 1.5px ring on a 20px circle is a smudge; a 1px ring on a 56px one disappears. */
+  .rdk-avatar[data-size='xs'],
+  .rdk-avatar[data-size='sm'] {
+    --rdk-avatar-ring-width: 1px;
+  }
+
+  .rdk-avatar[data-size='md'],
+  .rdk-avatar[data-size='lg'] {
+    --rdk-avatar-ring-width: 1.5px;
+  }
+
+  .rdk-avatar[data-size='xl'] {
+    --rdk-avatar-ring-width: 2px;
   }
 
   .rdk-avatar[data-size='sm'] {
@@ -56,7 +147,7 @@
     inline-size: max(8px, calc(var(--rdk-avatar-size) * 0.28));
     block-size: max(8px, calc(var(--rdk-avatar-size) * 0.28));
     border-radius: var(--rdk-radius-pill);
-    border: 2px solid var(--rdk-avatar-ring);
+    border: 2px solid var(--rdk-avatar-gap-color);
     background: var(--rdk-tone-neutral-solid);
   }
 
@@ -89,6 +180,7 @@
     place-items: center;
     inline-size: 100%;
     block-size: 100%;
+    background: var(--rdk-avatar-bg);
     user-select: none;
   }
 
@@ -98,7 +190,8 @@
   }
 
   .rdk-avatar-group .rdk-avatar {
-    border: 2px solid var(--rdk-avatar-ring);
+    /* Stacked avatars overlap: the gap colour is what separates one circle from the next. */
+    box-shadow: 0 0 0 2px var(--rdk-avatar-gap-color), 0 0 0 3px var(--rdk-avatar-ring);
   }
 
   .rdk-avatar-group .rdk-avatar + .rdk-avatar {
