@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-code-editor {
     /* The same mapping the CodeBlock draws, so an editor and a block in one page cannot disagree. */
-    --rdk-syntax-comment: var(--rdk-color-fg-subtle);
+    --rdk-syntax-comment: var(--rdk-color-fg-muted);
     --rdk-syntax-keyword: var(--rdk-tone-accent-text);
     --rdk-syntax-string: var(--rdk-tone-success-text);
     --rdk-syntax-number: var(--rdk-tone-warning-text);

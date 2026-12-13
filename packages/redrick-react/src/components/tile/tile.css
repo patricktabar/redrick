@@ -53,7 +53,7 @@
 
   .rdk-tile__meta {
     flex: none;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;

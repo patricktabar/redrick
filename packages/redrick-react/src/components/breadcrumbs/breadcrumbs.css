@@ -44,7 +44,7 @@
   .rdk-breadcrumbs__item:not(:last-of-type)::after {
     content: '/';
     padding-inline: var(--rdk-space-100);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     user-select: none;
   }
 

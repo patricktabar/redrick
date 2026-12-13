@@ -19,6 +19,9 @@ const PAIRS: Array<{ label: string; fg: string; bg: string; required: number }> 
   { label: 'body text on canvas', fg: 'color.fg.default', bg: 'color.bg.canvas', required: 7 },
   { label: 'body text on surface', fg: 'color.fg.default', bg: 'color.bg.surface', required: 7 },
   { label: 'muted text on canvas', fg: 'color.fg.muted', bg: 'color.bg.canvas', required: 4.5 },
+  // The tertiary step is large-text only, so its floor is 3:1 — and the pair exists so the rule is
+  // measured instead of documented.
+  { label: 'tertiary text on canvas (large)', fg: 'color.fg.subtle', bg: 'color.bg.canvas', required: 3 },
   { label: 'accent solid label', fg: 'color.accent.fg', bg: 'color.accent.bg', required: 4.5 },
   { label: 'info solid label', fg: 'tone.info.on-solid', bg: 'tone.info.solid', required: 4.5 },
   { label: 'control border on canvas', fg: 'color.border.default', bg: 'color.bg.canvas', required: 3 },

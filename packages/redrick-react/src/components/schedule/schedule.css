@@ -171,7 +171,7 @@
 
 .rdk-schedule__day[data-outside] {
   background: var(--rdk-color-bg-sunken);
-  color: var(--rdk-color-fg-subtle);
+  color: var(--rdk-color-fg-muted);
 }
 
 .rdk-schedule__day-number {
@@ -382,7 +382,7 @@
   padding: var(--rdk-space-50) var(--rdk-space-100);
   border-inline-end: 1px solid var(--rdk-color-border-subtle);
   font-size: var(--rdk-font-size-label-sm);
-  color: var(--rdk-color-fg-subtle);
+  color: var(--rdk-color-fg-muted);
 }
 
 .rdk-schedule__allday-cell {
@@ -414,7 +414,7 @@
   padding-inline-end: 6px;
   text-align: end;
   font-size: var(--rdk-font-size-label-sm);
-  color: var(--rdk-color-fg-subtle);
+  color: var(--rdk-color-fg-muted);
   font-variant-numeric: tabular-nums;
 }
 

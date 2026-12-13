@@ -5,7 +5,7 @@
    */
   .rdk-code {
     --rdk-code-ink: var(--rdk-color-fg-default);
-    --rdk-syntax-comment: var(--rdk-color-fg-subtle);
+    --rdk-syntax-comment: var(--rdk-color-fg-muted);
     --rdk-syntax-punctuation: var(--rdk-color-fg-muted);
     --rdk-syntax-name: var(--rdk-tone-accent-text);
     --rdk-syntax-keyword: var(--rdk-tone-accent-text);
@@ -65,7 +65,7 @@
   .rdk-code__mark {
     flex: 0 0 auto;
     inline-size: 1.75ch;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     text-align: center;
     font-weight: 600;
     user-select: none;
@@ -112,7 +112,7 @@
     flex: 0 0 auto;
     width: 2.5ch;
     padding-inline-end: var(--rdk-space-300);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     text-align: end;
     user-select: none;
     font-variant-numeric: tabular-nums;

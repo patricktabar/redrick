@@ -49,7 +49,7 @@
   }
 
   .rdk-description-list[data-layout='inline'] .rdk-description-list__term {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-description-list__details {
@@ -64,14 +64,14 @@
   }
 
   .rdk-description-list__hint {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }
 
   /* An em dash for an absent value: the row keeps its place, and the absence is stated. */
   .rdk-description-list__empty {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   @media (max-width: 640px) {

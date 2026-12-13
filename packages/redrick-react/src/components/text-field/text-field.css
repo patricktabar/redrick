@@ -33,7 +33,7 @@
   }
 
   .rdk-field__control::placeholder {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-field__control[data-hovered] {
@@ -149,7 +149,7 @@
   .rdk-field__count {
     display: block;
     margin-block-start: var(--rdk-space-50);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-xs);
     font-variant-numeric: tabular-nums;

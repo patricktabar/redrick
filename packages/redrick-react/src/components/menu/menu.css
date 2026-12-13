@@ -99,7 +99,7 @@
   }
 
   .rdk-menu__item[data-disabled] {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     cursor: not-allowed;
   }
 
@@ -227,7 +227,7 @@
 
   .rdk-menu__empty-icon {
     display: inline-flex;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-menu__empty-title {

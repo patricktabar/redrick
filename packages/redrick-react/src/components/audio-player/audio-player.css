@@ -67,7 +67,7 @@
 
   .rdk-audio__description {
     margin: 0;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }
@@ -82,7 +82,7 @@
   .rdk-audio__time {
     display: flex;
     gap: var(--rdk-space-100);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-mono, monospace);
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;

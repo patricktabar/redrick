@@ -312,12 +312,12 @@
   }
 
   .rdk-footnote-list__index {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-variant-numeric: tabular-nums;
   }
 
   .rdk-footnote-list__back {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     text-decoration: none;
     opacity: 0;
     transition: opacity var(--rdk-motion-duration) var(--rdk-motion-ease);

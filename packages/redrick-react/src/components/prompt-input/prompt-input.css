@@ -39,7 +39,7 @@
   }
 
   .rdk-prompt__textarea::placeholder {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-prompt__actions {
@@ -63,7 +63,7 @@
 
   .rdk-prompt__button:disabled {
     background: var(--rdk-color-bg-surface);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     cursor: not-allowed;
   }
 
@@ -90,7 +90,7 @@
   .rdk-prompt__hint {
     margin: 0;
     padding-inline-start: var(--rdk-space-200);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }

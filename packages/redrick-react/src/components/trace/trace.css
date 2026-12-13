@@ -60,7 +60,7 @@
   .rdk-trace__chevron {
     flex: none;
     margin-inline-start: auto;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     transition: rotate var(--rdk-duration-fast, 120ms) var(--rdk-ease-standard, ease);
   }
 
@@ -80,7 +80,7 @@
     flex: none;
     inline-size: 16px;
     block-size: 16px;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-trace__glyph[data-status='done'] {
@@ -122,14 +122,14 @@
   .rdk-trace__meta {
     flex: none;
     margin-inline-start: auto;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;
   }
 
   .rdk-trace__item[data-status='pending'] .rdk-trace__title {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-trace__item[data-status='error'] .rdk-trace__title {
