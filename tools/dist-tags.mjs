@@ -66,6 +66,7 @@ if (process.argv.includes('--self-test')) {
 const run = (args) => execFileSync('npm', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 let removed = 0;
+let blocked = 0;
 for (const pkg of packages) {
   let tags;
   try {
@@ -86,10 +87,30 @@ for (const pkg of packages) {
       removed += 1;
       continue;
     }
-    run(['dist-tag', 'rm', pkg, tag]);
-    console.log(`[dist-tags] removed ${pkg} ${tag} → ${tagged} (published ${version})`);
-    removed += 1;
+    try {
+      run(['dist-tag', 'rm', pkg, tag]);
+      console.log(`[dist-tags] removed ${pkg} ${tag} → ${tagged} (published ${version})`);
+      removed += 1;
+    } catch (error) {
+      /*
+       * A cleanup that runs *after* the publish cannot fail the release: the versions are already on the
+       * registry, and a red run there reads as "the release failed" when it did not. A granular token
+       * without dist-tag permission answers 403 here — the 0.7.0 run died on exactly that, and the tag it
+       * could not remove was `next` → 0.1.0. Say it loudly, leave it to a person.
+       */
+      const message = String(error.stderr ?? error.message)
+        .split('\n')
+        .find((line) => line.includes('error'));
+      console.error(
+        `[dist-tags] cannot remove ${pkg} ${tag} → ${tagged}: ${message?.trim() ?? 'unknown error'} — ` +
+          'a token that can publish does not always carry dist-tag permission; run `npm dist-tag rm` with one that does',
+      );
+      blocked += 1;
+    }
   }
 }
 
-console.log(`[dist-tags] ${removed === 0 ? 'nothing stale' : `${removed} stale tag(s) ${dryRun ? 'to remove' : 'removed'}`}`);
+console.log(
+  `[dist-tags] ${removed === 0 ? 'nothing removed' : `${removed} stale tag(s) ${dryRun ? 'to remove' : 'removed'}`}` +
+    (blocked ? `, ${blocked} left for a person` : ''),
+);
