@@ -25,10 +25,10 @@
     "assets": 200704
   },
   "redrick-react": {
-    "js": 111616,
+    "js": 113664,
     "css": 86016,
-    "assets": 72704,
-    "note": "devtools is opt-in: imported by path, never by the barrel",
+    "assets": 73728,
+    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, \u2026), which are API surface a consumer really receives",
     "exclude": [
       "dist/devtools/"
     ]
