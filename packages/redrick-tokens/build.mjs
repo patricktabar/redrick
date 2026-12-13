@@ -73,11 +73,23 @@ const tooltipTones = (scheme) =>
     : { bg: '{color.neutral.12}', fg: '{color.neutral.1}' };
 
 for (const variant of manifest.variants) {
-  const blocks = [{ selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant' }];
+  /*
+   * `color-scheme` belongs to the block, not to the page: a theme file has to carry it or a dark
+   * variant leaves native controls, scrollbars and `light-dark()` on the light scheme — the one part
+   * of "dark" the ramp cannot paint.
+   */
+  const declarations = [`color-scheme: ${variant.scheme}`];
+  const blocks = [
+    { selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant', declarations },
+  ];
   for (const [key, id] of defaults) {
     if (id !== variant.id) continue;
     const [family, scheme] = key.split(':');
-    blocks.push({ selector: `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`, layer: 'rdk.theme.family' });
+    blocks.push({
+      selector: `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`,
+      layer: 'rdk.theme.family',
+      declarations,
+    });
   }
   const themeTokens = mergeTokens(baseTokens, readJson(`./presets/${variant.file}`));
   const ladder = surfaceLadder(variant.scheme);

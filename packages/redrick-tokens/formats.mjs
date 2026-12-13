@@ -21,7 +21,18 @@ export const hooks = {
   formats: {
     'rdk/css': ({ dictionary, options }) => {
       const vars = formattedVariables({ format: 'css', dictionary, outputReferences: true, usesDtcg: true });
-      return options.blocks.map(({ selector, layer }) => `@layer ${layer} {\n${selector} {\n${vars}\n}\n}`).join('\n');
+      return options.blocks
+        .map(({ selector, layer, declarations = [] }) =>
+          [
+            `@layer ${layer} {`,
+            `${selector} {`,
+            vars,
+            ...declarations.map((declaration) => `  ${declaration};`),
+            `}`,
+            `}`,
+          ].join('\n'),
+        )
+        .join('\n');
     },
     'rdk/json': ({ dictionary }) =>
       JSON.stringify(
