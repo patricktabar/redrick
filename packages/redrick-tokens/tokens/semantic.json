@@ -733,7 +733,7 @@
     },
     "display": {
       "$type": "number",
-      "$value": "{fontWeight.display-sm}"
+      "$value": "{fontWeight.light}"
     },
     "metric": {
       "$type": "number",
@@ -842,6 +842,48 @@
     "inset-ring": {
       "$type": "shadow",
       "$value": "{shadow.inset-ring}"
+    }
+  },
+  "material": {
+    "gradient": {
+      "linear": {
+        "$type": "string",
+        "$value": "linear-gradient(135deg, {color.accent.9} 0%, {color.accent.11} 100%)",
+        "$description": "The display gradient: both ends are accent steps, never the accent against white."
+      },
+      "mesh": {
+        "$type": "string",
+        "$value": "radial-gradient(60% 60% at 20% 15%, {color.accent.9}, transparent 65%), radial-gradient(55% 55% at 85% 80%, {color.info.9}, transparent 62%)",
+        "$description": "Three-stop surface wash: the accent plus one tone, so a hero reads as paper and not as a flat fill."
+      }
+    },
+    "pattern": {
+      "grid": {
+        "$type": "string",
+        "$value": "radial-gradient(circle at 1px 1px, {color.neutral.8} 1px, transparent 0)"
+      },
+      "grid-size": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "hatch": {
+        "$type": "string",
+        "$value": "repeating-linear-gradient(45deg, {color.accent.9} 0 1px, transparent 1px 7px)"
+      }
+    },
+    "glass": {
+      "blur": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.neutral.1}"
+      },
+      "opacity": {
+        "$type": "number",
+        "$value": "0.55"
+      }
     }
   },
   "motion": {

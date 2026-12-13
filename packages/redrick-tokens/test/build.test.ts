@@ -106,3 +106,29 @@ describe('emitted CSS', () => {
     expect(css.trimEnd().endsWith('}')).toBe(true);
   });
 });
+
+describe('material tokens', () => {
+  it('emits the four materials with their references resolved', () => {
+    expect(css).toContain('--rdk-material-gradient-linear: linear-gradient(135deg, var(--rdk-color-accent-9)');
+    expect(css).toContain('--rdk-material-gradient-mesh: radial-gradient(');
+    expect(css).toContain('--rdk-material-pattern-grid: radial-gradient(circle at 1px 1px, var(--rdk-color-neutral-8)');
+    expect(css).toContain('--rdk-material-pattern-hatch: repeating-linear-gradient(45deg, var(--rdk-color-accent-9)');
+    expect(css).toContain('--rdk-material-pattern-grid-size: 12px;');
+    expect(css).toContain('--rdk-material-glass-blur: 14px;');
+    expect(css).toContain('--rdk-material-glass-surface: var(--rdk-color-neutral-1);');
+    expect(css).toContain('--rdk-material-glass-opacity: 0.55;');
+  });
+
+  it('never ships an unresolved DTCG reference inside a material', () => {
+    // A composite value is a string, so a broken reference would survive the build as literal "{color.x}"
+    // and reach a browser as an invalid gradient. This is the assertion that catches it.
+    const materials = [...css.matchAll(/--rdk-material-[a-z-]+:[^;]+;/g)].map((m) => m[0]);
+    expect(materials.length).toBeGreaterThanOrEqual(8);
+    for (const declaration of materials) expect(declaration).not.toMatch(/\{[a-z0-9.]+\}/i);
+  });
+
+  it('carries the display weight, one step below regular', () => {
+    expect(css).toContain('--rdk-font-weight-light: 350;');
+    expect(css).toContain('--rdk-font-weight-display: var(--rdk-font-weight-light);');
+  });
+});
