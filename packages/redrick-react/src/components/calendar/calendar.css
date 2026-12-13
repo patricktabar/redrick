@@ -1,10 +1,17 @@
 @layer rdk.components {
   .rdk-calendar {
     --rdk-calendar-cell: var(--rdk-space-control-height);
+    /*
+     * The calendar sits straight in the date picker's surface and pads it by 12, so a day cell's arc is
+     * that surface minus the padding — zero at the default scale. A family, not a number: a tighter
+     * popover, or a larger radius scale, moves the cell with it.
+     */
+    --rdk-calendar-radius: var(--rdk-radius-surface);
+    --rdk-calendar-padding: var(--rdk-space-300);
 
     display: grid;
     gap: var(--rdk-space-200);
-    padding: var(--rdk-space-300);
+    padding: var(--rdk-calendar-padding);
     font-family: var(--rdk-font-family-body-md);
     color: var(--rdk-color-fg-default);
     outline: none;
@@ -82,7 +89,7 @@
     justify-content: center;
     inline-size: var(--rdk-calendar-cell);
     block-size: var(--rdk-calendar-cell);
-    border-radius: var(--rdk-radius-sm);
+    border-radius: max(0px, calc(var(--rdk-calendar-radius) - var(--rdk-calendar-padding)));
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }

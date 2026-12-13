@@ -74,7 +74,7 @@
     justify-content: space-between;
     gap: var(--rdk-space-200);
     padding: var(--rdk-space-150) var(--rdk-space-200);
-    border-radius: var(--rdk-radius-inset);
+    border-radius: var(--rdk-radius-inset-surface);
     font-size: var(--rdk-font-size-body-md);
     cursor: pointer;
     outline: none;
