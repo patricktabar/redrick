@@ -244,6 +244,13 @@ export function BarChart({
 export function AreaChart({ data, series, xKey, stacked = false, showGrid, children, ...frame }: ChartProps) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
+  /*
+   * One gradient per series, and one id per chart: two charts on a page would otherwise share
+   * `url(#rdk-area-0)` and the second would paint the first's colours. `useId` gives a stable id per
+   * instance; the colons React puts in it are stripped because a fragment identifier has to survive
+   * `url()`.
+   */
+  const chartId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   return (
     <ChartFrame
       data={data}
@@ -266,6 +273,31 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, child
             showGrid={showGrid}
             rtl={rtl}
           />
+          <defs>
+            {series.map((s, index) => (
+              <linearGradient
+                key={s.key}
+                id={`${chartId}-${index}`}
+                x1='0'
+                y1='0'
+                x2='0'
+                y2='1'
+              >
+                {/* The series colour holds at the line and lets go at the baseline: a flat 18% wash
+                    reads as a coloured block, a gradient reads as a volume. */}
+                <stop
+                  offset='0%'
+                  stopColor={seriesColor(index)}
+                  stopOpacity={0.32}
+                />
+                <stop
+                  offset='100%'
+                  stopColor={seriesColor(index)}
+                  stopOpacity={0.02}
+                />
+              </linearGradient>
+            ))}
+          </defs>
           {series.map((s, index) => (
             <Area
               key={s.key}
@@ -274,8 +306,8 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, child
               name={s.label}
               stackId={stacked ? 'stack' : undefined}
               stroke={seriesColor(index)}
-              fill={seriesColor(index)}
-              fillOpacity={0.18}
+              fill={`url(#${chartId}-${index})`}
+              fillOpacity={1}
               strokeWidth={2}
             />
           ))}
