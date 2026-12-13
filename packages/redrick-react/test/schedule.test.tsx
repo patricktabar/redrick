@@ -132,6 +132,15 @@ describe('Schedule', () => {
     expect(screen.getByRole('heading').textContent).toBe('Dicembre 2026');
   });
 
+  it('reads «today» from the same clock that draws the hour line', () => {
+    const { container } = render(<Surface view='week' />);
+    const today = [...container.querySelectorAll('.rdk-schedule__col[data-today]')];
+    expect(today).toHaveLength(1);
+    // `now` is pinned to 10 December 2026; the anchor is the same day.
+    expect(container.querySelector('.rdk-schedule__col-head[data-today]')?.textContent).toContain('10');
+    expect(container.querySelectorAll('.rdk-schedule__now')).toHaveLength(1);
+  });
+
   it('collapses the week to the days that fit', () => {
     const { container } = render(<Surface view='week' weekDays={3} />);
     expect(container.querySelectorAll('.rdk-schedule__col')).toHaveLength(3);

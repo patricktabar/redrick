@@ -327,7 +327,9 @@ export function useSchedule(options: UseScheduleOptions): ScheduleApi {
     else moveTo(addDays(anchor, 1));
   }, [anchor, view, moveTo]);
 
-  const today = startOfDay(new Date());
+  // The same clock decides «today» and the hour line. Two clocks is how a story that pins 10 December
+  // draws its ring on the real 12th.
+  const today = startOfDay(now ?? new Date());
   const isToday = useCallback((date: Date) => sameDay(date, today), [today]);
 
   const weeks = useMemo(() => {
