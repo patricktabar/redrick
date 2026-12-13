@@ -599,9 +599,10 @@
     display: flex;
   }
 
-  /* «Tutto il giorno» in a 40px gutter is three lines of noise; the row's chips already say it. */
+  /* «Tutto il giorno» in a 40px gutter is three lines of noise; the row's chips already say it.
+     Hidden, not removed: it holds the first grid track, and a removed item slides every day one cell left. */
   .rdk-schedule__allday-label {
-    display: none;
+    visibility: hidden;
   }
 
   .rdk-schedule__cols-head,
