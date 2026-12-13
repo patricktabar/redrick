@@ -82,8 +82,16 @@ export function printBanner(options: BannerOptions = {}): () => void {
 
   const render = (scheme: 'light' | 'dark') => {
     const accent = accentFor(scheme);
-    // No colour on the block: it inherits the console ink. Only the version and the link are painted.
-    target.log(`%c${OCTOPUS}`, 'font-family: ui-monospace, monospace; font-size: 10px; line-height: 1;');
+    /*
+     * On a light console the animal wears the accent: red on white is a mark, and the brand is the only thing
+     * the banner has to say. On a dark console it keeps the console's own ink — a saturated red on near-black
+     * is heavy, and the silhouette already reads without help.
+     */
+    const artInk = scheme === 'light' ? accent : 'inherit';
+    target.log(
+      `%c${OCTOPUS}`,
+      `font-family: ui-monospace, monospace; font-size: 10px; line-height: 1; color: ${artInk};`,
+    );
     target.log(
       `%c@patricktabar/redrick %cv${version}%c — %c${repository}`,
       'color: inherit;',
