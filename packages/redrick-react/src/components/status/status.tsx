@@ -2,12 +2,14 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './status.css';
 
-export type StatusTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export const STATUS_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+export type StatusTone = (typeof STATUS_TONES)[number];
+export const STATUS_SIZES = ['sm', 'md'] as const;
 
 export interface StatusProps extends HTMLAttributes<HTMLSpanElement> {
   /** The colour of the dot, and the meaning it carries. */
   tone?: StatusTone;
-  size?: 'sm' | 'md';
+  size?: (typeof STATUS_SIZES)[number];
   /** A breathing dot, for something that is being watched right now. */
   pulse?: boolean;
   /** A label next to the dot. Text, not an icon: the dot alone is a colour. */

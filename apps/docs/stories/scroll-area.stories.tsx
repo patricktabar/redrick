@@ -1,12 +1,16 @@
-import { ScrollArea } from '@patricktabar/redrick-react/scroll-area';
+import { ScrollArea, SCROLL_AREA_ORIENTATIONS } from '@patricktabar/redrick-react/scroll-area';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/ScrollArea',
   component: ScrollArea,
   args: { maxHeight: '160px', orientation: 'vertical' },
-  argTypes: { orientation: { control: 'inline-radio', options: ['vertical', 'horizontal', 'both'] } },
+  argTypes: controls({
+    orientation: SCROLL_AREA_ORIENTATIONS,
+    maxHeight: { type: 'string', description: 'Any CSS length; the height at which the viewport starts to scroll.' },
+  }),
 } satisfies Meta<typeof ScrollArea>;
 export default meta;
 type Story = StoryObj<typeof meta>;

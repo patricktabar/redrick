@@ -1,1 +1,1 @@
-export { Meter, type MeterProps } from './meter.tsx';
+export { Meter, METER_SIZES, METER_TONES, type MeterProps } from './meter.tsx';

@@ -1,15 +1,28 @@
-import { Avatar, type AvatarRootProps } from '@patricktabar/redrick-react/avatar';
+import {
+  Avatar,
+  AVATAR_PRESENCES,
+  AVATAR_SHAPES,
+  AVATAR_SIZES,
+  AVATAR_TONES,
+  AVATAR_VARIANTS,
+  type AvatarRootProps,
+} from '@patricktabar/redrick-react/avatar';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Avatar',
   component: Avatar.Root,
   args: { size: 'md', shape: 'circle' },
-  argTypes: {
-    size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
-    shape: { control: 'inline-radio', options: ['circle', 'rounded'] },
-  },
+  argTypes: controls({
+    size: AVATAR_SIZES,
+    shape: AVATAR_SHAPES,
+    presence: AVATAR_PRESENCES,
+    tone: AVATAR_TONES,
+    variant: AVATAR_VARIANTS,
+    children: { type: 'ReactNode' },
+  }),
 } satisfies Meta<typeof Avatar.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -138,8 +151,12 @@ export const Accessibility: Story = {
 export const Presence: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-300)', alignItems: 'center' }}>
-      {(['online', 'away', 'busy', 'offline'] as const).map((presence) => (
-        <Avatar.Root key={presence} size='lg' presence={presence}>
+      {AVATAR_PRESENCES.map((presence) => (
+        <Avatar.Root
+          key={presence}
+          size='lg'
+          presence={presence}
+        >
           <Avatar.Fallback>AL</Avatar.Fallback>
         </Avatar.Root>
       ))}

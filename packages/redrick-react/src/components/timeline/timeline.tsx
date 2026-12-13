@@ -2,7 +2,9 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './timeline.css';
 
-export type TimelineTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export const TIMELINE_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+export type TimelineTone = (typeof TIMELINE_TONES)[number];
+export const TIMELINE_TIME_POSITIONS = ['left', 'inline'] as const;
 
 export interface TimelineItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'title'> {
   title: ReactNode;
@@ -50,7 +52,7 @@ const TimelineItem = forwardRef<HTMLLIElement, TimelineItemProps>(function Timel
 export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
   children: ReactNode;
   /** `left` puts the time in its own column; `inline` keeps it beside the title, for narrow panels. */
-  timePosition?: 'left' | 'inline';
+  timePosition?: (typeof TIMELINE_TIME_POSITIONS)[number];
 }
 
 /**

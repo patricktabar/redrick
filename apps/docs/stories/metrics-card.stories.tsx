@@ -1,11 +1,23 @@
-import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
+import { MetricsCard, METRIC_DELTA_TONES } from '@patricktabar/redrick-react/metrics-card';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 
 const meta = {
   title: 'Components/MetricsCard',
   component: MetricsCard,
   // `label` and `value` are required, so the story that only renders must still satisfy the type.
   args: { label: 'Deployments', value: '1,284' },
+  argTypes: controls({
+    label: { type: 'ReactNode' },
+    value: { type: 'ReactNode' },
+    unit: { type: 'ReactNode' },
+    comparison: { type: 'ReactNode' },
+    children: { type: 'ReactNode' },
+    delta: {
+      type: 'MetricDelta',
+      description: '`value` plus a tone from METRIC_DELTA_TONES and a direction from METRIC_TRENDS.',
+    },
+  }),
 } satisfies Meta<typeof MetricsCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -48,6 +60,23 @@ export const Row: Story = {
 /** The number without a comparison is a number without a question. */
 export const Plain: Story = {
   args: { label: 'Environments', value: '4' },
+};
+
+/** The delta vocabulary: `neutral` is a fact, `success` and `danger` are judgements, `warning` asks for a look. */
+export const DeltaTones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--rdk-space-300)' }}>
+      {METRIC_DELTA_TONES.map((tone) => (
+        <MetricsCard
+          key={tone}
+          label={tone}
+          value='1,284'
+          delta={{ value: '+12.4%', tone, direction: 'up' }}
+          comparison='vs. last 30 days'
+        />
+      ))}
+    </div>
+  ),
 };
 
 /** A slot for whatever needs the width: a sparkline, a breakdown, a legend. */

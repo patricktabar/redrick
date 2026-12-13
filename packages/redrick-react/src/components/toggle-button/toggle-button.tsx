@@ -6,9 +6,14 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
-import type { Emphasis, Size, Tone } from '../button/button.tsx';
+import { BUTTON_EMPHASES, BUTTON_SIZES, BUTTON_TONES, type Emphasis, type Size, type Tone } from '../button/button.tsx';
 import '../button/button.css';
 import './toggle-button.css';
+
+export const TOGGLE_BUTTON_EMPHASES = BUTTON_EMPHASES;
+export const TOGGLE_BUTTON_SIZES = BUTTON_SIZES;
+export const TOGGLE_BUTTON_TONES = BUTTON_TONES;
+export const TOGGLE_BUTTON_SHAPES = ['rounded', 'pill'] as const;
 
 export interface ToggleButtonProps extends Omit<RACToggleButtonProps, 'children'> {
   children?: ReactNode;
@@ -58,7 +63,7 @@ export interface ToggleButtonGroupProps2 extends ToggleButtonGroupProps {
    * `rounded` is the control ladder; `pill` rounds the track and every button inside it, so one form
    * travels through the whole group.
    */
-  shape?: 'rounded' | 'pill';
+  shape?: (typeof TOGGLE_BUTTON_SHAPES)[number];
   children?: ReactNode;
 }
 

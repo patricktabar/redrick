@@ -1,12 +1,13 @@
-import { Keyboard } from '@patricktabar/redrick-react/keyboard';
+import { Keyboard, KEYBOARD_SIZES } from '@patricktabar/redrick-react/keyboard';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Keyboard',
   component: Keyboard,
   args: { children: 'K', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] } },
+  argTypes: controls({ size: KEYBOARD_SIZES }),
 } satisfies Meta<typeof Keyboard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -19,10 +19,12 @@ export interface ToastAction {
   onAction: () => void;
 }
 
+export const TOAST_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+
 export interface ToastContent {
   title: ReactNode;
   description?: ReactNode;
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  tone?: (typeof TOAST_TONES)[number];
   action?: ToastAction;
   /** Work is in flight: the icon slot holds a spinner and the toast announces itself as busy. */
   pending?: boolean;
@@ -88,6 +90,9 @@ export function showPromiseToast<T>(
 export const ToastQueue = RACToastQueue;
 export type ToastQueue = RACToastQueue<ToastContent>;
 
+export const TOAST_VARIANTS = ['solid', 'glass'] as const;
+export const TOAST_PROGRESS_PLACEMENTS = ['top', 'bottom'] as const;
+
 export interface ToastProps {
   queue: RACToastQueue<ToastContent>;
   'aria-label'?: string;
@@ -98,13 +103,13 @@ export interface ToastProps {
    * `solid` for app chrome, `glass` when the toast floats over content the user should still sense —
    * the tone tint stays, the surface becomes translucent and blurs what is behind it.
    */
-  variant?: 'solid' | 'glass';
+  variant?: (typeof TOAST_VARIANTS)[number];
   /**
    * Show how long the toast has left. The shape follows `progressPlacement`: a ring next to the
    * dismiss, a ring around it, or a hairline along the top or bottom edge.
    */
   showProgress?: boolean;
-  progressPlacement?: 'top' | 'bottom';
+  progressPlacement?: (typeof TOAST_PROGRESS_PLACEMENTS)[number];
   /**
    * Hide the dismiss control. Present by default: a toast with an action still offers both exits —
    * hiding it is a decision, so it reads as a hide flag rather than a boolean to switch on.
@@ -113,7 +118,13 @@ export interface ToastProps {
 }
 
 /** The remaining life of a toast: a hairline that shrinks, clipped to the toast's own radius. */
-function ToastProgress({ placement, timeout }: { placement: NonNullable<ToastProps['progressPlacement']>; timeout: number }) {
+function ToastProgress({
+  placement,
+  timeout,
+}: {
+  placement: NonNullable<ToastProps['progressPlacement']>;
+  timeout: number;
+}) {
   return (
     <span
       className='rdk-toast__progress-clip'
@@ -212,80 +223,80 @@ export function Toast({
           aria-label={ariaLabel}
           className='rdk-toast__region'
         >
-        {({ toast }) => {
-          const index = visible.findIndex((queued) => queued.key === toast.key);
-          const hidden = folded && !expanded && index < hiddenCount;
-          return (
-            <RACToast
-              toast={toast}
-              className='rdk-toast'
-              data-tone={toast.content.tone ?? 'neutral'}
-              data-variant={variant}
-              data-rdk-sheen={variant === 'solid' ? 'true' : undefined}
-              data-hidden={hidden ? 'true' : undefined}
-            >
-              <span
-                className='rdk-toast__icon'
-                aria-hidden='true'
+          {({ toast }) => {
+            const index = visible.findIndex((queued) => queued.key === toast.key);
+            const hidden = folded && !expanded && index < hiddenCount;
+            return (
+              <RACToast
+                toast={toast}
+                className='rdk-toast'
+                data-tone={toast.content.tone ?? 'neutral'}
+                data-variant={variant}
+                data-rdk-sheen={variant === 'solid' ? 'true' : undefined}
+                data-hidden={hidden ? 'true' : undefined}
               >
-                {toast.content.pending ? (
-                  <Spinner
-                    size='sm'
-                    label=''
-                  />
-                ) : toast.content.tone === 'success' ? (
-                  <IconCheck />
-                ) : toast.content.tone === 'danger' || toast.content.tone === 'warning' ? (
-                  <IconAlert />
-                ) : (
-                  <IconInfo />
-                )}
-              </span>
-              <RACToastContent className='rdk-toast__content'>
-                <RACText
-                  slot='title'
-                  className='rdk-toast__title'
+                <span
+                  className='rdk-toast__icon'
+                  aria-hidden='true'
                 >
-                  {toast.content.title}
-                </RACText>
-                {toast.content.description ? (
+                  {toast.content.pending ? (
+                    <Spinner
+                      size='sm'
+                      label=''
+                    />
+                  ) : toast.content.tone === 'success' ? (
+                    <IconCheck />
+                  ) : toast.content.tone === 'danger' || toast.content.tone === 'warning' ? (
+                    <IconAlert />
+                  ) : (
+                    <IconInfo />
+                  )}
+                </span>
+                <RACToastContent className='rdk-toast__content'>
                   <RACText
-                    slot='description'
-                    className='rdk-toast__description'
+                    slot='title'
+                    className='rdk-toast__title'
                   >
-                    {toast.content.description}
+                    {toast.content.title}
                   </RACText>
+                  {toast.content.description ? (
+                    <RACText
+                      slot='description'
+                      className='rdk-toast__description'
+                    >
+                      {toast.content.description}
+                    </RACText>
+                  ) : null}
+                </RACToastContent>
+                {toast.content.action ? (
+                  <button
+                    type='button'
+                    className='rdk-toast__action'
+                    onClick={() => {
+                      toast.content.action?.onAction();
+                      queue.close(toast.key);
+                    }}
+                  >
+                    {toast.content.action.label}
+                  </button>
                 ) : null}
-              </RACToastContent>
-              {toast.content.action ? (
-                <button
-                  type='button'
-                  className='rdk-toast__action'
-                  onClick={() => {
-                    toast.content.action?.onAction();
-                    queue.close(toast.key);
-                  }}
-                >
-                  {toast.content.action.label}
-                </button>
-              ) : null}
-              {showProgress && toast.timeout ? (
-                <ToastProgress
-                  placement={progressPlacement}
-                  timeout={toast.timeout}
-                />
-              ) : null}
-              {hideCloseButton ? null : (
-                <CloseButton
-                  slot='close'
-                  size='md'
-                  label='Dismiss'
-                  className='rdk-toast__close'
-                />
-              )}
-            </RACToast>
-          );
-        }}
+                {showProgress && toast.timeout ? (
+                  <ToastProgress
+                    placement={progressPlacement}
+                    timeout={toast.timeout}
+                  />
+                ) : null}
+                {hideCloseButton ? null : (
+                  <CloseButton
+                    slot='close'
+                    size='md'
+                    label='Dismiss'
+                    className='rdk-toast__close'
+                  />
+                )}
+              </RACToast>
+            );
+          }}
         </RACToastRegion>
       </UNSAFE_PortalProvider>
 

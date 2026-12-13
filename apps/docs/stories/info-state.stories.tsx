@@ -1,9 +1,24 @@
-import { InfoState } from '@patricktabar/redrick-react/info-state';
+import { InfoState, INFO_STATE_SIZES, INFO_STATE_TONES } from '@patricktabar/redrick-react/info-state';
 import { Button } from '@patricktabar/redrick-react/button';
 import { IconInfo, IconSearch, IconAlert } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 
-const meta = { title: 'Components/InfoState', component: InfoState } satisfies Meta<typeof InfoState>;
+const meta = {
+  title: 'Components/InfoState',
+  component: InfoState,
+  argTypes: controls({
+    tone: INFO_STATE_TONES,
+    size: INFO_STATE_SIZES,
+    icon: { type: 'ReactNode' },
+    title: { type: 'ReactNode' },
+    description: { type: 'ReactNode' },
+    actions: {
+      type: 'ReactNode',
+      description: 'Buttons. One primary at most — a state offers the way out, not a menu.',
+    },
+  }),
+} satisfies Meta<typeof InfoState>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

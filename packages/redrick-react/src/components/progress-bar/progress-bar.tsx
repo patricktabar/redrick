@@ -7,13 +7,15 @@ import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './progress-bar.css';
 
-export type ProgressTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export const PROGRESS_TONES = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
+export type ProgressTone = (typeof PROGRESS_TONES)[number];
+export const PROGRESS_SIZES = ['sm', 'md'] as const;
 
 export interface ProgressBarProps extends Omit<RACProgressBarProps, 'children'> {
   label?: ReactNode;
   showValue?: boolean;
   tone?: ProgressTone;
-  size?: 'sm' | 'md';
+  size?: (typeof PROGRESS_SIZES)[number];
 }
 
 /**

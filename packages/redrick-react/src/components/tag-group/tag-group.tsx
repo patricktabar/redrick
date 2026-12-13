@@ -9,10 +9,18 @@ import {
   type TagProps,
   type TagRenderProps,
 } from 'react-aria-components';
-import { Children, createContext, forwardRef, isValidElement, useContext, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useContext,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../lib/cx.ts';
 import './tag-group.css';
-import type { ControlSize } from '../../lib/types.ts';
+import { CONTROL_SIZES, type ControlSize } from '../../lib/types.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
 import { Button } from '../button/button.tsx';
 import { Popover } from '../popover/popover.tsx';
@@ -46,18 +54,23 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TagGroupLabel({ 
   );
 });
 
-const List = forwardRef<HTMLDivElement, TagListProps<object> & {
-  /**
-   * Show this many tags and fold the rest behind a `+N`. Counting is deliberate: a width-based fold has to
-   * answer what happens while the window resizes, and a row that rearranges under the cursor is worse than
-   * a row that folds at a predictable depth.
-   */
-  maxItems?: number;
-  /** Accessible name for the counter. */
-  overflowLabel?: string;
-}>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, _ref) {
+const List = forwardRef<
+  HTMLDivElement,
+  TagListProps<object> & {
+    /**
+     * Show this many tags and fold the rest behind a `+N`. Counting is deliberate: a width-based fold has to
+     * answer what happens while the window resizes, and a row that rearranges under the cursor is worse than
+     * a row that folds at a predictable depth.
+     */
+    maxItems?: number;
+    /** Accessible name for the counter. */
+    overflowLabel?: string;
+  }
+>(function TagGroupList({ className, children, maxItems, overflowLabel = 'Show hidden tags', ...props }, _ref) {
   const nodes = typeof children === 'function' ? [] : children;
-  const items = Children.toArray(nodes).filter(isValidElement) as Array<ReactElement<{ textValue?: string; children?: ReactNode }>>;
+  const items = Children.toArray(nodes).filter(isValidElement) as Array<
+    ReactElement<{ textValue?: string; children?: ReactNode }>
+  >;
   const folded = typeof maxItems === 'number' && items.length > maxItems;
   const visible = folded ? items.slice(0, maxItems) : items;
   const hidden = folded ? items.slice(maxItems) : [];
@@ -91,7 +104,9 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
             <Popover.Panel>
               <ul className='rdk-tag-group__hidden'>
                 {hidden.map((item, index) => (
-                  <li key={index}>{item.props.textValue ?? (typeof item.props.children === 'string' ? item.props.children : '')}</li>
+                  <li key={index}>
+                    {item.props.textValue ?? (typeof item.props.children === 'string' ? item.props.children : '')}
+                  </li>
                 ))}
               </ul>
             </Popover.Panel>
@@ -102,12 +117,18 @@ const List = forwardRef<HTMLDivElement, TagListProps<object> & {
   );
 });
 
+export const TAG_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
+export type TagTone = (typeof TAG_TONES)[number];
+export const TAG_SHAPES = ['pill', 'rounded'] as const;
+export type TagShape = (typeof TAG_SHAPES)[number];
+export const TAG_SIZES = CONTROL_SIZES;
+
 export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   children?: ReactNode | ((renderProps: TagRenderProps) => ReactNode);
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  tone?: TagTone;
   size?: ControlSize;
   /** `pill` reads as a status chip; `rounded` reads as a label that belongs to a field. */
-  shape?: 'pill' | 'rounded';
+  shape?: TagShape;
   /** Leading icon. Tags accept one glyph, never a second action. */
   icon?: ReactNode;
   /** A face instead of an icon: assignees and people, where the image carries the identity. */

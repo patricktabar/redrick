@@ -2,13 +2,15 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './metrics-card.css';
 
-export type MetricTrend = 'up' | 'down' | 'flat';
+export const METRIC_TRENDS = ['up', 'down', 'flat'] as const;
+export type MetricTrend = (typeof METRIC_TRENDS)[number];
+export const METRIC_DELTA_TONES = ['neutral', 'success', 'warning', 'danger'] as const;
 
 export interface MetricDelta {
   /** The change, already formatted: `+12.4%`, `−3 deploys`. */
   value: string;
   /** Good, bad, or neither — a drop in latency is a win, and only you know which way is good. */
-  tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  tone?: (typeof METRIC_DELTA_TONES)[number];
   direction?: MetricTrend;
 }
 
@@ -59,10 +61,11 @@ const MetricsCard = forwardRef<HTMLDivElement, MetricsCardProps>(function Metric
           {delta.value}
         </span>
       ) : null}
-      {comparison &&
+      {comparison && (
         // On its own line: two deltas of different widths would otherwise push it to two different places,
         // and a row of cards is read across.
-        (<span className='rdk-metrics-card__comparison'>{comparison}</span>)}
+        <span className='rdk-metrics-card__comparison'>{comparison}</span>
+      )}
       {children ? <div className='rdk-metrics-card__slot'>{children}</div> : null}
     </div>
   );

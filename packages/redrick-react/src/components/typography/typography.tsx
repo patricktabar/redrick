@@ -3,27 +3,31 @@ import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } fro
 import { cx } from '../../lib/cx.ts';
 import './typography.css';
 
-export type TextRole =
-  | 'display-lg'
-  | 'display-md'
-  | 'display-sm'
-  | 'headline-lg'
-  | 'headline-md'
-  | 'headline-sm'
-  | 'title-lg'
-  | 'title-md'
-  | 'title-sm'
-  | 'body-lg'
-  | 'body-md'
-  | 'body-sm'
-  | 'label-lg'
-  | 'label-md'
-  | 'label-sm'
-  | 'code';
+export const TEXT_ROLES = [
+  'display-lg',
+  'display-md',
+  'display-sm',
+  'headline-lg',
+  'headline-md',
+  'headline-sm',
+  'title-lg',
+  'title-md',
+  'title-sm',
+  'body-lg',
+  'body-md',
+  'body-sm',
+  'label-lg',
+  'label-md',
+  'label-sm',
+  'code',
+] as const;
+export type TextRole = (typeof TEXT_ROLES)[number];
 
-export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse';
+export const TEXT_TONES = ['default', 'muted', 'subtle', 'accent', 'success', 'warning', 'danger', 'inverse'] as const;
+export type TextTone = (typeof TEXT_TONES)[number];
 /** Which of the three orchestrated families to use: sans for UI, serif for prose, mono for identifiers. */
-export type TextFamily = 'sans' | 'serif' | 'mono';
+export const TEXT_FAMILIES = ['sans', 'serif', 'mono'] as const;
+export type TextFamily = (typeof TEXT_FAMILIES)[number];
 
 /** Material 3 heading levels map to roles; `size` overrides the visual size only. */
 const LEVEL_ROLE: Record<number, TextRole> = {
@@ -94,11 +98,13 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   );
 });
 
+export const BLOCKQUOTE_VARIANTS = ['rule', 'quiet', 'mark'] as const;
+export const BLOCKQUOTE_SIZES = ['sm', 'md', 'lg'] as const;
 
 export interface BlockquoteProps extends HTMLAttributes<HTMLQuoteElement> {
   /** `rule` is the house default: a quiet rule, not a decorative quotation mark. */
-  variant?: 'rule' | 'quiet' | 'mark';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: (typeof BLOCKQUOTE_VARIANTS)[number];
+  size?: (typeof BLOCKQUOTE_SIZES)[number];
   /** Who said it. Rendered in a footer, small and muted, because attribution is not the quote. */
   citation?: ReactNode;
 }
@@ -130,20 +136,18 @@ export const Blockquote = forwardRef<HTMLQuoteElement, BlockquoteProps>(function
   );
 });
 
+export const MARK_TONES = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
 
 export interface MarkProps extends HTMLAttributes<HTMLElement> {
   /** The tint around the text. `accent` is the default: a mark marks relevance, not an emotion. */
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+  tone?: (typeof MARK_TONES)[number];
 }
 
 /**
  * `<mark>` for text the reader should find again. It is inline type, so it belongs here: the element
  * carries the meaning and the tone only tints it.
  */
-export const Mark = forwardRef<HTMLElement, MarkProps>(function Mark(
-  { className, tone = 'accent', ...props },
-  ref,
-) {
+export const Mark = forwardRef<HTMLElement, MarkProps>(function Mark({ className, tone = 'accent', ...props }, ref) {
   return (
     <mark
       ref={ref}
@@ -192,9 +196,7 @@ function splitByQuery(text: string, query: string | RegExp | undefined, ignoreCa
   if (!query) return [{ value: text, match: false }];
   // A string is a literal, not a pattern: typing `(` into a search box must not throw.
   const pattern =
-    query instanceof RegExp
-      ? query
-      : new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ignoreCase ? 'gi' : 'g');
+    query instanceof RegExp ? query : new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ignoreCase ? 'gi' : 'g');
   const parts: HighlightPart[] = [];
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
@@ -206,7 +208,6 @@ function splitByQuery(text: string, query: string | RegExp | undefined, ignoreCa
   if (cursor < text.length) parts.push({ value: text.slice(cursor), match: false });
   return parts;
 }
-
 
 export interface FootnoteProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
   /** The note this marker points at. Must match an entry in `FootnoteList`. */

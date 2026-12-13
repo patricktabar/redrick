@@ -4,8 +4,10 @@ import { cx } from '../../lib/cx.ts';
 import './banner.css';
 import { IconX } from '../../lib/icons.tsx';
 
-export type BannerTone = 'info' | 'success' | 'warning' | 'danger';
-export type BannerEmphasis = 'soft' | 'outline';
+export const BANNER_TONES = ['info', 'success', 'warning', 'danger'] as const;
+export type BannerTone = (typeof BANNER_TONES)[number];
+export const BANNER_EMPHASES = ['soft', 'outline'] as const;
+export type BannerEmphasis = (typeof BANNER_EMPHASES)[number];
 
 export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   tone?: BannerTone;
@@ -73,7 +75,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
           aria-label='Dismiss'
           onPress={onDismiss}
         >
-<IconX />
+          <IconX />
         </RACButton>
       ) : null}
     </div>

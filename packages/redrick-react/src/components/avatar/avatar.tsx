@@ -18,8 +18,10 @@ const StateContext = createContext<{ state: ImageState; setState: (state: ImageS
   setState: () => {},
 });
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-export type AvatarPresence = 'online' | 'away' | 'busy' | 'offline';
+export const AVATAR_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type AvatarSize = (typeof AVATAR_SIZES)[number];
+export const AVATAR_PRESENCES = ['online', 'away', 'busy', 'offline'] as const;
+export type AvatarPresence = (typeof AVATAR_PRESENCES)[number];
 
 const PRESENCE_LABEL: Record<AvatarPresence, string> = {
   online: 'Online',
@@ -27,13 +29,16 @@ const PRESENCE_LABEL: Record<AvatarPresence, string> = {
   busy: 'Busy',
   offline: 'Offline',
 };
-export type AvatarShape = 'circle' | 'rounded';
-export type AvatarTone = 'accent' | 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+export const AVATAR_SHAPES = ['circle', 'rounded'] as const;
+export type AvatarShape = (typeof AVATAR_SHAPES)[number];
+export const AVATAR_TONES = ['accent', 'info', 'success', 'warning', 'danger', 'neutral'] as const;
+export type AvatarTone = (typeof AVATAR_TONES)[number];
 /**
  * `subtle` is the default because most avatars in a list are not the subject; `solid` is for the one that
  * is. Both draw the same ring-and-gap, so a row of them holds its rhythm either way.
  */
-export type AvatarVariant = 'solid' | 'subtle';
+export const AVATAR_VARIANTS = ['solid', 'subtle'] as const;
+export type AvatarVariant = (typeof AVATAR_VARIANTS)[number];
 
 export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;

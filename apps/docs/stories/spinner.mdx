@@ -1,7 +1,9 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './spinner.stories';
 
 <Meta of={Stories} />
+
+<Controls of={Stories.Variants} />
 
 # Spinner
 
@@ -24,12 +26,12 @@ motion contract, one rule for what happens when the preference is `reduce`.
 
 ## Choosing a variant
 
-| Variant | Means | Use it | Do not use it |
-| --- | --- | --- | --- |
-| `arc` | work in progress | buttons, form submits, page loads | when you are waiting on someone else |
-| `dots` | the same, inline | inside a sentence, a table cell, a chip | where a 14px circle fits better — dots read better at small sizes |
-| `comet` | waiting on something external | fetching, queues, third-party calls | for local work: it implies a dependency |
-| `pulse` | a state, not a task | live data, reconnecting, streaming | for loading data: it never ends by itself |
+| Variant | Means                         | Use it                                  | Do not use it                                                     |
+| ------- | ----------------------------- | --------------------------------------- | ----------------------------------------------------------------- |
+| `arc`   | work in progress              | buttons, form submits, page loads       | when you are waiting on someone else                              |
+| `dots`  | the same, inline              | inside a sentence, a table cell, a chip | where a 14px circle fits better — dots read better at small sizes |
+| `comet` | waiting on something external | fetching, queues, third-party calls     | for local work: it implies a dependency                           |
+| `pulse` | a state, not a task           | live data, reconnecting, streaming      | for loading data: it never ends by itself                         |
 
 `orbit` is gone: a ring with a satellite on it reads as a gear at 20px, not as loading. `comet` is the
 same idea — waiting on something external — drawn as one short arc with a tail that fades to nothing.

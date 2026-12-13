@@ -1,16 +1,19 @@
 import { TextArea } from '@patricktabar/redrick-react/text-area';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/TextArea',
   component: TextArea.Root,
   args: { isDisabled: false, isRequired: false, isInvalid: false },
-  argTypes: {
+  argTypes: controls({
+    size: CONTROL_SIZES,
     isDisabled: { control: 'boolean' },
     isRequired: { control: 'boolean' },
     isInvalid: { control: 'boolean' },
-  },
+  }),
 } satisfies Meta<typeof TextArea.Root>;
 
 export default meta;

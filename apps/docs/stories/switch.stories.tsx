@@ -1,12 +1,14 @@
 import { Switch } from '@patricktabar/redrick-react/switch';
+import { CONTROL_SIZES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Switch',
   component: Switch,
   args: { children: 'Email notifications', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] }, isDisabled: { control: 'boolean' } },
+  argTypes: controls({ size: CONTROL_SIZES, isDisabled: { control: 'boolean' } }),
 } satisfies Meta<typeof Switch>;
 
 export default meta;

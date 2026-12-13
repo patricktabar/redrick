@@ -1,12 +1,18 @@
-import { Meter } from '@patricktabar/redrick-react/meter';
+import { Meter, METER_SIZES, METER_TONES } from '@patricktabar/redrick-react/meter';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Meter',
   component: Meter,
   args: { label: 'Storage', value: 62, maxValue: 100, showValue: true, size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] } },
+  argTypes: controls({
+    tone: METER_TONES,
+    size: METER_SIZES,
+    showValue: { control: 'boolean' },
+    label: { type: 'ReactNode' },
+  }),
 } satisfies Meta<typeof Meter>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,17 +1,21 @@
-import { Banner } from '@patricktabar/redrick-react/banner';
+import { Banner, BANNER_EMPHASES, BANNER_TONES } from '@patricktabar/redrick-react/banner';
 import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Banner',
   component: Banner,
   args: { tone: 'info', emphasis: 'soft', children: 'Your trial ends in 5 days.', dismissible: false },
-  argTypes: {
-    tone: { control: 'inline-radio', options: ['info', 'success', 'warning', 'danger'] },
-    emphasis: { control: 'inline-radio', options: ['soft', 'outline'] },
+  argTypes: controls({
+    tone: BANNER_TONES,
+    emphasis: BANNER_EMPHASES,
     dismissible: { control: 'boolean' },
-  },
+    onDismiss: { type: '() => void', description: 'Called when the reader dismisses the banner.' },
+    title: { type: 'ReactNode' },
+    action: { type: 'ReactNode' },
+  }),
 } satisfies Meta<typeof Banner>;
 
 export default meta;

@@ -1,9 +1,24 @@
 import { IconCalendar, IconCheck, IconSearch, IconX } from '@patricktabar/redrick-react';
-import { TagGroup } from '@patricktabar/redrick-react/tag-group';
+import { TagGroup, TAG_SHAPES, TAG_SIZES, TAG_TONES } from '@patricktabar/redrick-react/tag-group';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/TagGroup', component: TagGroup.Root } satisfies Meta<typeof TagGroup.Root>;
+const meta = {
+  title: 'Components/TagGroup',
+  // `Tag` carries the tone and shape; the root only owns the group. Point the docs table at the part
+  // whose vocabulary a reader is looking for.
+  component: TagGroup.Tag,
+  args: { children: 'design' },
+  argTypes: controls({
+    tone: TAG_TONES,
+    shape: TAG_SHAPES,
+    size: TAG_SIZES,
+    icon: { type: 'ReactNode' },
+    avatar: { type: 'ReactNode' },
+    textValue: { type: 'string' },
+  }),
+} satisfies Meta<typeof TagGroup.Tag>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -110,7 +125,12 @@ export const Assignees: Story = {
             key={person.id}
             id={person.id}
             textValue={person.name}
-            avatar={<img src={person.img} alt='' />}
+            avatar={
+              <img
+                src={person.img}
+                alt=''
+              />
+            }
           >
             {person.name}
           </TagGroup.Tag>

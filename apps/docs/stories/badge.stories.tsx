@@ -1,16 +1,23 @@
-import { Badge, type BadgeTone } from '@patricktabar/redrick-react/badge';
+import { Badge, BADGE_EMPHASES, BADGE_SIZES, BADGE_TONES } from '@patricktabar/redrick-react/badge';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
   title: 'Components/Badge',
   component: Badge,
   args: { children: 'claude-sonnet-4.5', tone: 'neutral' },
+  argTypes: controls({
+    tone: BADGE_TONES,
+    emphasis: BADGE_EMPHASES,
+    size: BADGE_SIZES,
+    suffix: { type: 'ReactNode', description: 'A count or an icon after the label: `v2`, `12`.' },
+  }),
 } satisfies Meta<typeof Badge>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const tones: BadgeTone[] = ['neutral', 'accent', 'info', 'success', 'warning', 'danger'];
+const tones = BADGE_TONES;
 
 export const Playground: Story = {};
 
@@ -18,11 +25,20 @@ export const Playground: Story = {};
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-250)' }}>
-      {(['subtle', 'solid', 'outline', 'surface'] as const).map((emphasis) => (
-        <div key={emphasis} style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
+      {BADGE_EMPHASES.map((emphasis) => (
+        <div
+          key={emphasis}
+          style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}
+        >
           <span style={{ inlineSize: 64, color: 'var(--rdk-color-fg-subtle)', fontSize: 12 }}>{emphasis}</span>
           {tones.map((tone) => (
-            <Badge key={tone} tone={tone} emphasis={emphasis}>{tone}</Badge>
+            <Badge
+              key={tone}
+              tone={tone}
+              emphasis={emphasis}
+            >
+              {tone}
+            </Badge>
           ))}
         </div>
       ))}
@@ -34,9 +50,24 @@ export const Tones: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center' }}>
-      <Badge size='2xs' tone='accent'>New</Badge>
-      <Badge size='xs' tone='accent'>v2.4</Badge>
-      <Badge size='sm' tone='accent'>Stable</Badge>
+      <Badge
+        size='2xs'
+        tone='accent'
+      >
+        New
+      </Badge>
+      <Badge
+        size='xs'
+        tone='accent'
+      >
+        v2.4
+      </Badge>
+      <Badge
+        size='sm'
+        tone='accent'
+      >
+        Stable
+      </Badge>
     </div>
   ),
 };
@@ -45,10 +76,22 @@ export const Sizes: Story = {
 export const InContext: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
-      <strong style={{ fontFamily: 'var(--rdk-font-family-label-md)', fontSize: 'var(--rdk-font-size-label-md)' }}>Research Assistant</strong>
-      <Badge tone='accent' emphasis='outline'>claude-sonnet-4.5</Badge>
+      <strong style={{ fontFamily: 'var(--rdk-font-family-label-md)', fontSize: 'var(--rdk-font-size-label-md)' }}>
+        Research Assistant
+      </strong>
+      <Badge
+        tone='accent'
+        emphasis='outline'
+      >
+        claude-sonnet-4.5
+      </Badge>
       <Badge suffix='2'>tools</Badge>
-      <Badge tone='success' size='xs'>Verified</Badge>
+      <Badge
+        tone='success'
+        size='xs'
+      >
+        Verified
+      </Badge>
     </div>
   ),
 };

@@ -1,9 +1,16 @@
 export {
   Avatar,
+  AVATAR_PRESENCES,
+  AVATAR_SHAPES,
+  AVATAR_SIZES,
+  AVATAR_TONES,
+  AVATAR_VARIANTS,
   type AvatarRootProps,
   type AvatarImageProps,
   type AvatarGroupProps,
   type AvatarSize,
   type AvatarShape,
   type AvatarPresence,
+  type AvatarTone,
+  type AvatarVariant,
 } from './avatar.tsx';
