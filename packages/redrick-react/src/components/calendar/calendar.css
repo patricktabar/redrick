@@ -88,7 +88,7 @@
   }
 
   .rdk-calendar__cell[data-outside-month] {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-calendar__cell[data-hovered] {
@@ -107,13 +107,13 @@
   }
 
   .rdk-calendar__cell[data-unavailable] {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     text-decoration: line-through;
     cursor: not-allowed;
   }
 
   .rdk-calendar__cell[data-disabled] {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     cursor: not-allowed;
   }
 }

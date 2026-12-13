@@ -16,7 +16,7 @@ colors:
   surface-hover: "#e9e6e6"
   ink: "#121010"
   ink-muted: "#575555"
-  ink-subtle: "#646261"
+  ink-subtle: "#747171"
   hairline: "#d3d1d0"
   hairline-strong: "#747171"
   accent: "#c33a3f"
@@ -271,7 +271,7 @@ in both. The emitted variants are in `dist/themes/`: thirteen families, two sche
 | `surface-hover` | #252323 |
 | `ink` | #e9e7e7 |
 | `ink-muted` | #bcbab9 |
-| `ink-subtle` | #a09e9d |
+| `ink-subtle` | #8e8b8b |
 | `hairline` | #373534 |
 | `hairline-strong` | #8e8b8b |
 | `accent` | #e25858 |

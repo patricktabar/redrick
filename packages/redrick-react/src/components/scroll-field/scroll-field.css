@@ -64,7 +64,7 @@
     place-items: center;
     block-size: var(--rdk-scroll-field-row);
     scroll-snap-align: center;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-mono);
     font-size: var(--rdk-font-size-title-sm);
     font-variant-numeric: tabular-nums;

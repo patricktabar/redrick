@@ -9,7 +9,7 @@
     border: 0;
     border-radius: var(--rdk-radius-pill);
     background: transparent;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     cursor: help;
     vertical-align: middle;
   }

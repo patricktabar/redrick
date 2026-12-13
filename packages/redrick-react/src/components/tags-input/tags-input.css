@@ -88,7 +88,7 @@
   }
 
   .rdk-tags-input__entry::placeholder {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-tags-input__description {

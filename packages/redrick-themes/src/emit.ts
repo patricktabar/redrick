@@ -84,7 +84,9 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     'color.bg.active': at('neutral', 5),
     'color.fg.default': ensureContrast(at('neutral', 12), canvas, 7),
     'color.fg.muted': ensureContrast(at('neutral', 11), canvas, 4.5),
-    'color.fg.subtle': ensureContrast(at('neutral', 10), canvas, 4.5),
+    // The tertiary step is for large secondary text (24px, or 18.66px bold): at that size AA asks 3:1,
+    // and a step that only clears 4.5 would sit on top of `muted` and read as the same grey.
+    'color.fg.subtle': ensureContrast(at('neutral', 9), canvas, 3),
     'color.fg.accent': ensureContrast(at('accent', 11), canvas, 4.5),
     'color.fg.danger': ensureContrast(at('danger', 11), canvas, 4.5),
     'color.border.subtle': at('neutral', 5),

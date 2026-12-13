@@ -6,7 +6,7 @@
   .rdk-canvas-node {
     --rdk-canvas-node-bg: var(--rdk-color-bg-surface);
     --rdk-canvas-node-border: var(--rdk-color-border-subtle);
-    --rdk-canvas-node-port: var(--rdk-color-border-strong, var(--rdk-color-fg-subtle));
+    --rdk-canvas-node-port: var(--rdk-color-border-strong, var(--rdk-color-fg-muted));
 
     position: relative;
     display: grid;
@@ -55,7 +55,7 @@
   }
 
   .rdk-canvas-node__kicker {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: 600;
@@ -77,7 +77,7 @@
   .rdk-canvas-node__meta {
     overflow: hidden;
     margin: 0;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     text-overflow: ellipsis;
@@ -123,7 +123,7 @@
     gap: var(--rdk-space-100);
     padding-block-start: var(--rdk-space-150);
     border-block-start: 1px solid var(--rdk-color-border-subtle);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }

@@ -23,7 +23,7 @@
   .rdk-marker__icon {
     display: grid;
     place-items: center;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-marker__label {

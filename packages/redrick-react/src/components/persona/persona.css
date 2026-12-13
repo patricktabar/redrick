@@ -46,7 +46,7 @@
   /* The meta belongs to the name, so it never truncates and never wraps: it is a unit with it. */
   .rdk-persona__meta {
     flex: none;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     white-space: nowrap;

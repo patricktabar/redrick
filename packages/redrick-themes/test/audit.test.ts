@@ -5,6 +5,8 @@ const theme = (overrides: Record<string, string> = {}) => {
   const base: Record<string, string> = {
     'color.fg.default': '#111111',
     'color.fg.muted': '#555555',
+    // The tertiary step is large-text only, so the fixture gives it a 3:1 value, not a 4.5 one.
+    'color.fg.subtle': '#949494',
     'color.bg.canvas': '#ffffff',
     'color.bg.surface': '#ffffff',
     'color.accent.bg': '#4f46e5',
@@ -30,6 +32,12 @@ describe('auditTheme', () => {
     const result = auditTheme(theme({ 'color.border.default': '#c1c1c4' }));
     expect(result.ok).toBe(false);
     expect(result.failures.map((f) => f.label)).toContain('control border on canvas');
+  });
+
+  it('rejects a tertiary step below the 3:1 large-text floor', () => {
+    const result = auditTheme(theme({ 'color.fg.subtle': '#cfcfcf' }));
+    expect(result.ok).toBe(false);
+    expect(result.failures.map((f) => f.label)).toContain('tertiary text on canvas (large)');
   });
 
   it('names the failing pair', () => {

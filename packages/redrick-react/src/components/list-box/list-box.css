@@ -40,7 +40,7 @@
   }
 
   .rdk-listbox__item[data-disabled] {
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     cursor: not-allowed;
   }
 

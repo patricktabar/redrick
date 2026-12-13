@@ -46,7 +46,7 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.10}"
+        "$value": "{color.neutral.9}"
       },
       "on-accent": {
         "$type": "color",

@@ -60,7 +60,7 @@
     flex-wrap: wrap;
     gap: var(--rdk-space-100);
     margin: 0;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
   }
