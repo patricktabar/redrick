@@ -26,18 +26,65 @@ import {
   type SliderTrackProps,
 } from 'react-aria-components';
 import type { Color } from 'react-aria-components';
-import { forwardRef } from 'react';
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { cx } from '../../lib/cx.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './color-picker.css';
 
-/** RACColorPicker takes neither ref nor className in 1.22, so the wrapper owns the box. */
-const Root = ({ className, ...props }: ColorPickerProps & { className?: string }) => (
-  <div className={cx('rdk-color', className)}>
-    <RACColorPicker {...props} />
-  </div>
-);
+/**
+ * React Aria's `ColorPicker` is a state provider, not a trigger: in 1.22 its props are
+ * `StatelyColorPickerProps & SlotProps` and it renders a `Provider` holding the colour, area,
+ * slider, field and swatch contexts — there is no `DialogTrigger` inside it. The React Aria
+ * example pairs the trigger button with the popover through a `DialogTrigger` it lays out
+ * itself; this family exposes `Trigger` and `Popover` as siblings instead, so the pair is wired
+ * here, in the only element that contains both.
+ *
+ * `Root` owns the open state and the trigger ref; `Trigger` publishes `aria-expanded`; `Popover`
+ * receives the ref it positions against plus `isOpen`/`onOpenChange`.
+ * A `DialogTrigger` around the whole picker would have bound every pressable inside the
+ * popover — the preset swatches included — to the trigger's onPress.
+ */
+interface Overlay {
+  isOpen: boolean;
+  setOpen: (open: boolean) => void;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+  registerTrigger: (node: HTMLButtonElement | null) => void;
+  triggerId: string;
+}
+
+const OverlayContext = createContext<Overlay | null>(null);
+
+const Root = ({ className, children, ...props }: ColorPickerProps & { className?: string }) => {
+  const [isOpen, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const triggerId = useId();
+  const registerTrigger = useCallback((node: HTMLButtonElement | null) => {
+    triggerRef.current = node;
+  }, []);
+  const overlay = useMemo(
+    () => ({ isOpen, setOpen, triggerRef, registerTrigger, triggerId }),
+    [isOpen, registerTrigger, triggerId],
+  );
+
+  return (
+    <div className={cx('rdk-color', className)}>
+      <OverlayContext.Provider value={overlay}>
+        <RACColorPicker {...props}>{children}</RACColorPicker>
+      </OverlayContext.Provider>
+    </div>
+  );
+};
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function ColorPickerLabel({ className, ...props }, ref) {
   return (
@@ -49,10 +96,30 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ColorPickerLabel
   );
 });
 
-const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerTrigger({ className, ...props }, ref) {
+const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerTrigger(
+  { className, onPress, ...props },
+  ref,
+) {
+  const overlay = useContext(OverlayContext);
+  const registerTrigger = overlay?.registerTrigger;
+  const setRef = useCallback(
+    (node: HTMLButtonElement | null) => {
+      registerTrigger?.(node);
+      if (typeof ref === 'function') ref(node);
+      else if (ref) ref.current = node;
+    },
+    [registerTrigger, ref],
+  );
+
   return (
     <RACButton
-      ref={ref}
+      ref={overlay ? setRef : ref}
+      id={overlay?.triggerId}
+      aria-expanded={overlay ? overlay.isOpen : undefined}
+      onPress={(event) => {
+        overlay?.setOpen(!overlay.isOpen);
+        onPress?.(event);
+      }}
       className={(renderProps) =>
         cx('rdk-color__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -61,11 +128,23 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerT
   );
 });
 
-const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPopover({ className, ...props }, ref) {
+const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPopover(
+  { className, 'aria-labelledby': labelledBy, ...props },
+  ref,
+) {
+  const overlay = useContext(OverlayContext);
+  // React Aria's own DialogTrigger names the overlay by the trigger; keep that fallback so the
+  // dialog role the popover takes on is not unnamed, and leave an explicit label alone.
+  const name = labelledBy ?? (props['aria-label'] ? undefined : overlay?.triggerId);
+
   return (
     <RPopover.Root
       ref={ref}
       offset={4}
+      triggerRef={overlay?.triggerRef}
+      isOpen={overlay?.isOpen}
+      onOpenChange={overlay?.setOpen}
+      aria-labelledby={name}
       className={(renderProps) =>
         cx('rdk-color__popover', typeof className === 'function' ? className(renderProps) : className)
       }
