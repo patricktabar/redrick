@@ -13,19 +13,25 @@ import { TimelineList } from '@patricktabar/redrick-react/timeline';
 import { Text } from '@patricktabar/redrick-react/typography';
 import { studioToasts } from '../toasts.ts';
 
+/*
+ * Three series, three colours from the theme's own chart scale (`--rdk-chart-1..8`), not a palette invented
+ * for the demo: previews, deploys and rollbacks are the three counts a week actually produces, and they share
+ * one unit, so they belong on one axis.
+ */
 const week = [
-  { day: 'Lun', deploy: 14, rollback: 1 },
-  { day: 'Mar', deploy: 18, rollback: 0 },
-  { day: 'Mer', deploy: 11, rollback: 2 },
-  { day: 'Gio', deploy: 21, rollback: 1 },
-  { day: 'Ven', deploy: 17, rollback: 0 },
-  { day: 'Sab', deploy: 6, rollback: 0 },
-  { day: 'Dom', deploy: 4, rollback: 0 },
+  { day: 'Mon', preview: 22, deploy: 14, rollback: 1 },
+  { day: 'Tue', preview: 26, deploy: 18, rollback: 0 },
+  { day: 'Wed', preview: 19, deploy: 11, rollback: 2 },
+  { day: 'Thu', preview: 31, deploy: 21, rollback: 1 },
+  { day: 'Fri', preview: 24, deploy: 17, rollback: 0 },
+  { day: 'Sat', preview: 8, deploy: 6, rollback: 0 },
+  { day: 'Sun', preview: 5, deploy: 4, rollback: 0 },
 ];
 
 const series = [
-  { key: 'deploy', label: 'Deploy' },
-  { key: 'rollback', label: 'Rollback' },
+  { key: 'preview', label: 'Previews' },
+  { key: 'deploy', label: 'Deploys' },
+  { key: 'rollback', label: 'Rollbacks' },
 ];
 
 interface CycleStep {
@@ -326,8 +332,8 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
           <div className='preview-split'>
             <section className='preview-panel'>
               <LineChart
-                title='Deploys and rollbacks'
-                description='Last seven days, production environment'
+                title='Previews, deploys and rollbacks'
+                description='Last seven days, production environment · three series from the theme chart scale'
                 data={week}
                 series={series}
                 xKey='day'
