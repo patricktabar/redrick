@@ -241,6 +241,7 @@ export function ThemeStudio() {
   const [tab, setTab] = useState<Tab>('page');
   const [page, setPage] = useState<DemoPage>('console');
   const [viewport, setViewport] = useState<Viewport>('full');
+  const [panel, setPanel] = useState(false);
   const [shared, setShared] = useState<'idle' | 'copied'>('idle');
   const [loading, setLoading] = useState(false);
   const theme = useMemo(() => buildTheme(state), [state]);
@@ -441,45 +442,115 @@ export function ThemeStudio() {
       </header>
 
       <div className='studio__body'>
-        <aside
-          className='ins'
-          aria-label='Theme controls'
-        >
-          <Group title='Presets'>
-            <div className='ins__presets'>
-              {PRESETS.map((preset) => {
-                const neutral = preset.state.neutral ?? state.neutral;
+        <div className='rail'>
+          <div className='rail__row'>
+            <SegmentedControl.Root
+              aria-label='Scheme'
+              selectionMode='single'
+              disallowEmptySelection
+              selectedKeys={[state.scheme]}
+              onSelectionChange={(keys) => {
+                const [next] = [...keys];
+                if (next) set('scheme')(next as 'light' | 'dark');
+              }}
+            >
+              <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
+              <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
+            </SegmentedControl.Root>
+
+            <div
+              className='rail__families'
+              role='group'
+              aria-label='Family'
+            >
+              {PRESETS.filter((preset) => preset.state.accent !== undefined).map((preset) => {
                 const accent = preset.state.accent ?? state.accent;
-                const active =
-                  preset.state.neutral !== undefined
-                    ? preset.state.neutral === state.neutral && preset.state.accent === state.accent
-                    : preset.id === 'compact'
-                      ? state.scale === 0.875
-                      : preset.id === 'sharp'
-                        ? state.radiusScale === 0
-                        : false;
+                const neutral = preset.state.neutral ?? state.neutral;
+                const active = state.accent === accent && state.neutral === neutral;
                 return (
                   <button
                     key={preset.id}
                     type='button'
-                    className='ins__preset'
-                    data-active={active}
+                    className='rail__chip'
+                    data-active={active || undefined}
+                    aria-pressed={active}
                     onClick={() => applyPreset(preset.state)}
                   >
                     <span
-                      className='ins__preset-swatch'
+                      className='rail__dot'
+                      style={{ background: accent, boxShadow: `0 0 0 2px ${neutral}` }}
                       aria-hidden='true'
-                    >
-                      <span style={{ background: neutral }} />
-                      <span style={{ background: accent }} />
-                    </span>
+                    />
                     {preset.label}
                   </button>
                 );
               })}
             </div>
-          </Group>
 
+            <span
+              className='rail__status'
+              title='The family status seeds'
+            >
+              {(['success', 'warning', 'danger'] as const).map((tone) => (
+                <span
+                  key={tone}
+                  className='rail__dot'
+                  style={{ background: state[tone] }}
+                  aria-label={tone}
+                  role='img'
+                />
+              ))}
+            </span>
+
+            <Button
+              emphasis='ghost'
+              size='sm'
+              className='rail__more'
+              aria-expanded={panel}
+              onPress={() => setPanel((open) => !open)}
+            >
+              Theme…
+            </Button>
+          </div>
+
+          <div className='rail__row rail__row--scale'>
+            <Scale
+              label='Tint'
+              value={state.neutralChroma}
+              min={0}
+              max={1}
+              step={0.05}
+              resolved={`${Math.round(state.neutralChroma * 100)}% cast`}
+              onChange={set('neutralChroma')}
+            />
+            <Scale
+              label='Density'
+              value={state.scale}
+              min={0.75}
+              max={1.5}
+              step={0.125}
+              resolved={`md control ${Math.round(CONTROL_MD * state.scale)}px`}
+              onChange={set('scale')}
+            />
+            <Scale
+              label='Radius'
+              value={state.radiusScale}
+              min={0}
+              max={2}
+              step={0.25}
+              resolved={`md corner ${Math.round(RADIUS_MD * state.radiusScale)}px`}
+              onChange={set('radiusScale')}
+            />
+          </div>
+        </div>
+
+        {panel ? (
+          <div
+            className='theme-panel'
+            role='region'
+            aria-label='Theme controls'
+          >
+            <div className='theme-panel__grid'>
           <Group title='Brand'>
             <Colour
               label='Neutral'
@@ -581,7 +652,7 @@ export function ThemeStudio() {
                     key={pairing.id}
                     type='button'
                     className='ins__pairing'
-                    data-active={active}
+                    data-active={active || undefined}
                     title={pairing.note}
                     onClick={() =>
                       applyPreset({ sans: pairing.sans, serif: pairing.serif, mono: pairing.mono })
@@ -667,7 +738,10 @@ export function ThemeStudio() {
               ))}
             </ul>
           </Group>
-        </aside>
+            </div>
+          </div>
+        ) : null}
+
 
         <main className='stage'>
           <div className='stage__bar'>
