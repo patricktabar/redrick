@@ -63,7 +63,7 @@ function IconTile({ name, size }: { name: string; size: IconSize }) {
       window.setTimeout(() => setCopied(false), 1200);
       studioToasts.add({ title: `Copiato: ${name}`, tone: 'success' }, { timeout: 2500 });
     } catch {
-      studioToasts.add({ title: 'Il browser non ha permesso la copia', tone: 'warning' }, { timeout: 3000 });
+      studioToasts.add({ title: 'The browser did not allow the copy', tone: 'warning' }, { timeout: 3000 });
     }
   };
 
@@ -111,8 +111,8 @@ export function IconsTab() {
     <div className='icons'>
       <header className='icons__bar'>
         <SearchField
-          aria-label='Cerca un’icona'
-          placeholder='Cerca un’icona: arrow, check, user…'
+          aria-label='Search icons'
+          placeholder='Search icons: arrow, check, user…'
           value={query}
           onChange={setQuery}
           size='sm'
@@ -174,7 +174,7 @@ export function IconsTab() {
 
       {shown.length === 0 ? (
         <div className='icons__empty'>
-          <Text as='p'>Nessuna icona si chiama «{query}».</Text>
+          <Text as='p'>No icon is called "{query}".</Text>
           <Button
             emphasis='outline'
             size='sm'

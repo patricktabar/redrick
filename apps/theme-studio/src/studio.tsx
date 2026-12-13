@@ -259,9 +259,9 @@ export function ThemeStudio() {
     }, LOADING_MS);
 
     void showPromiseToast(studioToasts, promise, {
-      loading: { title: 'Aggiornamento del progetto', description: 'Deploy, metriche e attività' },
-      success: () => ({ title: 'Progetto aggiornato', description: '4 deploy · 3 in coda', tone: 'success' }),
-      error: () => ({ title: 'Aggiornamento non riuscito', tone: 'danger' }),
+      loading: { title: 'Refreshing the project', description: 'Deploys, metrics and activity' },
+      success: () => ({ title: 'Project refreshed', description: '4 deploys · 3 queued', tone: 'success' }),
+      error: () => ({ title: 'Refresh failed', tone: 'danger' }),
     });
 
     return () => window.clearTimeout(timer);

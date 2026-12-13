@@ -24,9 +24,9 @@ const validateName = (value: string) => (value.trim().length >= 2 ? null : 'Alme
 const validateWebhook = (value: string) => {
   if (value.trim().length === 0) return null;
   try {
-    return new URL(value).protocol === 'https:' ? null : 'L’indirizzo deve iniziare con https://';
+    return new URL(value).protocol === 'https:' ? null : 'The address must start with https://';
   } catch {
-    return 'Non è un URL valido: serve qualcosa come https://hooks.example.com/redrick';
+    return 'Not a valid URL: try something like https://hooks.example.com/redrick';
   }
 };
 
@@ -76,8 +76,8 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
     <div className='preview'>
       <Page.Root>
         <Page.Header
-          title='Impostazioni'
-          description='Progetto Apollo · solo gli amministratori possono modificare questi valori.'
+          title='Settings'
+          description='Apollo project · only administrators can change these values.'
           actions={<Button emphasis='ghost'>Documentazione</Button>}
         />
 
@@ -108,7 +108,7 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
 
               setDirty(false);
               setAttempted(false);
-              studioToasts.add({ title: 'Impostazioni salvate', tone: 'success' }, { timeout: 4000 });
+              studioToasts.add({ title: 'Settings saved', tone: 'success' }, { timeout: 4000 });
             }}
           >
             <div className='settings'>
@@ -136,7 +136,7 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
                     validate={validateName}
                     onChange={mark}
                   >
-                    <TextField.Label>Nome</TextField.Label>
+                    <TextField.Label>Name</TextField.Label>
                     <TextField.Control />
                     <TextField.Error />
                   </TextField.Root>
@@ -150,19 +150,19 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
                   >
                     <TextField.Label>Slug</TextField.Label>
                     <TextField.Control />
-                    <TextField.Description>Compare negli URL delle preview: apollo-8f3c2.redrick.dev</TextField.Description>
+                    <TextField.Description>Appears in preview URLs: apollo-8f3c2.redrick.dev</TextField.Description>
                     <TextField.Error />
                   </TextField.Root>
                 </div>
 
                 <TextArea.Root
                   name='description'
-                  defaultValue='Console di deploy per Redrick. Segue ogni branch dal primo build di preview alla produzione.'
+                  defaultValue='Deploy console for Redrick. It follows every branch from the first preview build to production.'
                   onChange={mark}
                 >
-                  <TextArea.Label>Descrizione</TextArea.Label>
+                  <TextArea.Label>Description</TextArea.Label>
                   <TextArea.Control rows={3} />
-                  <TextArea.Description>Una frase: la leggono i colleghi che non conoscono il progetto.</TextArea.Description>
+                  <TextArea.Description>One sentence: read by colleagues who do not know the project.</TextArea.Description>
                 </TextArea.Root>
               </section>
 
@@ -220,7 +220,7 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
                   step={0.05}
                   formatOptions={{ style: 'percent' }}
                   onChange={mark}
-                  aria-label='Percentuale di rilascio'
+                  aria-label='Rollout percentage'
                 >
                   <Slider.Label>Rilascio graduale</Slider.Label>
                   <Slider.Output />
@@ -303,7 +303,7 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
                   >
                     <TextField.Label>Webhook</TextField.Label>
                     <TextField.Control />
-                    <TextField.Description>Usato solo quando il canale è Webhook.</TextField.Description>
+                    <TextField.Description>Only used when the channel is Webhook.</TextField.Description>
                     <TextField.Error />
                   </TextField.Root>
                 </div>
@@ -326,7 +326,7 @@ export function SettingsPage({ loading = false }: { loading?: boolean }) {
                 role='status'
               >
                 <Text size='body-sm'>
-                  {attempted ? 'Correggi i campi evidenziati prima di salvare' : 'Modifiche non salvate'}
+                  {attempted ? 'Fix the highlighted fields before saving' : 'Unsaved changes'}
                 </Text>
                 <div className='settings__bar-actions'>
                   <Button
