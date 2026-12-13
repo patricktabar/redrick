@@ -50,4 +50,34 @@ describe('theme studio', () => {
     // the preview block must not carry the dark selector, or the stage would flip itself
     expect(theme.preview).not.toContain('data-rdk-scheme');
   });
+
+  /*
+   * Every name in the Typefaces panel has to be the family the page paints. Two rules keep that honest:
+   * a choice replaces the first family of the shipped stack (so the fallback tail survives), and the
+   * generic families stay keywords — quoted, `"system-ui"` is a named family nobody registers and the
+   * browser skips it for the next item in the stack.
+   */
+  it('binds every family the panel offers', () => {
+    for (const role of ['sans', 'serif', 'mono'] as const) {
+      for (const family of FONT_CHOICES[role]) {
+        const theme = buildTheme({ ...initialState, [role]: family });
+        const stack = toFacets({ ...initialState, [role]: family }).typography?.[role] ?? '';
+        const generic = /^(system-ui|ui-monospace)$/.test(family);
+        expect(stack.startsWith(generic ? family : `"${family}"`), `${family} is not the first family`).toBe(true);
+        // the tail is the token's, not a shorter one retyped by the studio
+        expect(stack.split(',').length).toBeGreaterThanOrEqual(4);
+        expect(theme.preview).toContain(`--rdk-font-family-${role}: ${stack};`);
+      }
+    }
+  });
+
+  it('leaves the generic families unquoted', () => {
+    expect(toFacets({ ...initialState, sans: 'system-ui' }).typography?.sans?.startsWith('system-ui,')).toBe(true);
+    expect(toFacets({ ...initialState, mono: 'ui-monospace' }).typography?.mono?.startsWith('ui-monospace,')).toBe(
+      true,
+    );
+    expect(
+      toFacets({ ...initialState, sans: 'Instrument Sans' }).typography?.sans?.startsWith('"Instrument Sans",'),
+    ).toBe(true);
+  });
 });

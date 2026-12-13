@@ -164,18 +164,34 @@ const BUILT = tokensJson as BuiltToken[];
  * `var(--rdk-font-family-serif)` on `:root`, so a theme scoped to a subtree must restate every role
  * that names a family. Otherwise switching the serif family changes nothing.
  */
+type FamilyRole = 'sans' | 'serif' | 'mono';
+
+const FAMILY_PREFIX = '--rdk-font-family-';
+
+/**
+ * The role a family token names, read from its **name**. The value comparison this replaces only matched
+ * while a role's stack was character-for-character the default one: restate a stack with a different tail
+ * — which the studio's own facets do — and the role silently stopped following the choice.
+ */
+function familyRoleOf(tokenName: string): FamilyRole | null {
+  if (!tokenName.startsWith(FAMILY_PREFIX)) return null;
+  const name = tokenName.slice(FAMILY_PREFIX.length);
+  if (name === 'sans' || name === 'serif' || name === 'mono') return name;
+  if (/^(display|headline)(-|$)/.test(name)) return 'serif';
+  if (/^(mono|code)(-|$)/.test(name)) return 'mono';
+  return 'sans';
+}
+
 function familyDeclarations(facets: ThemeFacets): string[] {
-  // tokens.json holds the role tokens with the stack already resolved to a literal, so the match is
-  // against the base stacks rather than a var() reference.
-  const base = Object.fromEntries(
-    ['sans', 'serif', 'mono'].map((role) => [role, String(BUILT.find((token) => token.name === `--rdk-font-family-${role}`)?.value ?? '')]),
-  ) as Record<'sans' | 'serif' | 'mono', string>;
-  const chosen = { sans: facets.typography.sans, serif: facets.typography.serif, mono: facets.typography.mono };
-  const roleOf = (value: string) => (Object.keys(base) as Array<keyof typeof base>).find((role) => base[role] === value);
+  const chosen: Record<FamilyRole, string> = {
+    sans: facets.typography.sans,
+    serif: facets.typography.serif,
+    mono: facets.typography.mono,
+  };
 
   return BUILT.flatMap((token) => {
     if (typeof token.value !== 'string') return [];
-    const role = roleOf(token.value);
+    const role = familyRoleOf(token.name);
     return role ? [`  ${token.name}: ${chosen[role]};`] : [];
   });
 }
@@ -190,12 +206,11 @@ function scaleDeclarations(facets: ThemeFacets): string[] {
   return BUILT.filter((token) => {
     const value = token.value;
     return typeof value === 'string' && keys.some((key) => value.includes(key));
-  })
-    .map((token) => {
-      let value = String(token.value);
-      for (const [key, factor] of Object.entries(factors)) value = value.split(key).join(String(factor));
-      return `  ${token.name}: ${value};`;
-    });
+  }).map((token) => {
+    let value = String(token.value);
+    for (const [key, factor] of Object.entries(factors)) value = value.split(key).join(String(factor));
+    return `  ${token.name}: ${value};`;
+  });
 }
 
 function cssDecls(map: Record<string, string>): string {
@@ -241,12 +256,11 @@ function toCss(
  * consumer wants when it has to switch at runtime, because the two schemes then share one file and one
  * attribute contract instead of two files with colliding selectors.
  */
-export function emitThemePair(input: {
-  id: string;
-  name?: string;
-  light: ThemeFacetsInput;
-  dark: ThemeFacetsInput;
-}): { css: string; light: GeneratedTheme; dark: GeneratedTheme } {
+export function emitThemePair(input: { id: string; name?: string; light: ThemeFacetsInput; dark: ThemeFacetsInput }): {
+  css: string;
+  light: GeneratedTheme;
+  dark: GeneratedTheme;
+} {
   const light = generateTheme({ ...input.light, id: input.id, scheme: 'light' });
   const dark = generateTheme({ ...input.dark, id: input.id, scheme: 'dark' });
   const lightBlock = toCss(light.facets, light.tokens, light.primitives, `[data-rdk-theme="${input.id}"]`);
