@@ -455,7 +455,6 @@ body {
 .stage__bar {
   display: flex;
   flex-direction: column;
-  gap: var(--rdk-space-150);
   padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-canvas);
@@ -464,51 +463,20 @@ body {
 .stage__bar-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--rdk-space-300);
+  min-block-size: 2rem;
 }
 
-/* The demo pages are a second axis under the views: a page is chosen, then the scheme it is judged in. */
-.stage__subbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rdk-space-200);
-}
-
-.stage__tabs {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: var(--rdk-radius-sm);
-  background: var(--rdk-color-bg-surface);
-}
-
-.stage__tab {
-  padding: var(--rdk-space-100) var(--rdk-space-200);
-  border: 0;
-  border-radius: calc(var(--rdk-radius-sm) - 1px);
-  background: transparent;
-  color: var(--rdk-color-fg-muted);
-  font: inherit;
-  font-size: var(--rdk-font-size-label-md);
-  cursor: pointer;
-}
-
-.stage__tab:hover {
-  color: var(--rdk-color-fg-default);
-}
-
-.stage__tab[aria-selected='true'] {
-  background: var(--rdk-color-bg-surface);
-  color: var(--rdk-color-fg-default);
-  box-shadow: var(--rdk-elevation-surface);
+.stage__bar-row > .rdk-segmented-control:first-of-type {
+  /* The views are the coarser choice; the demo pages read as a second group on the same line. */
+  flex: 0 0 auto;
 }
 
 .stage__controls {
   display: flex;
   align-items: center;
   gap: var(--rdk-space-200);
+  margin-inline-start: auto;
 }
 
 .stage__scroll {
