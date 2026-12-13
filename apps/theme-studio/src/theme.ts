@@ -18,12 +18,38 @@ export interface StudioState {
   mono: string;
 }
 
+interface ManifestFamily {
+  id: string;
+  name: string;
+  palette: { neutral: string; accent: string; info?: string; success?: string; warning?: string; danger?: string };
+  neutralChroma?: number;
+}
+
+const families = (manifest as { families: ManifestFamily[] }).families;
+
+/**
+ * A family is five seeds, not two: since the presets carry their own status colours, choosing a family in
+ * the studio has to move the statuses with it — otherwise the tool would preview a palette the packages
+ * do not ship.
+ */
+const paletteOf = (family: ManifestFamily): Partial<StudioState> => ({
+  neutral: family.palette.neutral,
+  accent: family.palette.accent,
+  ...(family.palette.danger === undefined ? {} : { danger: family.palette.danger }),
+  ...(family.palette.success === undefined ? {} : { success: family.palette.success }),
+  ...(family.palette.warning === undefined ? {} : { warning: family.palette.warning }),
+  ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
+});
+
+/** The studio opens on the identity family, not on a hand-written palette. */
+const identity = families.find((family) => family.id === 'redrick') ?? families[0]!;
+
 export const initialState: StudioState = {
-  neutral: '#6f6764',
-  accent: '#cc2936',
-  danger: '#e03131',
-  success: '#2f9e44',
-  warning: '#f08c00',
+  neutral: identity.palette.neutral,
+  accent: identity.palette.accent,
+  danger: identity.palette.danger ?? '#b35026',
+  success: identity.palette.success ?? '#548138',
+  warning: identity.palette.warning ?? '#a45e1f',
   scheme: 'light',
   scale: 1,
   radiusScale: 1,
@@ -34,11 +60,6 @@ export const initialState: StudioState = {
   mono: 'JetBrains Mono',
 };
 
-const families = (manifest as {
-  families: { id: string; name: string; palette: { neutral: string; accent: string }; neutralChroma?: number }[];
-})
-  .families;
-
 /**
  * Presets come from the published manifest, so the studio cannot drift from what the packages ship.
  * The three shape/density presets are authoring shortcuts, not themes.
@@ -47,11 +68,7 @@ export const PRESETS: { id: string; label: string; state: Partial<StudioState> }
   ...families.map((family) => ({
     id: family.id,
     label: family.name,
-    state: {
-      neutral: family.palette.neutral,
-      accent: family.palette.accent,
-      ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
-    },
+    state: paletteOf(family),
   })),
   { id: 'sharp', label: 'Sharp corners', state: { radiusScale: 0 } },
   { id: 'round', label: 'Round', state: { radiusScale: 2 } },
