@@ -47,7 +47,7 @@ const generatedNeutral = (familyId: string, scheme: 'light' | 'dark', neutralChr
 
 describe('neutralChroma', () => {
   it('defaults to 1 and leaves every shipped preset byte-identical', () => {
-    expect(manifest.variants.length).toBe(28); // 14 families × light/dark, vercel included
+    expect(manifest.variants.length).toBe(28); // 14 families × light/dark, graphite included
     for (const variant of manifest.variants) {
       const generated = generatedNeutral(variant.family, variant.scheme);
       expect(generated, `${variant.id} changed at the default`).toEqual(shippedNeutral(variant.file));
