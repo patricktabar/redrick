@@ -9,8 +9,13 @@
       },
       "palette": {
         "neutral": "#6f6764",
-        "accent": "#cc2936"
-      }
+        "accent": "#cc2936",
+        "info": "#596fbb",
+        "success": "#51852f",
+        "warning": "#9f6700",
+        "danger": "#be4b13"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "atelier",
@@ -21,8 +26,13 @@
       },
       "palette": {
         "neutral": "#887052",
-        "accent": "#c25e3e"
-      }
+        "accent": "#c25e3e",
+        "info": "#596fbb",
+        "success": "#7a8a3c",
+        "warning": "#ad5d00",
+        "danger": "#c0434c"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "kanagawa",
@@ -33,8 +43,13 @@
       },
       "palette": {
         "neutral": "#54546d",
-        "accent": "#7e9cd8"
-      }
+        "accent": "#7e9cd8",
+        "info": "#297ab6",
+        "success": "#00896a",
+        "warning": "#ad5d00",
+        "danger": "#bf425b"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "rose-pine",
@@ -45,8 +60,13 @@
       },
       "palette": {
         "neutral": "#575279",
-        "accent": "#eb6f92"
-      }
+        "accent": "#eb6f92",
+        "info": "#596fbb",
+        "success": "#51852f",
+        "warning": "#ad5d00",
+        "danger": "#c04446"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "forest",
@@ -57,8 +77,13 @@
       },
       "palette": {
         "neutral": "#5b6660",
-        "accent": "#2f9e44"
-      }
+        "accent": "#2f9e44",
+        "info": "#007eb0",
+        "success": "#008a63",
+        "warning": "#906f00",
+        "danger": "#be4b13"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "ember",
@@ -69,8 +94,13 @@
       },
       "palette": {
         "neutral": "#6b625c",
-        "accent": "#e8590c"
-      }
+        "accent": "#e8590c",
+        "info": "#596fbb",
+        "success": "#51852f",
+        "warning": "#ab5e00",
+        "danger": "#c04446"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "ocean",
@@ -81,8 +111,13 @@
       },
       "palette": {
         "neutral": "#5c6770",
-        "accent": "#0c8599"
-      }
+        "accent": "#0c8599",
+        "info": "#007eb0",
+        "success": "#00896a",
+        "warning": "#906f00",
+        "danger": "#bf425b"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "plum",
@@ -93,8 +128,13 @@
       },
       "palette": {
         "neutral": "#6b6470",
-        "accent": "#9c36b5"
-      }
+        "accent": "#9c36b5",
+        "info": "#596fbb",
+        "success": "#00896a",
+        "warning": "#ad5d00",
+        "danger": "#bf425b"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "slate",
@@ -105,8 +145,13 @@
       },
       "palette": {
         "neutral": "#64748b",
-        "accent": "#3b5bdb"
-      }
+        "accent": "#3b5bdb",
+        "info": "#3578b8",
+        "success": "#00896a",
+        "warning": "#ad5d00",
+        "danger": "#bf425b"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "sand",
@@ -117,8 +162,13 @@
       },
       "palette": {
         "neutral": "#78716c",
-        "accent": "#b8860b"
-      }
+        "accent": "#b8860b",
+        "info": "#007eb0",
+        "success": "#51852f",
+        "warning": "#a86100",
+        "danger": "#c04730"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "crimson",
@@ -129,20 +179,30 @@
       },
       "palette": {
         "neutral": "#6d646c",
-        "accent": "#c2255c"
-      }
+        "accent": "#c2255c",
+        "info": "#596fbb",
+        "success": "#51852f",
+        "warning": "#ad5d00",
+        "danger": "#c04442"
+      },
+      "neutralChroma": 0.35
     },
     {
-      "id": "carbon",
-      "name": "Carbon",
+      "id": "jade",
+      "name": "Jade",
       "defaults": {
-        "light": "carbon-light",
-        "dark": "carbon-dark"
+        "light": "jade-light",
+        "dark": "jade-dark"
       },
       "palette": {
         "neutral": "#3f4a48",
-        "accent": "#0ca678"
-      }
+        "accent": "#0ca678",
+        "info": "#007eb0",
+        "success": "#388842",
+        "warning": "#906f00",
+        "danger": "#be4b13"
+      },
+      "neutralChroma": 0.35
     },
     {
       "id": "violet",
@@ -153,19 +213,28 @@
       },
       "palette": {
         "neutral": "#71717a",
-        "accent": "#7048e8"
-      }
+        "accent": "#7048e8",
+        "info": "#5870bb",
+        "success": "#00896a",
+        "warning": "#ad5d00",
+        "danger": "#bf425b"
+      },
+      "neutralChroma": 0.35
     },
     {
-      "id": "vercel",
-      "name": "Vercel",
+      "id": "graphite",
+      "name": "Graphite",
       "defaults": {
-        "light": "vercel-light",
-        "dark": "vercel-dark"
+        "light": "graphite-light",
+        "dark": "graphite-dark"
       },
       "palette": {
         "neutral": "#737373",
-        "accent": "#0070f3"
+        "accent": "#0070f3",
+        "info": "#197cb3",
+        "success": "#00896a",
+        "warning": "#ad5d00",
+        "danger": "#bf425b"
       },
       "neutralChroma": 0
     }
@@ -304,16 +373,16 @@
       "file": "crimson/dark.json"
     },
     {
-      "id": "carbon-light",
-      "family": "carbon",
+      "id": "jade-light",
+      "family": "jade",
       "scheme": "light",
-      "file": "carbon/light.json"
+      "file": "jade/light.json"
     },
     {
-      "id": "carbon-dark",
-      "family": "carbon",
+      "id": "jade-dark",
+      "family": "jade",
       "scheme": "dark",
-      "file": "carbon/dark.json"
+      "file": "jade/dark.json"
     },
     {
       "id": "violet-light",
@@ -328,16 +397,16 @@
       "file": "violet/dark.json"
     },
     {
-      "id": "vercel-light",
-      "family": "vercel",
+      "id": "graphite-light",
+      "family": "graphite",
       "scheme": "light",
-      "file": "vercel/light.json"
+      "file": "graphite/light.json"
     },
     {
-      "id": "vercel-dark",
-      "family": "vercel",
+      "id": "graphite-dark",
+      "family": "graphite",
       "scheme": "dark",
-      "file": "vercel/dark.json"
+      "file": "graphite/dark.json"
     }
   ]
 }

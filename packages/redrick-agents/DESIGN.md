@@ -9,25 +9,25 @@ description: >-
   multiplier over space, so the same component fits a table and a settings page.
 
 colors:
-  canvas: "#f5edea"
-  surface: "#fff4f1"
-  surface-sunken: "#ede5e3"
-  surface-field: "#f5edea"
-  surface-hover: "#ede5e3"
-  ink: "#13100f"
-  ink-muted: "#5a5453"
-  ink-subtle: "#67615f"
-  hairline: "#d6d0ce"
-  hairline-strong: "#78706e"
+  canvas: "#f1eeed"
+  surface: "#f9f6f5"
+  surface-sunken: "#e9e6e6"
+  surface-field: "#f1eeed"
+  surface-hover: "#e9e6e6"
+  ink: "#121010"
+  ink-muted: "#575555"
+  ink-subtle: "#646261"
+  hairline: "#d3d1d0"
+  hairline-strong: "#747171"
   accent: "#c33a3f"
   accent-ink: "#8e3334"
   on-accent: "#fffffe"
-  danger: "#c13c40"
-  danger-ink: "#8d3435"
-  success: "#2a873b"
-  warning: "#c06f00"
+  danger: "#b35026"
+  danger-ink: "#834025"
+  success: "#548138"
+  warning: "#b17822"
   focus-ring: "#e44349"
-  tooltip-surface: "#13100f"
+  tooltip-surface: "#121010"
   tooltip-ink: "#fffffe"
   glass: "color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent)"
   glass-border: "color-mix(in oklab, var(--rdk-color-neutral-7) 45%, transparent)"
@@ -264,26 +264,26 @@ in both. The emitted variants are in `dist/themes/`: thirteen families, two sche
 
 | Token | Dark value |
 | --- | --- |
-| `canvas` | #140d0b |
-| `surface` | #1d1716 |
-| `surface-sunken` | #0b0504 |
-| `surface-field` | #140d0b |
-| `surface-hover` | #282321 |
-| `ink` | #ebe7e5 |
-| `ink-muted` | #bfb9b7 |
-| `ink-subtle` | #a39d9b |
-| `hairline` | #393433 |
-| `hairline-strong` | #928a88 |
+| `canvas` | #110e0e |
+| `surface` | #1a1818 |
+| `surface-sunken` | #080606 |
+| `surface-field` | #110e0e |
+| `surface-hover` | #252323 |
+| `ink` | #e9e7e7 |
+| `ink-muted` | #bcbab9 |
+| `ink-subtle` | #a09e9d |
+| `hairline` | #373534 |
+| `hairline-strong` | #8e8b8b |
 | `accent` | #e25858 |
 | `accent-ink` | #ff9a96 |
-| `on-accent` | #0b0504 |
-| `danger` | #e0595a |
-| `danger-ink` | #ff9b96 |
-| `success` | #49a355 |
-| `warning` | #985700 |
+| `on-accent` | #080606 |
+| `danger` | #d16b42 |
+| `danger-ink` | #f2a588 |
+| `success` | #6d9b52 |
+| `warning` | #905d00 |
 | `focus-ring` | #c1192d |
-| `tooltip-surface` | #47413f |
-| `tooltip-ink` | #ebe7e5 |
+| `tooltip-surface` | #444241 |
+| `tooltip-ink` | #e9e7e7 |
 | `glass` | color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent) |
 | `glass-border` | color-mix(in oklab, var(--rdk-color-neutral-7) 45%, transparent) |
 | `card-face` | #1b1b1f |

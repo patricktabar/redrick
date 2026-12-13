@@ -29,6 +29,13 @@ export function hueOf(colour: string): number {
   return parsed.h ?? 0;
 }
 
+/** A hex for a hue at a fixed lightness and chroma — the seed a tone ramp is synthesised from. */
+export function seedAtHue(hue: number, lightness: number, chroma: number): string {
+  const hex = formatHex(clampChroma({ mode: 'oklch', l: lightness, c: chroma, h: hue }, 'oklch'));
+  if (!hex) throw new Error(`out of gamut at hue ${hue}, chroma ${chroma}`);
+  return hex;
+}
+
 export interface SurfaceTint {
   /** Hue the surfaces lean toward — normally the family's accent. */
   hue: number;
