@@ -201,9 +201,24 @@ body {
 
 .theme-panel__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  /* Five columns, in the order the work happens: identity and its states, the shape of the ramps, the
+   * typefaces, the pairings that were set, and the contrasts that judge them. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--rdk-space-600);
   align-items: start;
+}
+
+/* Brand and Status are one column: the seeds you pick, and the states they produce. */
+.theme-panel__column {
+  display: grid;
+  gap: var(--rdk-space-600);
+  align-content: start;
+}
+
+@media (max-width: 1180px) {
+  .theme-panel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ── inspector ───────────────────────────────────────────────────────────────────────────────── */
