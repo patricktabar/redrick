@@ -121,4 +121,46 @@
     --rdk-badge-border: var(--rdk-tone-danger-border);
     --rdk-badge-fg: var(--rdk-tone-danger-text);
   }
+
+  /* The gap this closes: outline had no warning rule, so a warning chip wore the neutral edge. */
+  .rdk-badge[data-emphasis='outline'][data-tone='warning'] {
+    --rdk-badge-border: var(--rdk-tone-warning-border);
+    --rdk-badge-fg: var(--rdk-tone-warning-text);
+  }
+
+  /*
+   * Surface: outline's edge and subtle's ink, on the page's own surface rather than transparent. It is the
+   * badge for a busy background — a row of coloured pills, a photograph, a tinted panel — where `subtle`
+   * disappears into what is behind it and `outline` lets the background through.
+   */
+  .rdk-badge[data-emphasis='surface'] {
+    --rdk-badge-bg: var(--rdk-color-bg-surface);
+    --rdk-badge-border: var(--rdk-tone-neutral-border);
+    --rdk-badge-fg: var(--rdk-tone-neutral-text);
+  }
+
+  .rdk-badge[data-emphasis='surface'][data-tone='accent'] {
+    --rdk-badge-border: var(--rdk-tone-accent-border);
+    --rdk-badge-fg: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-badge[data-emphasis='surface'][data-tone='info'] {
+    --rdk-badge-border: var(--rdk-tone-info-border);
+    --rdk-badge-fg: var(--rdk-tone-info-text);
+  }
+
+  .rdk-badge[data-emphasis='surface'][data-tone='success'] {
+    --rdk-badge-border: var(--rdk-tone-success-border);
+    --rdk-badge-fg: var(--rdk-tone-success-text);
+  }
+
+  .rdk-badge[data-emphasis='surface'][data-tone='warning'] {
+    --rdk-badge-border: var(--rdk-tone-warning-border);
+    --rdk-badge-fg: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-badge[data-emphasis='surface'][data-tone='danger'] {
+    --rdk-badge-border: var(--rdk-tone-danger-border);
+    --rdk-badge-fg: var(--rdk-tone-danger-text);
+  }
 }
