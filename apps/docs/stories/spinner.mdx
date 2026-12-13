@@ -19,7 +19,7 @@ motion contract, one rule for what happens when the preference is `reduce`.
 ```
 <Spinner>
 └─ span.rdk-spinner[data-variant][data-size]
-   └─ (dots | orbit | pulse)  three or two parts
+   └─ (dots | pulse)          parts; pulse also carries a __core
 ```
 
 ## Choosing a variant
@@ -28,13 +28,16 @@ motion contract, one rule for what happens when the preference is `reduce`.
 | --- | --- | --- | --- |
 | `arc` | work in progress | buttons, form submits, page loads | when you are waiting on someone else |
 | `dots` | the same, inline | inside a sentence, a table cell, a chip | where a 14px circle fits better — dots read better at small sizes |
-| `orbit` | waiting on something external | fetching, queues, third-party calls | for local work: it implies a dependency |
+| `comet` | waiting on something external | fetching, queues, third-party calls | for local work: it implies a dependency |
 | `pulse` | a state, not a task | live data, reconnecting, streaming | for loading data: it never ends by itself |
+
+`orbit` is gone: a ring with a satellite on it reads as a gear at 20px, not as loading. `comet` is the
+same idea — waiting on something external — drawn as one short arc with a tail that fades to nothing.
 
 ## Mono and duo
 
 `tone='duo'` adds a second tone for the parts that are **not** the signal: the fading tail of the arc,
-the dots waiting their turn, the track of the orbit, the rings of the pulse. It is a percentage of the
+the dots waiting their turn, the tail of the comet, the rings of the pulse. It is a percentage of the
 current colour (`--rdk-spinner-tone-b`, default 32%), so it inherits the surface's ink and switches
 with the colour mode — no second token to keep in sync.
 
@@ -56,7 +59,7 @@ import { Spinner } from '@patricktabar/redrick-react/spinner';
 
 <Spinner />                                   // arc, md, decorative
 <Spinner variant='dots' size='sm' />          // inline
-<Spinner variant='orbit' label='Loading invoices' />
+<Spinner variant='comet' label='Loading invoices' />
 ```
 
 Without `label` the spinner is `aria-hidden`: inside a button or a field the surrounding control

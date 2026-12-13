@@ -79,55 +79,80 @@
     animation-delay: 240ms;
   }
 
-  /* 3. Orbit: a track plus a satellite, for waiting on something outside the screen. */
-  .rdk-spinner--orbit {
+  /*
+   * 3. Comet: one short arc with a tail that fades to nothing, for waiting on something outside the
+   * screen. The tail is a conic gradient — the only way to fade *along* an arc — and the mask turns the
+   * disc into a ring. A full ring with a satellite reads as a gear at 20px; a swipe with a bright head
+   * reads as motion.
+   */
+  .rdk-spinner--comet {
     position: relative;
     border-radius: 50%;
-    border: var(--rdk-spinner-thickness) solid color-mix(in oklab, currentColor 22%, transparent);
+    animation: rdk-spin var(--rdk-motion-loop-base) linear infinite;
   }
 
-  .rdk-spinner--orbit[data-tone='duo'] {
-    border-color: var(--rdk-spinner-tone-b);
-  }
-
-  .rdk-spinner--orbit .rdk-spinner__parts {
+  .rdk-spinner--comet::after {
+    content: '';
     position: absolute;
-    inset: calc(var(--rdk-spinner-thickness) * -1);
-    animation: rdk-spin var(--rdk-motion-loop-slow) linear infinite;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 52%, currentColor 99.9%, transparent 100%);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--rdk-spinner-thickness)),
+      #000 calc(100% - var(--rdk-spinner-thickness))
+    );
   }
 
-  .rdk-spinner--orbit .rdk-spinner__part {
+  /* Duo: the second tone sits in the tail; the head keeps the full ink. */
+  .rdk-spinner--comet[data-tone='duo']::after {
+    background: conic-gradient(from 0deg, transparent 0 52%, var(--rdk-spinner-tone-b) 78%, currentColor 99.9%, transparent 100%);
+  }
+
+  /*
+   * The head is a dot on the ring's centreline, drawn outside the masked layer so it caps the arc instead
+   * of being cut by it. It spins with the root, so it always leads the tail.
+   */
+  .rdk-spinner--comet::before {
+    content: '';
     position: absolute;
-    inset-block-start: calc(var(--rdk-spinner-thickness) * -2);
+    inset-block-start: calc(var(--rdk-spinner-thickness) / 2);
     inset-inline-start: 50%;
-    inline-size: calc(var(--rdk-spinner-size) * 0.34);
-    block-size: calc(var(--rdk-spinner-size) * 0.34);
+    inline-size: var(--rdk-spinner-thickness);
+    block-size: var(--rdk-spinner-thickness);
     border-radius: 50%;
     background: currentColor;
-    translate: -50% 0;
+    translate: -50% -50%;
   }
 
   /* 4. Pulse: a live dot with two expanding rings. Not loading — a state that outlives the request. */
   .rdk-spinner--pulse {
     position: relative;
-    display: inline-grid;
+    display: grid;
     place-items: center;
   }
 
-  .rdk-spinner--pulse::before {
-    content: '';
+  /*
+   * The core owns the whole grid cell. `aspect-ratio` is what keeps it a circle: a percentage height in a
+   * grid item resolves against its row, and a second auto row (the rings) used to halve it into an
+   * ellipse that sat above the centre.
+   */
+  .rdk-spinner--pulse .rdk-spinner__core {
+    grid-area: 1 / 1;
     inline-size: 55%;
-    block-size: 55%;
+    aspect-ratio: 1;
     border-radius: 50%;
     background: currentColor;
   }
 
-  .rdk-spinner--pulse[data-tone='duo']::before {
+  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__core {
     background: var(--rdk-spinner-tone-b);
   }
 
-  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
-    border-color: currentColor;
+  /* The rings leave the flow, so the core is the only item the grid has to place. */
+  .rdk-spinner--pulse .rdk-spinner__parts {
+    position: absolute;
+    inset: 0;
   }
 
   .rdk-spinner--pulse .rdk-spinner__part {
@@ -144,30 +169,14 @@
 
   @media (prefers-reduced-motion: reduce) {
     .rdk-spinner--arc,
+    .rdk-spinner--comet,
     .rdk-spinner--dots .rdk-spinner__part,
-    .rdk-spinner--orbit .rdk-spinner__parts,
-    .rdk-spinner--pulse[data-tone='duo']::before {
-    background: var(--rdk-spinner-tone-b);
-  }
-
-  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
-    border-color: currentColor;
-  }
-
-  .rdk-spinner--pulse .rdk-spinner__part {
+    .rdk-spinner--pulse .rdk-spinner__part {
       animation: none;
     }
 
     /* A still arc still reads as "busy"; the rings of a pulse would read as a bullseye. */
-    .rdk-spinner--pulse[data-tone='duo']::before {
-    background: var(--rdk-spinner-tone-b);
-  }
-
-  .rdk-spinner--pulse[data-tone='duo'] .rdk-spinner__part {
-    border-color: currentColor;
-  }
-
-  .rdk-spinner--pulse .rdk-spinner__part {
+    .rdk-spinner--pulse .rdk-spinner__part {
       opacity: 0;
     }
   }

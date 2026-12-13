@@ -1,36 +1,36 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { Spinner } from '@patricktabar/redrick-react/spinner';
+import { Spinner, type SpinnerVariant } from '@patricktabar/redrick-react/spinner';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
+import { VariantGrid, VariantRow } from './story-grid.tsx';
 
 const meta = { title: 'Components/Spinner', component: Spinner } satisfies Meta<typeof Spinner>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const VARIANTS: SpinnerVariant[] = ['arc', 'dots', 'comet', 'pulse'];
+
 /** Four shapes, each with a different meaning. Same keyframes, same durations. */
 export const Variants: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
-      {(['arc', 'dots', 'orbit', 'pulse'] as const).map((variant) => (
-        <div
+    <VariantGrid>
+      {VARIANTS.map((variant) => (
+        <VariantRow
           key={variant}
-          style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-400)' }}
+          caption={variant}
         >
-          <span style={{ inlineSize: 92, fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
-            {variant}
-          </span>
           <Spinner variant={variant} size='sm' />
           <Spinner variant={variant} size='md' />
           <Spinner variant={variant} size='lg' />
-        </div>
+        </VariantRow>
       ))}
-    </div>
+    </VariantGrid>
   ),
 };
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-500)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-600)' }}>
       <Spinner size='sm' />
       <Spinner size='md' />
       <Spinner size='lg' />
@@ -64,7 +64,7 @@ export const Labelled: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-300)' }}>
       <Spinner
-        variant='orbit'
+        variant='comet'
         label='Loading invoices'
       />
       <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
@@ -77,24 +77,21 @@ export const Labelled: Story = {
 /** Mono and duo side by side. The second tone follows the surrounding ink, so it follows the scheme. */
 export const DuoTone: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
-      {(['arc', 'dots', 'orbit', 'pulse'] as const).map((variant) => (
-        <div
+    <VariantGrid>
+      {VARIANTS.map((variant) => (
+        <VariantRow
           key={variant}
-          style={{ display: 'flex', alignItems: 'center', gap: 'var(--rdk-space-500)' }}
+          caption={variant}
         >
-          <span style={{ inlineSize: 92, fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}>
-            {variant}
-          </span>
           <Spinner variant={variant} size='lg' />
           <Spinner variant={variant} size='lg' tone='duo' />
           <Spinner variant={variant} size='md' tone='duo' />
           <span style={{ fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-subtle)' }}>
             mono · duo · duo
           </span>
-        </div>
+        </VariantRow>
       ))}
-    </div>
+    </VariantGrid>
   ),
 };
 

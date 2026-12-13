@@ -1,0 +1,29 @@
+/*
+ * Variant story layout, used by `story-grid.tsx`. Story chrome only: no component reads these classes.
+ *
+ * The caption lives in its own column instead of competing with the samples for the same flex line, and
+ * every gap is a token — the previous inline grids used a step (`--rdk-space-500`) that the space scale
+ * does not ship, which resolves to nothing and collapses the gap.
+ */
+.rdk-story-grid {
+  display: grid;
+  gap: var(--rdk-space-600);
+}
+
+.rdk-story-grid__row {
+  display: grid;
+  grid-template-columns: var(--rdk-story-caption-width, var(--rdk-space-1600)) 1fr;
+  align-items: center;
+  column-gap: var(--rdk-space-400);
+}
+
+.rdk-story-grid__caption {
+  font-size: var(--rdk-font-size-body-sm);
+  color: var(--rdk-color-fg-muted);
+}
+
+.rdk-story-grid__samples {
+  display: flex;
+  align-items: center;
+  gap: var(--rdk-space-600);
+}

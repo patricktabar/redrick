@@ -2,13 +2,13 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import './spinner.css';
 
-export type SpinnerVariant = 'arc' | 'dots' | 'orbit' | 'pulse';
+export type SpinnerVariant = 'arc' | 'dots' | 'comet' | 'pulse';
 export type SpinnerSize = 'sm' | 'md' | 'lg';
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /**
-   * Shape, and with it the meaning: `arc` for work in progress, `dots` inside a sentence, `orbit`
-   * when we are waiting on something external, `pulse` for a live/reconnecting state.
+   * Shape, and with it the meaning: `arc` for work in progress, `dots` inside a sentence, `comet` when
+   * we are waiting on something external, `pulse` for a live/reconnecting state.
    */
   variant?: SpinnerVariant;
   size?: SpinnerSize;
@@ -30,6 +30,9 @@ const DOTS = 3;
 /**
  * A loader is a keyframe with a shape. The animation lives in the motion contract (`styles/motion.css`),
  * so it stops under reduced motion and every loader inherits the same durations.
+ *
+ * `pulse` is the only variant with a core: a dot the rings travel out from. It is a real element rather
+ * than a pseudo-element so it can be centred as a grid item, and measured.
  */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   { variant = 'arc', size = 'md', tone = 'mono', label, className, ...props },
@@ -45,7 +48,8 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       {...(label ? { role: 'status', 'aria-label': label } : { 'aria-hidden': true })}
       {...props}
     >
-      {variant === 'dots' || variant === 'orbit' || variant === 'pulse' ? (
+      {variant === 'pulse' ? <span className='rdk-spinner__core' /> : null}
+      {variant === 'dots' || variant === 'pulse' ? (
         <span className='rdk-spinner__parts'>
           {Array.from({ length: variant === 'dots' ? DOTS : 2 }, (_, index) => (
             <span
