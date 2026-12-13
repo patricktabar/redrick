@@ -72,6 +72,32 @@ function ColorPickerRealContent() {
           <ColorPicker.Swatch />
           <span>#B4232F</span>
         </ColorPicker.Trigger>
+        {/* The trigger had no popover: clicking it did nothing, and the example read as a broken component
+          * rather than as an incomplete one. */}
+        <ColorPicker.Popover>
+          <ColorPicker.Area
+            xChannel='saturation'
+            yChannel='lightness'
+          >
+            <ColorPicker.Thumb />
+          </ColorPicker.Area>
+          <ColorPicker.Slider
+            channel='hue'
+            aria-label='Hue'
+          >
+            <ColorPicker.SliderTrack>
+              <ColorPicker.Thumb />
+            </ColorPicker.SliderTrack>
+          </ColorPicker.Slider>
+          <ColorPicker.Field>
+            <ColorPicker.FieldInput />
+          </ColorPicker.Field>
+          <ColorPicker.SwatchPicker aria-label='Presets'>
+            <ColorPicker.SwatchPickerItem color='#b4232f' />
+            <ColorPicker.SwatchPickerItem color='#d97706' />
+            <ColorPicker.SwatchPickerItem color='#0ea5e9' />
+          </ColorPicker.SwatchPicker>
+        </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>
   );
