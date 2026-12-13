@@ -483,7 +483,9 @@ body {
   overflow: auto;
   /* `both-edges` keeps the canvas centred: the scrollbar's width is reserved on the left too. */
   scrollbar-gutter: stable both-edges;
-  padding: var(--gutter);
+  /* No gutter: with the frame gone a margin would only draw the same box in a softer colour. The page
+   * runs to the stage edges and the elevation change does the separating. */
+  padding: 0;
   background:
     linear-gradient(var(--rdk-color-bg-surface), var(--rdk-color-bg-surface)) padding-box,
     var(--rdk-color-bg-canvas);
@@ -493,12 +495,16 @@ body {
   inline-size: 100%;
   max-inline-size: 100%;
   margin-inline: auto;
-  border: 1px solid var(--rdk-color-border-default);
-  border-radius: var(--rdk-radius-surface);
+  /* No frame: the page is not a picture in a mount. It sits on the stage at the elevation the stage
+   * already carries, so what you judge is the page's own surfaces, not a card drawn around them. */
+  border: 0;
+  border-radius: 0;
+  /* The default elevation, not the overlay: the page is one step above the stage, and the shadow says so
+   * without a border drawing a box around the work. */
+  box-shadow: var(--rdk-elevation-surface);
   background: var(--rdk-color-bg-canvas);
   color: var(--rdk-color-fg-default);
   font-family: var(--rdk-font-family-body-md);
-  box-shadow: var(--rdk-elevation-overlay, var(--rdk-elevation-surface));
   /* `clip`, not `hidden`: hidden makes the canvas a scroll container and the settings save bar stops sticking. */
   overflow: clip;
   transition: max-inline-size 220ms ease;
@@ -510,7 +516,6 @@ body {
 
 .canvas[data-viewport='mobile'] {
   max-inline-size: 400px;
-  border-radius: var(--rdk-radius-lg);
 }
 
 .canvas__inner {
