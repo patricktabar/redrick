@@ -37,8 +37,9 @@ describe('a theme in a URL', () => {
       const url = encodeState({ ...initialState, neutralChroma: value });
       expect(decodeState(url)?.neutralChroma).toBe(value);
     }
-    // 0 is a real value (a true grey); 1 is the default and does not travel.
-    expect(encodeState({ ...initialState, neutralChroma: 1 })).not.toContain('neutralChroma');
+    // 0 is a real value (a true grey); the palette's own cast is the default and does not travel.
+    expect(encodeState({ ...initialState })).not.toContain('neutralChroma');
+    expect(decodeState(encodeState({ ...initialState, neutralChroma: 1 }))?.neutralChroma).toBe(1);
     expect(decodeState('#s=' + btoa('{"neutralChroma":1.4}').replace(/=+$/, ''))).toBeNull();
   });
 
