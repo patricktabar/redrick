@@ -3,7 +3,7 @@ import { IconFile } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Attachment',
+  title: 'Content/Attachment',
   component: Attachment,
   args: { name: 'research-summary.pdf', meta: 'PDF · 2.4 MB', icon: <IconFile />, onRemove: () => {} },
 } satisfies Meta<typeof Attachment>;

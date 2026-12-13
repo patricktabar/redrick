@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/TextArea',
+  title: 'Forms/TextArea',
   component: TextArea.Root,
   args: { isDisabled: false, isRequired: false, isInvalid: false },
   argTypes: controls({

@@ -3,7 +3,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/FloatingPanel',
+  title: 'Overlays/FloatingPanel',
   component: FloatingPanel,
   parameters: { layout: 'fullscreen' },
   args: { title: 'Deploy log' },

@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/ScrollArea',
+  title: 'Layout/ScrollArea',
   component: ScrollArea,
   args: { maxHeight: '160px', orientation: 'vertical' },
   argTypes: controls({

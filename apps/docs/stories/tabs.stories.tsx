@@ -2,7 +2,7 @@ import { Tabs } from '@patricktabar/redrick-react/tabs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Tabs', component: Tabs.Root } satisfies Meta<typeof Tabs.Root>;
+const meta = { title: 'Navigation/Tabs', component: Tabs.Root } satisfies Meta<typeof Tabs.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

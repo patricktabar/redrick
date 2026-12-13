@@ -4,7 +4,7 @@ import { RangeCalendar } from '@patricktabar/redrick-react/range-calendar';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/DateRangePicker', component: DateRangePicker.Root } satisfies Meta<
+const meta = { title: 'Pickers/DateRangePicker', component: DateRangePicker.Root } satisfies Meta<
   typeof DateRangePicker.Root
 >;
 export default meta;

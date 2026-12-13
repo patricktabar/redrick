@@ -1,7 +1,7 @@
 import { NavigationTree } from '@patricktabar/redrick-react/navigation-tree';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/NavigationTree', component: NavigationTree.Root } satisfies Meta<
+const meta = { title: 'Collections/NavigationTree', component: NavigationTree.Root } satisfies Meta<
   typeof NavigationTree.Root
 >;
 export default meta;

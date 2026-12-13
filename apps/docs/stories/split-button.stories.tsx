@@ -2,7 +2,7 @@ import { SplitButton } from '@patricktabar/redrick-react/split-button';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/SplitButton',
+  title: 'Actions/SplitButton',
   component: SplitButton,
   args: {
     label: 'Deploy',

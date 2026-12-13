@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/SearchField',
+  title: 'Forms/SearchField',
   component: SearchField,
   args: { label: 'Search invoices', placeholder: 'Invoice ID or customer', size: 'md' },
   argTypes: controls({

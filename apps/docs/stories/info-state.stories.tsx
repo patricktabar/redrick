@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 
 const meta = {
-  title: 'Components/InfoState',
+  title: 'Feedback & status/InfoState',
   component: InfoState,
   argTypes: controls({
     tone: INFO_STATE_TONES,

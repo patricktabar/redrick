@@ -2,7 +2,7 @@ import { GridList } from '@patricktabar/redrick-react/grid-list';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/GridList', component: GridList.Root } satisfies Meta<typeof GridList.Root>;
+const meta = { title: 'Collections/GridList', component: GridList.Root } satisfies Meta<typeof GridList.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

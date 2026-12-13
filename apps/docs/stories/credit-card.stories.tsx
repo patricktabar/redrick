@@ -1,7 +1,7 @@
 import { CreditCard } from '@patricktabar/redrick-react/credit-card';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/CreditCard', component: CreditCard } satisfies Meta<typeof CreditCard>;
+const meta = { title: 'Content/CreditCard', component: CreditCard } satisfies Meta<typeof CreditCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

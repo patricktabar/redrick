@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/CanvasNode',
+  title: 'Layout/CanvasNode',
   component: CanvasNode.Root,
   parameters: { layout: 'centered' },
   args: {

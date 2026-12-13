@@ -2,7 +2,7 @@ import { ClipboardButton } from '@patricktabar/redrick-react/clipboard';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Clipboard',
+  title: 'Actions/Clipboard',
   component: ClipboardButton,
   args: { value: 'pnpm --filter @patricktabar/redrick-react build' },
 } satisfies Meta<typeof ClipboardButton>;

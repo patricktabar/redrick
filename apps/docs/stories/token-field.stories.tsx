@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { TokenFieldValue } from 'react-aria-components';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/TokenField', component: TokenField.Root } satisfies Meta<typeof TokenField.Root>;
+const meta = { title: 'Forms/TokenField', component: TokenField.Root } satisfies Meta<typeof TokenField.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

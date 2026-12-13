@@ -2,7 +2,7 @@ import { Tree, useTreeDragAndDrop } from '@patricktabar/redrick-react/tree';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/Tree', component: Tree.Root } satisfies Meta<typeof Tree.Root>;
+const meta = { title: 'Collections/Tree', component: Tree.Root } satisfies Meta<typeof Tree.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

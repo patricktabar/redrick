@@ -2,7 +2,7 @@ import { Select } from '@patricktabar/redrick-react/select';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Select', component: Select.Root } satisfies Meta<typeof Select.Root>;
+const meta = { title: 'Forms/Select', component: Select.Root } satisfies Meta<typeof Select.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

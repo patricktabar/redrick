@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/ThemeToggle',
+  title: 'Forms/ThemeToggle',
   component: ThemeToggle,
   parameters: { layout: 'centered' },
   args: { storageKey: 'storybook.theme.scheme', size: 'md' },

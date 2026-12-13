@@ -4,7 +4,7 @@ import type { DateValue } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Calendar', component: Calendar.Root } satisfies Meta<typeof Calendar.Root>;
+const meta = { title: 'Pickers/Calendar', component: Calendar.Root } satisfies Meta<typeof Calendar.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

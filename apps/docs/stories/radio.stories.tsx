@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Radio',
+  title: 'Forms/Radio',
   component: Radio,
   args: { children: 'Monthly billing', value: 'monthly', size: 'md' },
   argTypes: controls({ size: CONTROL_SIZES, isDisabled: { control: 'boolean' } }),

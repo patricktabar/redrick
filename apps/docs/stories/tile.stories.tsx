@@ -3,7 +3,7 @@ import { Status } from '@patricktabar/redrick-react/status';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Tile',
+  title: 'Layout/Tile',
   component: Tile,
   // `title` is required, so the story that only renders must still satisfy the type.
   args: { title: 'Apollo · production' },

@@ -13,7 +13,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 import { useMemo } from 'react';
 
-const meta = { title: 'Components/Toast' } satisfies Meta;
+const meta = { title: 'Feedback & status/Toast' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

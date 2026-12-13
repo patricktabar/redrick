@@ -1,7 +1,7 @@
 import { VideoPlayer } from '@patricktabar/redrick-react/video-player';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/VideoPlayer', component: VideoPlayer } satisfies Meta<typeof VideoPlayer>;
+const meta = { title: 'Media/VideoPlayer', component: VideoPlayer } satisfies Meta<typeof VideoPlayer>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

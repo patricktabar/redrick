@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 import { useState } from 'react';
 
-const meta = { title: 'Components/Menu', component: Menu.Root } satisfies Meta<typeof Menu.Root>;
+const meta = { title: 'Collections/Menu', component: Menu.Root } satisfies Meta<typeof Menu.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

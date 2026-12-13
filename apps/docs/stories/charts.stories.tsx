@@ -4,7 +4,7 @@ import '@patricktabar/redrick-react-charts/styles.css';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Charts',
+  title: 'Data & AI/Charts',
   parameters: { layout: 'padded' },
 } satisfies Meta;
 

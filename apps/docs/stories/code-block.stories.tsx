@@ -1,7 +1,7 @@
 import { CodeBlock } from '@patricktabar/redrick-react/code-block';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/CodeBlock', component: CodeBlock } satisfies Meta<typeof CodeBlock>;
+const meta = { title: 'Content/CodeBlock', component: CodeBlock } satisfies Meta<typeof CodeBlock>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

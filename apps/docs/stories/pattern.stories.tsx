@@ -2,7 +2,7 @@ import { Pattern, type PatternVariant } from '@patricktabar/redrick-react/patter
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Pattern',
+  title: 'Layout/Pattern',
   component: Pattern,
   parameters: { layout: 'fullscreen' },
   args: { variant: 'grid', size: 16, intensity: 'subtle' },

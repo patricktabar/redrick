@@ -2,7 +2,7 @@ import { DescriptionList } from '@patricktabar/redrick-react/description-list';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/DescriptionList',
+  title: 'Content/DescriptionList',
   component: DescriptionList.Root,
   args: { children: null },
 } satisfies Meta<typeof DescriptionList.Root>;

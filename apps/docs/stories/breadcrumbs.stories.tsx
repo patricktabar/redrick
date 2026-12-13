@@ -2,7 +2,7 @@ import { Breadcrumbs } from '@patricktabar/redrick-react/breadcrumbs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Breadcrumbs', component: Breadcrumbs.Root } satisfies Meta<typeof Breadcrumbs.Root>;
+const meta = { title: 'Navigation/Breadcrumbs', component: Breadcrumbs.Root } satisfies Meta<typeof Breadcrumbs.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

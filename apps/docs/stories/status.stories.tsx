@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Status',
+  title: 'Feedback & status/Status',
   component: Status,
   argTypes: controls({
     tone: STATUS_TONES,

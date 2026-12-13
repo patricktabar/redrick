@@ -4,7 +4,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Meter',
+  title: 'Feedback & status/Meter',
   component: Meter,
   args: { label: 'Storage', value: 62, maxValue: 100, showValue: true, size: 'md' },
   argTypes: controls({

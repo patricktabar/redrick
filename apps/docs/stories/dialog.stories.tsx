@@ -4,7 +4,7 @@ import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Dialog', component: Dialog.Panel } satisfies Meta<typeof Dialog.Panel>;
+const meta = { title: 'Overlays/Dialog', component: Dialog.Panel } satisfies Meta<typeof Dialog.Panel>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 
 const meta = {
-  title: 'Components/MetricsCard',
+  title: 'Data & AI/MetricsCard',
   component: MetricsCard,
   // `label` and `value` are required, so the story that only renders must still satisfy the type.
   args: { label: 'Deployments', value: '1,284' },

@@ -11,7 +11,7 @@ const SCHEMA = `{
 }`;
 
 const meta = {
-  title: 'Components/Agent',
+  title: 'Data & AI/Agent',
   component: Agent,
   parameters: { layout: 'centered' },
   args: {

@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test';
  */
 test.describe('ColorPicker', () => {
   test('opens its popover from the trigger', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-colorpicker--playground&viewMode=story');
+    await page.goto('/iframe.html?id=pickers-colorpicker--playground&viewMode=story');
 
     const trigger = page.locator('.rdk-color__trigger');
     const popover = page.locator('.rdk-color__popover');
@@ -39,7 +39,7 @@ test.describe('ColorPicker', () => {
   });
 
   test('opens from the RealContent example too', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-colorpicker--real-content&viewMode=story');
+    await page.goto('/iframe.html?id=pickers-colorpicker--real-content&viewMode=story');
 
     const trigger = page.locator('.rdk-color__trigger');
     await trigger.click();

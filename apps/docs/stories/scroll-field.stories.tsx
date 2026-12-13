@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
 const meta = {
-  title: 'Components/ScrollField',
+  title: 'Forms/ScrollField',
   component: ScrollField,
   // `label` is required, so the stories that only render must still satisfy the type.
   args: { label: 'Rest between sets' },

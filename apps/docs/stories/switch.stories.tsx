@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Switch',
+  title: 'Forms/Switch',
   component: Switch,
   args: { children: 'Email notifications', size: 'md' },
   argTypes: controls({ size: CONTROL_SIZES, isDisabled: { control: 'boolean' } }),

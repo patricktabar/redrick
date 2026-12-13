@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
  */
 test.describe('DataTable', () => {
   test('sorts, selects and keeps answering after a pointer press', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-datatable--playground&viewMode=story');
+    await page.goto('/iframe.html?id=collections-datatable--playground&viewMode=story');
 
     const grid = page.getByRole('grid', { name: 'Deployments' });
     await expect(grid).toBeVisible();

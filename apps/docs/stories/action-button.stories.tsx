@@ -10,7 +10,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 
 const meta = {
-  title: 'Components/ActionButton',
+  title: 'Actions/ActionButton',
   component: ActionButton,
   args: { label: 'More actions', icon: <IconMore /> },
   argTypes: controls({

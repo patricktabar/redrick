@@ -2,7 +2,7 @@ import { Masonry, MasonryItem } from '@patricktabar/redrick-react/masonry';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Masonry',
+  title: 'Collections/Masonry',
   component: Masonry,
   args: { children: null },
 } satisfies Meta<typeof Masonry>;

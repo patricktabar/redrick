@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test';
  */
 test.describe('Tree', () => {
   test('expands and collapses with the arrow keys', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-tree--playground&viewMode=story');
+    await page.goto('/iframe.html?id=collections-tree--playground&viewMode=story');
 
     const tree = page.getByRole('treegrid', { name: 'Files' });
     await expect(tree).toBeVisible();
@@ -42,7 +42,7 @@ test.describe('Tree', () => {
   });
 
   test('keeps exactly one row in the tab order', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-tree--playground&viewMode=story');
+    await page.goto('/iframe.html?id=collections-tree--playground&viewMode=story');
     await page.getByRole('treegrid', { name: 'Files' }).getByRole('row', { name: 'src' }).focus();
 
     await expect(page.locator('[role="row"][tabindex="0"]')).toHaveCount(1);
@@ -51,7 +51,7 @@ test.describe('Tree', () => {
 
 test.describe('NavigationTree', () => {
   test('expands a section and follows a link with the keyboard', async ({ page }) => {
-    await page.goto('/iframe.html?id=components-navigationtree--playground&viewMode=story');
+    await page.goto('/iframe.html?id=collections-navigationtree--playground&viewMode=story');
 
     const tree = page.getByRole('treegrid', { name: 'Docs' });
     await expect(tree).toBeVisible();

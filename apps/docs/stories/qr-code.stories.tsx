@@ -1,7 +1,7 @@
 import { QRCode } from '@patricktabar/redrick-react/qr-code';
 import type { Meta, StoryObj } from '@storybook/react';
 
-const meta = { title: 'Components/QRCode', component: QRCode } satisfies Meta<typeof QRCode>;
+const meta = { title: 'Content/QRCode', component: QRCode } satisfies Meta<typeof QRCode>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

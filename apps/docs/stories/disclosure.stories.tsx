@@ -2,7 +2,7 @@ import { Disclosure } from '@patricktabar/redrick-react/disclosure';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Disclosure', component: Disclosure.Root } satisfies Meta<typeof Disclosure.Root>;
+const meta = { title: 'Navigation/Disclosure', component: Disclosure.Root } satisfies Meta<typeof Disclosure.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

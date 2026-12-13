@@ -12,7 +12,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Content/Avatar',
   component: Avatar.Root,
   args: { size: 'md', shape: 'circle' },
   argTypes: controls({

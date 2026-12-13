@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
 const meta = {
-  title: 'Components/Timer',
+  title: 'Feedback & status/Timer',
   component: Timer,
   // `duration` is required, so the stories that only render must still satisfy the type.
   args: { duration: 90 },

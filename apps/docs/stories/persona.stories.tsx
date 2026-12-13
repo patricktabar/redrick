@@ -5,7 +5,7 @@ import { IconMore } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/Persona',
+  title: 'Content/Persona',
   component: Persona,
   args: { name: 'Ada Lovelace', description: 'Platform · London', initials: 'AL', presence: 'online' },
 } satisfies Meta<typeof Persona>;

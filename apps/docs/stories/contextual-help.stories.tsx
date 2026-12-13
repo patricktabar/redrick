@@ -2,7 +2,7 @@ import { ContextualHelp } from '@patricktabar/redrick-react/contextual-help';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/ContextualHelp',
+  title: 'Overlays/ContextualHelp',
   component: ContextualHelp,
   // `title` and `children` are required, so the story that only renders must still satisfy the type.
   args: { title: 'What counts as a deployment?', children: 'A build promoted to an environment.' },

@@ -4,7 +4,7 @@ import { TextField } from '@patricktabar/redrick-react/text-field';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Form', component: Form.Root } satisfies Meta<typeof Form.Root>;
+const meta = { title: 'Forms/Form', component: Form.Root } satisfies Meta<typeof Form.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

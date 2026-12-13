@@ -5,7 +5,7 @@ const HOUR = 60 * 60 * 1000;
 const now = Date.now();
 
 const meta = {
-  title: 'Components/Commit',
+  title: 'Data & AI/Commit',
   component: Commit,
   args: {
     message: 'Add user authentication flow',

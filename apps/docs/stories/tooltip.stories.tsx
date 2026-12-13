@@ -3,7 +3,7 @@ import { Tooltip } from '@patricktabar/redrick-react/tooltip';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
-const meta = { title: 'Components/Tooltip', component: Tooltip.Root } satisfies Meta<typeof Tooltip.Root>;
+const meta = { title: 'Overlays/Tooltip', component: Tooltip.Root } satisfies Meta<typeof Tooltip.Root>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

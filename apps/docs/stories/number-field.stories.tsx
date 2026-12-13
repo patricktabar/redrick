@@ -5,7 +5,7 @@ import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = {
-  title: 'Components/NumberField',
+  title: 'Forms/NumberField',
   component: NumberField.Root,
   args: { defaultValue: 2, minValue: 0, maxValue: 10, isDisabled: false },
   argTypes: controls({

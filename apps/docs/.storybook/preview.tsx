@@ -85,7 +85,35 @@ const preview = {
       );
     }) as Decorator,
   ],
-  parameters: { controls: { expanded: true } },
+  parameters: {
+    controls: { expanded: true },
+    /*
+     * The component groups are a reading order, not an alphabet: you meet a Button before you meet the
+     * Overlay it opens. Foundations and Guides stay on top, Charts after Data & AI.
+     */
+    options: {
+      storySort: {
+        order: [
+          'Foundations',
+          'Actions',
+          'Forms',
+          'Pickers',
+          'Collections',
+          'Overlays',
+          'Navigation',
+          'Layout',
+          'Content',
+          'Media',
+          'Feedback & status',
+          'Data & AI',
+          'Charts',
+          'Tools',
+          'Guides',
+          'Patterns',
+        ],
+      },
+    },
+  },
 };
 
 export default preview;
