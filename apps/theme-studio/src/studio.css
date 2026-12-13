@@ -112,10 +112,96 @@ body {
 }
 
 /* ── body ────────────────────────────────────────────────────────────────────────────────────── */
+/*
+ * The controls are a rail above the canvas, not a sidebar beside it: the canvas is the subject and the
+ * tool sits on top of it. The panel with the deeper controls opens over the stage only when asked for.
+ */
 .studio__body {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   min-block-size: 0;
+}
+
+.rail {
+  display: grid;
+  gap: var(--rdk-space-200);
+  padding: var(--rdk-space-200) var(--rdk-space-600);
+  border-block-end: 1px solid var(--rdk-color-border-default);
+  background: var(--rdk-color-bg-surface);
+}
+
+.rail__row {
+  display: flex;
+  align-items: center;
+  gap: var(--rdk-space-300);
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+
+.rail__families {
+  display: flex;
+  gap: var(--rdk-space-100);
+  align-items: center;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+
+.rail__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdk-space-150);
+  padding: 4px 9px;
+  border: 1px solid var(--rdk-color-border-subtle);
+  border-radius: var(--rdk-radius-pill);
+  background: var(--rdk-color-bg-surface);
+  color: var(--rdk-color-fg-muted);
+  font-size: var(--rdk-font-size-xs);
+  font-weight: var(--rdk-font-weight-medium);
+  cursor: pointer;
+}
+
+.rail__chip:hover {
+  border-color: var(--rdk-color-border-default);
+  color: var(--rdk-color-fg-default);
+}
+
+.rail__chip[data-active] {
+  border-color: var(--rdk-tone-accent-border);
+  background: var(--rdk-tone-accent-subtle);
+  color: var(--rdk-tone-accent-text);
+}
+
+.rail__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--rdk-radius-pill);
+  flex: none;
+}
+
+.rail__status {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.rail__more {
+  margin-inline-start: var(--rdk-space-200);
+}
+
+.theme-panel {
+  padding: var(--rdk-space-400) var(--rdk-space-600) var(--rdk-space-600);
+  border-block-end: 1px solid var(--rdk-color-border-default);
+  background: var(--rdk-color-bg-surface);
+  max-block-size: 46vh;
+  overflow-y: auto;
+}
+
+.theme-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--rdk-space-600);
+  align-items: start;
 }
 
 /* ── inspector ───────────────────────────────────────────────────────────────────────────────── */
@@ -941,9 +1027,6 @@ body {
 
 /* ── narrow screens ──────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 1080px) {
-  .studio__body {
-    grid-template-columns: 288px minmax(0, 1fr);
-  }
 
   .topbar__middle {
     display: none;
@@ -1483,4 +1566,23 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* In the rail the three scales sit side by side: a slider that spans the window is a slider nobody
+ * can aim, and three of them stacked made the rail taller than the canvas. */
+.rail__row--scale > * {
+  flex: 0 1 15rem;
+  min-inline-size: 11rem;
+}
+
+.rail__row--scale .ins__scale-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  .rail__row--scale > * {
+    flex: 1 1 100%;
+  }
 }
