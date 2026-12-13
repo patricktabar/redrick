@@ -7,7 +7,13 @@
     align-items: center;
     justify-content: center;
     padding: var(--rdk-space-400);
-    --rdk-dialog__overlay: var(--rdk-color-overlay);
+    /*
+     * A pale scrim, not a dark one: the family's own hue at 30% saturation and 95% lightness, so the page
+     * behind grays out instead of going black, and the blur has something to work with. The panel's shadow
+     * carries the separation; the scrim only has to say "not interactive".
+     */
+    --rdk-dialog__overlay: var(--rdk-color-overlay); /* a browser without relative colour keeps a scrim */
+    --rdk-dialog__overlay: hsl(from var(--rdk-color-fg-default) h 30% 95% / 0.62);
     background: var(--rdk-dialog__overlay);
     backdrop-filter: blur(var(--rdk-glass-blur));
   }
@@ -133,8 +139,10 @@
      belongs in the footer with the other actions — it must not be hoisted into the header. */
   .rdk-dialog__panel[data-close='true'] .rdk-dialog__close {
     position: absolute;
-    inset-block-start: var(--rdk-space-300);
-    inset-inline-end: var(--rdk-space-300);
+    /* The panel's own padding, not a smaller step: the gap above the X then equals the gap the footer
+     * buttons keep from the bottom edge. */
+    inset-block-start: var(--rdk-space-400);
+    inset-inline-end: var(--rdk-space-400);
   }
 
   @keyframes rdk-fade-in {
