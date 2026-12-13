@@ -93,3 +93,42 @@ describe('Avatar', () => {
     expect(document.querySelector('.rdk-avatar')).not.toHaveAttribute('data-has-presence');
   });
 });
+
+describe('Avatar tone and variant', () => {
+  it('defaults to neutral and subtle, so a list of avatars is quiet by default', () => {
+    const { container } = render(
+      <Avatar.Root>
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar.Root>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).toHaveAttribute('data-tone', 'neutral');
+    expect(root).toHaveAttribute('data-variant', 'subtle');
+  });
+
+  it('carries the requested tone and variant as data attributes', () => {
+    const { container } = render(
+      <Avatar.Root
+        tone='accent'
+        variant='solid'
+      >
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar.Root>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).toHaveAttribute('data-tone', 'accent');
+    expect(root).toHaveAttribute('data-variant', 'solid');
+  });
+
+  it('every tone renders without an explicit variant', () => {
+    for (const tone of ['accent', 'info', 'success', 'warning', 'danger', 'neutral'] as const) {
+      const { container, unmount } = render(
+        <Avatar.Root tone={tone}>
+          <Avatar.Fallback>AL</Avatar.Fallback>
+        </Avatar.Root>,
+      );
+      expect(container.firstElementChild).toHaveAttribute('data-tone', tone);
+      unmount();
+    }
+  });
+});

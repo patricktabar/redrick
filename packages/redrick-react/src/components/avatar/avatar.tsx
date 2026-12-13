@@ -28,6 +28,12 @@ const PRESENCE_LABEL: Record<AvatarPresence, string> = {
   offline: 'Offline',
 };
 export type AvatarShape = 'circle' | 'rounded';
+export type AvatarTone = 'accent' | 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+/**
+ * `subtle` is the default because most avatars in a list are not the subject; `solid` is for the one that
+ * is. Both draw the same ring-and-gap, so a row of them holds its rhythm either way.
+ */
+export type AvatarVariant = 'solid' | 'subtle';
 
 export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;
@@ -38,11 +44,18 @@ export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
    * The dot is decorative; the word is what a screen reader hears.
    */
   presence?: AvatarPresence;
+  /**
+   * The family's tone for the fill and the ring. Before this the fallback was `neutral-subtle` on the page
+   * canvas — two greys a few points apart, which read as an empty circle with a smudge in it.
+   */
+  tone?: AvatarTone;
+  /** `solid` fills with the tone and prints `on-solid`; `subtle` fills with the wash and inks `*-text`. */
+  variant?: AvatarVariant;
   children?: ReactNode;
 }
 
 const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
-  { size = 'md', shape = 'circle', presence, className, children, ...props },
+  { size = 'md', shape = 'circle', presence, tone = 'neutral', variant = 'subtle', className, children, ...props },
   ref,
 ) {
   const [state, setState] = useState<ImageState>('loading');
@@ -52,6 +65,8 @@ const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
         ref={ref}
         data-size={size}
         data-shape={shape}
+        data-tone={tone}
+        data-variant={variant}
         data-state={state}
         data-has-presence={presence ? 'true' : undefined}
         className={cx('rdk-avatar', className)}
