@@ -14,11 +14,11 @@ const tones: BadgeTone[] = ['neutral', 'accent', 'info', 'success', 'warning', '
 
 export const Playground: Story = {};
 
-/** Five tones, three emphases: fifteen labels, one component. */
+/** Six tones, four emphases: twenty-four labels, one component. */
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-250)' }}>
-      {(['subtle', 'solid', 'outline'] as const).map((emphasis) => (
+      {(['subtle', 'solid', 'outline', 'surface'] as const).map((emphasis) => (
         <div key={emphasis} style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ inlineSize: 64, color: 'var(--rdk-color-fg-subtle)', fontSize: 12 }}>{emphasis}</span>
           {tones.map((tone) => (

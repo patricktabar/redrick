@@ -3,13 +3,17 @@ import { cx } from '../../lib/cx.ts';
 import './badge.css';
 
 export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
-export type BadgeEmphasis = 'subtle' | 'solid' | 'outline';
+export type BadgeEmphasis = 'subtle' | 'solid' | 'outline' | 'surface';
 export type BadgeSize = '2xs' | 'xs' | 'sm';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   children: ReactNode;
   tone?: BadgeTone;
-  /** `subtle` (default) for a quiet label, `solid` for one that has to be found, `outline` beside text. */
+  /**
+   * `subtle` (default) for a quiet label, `solid` for one that has to be found, `outline` beside text,
+   * `surface` when the badge has to sit on a busy background: the tone's edge and ink on the page's own
+   * surface, so it reads as a chip lifted out of the row instead of another coloured pill.
+   */
   emphasis?: BadgeEmphasis;
   size?: BadgeSize;
   /** A count or an icon after the label: `v2`, `12`. */
