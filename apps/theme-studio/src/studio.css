@@ -125,7 +125,9 @@ body {
 .rail {
   display: grid;
   gap: var(--rdk-space-200);
-  padding: var(--rdk-space-200) var(--rdk-space-600);
+  /* The same gutter as the topbar above and the stage bar below: the family chips are the third row of a
+   * single left edge, not a block with a margin of its own. */
+  padding: var(--rdk-space-200) var(--gutter);
   border-block-end: 1px solid var(--rdk-color-border-default);
   background: var(--rdk-color-bg-surface);
 }
@@ -199,9 +201,24 @@ body {
 
 .theme-panel__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  /* Five columns, in the order the work happens: identity and its states, the shape of the ramps, the
+   * typefaces, the pairings that were set, and the contrasts that judge them. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--rdk-space-600);
   align-items: start;
+}
+
+/* Brand and Status are one column: the seeds you pick, and the states they produce. */
+.theme-panel__column {
+  display: grid;
+  gap: var(--rdk-space-600);
+  align-content: start;
+}
+
+@media (max-width: 1180px) {
+  .theme-panel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ── inspector ───────────────────────────────────────────────────────────────────────────────── */
@@ -467,8 +484,10 @@ body {
   min-block-size: 2rem;
 }
 
-.stage__bar-row > .rdk-segmented-control:first-of-type {
-  /* The views are the coarser choice; the demo pages read as a second group on the same line. */
+.stage__bar-row > .rdk-segmented:first-child {
+  /* The control draws 2px of its own padding before the first pill. Pull it back so the Page pill, the
+   * family chips and the brand mark share one left edge at the gutter. */
+  margin-inline-start: -2px;
   flex: 0 0 auto;
 }
 
@@ -486,9 +505,7 @@ body {
   /* No gutter: with the frame gone a margin would only draw the same box in a softer colour. The page
    * runs to the stage edges and the elevation change does the separating. */
   padding: 0;
-  background:
-    linear-gradient(var(--rdk-color-bg-surface), var(--rdk-color-bg-surface)) padding-box,
-    var(--rdk-color-bg-canvas);
+  background: var(--rdk-color-bg-canvas);
 }
 
 .canvas {
@@ -499,9 +516,8 @@ body {
    * already carries, so what you judge is the page's own surfaces, not a card drawn around them. */
   border: 0;
   border-radius: 0;
-  /* The default elevation, not the overlay: the page is one step above the stage, and the shadow says so
-   * without a border drawing a box around the work. */
-  box-shadow: var(--rdk-elevation-surface);
+  /* No shadow: the page and the stage share the theme's background, so there is no seam to cast onto. */
+  box-shadow: none;
   background: var(--rdk-color-bg-canvas);
   color: var(--rdk-color-fg-default);
   font-family: var(--rdk-font-family-body-md);
@@ -1548,7 +1564,7 @@ body {
   justify-content: flex-start;
 }
 
-.rail__scheme {
+.rail__more {
   margin-inline-start: auto;
 }
 

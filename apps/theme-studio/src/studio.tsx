@@ -481,7 +481,7 @@ export function ThemeStudio() {
               className='rail__more'
               aria-expanded={panel}
               aria-controls='theme-panel'
-              startIcon={
+              endIcon={
                 <ChevronDown
                   size={14}
                   className='rail__chevron'
@@ -492,20 +492,6 @@ export function ThemeStudio() {
               More settings
             </Button>
 
-            <SegmentedControl.Root
-              className='rail__scheme'
-              aria-label='Scheme'
-              selectionMode='single'
-              disallowEmptySelection
-              selectedKeys={[state.scheme]}
-              onSelectionChange={(keys) => {
-                const [next] = [...keys];
-                if (next) set('scheme')(next as 'light' | 'dark');
-              }}
-            >
-              <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
-              <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
-            </SegmentedControl.Root>
 
 
           </div>
@@ -520,6 +506,7 @@ export function ThemeStudio() {
             aria-label='Theme controls'
           >
             <div className='theme-panel__grid'>
+          <div className='theme-panel__column'>
           <Group title='Brand'>
             <Colour
               label='Neutral'
@@ -561,6 +548,7 @@ export function ThemeStudio() {
               onChange={set('info')}
             />
           </Group>
+          </div>
 
           <Group
             title='Shape and scale'
@@ -613,31 +601,6 @@ export function ThemeStudio() {
             />
           </Group>
 
-          <Group title='Curated pairings'>
-            <div className='ins__pairings'>
-              {TYPE_PAIRINGS.map((pairing) => {
-                const active =
-                  state.sans === pairing.sans && state.serif === pairing.serif && state.mono === pairing.mono;
-                return (
-                  <button
-                    key={pairing.id}
-                    type='button'
-                    className='ins__pairing'
-                    data-active={active || undefined}
-                    title={pairing.note}
-                    onClick={() =>
-                      applyPreset({ sans: pairing.sans, serif: pairing.serif, mono: pairing.mono })
-                    }
-                  >
-                    <span className='ins__pairing-label'>{pairing.label}</span>
-                    <span className='ins__pairing-note'>{pairing.note}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <p className='ins__hint'>Four combinations that were set and read. The selects below still mix freely.</p>
-          </Group>
-
           <Group title='Typefaces'>
             {(['sans', 'serif', 'mono'] as const).map((role) => (
               <Select.Root
@@ -671,6 +634,32 @@ export function ThemeStudio() {
               is the point of having them.
             </p>
           </Group>
+
+          <Group title='Curated pairings'>
+            <div className='ins__pairings'>
+              {TYPE_PAIRINGS.map((pairing) => {
+                const active =
+                  state.sans === pairing.sans && state.serif === pairing.serif && state.mono === pairing.mono;
+                return (
+                  <button
+                    key={pairing.id}
+                    type='button'
+                    className='ins__pairing'
+                    data-active={active || undefined}
+                    title={pairing.note}
+                    onClick={() =>
+                      applyPreset({ sans: pairing.sans, serif: pairing.serif, mono: pairing.mono })
+                    }
+                  >
+                    <span className='ins__pairing-label'>{pairing.label}</span>
+                    <span className='ins__pairing-note'>{pairing.note}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className='ins__hint'>Four combinations that were set and read. The selects below still mix freely.</p>
+          </Group>
+
 
           <Group
             title='Contrast'
@@ -788,6 +777,21 @@ export function ThemeStudio() {
                   <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
                   <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
                 </SegmentedControl.Root>
+
+                <SegmentedControl.Root
+                  aria-label='Scheme'
+                  selectionMode='single'
+                  disallowEmptySelection
+                  selectedKeys={[state.scheme]}
+                  onSelectionChange={(keys) => {
+                    const [next] = [...keys];
+                    if (next) set('scheme')(next as 'light' | 'dark');
+                  }}
+                >
+                  <SegmentedControl.Item id='light'>Light</SegmentedControl.Item>
+                  <SegmentedControl.Item id='dark'>Dark</SegmentedControl.Item>
+                    </SegmentedControl.Root>
+
               </div>
             </div>
           </div>
