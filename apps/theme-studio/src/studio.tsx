@@ -90,25 +90,27 @@ function Colour({
   const valid = HEX.test(value);
   return (
     <div className='ins__colour'>
-      <label className='ins__swatch-wrap'>
-        <span
-          className='ins__swatch'
-          style={{ background: valid ? value : 'transparent' }}
-          aria-hidden='true'
-        />
-        <input
-          type='color'
-          className='ins__swatch-input'
-          value={valid ? value : '#000000'}
-          onChange={(event) => onChange(event.target.value)}
-          aria-label={`${label} colour`}
-        />
-      </label>
-      <div className='ins__colour-body'>
-        <div className='ins__colour-head'>
-          <span className='ins__colour-label'>{label}</span>
-          <span className='ins__colour-role'>{role}</span>
-        </div>
+      <div className='ins__colour-head'>
+        <span className='ins__colour-label'>{label}</span>
+        <span className='ins__colour-role'>{role}</span>
+      </div>
+      {/* The swatch sits inside the field, not beside it: one control, one border, the same shape the
+        * ColorPicker trigger uses — so a seed and a picked colour look like the same kind of thing. */}
+      <div className='ins__colour-field'>
+        <label className='ins__swatch-wrap'>
+          <span
+            className='ins__swatch'
+            style={{ background: valid ? value : 'transparent' }}
+            aria-hidden='true'
+          />
+          <input
+            type='color'
+            className='ins__swatch-input'
+            value={valid ? value : '#000000'}
+            onChange={(event) => onChange(event.target.value)}
+            aria-label={`${label} colour`}
+          />
+        </label>
         <TextField.Root
           value={value}
           onChange={onChange}

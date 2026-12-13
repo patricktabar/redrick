@@ -1590,3 +1590,35 @@ body {
     flex: 1 1 100%;
   }
 }
+
+/* ── a colour field is one control ────────────────────────────────────────────
+ * The swatch lives inside the input's border and the text starts after it, the
+ * way the ColorPicker trigger reads: swatch, then the value, in one box.
+ */
+.ins__colour-field {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+
+.ins__colour-field .ins__swatch-wrap {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 5px;
+  translate: 0 -50%;
+  z-index: 1;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.ins__colour-field .ins__swatch {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--rdk-radius-sm);
+  border: 1px solid var(--rdk-color-border-default);
+}
+
+.ins__colour-field .rdk-text-field,
+.ins__colour-field input {
+  padding-inline-start: 30px;
+}
