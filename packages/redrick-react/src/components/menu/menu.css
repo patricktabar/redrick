@@ -43,7 +43,7 @@
     min-block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-200);
     padding-block: var(--rdk-space-50);
-    /* Proportional, not fixed: a 4px inset from the surface radius reads as concentric. */
+    /* Proportional, not fixed: the item's arc is the surface's arc, pulled in by the padding it sits in. */
     border-radius: calc(var(--rdk-menu-radius, var(--rdk-radius-surface)) - var(--rdk-space-100));
     color: var(--rdk-color-fg-default);
     cursor: pointer;

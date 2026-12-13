@@ -7,11 +7,17 @@
     /* 40, not 36: a status pill plus its padding is 38, and a row that grows for one cell is not a row. */
     --rdk-data-table-row-height: calc(40px * var(--rdk-scale-space));
     --rdk-data-table-cell-x: var(--rdk-space-200);
+    /*
+     * The rows are flush with the frame (no inset), so the surface that meets a corner takes the frame's
+     * own radius. A highlight then shares the surface's centre instead of being clipped into shape by
+     * the scroll box — which stops working the moment the table sits in a card that does not scroll.
+     */
+    --rdk-data-table-radius: var(--rdk-radius-surface);
 
     overflow: auto;
     max-block-size: 100%;
     border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: var(--rdk-radius-surface);
+    border-radius: var(--rdk-data-table-radius);
     background: var(--rdk-color-bg-surface);
   }
 
@@ -52,17 +58,38 @@
     white-space: nowrap;
   }
 
-  .rdk-data-table .rdk-table tbody tr {
+  .rdk-data-table .rdk-table tbody tr > * {
     transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
-  .rdk-data-table .rdk-table tbody tr:hover,
-  .rdk-data-table .rdk-table tbody tr[data-hovered] {
+  /*
+   * The highlight lives on the cells, not the row: a row is one band of cells, and only cells can carry
+   * a corner. That is what lets the top and bottom rows take the frame's radius.
+   */
+  .rdk-data-table .rdk-table tbody tr:hover > *,
+  .rdk-data-table .rdk-table tbody tr[data-hovered] > * {
     background: var(--rdk-color-bg-hover);
   }
 
-  .rdk-data-table .rdk-table tbody tr[data-selected] {
+  .rdk-data-table .rdk-table tbody tr[data-selected] > * {
     background: var(--rdk-tone-accent-subtle);
+  }
+
+  /* The surfaces that meet a corner take the frame's radius, so their arcs share its centre. */
+  .rdk-data-table .rdk-table thead tr:first-child > :first-child {
+    border-start-start-radius: var(--rdk-data-table-radius);
+  }
+
+  .rdk-data-table .rdk-table thead tr:first-child > :last-child {
+    border-start-end-radius: var(--rdk-data-table-radius);
+  }
+
+  .rdk-data-table .rdk-table tbody tr:last-child > :first-child {
+    border-end-start-radius: var(--rdk-data-table-radius);
+  }
+
+  .rdk-data-table .rdk-table tbody tr:last-child > :last-child {
+    border-end-end-radius: var(--rdk-data-table-radius);
   }
 
   /* Pinned first column: it stays put while the rest scrolls, and keeps its own background. */
@@ -71,8 +98,18 @@
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
-    background: inherit;
+    /* Painted on the cell, not inherited: the row's fill is on its cells now. */
+    background: var(--rdk-color-bg-surface);
     box-shadow: inset -8px 0 8px -8px color-mix(in oklab, var(--rdk-color-neutral-12) 18%, transparent);
+  }
+
+  .rdk-data-table[data-sticky-first='true'] .rdk-table tbody tr:hover > td:first-child,
+  .rdk-data-table[data-sticky-first='true'] .rdk-table tbody tr[data-hovered] > td:first-child {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-data-table[data-sticky-first='true'] .rdk-table tbody tr[data-selected] > td:first-child {
+    background: var(--rdk-tone-accent-subtle);
   }
 
   .rdk-data-table[data-sticky-first='true'] .rdk-table th:first-child {

@@ -182,16 +182,19 @@
 
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__list {
     /* 4px inset so the selected pill floats inside the track instead of reading as its rounded end. */
+    --rdk-tabs-track-radius: var(--rdk-radius-pill);
+
     inline-size: fit-content;
     max-inline-size: 100%;
     padding: var(--rdk-space-100);
     border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: var(--rdk-radius-pill);
+    border-radius: var(--rdk-tabs-track-radius);
     background: var(--rdk-color-bg-hover);
   }
 
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__tab {
-    border-radius: var(--rdk-radius-pill);
+    /* Outer − padding: the segment's arc shares the track's centre instead of guessing a step. */
+    border-radius: calc(var(--rdk-tabs-track-radius) - var(--rdk-space-100));
     padding-inline: var(--rdk-space-400);
   }
 

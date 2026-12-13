@@ -423,7 +423,12 @@
     "inset": {
       "$type": "dimension",
       "$value": "calc({radius.md} - {space.100})",
-      "$description": "A child surface inside a rounded container: the outer radius minus the padding it sits in, so the two arcs stay parallel."
+      "$description": "A child surface inside a control-radius container: the outer radius minus the 4px it sits in, so the two arcs share a centre."
+    },
+    "inset-surface": {
+      "$type": "dimension",
+      "$value": "calc({radius.surface} - {space.100})",
+      "$description": "A child surface inside a rounded overlay (popover, menu, list box): the surface radius minus the 4px the option sits in. Nested radius is outer − padding, so a container with more padding needs its own step rather than this one."
     }
   },
   "space": {
