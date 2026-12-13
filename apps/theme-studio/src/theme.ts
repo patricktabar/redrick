@@ -7,6 +7,7 @@ export interface StudioState {
   danger: string;
   success: string;
   warning: string;
+  info: string;
   scheme: 'light' | 'dark';
   scale: number;
   radiusScale: number;
@@ -38,6 +39,7 @@ const paletteOf = (family: ManifestFamily): Partial<StudioState> => ({
   ...(family.palette.danger === undefined ? {} : { danger: family.palette.danger }),
   ...(family.palette.success === undefined ? {} : { success: family.palette.success }),
   ...(family.palette.warning === undefined ? {} : { warning: family.palette.warning }),
+  ...(family.palette.info === undefined ? {} : { info: family.palette.info }),
   ...(family.neutralChroma === undefined ? {} : { neutralChroma: family.neutralChroma }),
 });
 
@@ -50,6 +52,7 @@ export const initialState: StudioState = {
   danger: identity.palette.danger ?? '#b35026',
   success: identity.palette.success ?? '#548138',
   warning: identity.palette.warning ?? '#a45e1f',
+  info: identity.palette.info ?? '#5a6eb0',
   scheme: 'light',
   scale: 1,
   radiusScale: 1,
@@ -85,6 +88,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
     danger: state.danger,
     success: state.success,
     warning: state.warning,
+    info: state.info,
   },
   scale: state.scale,
   radiusScale: state.radiusScale,

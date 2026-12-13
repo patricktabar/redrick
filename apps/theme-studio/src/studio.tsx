@@ -523,19 +523,6 @@ export function ThemeStudio() {
               value={state.accent}
               onChange={set('accent')}
             />
-            <Scale
-              label='Tint'
-              value={state.neutralChroma}
-              min={0}
-              max={1}
-              step={0.05}
-              resolved={
-                state.neutralChroma === 0
-                  ? 'gray'
-                  : `gray ↔ seed's hue · ${Math.round(state.neutralChroma * 100)}%`
-              }
-              onChange={set('neutralChroma')}
-            />
           </Group>
 
           <Group title='Status'>
@@ -556,6 +543,12 @@ export function ThemeStudio() {
               role='failed, destructive'
               value={state.danger}
               onChange={set('danger')}
+            />
+            <Colour
+              label='Info'
+              role='neutral notice, context'
+              value={state.info}
+              onChange={set('info')}
             />
           </Group>
 
