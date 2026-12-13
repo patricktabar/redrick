@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
-import { Copy, Download, ExternalLink, Link2, Moon, Redo2, RotateCcw, Sun, Undo2 } from 'lucide-react';
+import { ChevronDown, Copy, Download, ExternalLink, Link2, Moon, Redo2, RotateCcw, Sun, Undo2 } from 'lucide-react';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
@@ -480,6 +480,13 @@ export function ThemeStudio() {
               size='sm'
               className='rail__more'
               aria-expanded={panel}
+              aria-controls='theme-panel'
+              startIcon={
+                <ChevronDown
+                  size={14}
+                  className='rail__chevron'
+                />
+              }
               onPress={() => setPanel((open) => !open)}
             >
               More settings
@@ -507,6 +514,7 @@ export function ThemeStudio() {
 
         {panel ? (
           <div
+            id='theme-panel'
             className='theme-panel'
             role='region'
             aria-label='Theme controls'
