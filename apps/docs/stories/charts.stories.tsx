@@ -120,6 +120,12 @@ export const Scatter: StoryObj<typeof ScatterChart> = {
 };
 
 export const Sequential: StoryObj<typeof BarChart> = {
+  /*
+   * Args-only stories need a render function: the meta carries no `component`, because one file documents
+   * five charts, and without it Storybook throws "the component annotation is missing from the default
+   * export" — on every render, which is what fills the browser's memory.
+   */
+  render: (args) => <BarChart {...args} />,
   args: {
     title: 'Deploys per weekday',
     description: 'Ordered bars use the sequential ramp',
