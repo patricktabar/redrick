@@ -31,6 +31,10 @@
       "types": "./dist/lib/theme.d.ts",
       "import": "./dist/lib/theme.js"
     },
+    "./devtools": {
+      "types": "./dist/devtools/banner.d.ts",
+      "import": "./dist/devtools/banner.js"
+    },
     "./action-button": {
       "types": "./dist/components/action-button/index.d.ts",
       "import": "./dist/components/action-button/index.js"

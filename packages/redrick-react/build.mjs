@@ -46,6 +46,9 @@ pkg.exports = {
   './styles.css': './dist/styles.css',
   './icons': { types: './dist/lib/icons.d.ts', import: './dist/lib/icons.js' },
   './theme': { types: './dist/lib/theme.d.ts', import: './dist/lib/theme.js' },
+  /* Not a component family, so it cannot come from the directory scan: the console banner is a tool an app
+   * imports on purpose, and it must not be pulled in by the barrel. */
+  './devtools': { types: './dist/devtools/banner.d.ts', import: './dist/devtools/banner.js' },
 };
 for (const family of families) {
   pkg.exports[`./${family}`] = {
