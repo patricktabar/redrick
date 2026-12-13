@@ -717,46 +717,29 @@ export function ThemeStudio() {
         <main className='stage'>
           <div className='stage__bar'>
             <div className='stage__bar-row'>
-              <div
-                className='stage__tabs'
-                role='tablist'
-                aria-label='Studio views'
-              >
-                {TABS.map((entry) => (
-                  <button
-                    key={entry.id}
-                    type='button'
-                    role='tab'
-                    aria-selected={tab === entry.id}
-                    className='stage__tab'
-                    onClick={() => setTab(entry.id)}
-                  >
-                    {entry.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className='stage__controls'>
+              {/* One row, one component: the views and the demo pages are the same kind of choice, so
+                * they are the same control, separated by a rule rather than by a second bar. */}
               <SegmentedControl.Root
-                aria-label='Preview width'
+                aria-label='Studio views'
                 selectionMode='single'
                 disallowEmptySelection
-                selectedKeys={[viewport]}
+                selectedKeys={[tab]}
                 onSelectionChange={(keys) => {
                   const [next] = [...keys];
-                  if (next) setViewport(next as Viewport);
+                  if (next) setTab(next as Tab);
                 }}
               >
-                <SegmentedControl.Item id='full'>Full</SegmentedControl.Item>
-                <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
-                <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
+                {TABS.map((entry) => (
+                  <SegmentedControl.Item
+                    key={entry.id}
+                    id={entry.id}
+                  >
+                    {entry.label}
+                  </SegmentedControl.Item>
+                ))}
               </SegmentedControl.Root>
 
-              </div>
-            </div>
-
-            {tab === 'page' ? (
-              <div className='stage__subbar'>
+              {tab === 'page' ? (
                 <SegmentedControl.Root
                   aria-label='Demo page'
                   selectionMode='single'
@@ -776,17 +759,37 @@ export function ThemeStudio() {
                     </SegmentedControl.Item>
                   ))}
                 </SegmentedControl.Root>
+              ) : null}
 
-                <Button
-                  emphasis='outline'
-                  size='sm'
-                  isPending={loading}
-                  onPress={() => setLoading(true)}
+              <div className='stage__controls'>
+                {tab === 'page' ? (
+                  <Button
+                    emphasis='outline'
+                    tone='neutral'
+                    size='sm'
+                    isPending={loading}
+                    onPress={() => setLoading(true)}
+                  >
+                    Replay loading
+                  </Button>
+                ) : null}
+
+                <SegmentedControl.Root
+                  aria-label='Preview width'
+                  selectionMode='single'
+                  disallowEmptySelection
+                  selectedKeys={[viewport]}
+                  onSelectionChange={(keys) => {
+                    const [next] = [...keys];
+                    if (next) setViewport(next as Viewport);
+                  }}
                 >
-                  Replay loading
-                </Button>
+                  <SegmentedControl.Item id='full'>Full</SegmentedControl.Item>
+                  <SegmentedControl.Item id='tablet'>Tablet</SegmentedControl.Item>
+                  <SegmentedControl.Item id='mobile'>Mobile</SegmentedControl.Item>
+                </SegmentedControl.Root>
               </div>
-            ) : null}
+            </div>
           </div>
 
           <div className='stage__scroll'>
