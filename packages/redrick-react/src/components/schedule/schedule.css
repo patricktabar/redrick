@@ -599,6 +599,11 @@
     display: flex;
   }
 
+  /* «Tutto il giorno» in a 40px gutter is three lines of noise; the row's chips already say it. */
+  .rdk-schedule__allday-label {
+    display: none;
+  }
+
   .rdk-schedule__cols-head,
   .rdk-schedule__allday,
   .rdk-schedule__week-grid {
