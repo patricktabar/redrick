@@ -7,7 +7,7 @@ const meta = {
   component: Checkbox,
   args: { children: 'Email me about releases', size: 'md' },
   argTypes: {
-    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     isDisabled: { control: 'boolean' },
     isIndeterminate: { control: 'boolean' },
   },
@@ -32,6 +32,34 @@ export const Group: Story = {
       <Checkbox>SMS</Checkbox>
       <Checkbox>Push</Checkbox>
     </CheckboxGroup>
+  ),
+};
+
+/** The three sizes, checked and unchecked: the tick has to hold its centre at 14, 16 and 20px. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <div
+          key={size}
+          style={{ display: 'flex', gap: 'var(--rdk-space-400)', alignItems: 'center' }}
+        >
+          <Checkbox
+            size={size}
+            defaultSelected
+          >
+            {size} checkbox
+          </Checkbox>
+          <Checkbox size={size}>{size} unchecked</Checkbox>
+          <Checkbox
+            size={size}
+            isIndeterminate
+          >
+            {size} mixed
+          </Checkbox>
+        </div>
+      ))}
+    </div>
   ),
 };
 
