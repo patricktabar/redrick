@@ -45,28 +45,28 @@ const cycle: CycleStep[] = [
 const activity = [
   {
     time: '4 min',
-    title: 'Deploy promosso in produzione',
+    title: 'Deploy promoted to production',
     description: 'apl-8f3c2 · main',
     actor: 'Ada Lovelace',
     tone: 'success' as const,
   },
   {
     time: '12 min',
-    title: 'Preview creata per feat/radius',
+    title: 'Preview created for feat/radius',
     description: 'apl-9c1e4 · 6 commit',
     actor: 'Grace Hopper',
     tone: 'accent' as const,
   },
   {
     time: '1 h',
-    title: 'Deploy fallito su staging',
-    description: 'comet-3d81f · fix/checkout · errore di build',
+    title: 'Deploy failed on staging',
+    description: 'comet-3d81f · fix/checkout · build error',
     actor: 'Emily Adams',
     tone: 'danger' as const,
   },
   {
     time: '2 h',
-    title: 'Revisione aperta',
+    title: 'Review opened',
     description: 'fix/menu-focus · 3 file',
     actor: 'Linus Park',
     tone: 'neutral' as const,
@@ -190,13 +190,13 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
             <>
           <Banner
             tone='warning'
-            title='Il deploy di stanotte è fallito'
+            title="Last night's deploy failed"
             action={
               <Button
                 emphasis='outline'
                 size='sm'
               >
-                Apri il log
+                Open the log
               </Button>
             }
           >
@@ -206,24 +206,24 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
           <div className='preview-kpis'>
             <MetricsCard
               className='preview-kpi--accent'
-              label='Deploy riusciti'
+              label='Successful deploys'
               value='98'
               unit='%'
               delta={{ value: '+2,4%', tone: 'success', direction: 'up' }}
-              comparison='184 su 187, ultimi 30 giorni'
+              comparison='184 of 187, last 30 days'
             />
             <MetricsCard
-              label='Tempo medio di build'
+              label='Median build time'
               value='41'
               unit='s'
               delta={{ value: '6s', tone: 'success', direction: 'down' }}
-              comparison='rispetto alla settimana scorsa'
+              comparison='vs last week'
             />
             <MetricsCard
               label='In coda'
               value='3'
               delta={{ value: '+2', tone: 'warning', direction: 'up' }}
-              comparison='in attesa di un runner'
+              comparison='waiting for a runner'
             />
           </div>
 
@@ -246,7 +246,7 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
 
               <ol
                 className='cycle'
-                aria-label='Fasi del ciclo di deploy'
+                aria-label='Deploy cycle stages'
               >
                 {cycle.map((step, index) => (
                   <li
@@ -284,12 +284,12 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
           <div className='preview-split'>
             <section className='preview-panel'>
               <LineChart
-                title='Deploy e rollback'
-                description='Ultimi sette giorni, per ambiente di produzione'
+                title='Deploys and rollbacks'
+                description='Last seven days, production environment'
                 data={week}
                 series={series}
                 xKey='day'
-                xLabel='Giorno'
+                xLabel='Day'
               />
             </section>
 
@@ -310,7 +310,7 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
                 </Status>
               </header>
 
-              <TimelineList.Root aria-label='Attività recente'>
+              <TimelineList.Root aria-label='Recent activity'>
                 {activity.map((entry, index) => (
                   <TimelineList.Item
                     key={entry.title}

@@ -64,16 +64,16 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   actions: 'Actions',
   forms: 'Forms',
   dates: 'Dates',
-  data: 'Data',
+  data: 'Date',
   feedback: 'Feedback',
   overlays: 'Overlays',
   navigation: 'Navigation',
 };
 
 const QUOTES = [
-  { client: 'Condominio Querceta', amount: '€ 9.880,00', state: 'In revisione' },
-  { client: 'Le Magnolie', amount: '€ 12.450,50', state: 'Firmato' },
-  { client: 'Villa San Gervaso', amount: '€ 3.204,00', state: 'Scaduto' },
+  { client: 'Querceta building', amount: '€ 9,880.00', state: 'In review' },
+  { client: 'Le Magnolie', amount: '€ 12,450.50', state: 'Signed' },
+  { client: 'Villa San Gervaso', amount: '€ 3,204.00', state: 'Scaduto' },
 ];
 
 const CalendarBody = () => (
@@ -81,12 +81,12 @@ const CalendarBody = () => (
     <Calendar.Header>
       <Calendar.NavButton
         direction='previous'
-        aria-label='Mese precedente'
+        aria-label='Previous month'
       />
       <Calendar.Heading />
       <Calendar.NavButton
         direction='next'
-        aria-label='Mese successivo'
+        aria-label='Next month'
       />
     </Calendar.Header>
     <Calendar.Grid>
@@ -101,12 +101,12 @@ const RangeBody = () => (
     <RangeCalendar.Header>
       <RangeCalendar.NavButton
         direction='previous'
-        aria-label='Mese precedente'
+        aria-label='Previous month'
       />
       <RangeCalendar.Heading />
       <RangeCalendar.NavButton
         direction='next'
-        aria-label='Mese successivo'
+        aria-label='Next month'
       />
     </RangeCalendar.Header>
     <RangeCalendar.Grid>
@@ -124,10 +124,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'actions',
     demo: (
       <div className='demo-row'>
-        <Button>Invia preventivo</Button>
-        <Button emphasis='outline'>Salva bozza</Button>
-        <Button emphasis='ghost'>Annulla</Button>
-        <Button isDisabled>Inviato</Button>
+        <Button>Send quote</Button>
+        <Button emphasis='outline'>Save draft</Button>
+        <Button emphasis='ghost'>Cancel</Button>
+        <Button isDisabled>Sent</Button>
       </div>
     ),
   },
@@ -137,12 +137,12 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <ToggleButtonGroup
         selectionMode='single'
-        aria-label='Stato del preventivo'
+        aria-label='Quote status'
         defaultSelectedKeys={['review']}
       >
-        <ToggleButton id='review'>In revisione</ToggleButton>
-        <ToggleButton id='signed'>Firmati</ToggleButton>
-        <ToggleButton id='expired'>Scaduti</ToggleButton>
+        <ToggleButton id='review'>In review</ToggleButton>
+        <ToggleButton id='signed'>Signed</ToggleButton>
+        <ToggleButton id='expired'>Expired</ToggleButton>
       </ToggleButtonGroup>
     ),
   },
@@ -151,8 +151,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'actions',
     demo: (
       <div className='demo-stack'>
-        <Link href='#'>Vedi il preventivo completo</Link>
-        <Link href='#'>Apri la visura catastale (PDF, 240 kB)</Link>
+        <Link href='#'>See the full quote</Link>
+        <Link href='#'>Open the land registry record (PDF, 240 kB)</Link>
       </div>
     ),
   },
@@ -161,7 +161,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'actions',
     demo: (
       <FileTrigger onSelect={() => {}}>
-        <Button emphasis='outline'>Allega il computo metrico</Button>
+        <Button emphasis='outline'>Attach the bill of quantities</Button>
       </FileTrigger>
     ),
   },
@@ -169,9 +169,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     id: 'toolbar',
     category: 'actions',
     demo: (
-      <Toolbar.Root aria-label='Azioni di progetto'>
+      <Toolbar.Root aria-label='Project actions'>
         <Toolbar.Group>
-          <Button emphasis='ghost'>Modifica</Button>
+          <Button emphasis='ghost'>Edit</Button>
           <Button emphasis='ghost'>Duplica</Button>
           <Button emphasis='ghost'>Archivia</Button>
         </Toolbar.Group>
@@ -184,7 +184,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <div className='demo-row'>
         <Keyboard>⌘ K</Keyboard>
-        <Text size='body-sm' tone='muted'>Cerca un preventivo</Text>
+        <Text size='body-sm' tone='muted'>Search quotes</Text>
       </div>
     ),
   },
@@ -196,7 +196,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         <TextField.Root defaultValue='Immobiliare Fiorentina S.r.l.'>
           <TextField.Label>Ragione sociale</TextField.Label>
           <TextField.Control />
-          <TextField.Description>Come compare in fattura e sul contratto.</TextField.Description>
+          <TextField.Description>How it appears on the invoice and the contract.</TextField.Description>
         </TextField.Root>
         <TextField.Root
           defaultValue='061234567'
@@ -204,7 +204,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         >
           <TextField.Label>Partita IVA</TextField.Label>
           <TextField.Control />
-          <TextField.Error>La partita IVA deve avere 11 cifre: ne hai inserite 9.</TextField.Error>
+          <TextField.Error>The VAT number needs 11 digits: you entered 9.</TextField.Error>
         </TextField.Root>
       </div>
     ),
@@ -214,10 +214,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <TextArea.Root
-        defaultValue='Accesso dal cortile interno, citofono al numero 7. Il ponteggio va montato dopo le 8:30.'
+        defaultValue='Access from the inner courtyard, buzzer 7. The scaffolding goes up after 8:30.'
         maxLength={400}
       >
-        <TextArea.Label>Note per il cantiere</TextArea.Label>
+        <TextArea.Label>Notes for the site</TextArea.Label>
         <TextArea.Control rows={3} />
         <TextArea.Count />
       </TextArea.Root>
@@ -228,9 +228,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <div className='demo-stack'>
-        <Checkbox defaultSelected>Acconsento al trattamento dei dati per il preventivo.</Checkbox>
-        <Checkbox>Invia un promemoria il giorno prima del sopralluogo</Checkbox>
-        <Checkbox isDisabled>Firma digitale già registrata</Checkbox>
+        <Checkbox defaultSelected>I agree to the data processing for this quote.</Checkbox>
+        <Checkbox>Send a reminder the day before the site visit</Checkbox>
+        <Checkbox isDisabled>Digital signature already on file</Checkbox>
       </div>
     ),
   },
@@ -239,11 +239,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <RadioGroup
-        aria-label='Modalità di pagamento'
+        aria-label='Payment method'
         defaultValue='bank'
       >
         <Radio value='bank'>Bonifico bancario a 30 giorni dalla firma</Radio>
-        <Radio value='cash'>Rimessa diretta in cantiere</Radio>
+        <Radio value='cash'>Direct delivery to site</Radio>
       </RadioGroup>
     ),
   },
@@ -252,8 +252,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <div className='demo-stack'>
-        <Switch defaultSelected>Invia un promemoria il giorno prima del sopralluogo</Switch>
-        <Switch>Riassumi i preventivi aperti ogni lunedì mattina</Switch>
+        <Switch defaultSelected>Send a reminder the day before the site visit</Switch>
+        <Switch>Summarise open quotes every Monday morning</Switch>
       </div>
     ),
   },
@@ -287,7 +287,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           defaultValue='Apollo'
           isRequired
         >
-          <TextField.Label>Nome del progetto</TextField.Label>
+          <TextField.Label>Project name</TextField.Label>
           <TextField.Control />
         </TextField.Root>
         <Form.Actions>
@@ -295,7 +295,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
             type='submit'
             size='sm'
           >
-            Emetti il preventivo
+            Issue the quote
           </Button>
         </Form.Actions>
       </Form.Root>
@@ -324,7 +324,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <ComboBox.Root defaultSelectedKey='Firenze'>
-        <ComboBox.Label>Comune del cantiere</ComboBox.Label>
+        <ComboBox.Label>Site municipality</ComboBox.Label>
         <ComboBox.Group>
           <ComboBox.Input />
           <ComboBox.Toggle />
@@ -349,8 +349,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <SearchField
-        label='Cerca'
-        placeholder='Committente o numero di preventivo'
+        label='Search'
+        placeholder='Client or quote number'
         defaultValue='Querceta'
       />
     ),
@@ -370,7 +370,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           <NumberField.Input />
           <NumberField.Increment slot='increment'>+</NumberField.Increment>
         </NumberField.Group>
-        <NumberField.Description>Serve per calcolare la quota per unità.</NumberField.Description>
+        <NumberField.Description>Used to work out the share per unit.</NumberField.Description>
       </NumberField.Root>
     ),
   },
@@ -379,7 +379,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <TokenField.Root
-        aria-label='Assegnatari del preventivo'
+        aria-label='Quote assignees'
         defaultValue={new TokenFieldValue([{ type: 'token', text: 'Marta Bellini' }, { type: 'token', text: 'Gianni Ferretti' }])}
       >
         <TokenField.Label>Assegnatari</TokenField.Label>
@@ -409,9 +409,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <DateField.Root defaultValue={parseDate('2026-12-18')}>
-        <DateField.Label>Data del sopralluogo</DateField.Label>
+        <DateField.Label>Site visit date</DateField.Label>
         <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
-        <DateField.Description>Il tecnico conferma entro 48 ore.</DateField.Description>
+        <DateField.Description>The surveyor confirms within 48 hours.</DateField.Description>
       </DateField.Root>
     ),
   },
@@ -420,9 +420,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <TimeField.Root defaultValue={parseTime('08:30')}>
-        <TimeField.Label>Orario di accesso al cantiere</TimeField.Label>
+        <TimeField.Label>Site access hours</TimeField.Label>
         <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
-        <TimeField.Description>Il portone resta aperto fino alle 12:30.</TimeField.Description>
+        <TimeField.Description>The main door stays open until 12:30.</TimeField.Description>
       </TimeField.Root>
     ),
   },
@@ -431,10 +431,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <DatePicker.Root defaultValue={parseDate('2026-12-18')}>
-        <DatePicker.Label>Data del sopralluogo</DatePicker.Label>
+        <DatePicker.Label>Site visit date</DatePicker.Label>
         <DatePicker.Group>
           <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
-          <DatePicker.Button aria-label='Apri il calendario' />
+          <DatePicker.Button aria-label='Open the calendar' />
         </DatePicker.Group>
       </DatePicker.Root>
     ),
@@ -444,7 +444,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <DateRangePicker.Root defaultValue={{ start: parseDate('2026-12-15'), end: parseDate('2026-12-19') }}>
-        <DateRangePicker.Label>Periodo di consegna dei lavori</DateRangePicker.Label>
+        <DateRangePicker.Label>Works delivery window</DateRangePicker.Label>
         <DateRangePicker.Group>
           <DateRangePicker.StartInput>
             {(segment) => <DateRangePicker.Segment segment={segment} />}
@@ -453,7 +453,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           <DateRangePicker.EndInput>
             {(segment) => <DateRangePicker.Segment segment={segment} />}
           </DateRangePicker.EndInput>
-          <DateRangePicker.Button aria-label='Apri il calendario' />
+          <DateRangePicker.Button aria-label='Open the calendar' />
         </DateRangePicker.Group>
       </DateRangePicker.Root>
     ),
@@ -463,7 +463,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <Calendar.Root
-        aria-label='Data del sopralluogo'
+        aria-label='Site visit date'
         defaultValue={parseDate('2026-12-18')}
       >
         <CalendarBody />
@@ -475,7 +475,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'dates',
     demo: (
       <RangeCalendar.Root
-        aria-label='Periodo di consegna dei lavori'
+        aria-label='Works delivery window'
         defaultValue={{ start: parseDate('2026-12-15'), end: parseDate('2026-12-19') }}
       >
         <RangeBody />
@@ -486,11 +486,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     id: 'table',
     category: 'data',
     demo: (
-      <Table.Root aria-label='Preventivi del mese'>
+      <Table.Root aria-label='Quotes this month'>
         <Table.Header>
           <Table.Column isRowHeader>Committente</Table.Column>
           <Table.Column>Importo</Table.Column>
-          <Table.Column>Stato</Table.Column>
+          <Table.Column>Status</Table.Column>
         </Table.Header>
         <Table.Body>
           {QUOTES.map((row) => (
@@ -511,7 +511,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     id: 'list-box',
     category: 'data',
     demo: (
-      <ListBox.Root aria-label='Preventivi aperti'>
+      <ListBox.Root aria-label='Open quotes'>
         {QUOTES.map((row) => (
           <ListBox.Item
             key={row.client}
@@ -528,10 +528,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'data',
     demo: (
       <GridList.Root
-        aria-label='Documenti del cantiere'
+        aria-label='Site documents'
         selectionMode='single'
       >
-        {['Sopralluogo', 'Offerta', 'Firma'].map((doc, index) => (
+        {['Site visit', 'Offerta', 'Firma'].map((doc, index) => (
           <GridList.Item
             key={doc}
             id={`doc-${index}`}
@@ -546,10 +546,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     id: 'tag-group',
     category: 'data',
     demo: (
-      <TagGroup.Root aria-label='Stati della pratica'>
+      <TagGroup.Root aria-label='Case states'>
         <TagGroup.List>
-          <TagGroup.Tag tone='accent'>In revisione</TagGroup.Tag>
-          <TagGroup.Tag tone='success'>Firmato</TagGroup.Tag>
+          <TagGroup.Tag tone='accent'>In review</TagGroup.Tag>
+          <TagGroup.Tag tone='success'>Signed</TagGroup.Tag>
           <TagGroup.Tag tone='danger'>Scaduto</TagGroup.Tag>
           <TagGroup.Tag tone='warning'>Da sollecitare</TagGroup.Tag>
         </TagGroup.List>
@@ -614,10 +614,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <Banner
         tone='warning'
-        title='3 preventivi in attesa di firma'
+        title='3 quotes awaiting signature'
         action={<Button emphasis='outline'>Sollecita i clienti</Button>}
       >
-        Il più vecchio è fermo da dodici giorni: Condominio Le Magnolie, € 12.450,50.
+        Il più vecchio è fermo da dodici giorni: Condominio Le Magnolie, € 12,450.50.
       </Banner>
     ),
   },
@@ -626,10 +626,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'feedback',
     demo: (
       <div className='demo-stack'>
-        <Text size='body-sm' tone='muted'>Il toast compare nell’angolo dello studio.</Text>
+        <Text size='body-sm' tone='muted'>The toast appears in the corner of the studio.</Text>
         <Button
           emphasis='outline'
-          onPress={() => studioToasts.add({ title: 'Preventivo inviato', tone: 'success' })}
+          onPress={() => studioToasts.add({ title: 'Quote sent', tone: 'success' })}
         >
           Mostra un toast
         </Button>
@@ -641,8 +641,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'feedback',
     demo: (
       <div className='demo-row'>
-        <Spinner aria-label='Caricamento dei preventivi' />
-        <Text size='body-sm' tone='muted'>Caricamento dei preventivi…</Text>
+        <Spinner aria-label='Loading quotes' />
+        <Text size='body-sm' tone='muted'>Loading quotes…</Text>
       </div>
     ),
   },
@@ -662,17 +662,17 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'overlays',
     demo: (
       <Dialog.Trigger>
-        <Button emphasis='outline'>Elimina la bozza</Button>
+        <Button emphasis='outline'>Delete draft</Button>
         <Dialog.Overlay isDismissable>
           <Dialog.Panel role='alertdialog'>
             {({ close }) => (
               <>
-                <Dialog.Title>Eliminare la bozza?</Dialog.Title>
+                <Dialog.Title>Delete the draft?</Dialog.Title>
                 <Dialog.Description>
-                  La bozza del preventivo verrà eliminata insieme alle voci di spesa.
+                  The draft quote will be deleted together with its line items.
                 </Dialog.Description>
                 <Dialog.Footer>
-                  <Button emphasis='ghost' onPress={close}>Tieni la bozza</Button>
+                  <Button emphasis='ghost' onPress={close}>Keep the draft</Button>
                   <Button tone='danger' onPress={close}>Elimina</Button>
                 </Dialog.Footer>
               </>
@@ -693,11 +693,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
             {({ close }) => (
               <>
                 <Sheet.Header>
-                  <Sheet.Title>Filtri sui preventivi</Sheet.Title>
+                  <Sheet.Title>Quote filters</Sheet.Title>
                   <Sheet.Close aria-label='Chiudi' onPress={close}>×</Sheet.Close>
                 </Sheet.Header>
                 <div className='demo-stack'>
-                  <Checkbox defaultSelected>Solo in revisione</Checkbox>
+                  <Checkbox defaultSelected>In review only</Checkbox>
                   <Checkbox>Assegnati a me</Checkbox>
                 </div>
               </>
@@ -715,9 +715,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         <Button emphasis='outline'>Filtri</Button>
         <Popover.Root>
           <Popover.Panel>
-            <Popover.Title>Filtri sui preventivi</Popover.Title>
+            <Popover.Title>Quote filters</Popover.Title>
             <div className='demo-stack'>
-              <Checkbox defaultSelected>Solo in revisione</Checkbox>
+              <Checkbox defaultSelected>In review only</Checkbox>
               <Checkbox>Assegnati a me</Checkbox>
             </div>
           </Popover.Panel>
@@ -730,8 +730,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'overlays',
     demo: (
       <Tooltip.Trigger>
-        <Button emphasis='outline'>Totale IVA inclusa</Button>
-        <Tooltip.Root>€ 9.880,00 più IVA al 10%: € 10.868,00</Tooltip.Root>
+        <Button emphasis='outline'>Total including VAT</Button>
+        <Tooltip.Root>€ 9,880.00 plus 10% VAT: € 10,868.00</Tooltip.Root>
       </Tooltip.Trigger>
     ),
   },
@@ -740,13 +740,13 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'overlays',
     demo: (
       <Menu.Trigger>
-        <Button emphasis='outline'>Azioni sul preventivo</Button>
+        <Button emphasis='outline'>Quote actions</Button>
         <Menu.Popover>
           <Menu.Root>
-            <Menu.Item id='open'>Apri il preventivo</Menu.Item>
-            <Menu.Item id='duplicate'>Duplica per un altro condominio</Menu.Item>
+            <Menu.Item id='open'>Open the quote</Menu.Item>
+            <Menu.Item id='duplicate'>Duplicate for another building</Menu.Item>
             <Menu.Separator />
-            <Menu.Item id='delete' emphasis='danger'>Elimina la bozza</Menu.Item>
+            <Menu.Item id='delete' emphasis='danger'>Delete draft</Menu.Item>
           </Menu.Root>
         </Menu.Popover>
       </Menu.Trigger>
@@ -772,10 +772,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <Breadcrumbs.Root>
         <Breadcrumbs.Item>
-          <Breadcrumbs.Link href='#'>Preventivi</Breadcrumbs.Link>
+          <Breadcrumbs.Link href='#'>Quotes</Breadcrumbs.Link>
         </Breadcrumbs.Item>
         <Breadcrumbs.Item>
-          <Breadcrumbs.Link href='#'>Condominio Querceta</Breadcrumbs.Link>
+          <Breadcrumbs.Link href='#'>Querceta building</Breadcrumbs.Link>
         </Breadcrumbs.Item>
         <Breadcrumbs.Item>
           <Breadcrumbs.Link>PRV-2026-0417</Breadcrumbs.Link>
@@ -788,14 +788,14 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'navigation',
     demo: (
       <Tabs.Root defaultSelectedKey='quote'>
-        <Tabs.List aria-label='Sezioni del preventivo'>
-          <Tabs.Tab id='quote'>Preventivo</Tabs.Tab>
+        <Tabs.List aria-label='Quote sections'>
+          <Tabs.Tab id='quote'>Quote</Tabs.Tab>
           <Tabs.Tab id='items'>Voci di spesa</Tabs.Tab>
           <Tabs.Tab id='history'>Cronologia</Tabs.Tab>
         </Tabs.List>
-        <Tabs.Panel id='quote'>Ristrutturazione della facciata, 42 unità immobiliari.</Tabs.Panel>
+        <Tabs.Panel id='quote'>Facade renovation, 42 units.</Tabs.Panel>
         <Tabs.Panel id='items'>Ponteggio, rasatura e tinteggiatura.</Tabs.Panel>
-        <Tabs.Panel id='history'>Bozza creata il 4 marzo, inviata il 6.</Tabs.Panel>
+        <Tabs.Panel id='history'>Draft created 4 March, sent on the 6th.</Tabs.Panel>
       </Tabs.Root>
     ),
   },
@@ -805,7 +805,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <Disclosure.Root>
         <Disclosure.Heading>
-          <Disclosure.Trigger>Dettagli del sopralluogo</Disclosure.Trigger>
+          <Disclosure.Trigger>Site visit details</Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Panel>
           Il tecnico ha rilevato due pluviali da sostituire e una crepa sulla facciata sud.
@@ -825,7 +825,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           system: 'Sistema',
           nextLight: 'Passa a chiaro',
           nextDark: 'Passa a scuro',
-          nextSystem: 'Segui il sistema',
+          nextSystem: 'Follow the system',
         }}
       />
     ),
@@ -835,10 +835,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'navigation',
     demo: (
       <CanvasNode.Root
-        kicker='Preventivo'
-        title='Condominio Querceta'
-        meta='in revisione · 12 giorni'
-        status='In revisione'
+        kicker='Quote'
+        title='Querceta building'
+        meta='in review · 12 days'
+        status='In review'
         selected
       />
     ),
@@ -848,8 +848,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'navigation',
     demo: (
       <div className='demo-stack'>
-        <Heading level={3} size='title-md'>Ristrutturazione della facciata</Heading>
-        <Text as='p' size='body-sm'>Il ponteggio resta montato dodici giorni.</Text>
+        <Heading level={3} size='title-md'>Facade renovation</Heading>
+        <Text as='p' size='body-sm'>The scaffolding stays up for twelve days.</Text>
         <Text as='code' size='code' family='mono'>PRV-2026-0417</Text>
       </div>
     ),
@@ -899,8 +899,8 @@ export function GalleryTab() {
           <span className='gallery-count'>{PLANNED.length}</span>
         </header>
         <p className='gallery-note'>
-          Famiglie nel registro che non dichiarano ancora le proprie variabili: si vedono qui per nome, non
-          sono importate e non fingono di essere testate.
+          Families in the registry that do not declare their variables yet: they appear here by name, they
+          are not imported, and they do not pretend to be tested.
         </p>
         <div className='gallery-planned'>
           {PLANNED.map((row) => (

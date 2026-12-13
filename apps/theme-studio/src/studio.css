@@ -1250,9 +1250,16 @@ body {
   font-family: var(--rdk-font-family-serif);
   font-weight: var(--rdk-font-weight-display);
   font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.012em;
   color: var(--rdk-color-fg-default);
+  /* With background-clip: text the glyphs are painted by the background, and the background paints the
+   * border box: ascenders, descenders and the italic overhang fall outside it and get cut. The padding
+   * grows the box, the negative margin keeps the layout where it was. */
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
 }
 
 .block__display em {
