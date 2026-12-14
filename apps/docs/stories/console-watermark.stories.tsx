@@ -40,42 +40,48 @@ export const OnDemand: Story = {
 };
 
 /**
- * The art at console metrics, drawn twice: glyph density from the ramp, and colour per cell from a
- * nine-stop palette that runs warm to cool. This is the *web* rendering — spans cost nothing here, so
- * the colour can be per cell. The console cannot: the same drawing needs ~1,800 `%c` arguments and a
- * console stops formatting them long before that (see the note in `banner.ts`), which is why the banner
- * itself keeps one tint per line.
+ * The art at console metrics, in colour per cell: the glyph is density, the tint is position — warm core,
+ * magenta mid, blue edges — with density setting the lightness. This is the *web* rendering, where a span
+ * per cell costs nothing; the console cannot do this (it needs ~1,800 style arguments and stops formatting
+ * long before that), so the banner itself merges runs and keeps a coarser colour.
  */
-const ART_TONES = ['#ff5f87', '#ff7a70', '#ffa657', '#ffd166', '#7ce38b', '#39c5cf', '#58a6ff', '#a5d6ff', '#d2a8ff'];
+function artColor(column: number, row: number, rows: number, columns: number, density: number): string {
+  const dx = (column - columns / 2) / (columns * 0.5);
+  const dy = (row - rows / 2) / (rows * 0.5);
+  const distance = Math.min(1, Math.hypot(dx, dy));
+  // 35° → magenta → 220°: the short way round, so the ramp never passes through green.
+  const hue = (35 - 185 * distance ** 1.15 + 360) % 360;
+  const saturation = 95 - 25 * distance;
+  const lightness = 20 + 55 * density ** 0.9;
+  return `hsl(${hue.toFixed(0)} ${saturation.toFixed(0)}% ${Math.min(92, lightness).toFixed(0)}%)`;
+}
 
 function ArtPreview() {
+  const lines = ART.split('\n');
+  const columns = Math.max(...lines.map((line) => line.length));
+  const stops = ART_PALETTE.light.length - 1;
+
   return (
     <pre
       style={{
         margin: 0,
         fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-        fontSize: 7,
-        lineHeight: '7px',
-        fontWeight: 700,
+        fontSize: 10,
+        lineHeight: '8px',
         whiteSpace: 'pre',
-        background: '#0d1117',
+        background: '#0c0e14',
         color: '#d2a8ff',
-        padding: 16,
+        padding: 20,
         borderRadius: 10,
       }}
     >
-      {ART.split('\n').map((line, row) => (
+      {lines.map((line, row) => (
         <div key={row}>
           {[...line].map((char, column) => {
             const level = toneIndex(char);
-            // Dense ink is the hot end: the palette runs coral → lavender the same way the glyphs run
-            // @ → ., so the body reads warm and the thin edges cool, as in the engraving.
-            const tone =
-              level === null
-                ? undefined
-                : ART_TONES[ART_TONES.length - 1 - Math.round((level / (ART_PALETTE.light.length - 1)) * (ART_TONES.length - 1))];
+            if (level === null) return <span key={column}>{char}</span>;
             return (
-              <span key={column} style={{ color: tone }}>
+              <span key={column} style={{ color: artColor(column, row, lines.length, columns, level / stops) }}>
                 {char}
               </span>
             );

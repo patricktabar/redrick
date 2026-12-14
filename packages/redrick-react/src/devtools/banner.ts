@@ -30,40 +30,40 @@ import { REDRICK_VERSION } from './version.ts';
  *
  * Stored verbatim: the shapes are the drawing, and re-wrapping a line changes the animal.
  */
-export const ART = String.raw`                                                            :+I:::";f[!lI^                                   l-1jr/|{[!.
-                                                          . +Zr)f1]{[)xj(){:                               '{uCQmpdq0UYf<'
-                                                     l!:I<_tU0*QjvhC|Il[tf(/! .                          ."nQb*&qccYm#q0L} .
-                                                 ^:I<t]|rYzQWWaXjnhB&Q}?()]))<.                         . {poW&qqaaaQX#kQQI .         .^",""'
-                                             "!~]~[tjrX0zwa#m/+rxx]/ZakY/Lmz1?<)f:..                    .^Xp8*q#bZUnO[q#ZZ,       ^i>+[|ttt/1]]_>;.
-                                         >+<]-[-?(YqwmOZLk8&wJZQCLZzX*p00kLu0z]<_-|1iI;"               . rOoMmma#qLcvm*dm?..   . ~{|Okoha*hhbqJr{|r{.
-                                      ..l1{)vjjtvrcXYuc-}nuYcZMW&a#*U/CpZfnvzJJwoCt>_/uX!,            .IYOQ*pYQovifnuvx?        'cc|0o#oOj)zfxLZJx)nvI
-                                     .I)rzJUvuwbLCZwpz1UM@@#haOZWdqdbaqQa8mz)rQaWMapn)11{{)--i,'   ':+)xrUdpXwkkn.' .  .       . )odvnXYcQ-?uttxt/t(LX
-                                   . )YmbY/XOJUJZdoY0cndZB@&JL0mvQW@auLkdohkJ//XL00Zw0Xt(}]<t|}({<<-]?_(LOXzdahk? .             . ,{uULJJnvcr|[{tcLYmU
-                                  '"rphpqh#br}fYLO#aQO]o8Oqowwdodo8W8Mawd*8Bo#hXnrxuUqoddmJLXr?+{jxf/jrf~to*Mbo/ ... .",l>___~]}tjrxuuXu/|[]1tnXL0Cqm~
-                                .:tXdh&bb*p1fnncCcmao#z]kdacf*Bdbh#M@@*C0k8a#%&pQf}[1jnwpwCQqmLZQJuf{}{[?)n{xXj]+-tj{f}_+1//(f/fffczzXYUYJJQOQ0q00bLi.
-                               ..iwmdp0LQLbk*kCYCzjcmbMhzMWrX0pk&#m&&#wcUmhanw#p*mbQQmUjukqcvvvCLmppOqZwm0mCvUXvnuuYXYLUJLOZZO00L0QULLwZOhh0pMqCoX}.
-                               ']m&kZwOQXLZZ*qOdzJZLLdOdkL***@@%pZb#qObzuZqh8aoCkh#a0jvnvjzdohpCUufxxutjttttttUmmpkdmmOQQZwwJQUmZOm&hUO&OC&bQqu1~.
-                              ^]whkqwqkpQmka*hqJmZqbpdwaM&bo%kh*dk#bQq%WodZCZW#aMhOdhbmO|tjxrQakpwmmCc/k*&8%BBB8#MopookqbMao%ovcMLuLQnv/]]i:... .
-                              .;JapQk*kmpo*mp&@*qwdbomaM8B@&x{WmCkMo%a*bcL00qqkc#@WWoobqmXznt}[zQabkkoCYM@@@B%%Wb&&8o88#oW#kdxjj}il....  ..
-                              .,xqoh#bkhhdhkooh*Wba%MMWB@MUirkwUq#a&*0poLrQqpaoW*LdbobaqdpbhQYnjt{rq*#adCJpM&#oMdamwJUfj{~I^... ...
-          .  ',:" .             ,._zmpoda%kW8##M*8&%@@Mm/>[m8hMaWawa8wwdcnXrZMkrkMddpbdph#LmWovYUuj(jncqddwYf[>i:^....  ...
-          ~/rj/fft|?:             '.}zn0b*&%BB%%8#dLJv||XqodL*8mabooaLzwrv0b0XxrXYLOCQwqqkd**ma##LzCf{1[)vQmpd0zj1-I"
-        ~LQvQdkhadQur}'.           "<-{/rf([O8*hhhhdwpbo&MZ8#addbOMbjxJUcOzxcjrxt])CLCQO0OOuYUwCObb#dLQ0Ycr}/}}vL0UQ0Xx)+I"     .
-     . [p0QM8qj--]cWZz{ .       .')f)fZqqOuY~(q8W##&8*dhdpbomqhobqQu|(|f/ffrcLm*&L]OadbhW*%%MahqY/vLjYLdbkdwOCc|<>]+{jvXzCCcr(<III
-    . lwpJb%#[(qqWJu#Zn ' . ..'I,[k0Q000J0dZQ0qqpZ0qOLZ0ZLOdJ/UL)jCQwOJ0kooW8B@@o[.'"/JJX.I-bB#B%Mo#*pdhaZ0UUOmw0UCYnv{1ff|/xLLQJc/1u[?/i .
-    ' }dwUZM*(QmLbQZbq!..'>}}|x-X{+v~]v{i||{?)]_-+<+{1)[?)()[{)tf/fnuczJZkadwW8oa) .   '  ..I|LcwWOd*kqbMhdpa*kdwmZQCJ0OO0YYYcznrYCZQf>1t{U+'.
-    . ?hhQXmpqQhhbbwui<][c[Y)QdYMC0d]nh-~LUIInJ]<tYr1[1f-:!}]-_(YYztc0mmQwbpYL8Ol..         ....)z0hpBm0*#Z0qkkdwodkwdpbpCQ0k#abkm0zUpqC}_){Yv'.
-     .,ChZC(nddhM&WhqZXccwaa#d0bvd%maWddqkquv&cI~jd-<I?mY]_{LQ(+?uLv_?ubU)J&mQu:.               . ..;/vmOJowo8W*ZhBMdM#**M##WaOXOqk*&&kdkJ1](xxu'.
-      .:Yhq0CnjcxccvujCkMmqzuY/mjQu/wf/d*LZ&WpwmLMWu?}mM__+^w*x)i{#qx)_maUxfu? .                       ..."i{~/ZOq/ppk*WhBB#8B&BBWkQYwa8W*pj|]jL/,
-      ...]0#bkmpw0YcZW*mcmCbJCr/}-]}}||zx(r*czQ@#0Q*B*d*wftO&*+?It%w>?tOpv},.                              ... ... .. I?1?{jt|vvYOLm0Xc0hW%Q)/xL*} .
-    ..I1ZQ.IjcqpczJo#CL0mx]... ...    ..I->]rtjZ/v/aacLz&@dQC#WdZOa8dCu[..                                            ..... . . ....' rZpkaaJ|{rwu .
-  ..+J0XmI!_1cUcLa8bOLj~. .              .. ...:}{{!]t//[vrur|YQvt-"^..                                               . .  . .      ' }L0mmJcvrjQj .
-.'?UQw0LjtvXC0qMMbJj_^ .                           . .....": .... .                                                   _frrxf|~     . ~JOmOX/nJczw_ .
-[jjuzXY0mwmkhpLr}!                                                                                                 .'vLJh*M#OX(.'  >xUJXJr/nJccq|..
-CbkaaohwJj1-l ....                                                                                                . ~qY0BCO&kJX:-/YLYxtxxYYpYmZ/'.
- i+_>;... ...                                                                                                       ,mZrQ&hph%qLCr())fYqZpmzbu[..
- .....                                                                                                             ..+wpLYJXzr||xcCLmLwubJOt~..
-                                                                                                                     .'/LqpwmZLZCQZQqCZr[^...`;
+export const ART = String.raw`                                                            :+I:::^;f]!l;^                                   l-{fj||{]l.
+                                                          . +Or)t{]{[)rf()}:                               '{nJLZqpwQUYf>'
+                                                     ll:I>_/YQoLfvkC(Il]/t(/! .                          .^nLdoWwvcXZ*qQC} .
+                                                 ^:I<t](rXcLMMhzjxhBWL[?)1]))<.                         . {qaMWwwahhLX*kQLI .         .^",""'
+                                             "!~]~[/frXQcmh*Z/+jxx]/OabX/LZz1-<)t:..                    .^zq&oq*dOYx0[w*OO,       ^i>+[|t/t/{]?+>;.
+                                         i+<]-[-?(Xwwm0OCk&WmUZLJLOzX*qQQbLuQz]<__(1i;;"               . jOa#mma*qCcvZopZ?..   . <{|ObakhohkdwUr}|r{.
+                                      ..l{})vjjturcXXuc_}xuXcOMMWh**Y/JqOfxvcJJmaCt>+|nz!,            .IX0LoqYLauifxuux?        'vv|Qo*a0j)cfxCOJr)nv;
+                                     .I)jcUYvnwdCCOmqc{U#@@*khOOMpwpdhqLh&Zz1jLhM#hqn){1}{)--i,'   ':~1xjYpqXmbbx.' .  .       . )apvnXXcL-?nttxt|t(Lz
+                                   . )YZdX/X0JYUOpaXQvnpZB@WJCQZvLM@huCbpokbJ||XCQQOmQX/([]</|}({<<-]-_)C0Xcphkb? .             . ,{uYCJUxuvj([{tcCXZY
+                                  '"jpkpwh*dj}tYL0*hL0]a&Owamwpapa&M&#hmp*&Ba*kznrruUwaddmUCXj-+}frf/fjt~tao#da| ... .",l>___<]}tjrruuXu/(]]1/xzCQCqm~
+                                .:tzphWddoq1tnnvJvZao*z]bphvf*Bpbk*#@@oJQk&a*8WqLt[[{fnmqwJLwmLOQUnt}[}[?)n{rzf]+-/f{t[++{/|(t|fffvcczXYYUJL0QQwQQbLi.
+                               ..iwZpp0CLLdbobJYJcfvZd#kz#Mrz0qbW*ZWW*wvUZkhxm*qombQQZYfubwcuvuJCZqp0qZmZQZJvYzunnuYXXCUUL0OOOQQCQQYLLmZ0kkQqMwJaX}.
+                               ']ZWbOm0LzLOOow0pcJOCCpOpbCo*o@@8qOb*w0bzuZwk&haJbk*hQjvxvjzpakqJUufxrntj/t//t/UZZqbdmZ0QLOmmULYZOOmWkU0W0JWdLwn1~.
+                              ^]wkkqmwkqLmbaokwUZOwdqdmh#Wba8bkopb*dQw8MapOJOM*h#h0dkdZ0|/fxjQhbqwmZCc|koW&8BBB&*#opaabwb#ha8avc#LnLQnu/]]i:... .
+                              .;UhpQkobmqaoZqW@owmpdaZa#&B@Wx{MZJbMa8hodcCQ0qqbc*@MMaadqZXcxt}[zLhdbbaCX#@@@B88MdWW&a&&*aM*kpxff}il....  ..
+                              .,rwak*bbkkpkboahoMda8#MMB@#UirbmUq*hWo0qaCrLqqhoMoCpdadhqpqdkLYnj/}rwo*hpJJq#W#a#paZmJYtf}~I^... ...
+          .  ',:" .             ,.+zZpaph8bM&**#o&W8@@#Z/>]Z&k#aMhma&wwdvnXrZ#brb#pdqdpqk*CZMauXYnf)jxcqpdmXf[>!:^....  ...
+          </rf/ttt|?:             '.}znQboW8BB88&*dCJv||XqapCo&mhdaoaLzwrvQdQzxrXYC0JQwqqbpooZh#*LzJf}{])vLZqdQzj{-;^
+        ~CLvLpbkhpLnr['.           "<-{/jt([0&okkhkpmqdaW#Z&*hppd0#djrUYv0cxvfjxt])JLJLOQ0OnYUmJOdd*pLQ0Xvr}/[}vLQUQQzr1+I"     .
+     . ]qQQ#&wf--]cMZz} .       .')f)fZww0uY~(q&M**W&odkpqdaZwkadwLn|((t/ttjcCmoWC]0hddkM*88#akwX/uCfYLpdkpw0Jv(<i]+}juzzJJcr(<III
+    . lmqJd8*](wwMUu*Ox ' . ..'I,[bQQ0QQUQpZLQwwpOQq0COQOCOpU/YL1jJQm0U0baaM&B@@a[.'^/UUz.I-bB#B8#o*oppkhZQYYOmmQYCXnu{{tf|/rCCQJc|1n[-/i .
+    ' }dwYO#o(LmLdLOdw!..'>}}|r_X{~u<?v}i(|}?1?__+>+}1)[?)(1[})tt|txuvcUObapmM&aa1 .   '  ..I|LcmM0pokwd#kpqhobdwZOQJUQ0OQYXYccxrYJZLti1/{Y+'.
+    . ?kkLzZpwQkkddmui<][v[X)LdY#JQd]xh-~CUIInU]<tXj1[1t-:l[]-_(YYztcQZZQmdqXC&0l..         ....1c0hqBmQo*OQwkbdmapbwppdpJLQb*hbkZQcUqwJ}_1{Xu'.
+     .,JhOJ)xppkMWMkwOXvvmhh*pQdup8ZhMppwbwnvWcI<fp-<I-ZY]_}LL(+?uCu_-ndU1UWmLu:.               . ..;/uZ0Jamo&MoOkB#p#*oo#**Mh0z0wboWWkpbU{])rrn'.
+      .:XhwQCxfcxvvvnfJb#mwcuX/ZfLn/wf/poLOWMqmmC#Mn?[m#__+^mor1i{#wx1+mhUrfn? .                       ..."i{~/Z0w|pqboMkBB*&BWBBMbQYmh&Moqf(?jL/,
+      ...?Q*dbZqw0XcOMoZcZJbUJj/}-]}}||cx(rovzQ@*QLoBopowf/0Wo+?I/8w>-t0qv},.                              ... ... .. I?1-{ft(vvX0CZQzcQhM8Q)/rCo[ .
+    ..I1OL.IfvwqccUa*CLQZx]... ...    ..I->]rtjO|u|hhvCcW@pQJ*MdZ0h&pCu]..                                            ..... . . ....' jZqbhhU|}rmu .
+  ..+U0XZI!_{vUcCh&bOLj~. .              .. ...:[{{!]///[vjuj|XLv/_"^..                                               . .  . .      ' [CQmZJvurjLf .
+.'?UQmQLftvzJ0w##dUj+^ .                           . .....": .... .                                                   _trrxf(~     . ~UOm0X/nUvcw_ .
+]jfuzzYQZmZbkpCr}l                                                                                                 .'uCJko#*0z(.'  >rYUzJr/nUccw|..
+JdbhaakmUf{_l ....                                                                                                . ~wYQBJ0WbJz:-/XCYxtrxXYqYmO/'.
+ i++i;... ...                                                                                                       ,ZOrQWkph8wLCr(1)fXqOqZzbn[..
+ .....                                                                                                             ..~mqCXUXzj(|xvJCZLmudJ0/~..
+                                                                                                                     .'/LwqmZZLOCQOLwCOr[^...`;
 
 /** The decorative glyph. Chosen because console text has no GitHub mark; printed only when a font can draw it. */
 const EMOJI = '🐙';
@@ -80,16 +80,17 @@ const ACCENT_DARK = '#ff7b7b';
  * The ramp the art was drawn with, ordered by ink coverage: the index of a glyph *is* its density, so
  * the colour can be derived from the character rather than stored per cell.
  */
-export const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+export const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8B@$";
 
 /**
- * Six stops, paper to ink. The light set is the accent family walked down into shadows; the dark set is
- * the reference's lighting — cool teal in the shadows, hot through the body, cream at the highlights —
- * because on a dark console the accent alone has nowhere to go and the art flattens.
+ * Nine stops, cold to hot. The light set walks the accent down into its shadows; the dark set is the
+ * reference's lighting — violet and blue in the thin edges, cyan and green through the mid-tones, amber
+ * and coral in the body. Density picks the stop, so the drawing reads as an engraving with light on it
+ * rather than a silhouette in one colour.
  */
 export const ART_PALETTE: Record<Scheme, string[]> = {
-  light: ['#f6d7bd', '#e8a97f', '#d2694f', '#b3232d', '#7f1620', '#3d0a10'],
-  dark: ['#126a78', '#1f8a9a', '#4a6fd4', '#b83a8a', '#e07a2f', '#f7e6c9'],
+  light: ['#ffe6d3', '#f7c9a3', '#eda27b', '#dd7a5e', '#c8544a', '#b3232d', '#8f1a26', '#66111b', '#3d0a10'],
+  dark: ['#d2a8ff', '#a5d6ff', '#58a6ff', '#39c5cf', '#7ce38b', '#ffd166', '#ffa657', '#ff7a70', '#ff5f87'],
 };
 
 /** The palette index for a glyph: its place on the ramp, quantised to the six stops. */
@@ -100,6 +101,41 @@ export function toneIndex(char: string): number | null {
 }
 
 const REPOSITORY = 'github.com/patricktabar/redrick';
+
+/**
+ * A `%` in the text is a format specifier as far as a console is concerned, and it steals a style
+ * argument: the glyph that used to carry the densest tone lived there, and a style string printed in the
+ * middle of the drawing. Doubling them prints one `%` and costs nothing.
+ */
+const safe = (text: string) => text.replaceAll('%', '%%');
+
+/**
+ * How many style arguments a console will format before it starts printing them as text. Unknown and
+ * browser-specific — 716 leaked in Firefox — so this stays well below the observed failure.
+ */
+const STYLE_BUDGET = 200;
+
+/**
+ * Fold runs shorter than `minRun` into the tone before them. A dithered engraving flips tone every two or
+ * three cells, which is what makes a per-cell tint cost thousands of style arguments; widening the runs
+ * keeps the light where it belongs and drops the count by an order of magnitude.
+ */
+function mergeShortRuns(levels: (number | null)[], minRun: number): (number | null)[] {
+  const merged = [...levels];
+  for (let width = 2; width <= minRun; width += 1) {
+    let index = 0;
+    while (index < merged.length) {
+      const start = index;
+      while (index + 1 < merged.length && merged[index + 1] === merged[start]) index += 1;
+      const length = index - start + 1;
+      if (length < width && start > 0 && merged[start] !== null && merged[start - 1] !== null) {
+        for (let fill = start; fill <= index; fill += 1) merged[fill] = merged[start - 1] ?? null;
+      }
+      index += 1;
+    }
+  }
+  return merged;
+}
 
 const ART_STYLE =
   'font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 10px; line-height: 0.8; white-space: pre;';
@@ -160,31 +196,53 @@ export function printBanner(options: BannerOptions = {}): () => void {
   const render = (scheme: Scheme) => {
     const accent = accentFor(scheme);
 
-    // One colour per line, not per cell. A cell-accurate tint needs a `%c` per run — several hundred on
-    // this drawing — and a console caps the arguments: Firefox prints the surplus styles as literal text
-    // under the art, which is what a 716-segment banner looked like. A line's mean density picks its tint
-    // from `ART_PALETTE`, so the light still falls down the drawing and the glyphs keep the detail.
+    // A tint per glyph run, bounded. Full fidelity is ~1,800 colour changes and a console stops
+    // formatting long before that, so short runs collapse into their neighbour and the collapse widens
+    // until the message fits STYLE_BUDGET. The glyphs keep every detail; only the colour is merged.
     const palette = ART_PALETTE[scheme];
+    const rows = ART.split('\n');
     let template = '';
-    const styles: string[] = [];
-    let lastStop = -1;
-    for (const line of ART.split('\n')) {
-      const tones = [...line].map((char) => toneIndex(char)).filter((tone): tone is number => tone !== null);
-      if (tones.length === 0) {
-        template += `${line}\n`;
-        continue;
+    let styles: string[] = [];
+
+    for (let minRun = 2; minRun <= 24; minRun += 1) {
+      template = '';
+      styles = [];
+      for (const line of rows) {
+        const levels = mergeShortRuns(
+          [...line].map((char) => toneIndex(char)),
+          minRun,
+        );
+        let run = '';
+        let current: number | null = null;
+        for (const [index, char] of [...line].entries()) {
+          // Paper inherits the tone it sits in: a space has no ink, so colouring it costs nothing and
+          // keeping it on the current run stops every hole in the drawing from splitting a segment.
+          const level: number | null = char === ' ' ? current : (levels[index] ?? null);
+          if (level !== current) {
+            if (run) {
+              if (current === null) template += safe(run);
+              else {
+                template += `%c${safe(run)}`;
+                styles.push(`${ART_STYLE} color: ${palette[current]};`);
+              }
+            }
+            run = '';
+            current = level;
+          }
+          run += char;
+        }
+        if (run) {
+          if (current === null) template += safe(run);
+          else {
+            template += `%c${safe(run)}`;
+            styles.push(`${ART_STYLE} color: ${palette[current]};`);
+          }
+        }
+        template += '\n';
       }
-      const mean = tones.reduce((sum, tone) => sum + tone, 0) / tones.length;
-      const stop = Math.min(palette.length - 1, Math.round(mean));
-      // Only open a new segment when the tint actually changes: a run of equal-tinted lines is one
-      // style, and fewer style arguments is the whole point (see the note above).
-      if (stop !== lastStop) {
-        template += '%c';
-        styles.push(`${ART_STYLE} color: ${palette[stop]};`);
-        lastStop = stop;
-      }
-      template += `${line}\n`;
+      if (styles.length <= STYLE_BUDGET) break;
     }
+
     // No trailing newline: a console that prints one adds its own blank line under the art.
     target.log(template.replace(/\n$/, ''), ...styles);
     target.log(

@@ -351,18 +351,15 @@ export function ThemeStudio() {
 
       <header className='topbar'>
         <div className='topbar__brand'>
-          <span
-            className='topbar__mark'
-            aria-hidden='true'
-          >
-            R
-          </span>
           <div>
             <Text
               size='title-sm'
-              as='strong'
-            >
-              Theme studio
+              as='strong'>
+              <span className='topbar__word'>
+                <span className='topbar__word-red'>Red</span>
+                <span className='topbar__word-dark'>rick</span>
+                <span className='topbar__word-ink'>Studio</span>
+              </span>
             </Text>
             <p className='topbar__sub'>
               Change a seed in More settings — every ramp re-derives in OKLCH and the audit re-runs live. Export only

@@ -59,11 +59,13 @@ describe('printBanner', () => {
     // Two axes: the glyph is coverage, the tint is the accent family walked into its shadows.
     const artStyles = (art.slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
     // One style per line, and the light falls: more than one tint, all of them from the light palette.
-    // One style per run of equal-tinted lines, never more than one per row: a style argument is the
-    // thing consoles cap, so the count is an invariant, not a detail.
+    // A style argument is the thing consoles cap, so the count is an invariant, not a detail: the
+    // renderer widens its colour runs until the message fits the budget.
     expect(artStyles.length).toBeGreaterThan(1);
-    expect(artStyles.length).toBeLessThanOrEqual(34);
+    expect(artStyles.length).toBeLessThanOrEqual(200);
     expect(artStyles.every((tone) => ART_PALETTE.light.includes(tone ?? ''))).toBe(true);
+    // Cold-to-hot: the drawing uses several stops, not one flat tint.
+    expect(new Set(artStyles).size).toBeGreaterThanOrEqual(6);
 
     const line = calls[1] ?? [];
     const plain = (line[0] ?? '').replaceAll('%c', '');
@@ -83,7 +85,8 @@ describe('printBanner', () => {
     const darkArtStyles = ((calls[0] ?? []).slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
     expect(darkArtStyles.every((tone) => !tone?.includes('#b3232d'))).toBe(true);
     expect(darkArtStyles.every((tone) => ART_PALETTE.dark.includes(tone ?? ''))).toBe(true);
-    expect(darkArtStyles.length).toBeLessThanOrEqual(34);
+    expect(darkArtStyles.length).toBeLessThanOrEqual(200);
+    expect(new Set(darkArtStyles).size).toBeGreaterThanOrEqual(6);
     expect(calls[1]?.[2]).toContain('#ff7b7b');
     expect(calls[1]?.[4]).toContain('#ff7b7b');
 

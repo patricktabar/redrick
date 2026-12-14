@@ -44,7 +44,7 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   // At most one style per row, and more than one: the light falls, without handing a console more
   // arguments than it will format.
   expect(lightStops.length).toBeGreaterThan(1);
-  expect(lightStops.length).toBeLessThanOrEqual(34);
+  expect(lightStops.length).toBeLessThanOrEqual(200);
   expect(line[0]).toContain('@patricktabar/redrick');
   expect(line[0]).toMatch(/v\d+\.\d+\.\d+/);
   expect(line[0]).toContain('github.com/patricktabar/redrick');
@@ -57,7 +57,7 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   const dark = await page.evaluate(() => window.__rdk ?? []);
   // On a dark console the art is drawn in white at the same four densities — the accent cannot read there.
   const darkStops = (dark[2] ?? []).slice(1) as string[];
-  expect(darkStops.length).toBeLessThanOrEqual(34);
+  expect(darkStops.length).toBeLessThanOrEqual(200);
   expect(darkStops.every((style) => !style.includes('#b3232d'))).toBe(true);
   expect(dark[3]?.[2]).toBe('color: #ff7b7b; font-weight: 600;');
   expect(dark[3]?.[4]).toBe('color: #ff7b7b;');
