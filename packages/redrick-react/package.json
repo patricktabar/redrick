@@ -375,6 +375,10 @@
       "import": "./dist/components/select/index.js"
     },
     "./select/styles.css": "./dist/components/select/select.css",
+    "./grid": {
+      "types": "./dist/components/grid/index.d.ts",
+      "import": "./dist/components/grid/index.js"
+    },
     "./separator": {
       "types": "./dist/components/separator/index.d.ts",
       "import": "./dist/components/separator/index.js"
