@@ -43,7 +43,7 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   const lightStops = (light[0] ?? []).slice(1) as string[];
   expect(lightStops.length).toBeGreaterThan(1);
   expect(lightStops.length).toBeLessThanOrEqual(200);
-  expect(lightStops.every((style) => style.includes('background: rgb('))).toBe(true);
+  expect(lightStops.every((style) => !style.includes('background'))).toBe(true);
   expect(line[0]).toContain('@patricktabar/redrick');
   expect(line[0]).toMatch(/v\d+\.\d+\.\d+/);
   expect(line[0]).toContain('github.com/patricktabar/redrick');
@@ -58,7 +58,7 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   const darkStops = (dark[2] ?? []).slice(1) as string[];
   expect(darkStops.length).toBeLessThanOrEqual(200);
   expect(darkStops.every((style) => !style.includes('#b3232d'))).toBe(true);
-  expect(darkStops.every((style) => style.includes('background: rgb('))).toBe(true);
+  expect(darkStops.every((style) => !style.includes('background'))).toBe(true);
   expect(dark[3]?.[2]).toBe('color: #ff7b7b; font-weight: 600;');
   expect(dark[3]?.[4]).toBe('color: #ff7b7b;');
 });

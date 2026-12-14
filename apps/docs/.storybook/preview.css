@@ -5,3 +5,25 @@ body {
   font-size: var(--rdk-font-size-body);
   line-height: var(--rdk-line-height-body);
 }
+
+
+/*
+ * The docs frame is one colour, edge to edge. Storybook's docs container puts a white ground and its own
+ * padding around the page, which showed as a lighter band around the Home; the page brings its own ground
+ * and its own measure, so the container steps aside.
+ */
+
+/*
+ * The Home brings its own ground and its own measure, so the docs container steps aside — but only there.
+ * Scoped with :has(), because these rules unscopped would make every page full width.
+ */
+.sbdocs-wrapper:has(.rdk-home) {
+  background: var(--rdk-color-bg-canvas) !important;
+  padding: 0 !important;
+}
+
+.sbdocs-content:has(.rdk-home) {
+  max-inline-size: none !important;
+  margin: 0 !important;
+  inline-size: 100% !important;
+}

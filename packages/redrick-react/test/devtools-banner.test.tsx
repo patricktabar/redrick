@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { StrictMode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { emojiSupported, printBanner, ART } from '../src/devtools/banner.ts';
+import { emojiSupported, printBanner, ART, ART_TINTS } from '../src/devtools/banner.ts';
 import { RedrickProvider } from '../src/devtools/provider.tsx';
 
 const capture = () => {
@@ -53,18 +53,17 @@ describe('printBanner', () => {
     const art = calls[0] ?? [];
     expect(art[0]).toContain('%c');
     expect(art[0]).not.toBe(`%c${ART}`);
-    // A style argument is the thing consoles cap, so the count is an invariant: the renderer widens its
-    // colour runs until the message fits the budget.
+    // A style argument is the thing consoles cap, so the count is an invariant.
     const artStyles = art.slice(1) as string[];
     expect(artStyles.length).toBeGreaterThan(1);
     expect(artStyles.length).toBeLessThanOrEqual(200);
-    // The art brings its own plate, so it survives a white console: every segment paints a ground.
-    expect(artStyles.every((style) => style.includes('background: rgb('))).toBe(true);
+    // Drawn on the console's own ground: deep reds on light, the cold-to-hot field on dark. No background
+    // is painted — Chrome renders `%c` backgrounds as stripes between lines.
+    expect(artStyles.every((style) => !style.includes('background'))).toBe(true);
     const tints = artStyles.map((style) => style.split('color: ')[1]?.split(';')[0] ?? '').filter(Boolean);
     expect(tints.length).toBeGreaterThan(20);
-    expect(tints.every((tint) => tint.startsWith('hsl('))).toBe(true);
-    // Hue by row, lightness by density: several distinct tints, not one flat colour.
-    expect(new Set(tints).size).toBeGreaterThan(6);
+    expect(tints.every((tint) => ART_TINTS.light.includes(tint))).toBe(true);
+    expect(new Set(tints).size).toBeGreaterThanOrEqual(3);
 
     const line = calls[1] ?? [];
     const plain = (line[0] ?? '').replaceAll('%c', '');
@@ -79,10 +78,10 @@ describe('printBanner', () => {
     const { calls, target } = capture();
 
     const stop = printBanner({ target, version: '1.2.3' });
-    // Same drawing and same plate on both schemes: the console's scheme decides the accent line, not the art.
-    const darkArtStyles = (calls[0] ?? []).slice(1) as string[];
-    expect(darkArtStyles.every((style) => style.includes('background: rgb('))).toBe(true);
-    expect(darkArtStyles.every((style) => !style.includes('#b3232d'))).toBe(true);
+    // Dark console: the same drawing, in the cold-to-hot field.
+    const darkArtStyles = ((calls[0] ?? []).slice(1) as string[]).map((style) => style.split('color: ')[1]?.split(';')[0] ?? '');
+    expect(darkArtStyles.every((tint) => !tint.includes('#b3232d'))).toBe(true);
+    expect(darkArtStyles.every((tint) => tint === '' || ART_TINTS.dark.includes(tint))).toBe(true);
     expect(darkArtStyles.length).toBeLessThanOrEqual(200);
     expect(calls[1]?.[2]).toContain('#ff7b7b');
     expect(calls[1]?.[4]).toContain('#ff7b7b');

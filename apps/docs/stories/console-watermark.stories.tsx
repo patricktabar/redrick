@@ -58,7 +58,7 @@ function artColor(column: number, row: number, rows: number, columns: number, de
 function ArtPreview() {
   const lines = ART.split('\n');
   const columns = Math.max(...lines.map((line) => line.length));
-  const stops = ART_TINTS.length - 1;
+  const stops = ART_TINTS.light.length - 1;
 
   return (
     <pre
