@@ -56,9 +56,9 @@
     --os-padding-perpendicular: 2px;
     --os-padding-axis: 2px;
     --os-handle-border-radius: var(--rdk-radius-pill);
-    --os-handle-bg: var(--rdk-scrollbar-thumb);
-    --os-handle-bg-hover: var(--rdk-scrollbar-thumb-hover);
-    --os-handle-bg-active: var(--rdk-scrollbar-thumb-hover);
+    --os-handle-bg: var(--rdk-color-scrollbar-thumb);
+    --os-handle-bg-hover: var(--rdk-color-scrollbar-thumb-hover);
+    --os-handle-bg-active: var(--rdk-color-scrollbar-thumb-hover);
     --os-track-bg: transparent;
   }
 
