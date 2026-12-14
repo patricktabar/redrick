@@ -42,7 +42,7 @@ describe('TransferList', () => {
   it('keeps the rail disabled until something is selected', async () => {
     const user = userEvent.setup();
     renderTransfer();
-    const [toTarget] = screen.getAllByRole('button', { name: /Move to the right/ });
+    const toTarget = screen.getAllByRole('button', { name: /Move to the right/ })[0]!;
     expect(toTarget).toBeDisabled();
 
     await user.click(screen.getByText('Ana Duarte'));
@@ -67,7 +67,7 @@ describe('TransferList', () => {
   it('filters a panel without changing the model', async () => {
     const user = userEvent.setup();
     renderTransfer();
-    const [search] = screen.getAllByRole('searchbox');
+    const search = screen.getAllByRole('searchbox')[0]!;
     await user.type(search, 'cai');
 
     expect(screen.queryByText('Ana Duarte')).not.toBeInTheDocument();
@@ -78,7 +78,7 @@ describe('TransferList', () => {
   it('selects everything in a panel from the footer', async () => {
     const user = userEvent.setup();
     renderTransfer();
-    const [selectAll] = screen.getAllByRole('button', { name: 'Select all' });
+    const selectAll = screen.getAllByRole('button', { name: 'Select all' })[0]!;
     await user.click(selectAll);
     expect(screen.getByRole('button', { name: /Move to the right/ })).toHaveAccessibleName(/2 selected/);
   });
