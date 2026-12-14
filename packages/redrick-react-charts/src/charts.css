@@ -275,3 +275,51 @@
   font-family: var(--rdk-font-family-label-sm);
   font-size: var(--rdk-font-size-label-sm);
 }
+
+/*
+ * Beam: the edge layer of a diagram. Both strokes carry `pathLength="100"`, so the dash maths runs in path
+ * units and every geometry — straight, curved, orthogonal — loops at one speed.
+ */
+.rdk-beam {
+  --rdk-beam-color: var(--rdk-color-accent-9);
+
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  color: var(--rdk-beam-color);
+}
+
+.rdk-beam__line,
+.rdk-beam__light {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rdk-beam__line {
+  stroke: var(--rdk-color-border-default);
+}
+
+.rdk-beam__light {
+  stroke: currentColor;
+  stroke-dasharray: 16 84;
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: rdk-beam-travel var(--rdk-beam-duration, var(--rdk-motion-loop-ambient)) linear infinite;
+}
+
+@keyframes rdk-beam-travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Reduced motion: the light parks mid-edge. A line alone would leave a still diagram with no sign that
+   anything flows. */
+@media (prefers-reduced-motion: reduce) {
+  .rdk-beam__light {
+    animation: none;
+    stroke-dashoffset: -42;
+  }
+}
