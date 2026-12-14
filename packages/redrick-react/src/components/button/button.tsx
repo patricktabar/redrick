@@ -117,7 +117,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
             {startIcon}
           </span>
         ) : null}
-        {children}
+        {/* The label is its own box so it can be the part that truncates: a text node in a flex container is an
+            anonymous item with no style of its own, so `text-overflow` never reaches it. */}
+        <span className='rdk-button__label'>{children}</span>
         {endIcon ? (
           <span
             className='rdk-button__icon'
