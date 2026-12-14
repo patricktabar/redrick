@@ -74,7 +74,10 @@ const preview = {
       const id = (context.globals.theme as string) ?? 'redrick-light';
       const scheme = manifest.variants.find((variant) => variant.id === id)?.scheme ?? 'light';
       const lang = ((context.globals.lang as string) ?? 'it') as RealLang;
-      if (typeof window !== 'undefined' && !bannerPrinted) {
+      // The watermark's own story prints on purpose — it is the demo of the API — so the decorator stays
+      // out of its way, or the console would show the same block twice.
+      const ownsItsConsole = (context.title ?? '').startsWith('Tools/Console watermark');
+      if (typeof window !== 'undefined' && !bannerPrinted && !ownsItsConsole) {
         bannerPrinted = true;
         printBanner();
       }
