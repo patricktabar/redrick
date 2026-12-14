@@ -89,7 +89,9 @@ export const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao
  * rather than a silhouette in one colour.
  */
 export const ART_PALETTE: Record<Scheme, string[]> = {
-  light: ['#ffe6d3', '#f7c9a3', '#eda27b', '#dd7a5e', '#c8544a', '#b3232d', '#8f1a26', '#66111b', '#3d0a10'],
+  // The floor matters: a near-white first stop is invisible on a light console, which is exactly how the
+  // art printed as a ghost until the ramp was raised.
+  light: ['#cf9076', '#c47b62', '#b8664f', '#ab5342', '#9d4237', '#8d322f', '#7a2629', '#611a20', '#3d0a10'],
   dark: ['#d2a8ff', '#a5d6ff', '#58a6ff', '#39c5cf', '#7ce38b', '#ffd166', '#ffa657', '#ff7a70', '#ff5f87'],
 };
 
