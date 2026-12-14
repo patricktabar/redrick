@@ -20,26 +20,67 @@ import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './select.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
+import {
+  MultiLabel,
+  MultiList,
+  MultiPopover,
+  MultiSelectRoot,
+  MultiTrigger,
+  useMultiSelect,
+  type MultiSelectItem,
+  type MultiSelectRootProps,
+} from './multi-select.tsx';
 
 export type SelectSize = ControlSize;
 
-const Root = forwardRef<HTMLDivElement, SelectProps<object> & { size?: ControlSize }>(function SelectRoot(
-  { className, size = 'md', ...props },
-  ref,
-) {
+export type RedrickSelectProps =
+  | (Omit<SelectProps<object>, 'selectionMode'> & {
+      size?: ControlSize;
+      selectionMode?: 'single';
+    })
+  | (MultiSelectRootProps & {
+      selectionMode: 'multiple';
+      size?: ControlSize;
+      className?: string;
+    });
+
+const Root = forwardRef<HTMLDivElement, RedrickSelectProps>(function SelectRoot(props, ref) {
+  const { size = 'md' } = props;
+  if (props.selectionMode === 'multiple') {
+    const { selectionMode: _ignored, size: _size, ...multi } = props;
+    return (
+      <MultiSelectRoot
+        ref={ref}
+        size={size}
+        {...multi}
+      />
+    );
+  }
+  const { className, size: _size, selectionMode: _ignored, ...props_ } = props;
   return (
     <RACSelect
       ref={ref}
-      className={(renderProps) =>
-        cx('rdk-select', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => {
+        const resolved = typeof className === 'function' ? className(renderProps) : className;
+        return cx('rdk-select', resolved);
+      }}
       data-size={size}
-      {...props}
+      {...props_}
     />
   );
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function SelectLabel({ className, ...props }, ref) {
+  const multi = useMultiSelect();
+  if (multi) {
+    return (
+      <MultiLabel
+        ref={ref}
+        className={className}
+        {...props}
+      />
+    );
+  }
   return (
     <RACLabel
       ref={ref}
@@ -53,6 +94,18 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   { className, children, ...props },
   ref,
 ) {
+  const multi = useMultiSelect();
+  if (multi) {
+    return (
+      <MultiTrigger
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...(props as object)}
+      >
+        {typeof children === 'function' ? undefined : children}
+      </MultiTrigger>
+    );
+  }
   return (
     <RACButton
       ref={ref}
@@ -90,6 +143,16 @@ const Value = forwardRef<HTMLSpanElement, { className?: string; children?: React
 });
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(function SelectPopover({ className, ...props }, ref) {
+  const multi = useMultiSelect();
+  if (multi) {
+    return (
+      <MultiPopover
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...(props as { children?: ReactNode })}
+      />
+    );
+  }
   return (
     <RPopover.Root
       ref={ref}
@@ -104,6 +167,16 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function SelectPopover(
 });
 
 const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function SelectList({ className, ...props }, ref) {
+  const multi = useMultiSelect();
+  if (multi) {
+    return (
+      <MultiList
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...props}
+      />
+    );
+  }
   return (
     <RACListBox
       ref={ref}
@@ -142,3 +215,5 @@ const SectionSeparator = forwardRef<HTMLDivElement, { className?: string }>(func
 
 export const Select = { Root, Label, Trigger, Value, Popover, List, Item, Separator: SectionSeparator };
 export type { SelectProps };
+export type { MultiSelectItem };
+export type { RedrickSelectProps as SelectRootProps };

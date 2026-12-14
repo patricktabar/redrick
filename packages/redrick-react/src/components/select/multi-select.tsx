@@ -1,0 +1,271 @@
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  Button as RACButton,
+  ListBox as RACListBox,
+  Popover as RACPopover,
+  type Key,
+  type ListBoxProps,
+} from 'react-aria-components';
+import { cx } from '../../lib/cx.ts';
+import { IconChevronDown } from '../../lib/icons.tsx';
+import type { ControlSize } from '../../lib/types.ts';
+import { TagGroup } from '../tag-group/tag-group.tsx';
+import '../tag-group/tag-group.css';
+
+export interface MultiSelectItem {
+  id: string;
+  label: string;
+}
+
+interface MultiSelectContextValue {
+  fieldId: string;
+  labelId: string;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  listRef: React.RefObject<HTMLDivElement | null>;
+  registerTrigger: (node: HTMLButtonElement | null) => void;
+  registerList: (node: HTMLDivElement | null) => void;
+  isOpen: boolean;
+  setOpen: (open: boolean) => void;
+  selectedKeys: Key[];
+  setSelectedKeys: (keys: Key[]) => void;
+  items: MultiSelectItem[];
+  placeholder: ReactNode;
+  isDisabled?: boolean;
+  removeLabel?: string;
+}
+
+const MultiSelectContext = createContext<MultiSelectContextValue | null>(null);
+
+/** `null` outside a multiple Select — every part uses this to know which root it belongs to. */
+export const useMultiSelect = () => useContext(MultiSelectContext);
+
+export interface MultiSelectRootProps {
+  id?: string;
+  items?: MultiSelectItem[];
+  placeholder?: ReactNode;
+  selectedKeys?: Iterable<Key>;
+  defaultSelectedKeys?: Iterable<Key>;
+  onSelectionChange?: (keys: Set<Key>) => void;
+  isDisabled?: boolean;
+  size?: ControlSize;
+  removeLabel?: string;
+  className?: string;
+  children?: ReactNode;
+}
+
+/**
+ * The multiple root of Select.
+ *
+ * React Aria's `Select` is single by construction, so this is the popover pattern instead: a button that owns a
+ * listbox, one selection model shared by the list and the tags in the trigger. The list stays open while
+ * selecting — closing on every tick makes choosing four things four openings.
+ */
+export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(function MultiSelectRoot(
+  {
+    id,
+    items = [],
+    placeholder = 'Select…',
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
+    isDisabled,
+    size = 'md',
+    removeLabel,
+    className,
+    children,
+  },
+  ref,
+) {
+  const autoId = useId();
+  const fieldId = id ?? `rdk-multi-${autoId}`;
+  const [uncontrolled, setUncontrolled] = useState<Key[]>(() => [...(defaultSelectedKeys ?? [])]);
+  const selected = selectedKeys ? [...selectedKeys] : uncontrolled;
+  const [isOpen, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  /* The refs are written by the provider, not by whoever reads the context: a consumer may read them, but
+   * handing out mutable objects through context is how a render becomes a side effect. */
+  const registerTrigger = useCallback((node: HTMLButtonElement | null) => {
+    triggerRef.current = node;
+  }, []);
+  const registerList = useCallback((node: HTMLDivElement | null) => {
+    listRef.current = node;
+  }, []);
+
+  const setSelectedKeys = (keys: Key[]) => {
+    if (!selectedKeys) setUncontrolled(keys);
+    onSelectionChange?.(new Set(keys));
+  };
+
+  return (
+    <MultiSelectContext.Provider
+      value={{
+        fieldId,
+        labelId: `${fieldId}-label`,
+        triggerRef,
+        listRef,
+        registerTrigger,
+        registerList,
+        isOpen,
+        setOpen,
+        selectedKeys: selected,
+        setSelectedKeys,
+        items,
+        placeholder,
+        isDisabled,
+        removeLabel,
+      }}
+    >
+      <div
+        ref={ref}
+        className={cx('rdk-select', 'rdk-select--multiple', className)}
+        data-size={size}
+        data-disabled={isDisabled ? '' : undefined}
+        data-open={isOpen ? '' : undefined}
+      >
+        {children}
+      </div>
+    </MultiSelectContext.Provider>
+  );
+});
+
+export const MultiLabel = forwardRef<HTMLLabelElement, { className?: string; children?: ReactNode }>(
+  function MultiSelectLabel({ className, children, ...props }, ref) {
+    const multi = useMultiSelect();
+    return (
+      <label
+        ref={ref}
+        id={multi?.labelId}
+        htmlFor={multi?.fieldId}
+        className={cx('rdk-select__label', className)}
+        {...props}
+      >
+        {children}
+      </label>
+    );
+  },
+);
+
+export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; children?: ReactNode }>(
+  function MultiSelectTrigger({ className, children, ...props }, ref) {
+    const multi = useMultiSelect();
+    if (!multi) return null;
+
+    const tags = multi.selectedKeys
+      .map((key) => multi.items.find((entry) => entry.id === key))
+      .filter((entry): entry is MultiSelectItem => entry !== undefined);
+
+    return (
+      <>
+        {/*
+         * The tags are a sibling of the button, not a child: a CloseButton inside a Button is a <button> inside a
+         * <button>, which React repairs by moving it out and browsers re-parent on hydration.
+         */}
+        {tags.length > 0 ? (
+          <TagGroup.Root
+            size='sm'
+            onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
+            className='rdk-select__tags'
+          >
+            <TagGroup.List>
+              {tags.map((tag) => (
+                <TagGroup.Tag
+                  key={tag.id}
+                  id={tag.id}
+                  textValue={tag.label}
+                  removeLabel={multi.removeLabel}
+                >
+                  {tag.label}
+                </TagGroup.Tag>
+              ))}
+            </TagGroup.List>
+          </TagGroup.Root>
+        ) : null}
+        <RACButton
+          ref={(node: HTMLButtonElement | null) => {
+            multi.registerTrigger(node);
+            if (typeof ref === 'function') (ref as (value: HTMLButtonElement | null) => void)(node);
+            else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+          }}
+          id={multi.fieldId}
+          type='button'
+          isDisabled={multi.isDisabled}
+          aria-haspopup='listbox'
+          aria-expanded={multi.isOpen}
+          aria-labelledby={multi.labelId}
+          aria-controls={multi.listRef.current?.id}
+          className={cx('rdk-select__trigger', 'rdk-select__trigger--summary', className)}
+          onPress={() => multi.setOpen(!multi.isOpen)}
+          {...props}
+        >
+          <span className='rdk-select__placeholder'>
+            {children ?? multi.placeholder}
+          </span>
+          <span
+            className='rdk-select__caret'
+            aria-hidden='true'
+          >
+            <IconChevronDown />
+          </span>
+        </RACButton>
+      </>
+    );
+  },
+);
+
+export const MultiPopover = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
+  function MultiSelectPopover({ className, children, ...props }, ref) {
+    const multi = useMultiSelect();
+    if (!multi) return null;
+    return (
+      <RACPopover
+        ref={ref as never}
+        triggerRef={multi.triggerRef}
+        isNonModal
+        isOpen={multi.isOpen}
+        onOpenChange={multi.setOpen}
+        offset={4}
+        data-rdk-sheen='true'
+        className={cx('rdk-select__popover', className)}
+        {...props}
+      >
+        {children}
+      </RACPopover>
+    );
+  },
+);
+
+export const MultiList = forwardRef<HTMLDivElement, Omit<ListBoxProps<object>, 'className'> & { className?: string }>(
+  function MultiSelectList({ className, children, ...props }, ref) {
+  const multi = useMultiSelect();
+  if (!multi) return null;
+  return (
+    <RACListBox
+      ref={(node: HTMLDivElement | null) => {
+        multi.registerList(node);
+        if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+      }}
+      id={`${multi.fieldId}-list`}
+      selectionMode='multiple'
+      selectionBehavior='toggle'
+      selectedKeys={new Set(multi.selectedKeys)}
+      onSelectionChange={(keys) => multi.setSelectedKeys([...keys])}
+      className={cx('rdk-select__list', 'rdk-select__list--multiple', className)}
+      {...props}
+    >
+      {children}
+      </RACListBox>
+    );
+  },
+);

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
 import { Select } from '@patricktabar/redrick-react/select';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
@@ -108,3 +110,50 @@ function SelectRealContent() {
 }
 
 export const RealContent: Story = { render: () => <SelectRealContent /> };
+
+const frameworks = [
+  { id: 'react', label: 'React' },
+  { id: 'vue', label: 'Vue' },
+  { id: 'svelte', label: 'Svelte' },
+  { id: 'solid', label: 'Solid' },
+  { id: 'angular', label: 'Angular' },
+];
+
+/**
+ * Several values in one control. The list stays open while choosing — closing on every tick turns picking
+ * four things into four openings — and the chosen values sit in the trigger as tags you can take back out.
+ */
+function MultipleFrameworks() {
+    const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['react', 'svelte']));
+    return (
+      <div style={{ maxWidth: 380 }}>
+        <Select.Root
+          selectionMode='multiple'
+          items={frameworks}
+          selectedKeys={keys}
+          onSelectionChange={setKeys}
+          removeLabel='Remove'
+        >
+          <Select.Label>Frameworks</Select.Label>
+          <Select.Trigger>Choose frameworks</Select.Trigger>
+          <Select.Popover>
+            <Select.List>
+              {frameworks.map((framework) => (
+                <Select.Item
+                  key={framework.id}
+                  id={framework.id}
+                >
+                  {framework.label}
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+      </div>
+    );
+}
+
+export const Multiple: Story = {
+  render: () => <MultipleFrameworks />,
+};
+

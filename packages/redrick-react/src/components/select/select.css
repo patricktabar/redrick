@@ -5,6 +5,47 @@
     font-family: var(--rdk-font-family-body-md);
   }
 
+  /* The multiple trigger grows with its tags: a fixed height would clip the second row. */
+  .rdk-select__trigger--multiple {
+    align-items: center;
+    flex-wrap: wrap;
+    block-size: auto;
+    min-block-size: var(--rdk-space-control-height);
+    padding-block: var(--rdk-space-50);
+  }
+
+  /* The tags sit under the trigger, not inside it: a remove button inside a button is invalid HTML. */
+  .rdk-select__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-50);
+  }
+
+  .rdk-select__trigger--summary {
+    justify-content: space-between;
+  }
+
+  .rdk-select__placeholder {
+    flex: 1 1 auto;
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-select[data-open] .rdk-select__caret {
+    rotate: 180deg;
+  }
+
+  /* The list stays open while selecting, so the tick is what says "chosen". */
+  .rdk-select__list--multiple .rdk-select__item[data-selected] {
+    background: var(--rdk-color-accent-3);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-select__list--multiple .rdk-select__item[data-selected]::after {
+    content: '✓';
+    margin-inline-start: auto;
+    color: var(--rdk-color-accent-11);
+  }
+
   .rdk-select__label {
     font-size: var(--rdk-font-size-label-md);
     font-weight: var(--rdk-font-weight-label-md);

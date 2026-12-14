@@ -27,10 +27,10 @@
     "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k (gzip) on the release that added Guides/Packages and the Home page — content, not code"
   },
   "redrick-react": {
-    "js": 115500,
-    "css": 88500,
-    "assets": 75800,
-    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, …), which are API surface a consumer really receives. Raised for the Card family: a new family is new surface, and +1.8 KiB of CSS is what media queries for two orientations, five tones and four densities cost.",
+    "js": 121000,
+    "css": 89500,
+    "assets": 78500,
+    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, …), which are API surface a consumer really receives. Raised for the Card family and the two multiple-mode pickers: a family and a mode are new surface, not a refactor.",
     "exclude": [
       "dist/devtools/"
     ]
