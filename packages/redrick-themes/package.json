@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-themes",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Redrick themes: ready-made light and dark palettes built on 12-step OKLCH scales.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {
