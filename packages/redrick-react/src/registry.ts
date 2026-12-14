@@ -21,6 +21,14 @@ type Row = [string, string, Tier, string[], string[], FamilyEntry['axes']];
 const rows: Row[] = [
   ['avatar', 'Avatar', 'A', [], ['Root', 'Image', 'Fallback', 'Group'], { size: true, variant: true, tone: true }],
   [
+    'transfer-list',
+    'TransferList',
+    'A',
+    ['ListBox'],
+    ['Root', 'Panel', 'Rail'],
+    { size: false, variant: false, tone: false },
+  ],
+  [
     'card',
     'Card',
     'A',

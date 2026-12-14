@@ -505,6 +505,11 @@
       "import": "./dist/components/trace/index.js"
     },
     "./trace/styles.css": "./dist/components/trace/trace.css",
+    "./transfer-list": {
+      "types": "./dist/components/transfer-list/index.d.ts",
+      "import": "./dist/components/transfer-list/index.js"
+    },
+    "./transfer-list/styles.css": "./dist/components/transfer-list/transfer-list.css",
     "./tree": {
       "types": "./dist/components/tree/index.d.ts",
       "import": "./dist/components/tree/index.js"
