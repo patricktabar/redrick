@@ -11,6 +11,67 @@
     color: var(--rdk-color-fg-default);
   }
 
+  /* Multiple: the field grows with its tags and the input keeps the caret's place. The size rules below set a
+   * fixed height on the group, so this has to outrank them. */
+  .rdk-combobox .rdk-combobox__group--multiple,
+  .rdk-combobox[data-size] .rdk-combobox__group--multiple {
+    flex-wrap: wrap;
+    block-size: auto;
+    min-block-size: var(--rdk-space-control-height);
+    padding-block: var(--rdk-space-50);
+  }
+
+  .rdk-combobox__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rdk-space-50);
+  }
+
+  .rdk-combobox__group--multiple .rdk-combobox__input {
+    flex: 1 1 6rem;
+    min-inline-size: 6rem;
+  }
+
+  .rdk-combobox__caret {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--rdk-space-300);
+    block-size: var(--rdk-space-300);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+    transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-combobox[data-open] .rdk-combobox__caret {
+    rotate: 180deg;
+  }
+
+  .rdk-combobox__list--multiple .rdk-combobox__item[data-selected] {
+    background: var(--rdk-color-accent-3);
+  }
+
+  .rdk-combobox__list--multiple .rdk-combobox__item[data-selected]::after {
+    content: '✓';
+    margin-inline-start: auto;
+    color: var(--rdk-color-accent-11);
+  }
+
+  .rdk-combobox__empty {
+    padding: var(--rdk-space-200);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-combobox__caret {
+      transition: none;
+    }
+  }
+
   .rdk-combobox__group {
     display: flex;
     align-items: center;

@@ -101,4 +101,32 @@ describe('Button', () => {
       unmount();
     }
   });
+
+  it('keeps a disabled button focusable when asked, and never fires its press', async () => {
+    const user = userEvent.setup();
+    const onPress = vi.fn();
+    const { getByRole } = render(
+      <Button
+        isDisabled
+        isFocusableWhenDisabled
+        onPress={onPress}
+      >
+        Publish
+      </Button>,
+    );
+    const button = getByRole('button');
+    expect(button).not.toHaveAttribute('disabled');
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+
+    button.focus();
+    expect(document.activeElement).toBe(button);
+
+    await user.click(button);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('still uses the native attribute when the focus is not wanted', () => {
+    const { getByRole } = render(<Button isDisabled>Publish</Button>);
+    expect(getByRole('button')).toHaveAttribute('disabled');
+  });
 });

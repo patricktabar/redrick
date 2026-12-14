@@ -39,7 +39,7 @@ export function Hero() {
           color: ACCENT,
         }}
       >
-        Design system · React 19 · 96 families
+        Design system · React 19 · 97 families
       </p>
       <h1
         style={{
@@ -55,7 +55,7 @@ export function Hero() {
         A design system that ships its decisions.
       </h1>
       <p style={{ margin: 0, maxInlineSize: '62ch', fontSize: 17, lineHeight: 1.55, color: MUTED }}>
-        Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-six component families whose
+        Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-seven component families whose
         behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read. Nothing here needs a
         framework, a build plugin or a class name.
       </p>
@@ -136,7 +136,7 @@ export function Packages() {
     ['redrick-themes', 'Twenty-six palettes built on 12-step OKLCH ramps.'],
     ['redrick-fonts', 'The serif/sans/mono trio, self-hosted as @font-face.'],
     ['redrick-formats', 'Intl wrapped once: numbers, currency, dates, bytes, durations.'],
-    ['redrick-react', 'Ninety-six families — React Aria behaviour, plain CSS surface.'],
+    ['redrick-react', 'Ninety-seven families — React Aria behaviour, plain CSS surface.'],
     ['redrick-data-table', 'TanStack for the model, React Aria for the semantics.'],
     ['redrick-react-charts', 'Recharts wrappers coloured only through chart tokens.'],
     ['redrick-agents', 'AGENTS.md and DESIGN.md, for the tools that write code here.'],
@@ -295,7 +295,7 @@ export function OctopusImage({ invert = false }: { invert?: boolean }) {
 /** The numbers a stranger wants before reading anything. */
 export function Facts() {
   const facts = [
-    ['96', 'component families'],
+    ['97', 'component families'],
     ['26', 'themes in OKLCH'],
     ['9', 'packages, one version'],
     ['0', 'className required'],
@@ -372,7 +372,7 @@ export function HeroGraphic({ kind }: { kind: 'ascii' | 'image' }) {
           A design system that ships its decisions.
         </h1>
         <p style={{ margin: 0, maxInlineSize: '52ch', fontSize: 16, lineHeight: 1.55, color: MUTED }}>
-          Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-six component families whose
+          Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-seven component families whose
           behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -459,7 +459,7 @@ export function HeroField({ kind, opacity }: { kind: 'ascii' | 'image'; opacity:
             color: ACCENT,
           }}
         >
-          Design system · React 19 · 96 families
+          Design system · React 19 · 97 families
         </p>
         <h1
           style={{
@@ -587,7 +587,7 @@ export function HeroFinal({ artTone = '#d9ccc3', artSize = 9 }: { artTone?: stri
             color: ACCENT,
           }}
         >
-          React 19 · 96 families · 26 themes
+          React 19 · 97 families · 26 themes
         </p>
         <h1
           style={{
@@ -656,7 +656,7 @@ export function Tag({ children, tone }: { children: ReactNode; tone: string }) {
 
 export function MetricsTagged() {
   const facts = [
-    { value: '96', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
+    { value: '97', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
     { value: '26', label: 'themes in OKLCH', tag: '12-step ramps', tone: '#a16207' },
     { value: '9', label: 'packages, one version', tag: 'lockstep', tone: '#0f766e' },
     { value: '0', label: 'className required', tag: 'tokens only', tone: '#6d28d9' },
@@ -761,7 +761,7 @@ export function HeroBand() {
               color: ACCENT,
             }}
           >
-            React 19 · 96 families · 26 themes
+            React 19 · 97 families · 26 themes
           </p>
           <h1
             style={{
@@ -812,7 +812,7 @@ export function HeroBand() {
 
 export function MetricsBand() {
   const facts = [
-    { value: '96', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
+    { value: '97', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
     { value: '26', label: 'themes in OKLCH', tag: '12-step ramps', tone: '#a16207' },
     { value: '9', label: 'packages, one version', tag: 'lockstep', tone: '#0f766e' },
     { value: '0', label: 'className required', tag: 'tokens only', tone: '#6d28d9' },
@@ -886,7 +886,7 @@ export function PackagesBand() {
     ['themes', 'redrick-themes', 'Twenty-six palettes built on 12-step OKLCH ramps.'],
     ['fonts', 'redrick-fonts', 'The serif/sans/mono trio, self-hosted as @font-face.'],
     ['formats', 'redrick-formats', 'Intl wrapped once: numbers, currency, dates, bytes, durations.'],
-    ['react', 'redrick-react', 'Ninety-six families — React Aria behaviour, plain CSS surface.'],
+    ['react', 'redrick-react', 'Ninety-seven families — React Aria behaviour, plain CSS surface.'],
     ['data-table', 'redrick-data-table', 'TanStack for the model, React Aria for the semantics.'],
     ['charts', 'redrick-react-charts', 'Recharts wrappers coloured only through chart tokens.'],
     ['agents', 'redrick-agents', 'AGENTS.md and DESIGN.md, for the tools that write code here.'],

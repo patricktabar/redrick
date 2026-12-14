@@ -100,6 +100,11 @@
       "import": "./dist/components/canvas-node/index.js"
     },
     "./canvas-node/styles.css": "./dist/components/canvas-node/canvas-node.css",
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/components/card/index.js"
+    },
+    "./card/styles.css": "./dist/components/card/card.css",
     "./carousel": {
       "types": "./dist/components/carousel/index.d.ts",
       "import": "./dist/components/carousel/index.js"

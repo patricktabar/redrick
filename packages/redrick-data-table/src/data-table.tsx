@@ -117,6 +117,10 @@ export interface DataTableSelectionBar<T> {
   error?: ReactNode;
   /** The checkbox's accessible name. Without it a checkbox column announces "checkbox", eight times. */
   label: (row: T, index: number) => string;
+  /** The bar's own name. Defaults to `${tableLabel} selection`. */
+  selectionLabel?: (label: string) => string;
+  /** The clear button's name. Defaults to `Clear selection`. */
+  clearSelectionLabel?: string;
 }
 
 /** Controls that keep their own press: a click on one of these must not travel to the row. */
@@ -162,6 +166,11 @@ export interface DataTableProps<T extends RowData> {
   hiddenColumns?: string[];
   /** Shown when `data` is empty, replacing the grid body. */
   emptyState?: ReactNode;
+  /**
+   * The sentence in the default empty slot. The default is English; a product in another language passes
+   * its own instead of passing `emptyState` and losing the sentence.
+   */
+  emptyLabel?: string;
   /** Pins the first column while the rest scrolls horizontally, as Notion does. */
   stickyFirstColumn?: boolean;
   /**
@@ -233,6 +242,7 @@ export function DataTable<T extends RowData>({
   onSortingChange,
   hiddenColumns,
   emptyState,
+  emptyLabel,
   stickyFirstColumn = true,
   resizable = false,
   subRow,
@@ -432,7 +442,9 @@ export function DataTable<T extends RowData>({
         </Table.Header>
         <Table.Body
           items={entries}
-          renderEmptyState={() => <div className='rdk-data-table__no-rows'>{emptyState ?? 'Nothing here yet.'}</div>}
+          renderEmptyState={() => (
+          <div className='rdk-data-table__no-rows'>{emptyState ?? emptyLabel ?? 'Nothing here yet.'}</div>
+        )}
         >
           {(item) => {
             const entry = item as (typeof entries)[number];
@@ -610,7 +622,7 @@ export function DataTable<T extends RowData>({
         <div
           className='rdk-data-table__selection'
           role='region'
-          aria-label={`${label} selection`}
+          aria-label={selectionBar.selectionLabel ? selectionBar.selectionLabel(label) : `${label} selection`}
         >
           <Toolbar.Root floating>
             <span
@@ -633,7 +645,7 @@ export function DataTable<T extends RowData>({
               emphasis='ghost'
               size='sm'
               isIconOnly
-              aria-label='Clear selection'
+              aria-label={selectionBar.clearSelectionLabel ?? 'Clear selection'}
               onPress={() => {
                 if (selectedKeys === undefined) setPicked(new Set());
                 selectionBar.onClear();

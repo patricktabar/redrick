@@ -1,0 +1,353 @@
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
+import { ListBox as RACListBox, ListBoxItem as RACListBoxItem, Popover as RACPopover, type Key } from 'react-aria-components';
+import { cx } from '../../lib/cx.ts';
+import { IconChevronDown } from '../../lib/icons.tsx';
+import type { ControlSize } from '../../lib/types.ts';
+import { TagGroup } from '../tag-group/tag-group.tsx';
+import '../tag-group/tag-group.css';
+
+export interface MultiComboBoxItem {
+  id: string;
+  label: string;
+}
+
+interface Ctx {
+  fieldId: string;
+  labelId: string;
+  listId: string;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  groupRef: React.RefObject<HTMLDivElement | null>;
+  registerInput: (node: HTMLInputElement | null) => void;
+  registerGroup: (node: HTMLDivElement | null) => void;
+  isOpen: boolean;
+  setOpen: (open: boolean) => void;
+  inputValue: string;
+  setInputValue: (value: string) => void;
+  selectedKeys: Key[];
+  setSelectedKeys: (keys: Key[]) => void;
+  items: MultiComboBoxItem[];
+  filtered: MultiComboBoxItem[];
+  placeholder?: string;
+  isDisabled?: boolean;
+  removeLabel?: string;
+}
+
+const MultiComboBoxContext = createContext<Ctx | null>(null);
+export const useMultiComboBox = () => useContext(MultiComboBoxContext);
+
+export interface MultiComboBoxRootProps {
+  id?: string;
+  items: MultiComboBoxItem[];
+  selectedKeys?: Iterable<Key>;
+  defaultSelectedKeys?: Iterable<Key>;
+  onSelectionChange?: (keys: Set<Key>) => void;
+  inputValue?: string;
+  defaultInputValue?: string;
+  onInputChange?: (value: string) => void;
+  placeholder?: string;
+  isDisabled?: boolean;
+  size?: ControlSize;
+  removeLabel?: string;
+  className?: string;
+  children?: ReactNode;
+}
+
+/**
+ * The multiple root of ComboBox.
+ *
+ * Typing filters, picking adds a tag and clears the input, and the list stays open while you keep typing — the
+ * whole point of an autocomplete that accepts several answers is that you should not have to reopen it.
+ *
+ * It is built on a listbox in a popover rather than on React Aria's ComboBox, which is single by construction;
+ * the input carries the combobox role and its attributes, and the listbox carries the multi-selection.
+ */
+export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootProps>(function MultiComboBoxRoot(
+  {
+    id,
+    items,
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
+    inputValue,
+    defaultInputValue,
+    onInputChange,
+    placeholder,
+    isDisabled,
+    size = 'md',
+    removeLabel,
+    className,
+    children,
+  },
+  ref,
+) {
+  const autoId = useId();
+  const fieldId = id ?? `rdk-multicombo-${autoId}`;
+  const [uncontrolledKeys, setUncontrolledKeys] = useState<Key[]>(() => [...(defaultSelectedKeys ?? [])]);
+  const [uncontrolledInput, setUncontrolledInput] = useState(defaultInputValue ?? '');
+  const [isOpen, setOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const groupRef = useRef<HTMLDivElement | null>(null);
+
+  /* Written by the provider, read by the parts: a mutable object handed out through context is a render
+   * with a side effect wearing a different hat. */
+  const registerInput = useCallback((node: HTMLInputElement | null) => {
+    inputRef.current = node;
+  }, []);
+  const registerGroup = useCallback((node: HTMLDivElement | null) => {
+    groupRef.current = node;
+  }, []);
+
+  const selected = selectedKeys ? [...selectedKeys] : uncontrolledKeys;
+  const text = inputValue ?? uncontrolledInput;
+
+  const setSelectedKeys = (keys: Key[]) => {
+    if (!selectedKeys) setUncontrolledKeys(keys);
+    onSelectionChange?.(new Set(keys));
+  };
+
+  const setInputValue = (value: string) => {
+    if (inputValue === undefined) setUncontrolledInput(value);
+    onInputChange?.(value);
+  };
+
+  const filtered = useMemo(() => {
+    const needle = text.trim().toLowerCase();
+    if (!needle) return items;
+    return items.filter((item) => item.label.toLowerCase().includes(needle));
+  }, [items, text]);
+
+  return (
+    <MultiComboBoxContext.Provider
+      value={{
+        fieldId,
+        labelId: `${fieldId}-label`,
+        listId: `${fieldId}-list`,
+        inputRef,
+        groupRef,
+        registerInput,
+        registerGroup,
+        isOpen,
+        setOpen,
+        inputValue: text,
+        setInputValue,
+        selectedKeys: selected,
+        setSelectedKeys,
+        items,
+        filtered,
+        placeholder,
+        isDisabled,
+        removeLabel,
+      }}
+    >
+      <div
+        ref={ref}
+        className={cx('rdk-combobox', 'rdk-combobox--multiple', className)}
+        data-size={size}
+        data-disabled={isDisabled ? '' : undefined}
+        data-open={isOpen ? '' : undefined}
+      >
+        {children}
+      </div>
+    </MultiComboBoxContext.Provider>
+  );
+});
+
+export const MultiComboBoxLabel = forwardRef<HTMLLabelElement, { className?: string; children?: ReactNode }>(
+  function MultiComboBoxLabelPart({ className, children, ...props }, ref) {
+    const multi = useMultiComboBox();
+    return (
+      <label
+        ref={ref}
+        id={multi?.labelId}
+        htmlFor={multi?.fieldId}
+        className={cx('rdk-combobox__label', className)}
+        {...props}
+      >
+        {children}
+      </label>
+    );
+  },
+);
+
+export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
+  function MultiComboBoxGroupPart({ className, children, ...props }, ref) {
+    const multi = useMultiComboBox();
+    if (!multi) return null;
+
+    const tags = multi.selectedKeys
+      .map((key) => multi.items.find((item) => item.id === key))
+      .filter((item): item is MultiComboBoxItem => item !== undefined);
+
+    return (
+      <div
+        ref={(node: HTMLDivElement | null) => {
+          multi.registerGroup(node);
+          if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        }}
+        className={cx('rdk-combobox__group', 'rdk-combobox__group--multiple', className)}
+        data-disabled={multi.isDisabled ? '' : undefined}
+        onMouseDown={(event) => {
+          /* The caret is a label for the input: pressing it must not steal the focus. */
+          if ((event.target as HTMLElement).closest('.rdk-combobox__caret')) event.preventDefault();
+        }}
+        {...props}
+      >
+        {tags.length > 0 ? (
+          <TagGroup.Root
+            size='sm'
+            onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
+            className='rdk-combobox__tags'
+          >
+            <TagGroup.List>
+              {tags.map((tag) => (
+                <TagGroup.Tag
+                  key={tag.id}
+                  id={tag.id}
+                  textValue={tag.label}
+                  removeLabel={multi.removeLabel}
+                >
+                  {tag.label}
+                </TagGroup.Tag>
+              ))}
+            </TagGroup.List>
+          </TagGroup.Root>
+        ) : null}
+        {children}
+        <button
+          type='button'
+          className='rdk-combobox__caret'
+          tabIndex={-1}
+          aria-hidden='true'
+          onClick={() => multi.inputRef.current?.focus()}
+        >
+          <IconChevronDown />
+        </button>
+      </div>
+    );
+  },
+);
+
+export const MultiComboBoxInput = forwardRef<HTMLInputElement, { className?: string }>(function MultiComboBoxInputPart(
+  { className, ...props },
+  ref,
+) {
+  const multi = useMultiComboBox();
+  if (!multi) return null;
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'ArrowDown' || event.key === 'Enter') {
+      multi.setOpen(true);
+      requestAnimationFrame(() => {
+        const first = document.querySelector<HTMLElement>(`#${CSS.escape(multi.listId)} [role='option']`);
+        first?.focus();
+      });
+      if (event.key === 'Enter') event.preventDefault();
+    }
+    if (event.key === 'Escape') multi.setOpen(false);
+  };
+
+  return (
+    <input
+      ref={(node) => {
+        multi.registerInput(node);
+        if (typeof ref === 'function') (ref as (value: HTMLInputElement | null) => void)(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      }}
+      id={multi.fieldId}
+      type='text'
+      role='combobox'
+      autoComplete='off'
+      aria-autocomplete='list'
+      aria-expanded={multi.isOpen}
+      aria-controls={multi.isOpen ? multi.listId : undefined}
+      aria-labelledby={multi.labelId}
+      aria-disabled={multi.isDisabled || undefined}
+      disabled={multi.isDisabled}
+      value={multi.inputValue}
+      placeholder={multi.placeholder}
+      className={cx('rdk-combobox__input', className)}
+      onChange={(event) => {
+        multi.setInputValue(event.target.value);
+        if (!multi.isOpen) multi.setOpen(true);
+      }}
+      onFocus={() => multi.setOpen(true)}
+      onClick={() => multi.setOpen(true)}
+      onKeyDown={onKeyDown}
+      {...props}
+    />
+  );
+});
+
+export const MultiComboBoxPopover = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
+  function MultiComboBoxPopoverPart({ className, children, ...props }, ref) {
+    const multi = useMultiComboBox();
+    if (!multi) return null;
+    return (
+      <RACPopover
+        ref={ref as never}
+        triggerRef={multi.groupRef}
+        isNonModal
+        isOpen={multi.isOpen}
+        onOpenChange={multi.setOpen}
+        offset={4}
+        data-rdk-sheen='true'
+        className={cx('rdk-combobox__popover', className)}
+        {...props}
+      >
+        {children}
+      </RACPopover>
+    );
+  },
+);
+
+/**
+ * The filtered list. In multiple mode the options come from `items`, because a filter needs labels as data —
+ * matching on rendered children would mean reading the DOM back.
+ */
+export const MultiComboBoxList = forwardRef<HTMLDivElement, { className?: string }>(function MultiComboBoxListPart(
+  { className },
+  ref,
+) {
+  const multi = useMultiComboBox();
+  if (!multi) return null;
+  return (
+    <RACListBox
+      ref={ref}
+      id={multi.listId}
+      aria-labelledby={multi.labelId}
+      selectionMode='multiple'
+      selectionBehavior='toggle'
+      selectedKeys={new Set(multi.selectedKeys)}
+      onSelectionChange={(keys) => {
+        multi.setSelectedKeys([...keys]);
+        /* A pick answers the question the typing was asking: the field goes back to empty, the list stays open. */
+        multi.setInputValue('');
+      }}
+      renderEmptyState={() => <div className='rdk-combobox__empty'>No results</div>}
+      className={cx('rdk-combobox__list', 'rdk-combobox__list--multiple', className)}
+    >
+      {multi.filtered.map((item) => (
+        <RACListBoxItem
+          key={item.id}
+          id={item.id}
+          textValue={item.label}
+          className='rdk-combobox__item'
+        >
+          {item.label}
+        </RACListBoxItem>
+      ))}
+    </RACListBox>
+  );
+});

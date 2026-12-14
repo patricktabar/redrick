@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
 import { ComboBox } from '@patricktabar/redrick-react/combo-box';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
@@ -114,3 +116,43 @@ function ComboBoxRealContent() {
 }
 
 export const RealContent: Story = { render: () => <ComboBoxRealContent /> };
+
+const assignments = [
+  { id: 'ada', label: 'Ada Lovelace' },
+  { id: 'grace', label: 'Grace Hopper' },
+  { id: 'alan', label: 'Alan Turing' },
+  { id: 'edsger', label: 'Edsger Dijkstra' },
+  { id: 'barbara', label: 'Barbara Liskov' },
+  { id: 'donald', label: 'Donald Knuth' },
+];
+
+/**
+ * The autocomplete that accepts more than one answer. Typing filters, picking turns the name into a tag and
+ * clears the field, and the list stays open for the next one.
+ */
+function MultiplePeople() {
+    const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['ada']));
+    return (
+      <div style={{ maxWidth: 380 }}>
+        <ComboBox.Root
+          selectionMode='multiple'
+          items={assignments}
+          selectedKeys={keys}
+          onSelectionChange={setKeys}
+          placeholder='Search people'
+          removeLabel='Remove'
+        >
+          <ComboBox.Label>Assignees</ComboBox.Label>
+          <ComboBox.Group>
+            <ComboBox.Input />
+          </ComboBox.Group>
+          <ComboBox.Popover />
+        </ComboBox.Root>
+      </div>
+    );
+}
+
+export const Multiple: Story = {
+  render: () => <MultiplePeople />,
+};
+

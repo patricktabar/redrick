@@ -15,28 +15,66 @@ import {
   type ListBoxProps,
   type PopoverProps,
 } from 'react-aria-components';
-import { forwardRef } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './combo-box.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
+import {
+  MultiComboBoxGroup,
+  MultiComboBoxInput,
+  MultiComboBoxLabel,
+  MultiComboBoxList,
+  MultiComboBoxPopover,
+  MultiComboBoxRoot,
+  useMultiComboBox,
+  type MultiComboBoxItem,
+  type MultiComboBoxRootProps,
+} from './multi-combo-box.tsx';
 
-const Root = forwardRef<HTMLDivElement, ComboBoxProps<object> & { size?: ControlSize }>(function ComboBoxRoot({ className, size = 'md', ...props }, ref) {
+export type RedrickComboBoxProps =
+  | (Omit<ComboBoxProps<object>, 'selectionMode'> & { size?: ControlSize; selectionMode?: 'single' })
+  | (MultiComboBoxRootProps & { selectionMode: 'multiple'; size?: ControlSize });
+
+const Root = forwardRef<HTMLDivElement, RedrickComboBoxProps>(function ComboBoxRoot(props, ref) {
+  const { size = 'md' } = props;
+  if (props.selectionMode === 'multiple') {
+    const { selectionMode: _ignored, size: _size, ...multi } = props;
+    return (
+      <MultiComboBoxRoot
+        ref={ref}
+        size={size}
+        {...multi}
+      />
+    );
+  }
+  const { className, size: _size, selectionMode: _ignored, ...props_ } = props;
   return (
     <RACComboBox
       ref={ref}
-      className={(renderProps) =>
-        cx('rdk-combobox', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => {
+        const resolved = typeof className === 'function' ? className(renderProps) : className;
+        return cx('rdk-combobox', resolved);
+      }}
       data-size={size}
-      {...props}
+      {...props_}
     />
   );
 });
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ className, ...props }, ref) {
+  const multi = useMultiComboBox();
+  if (multi) {
+    return (
+      <MultiComboBoxLabel
+        ref={ref}
+        className={className}
+        {...props}
+      />
+    );
+  }
   return (
     <RACLabel
       ref={ref}
@@ -47,6 +85,16 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ 
 });
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ className, ...props }, ref) {
+  const multi = useMultiComboBox();
+  if (multi) {
+    return (
+      <MultiComboBoxGroup
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...(props as { children?: ReactNode })}
+      />
+    );
+  }
   return (
     <RACGroup
       ref={ref}
@@ -59,6 +107,16 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ cl
 });
 
 const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ className, ...props }, ref) {
+  const multi = useMultiComboBox();
+  if (multi) {
+    return (
+      <MultiComboBoxInput
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...(props as object)}
+      />
+    );
+  }
   return (
     <RACInput
       ref={ref}
@@ -85,6 +143,18 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
 });
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopover({ className, ...props }, ref) {
+  const multi = useMultiComboBox();
+  if (multi) {
+    return (
+      <MultiComboBoxPopover
+        ref={ref}
+        className={typeof className === 'string' ? className : undefined}
+        {...(props as { children?: ReactNode })}
+      >
+        <MultiComboBoxList />
+      </MultiComboBoxPopover>
+    );
+  }
   return (
     <RPopover.Root
       ref={ref}
@@ -99,6 +169,11 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopove
 });
 
 const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ComboBoxList({ className, ...props }, ref) {
+  const multi = useMultiComboBox();
+  if (multi) {
+    /* In multiple mode the popover owns the list: the options come from `items`, and the filter needs them as data. */
+    return null;
+  }
   return (
     <RACListBox
       ref={ref}
@@ -124,3 +199,5 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function ComboBoxItem(
 
 export const ComboBox = { Root, Label, Group, Input, Toggle, Popover, List, Item };
 export type { ComboBoxProps };
+export type { MultiComboBoxItem };
+export type { RedrickComboBoxProps as ComboBoxRootProps };

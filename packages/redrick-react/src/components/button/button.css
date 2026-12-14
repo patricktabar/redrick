@@ -126,6 +126,12 @@
     cursor: not-allowed;
   }
 
+  /* Focusable when disabled: same look, but the pointer still reaches it, because the hint travels with it. */
+  .rdk-button[aria-disabled='true'] {
+    opacity: 0.65;
+    cursor: default;
+  }
+
   .rdk-button--xs,
   .rdk-button[data-size='xs'] {
     --rdk-button-height: var(--rdk-space-control-height-xs);
