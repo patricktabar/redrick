@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-fonts",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "The orchestrated serif/sans/mono trio Redrick uses, as @font-face CSS and font files.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {
