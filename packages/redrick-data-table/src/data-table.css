@@ -311,7 +311,10 @@
   .rdk-data-table,
   .rdk-data-table .rdk-table__resizer-wrap {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklab, var(--rdk-color-fg-default) 24%, transparent) transparent;
+    /* The fallback is the same recipe: this package can be used without redrick-react's base tokens and must keep
+   a scrollbar that matches, not a grey one that does not. */
+    scrollbar-color: var(--rdk-scrollbar-thumb, color-mix(in oklch, var(--rdk-color-accent-9) 35%, var(--rdk-color-fg-default)))
+      transparent;
     scrollbar-gutter: auto;
   }
 

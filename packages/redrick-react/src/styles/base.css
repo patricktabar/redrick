@@ -1,4 +1,19 @@
 @layer rdk.base {
+/*
+ * The scrollbar takes the accent, quietly. Full saturation is rejected on purpose: the thumb is chrome, and a
+ * saturated one competes with the primary action on every long page. At low chroma it is the one place the
+ * theme's hue touches a system surface.
+ */
+:root {
+  --rdk-scrollbar-thumb: color-mix(in oklch, var(--rdk-color-accent-9) 35%, var(--rdk-color-fg-default));
+  --rdk-scrollbar-thumb-hover: color-mix(in oklch, var(--rdk-color-accent-9) 55%, var(--rdk-color-fg-default));
+}
+
+[data-rdk-scheme='dark'] {
+  --rdk-scrollbar-thumb: color-mix(in oklch, var(--rdk-color-accent-9) 42%, var(--rdk-color-fg-default));
+  --rdk-scrollbar-thumb-hover: color-mix(in oklch, var(--rdk-color-accent-9) 62%, var(--rdk-color-fg-default));
+}
+
   *,
   *::before,
   *::after {
