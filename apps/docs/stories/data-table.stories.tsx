@@ -1,6 +1,6 @@
 import { Button } from '@patricktabar/redrick-react/button';
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   DataTable,
   codeCell,
