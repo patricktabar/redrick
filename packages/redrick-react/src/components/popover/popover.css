@@ -51,6 +51,7 @@
 
   .rdk-popover__arrow [data-part='fill'] {
     fill: var(--rdk-color-bg-raised);
+    stroke: var(--rdk-color-bg-raised);
   }
 
   /* The stroke path stops at the base, so the panel's own border runs uninterrupted over the seam. */

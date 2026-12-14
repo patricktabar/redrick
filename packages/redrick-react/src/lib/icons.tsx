@@ -17,6 +17,29 @@ import {
   FileText,
   Image as ImageIcon,
   Plus,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpDown,
+  ArrowUpRight,
+  ChevronsUpDown,
+  CircleAlert,
+  CircleCheck,
+  Clock,
+  Download,
+  Filter,
+  Folder,
+  LayoutGrid,
+  Link,
+  List,
+  LoaderCircle,
+  Menu,
+  Minus,
+  PanelLeft,
+  Paperclip,
+  SquarePen,
+  Trash2,
+  Upload,
+  User,
   type LucideProps,
 } from 'lucide-react';
 import { cx } from './cx.ts';
@@ -65,3 +88,86 @@ export const IconPlus = makeIcon(Plus, 'sm');
 export const IconImage = makeIcon(ImageIcon);
 export const IconEye = makeIcon(Eye, 'sm');
 export const IconEyeOff = makeIcon(EyeOff, 'sm');
+
+/* Navigation and chrome — chevrons belong to a row, arrows belong to a page. */
+export const IconChevronsUpDown = makeIcon(ChevronsUpDown, 'sm');
+export const IconArrowLeft = makeIcon(ArrowLeft);
+export const IconArrowRight = makeIcon(ArrowRight);
+export const IconExternal = makeIcon(ArrowUpRight, 'sm');
+export const IconMenu = makeIcon(Menu);
+export const IconSidebar = makeIcon(PanelLeft);
+
+/* Actions */
+export const IconMinus = makeIcon(Minus, 'sm');
+export const IconEdit = makeIcon(SquarePen);
+export const IconTrash = makeIcon(Trash2);
+export const IconDownload = makeIcon(Download);
+export const IconUpload = makeIcon(Upload);
+export const IconFilter = makeIcon(Filter);
+
+/* Status — a tick that answers, a circle that judges. */
+export const IconSuccess = makeIcon(CircleCheck);
+export const IconError = makeIcon(CircleAlert);
+export const IconLoading = makeIcon(LoaderCircle);
+export const IconClock = makeIcon(Clock);
+
+/* Objects */
+export const IconFolder = makeIcon(Folder);
+export const IconAttachment = makeIcon(Paperclip, 'sm');
+export const IconLink = makeIcon(Link);
+export const IconUser = makeIcon(User);
+
+/* Data and layout */
+export const IconList = makeIcon(List);
+export const IconGrid = makeIcon(LayoutGrid);
+export const IconSort = makeIcon(ArrowUpDown, 'sm');
+
+/**
+ * The forty of decision 0012, in one object: the Storybook gallery and the test that every glyph still renders
+ * both read this, so a name cannot be added to the set and forgotten in one of them.
+ */
+export const ICON_SET = {
+  IconChevronDown,
+  IconChevronLeft,
+  IconChevronRight,
+  IconChevronsUpDown,
+  IconArrowLeft,
+  IconArrowRight,
+  IconExternal,
+  IconMenu,
+  IconSidebar,
+  IconX,
+  IconMore,
+  IconPlus,
+  IconMinus,
+  IconEdit,
+  IconTrash,
+  IconCopy,
+  IconDownload,
+  IconUpload,
+  IconFilter,
+  IconSearch,
+  IconCheck,
+  IconSuccess,
+  IconAlert,
+  IconError,
+  IconInfo,
+  IconLoading,
+  IconClock,
+  IconEye,
+  IconEyeOff,
+  IconFile,
+  IconFolder,
+  IconAttachment,
+  IconLink,
+  IconCalendar,
+  IconUser,
+  IconImage,
+  IconList,
+  IconGrid,
+  IconSort,
+  IconStar,
+} as const;
+
+export type IconName = keyof typeof ICON_SET;
+export const ICON_NAMES = Object.keys(ICON_SET) as IconName[];

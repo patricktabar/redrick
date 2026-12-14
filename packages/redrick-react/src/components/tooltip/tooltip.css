@@ -37,8 +37,14 @@
    * control or hide inside the chip, where its fill is the chip's fill. A five-pixel margin opens the gap
    * that React Aria's caret already expects, and the caret becomes visible again.
    */
+  .rdk-tooltip[data-arrow='star'] {
+    /* Nineteen, not the star's 24px box: the glyph's lowest point is drawn at y≈21, and the point should meet */
+    /* the bubble's edge, not hover four pixels above it. */
+    --rdk-tooltip-arrow-gap: 19px;
+  }
+
   .rdk-tooltip[data-arrow='rounded'] {
-    --rdk-tooltip-arrow-gap: 10px;
+    --rdk-tooltip-arrow-gap: 9px;
   }
 
   .rdk-tooltip[data-placement='bottom'] {
@@ -66,8 +72,10 @@
     display: block;
   }
 
+  /* The star's blunt points come from a round-joined stroke in the fill's own colour. */
   .rdk-tooltip__arrow [data-part='fill'] {
     fill: var(--rdk-tooltip-bg);
+    stroke: var(--rdk-tooltip-bg);
   }
 
   /* A tooltip is filled, not outlined: the stroke path is only there for the popover's hairline. */
