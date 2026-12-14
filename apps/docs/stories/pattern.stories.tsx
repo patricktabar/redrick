@@ -1,37 +1,82 @@
-import { Pattern, type PatternVariant } from '@patricktabar/redrick-react/pattern';
+import { Pattern, PATTERN_INTENSITIES, PATTERN_VARIANTS, type PatternVariant } from '@patricktabar/redrick-react/pattern';
 import type { Meta, StoryObj } from '@storybook/react';
+import { controls } from './controls.ts';
 
 const meta = {
   title: 'Layout/Pattern',
   component: Pattern,
   parameters: { layout: 'fullscreen' },
   args: { variant: 'grid', size: 16, intensity: 'subtle' },
+  argTypes: controls({
+    variant: PATTERN_VARIANTS,
+    intensity: PATTERN_INTENSITIES,
+    size: { type: 'number', min: 4, max: 64, step: 2, description: "The tile's scale in pixels, not its density: every variant honours the same number." },
+  }),
+} satisfies Meta<typeof Pattern>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** One texture, chosen from the select — the list comes from the component's own vocabulary. */
+export const Playground: Story = {
   decorators: [
     (Story) => (
-      <div style={{ position: 'relative', blockSize: 240, margin: 24, borderRadius: 'var(--rdk-radius-lg)', overflow: 'hidden', background: 'var(--rdk-color-bg-surface)' }}>
+      <div
+        style={{
+          position: 'relative',
+          blockSize: 240,
+          margin: 24,
+          borderRadius: 'var(--rdk-radius-lg)',
+          overflow: 'hidden',
+          background: 'var(--rdk-color-bg-surface)',
+        }}
+      >
         <Story />
-        <p style={{ position: 'absolute', insetBlockEnd: 16, insetInlineStart: 16, margin: 0, fontFamily: 'var(--rdk-font-family-label-md)', color: 'var(--rdk-color-fg-muted)' }}>
+        <p
+          style={{
+            position: 'absolute',
+            insetBlockEnd: 16,
+            insetInlineStart: 16,
+            margin: 0,
+            fontFamily: 'var(--rdk-font-family-label-md)',
+            color: 'var(--rdk-color-fg-muted)',
+          }}
+        >
           Content sits above the texture
         </p>
       </div>
     ),
   ],
-} satisfies Meta<typeof Pattern>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+};
 
-const variants: PatternVariant[] = ['grid', 'dots', 'checkers', 'stripes', 'noise'];
-
-export const Playground: Story = {};
-
-/** Every variant at the same tile size: five textures, one number to learn. */
+/** Every variant at the same tile size: fifteen textures, one number to learn. */
 export const All: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, padding: 24 }}>
-      {variants.map((variant) => (
-        <div key={variant} style={{ position: 'relative', blockSize: 120, overflow: 'hidden', borderRadius: 'var(--rdk-radius-md)', background: 'var(--rdk-color-bg-surface)' }}>
-          <Pattern variant={variant} />
-          <span style={{ position: 'absolute', inset: 8, fontFamily: 'var(--rdk-font-family-label-sm)', color: 'var(--rdk-color-fg-subtle)' }}>{variant}</span>
+      {PATTERN_VARIANTS.map((variant: PatternVariant) => (
+        <div
+          key={variant}
+          style={{
+            position: 'relative',
+            blockSize: 120,
+            overflow: 'hidden',
+            borderRadius: 'var(--rdk-radius-md)',
+            background: 'var(--rdk-color-bg-surface)',
+          }}
+        >
+          <Pattern
+            variant={variant}
+            intensity='strong'
+          />
+          <span
+            style={{
+              position: 'absolute',
+              inset: 8,
+              fontFamily: 'var(--rdk-font-family-label-sm)',
+              color: 'var(--rdk-color-fg-muted)',
+            }}
+          >
+            {variant}
+          </span>
         </div>
       ))}
     </div>
