@@ -1,5 +1,42 @@
 # @patricktabar/redrick-data-table
 
+## 0.8.0
+
+### Minor Changes
+
+- b7f2e93: DataTable rows can open a record, and a selection produces its own surface.
+  
+  `rowAction` makes the row-header cell the row's one link — or a button, when the consumer has an action and
+  no href — and the rest of the band a pointer target. A press that lands on a control inside a cell belongs to
+  that control; a press anywhere else opens the row once. Precedence with `selectionMode` is declared instead
+  of fought: `rowAction` turns row-press selection off, so a row cannot both open and tick, and the checkbox
+  column stays the only affordance that selects. Tab follows the order the DOM can already prove — the link,
+  then that row's controls, then the next row's link — because React Aria treats a grid as one tab stop and
+  would otherwise have carried focus straight out of the table, leaving the link unreachable by keyboard.
+  
+  `selectionBar` is the surface a selection produces: a floating toolbar carrying the caller's count, sum,
+  actions and an optional error, with a clear control, and Escape clearing the selection. It appears with the
+  selection and leaves with it, and it never takes focus — the polite count is what announces. `label` names
+  each checkbox, replacing React Aria's default of naming it after the row header.
+  
+  Both are additive: a table that passes neither prop renders exactly the table it rendered before.
+  
+  Measured (gzip, bytes): js 4445 → 6723, css 2939 → 3568. Two features with a keyboard path and a
+  focus-managed surface do not fit in the old numbers, so the package's budget moves 5120 → 7168 js and
+  3072 → 3840 css, with the measurement recorded next to it in `tools/size-budget.json`.
+- 1e2af37: `addRow` creates a row in place: a full-width button under the rows at rest, swapped for the caller's editor in the same band.
+  
+  The slot renders after the table, inside its frame — after the `Virtualizer` as well. `virtualized` fixes React Aria's `TableLayout` at `rowHeight: 40`, so an editor taller than a row cannot live inside the virtualizer's coordinate space; below it the slot is outside the fixed height and looks the same with and without virtualization.
+  
+  While editing, the editor renders inside a `<form>`: the caller's confirm is `type="submit"` (Enter submits; every other button in the row is `type="button"`), Esc cancels, focus moves to the first field on open and returns to the trigger on close. A confirm that returns `false` or rejects keeps the editor open, shows `error` in the slot and keeps the focus there; while it is in flight the slot carries `aria-busy` and `pending` reaches the editor so the confirm can disable itself. No `className`, no product copy — every string is the caller's.
+  
+  `tools/size-budget.json`: redrick-data-table js 5.0k → 6.0k, css 3.0k → 3.5k, assets 3.0k → 3.5k. The package measures 4.3k → 5.9k, 2.9k → 3.2k and 2.4k → 3.4k (gzip); most of the JS step is the slot's focus, submit and validation state, and the assets step is the new declaration file.
+
+### Patch Changes
+
+- @patricktabar/redrick-react@0.8.0
+  - @patricktabar/redrick-tokens@0.8.0
+
 ## 0.7.1
 
 ### Patch Changes
