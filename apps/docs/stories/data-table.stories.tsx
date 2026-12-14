@@ -1,5 +1,6 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { useState } from 'react';
+import { TextField } from '@patricktabar/redrick-react/text-field';
+import { useState, type ReactNode } from 'react';
 import {
   DataTable,
   codeCell,
@@ -407,4 +408,118 @@ const SelectionBarStory = () => {
 
 export const SelectionBar: Story = {
   render: () => <SelectionBarStory />,
+};
+
+/**
+ * A row created in place. The slot is one band: a full-width button at rest, the caller's editor in
+ * the same place while it is open. The confirm refuses a duplicate on purpose — type “Apollo · production” to see
+ * the error stay in the slot with the focus still in the row: the existing row is “Apollo · production”.
+ */
+function AddRowDemo() {
+  const [items, setItems] = useState<Deployment[]>(rows);
+  const [name, setName] = useState('');
+  const [branch, setBranch] = useState('');
+  const [error, setError] = useState<ReactNode>(undefined);
+
+  const closeError = () => setError(undefined);
+
+  return (
+    <div style={{ maxInlineSize: '68rem' }}>
+      <DataTable
+        label='Deployments, with a row being created'
+        data={items}
+        columns={columns}
+        rowHeaderColumn='name'
+        getRowId={(row: Deployment) => row.id}
+        addRow={{
+          label: 'New deployment',
+          error,
+          onConfirm: async () => {
+            const next = name.trim();
+            if (!next) {
+              setError('Name the deployment before creating it.');
+              return false;
+            }
+            if (items.some((item) => item.name.toLowerCase() === next.toLowerCase())) {
+              setError(`A deployment named “${next}” already exists. Pick another name.`);
+              return false;
+            }
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            setItems((current) => [
+              {
+                id: `new-${current.length}`,
+                name: next,
+                status: 'Queued',
+                branch: branch.trim() || 'main',
+                owner: { name: 'Ada Lovelace' },
+                deployed: new Date().toISOString(),
+                duration: 0,
+                commits: 0,
+                region: 'fra1',
+              },
+              ...current,
+            ]);
+            setName('');
+            setBranch('');
+            setError(undefined);
+          },
+          renderEditor: ({ cancel, pending }) => (
+            <div style={{ display: 'grid', gap: 'var(--rdk-space-150)' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gap: 'var(--rdk-space-150)',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))',
+                }}
+              >
+                <TextField.Root
+                  value={name}
+                  onChange={(value) => {
+                    setName(value);
+                    closeError();
+                  }}
+                  isDisabled={pending}
+                >
+                  <TextField.Label>Name</TextField.Label>
+                  <TextField.Control placeholder='apollo · production' />
+                </TextField.Root>
+                <TextField.Root
+                  value={branch}
+                  onChange={setBranch}
+                  isDisabled={pending}
+                >
+                  <TextField.Label>Branch</TextField.Label>
+                  <TextField.Control placeholder='feat/checkout' />
+                </TextField.Root>
+              </div>
+              <div style={{ display: 'flex', gap: 'var(--rdk-space-100)' }}>
+                <Button
+                  type='submit'
+                  size='sm'
+                  isPending={pending}
+                  isDisabled={pending}
+                >
+                  Create deployment
+                </Button>
+                <Button
+                  type='button'
+                  size='sm'
+                  emphasis='outline'
+                  onPress={cancel}
+                  isDisabled={pending}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ),
+        }}
+      />
+    </div>
+  );
+}
+
+/** The creation slot at rest; press the button, or Tab to it and press Enter. */
+export const AddRow: Story = {
+  render: () => <AddRowDemo />,
 };
