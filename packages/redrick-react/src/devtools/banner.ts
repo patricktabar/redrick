@@ -19,17 +19,51 @@
 import { REDRICK_VERSION } from './version.ts';
 
 /**
- * The wordmark, drawn with the block-letter form the rendered draft settled on. It is stored verbatim: the
- * shapes are the drawing, and re-wrapping or trimming a line changes the letterform.
+ * The art: the octopus from the engraved source in `apps/docs/static/img/`, mapped onto a 68-step
+ * density ramp at 150 columns and 34 rows, two pixel rows per character averaged, gamma 0.75 so the
+ * mid-tones keep the animal's body instead of washing out.
+ *
+ * Two axes, and both are the drawing: the *glyph* is local ink coverage, the *colour* is a tint from
+ * `ART_PALETTE` indexed by the same coverage. One axis alone gives either a silhouette (density, one
+ * colour) or noise (colour, flat glyph) — the engraving reads because the letters are the grain and the
+ * tints are the light.
+ *
+ * Stored verbatim: the shapes are the drawing, and re-wrapping a line changes the animal.
  */
-export const WORDMARK = String.raw`
-██████╗ ███████╗██████╗ ██████╗ ██╗ ██████╗██╗  ██╗
-██╔══██╗██╔════╝██╔══██╗██╔══██╗██║██╔════╝██║ ██╔╝
-██████╔╝█████╗  ██║  ██║██████╔╝██║██║     █████╔╝
-██╔══██╗██╔══╝  ██║  ██║██╔══██╗██║██║     ██╔═██╗
-██║  ██║███████╗██████╔╝██║  ██║██║╚██████╗██║  ██╗
-╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚═╝ ╚═════╝╚═╝  ╚═╝
-`;
+export const ART = String.raw`                                                            :+I:::";f[!lI^                                   l-1jr/|{[!.
+                                                          . +Zr)f1]{[)xj(){:                               '{uCQmpdq0UYf<'
+                                                     l!:I<_tU0*QjvhC|Il[tf(/! .                          ."nQb*&qccYm#q0L} .
+                                                 ^:I<t]|rYzQWWaXjnhB&Q}?()]))<.                         . {poW&qqaaaQX#kQQI .         .^",""'
+                                             "!~]~[tjrX0zwa#m/+rxx]/ZakY/Lmz1?<)f:..                    .^Xp8*q#bZUnO[q#ZZ,       ^i>+[|ttt/1]]_>;.
+                                         >+<]-[-?(YqwmOZLk8&wJZQCLZzX*p00kLu0z]<_-|1iI;"               . rOoMmma#qLcvm*dm?..   . ~{|Okoha*hhbqJr{|r{.
+                                      ..l1{)vjjtvrcXYuc-}nuYcZMW&a#*U/CpZfnvzJJwoCt>_/uX!,            .IYOQ*pYQovifnuvx?        'cc|0o#oOj)zfxLZJx)nvI
+                                     .I)rzJUvuwbLCZwpz1UM@@#haOZWdqdbaqQa8mz)rQaWMapn)11{{)--i,'   ':+)xrUdpXwkkn.' .  .       . )odvnXYcQ-?uttxt/t(LX
+                                   . )YmbY/XOJUJZdoY0cndZB@&JL0mvQW@auLkdohkJ//XL00Zw0Xt(}]<t|}({<<-]?_(LOXzdahk? .             . ,{uULJJnvcr|[{tcLYmU
+                                  '"rphpqh#br}fYLO#aQO]o8Oqowwdodo8W8Mawd*8Bo#hXnrxuUqoddmJLXr?+{jxf/jrf~to*Mbo/ ... .",l>___~]}tjrxuuXu/|[]1tnXL0Cqm~
+                                .:tXdh&bb*p1fnncCcmao#z]kdacf*Bdbh#M@@*C0k8a#%&pQf}[1jnwpwCQqmLZQJuf{}{[?)n{xXj]+-tj{f}_+1//(f/fffczzXYUYJJQOQ0q00bLi.
+                               ..iwmdp0LQLbk*kCYCzjcmbMhzMWrX0pk&#m&&#wcUmhanw#p*mbQQmUjukqcvvvCLmppOqZwm0mCvUXvnuuYXYLUJLOZZO00L0QULLwZOhh0pMqCoX}.
+                               ']m&kZwOQXLZZ*qOdzJZLLdOdkL***@@%pZb#qObzuZqh8aoCkh#a0jvnvjzdohpCUufxxutjttttttUmmpkdmmOQQZwwJQUmZOm&hUO&OC&bQqu1~.
+                              ^]whkqwqkpQmka*hqJmZqbpdwaM&bo%kh*dk#bQq%WodZCZW#aMhOdhbmO|tjxrQakpwmmCc/k*&8%BBB8#MopookqbMao%ovcMLuLQnv/]]i:... .
+                              .;JapQk*kmpo*mp&@*qwdbomaM8B@&x{WmCkMo%a*bcL00qqkc#@WWoobqmXznt}[zQabkkoCYM@@@B%%Wb&&8o88#oW#kdxjj}il....  ..
+                              .,xqoh#bkhhdhkooh*Wba%MMWB@MUirkwUq#a&*0poLrQqpaoW*LdbobaqdpbhQYnjt{rq*#adCJpM&#oMdamwJUfj{~I^... ...
+          .  ',:" .             ,._zmpoda%kW8##M*8&%@@Mm/>[m8hMaWawa8wwdcnXrZMkrkMddpbdph#LmWovYUuj(jncqddwYf[>i:^....  ...
+          ~/rj/fft|?:             '.}zn0b*&%BB%%8#dLJv||XqodL*8mabooaLzwrv0b0XxrXYLOCQwqqkd**ma##LzCf{1[)vQmpd0zj1-I"
+        ~LQvQdkhadQur}'.           "<-{/rf([O8*hhhhdwpbo&MZ8#addbOMbjxJUcOzxcjrxt])CLCQO0OOuYUwCObb#dLQ0Ycr}/}}vL0UQ0Xx)+I"     .
+     . [p0QM8qj--]cWZz{ .       .')f)fZqqOuY~(q8W##&8*dhdpbomqhobqQu|(|f/ffrcLm*&L]OadbhW*%%MahqY/vLjYLdbkdwOCc|<>]+{jvXzCCcr(<III
+    . lwpJb%#[(qqWJu#Zn ' . ..'I,[k0Q000J0dZQ0qqpZ0qOLZ0ZLOdJ/UL)jCQwOJ0kooW8B@@o[.'"/JJX.I-bB#B%Mo#*pdhaZ0UUOmw0UCYnv{1ff|/xLLQJc/1u[?/i .
+    ' }dwUZM*(QmLbQZbq!..'>}}|x-X{+v~]v{i||{?)]_-+<+{1)[?)()[{)tf/fnuczJZkadwW8oa) .   '  ..I|LcwWOd*kqbMhdpa*kdwmZQCJ0OO0YYYcznrYCZQf>1t{U+'.
+    . ?hhQXmpqQhhbbwui<][c[Y)QdYMC0d]nh-~LUIInJ]<tYr1[1f-:!}]-_(YYztc0mmQwbpYL8Ol..         ....)z0hpBm0*#Z0qkkdwodkwdpbpCQ0k#abkm0zUpqC}_){Yv'.
+     .,ChZC(nddhM&WhqZXccwaa#d0bvd%maWddqkquv&cI~jd-<I?mY]_{LQ(+?uLv_?ubU)J&mQu:.               . ..;/vmOJowo8W*ZhBMdM#**M##WaOXOqk*&&kdkJ1](xxu'.
+      .:Yhq0CnjcxccvujCkMmqzuY/mjQu/wf/d*LZ&WpwmLMWu?}mM__+^w*x)i{#qx)_maUxfu? .                       ..."i{~/ZOq/ppk*WhBB#8B&BBWkQYwa8W*pj|]jL/,
+      ...]0#bkmpw0YcZW*mcmCbJCr/}-]}}||zx(r*czQ@#0Q*B*d*wftO&*+?It%w>?tOpv},.                              ... ... .. I?1?{jt|vvYOLm0Xc0hW%Q)/xL*} .
+    ..I1ZQ.IjcqpczJo#CL0mx]... ...    ..I->]rtjZ/v/aacLz&@dQC#WdZOa8dCu[..                                            ..... . . ....' rZpkaaJ|{rwu .
+  ..+J0XmI!_1cUcLa8bOLj~. .              .. ...:}{{!]t//[vrur|YQvt-"^..                                               . .  . .      ' }L0mmJcvrjQj .
+.'?UQw0LjtvXC0qMMbJj_^ .                           . .....": .... .                                                   _frrxf|~     . ~JOmOX/nJczw_ .
+[jjuzXY0mwmkhpLr}!                                                                                                 .'vLJh*M#OX(.'  >xUJXJr/nJccq|..
+CbkaaohwJj1-l ....                                                                                                . ~qY0BCO&kJX:-/YLYxtxxYYpYmZ/'.
+ i+_>;... ...                                                                                                       ,mZrQ&hph%qLCr())fYqZpmzbu[..
+ .....                                                                                                             ..+wpLYJXzr||xcCLmLwubJOt~..
+                                                                                                                     .'/LqpwmZLZCQZQqCZr[^...`;
 
 /** The decorative glyph. Chosen because console text has no GitHub mark; printed only when a font can draw it. */
 const EMOJI = '🐙';
@@ -42,10 +76,33 @@ const EMOJI_FAMILIES = ['"Apple Color Emoji"', '"Segoe UI Emoji"', '"Noto Color 
 const ACCENT_LIGHT = '#b3232d';
 const ACCENT_DARK = '#ff7b7b';
 
+/**
+ * The ramp the art was drawn with, ordered by ink coverage: the index of a glyph *is* its density, so
+ * the colour can be derived from the character rather than stored per cell.
+ */
+export const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+
+/**
+ * Six stops, paper to ink. The light set is the accent family walked down into shadows; the dark set is
+ * the reference's lighting — cool teal in the shadows, hot through the body, cream at the highlights —
+ * because on a dark console the accent alone has nowhere to go and the art flattens.
+ */
+export const ART_PALETTE: Record<Scheme, string[]> = {
+  light: ['#f6d7bd', '#e8a97f', '#d2694f', '#b3232d', '#7f1620', '#3d0a10'],
+  dark: ['#126a78', '#1f8a9a', '#4a6fd4', '#b83a8a', '#e07a2f', '#f7e6c9'],
+};
+
+/** The palette index for a glyph: its place on the ramp, quantised to the six stops. */
+export function toneIndex(char: string): number | null {
+  const index = RAMP.indexOf(char);
+  if (char === ' ' || index < 0) return null;
+  return Math.min(ART_PALETTE.light.length - 1, Math.round((index / (RAMP.length - 1)) * (ART_PALETTE.light.length - 1)));
+}
+
 const REPOSITORY = 'github.com/patricktabar/redrick';
 
 const ART_STYLE =
-  'font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 10px; line-height: 1.1; white-space: pre;';
+  'font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 10px; line-height: 0.8; white-space: pre;';
 
 export interface BannerOptions {
   /** Defaults to the version stamped by the build. Passing one is for tests and previews. */
@@ -103,7 +160,33 @@ export function printBanner(options: BannerOptions = {}): () => void {
   const render = (scheme: Scheme) => {
     const accent = accentFor(scheme);
 
-    target.log(`%c${WORDMARK}`, ART_STYLE);
+    // One colour per line, not per cell. A cell-accurate tint needs a `%c` per run — several hundred on
+    // this drawing — and a console caps the arguments: Firefox prints the surplus styles as literal text
+    // under the art, which is what a 716-segment banner looked like. A line's mean density picks its tint
+    // from `ART_PALETTE`, so the light still falls down the drawing and the glyphs keep the detail.
+    const palette = ART_PALETTE[scheme];
+    let template = '';
+    const styles: string[] = [];
+    let lastStop = -1;
+    for (const line of ART.split('\n')) {
+      const tones = [...line].map((char) => toneIndex(char)).filter((tone): tone is number => tone !== null);
+      if (tones.length === 0) {
+        template += `${line}\n`;
+        continue;
+      }
+      const mean = tones.reduce((sum, tone) => sum + tone, 0) / tones.length;
+      const stop = Math.min(palette.length - 1, Math.round(mean));
+      // Only open a new segment when the tint actually changes: a run of equal-tinted lines is one
+      // style, and fewer style arguments is the whole point (see the note above).
+      if (stop !== lastStop) {
+        template += '%c';
+        styles.push(`${ART_STYLE} color: ${palette[stop]};`);
+        lastStop = stop;
+      }
+      template += `${line}\n`;
+    }
+    // No trailing newline: a console that prints one adds its own blank line under the art.
+    target.log(template.replace(/\n$/, ''), ...styles);
     target.log(
       `%c@patricktabar/redrick %cv${version}%c — %c${repository}`,
       'color: inherit;',

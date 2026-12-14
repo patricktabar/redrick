@@ -11,7 +11,9 @@ const config: StorybookConfig = {
     '@storybook/addon-a11y',
   ],
   // review.html lives here: it renders a family in light and dark for approval.
-  staticDirs: ['../public'],
+  // `static/` is the brand material: the manager header (manager.ts) and the docs hero read from it,
+  // so the same file a page uses is the one the chrome uses.
+  staticDirs: ['../public', { from: '../static', to: '/' }],
   framework: { name: 'storybook-react-rsbuild', options: {} },
 };
 

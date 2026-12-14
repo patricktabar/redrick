@@ -17,6 +17,10 @@ import '@patricktabar/redrick-tokens/density.css';
 import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-react/styles.css';
 import '@patricktabar/redrick-react-charts/styles.css';
+import { printBanner } from '@patricktabar/redrick-react/devtools';
+
+/* Our own app asked: the watermark prints once, with the version baked into the package. */
+printBanner();
 import './app.css';
 import { App } from './App.tsx';
 

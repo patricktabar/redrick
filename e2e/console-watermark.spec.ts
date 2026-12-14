@@ -18,7 +18,9 @@ test('the watermark prints the wordmark, the built version and the accent for ea
     // eslint-disable-next-line no-console -- capture the story's output without losing it for the browser
     console.log = (...args: unknown[]) => {
       const first = typeof args[0] === 'string' ? args[0] : '';
-      if (first.includes('@patricktabar/redrick') || first.includes('██████╗')) {
+      // The art is the long message; the credit line names the package. Matching on length rather than
+      // on a glyph keeps this test about the banner, not about the drawing.
+      if (first.includes('@patricktabar/redrick') || first.length > 400) {
         window.__rdk?.push(args.map(String));
       }
       original.apply(console, args);
@@ -33,9 +35,16 @@ test('the watermark prints the wordmark, the built version and the accent for ea
 
   const art = light[0]?.[0] ?? '';
   const line = light[1] ?? [];
-  expect(art).toContain('██████╗');
-  // The art carries no colour of its own: it inherits whatever ink the devtools theme uses.
-  expect(light[0]?.[1]).not.toMatch(/(^|;)\s*color\s*:/);
+  // The art is the octopus: 23 rows of ramp glyphs, drawn in the accent on a light console.
+  expect(art.split('\n')).toHaveLength(34);
+  expect(art).toMatch(/[#@MB]/);
+  // The art is shaded: four depths of the accent, one `%c` per run of equal density.
+  // One tint per line, and the light falls: several distinct tones, none of them off-palette.
+  const lightStops = (light[0] ?? []).slice(1) as string[];
+  // At most one style per row, and more than one: the light falls, without handing a console more
+  // arguments than it will format.
+  expect(lightStops.length).toBeGreaterThan(1);
+  expect(lightStops.length).toBeLessThanOrEqual(34);
   expect(line[0]).toContain('@patricktabar/redrick');
   expect(line[0]).toMatch(/v\d+\.\d+\.\d+/);
   expect(line[0]).toContain('github.com/patricktabar/redrick');
@@ -46,6 +55,10 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect.poll(() => page.evaluate(() => window.__rdk?.length ?? 0)).toBeGreaterThanOrEqual(4);
   const dark = await page.evaluate(() => window.__rdk ?? []);
+  // On a dark console the art is drawn in white at the same four densities — the accent cannot read there.
+  const darkStops = (dark[2] ?? []).slice(1) as string[];
+  expect(darkStops.length).toBeLessThanOrEqual(34);
+  expect(darkStops.every((style) => !style.includes('#b3232d'))).toBe(true);
   expect(dark[3]?.[2]).toBe('color: #ff7b7b; font-weight: 600;');
   expect(dark[3]?.[4]).toBe('color: #ff7b7b;');
 });
