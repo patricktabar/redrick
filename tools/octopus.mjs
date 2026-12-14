@@ -30,9 +30,12 @@ const RAMP_END = RAMP.length - 1;
 
 const lines = ART.split('\n');
 const columns = Math.max(...lines.map((line) => line.length));
-// The block is a rectangle: the art's own width, or the terminal's when it is wider — a ragged right edge
-// is what a background looks like when only the drawn cells are painted.
-const width = Math.max(columns, process.stdout.columns ?? 0);
+// The block is a rectangle, and how wide the terminal is cannot be trusted: `process.stdout.columns` is
+// undefined whenever stdout is not a TTY, which is exactly what happens under a pager, an agent wrapper or
+// a pipe. So the fill is done by the terminal itself — `\x1b[K` erases to the end of the line *in the
+// current background colour* — and `--width` exists for the terminals that do neither.
+const requested = Number(process.argv.find((arg) => arg.startsWith('--width='))?.split('=')[1] ?? 0);
+const width = requested || Math.max(columns, process.stdout.columns ?? 0);
 
 /** Warm core, magenta mid, blue edges — density is the light. */
 function colour(column, row, density) {
@@ -83,15 +86,15 @@ for (const [row, line] of lines.entries()) {
     text += char;
   }
   const padding = ' '.repeat(Math.max(0, width - line.length));
-  out.push(`${text}${background}${padding}${reset}`);
+  out.push(`${background}${text}${padding}\x1b[K${reset}`);
 }
 
 if (showCredit) {
   // Uppercase: the console watermark is a wordmark, and a wordmark is set in caps.
   const credit = `REDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick`;
   const plain = 'REDRICK  ·  v' + VERSION + '  ·  github.com/patricktabar/redrick';
-  out.push(`${background}${padding_for(width)}${reset}`);
-  out.push(`${background}\x1b[38;2;217;201;182m${credit}${padding_for(width - plain.length)}${reset}`);
+  out.push(`${background}\x1b[K${reset}`);
+  out.push(`${background}\x1b[38;2;217;201;182m${credit}${' '.repeat(Math.max(0, width - plain.length))}\x1b[K${reset}`);
 }
 
 process.stdout.write(`${out.join('\n')}\n`);
