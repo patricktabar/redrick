@@ -1,5 +1,42 @@
 # @patricktabar/redrick-react
 
+## 0.10.0
+
+### Minor Changes
+
+- 4315834: The console banner draws the octopus, in nine tints, on a plate of its own.
+
+  The art is the mark itself — the engraved octopus — on a 67-step density ramp at 150 columns and 34
+  rows, two pixel rows per character. A glyph's place on the ramp is its density, which is what lets the
+  banner tint by coverage instead of storing a colour per cell.
+
+  The banner now paints its own ground — cool black at the top into warm black at the bottom, one
+  background per row — and computes the tint from the row (hue) and the glyph (lightness). A console in
+  light mode therefore renders the same picture as one in dark mode: before the plate, the light ramp
+  began near-white and the drawing printed as a ghost with only its credit line legible.
+
+  Runs of one tint collapse into a single style, widening until the message fits a budget of 200 `%c`
+  arguments. That budget is the constraint, not taste: a per-cell tint needs ~1,800 on this drawing, and
+  a console stops formatting long before that — at 716, Firefox printed the surplus styles as literal
+  text under the art.
+
+  Two traps, both handled: a `%` in the text is a format specifier and steals a style argument (the
+  densest glyph used to be one), and a trailing newline adds a blank line under the art.
+
+  `line-height: 0.8` keeps the rows tiling; at 1 there is a seam between block glyphs.
+
+  The watermark is **on by default in development**: `<RedrickProvider>` prints it unless `banner={false}`,
+  and stays silent in a production build. A developer should see which version they are against without
+  asking for it; a shipped app should not write to a user's console on its own.
+
+  **Breaking:** `WORDMARK` is now `ART`. The old name described block letters that no longer exist;
+  `ART`, `RAMP`, `ART_TINTS` and `toneIndex` are exported so tests, stories and previews draw the same
+  thing.
+
+### Patch Changes
+
+- @patricktabar/redrick-tokens@0.10.0
+
 ## 0.9.0
 
 ### Patch Changes

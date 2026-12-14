@@ -1,5 +1,14 @@
 # @patricktabar/redrick-mcp
 
+## 0.10.0
+
+### Patch Changes
+
+- Updated dependencies [4315834]
+  - @patricktabar/redrick-react@0.10.0
+  - @patricktabar/redrick-themes@0.10.0
+  - @patricktabar/redrick-tokens@0.10.0
+
 ## 0.9.0
 
 ### Patch Changes
