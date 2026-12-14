@@ -40,14 +40,14 @@ pnpm release:verify
 This is the step that matters. It runs `pnpm pack` for each package into `.release/` and then reads the
 tarball — not the repo — for:
 
-| Check | What breaks at install time without it |
-| --- | --- |
-| `README.md`, `LICENSE` in the tarball | npm shows an empty, unlicensed page |
-| `dist/` present when `files` claims it | install resolves, import 404s |
-| every `exports` target exists inside the tarball | the repo resolves it from `src`, the tarball does not |
-| no `src/`, `test/`, `tsconfig` | source and tests land in a consumer's `node_modules` |
-| no `workspace:` ranges, siblings at the released version | `ERR_PNPM_WORKSPACE_PKG_NOT_FOUND` on install |
-| `publishConfig.access: public` | a scoped package publishes private and nobody can install it |
+| Check                                                    | What breaks at install time without it                       |
+| -------------------------------------------------------- | ------------------------------------------------------------ |
+| `README.md`, `LICENSE` in the tarball                    | npm shows an empty, unlicensed page                          |
+| `dist/` present when `files` claims it                   | install resolves, import 404s                                |
+| every `exports` target exists inside the tarball         | the repo resolves it from `src`, the tarball does not        |
+| no `src/`, `test/`, `tsconfig`                           | source and tests land in a consumer's `node_modules`         |
+| no `workspace:` ranges, siblings at the released version | `ERR_PNPM_WORKSPACE_PKG_NOT_FOUND` on install                |
+| `publishConfig.access: public`                           | a scoped package publishes private and nobody can install it |
 
 All nine packages are MIT: the `LICENSE` file and the `license` field are part of the tarball, and
 `verify` fails a package that drops either.
@@ -94,9 +94,19 @@ upload and never leak. `--tag-next` publishes under the `next` dist-tag instead 
 starts it (Actions → release → Run workflow), only on `main`, and only after typing `publish` into the
 confirmation field.
 
-One-time setup: add a repository secret `NPM_TOKEN` holding an npm token that can publish
-`@patricktabar/*` (a granular token with read/write on the scope, 2FA bypass enabled). The workflow
-writes it into `.npmrc` through `setup-node` and never prints it.
+One-time setup, **per package** (nine of them): on npmjs.com, in the package's Settings, a trusted
+publisher with provider **GitHub Actions**, organization `patricktabar`, repository `redrick`, workflow
+filename `release.yml`, and no environment. Under _Allowed actions_, `npm stage publish` is always on;
+check **Allow npm publish** and **Allow npm dist-tag** as well. Keep the publishing access on
+"Require two-factor authentication and disallow bypass 2fa tokens" — the OIDC token is not a bypass
+token, so the strictest setting is the one that works.
+
+The two checkboxes are what decide the release's shape, so they are worth understanding before a run:
+without **Allow npm publish** npm _stages_ the upload and waits for a maintainer's approval, and every
+later attempt answers `409 … previously staged version` until someone approves or the version is
+burned; without **Allow npm dist-tag** the cleanup step reports the stale `next` tags instead of
+removing them. There is no `NPM_TOKEN` in the repository — `id-token: write` on the job is the whole
+credential, and the workflow pins an npm new enough to exchange it.
 
 The workflow ends with the same consumer smoke test as below, run against the exact version it just
 published, so a broken tarball fails the release instead of a consumer's first `npm add`.

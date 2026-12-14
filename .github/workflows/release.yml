@@ -6,15 +6,18 @@ name: release
 # docs/RELEASING.md (status → build → release-check → verify → publish), so a release from
 # here and a release from a terminal produce the same bytes.
 #
-# Auth: NPM_TOKEN is a repository secret holding an npm token that owns @patricktabar.
-# A granular token with "Read and write" on the @patricktabar scope (and 2FA bypass enabled)
-# is enough. The token is never printed; setup-node writes it into .npmrc from the env.
+# Auth: OpenID Connect, not a token. Every package declares a trusted publisher (GitHub Actions,
+# patricktabar/redrick, workflow `release.yml`) and this job proves its identity to the registry with
+# a short-lived token; nothing long-lived lives in the repository. The package settings decide what
+# that identity may do: `Allow npm publish` is what makes a publish land directly instead of being
+# staged for a maintainer's approval, and `Allow npm dist-tag` is what lets the cleanup below remove
+# a stale tag. Without the first, npm answers `409 … previously staged version` on the next release.
 
 on:
   workflow_dispatch:
     inputs:
       dist-tag:
-        description: "npm dist-tag to publish under"
+        description: 'npm dist-tag to publish under'
         type: choice
         options: [latest, next]
         default: latest
@@ -29,6 +32,7 @@ concurrency:
 
 permissions:
   contents: write # tag the release and create the GitHub Release
+  id-token: write # the OIDC token npm exchanges for a short-lived publish credential
 
 jobs:
   publish:
@@ -36,8 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      REDRICK_RELEASE: "1"
+      REDRICK_RELEASE: '1'
 
     steps:
       - name: Confirm the intent
@@ -58,6 +61,13 @@ jobs:
           node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
+      # with the runner's Node is not a version we control. Pin the floor, not a floating latest.
+      - name: npm that speaks trusted publishing
+        run: |
+          npm install -g npm@^11.5.0
+          npm --version
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -111,8 +121,6 @@ jobs:
           fi
 
       - name: Clean stale dist-tags
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node tools/dist-tags.mjs
 
       - name: Smoke-test the published packages
