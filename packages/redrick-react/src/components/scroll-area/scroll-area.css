@@ -10,7 +10,7 @@
     max-block-size: inherit;
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--rdk-color-border-strong) transparent;
+    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;
     overscroll-behavior: contain;
   }
 
@@ -33,11 +33,11 @@
     border: 2px solid transparent;
     border-radius: var(--rdk-radius-pill);
     background-clip: content-box;
-    background-color: var(--rdk-color-border-strong);
+    background-color: var(--rdk-scrollbar-thumb);
   }
 
   .rdk-scroll-area__viewport::-webkit-scrollbar-thumb:hover {
-    background-color: var(--rdk-color-fg-muted);
+    background-color: var(--rdk-scrollbar-thumb-hover);
   }
 
   .rdk-scroll-area__viewport::-webkit-scrollbar-track {

@@ -209,6 +209,16 @@ type CardComponent = typeof CardRoot & {
  * side. It holds no opinions about what goes inside — that is the caller's domain — only about how the parts
  * sit, how they are spaced, and how the card behaves when it is selected, disabled or a link.
  */
+/*
+ * The names matter outside the module: Storybook's docs print the rendered tree as the example, so without a
+ * displayName a consumer reading the code panel sees `<CardRoot>` and `<React.ForwardRef>` instead of the API.
+ */
+CardRoot.displayName = 'Card';
+CardMedia.displayName = 'Card.Media';
+CardHeader.displayName = 'Card.Header';
+CardBody.displayName = 'Card.Body';
+CardFooter.displayName = 'Card.Footer';
+
 export const Card = Object.assign(CardRoot, {
   Media: CardMedia,
   Header: CardHeader,

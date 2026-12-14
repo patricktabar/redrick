@@ -139,7 +139,8 @@
    */
   .rdk-spinner--pulse .rdk-spinner__core {
     grid-area: 1 / 1;
-    inline-size: 55%;
+    /* A dot, not a disc: the halo around it is the part that moves, and a large core leaves it nowhere to go. */
+    inline-size: 34%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: currentColor;
@@ -155,16 +156,42 @@
     inset: 0;
   }
 
+  /*
+   * The halo is a filled disc at low opacity, not a ring with a stroke: a stroked ring that scales reads as sonar,
+   * while a soft wash that grows from the dot reads as a pulse. Same colour as the core, so `tone` and `duo` keep
+   * working without a second variable.
+   */
   .rdk-spinner--pulse .rdk-spinner__part {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: calc(var(--rdk-spinner-thickness) * 0.8) solid currentColor;
-    animation: rdk-ping var(--rdk-motion-loop-ambient) cubic-bezier(0, 0, 0.2, 1) infinite;
+    background: currentColor;
+    opacity: 0.16;
+    /* The edge is soft on purpose: a hard disc reads as a badge behind the dot, a blurred one reads as light. */
+    filter: blur(calc(var(--rdk-spinner-size) * 0.018));
+    animation: rdk-halo var(--rdk-motion-loop-ambient) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
   .rdk-spinner--pulse .rdk-spinner__part:nth-child(2) {
-    animation-delay: 600ms;
+    animation-delay: 700ms;
+  }
+
+  /* The halo grows out of the dot and dissolves; it never overshoots the box, which would clip the soft edge. */
+  @keyframes rdk-halo {
+    0% {
+      scale: 0.45;
+      opacity: 0.26;
+    }
+
+    70% {
+      scale: 1;
+      opacity: 0.07;
+    }
+
+    100% {
+      scale: 1;
+      opacity: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

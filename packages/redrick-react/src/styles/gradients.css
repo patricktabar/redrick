@@ -1,0 +1,123 @@
+@layer rdk.foundations {
+  /*
+   * Gradient presets.
+   *
+   * Each one is a complete `background-image` in a variable, so a consumer never writes the stops and a theme
+   * never has to author them: the values are built from the theme's own ramp, which means all 26 themes and both
+   * schemes follow for free.
+   *
+   * Quiet and strong are the same preset at two intensities. Quiet is a tinted paper that keeps the ink of the
+   * page; strong is a saturated field and brings its own light foreground — text over a strong preset is a token
+   * (`--rdk-gradient-on-*`), not a guess.
+   *
+   * The dark block is not a nicety: the ramp inverts, so the steps that give a pale tint in light give a near
+   * black wash in dark. Quiet therefore takes the accent at low alpha in dark, where there is no pale step to mix.
+   */
+  :root {
+    --rdk-gradient-image-accent: linear-gradient(135deg, var(--rdk-color-accent-3) 0%, var(--rdk-color-accent-5) 100%);
+    --rdk-gradient-image-accent-strong: linear-gradient(135deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-11) 55%, #2a0a12 100%);
+    --rdk-gradient-image-aurora:
+      radial-gradient(120% 90% at 12% 0%, color-mix(in oklch, var(--rdk-color-accent-9) 28%, transparent) 0%, transparent 62%),
+      radial-gradient(90% 80% at 96% 100%, color-mix(in oklch, #c2410c 20%, transparent) 0%, transparent 58%);
+    --rdk-gradient-image-aurora-strong:
+      radial-gradient(110% 90% at 8% 0%, color-mix(in oklch, var(--rdk-color-accent-9) 62%, transparent) 0%, transparent 60%),
+      radial-gradient(90% 80% at 100% 100%, color-mix(in oklch, #c2410c 52%, transparent) 0%, transparent 55%),
+      linear-gradient(135deg, var(--rdk-color-accent-11) 0%, #1a0a10 100%);
+    --rdk-gradient-image-mesh:
+      radial-gradient(70% 60% at 12% 8%, color-mix(in oklch, var(--rdk-color-accent-9) 20%, transparent) 0%, transparent 60%),
+      radial-gradient(60% 55% at 88% 22%, color-mix(in oklch, #c2410c 16%, transparent) 0%, transparent 60%),
+      radial-gradient(80% 70% at 50% 108%, color-mix(in oklch, var(--rdk-color-accent-11) 20%, transparent) 0%, transparent 64%);
+    --rdk-gradient-image-mesh-strong:
+      linear-gradient(160deg, #1d0c12 0%, var(--rdk-color-accent-11) 100%),
+      radial-gradient(70% 60% at 10% 6%, color-mix(in oklch, var(--rdk-color-accent-9) 55%, transparent) 0%, transparent 62%),
+      radial-gradient(60% 55% at 92% 18%, color-mix(in oklch, #c2410c 48%, transparent) 0%, transparent 60%),
+      radial-gradient(85% 75% at 55% 110%, color-mix(in oklch, #ff8a5c 35%, transparent) 0%, transparent 66%);
+    --rdk-gradient-image-scrim: linear-gradient(to top, color-mix(in oklch, var(--rdk-color-neutral-12) 82%, transparent) 0%, transparent 70%);
+    --rdk-gradient-image-scrim-strong: linear-gradient(to top, var(--rdk-color-neutral-12) 0%, color-mix(in oklch, var(--rdk-color-neutral-12) 55%, transparent) 55%, transparent 88%);
+    --rdk-gradient-image-text: linear-gradient(100deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-11) 70%, #2a0a12 100%);
+
+    --rdk-gradient-on-accent: var(--rdk-color-fg-default);
+    --rdk-gradient-on-accent-strong: var(--rdk-color-neutral-1);
+    --rdk-gradient-on-aurora: var(--rdk-color-fg-default);
+    --rdk-gradient-on-aurora-strong: var(--rdk-color-neutral-1);
+    --rdk-gradient-on-mesh: var(--rdk-color-fg-default);
+    --rdk-gradient-on-mesh-strong: var(--rdk-color-neutral-1);
+    --rdk-gradient-on-scrim: var(--rdk-color-neutral-1);
+    --rdk-gradient-on-scrim-strong: var(--rdk-color-neutral-1);
+  }
+
+  [data-rdk-scheme='dark'] {
+    --rdk-gradient-image-accent: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--rdk-color-accent-9) 16%, transparent) 0%,
+      color-mix(in oklch, var(--rdk-color-accent-11) 26%, transparent) 100%
+    );
+    --rdk-gradient-image-accent-strong: linear-gradient(135deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-11) 55%, #120a0c 100%);
+    --rdk-gradient-image-aurora:
+      radial-gradient(120% 90% at 12% 0%, color-mix(in oklch, var(--rdk-color-accent-9) 30%, transparent) 0%, transparent 62%),
+      radial-gradient(90% 80% at 96% 100%, color-mix(in oklch, #ff8a5c 22%, transparent) 0%, transparent 58%);
+    --rdk-gradient-image-mesh:
+      radial-gradient(70% 60% at 12% 8%, color-mix(in oklch, var(--rdk-color-accent-9) 20%, transparent) 0%, transparent 60%),
+      radial-gradient(60% 55% at 88% 22%, color-mix(in oklch, #ff8a5c 16%, transparent) 0%, transparent 60%),
+      radial-gradient(80% 70% at 50% 108%, color-mix(in oklch, var(--rdk-color-accent-11) 20%, transparent) 0%, transparent 64%);
+    --rdk-gradient-image-text: linear-gradient(100deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-11) 70%, #ffb08a 100%);
+  }
+
+  /* The ergonomic path: one attribute on the surface, no stop written by hand. */
+  [data-rdk-gradient='accent'] {
+    background-image: var(--rdk-gradient-image-accent);
+    color: var(--rdk-gradient-on-accent);
+  }
+
+  [data-rdk-gradient='aurora'] {
+    background-image: var(--rdk-gradient-image-aurora);
+    color: var(--rdk-gradient-on-aurora);
+  }
+
+  [data-rdk-gradient='mesh'] {
+    background-image: var(--rdk-gradient-image-mesh);
+    color: var(--rdk-gradient-on-mesh);
+  }
+
+  [data-rdk-gradient='scrim'] {
+    background-image: var(--rdk-gradient-image-scrim);
+    color: var(--rdk-gradient-on-scrim);
+  }
+
+  [data-rdk-gradient-strength='strong'][data-rdk-gradient='accent'] {
+    background-image: var(--rdk-gradient-image-accent-strong);
+    color: var(--rdk-gradient-on-accent-strong);
+  }
+
+  [data-rdk-gradient-strength='strong'][data-rdk-gradient='aurora'] {
+    background-image: var(--rdk-gradient-image-aurora-strong);
+    color: var(--rdk-gradient-on-aurora-strong);
+  }
+
+  [data-rdk-gradient-strength='strong'][data-rdk-gradient='mesh'] {
+    background-image: var(--rdk-gradient-image-mesh-strong);
+    color: var(--rdk-gradient-on-mesh-strong);
+  }
+
+  [data-rdk-gradient-strength='strong'][data-rdk-gradient='scrim'] {
+    background-image: var(--rdk-gradient-image-scrim-strong);
+    color: var(--rdk-gradient-on-scrim-strong);
+  }
+
+  /*
+   * Gradient text. The transparent colour lives inside the `@supports` block on purpose: outside it, a browser
+   * that cannot clip the background paints invisible text. Degrading to currentColor is the only honest fallback.
+   */
+  .rdk-gradient-text {
+    font: inherit;
+  }
+
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .rdk-gradient-text {
+      background-image: var(--rdk-gradient-image-text);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+}

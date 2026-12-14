@@ -102,6 +102,15 @@ const preview = {
   parameters: {
     controls: { expanded: true },
     /*
+     * The docs are the definition of done, and a story that cannot be read is a picture, not documentation:
+     * the source panel is open by default on every canvas, so the JSX that produces the example is one glance
+     * away instead of one click. A page that needs the room can still pass `sourceState='none'` on its Canvas.
+     */
+    docs: {
+      canvas: { sourceState: 'shown' },
+      source: { language: 'tsx' },
+    },
+    /*
      * The component groups are a reading order, not an alphabet: you meet a Button before you meet the
      * Overlay it opens. Foundations and Guides stay on top, Charts after Data & AI.
      */
