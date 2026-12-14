@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Prints the octopus in a terminal, in 24-bit colour.
+ *
+ * The browser console caps how many style arguments it will format — that is why the banner merges its
+ * tints. A real terminal has no such limit: `\x1b[38;2;r;g;bm` is per run and costs only bytes. So this
+ * is the same drawing at full fidelity, for the surface where the drawing can breathe.
+ *
+ *   node tools/octopus.mjs                 # tints on whatever background the terminal has
+ *   node tools/octopus.mjs --bg            # paints the warm black this art was designed on
+ *   node tools/octopus.mjs --no-credit     # art only
+ */
+import { readFileSync } from 'node:fs';
+
+const ART_SOURCE = new URL('../packages/redrick-react/src/devtools/banner.ts', import.meta.url);
+const PACKAGE = new URL('../packages/redrick-react/package.json', import.meta.url);
+
+const source = readFileSync(ART_SOURCE, 'utf8');
+const art = source.slice(source.indexOf('export const ART = String.raw`') + 'export const ART = String.raw`'.length);
+const ART = art.slice(0, art.indexOf('`;'));
+const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8B@$";
+const VERSION = JSON.parse(readFileSync(PACKAGE, 'utf8')).version;
+
+const args = new Set(process.argv.slice(2));
+const paintBackground = args.has('--bg');
+const showCredit = !args.has('--no-credit');
+
+const BACKGROUND = [0x14, 0x10, 0x0e]; // warm black, the ground the art was drawn for
+const RAMP_END = RAMP.length - 1;
+
+const lines = ART.split('\n');
+const columns = Math.max(...lines.map((line) => line.length));
+
+/** Warm core, magenta mid, blue edges — density is the light. */
+function colour(column, row, density) {
+  const dx = (column - columns / 2) / (columns * 0.5);
+  const dy = (row - lines.length / 2) / (lines.length * 0.5);
+  const distance = Math.min(1, Math.hypot(dx, dy));
+  const hue = (35 - 185 * distance ** 1.15 + 360) % 360;
+  const saturation = (95 - 25 * distance) / 100;
+  const lightness = Math.min(0.92, 0.2 + 0.55 * density ** 0.9);
+
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const hp = hue / 60;
+  const x = chroma * (1 - Math.abs((hp % 2) - 1));
+  const [r, g, b] =
+    hp < 1 ? [chroma, x, 0]
+    : hp < 2 ? [x, chroma, 0]
+    : hp < 3 ? [0, chroma, x]
+    : hp < 4 ? [0, x, chroma]
+    : hp < 5 ? [x, 0, chroma]
+    : [chroma, 0, x];
+  const m = lightness - chroma / 2;
+  return [r, g, b].map((channel) => Math.round((channel + m) * 255));
+}
+
+const reset = '\x1b[0m';
+const background = paintBackground ? `\x1b[48;2;${BACKGROUND.join(';')}m` : '';
+const out = [];
+
+out.push(background);
+for (const [row, line] of lines.entries()) {
+  let current = null;
+  let text = '';
+  for (const [column, char] of [...line].entries()) {
+    const index = RAMP.indexOf(char);
+    if (char === ' ' || index < 0) {
+      text += char;
+      continue;
+    }
+    const [r, g, b] = colour(column, row, index / RAMP_END);
+    // Semicolons, not commas: `\x1b[38;2;r;g;bm` is the SGR form, and a comma makes the terminal print
+    // the sequence as text.
+    const key = `${r};${g};${b}`;
+    if (key !== current) {
+      text += `\x1b[38;2;${key}m`;
+      current = key;
+    }
+    text += char;
+  }
+  out.push(`${text}${reset}${background}`);
+}
+
+if (showCredit) {
+  // Uppercase: the console watermark is a wordmark, and a wordmark is set in caps.
+  out.push('');
+  out.push(`${background}\x1b[38;2;217;201;182mREDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick${reset}`);
+}
+
+process.stdout.write(`${out.join('\n')}\n`);
