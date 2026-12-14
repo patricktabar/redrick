@@ -1,7 +1,8 @@
 @layer rdk.components {
   /*
-   * Textures are gradients on a token, never images: no request, no asset to ship, and the ink follows the
-   * scheme. `--rdk-pattern-ink` is the one variable to override when a band needs its own tone.
+   * Textures are gradients on a token — and, for the five shapes a gradient cannot draw, an SVG mask filled with
+   * the same token. Never an image request: `--rdk-pattern-ink` is the one variable to override when a band needs
+   * its own tone, and the ink follows the scheme.
    */
   .rdk-pattern {
     --rdk-pattern-size: 16px;
@@ -41,23 +42,89 @@
   }
 
   .rdk-pattern--stripes {
-    background-image: repeating-linear-gradient(
-      45deg,
-      var(--rdk-pattern-ink) 0 1px,
-      transparent 1px var(--rdk-pattern-size)
-    );
+    background-image: repeating-linear-gradient(45deg, var(--rdk-pattern-ink) 0 1px, transparent 1px var(--rdk-pattern-size));
   }
 
-  /* A grain, not a picture: three gradients at co-prime sizes never line up into a visible tile. */
-  .rdk-pattern--noise {
+  /* A weave: two sets of hairlines crossing, which reads as paper rather than as a grid. */
+  .rdk-pattern--texture {
     background-image:
-      radial-gradient(circle at 20% 30%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 70% 80%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 45% 55%, var(--rdk-pattern-ink) 0.5px, transparent 0.5px);
+      repeating-linear-gradient(45deg, var(--rdk-pattern-ink) 0 1px, transparent 1px calc(var(--rdk-pattern-size) / 2)),
+      repeating-linear-gradient(-45deg, var(--rdk-pattern-ink) 0 1px, transparent 1px calc(var(--rdk-pattern-size) / 2));
+    opacity: 0.35;
+  }
+
+  /* Graph paper: a fine grid and a stronger line every four cells. */
+  .rdk-pattern--graph-paper {
+    background-image:
+      linear-gradient(to right, var(--rdk-pattern-ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rdk-pattern-ink) 1px, transparent 1px),
+      linear-gradient(to right, var(--rdk-pattern-ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rdk-pattern-ink) 1px, transparent 1px);
     background-size:
-      calc(var(--rdk-pattern-size) * 3) calc(var(--rdk-pattern-size) * 3),
-      calc(var(--rdk-pattern-size) * 5) calc(var(--rdk-pattern-size) * 5),
-      calc(var(--rdk-pattern-size) * 7) calc(var(--rdk-pattern-size) * 7);
-    background-position: 0 0, 3px 7px, 11px 2px;
+      var(--rdk-pattern-size) var(--rdk-pattern-size),
+      var(--rdk-pattern-size) var(--rdk-pattern-size),
+      calc(var(--rdk-pattern-size) * 4) calc(var(--rdk-pattern-size) * 4),
+      calc(var(--rdk-pattern-size) * 4) calc(var(--rdk-pattern-size) * 4);
+    background-blend-mode: normal;
+  }
+
+  .rdk-pattern--diagonal-lines {
+    background-image: repeating-linear-gradient(45deg, var(--rdk-pattern-ink) 0 1px, transparent 1px calc(var(--rdk-pattern-size) / 2));
+  }
+
+  .rdk-pattern--diagonal-stripes {
+    background-image: repeating-linear-gradient(45deg, var(--rdk-pattern-ink) 0 calc(var(--rdk-pattern-size) / 2), transparent calc(var(--rdk-pattern-size) / 2) var(--rdk-pattern-size));
+  }
+
+  /* The five that a gradient cannot draw: a mask, filled with the same ink. */
+  .rdk-pattern--plus,
+  .rdk-pattern--hideout,
+  .rdk-pattern--hexagons,
+  .rdk-pattern--rain,
+  .rdk-pattern--bank-note,
+  .rdk-pattern--eyes {
+    background-color: var(--rdk-pattern-ink);
+    mask-repeat: repeat;
+    -webkit-mask-repeat: repeat;
+    mask-size: var(--rdk-pattern-size) var(--rdk-pattern-size);
+    -webkit-mask-size: var(--rdk-pattern-size) var(--rdk-pattern-size);
+  }
+
+  .rdk-pattern--plus {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cpath%20d='M12%207v10M7%2012h10'%20stroke='black'%20stroke-width='1.2'%20fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cpath%20d='M12%207v10M7%2012h10'%20stroke='black'%20stroke-width='1.2'%20fill='none'/%3E%3C/svg%3E");
+  }
+
+  .rdk-pattern--hideout {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cpath%20d='M7%207l10%2010M17%207L7%2017'%20stroke='black'%20stroke-width='1.1'%20fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cpath%20d='M7%207l10%2010M17%207L7%2017'%20stroke='black'%20stroke-width='1.1'%20fill='none'/%3E%3C/svg%3E");
+  }
+
+  .rdk-pattern--hexagons {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='24'%3E%3Cpath%20d='M4%202l6%203.5v7L4%2016l-6-3.5v-7zM16%2012l6%203.5v7L16%2026l-6-3.5v-7z'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='24'%3E%3Cpath%20d='M4%202l6%203.5v7L4%2016l-6-3.5v-7zM16%2012l6%203.5v7L16%2026l-6-3.5v-7z'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    mask-size: calc(var(--rdk-pattern-size) * 1.75) calc(var(--rdk-pattern-size) * 1.5);
+    -webkit-mask-size: calc(var(--rdk-pattern-size) * 1.75) calc(var(--rdk-pattern-size) * 1.5);
+  }
+
+  .rdk-pattern--rain {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='20'%3E%3Cpath%20d='M4%202L2%208M10%202L8%208M16%202l-2%206M4%2012l-2%206M10%2012l-2%206M16%2012l-2%206'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='20'%3E%3Cpath%20d='M4%202L2%208M10%202L8%208M16%202l-2%206M4%2012l-2%206M10%2012l-2%206M16%2012l-2%206'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    mask-size: calc(var(--rdk-pattern-size) * 1.25) calc(var(--rdk-pattern-size) * 1.25);
+    -webkit-mask-size: calc(var(--rdk-pattern-size) * 1.25) calc(var(--rdk-pattern-size) * 1.25);
+  }
+
+  .rdk-pattern--bank-note {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='16'%3E%3Cpath%20d='M0%208c4-6%208-6%2012%200s8%206%2012%200%208-6%2012%200'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='16'%3E%3Cpath%20d='M0%208c4-6%208-6%2012%200s8%206%2012%200%208-6%2012%200'%20stroke='black'%20stroke-width='1'%20fill='none'/%3E%3C/svg%3E");
+    mask-size: calc(var(--rdk-pattern-size) * 2) var(--rdk-pattern-size);
+    -webkit-mask-size: calc(var(--rdk-pattern-size) * 2) var(--rdk-pattern-size);
+  }
+
+  .rdk-pattern--eyes {
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cg%20stroke='black'%20stroke-width='1'%20fill='none'%3E%3Ccircle%20cx='6'%20cy='6'%20r='4'/%3E%3Ccircle%20cx='6'%20cy='6'%20r='1.2'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='4'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%3E%3Cg%20stroke='black'%20stroke-width='1'%20fill='none'%3E%3Ccircle%20cx='6'%20cy='6'%20r='4'/%3E%3Ccircle%20cx='6'%20cy='6'%20r='1.2'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='4'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    mask-size: calc(var(--rdk-pattern-size) * 1.5) calc(var(--rdk-pattern-size) * 1.5);
+    -webkit-mask-size: calc(var(--rdk-pattern-size) * 1.5) calc(var(--rdk-pattern-size) * 1.5);
   }
 }
