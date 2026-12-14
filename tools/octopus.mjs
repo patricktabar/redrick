@@ -25,7 +25,6 @@ const args = new Set(process.argv.slice(2));
 const paintBackground = args.has('--bg');
 const showCredit = !args.has('--no-credit');
 
-const BACKGROUND = [0x14, 0x10, 0x0e]; // warm black, the ground the art was drawn for
 const RAMP_END = RAMP.length - 1;
 
 const lines = ART.split('\n');
@@ -61,14 +60,18 @@ function colour(column, row, density) {
 }
 
 const reset = '\x1b[0m';
+// Built from a string: a literal ESC in a regex trips `no-control-regex`, and the escape is data here.
+const ESC = String.fromCharCode(27);
+// Any CSI sequence, not just colour: `\x1b[K` is three characters the width must not count.
+const ANSI = new RegExp(`${ESC}\\[[0-9;]*[A-Za-z]`, 'g');
 
 /**
  * The ground, top to bottom: the cool black the tint field was first drawn against, into the warm black
  * the art belongs on. A flat fill reads as a rectangle pasted over the terminal; a gradient reads as a
  * plate the drawing sits on.
  */
-const COOL = [0x0a, 0x0d, 0x12];
-const WARM = [0x14, 0x10, 0x0e];
+const COOL = [0x06, 0x0a, 0x18];
+const WARM = [0x1e, 0x15, 0x0f];
 const blend = (row, rows) => {
   const t = rows > 1 ? row / (rows - 1) : 0;
   return COOL.map((channel, index) => Math.round(channel + (WARM[index] - channel) * t));
@@ -98,7 +101,6 @@ const artRows = lines.map((line, row) => {
   return text;
 });
 
-const creditPlain = `REDRICK  ·  v${VERSION}  ·  github.com/patricktabar/redrick`;
 const creditAnsi = `REDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick`;
 
 // One column of ground on each side and one row above and below, so the plate never touches the terminal's
@@ -111,7 +113,7 @@ const rows = [
   '',
 ];
 const out = rows.map((text, row) => {
-  const plain = text.replace(/\x1b\[[0-9;]*m/g, '');
+  const plain = text.replace(ANSI, '');
   const padding = ' '.repeat(Math.max(0, width - plain.length - 1));
   const body = text || (row === rows.length - 1 && showCredit ? '' : '');
   return `${backgroundFor(row, rows.length)}${PAD}${body}${padding}\x1b[K${reset}`;
