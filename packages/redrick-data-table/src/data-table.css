@@ -65,9 +65,13 @@
   /*
    * The highlight lives on the cells, not the row: a row is one band of cells, and only cells can carry
    * a corner. That is what lets the top and bottom rows take the frame's radius.
+   *
+   * `:focus-within` is here because a row that opens has an open control inside it: the wash follows
+   * the link, so the row answers the keyboard the same way it answers the pointer.
    */
   .rdk-data-table .rdk-table tbody tr:hover > *,
-  .rdk-data-table .rdk-table tbody tr[data-hovered] > * {
+  .rdk-data-table .rdk-table tbody tr[data-hovered] > *,
+  .rdk-data-table .rdk-table tbody tr:focus-within > * {
     background: var(--rdk-color-bg-hover);
   }
 
@@ -340,5 +344,66 @@
   .rdk-data-table::-webkit-scrollbar-corner,
   .rdk-data-table .rdk-table__resizer-wrap::-webkit-scrollbar-corner {
     background: transparent;
+  }
+
+  /*
+   * A row that opens: the row header cell carries the one navigation target, and the target fills the
+   * cell so the hit area matches the thing you press. The rest of the band is the row's own pointer
+   * target — a second, wider affordance, not a second tab stop.
+   */
+  .rdk-data-table[data-row-action='true'] .rdk-table tbody tr {
+    cursor: pointer;
+  }
+
+  /* Fills the cell, so the empty space beside a short value is a press target too. */
+  .rdk-data-table__cell-hit {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    margin-inline: calc(var(--rdk-data-table-cell-x) * -1);
+    padding-inline: var(--rdk-data-table-cell-x);
+  }
+
+  .rdk-data-table__row-link {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    /* A button when the row has an action and no href, so it has to be told it is text. */
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+  }
+
+  .rdk-data-table__row-link:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  /*
+   * The selection bar is the toolbar's floating mode, not a new surface: same elevation, same rise.
+   * It clears the safe-area inset, because the actions sit where a phone's home indicator lives.
+   */
+  .rdk-data-table__selection .rdk-toolbar--floating {
+    inset-block-end: calc(var(--rdk-space-400) + env(safe-area-inset-bottom, 0px));
+    max-inline-size: calc(100vw - var(--rdk-space-400));
+    flex-wrap: wrap;
+  }
+
+  .rdk-data-table__selection-summary {
+    font-weight: var(--rdk-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-data-table__selection-total {
+    color: var(--rdk-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-data-table__selection-error {
+    color: var(--rdk-tone-danger-text);
+    font-size: var(--rdk-font-size-body-sm);
   }
 }

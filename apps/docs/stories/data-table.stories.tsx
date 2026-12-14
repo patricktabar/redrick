@@ -1,4 +1,5 @@
 import { Button } from '@patricktabar/redrick-react/button';
+import { useState } from 'react';
 import {
   DataTable,
   codeCell,
@@ -285,4 +286,125 @@ export const Virtualized: Story = {
       getRowId={(row: Deployment) => row.id}
     />
   ),
+};
+
+/** The row opens a record: the title is the link, the rest of the band is the pointer, and a cell's own controls keep their press. */
+const RowActionStory = () => {
+  const [opened, setOpened] = useState<string[]>([]);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', maxInlineSize: '72rem' }}>
+      <span
+        aria-live='polite'
+        style={{ color: 'var(--rdk-color-fg-muted)', fontSize: 'var(--rdk-font-size-body-sm)' }}
+      >
+        {opened.length ? `Opened: ${opened.join(', ')}` : 'No row opened yet.'}
+      </span>
+      <DataTable
+        label='Deployments you can open'
+        data={rows}
+        columns={[
+          ...columns,
+          {
+            id: 'quick',
+            header: 'Quick',
+            size: 220,
+            cell: ({ row }) => (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--rdk-space-100)' }}>
+                <Button
+                  size='sm'
+                  emphasis='outline'
+                  onPress={() => setOpened((previous) => [...previous, `promote ${row.original.name}`])}
+                >
+                  Promote
+                </Button>
+                <select
+                  aria-label={`Region for ${row.original.name}`}
+                  defaultValue='fra1'
+                  style={{
+                    padding: '2px var(--rdk-space-100)',
+                    border: '1px solid var(--rdk-color-border-default)',
+                    borderRadius: 'var(--rdk-radius-control)',
+                    background: 'var(--rdk-color-bg-surface)',
+                    color: 'var(--rdk-color-fg-default)',
+                    font: 'inherit',
+                  }}
+                >
+                  <option>fra1</option>
+                  <option>iad1</option>
+                  <option>sfo1</option>
+                </select>
+              </span>
+            ),
+          },
+        ]}
+        rowHeaderColumn='name'
+        rowAction={{ onAction: (row: Deployment) => setOpened((previous) => [...previous, row.id]) }}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  );
+};
+
+export const RowAction: Story = {
+  render: () => <RowActionStory />,
+};
+
+/**
+ * Both at once: the row still opens, and the checkbox column stays the only way to select. A press on
+ * the row never ticks a box — the precedence is declared, not left to whichever handler ran first.
+ */
+export const RowActionWithSelection: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: '72rem' }}>
+      <DataTable
+        {...base}
+        rowAction={{ href: (row: Deployment) => `#${row.id}` }}
+        selectionMode='multiple'
+        defaultSelectedKeys={['d2']}
+        getRowId={(row: Deployment) => row.id}
+      />
+    </div>
+  ),
+};
+
+/** Select a few rows: the bar arrives with the count, carries the caller's sum and actions, and leaves with the selection. */
+const SelectionBarStory = () => {
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div style={{ maxInlineSize: '72rem' }}>
+      <DataTable
+        {...base}
+        selectionMode='multiple'
+        getRowId={(row: Deployment) => row.id}
+        selectionBar={{
+          summary: (count) => `${count} selected`,
+          sum: '2.4 GB of build logs',
+          actions: (
+            <>
+              <Button
+                size='sm'
+                emphasis='outline'
+                onPress={() => setError('Archive failed. Nothing was changed — the selection is still here.')}
+              >
+                Archive
+              </Button>
+              <Button
+                size='sm'
+                onPress={() => setError(null)}
+              >
+                Promote
+              </Button>
+            </>
+          ),
+          error,
+          onClear: () => setError(null),
+          label: (row) => `Select ${row.name} (${row.status})`,
+        }}
+      />
+    </div>
+  );
+};
+
+export const SelectionBar: Story = {
+  render: () => <SelectionBarStory />,
 };

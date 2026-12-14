@@ -1,4 +1,10 @@
-export { DataTable, type DataTableProps, type DataTableSelectionMode } from './data-table.tsx';
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableRowAction,
+  type DataTableSelectionBar,
+  type DataTableSelectionMode,
+} from './data-table.tsx';
 export {
   codeCell,
   dateCell,

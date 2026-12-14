@@ -5,9 +5,10 @@
     "assets": 8192
   },
   "redrick-data-table": {
-    "js": 5120,
-    "css": 3072,
-    "assets": 3072
+    "js": 7168,
+    "css": 3840,
+    "assets": 3072,
+    "note": "rowAction and selectionBar: a link/button row header with its own press-and-tab path, and the floating selection surface. measured 4445 -> 6723 js, 2939 -> 3568 css (gzip bytes) on the change that added them"
   },
   "redrick-fonts": {
     "js": 0,
@@ -28,7 +29,7 @@
     "js": 113664,
     "css": 86016,
     "assets": 73728,
-    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, \u2026), which are API surface a consumer really receives",
+    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, …), which are API surface a consumer really receives",
     "exclude": [
       "dist/devtools/"
     ]
