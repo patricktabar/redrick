@@ -382,6 +382,7 @@
     outline-offset: -2px;
   }
 
+  /*
    * The creation slot. One band under the rows, inside the frame: a dashed rule and a full-width
    * button at rest, the caller's form in the same place while editing. It takes the frame's bottom
    * corners because it is the last surface in it, with or without the virtualizer.

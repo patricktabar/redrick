@@ -20,6 +20,14 @@ type Row = [string, string, Tier, string[], string[], FamilyEntry['axes']];
 /** Inventory of every family Redrick ships. Status is the progress bar, not the plan. */
 const rows: Row[] = [
   ['avatar', 'Avatar', 'A', [], ['Root', 'Image', 'Fallback', 'Group'], { size: true, variant: true, tone: true }],
+  [
+    'card',
+    'Card',
+    'A',
+    [],
+    ['Root', 'Media', 'Header', 'Body', 'Footer'],
+    { size: true, variant: true, tone: true },
+  ],
   ['close-button', 'CloseButton', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: false }],
   ['spinner', 'Spinner', 'A', [], ['Root'], { size: true, variant: true, tone: false }],
   ['button', 'Button', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: true }],

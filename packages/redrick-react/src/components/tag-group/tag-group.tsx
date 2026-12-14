@@ -133,10 +133,15 @@ export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   icon?: ReactNode;
   /** A face instead of an icon: assignees and people, where the image carries the identity. */
   avatar?: ReactNode;
+  /**
+   * What a screen reader says on the remove button. Defaults to `Remove`; pass the product's word so the
+   * announcement is not in a language the page is not written in.
+   */
+  removeLabel?: string;
 }
 
 const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
-  { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, avatar, ...props },
+  { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, avatar, removeLabel, ...props },
   ref,
 ) {
   const groupSize = useContext(TagSizeContext);
@@ -174,7 +179,9 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
             <CloseButton
               slot='remove'
               size='sm'
-              label='Remove'
+              // The package ships an English default; the product passes its own word — the label is read
+              // aloud, and a screen reader announcing "Remove" inside an Italian table is a bug.
+              label={removeLabel ?? 'Remove'}
               className='rdk-tag__remove'
             />
           ) : null}
