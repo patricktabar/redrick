@@ -108,6 +108,7 @@ const preview = {
     options: {
       storySort: {
         order: [
+          'Home',
           'Foundations',
           'Actions',
           'Forms',

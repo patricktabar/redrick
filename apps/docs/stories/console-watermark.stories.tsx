@@ -14,12 +14,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The opt-in API: `banner` on the provider, printed once when the tree mounts. */
+/** The default: the provider prints once when the tree mounts, unless `hideBanner` says otherwise. */
 export const Provider: Story = {
   render: () => (
-    <RedrickProvider banner>
+    <RedrickProvider>
       <p style={{ margin: 0, maxWidth: '34ch', fontSize: 14, lineHeight: 1.5 }}>
-        Printed once, on mount. Open the console — reload prints it again; re-rendering the story does not.
+        Printed once, on mount — no prop to ask for it. Open the console: reload prints it again; re-rendering the story does not.
       </p>
     </RedrickProvider>
   ),
