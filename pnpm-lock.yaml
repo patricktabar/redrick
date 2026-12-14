@@ -539,6 +539,12 @@ importers:
       lucide-react:
         specifier: ^1.82.0
         version: 1.82.0(@types/react@19.3.2)(react@19.3.1)
+      overlayscrollbars:
+        specifier: ^2.17.1
+        version: 2.17.1
+      overlayscrollbars-react:
+        specifier: ^0.5.8
+        version: 0.5.8(overlayscrollbars@2.17.1)(react@19.3.1)
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
@@ -3863,6 +3869,15 @@ packages:
 
   outdent@0.5.0:
     resolution: {integrity: sha512-/jHxFIzoMXdqPzTaCpFzAAWhpkSjZPF4Vsn6jAfNpmbH/ymsmd7Qc6VE9BGn0L6YMj6uwpQLxCECpus4ukKS9Q==}
+
+  overlayscrollbars-react@0.5.8:
+    resolution: {integrity: sha512-/O4yRQdLnagaN38klq9bK4QAVMjl9oipDstrSNtxZNU1ce54PO3+LARNYnfqikFJ/IgW5/WoYpSWMVWF13Zecw==}
+    peerDependencies:
+      overlayscrollbars: ^2.0.0
+      react: '>=16.8.0'
+
+  overlayscrollbars@2.17.1:
+    resolution: {integrity: sha512-EVBOsCB/BhvdP4WMLvIej8jHikJtGCxrWRBC8qX8xj3QmvSuY+PJgOr02du9Y2ad9dn9T8c7vp4MiMDQNWT9RQ==}
 
   oxc-parser@0.127.0:
     resolution: {integrity: sha512-bkgD4qHlN7WxLdX8bLXdaU54TtQtAIg/ZBAfm0aje/mo3MRDo3P0hZSgr4U7O3xfX+fQmR5AP04JS/TGcZLcFA==}
@@ -8201,6 +8216,13 @@ snapshots:
       word-wrap: 1.2.5
 
   outdent@0.5.0: {}
+
+  overlayscrollbars-react@0.5.8(overlayscrollbars@2.17.1)(react@19.3.1):
+    dependencies:
+      overlayscrollbars: 2.17.1
+      react: 19.3.1
+
+  overlayscrollbars@2.17.1: {}
 
   oxc-parser@0.127.0:
     dependencies:

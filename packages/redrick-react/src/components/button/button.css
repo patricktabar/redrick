@@ -14,6 +14,9 @@
     align-items: center;
     justify-content: center;
     gap: var(--rdk-space-100);
+    /* A button's label is one line. Without this the text wraps inside a fixed height and spills above and below
+     * the border — the box was built for one line, so the line must not break. */
+    white-space: nowrap;
     block-size: var(--rdk-button-height);
     padding-inline: var(--rdk-button-padding-x);
     border: 1px solid var(--rdk-button-border);
