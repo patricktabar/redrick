@@ -31,8 +31,8 @@
 
   .rdk-date__group[data-focus-within],
   .rdk-date__group:focus-within {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   /* A field that is its own control (no group around it) keeps the box and the ring. */
@@ -50,8 +50,8 @@
 
   .rdk-date__input[data-focus-within],
   .rdk-date__input:focus-within {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-date__group .rdk-date__input {

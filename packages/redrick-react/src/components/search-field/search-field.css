@@ -16,8 +16,8 @@
 
   .rdk-search[data-focus-within],
   .rdk-search:focus-within {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-search[data-disabled] {

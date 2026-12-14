@@ -41,8 +41,8 @@
   }
 
   .rdk-field__control[data-focus-visible] {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-field__control[data-invalid] {
@@ -70,8 +70,8 @@
   }
 
   .rdk-field__group:focus-within {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-field__group .rdk-field__control {
@@ -121,8 +121,8 @@
   }
 
   .rdk-field__clear:focus-visible {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-field__hint {

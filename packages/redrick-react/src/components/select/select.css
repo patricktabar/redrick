@@ -73,9 +73,10 @@
     border-color: var(--rdk-color-border-strong);
   }
 
+  /* Same as the ComboBox: border plus shadow, because an outlined corner and a bordered corner are two curves. */
   .rdk-select__trigger[data-focus-visible] {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-select__trigger[data-placeholder] .rdk-select__value {
@@ -100,12 +101,15 @@
 
   .rdk-select__popover {
     min-inline-size: var(--trigger-width);
+    /* Same reason as the ComboBox: a row fills the full width, so an unclipped surface shows square corners. */
+    overflow: hidden;
   }
 
   .rdk-select__list {
     max-block-size: calc(280px * var(--rdk-scale-space));
     overflow: auto;
     padding: var(--rdk-space-100);
+    border-radius: var(--rdk-radius-inset-surface);
     outline: none;
   }
 
