@@ -1,11 +1,40 @@
 <style>
   /*
-   * The manager's brand image is a 2.2:1 engraving, and Storybook renders it at its natural width —
-   * 150px tall enough to eat the sidebar header. Cap it: 40px tall is where the line work still reads.
+   * Inter, for the word next to the mark. The manager renders before the preview's stylesheet loads, so
+   * the family is declared here — served from `static/fonts/`, the same directory the mark comes from.
    */
-  .sidebar-header a img {
-    block-size: 40px;
+  @font-face {
+    font-family: 'Inter';
+    src: url('./fonts/inter-latin-wght.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  /*
+   * The manager's brand image is a 2.2:1 engraving, and Storybook renders it at its natural width —
+   * 150px tall enough to eat the sidebar header. Cap it: 36px tall is where the line work still reads
+   * and the word beside it can breathe.
+   */
+  .sidebar-header a[title] img {
+    block-size: 36px;
     inline-size: auto;
     max-inline-size: 120px;
+  }
+
+  /*
+   * The word next to the mark. Storybook prints `brandImage` *instead* of `brandTitle`, so the name has
+   * to come from CSS — the anchor keeps `title="Redrick"`, which is the hook, and `brandTitle` stays set
+   * for the document title and the a11y label.
+   */
+  .sidebar-header a[title] {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-header a[title]::after {
+    content: 'Redrick';
+    color: #b3232d;
+    font: 600 17px/1 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.01em;
   }
 </style>
