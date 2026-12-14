@@ -8,20 +8,28 @@ pnpm add @patricktabar/redrick-data-table
 ```
 
 ```tsx
-import { DataTable, numberCell, statusCell, titleCell } from '@patricktabar/redrick-data-table';
+import {
+  DataTable,
+  numberCell,
+  statusCell,
+  titleCell,
+  type DataTableColumn,
+} from '@patricktabar/redrick-data-table';
 import '@patricktabar/redrick-data-table/styles.css';
 
-const columns = [
+const columns: DataTableColumn<Service>[] = [
   { accessorKey: 'name', header: 'Service', cell: titleCell },
   { accessorKey: 'commits', header: 'Commits', cell: numberCell, meta: { align: 'end' } },
   { accessorKey: 'state', header: 'State', cell: statusCell },
 ];
 
-<DataTable data={rows} columns={columns} aria-label='Services' />;
+<DataTable data={rows} columns={columns} label='Services' />;
 ```
 
-State and `items` must be identity-stable between renders: TanStack memoises its row model against both,
-and a fresh object literal on every render is an infinite re-render, not an optimisation.
+`DataTableColumn<T>` is our own alias for TanStack's `ColumnDef` bound to the table's feature set, so a
+consumer's columns never name the engine's generics. Column and data identities must be stable between
+renders: the table keeps its state in atoms and compares the slices it is handed, so a fresh object literal
+on every render is a re-render loop, not an optimisation.
 
 ## Pairs with
 

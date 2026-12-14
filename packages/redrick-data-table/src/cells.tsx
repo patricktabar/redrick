@@ -1,5 +1,6 @@
-import type { CellContext } from '@tanstack/react-table';
+import type { CellContext, RowData } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
+import type { DataTableFeatures } from './data-table.tsx';
 
 export type CellTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
@@ -9,7 +10,7 @@ export type CellTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
  */
 
 /** Status or select: a tinted pill whose ink and border come from the tone roles, not the canvas. */
-export function statusCell<T>(context: CellContext<T, unknown>) {
+export function statusCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>) {
   const value = context.getValue();
   if (value == null || value === '') return <span className='rdk-data-table__empty'>—</span>;
   const meta = context.column.columnDef.meta as
@@ -27,7 +28,7 @@ export function statusCell<T>(context: CellContext<T, unknown>) {
 }
 
 /** Numbers are right-aligned and tabular, so columns of figures line up digit by digit. */
-export function numberCell<T>(context: CellContext<T, unknown>) {
+export function numberCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>) {
   const value = context.getValue();
   /* The em dash still right-aligns and keeps tabular figures: an empty cell in a numeric column is a
      number that is missing, not text. */
@@ -40,7 +41,7 @@ export function numberCell<T>(context: CellContext<T, unknown>) {
 }
 
 /** Dates keep the machine value in `dateTime` and the human value in the cell. */
-export function dateCell<T>(context: CellContext<T, unknown>) {
+export function dateCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>) {
   const value = context.getValue();
   if (value == null || value === '') return <span className='rdk-data-table__empty'>—</span>;
   const date = value instanceof Date ? value : new Date(String(value));
@@ -64,7 +65,7 @@ export function dateCell<T>(context: CellContext<T, unknown>) {
 }
 
 /** People: initials avatar plus name, the two things a row of owners is scanned for. */
-export function personCell<T>(context: CellContext<T, unknown>) {
+export function personCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>) {
   const value = context.getValue() as { name?: string; meta?: string } | string | null;
   if (!value) return <span className='rdk-data-table__empty'>—</span>;
   const name = typeof value === 'string' ? value : (value.name ?? '');
@@ -89,14 +90,14 @@ export function personCell<T>(context: CellContext<T, unknown>) {
 }
 
 /** The title column: the one cell that carries the row's identity, so it takes the default ink. */
-export function titleCell<T>(context: CellContext<T, unknown>): ReactNode {
+export function titleCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>): ReactNode {
   const value = context.getValue();
   if (value == null || value === '') return <span className='rdk-data-table__empty'>Untitled</span>;
   return <span className='rdk-data-table__title'>{String(value)}</span>;
 }
 
 /** Identifiers, branches and keys: mono, never wrapped. */
-export function codeCell<T>(context: CellContext<T, unknown>) {
+export function codeCell<TData extends RowData>(context: CellContext<DataTableFeatures, TData>) {
   const value = context.getValue();
   if (value == null || value === '') return <span className='rdk-data-table__empty'>—</span>;
   return <code className='rdk-data-table__code'>{String(value)}</code>;

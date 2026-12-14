@@ -10,8 +10,8 @@ import {
   statusCell,
   titleCell,
   type CellTone,
+  type DataTableColumn,
 } from '@patricktabar/redrick-data-table';
-import type { ColumnDef } from '@tanstack/react-table';
 import type { Meta, StoryObj } from '@storybook/react';
 
 interface Deployment {
@@ -51,7 +51,7 @@ const deployment = (index: number): Deployment => ({
 const rows: Deployment[] = Array.from({ length: 8 }, (_, index) => deployment(index));
 const manyRows: Deployment[] = Array.from({ length: 60 }, (_, index) => deployment(index));
 
-const columns: ColumnDef<Deployment, never>[] = [
+const columns: DataTableColumn<Deployment>[] = [
   { accessorKey: 'name', header: 'Deployment', cell: titleCell, size: 240 },
   {
     accessorKey: 'status',
