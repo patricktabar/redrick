@@ -23,7 +23,6 @@ import { SettingsPage } from './pages/settings.tsx';
 import { IconsTab } from './icons-tab.tsx';
 import { GalleryTab } from './gallery.tsx';
 import { PagePreview, TypeSpecimen } from './preview.tsx';
-import { BrandArt } from './brand-art.tsx';
 import { decodeState, encodeState } from './share.ts';
 import { studioToasts } from './toasts.ts';
 import './studio.css';
@@ -464,7 +463,6 @@ export function ThemeStudio() {
 
       <div className='studio__body'>
         <div className='rail'>
-          <BrandArt />
           <div className='rail__row'>
             <div
               className='rail__families'
