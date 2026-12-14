@@ -83,10 +83,15 @@
     background: var(--rdk-color-bg-field);
   }
 
+  /*
+   * The ring is the border plus a shadow, not an outline: an outline with an offset is drawn around the corner
+   * with its own curve, and on an 8px radius the two curves visibly disagree — the ring looks tighter than the
+   * field it is supposed to frame. A 1px shadow inherits the border-radius exactly, so they agree by construction.
+   */
   .rdk-combobox__group[data-focus-within],
   .rdk-combobox__group:focus-within {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
   .rdk-combobox__group[data-invalid] {
@@ -127,6 +132,9 @@
 
   .rdk-combobox__popover {
     min-inline-size: var(--trigger-width);
+    /* The list and its rows must not paint past the surface's corner: a square fill inside a rounded popover is
+     * the one place where a missing radius is visible at a glance. */
+    overflow: hidden;
   }
 
   .rdk-combobox__list {
@@ -138,7 +146,8 @@
 
   .rdk-combobox__item {
     padding: var(--rdk-space-150) var(--rdk-space-200);
-    border-radius: var(--rdk-radius-sm);
+    /* The nested radius of the surface, not the small one: 12px popover minus its 4px padding is 8. */
+    border-radius: var(--rdk-radius-inset-surface);
     font-size: var(--rdk-font-size-body-md);
     cursor: pointer;
     outline: none;
