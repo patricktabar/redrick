@@ -1,1 +1,7 @@
-export { ScrollArea, SCROLL_AREA_ORIENTATIONS, type ScrollAreaProps } from './scroll-area.tsx';
+export {
+  ScrollArea,
+  SCROLL_AREA_FADES,
+  SCROLL_AREA_ORIENTATIONS,
+  SCROLL_AREA_VARIANTS,
+  type ScrollAreaProps,
+} from './scroll-area.tsx';

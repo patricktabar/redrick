@@ -551,6 +551,8 @@
     "@radix-ui/react-slot": "1.5.0",
     "class-variance-authority": "0.7.1",
     "lucide-react": "^1.82.0",
+    "overlayscrollbars": "^2.17.1",
+    "overlayscrollbars-react": "^0.5.8",
     "prism-react-renderer": "^2.4.1",
     "qrcode-generator": "^2.0.4",
     "react-aria": "3.53.1",

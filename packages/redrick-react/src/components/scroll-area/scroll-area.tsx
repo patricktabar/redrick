@@ -1,31 +1,90 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
+import 'overlayscrollbars/overlayscrollbars.css';
 import { cx } from '../../lib/cx.ts';
 import './scroll-area.css';
 
 export const SCROLL_AREA_ORIENTATIONS = ['vertical', 'horizontal', 'both'] as const;
+export const SCROLL_AREA_VARIANTS = ['default', 'overlay'] as const;
+/** Which edges dissolve. `y` and `x` fade both ends of the axis; the single letters fade one edge. */
+export const SCROLL_AREA_FADES = ['none', 'y', 'x', 't', 'b', 's', 'e'] as const;
 
 export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
   /** Maximum height before the viewport scrolls; any CSS length. */
   maxHeight?: string;
   orientation?: (typeof SCROLL_AREA_ORIENTATIONS)[number];
+  /**
+   * `default` thins and tints the native scrollbar, so wheel, touch, keyboard and find-in-page keep working
+   * without a library. `overlay` draws the bar over the content and lets it fade — it costs a dependency and is
+   * for panels and sidebars, not for every list.
+   */
+  variant?: (typeof SCROLL_AREA_VARIANTS)[number];
+  /** A mask that dissolves the content at the edges, so a cut-off line does not read as the end of the list. */
+  fade?: (typeof SCROLL_AREA_FADES)[number];
+  /** How deep the fade runs. Defaults to 12% of the box, capped so tall panes stay subtle. */
+  fadeSize?: string;
 }
 
 /**
- * Styled scroll container. The scrollbar is thinned and tinted with tokens rather than replaced,
- * so wheel, touch, keyboard and find-in-page keep working without a JS scrollbar library.
+ * A scroll container. Two bars, one component.
+ *
+ * The default keeps the native scrollbar and only tints it: it is the cheapest thing that still scrolls, and it
+ * is what most surfaces should use. The overlay variant hands the bar to OverlayScrollbars so it can sit above
+ * the content and fade out — the difference is visible in a sidebar and invisible in a table, which is why both
+ * exist instead of one replacing the other.
  */
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { className, children, maxHeight, orientation = 'vertical', style, ...props },
+  {
+    className,
+    children,
+    maxHeight,
+    orientation = 'vertical',
+    variant = 'default',
+    fade = 'none',
+    fadeSize,
+    style,
+    ...props
+  },
   ref,
 ) {
+  const shared = {
+    'data-orientation': orientation,
+    'data-fade': fade === 'none' ? undefined : fade,
+    className: cx(
+      'rdk-scroll-area',
+      variant === 'overlay' && 'rdk-scroll-area--overlay',
+      className,
+    ),
+    style: { maxHeight, ...(fadeSize ? ({ '--rdk-scroll-fade': fadeSize } as Record<string, string>) : null), ...style },
+    ...props,
+  } as const;
+
+  if (variant === 'overlay') {
+    return (
+      <OverlayScrollbarsComponent
+        ref={ref as never}
+        element='div'
+        options={{
+          scrollbars: {
+            theme: 'rdk',
+            autoHide: 'leave',
+            autoHideDelay: 400,
+            clickScroll: true,
+          },
+          overflow: { x: orientation === 'horizontal' ? 'scroll' : 'hidden', y: orientation === 'vertical' ? 'scroll' : 'hidden' },
+        }}
+        {...shared}
+      >
+        {children}
+      </OverlayScrollbarsComponent>
+    );
+  }
+
   return (
     <div
       ref={ref}
-      data-orientation={orientation}
-      className={cx('rdk-scroll-area', className)}
-      style={{ maxHeight, ...style }}
-      {...props}
+      {...shared}
     >
       <div className='rdk-scroll-area__viewport'>{children}</div>
     </div>
