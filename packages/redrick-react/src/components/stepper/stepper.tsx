@@ -1,0 +1,112 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { cx } from '../../lib/cx.ts';
+import './stepper.css';
+
+export const STEPPER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
+export const STEPPER_STATUS = ['complete', 'current', 'upcoming', 'error'] as const;
+
+export type StepperOrientation = (typeof STEPPER_ORIENTATIONS)[number];
+export type StepStatus = (typeof STEPPER_STATUS)[number];
+
+export interface StepperProps extends Omit<HTMLAttributes<HTMLOListElement>, 'children'> {
+  orientation?: StepperOrientation;
+  /** What the list is called. "Progress" by default; a product with two of them needs to tell them apart. */
+  label?: string;
+  children?: ReactNode;
+}
+
+export interface StepProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children' | 'title'> {
+  /**
+   * The state of this step. Explicit, never derived from the index: deriving it makes "go back and fix step
+   * one" impossible to express, because a completed step is behind the current one either way.
+   */
+  status: StepStatus;
+  title: ReactNode;
+  /** One line under the title — what happens here, or the error that stopped it. */
+  description?: ReactNode;
+  /** Turns the step into a link: only where the flow allows going back. */
+  href?: string;
+  /** The index the step shows, when the numbering is not 1..n (a skipped step, a repeated branch). */
+  index?: number;
+}
+
+/**
+ * A wizard's sequence: where you are, what is done, what is left.
+ *
+ * The three states get three glyphs — a tick, a number, a muted number — because colour alone is not a state, and
+ * a stepper read in greyscale still has to work.
+ */
+const StepperRoot = forwardRef<HTMLOListElement, StepperProps>(function Stepper(
+  { className, orientation = 'horizontal', label = 'Progress', children, ...props },
+  ref,
+) {
+  return (
+    <ol
+      ref={ref}
+      aria-label={label}
+      className={cx('rdk-stepper', className)}
+      data-orientation={orientation}
+      {...props}
+    >
+      {children}
+    </ol>
+  );
+});
+
+const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
+  { className, status, title, description, href, index, ...props },
+  ref,
+) {
+  const glyph = status === 'complete' ? '✓' : status === 'error' ? '!' : index;
+
+  const content = (
+    <>
+      <span
+        className='rdk-stepper__marker'
+        aria-hidden='true'
+      >
+        {glyph}
+      </span>
+      <span className='rdk-stepper__body'>
+        <span className='rdk-stepper__title'>{title}</span>
+        {description ? <span className='rdk-stepper__description'>{description}</span> : null}
+      </span>
+    </>
+  );
+
+  return (
+    <li
+      ref={ref}
+      className={cx('rdk-stepper__step', className)}
+      data-status={status}
+      aria-current={status === 'current' ? 'step' : undefined}
+      {...props}
+    >
+      {href && status !== 'upcoming' ? (
+        <a
+          className='rdk-stepper__link'
+          href={href}
+        >
+          {content}
+        </a>
+      ) : (
+        <span className='rdk-stepper__face'>{content}</span>
+      )}
+    </li>
+  );
+});
+
+type StepperComponent = typeof StepperRoot & { Step: typeof Step };
+
+/**
+ * The live region is not in this component on purpose: the caller knows when a step changes, and a stepper that
+ * guesses would announce on every re-render. `announceStep` builds the sentence a screen reader needs.
+ */
+export function announceStep(current: number, total: number, title: string): string {
+  return `Step ${current} of ${total}: ${title}`;
+}
+
+StepperRoot.displayName = 'Stepper';
+Step.displayName = 'Stepper.Step';
+
+export const Stepper = Object.assign(StepperRoot, { Step }) as StepperComponent;

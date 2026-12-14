@@ -420,6 +420,11 @@
       "import": "./dist/components/status/index.js"
     },
     "./status/styles.css": "./dist/components/status/status.css",
+    "./stepper": {
+      "types": "./dist/components/stepper/index.d.ts",
+      "import": "./dist/components/stepper/index.js"
+    },
+    "./stepper/styles.css": "./dist/components/stepper/stepper.css",
     "./switch": {
       "types": "./dist/components/switch/index.d.ts",
       "import": "./dist/components/switch/index.js"
