@@ -2,6 +2,7 @@ import '@patricktabar/redrick-fonts/inter.css';
 import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-react/styles.css';
+import { printBanner } from '@patricktabar/redrick-react/devtools';
 import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
@@ -17,6 +18,12 @@ interface PresetManifest {
 
 const manifest = presets as PresetManifest;
 const familyName = (id: string) => manifest.families.find((family) => family.id === id)?.name ?? id;
+
+/**
+ * The docs are one of the system's own surfaces, so they print the watermark — once per iframe, on the
+ * first story rendered, not on every navigation.
+ */
+let bannerPrinted = false;
 
 /**
  * The toolbar lists the presets the packages actually ship, read from the manifest — a story is
@@ -67,6 +74,10 @@ const preview = {
       const id = (context.globals.theme as string) ?? 'redrick-light';
       const scheme = manifest.variants.find((variant) => variant.id === id)?.scheme ?? 'light';
       const lang = ((context.globals.lang as string) ?? 'it') as RealLang;
+      if (typeof window !== 'undefined' && !bannerPrinted) {
+        bannerPrinted = true;
+        printBanner();
+      }
       if (typeof document !== 'undefined') {
         document.documentElement.dataset.rdkTheme = id;
         document.documentElement.dataset.rdkScheme = scheme;
