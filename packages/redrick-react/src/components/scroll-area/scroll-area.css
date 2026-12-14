@@ -43,4 +43,60 @@
   .rdk-scroll-area__viewport::-webkit-scrollbar-track {
     background: transparent;
   }
+
+  /* ---- overlay variant: the bar sits above the content and leaves ---- */
+  .rdk-scroll-area--overlay {
+    position: relative;
+    max-block-size: inherit;
+  }
+
+  /* The theme is ours, not the library's default grey: same token as the native thumb, so the two variants match. */
+  .os-theme-rdk {
+    --os-size: var(--rdk-scrollbar-size, calc(8px * var(--rdk-scale-space)));
+    --os-padding-perpendicular: 2px;
+    --os-padding-axis: 2px;
+    --os-handle-border-radius: var(--rdk-radius-pill);
+    --os-handle-bg: var(--rdk-color-scrollbar-thumb);
+    --os-handle-bg-hover: var(--rdk-color-scrollbar-thumb-hover);
+    --os-handle-bg-active: var(--rdk-color-scrollbar-thumb-hover);
+    --os-track-bg: transparent;
+  }
+
+  /*
+   * The fade is a mask on the viewport, so it dissolves the content itself instead of painting a gradient over it —
+   * a gradient would have to know the surface colour, and a themed page has several.
+   */
+  .rdk-scroll-area {
+    --rdk-scroll-fade: min(12%, calc(40px * var(--rdk-scale-space)));
+  }
+
+  .rdk-scroll-area[data-fade='y'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='y'] .os-viewport {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--rdk-scroll-fade), #000 calc(100% - var(--rdk-scroll-fade)), transparent 100%);
+  }
+
+  .rdk-scroll-area[data-fade='x'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='x'] .os-viewport {
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--rdk-scroll-fade), #000 calc(100% - var(--rdk-scroll-fade)), transparent 100%);
+  }
+
+  .rdk-scroll-area[data-fade='t'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='t'] .os-viewport {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--rdk-scroll-fade));
+  }
+
+  .rdk-scroll-area[data-fade='b'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='b'] .os-viewport {
+    mask-image: linear-gradient(to top, transparent 0, #000 var(--rdk-scroll-fade));
+  }
+
+  .rdk-scroll-area[data-fade='s'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='s'] .os-viewport {
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--rdk-scroll-fade));
+  }
+
+  .rdk-scroll-area[data-fade='e'] .rdk-scroll-area__viewport,
+  .rdk-scroll-area[data-fade='e'] .os-viewport {
+    mask-image: linear-gradient(to left, transparent 0, #000 var(--rdk-scroll-fade));
+  }
 }

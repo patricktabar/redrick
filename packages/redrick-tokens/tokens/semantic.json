@@ -4,7 +4,7 @@
       "canvas": {
         "$type": "color",
         "$value": "{color.neutral.3}",
-        "$description": "The page itself. Step 3 in light, step 2 in dark \u2014 the ladder is resolved per scheme by the theme."
+        "$description": "The page itself. Step 3 in light, step 2 in dark — the ladder is resolved per scheme by the theme."
       },
       "surface": {
         "$type": "color",
@@ -132,7 +132,7 @@
       "face": {
         "$type": "color",
         "$value": "#1b1b1f",
-        "$description": "A payment card is an image of an object, not a surface of the page: it stays dark in both schemes, like a physical card in your hand. Fixed value on purpose \u2014 a ramp would invert it into a white card in dark mode."
+        "$description": "A payment card is an image of an object, not a surface of the page: it stays dark in both schemes, like a physical card in your hand. Fixed value on purpose — a ramp would invert it into a white card in dark mode."
       },
       "ink": {
         "$type": "color",
@@ -163,6 +163,18 @@
       "$type": "color",
       "$value": "color-mix(in oklab, {color.neutral.12} 10%, transparent)",
       "$description": "One-pixel inner edge that makes a frosted surface catch light instead of looking flat."
+    },
+    "scrollbar": {
+      "thumb": {
+        "$type": "color",
+        "$value": "color-mix(in oklch, {color.accent.9} 38%, {color.fg.default})",
+        "$description": "The scrollbar thumb: the accent at low chroma over the ink of the page. Full saturation is rejected on purpose — the thumb is chrome, and a saturated one competes with the primary action on every long page."
+      },
+      "thumb-hover": {
+        "$type": "color",
+        "$value": "color-mix(in oklch, {color.accent.9} 58%, {color.fg.default})",
+        "$description": "The thumb under the pointer: the same mixture, louder, so the bar answers before it is grabbed."
+      }
     }
   },
   "tone": {

@@ -52,7 +52,31 @@ The five families that make a thread, and the rule for which one does what.
 Set `aria-busy` on the content while a reply streams — the scroller does not guess, and a screen reader that
 is told "busy" waits for the finished turn instead of reading every fragment.
 
+## The work around the thread
+
+The thread is wave H; the rest of an agent surface shipped with waves I and J, and the doc that said otherwise
+was three releases out of date.
+
+| Family | What it owns |
+| --- | --- |
+| `Trace` | the agent's steps — `steps`, `plan`, `reasoning`, each an item with a tone and a duration |
+| `Marker` | a checkpoint on the thread: a title, a status, an optional icon |
+| `Artifact` | a work product beside the thread — a file, a diff, a preview, with a header and actions |
+| `Commit` | a change the agent made: hash, message, files, and the diff it touched |
+| `Agent` | who is speaking: name, role, model, capabilities |
+| `Attachment` | what the reader handed over, and its upload state |
+| `PromptInput` | the composer: text, attachments, a send action, a stop action while streaming |
+| `SpeechInput`, `AudioPlayer` | the spoken half of the same conversation |
+
+`Guides/Canvas` takes the next step: `CanvasNode` plus React Flow documents the board the agent works on.
+
 ## What is still missing
 
-`trace` (the agent's steps), `artifact` (a work product beside the thread), `commit` and `agent` — wave I and J
-in the roadmap.
+Honestly, and short:
+
+- **Citations.** An answer that points at its sources has no family: today it is a list of `Link`s with no
+  numbering, no hover target on the sentence, and no shared state between the two.
+- **A feedback row.** Thumbs, regenerate, copy — assembled by hand from `Toolbar` and `Button` on every product.
+- **Suggested prompts.** The chips under an empty composer are `Button`s today; they have no group, no wrap
+  rule and no keyboard order of their own.
+- **Per-turn actions.** Retry, edit, branch-from-here: `Message` has no actions slot, so each product adds one.
