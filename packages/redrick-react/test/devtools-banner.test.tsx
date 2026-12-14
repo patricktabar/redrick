@@ -136,7 +136,8 @@ describe('emojiSupported', () => {
 });
 
 describe('RedrickProvider', () => {
-  it('prints nothing unless banner is set', () => {
+  it('prints by default in development', () => {
+    stubMedia(false);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     render(
       <RedrickProvider>
@@ -144,10 +145,38 @@ describe('RedrickProvider', () => {
       </RedrickProvider>,
     );
     expect(screen.getByText('app')).toBeInTheDocument();
+    // One block is two lines: the art and the version line.
+    expect(log).toHaveBeenCalledTimes(2);
+  });
+
+  it('stays silent when the app says so', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    render(
+      <RedrickProvider banner={false}>
+        <span>app</span>
+      </RedrickProvider>,
+    );
+    expect(screen.getByText('app')).toBeInTheDocument();
     expect(log).not.toHaveBeenCalled();
   });
 
-  it('prints once when banner is set, even under StrictMode, and not again on re-render', () => {
+  it('stays silent in a production build', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const env = process.env;
+    process.env = { ...env, NODE_ENV: 'production' };
+    try {
+      render(
+        <RedrickProvider>
+          <span>app</span>
+        </RedrickProvider>,
+      );
+      expect(log).not.toHaveBeenCalled();
+    } finally {
+      process.env = env;
+    }
+  });
+
+  it('prints once even under StrictMode, and not again on re-render', () => {
     stubMedia(false);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
 
@@ -160,7 +189,6 @@ describe('RedrickProvider', () => {
     );
     const { rerender } = render(tree);
 
-    // One block is two lines: the wordmark and the version line.
     expect(log).toHaveBeenCalledTimes(2);
     rerender(tree);
     expect(log).toHaveBeenCalledTimes(2);
