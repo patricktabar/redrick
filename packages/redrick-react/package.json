@@ -195,6 +195,11 @@
       "import": "./dist/components/disclosure/index.js"
     },
     "./disclosure/styles.css": "./dist/components/disclosure/disclosure.css",
+    "./editable": {
+      "types": "./dist/components/editable/index.d.ts",
+      "import": "./dist/components/editable/index.js"
+    },
+    "./editable/styles.css": "./dist/components/editable/editable.css",
     "./file-trigger": {
       "types": "./dist/components/file-trigger/index.d.ts",
       "import": "./dist/components/file-trigger/index.js"

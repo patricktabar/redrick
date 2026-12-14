@@ -1,0 +1,158 @@
+@layer rdk.components {
+  /*
+   * The editable sets no type of its own. Preview and field inherit the caller's family, size, weight and
+   * line-height, so a title stays a title while it is being edited instead of collapsing into a control.
+   */
+  .rdk-editable {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  .rdk-editable__label {
+    inline-size: 100%;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-editable__preview {
+    display: inline;
+    max-inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-inset);
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: text;
+    transition:
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      box-shadow var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  /* The affordance is a wash, not a border: a border would move the text when it appears. */
+  .rdk-editable__preview:hover {
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 7%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--rdk-color-accent-9) 7%, transparent);
+  }
+
+  /*
+   * Keyboard focus is the same wash the pointer gets, only firmer, with the accent rule underneath. No ring:
+   * a box around a line of title text reads as a control, and this is text that happens to be editable.
+   *
+   * The wash alone is not an indicator — the light accent tints sit at 1.2:1 against the surface, far below the
+   * 3:1 a focus indicator needs — so the rule is part of the state, not decoration: accent-9 is 4.8:1.
+   */
+  .rdk-editable__preview:focus-visible {
+    outline: none;
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 10%, transparent);
+    box-shadow: inset 0 -2px 0 var(--rdk-color-accent-9);
+  }
+
+  .rdk-editable__preview[data-placeholder] {
+    color: var(--rdk-color-fg-muted);
+    font-style: italic;
+  }
+
+  .rdk-editable[data-disabled] .rdk-editable__preview {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .rdk-editable[data-readonly] .rdk-editable__preview {
+    cursor: default;
+  }
+
+  .rdk-editable__input {
+    /* The field hugs its text, so the editor sits where the words are instead of painting a band across the
+     * column. Where `field-sizing` is not supported the width falls back to full, which is wider but not broken. */
+    inline-size: auto;
+    field-sizing: content;
+    min-inline-size: 1ch;
+    max-inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-inset);
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 7%, transparent);
+    /* The same type as the preview: anything else makes the text jump when the editor opens. */
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    box-shadow: inset 0 -1px 0 var(--rdk-color-accent-9);
+  }
+
+  .rdk-editable__input:focus {
+    outline: none;
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 10%, transparent);
+    box-shadow: inset 0 -2px 0 var(--rdk-color-accent-9);
+  }
+
+  .rdk-editable__input[hidden] {
+    display: none;
+  }
+
+  .rdk-editable[data-invalid] .rdk-editable__input {
+    box-shadow: inset 0 -2px 0 var(--rdk-color-fg-danger);
+  }
+
+  textarea.rdk-editable__input {
+    resize: none;
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  .rdk-editable[data-editing] .rdk-editable__preview {
+    display: none;
+  }
+
+  .rdk-editable__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-50);
+  }
+
+  .rdk-editable__control {
+    padding: var(--rdk-space-25) var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    cursor: pointer;
+  }
+
+  .rdk-editable__control:hover {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-editable__control--submit {
+    border-color: transparent;
+    background: var(--rdk-color-accent-9);
+    color: var(--rdk-color-fg-on-accent);
+  }
+
+  .rdk-editable__control--submit:hover {
+    background: var(--rdk-color-accent-10);
+  }
+
+  .rdk-editable__control:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-editable__preview {
+      transition: none;
+    }
+  }
+}
