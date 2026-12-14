@@ -60,7 +60,9 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+          # No `registry-url`: it writes `_authToken=${NODE_AUTH_TOKEN}` into .npmrc, and with no token in
+          # this workflow that line is empty — npm then reports "not logged in" instead of exchanging the
+          # OIDC token. npm already defaults to registry.npmjs.org.
 
       # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
       # with the runner's Node is not a version we control. Pin the floor, not a floating latest.

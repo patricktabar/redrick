@@ -265,9 +265,18 @@ function publish() {
   if (manifest.decisions?.length) {
     fail(`verify left ${manifest.decisions.length} decision(s) open — resolve them, then verify again`);
   }
+  /*
+   * Two ways to be allowed to publish: a session (a person on their machine) or a trusted publisher
+   * (CI, where GitHub hands npm a short-lived OIDC token). `npm whoami` only answers the first, so
+   * requiring it made every OIDC release die before it uploaded anything — which is exactly what
+   * 0.9.0's first attempt did.
+   */
+  const oidc = Boolean(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
   const whoami = tryRun('npm', ['whoami']);
-  if (!whoami) fail('npm is not logged in (npm login, with 2FA available)');
-  console.log(`publishing ${manifest.packages.length} packages as ${whoami}, version ${manifest.versions.join(', ')}`);
+  if (!whoami && !oidc) fail('npm is not logged in and no OIDC token request is available (npm login, with 2FA available)');
+  console.log(
+    `publishing ${manifest.packages.length} packages as ${whoami ?? 'the trusted publisher (OIDC)'}, version ${manifest.versions.join(', ')}`,
+  );
 
   const tag = flags.has('--tag-next') ? 'next' : 'latest';
   const version = manifest.versions[0];
