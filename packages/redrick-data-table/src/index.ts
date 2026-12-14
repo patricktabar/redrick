@@ -5,6 +5,7 @@ export {
   type DataTableSelectionBar,
   type DataTableSelectionMode,
 } from './data-table.tsx';
+export type { DataTableAddRowProps } from './add-row.tsx';
 export {
   codeCell,
   dateCell,

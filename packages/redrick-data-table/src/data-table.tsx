@@ -25,6 +25,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
 import { IconChevronRight, IconX } from '@patricktabar/redrick-react';
 import { TableLayout, Virtualizer, type Key, type Selection, type SortDescriptor } from 'react-aria-components';
+import { AddRow, type DataTableAddRowProps } from './add-row.tsx';
 import './data-table.css';
 
 export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
@@ -131,6 +132,12 @@ export interface DataTableProps<T> {
    * actions. It appears with the selection and leaves with it, and it never takes focus on appear.
    */
   selectionBar?: DataTableSelectionBar<T>;
+  /**
+   * A row created in place: a full-width button under the rows at rest, the caller's editor in the
+   * same band while editing. It renders after the table, inside the table's frame, so it does not
+   * enter the virtualizer's fixed row height.
+   */
+  addRow?: DataTableAddRowProps;
   className?: string;
 }
 
@@ -165,6 +172,7 @@ export function DataTable<T>({
   maxHeight,
   rowAction,
   selectionBar,
+  addRow,
   className,
 }: DataTableProps<T>) {
   // A table that passes neither feature keeps React Aria's selection exactly as it was: uncontrolled
@@ -537,6 +545,7 @@ export function DataTable<T>({
         ) : (
           grid
         )}
+        {addRow ? <AddRow {...addRow} /> : null}
       </div>
       {selectionBar && count > 0 ? (
         <div

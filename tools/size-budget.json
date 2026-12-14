@@ -7,8 +7,8 @@
   "redrick-data-table": {
     "js": 7168,
     "css": 3840,
-    "assets": 3072,
-    "note": "rowAction and selectionBar: a link/button row header with its own press-and-tab path, and the floating selection surface. measured 4445 -> 6723 js, 2939 -> 3568 css (gzip bytes) on the change that added them"
+    "assets": 3584,
+    "note": "rowAction, selectionBar and addRow: a link/button row header with its own press-and-tab path, the floating selection surface, and the in-frame creation slot. measured on the tree that has all three"
   },
   "redrick-fonts": {
     "js": 0,
