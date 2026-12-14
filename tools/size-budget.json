@@ -28,7 +28,7 @@
   },
   "redrick-react": {
     "js": 125500,
-    "css": 92000,
+    "css": 92500,
     "assets": 80000,
     "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, …), which are API surface a consumer really receives. Raised for the Card family, the multiple-mode pickers, Editable and TransferList: a family is new surface, not a refactor.",
     "exclude": [

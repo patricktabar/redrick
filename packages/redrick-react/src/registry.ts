@@ -29,6 +29,14 @@ const rows: Row[] = [
     { size: false, variant: false, tone: false },
   ],
   [
+    'stepper',
+    'Stepper',
+    'A',
+    [],
+    ['Root', 'Step'],
+    { size: false, variant: true, tone: false },
+  ],
+  [
     'card',
     'Card',
     'A',
