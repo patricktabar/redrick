@@ -29,6 +29,14 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   isIconOnly?: boolean;
   /** Corner treatment of an icon-only button. `square` follows the control ladder, `circle` is round. */
   shape?: (typeof BUTTON_SHAPES)[number];
+  /**
+   * Keep a disabled button in the tab order, so it can be focused and say why it is disabled.
+   *
+   * A native `disabled` button cannot be reached by keyboard or screen reader at all, so a tooltip, a hint
+   * or an `aria-describedby` explaining the reason never reaches anyone (WCAG 3.3.1). With this on, the button
+   * renders `aria-disabled` instead of the attribute and simply does not fire `onPress`.
+   */
+  isFocusableWhenDisabled?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -44,15 +52,25 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     isPending,
     isIconOnly = false,
     shape = 'square',
+    isDisabled,
+    isFocusableWhenDisabled = false,
+    onPress,
     ...props
   },
   ref,
 ) {
   const resolved = emphasis ?? variant ?? 'solid';
+  /* An unreachable control cannot explain itself: `aria-disabled` keeps it focusable, and dropping `onPress`
+   * is what makes it inert — the native `disabled` attribute would have done both at once. */
+  const softDisabled = Boolean(isDisabled && isFocusableWhenDisabled);
   return (
     <RACButton
       ref={ref}
       isPending={isPending}
+      isDisabled={softDisabled ? undefined : isDisabled}
+      aria-disabled={softDisabled ? true : undefined}
+      data-disabled={softDisabled ? '' : undefined}
+      onPress={softDisabled ? undefined : onPress}
       data-emphasis={resolved}
       // A gradient fill is a surface, not a state: it takes the tone's two ramp stops from the
       // shared utility, so a theme that moves the accent moves the button with it.
@@ -79,7 +97,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           `rdk-button--${resolved}`,
           `rdk-button--${size}`,
           `rdk-button--tone-${tone}`,
-          renderProps.isDisabled && 'is-disabled',
+          (renderProps.isDisabled || softDisabled) && 'is-disabled',
           typeof className === 'function' ? className(renderProps) : className,
         )
       }

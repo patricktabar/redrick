@@ -105,6 +105,21 @@ export const States: Story = {
       >
         Disabled
       </Button>
+      {/* Reachable on purpose: a disabled control that cannot be focused cannot say why it is disabled. */}
+      <Button
+        {...args}
+        isDisabled
+        isFocusableWhenDisabled
+        aria-describedby='publish-hint'
+      >
+        Disabled, explainable
+      </Button>
+      <span
+        id='publish-hint'
+        style={{ alignSelf: 'center', fontSize: 'var(--rdk-font-size-body-sm)', color: 'var(--rdk-color-fg-muted)' }}
+      >
+        Ask an admin for the publish permission
+      </span>
       <Button
         {...args}
         isPending
