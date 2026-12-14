@@ -30,6 +30,9 @@ const RAMP_END = RAMP.length - 1;
 
 const lines = ART.split('\n');
 const columns = Math.max(...lines.map((line) => line.length));
+// The block is a rectangle: the art's own width, or the terminal's when it is wider — a ragged right edge
+// is what a background looks like when only the drawn cells are painted.
+const width = Math.max(columns, process.stdout.columns ?? 0);
 
 /** Warm core, magenta mid, blue edges — density is the light. */
 function colour(column, row, density) {
@@ -55,6 +58,7 @@ function colour(column, row, density) {
 }
 
 const reset = '\x1b[0m';
+const padding_for = (count) => ' '.repeat(Math.max(0, count));
 const background = paintBackground ? `\x1b[48;2;${BACKGROUND.join(';')}m` : '';
 const out = [];
 
@@ -78,13 +82,16 @@ for (const [row, line] of lines.entries()) {
     }
     text += char;
   }
-  out.push(`${text}${reset}${background}`);
+  const padding = ' '.repeat(Math.max(0, width - line.length));
+  out.push(`${text}${background}${padding}${reset}`);
 }
 
 if (showCredit) {
   // Uppercase: the console watermark is a wordmark, and a wordmark is set in caps.
-  out.push('');
-  out.push(`${background}\x1b[38;2;217;201;182mREDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick${reset}`);
+  const credit = `REDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick`;
+  const plain = 'REDRICK  ·  v' + VERSION + '  ·  github.com/patricktabar/redrick';
+  out.push(`${background}${padding_for(width)}${reset}`);
+  out.push(`${background}\x1b[38;2;217;201;182m${credit}${padding_for(width - plain.length)}${reset}`);
 }
 
 process.stdout.write(`${out.join('\n')}\n`);

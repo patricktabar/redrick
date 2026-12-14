@@ -1639,3 +1639,44 @@ body {
 .rail__more[aria-expanded='true'] .rail__chevron {
   rotate: 180deg;
 }
+
+/*
+ * The octopus card. It keeps its own dark ground on every theme, because the art encodes light in its
+ * density: inverted onto the light surface it reads as a watercolour instead of an engraving.
+ */
+.brand-art {
+  /* The card hugs the drawing: at 56 columns it is ~340px, not the width of the rail. */
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--rdk-space-200));
+  margin: var(--rdk-space-200) var(--rdk-space-200) 0;
+  padding: 12px 12px 10px;
+  border-radius: var(--rdk-radius-md);
+  background: #14100e;
+  overflow: hidden;
+}
+
+.brand-art__pre {
+  margin: 0;
+  font-family: var(--rdk-font-family-mono);
+  font-size: 9px;
+  line-height: 8px;
+  white-space: pre;
+  letter-spacing: 0;
+}
+
+.brand-art__credit {
+  margin: 10px 0 0;
+  font-family: var(--rdk-font-family-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #a3907f;
+}
+
+.brand-art__credit a {
+  color: #e0603f;
+  text-decoration: none;
+}
+
+.brand-art__credit a:hover {
+  text-decoration: underline;
+}
