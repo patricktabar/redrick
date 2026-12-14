@@ -16,6 +16,22 @@ export const Playground: Story = {
   ),
 };
 
+/** The two carets side by side: the wedge is the old one, the rounded one blends into the bubble. */
+export const Arrows: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 48, alignItems: 'center' }}>
+      <Tooltip.Trigger>
+        <Button emphasis='outline'>Rounded</Button>
+        <Tooltip.Root>Two fillets and a tip: the bubble grows a peak</Tooltip.Root>
+      </Tooltip.Trigger>
+      <Tooltip.Trigger>
+        <Button emphasis='outline'>Wedge</Button>
+        <Tooltip.Root arrow='wedge'>The plain triangle, for dense chrome</Tooltip.Root>
+      </Tooltip.Trigger>
+    </div>
+  ),
+};
+
 export const CustomArrow: Story = {
   render: () => (
     <Tooltip.Trigger>

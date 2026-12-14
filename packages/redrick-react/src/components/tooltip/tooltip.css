@@ -37,20 +37,24 @@
    * control or hide inside the chip, where its fill is the chip's fill. A five-pixel margin opens the gap
    * that React Aria's caret already expects, and the caret becomes visible again.
    */
+  .rdk-tooltip[data-arrow='rounded'] {
+    --rdk-tooltip-arrow-gap: 10px;
+  }
+
   .rdk-tooltip[data-placement='bottom'] {
-    margin-block-start: 5px;
+    margin-block-start: var(--rdk-tooltip-arrow-gap, 5px);
   }
 
   .rdk-tooltip[data-placement='top'] {
-    margin-block-end: 5px;
+    margin-block-end: var(--rdk-tooltip-arrow-gap, 5px);
   }
 
   .rdk-tooltip[data-placement='left'] {
-    margin-inline-end: 5px;
+    margin-inline-end: var(--rdk-tooltip-arrow-gap, 5px);
   }
 
   .rdk-tooltip[data-placement='right'] {
-    margin-inline-start: 5px;
+    margin-inline-start: var(--rdk-tooltip-arrow-gap, 5px);
   }
 
   .rdk-tooltip__arrow {
@@ -60,7 +64,15 @@
 
   .rdk-tooltip__arrow svg {
     display: block;
+  }
+
+  .rdk-tooltip__arrow [data-part='fill'] {
     fill: var(--rdk-tooltip-bg);
+  }
+
+  /* A tooltip is filled, not outlined: the stroke path is only there for the popover's hairline. */
+  .rdk-tooltip__arrow [data-part='stroke'] {
+    display: none;
   }
 
   .rdk-tooltip__arrow[data-placement='bottom'] svg {

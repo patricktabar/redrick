@@ -11,6 +11,7 @@ import {
   type TextProps,
 } from 'react-aria-components';
 import { forwardRef } from 'react';
+import { Caret, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
 import './popover.css';
 
@@ -41,7 +42,18 @@ const Root = forwardRef<HTMLDivElement, PopoverRootProps>(function PopoverRoot(
   );
 });
 
-const Arrow = () => <RACArrow className='rdk-popover__arrow' />;
+/**
+ * The pointer, and its placement is React Aria's: the same caret is rotated by `data-placement`, so a panel that
+ * moves from below its trigger to above it does not change shape.
+ */
+const Arrow = ({ shape = 'rounded' }: { shape?: CaretShape } = {}) => (
+  <RACArrow
+    className='rdk-popover__arrow'
+    data-shape={shape}
+  >
+    <Caret shape={shape} />
+  </RACArrow>
+);
 
 const Panel = forwardRef<HTMLDivElement, DialogProps>(function PopoverPanel({ className, ...props }, ref) {
   return (

@@ -6,6 +6,7 @@ import {
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
+import { Caret, CARET_SHAPES, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
 import './tooltip.css';
 
@@ -17,31 +18,33 @@ export interface TooltipRootProps extends TooltipProps {
    * describes. Turn it off for a tooltip pinned to a region rather than to a single control.
    */
   hideArrow?: boolean;
+  /**
+   * `rounded` is two concave fillets and a rounded tip, which reads as part of the bubble; `wedge` is the plain
+   * triangle — sharper and half the height, for dense chrome where ten pixels is a lot.
+   */
+  arrow?: CaretShape;
 }
 
-/** The default caret: a 10×5 wedge that points at the trigger and takes the tooltip's fill. */
-function DefaultArrow() {
+/** The default caret: it points at the trigger and takes the tooltip's fill. */
+function DefaultArrow({ shape }: { shape: CaretShape }) {
   return (
-    <RACArrow className='rdk-tooltip__arrow'>
-      <svg
-        width='10'
-        height='5'
-        viewBox='0 0 10 5'
-        aria-hidden='true'
-      >
-        <path d='M0 0 L5 5 L10 0 Z' />
-      </svg>
+    <RACArrow
+      className='rdk-tooltip__arrow'
+      data-shape={shape}
+    >
+      <Caret shape={shape} />
     </RACArrow>
   );
 }
 
 const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
-  { className, hideArrow = false, children, ...props },
+  { className, hideArrow = false, arrow = 'rounded', children, ...props },
   ref,
 ) {
   return (
     <RACTooltip
       ref={ref}
+      data-arrow={hideArrow ? 'none' : arrow}
       className={(renderProps) =>
         cx('rdk-tooltip', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -49,7 +52,7 @@ const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
     >
       {(renderProps) => (
         <>
-          {hideArrow ? null : <DefaultArrow />}
+          {hideArrow ? null : <DefaultArrow shape={arrow} />}
           {typeof children === 'function' ? children(renderProps) : children}
         </>
       )}
