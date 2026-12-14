@@ -1,14 +1,28 @@
 import {
+  aggregationFn_extent,
+  aggregationFn_sum,
+  columnGroupingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  coreFeatures,
+  createExpandedRowModel,
+  createGroupedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getExpandedRowModel,
-  getGroupedRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowAggregationFeature,
+  rowExpandingFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
   type ColumnDef,
+  type ColumnDefTemplate,
+  type ColumnVisibilityState,
   type ExpandedState,
+  type RowData,
   type SortingState,
-  type VisibilityState,
 } from '@tanstack/react-table';
 import {
   useMemo,
@@ -29,6 +43,61 @@ import { AddRow, type DataTableAddRowProps } from './add-row.tsx';
 import './data-table.css';
 
 export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
+
+/*
+ * The React adapter (`useTable`) injects the reactivity binding itself, so the slot is dropped here rather
+ * than spread: it is declared optional on `coreFeatures` only because the core is framework-agnostic, and
+ * carrying it into our object type would make the emitted declaration depend on a table-core subpath.
+ */
+const { coreReactivityFeature: _reactivity, ...core } = coreFeatures;
+
+/**
+ * The features this table turns on, named once.
+ *
+ * In v9 a feature is what installs its state slice, its column options and its row-model stage — so this
+ * list *is* the engine: sorting (`sorting` + the sorted row model), grouping with the aggregation the group
+ * rows read, expanding (`expanded` + the expanded row model), column visibility (`columnVisibility`) and
+ * sizing (the `size`/`minSize` a column declares and the width a header reports).
+ *
+ * Only what the surface uses. No filtering, pagination, pinning or selection: those would be dead weight in
+ * every consumer's bundle, and React Aria owns selection here anyway.
+ */
+const features = tableFeatures({
+  ...core,
+  rowSortingFeature,
+  rowAggregationFeature,
+  columnGroupingFeature,
+  rowExpandingFeature,
+  columnVisibilityFeature,
+  columnSizingFeature,
+  sortedRowModel: createSortedRowModel(),
+  groupedRowModel: createGroupedRowModel(),
+  expandedRowModel: createExpandedRowModel(),
+  // `sortFn: 'auto'` is the default on every column, and it looks its choice up in this registry: without
+  // these three a string or date column would fall back to `basic` (or warn and sort nothing).
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, datetime: sortFn_datetime },
+  // Same contract for `aggregationFn: 'auto'` — numbers sum, dates take their extent.
+  aggregationFns: { sum: aggregationFn_sum, extent: aggregationFn_extent },
+});
+
+export type DataTableFeatures = typeof features;
+
+/**
+ * A column, defined against this table's own feature set.
+ *
+ * This is the type our `columns` prop takes and the one to import: TanStack's `ColumnDef` now carries the
+ * feature set as its first parameter, and pinning that here means a TanStack major cannot change our
+ * public contract again — only this alias moves.
+ */
+export type DataTableColumn<TData extends RowData> = ColumnDef<DataTableFeatures, TData>;
+
+/**
+ * `flexRender` needs a template, and v9 types `header`/`cell` as optional across the column union even
+ * though every column has one at runtime (the default column supplies them). One guard keeps the call
+ * sites honest without a non-null assertion at each of them.
+ */
+const render = <TProps extends object>(template: ColumnDefTemplate<TProps> | undefined, props: TProps) =>
+  template === undefined ? null : flexRender(template, props);
 
 /** A row as one record: `href` makes the row header a link, `onAction` a button. */
 export interface DataTableRowAction<T> {
@@ -66,14 +135,15 @@ const narrows = (next: Selection, previous: Selection | undefined) => {
   return true;
 };
 
-export interface DataTableProps<T> {
+export interface DataTableProps<T extends RowData> {
   /** Rows. Everything else is derived from `columns`. */
   data: T[];
   /**
-   * TanStack column definitions. Cell renderers are ordinary React; the surface is ours, the model
-   * is TanStack's. Use the helpers exported from this package for the common property types.
+   * Column definitions, typed by this package: `DataTableColumn<T>` is TanStack's `ColumnDef` bound to the
+   * feature set below, so a v9 column drops in unchanged. Cell renderers are ordinary React; the surface is
+   * ours, the model is TanStack's. Use the helpers exported from this package for the common property types.
    */
-  columns: ColumnDef<T, never>[];
+  columns: DataTableColumn<T>[];
   /** Accessible name. Required: a table without one is unusable with a screen reader. */
   label: string;
   /** Stable row id. Defaults to TanStack's index, which breaks selection when the list reorders. */
@@ -149,7 +219,7 @@ export interface DataTableProps<T> {
  * interaction). Neither library is allowed to own both, because two sources of truth is exactly how
  * a resize or a sort ends up disagreeing with the model.
  */
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   data,
   columns,
   label,
@@ -198,20 +268,17 @@ export function DataTable<T>({
   const [internalSorting, setInternalSorting] = useState<SortingState>([]);
   const activeSorting = sorting ?? internalSorting;
 
-  const columnVisibility = useMemo<VisibilityState>(() => {
-    const hidden: VisibilityState = {};
+  const columnVisibility = useMemo<ColumnVisibilityState>(() => {
+    const hidden: ColumnVisibilityState = {};
     for (const id of hiddenColumns ?? []) hidden[id] = false;
     return hidden;
   }, [hiddenColumns]);
 
-  // TanStack returns functions that React Compiler cannot memoize safely; the compiler skips this
-  // component, which is the documented trade-off for headless table state.
   /*
-   * TanStack memoizes its row model against the identity of `state` and of the arrays inside it. A
-   * fresh object literal per render (and `groupBy ?? []`) made every render look like a state change:
-   * the row model was rebuilt, the collection saw new items, the update notified React, and the table
-   * re-rendered itself forever. The first pointer event is what started it, which is why the tab hung
-   * on click rather than on mount.
+   * v9 keeps table state in atoms, so the memoization matters for the same reason it did under v8: a fresh
+   * object per render is a state write per render. TanStack compares the slices it is handed, and an
+   * identity that changed on every render would notify the store, re-render this component, and produce the
+   * next identity. The first pointer event is what surfaced it — the tab hung on click, not on mount.
    */
   const grouping = useMemo(() => groupBy ?? [], [groupBy]);
   const tableState = useMemo(
@@ -219,10 +286,10 @@ export function DataTable<T>({
     [activeSorting, columnVisibility, grouping, groupsExpanded],
   );
 
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
-    columns: columns as ColumnDef<T, unknown>[],
+    columns,
     state: tableState,
     onExpandedChange: setGroupsExpanded,
     onSortingChange: (updater) => {
@@ -231,11 +298,6 @@ export function DataTable<T>({
       else setInternalSorting(next);
     },
     getRowId,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getGroupedRowModel: getGroupedRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
-    manualSorting: false,
   });
 
   const sortDescriptor: SortDescriptor | undefined = activeSorting[0]
@@ -363,7 +425,7 @@ export function DataTable<T>({
                 textAlign: (header.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
               }}
             >
-              {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+              {header.isPlaceholder ? null : render(header.column.columnDef.header, header.getContext())}
               {resizable ? <Table.Resizer /> : null}
             </Table.Column>
           ))}
@@ -409,7 +471,7 @@ export function DataTable<T>({
                     >
                       {cell.getIsGrouped() ? (
                         <span className='rdk-data-table__group-label'>
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          {render(cell.column.columnDef.cell, cell.getContext())}
                           <span className='rdk-data-table__group-count'>{row.subRows.length}</span>
                         </span>
                       ) : cell.getIsPlaceholder() ? null : cell.getIsAggregated() ? (
@@ -418,10 +480,7 @@ export function DataTable<T>({
                         (cell.column.columnDef.meta as { format?: (value: unknown) => string } | undefined)?.format ? (
                           (cell.column.columnDef.meta as { format: (value: unknown) => string }).format(cell.getValue())
                         ) : (
-                          flexRender(
-                            cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell,
-                            cell.getContext(),
-                          )
+                          render(cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell, cell.getContext())
                         )
                       ) : null}
                     </Table.Cell>
@@ -464,7 +523,7 @@ export function DataTable<T>({
                   </Table.Cell>
                 ) : null}
                 {row.getVisibleCells().map((cell) => {
-                  const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+                  const content = render(cell.column.columnDef.cell, cell.getContext());
                   const open = rowAction && cell.column.id === rowHeaderColumn;
                   const href = open ? rowAction.href?.(row.original) : undefined;
                   return (

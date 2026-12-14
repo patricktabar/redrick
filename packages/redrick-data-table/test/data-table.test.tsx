@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { describe, expect, it, vi } from 'vitest';
-import { DataTable, numberCell, statusCell, titleCell } from '../src/index.ts';
+import { DataTable, type DataTableColumn, numberCell, statusCell, titleCell } from '../src/index.ts';
 
 interface Row {
   id: string;
@@ -119,7 +118,7 @@ describe('DataTable', () => {
   it('opens the row from a plain area once, and never from a control inside it', () => {
     const onAction = vi.fn();
     const onEdit = vi.fn();
-    const actionsColumn: ColumnDef<Row, never> = {
+    const actionsColumn: DataTableColumn<Row> = {
       id: 'actions',
       header: 'Actions',
       cell: ({ row }) => (

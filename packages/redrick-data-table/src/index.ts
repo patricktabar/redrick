@@ -1,5 +1,7 @@
 export {
   DataTable,
+  type DataTableColumn,
+  type DataTableFeatures,
   type DataTableProps,
   type DataTableRowAction,
   type DataTableSelectionBar,
