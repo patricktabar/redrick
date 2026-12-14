@@ -1,5 +1,13 @@
 # @patricktabar/redrick-mcp
 
+## 0.8.0
+
+### Patch Changes
+
+- @patricktabar/redrick-react@0.8.0
+  - @patricktabar/redrick-themes@0.8.0
+  - @patricktabar/redrick-tokens@0.8.0
+
 ## 0.7.1
 
 ### Patch Changes
