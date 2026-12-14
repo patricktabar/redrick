@@ -10,15 +10,60 @@ import {
   type SortingState,
   type VisibilityState,
 } from '@tanstack/react-table';
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { Table } from '@patricktabar/redrick-react/table';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Button } from '@patricktabar/redrick-react/button';
-import { IconChevronRight } from '@patricktabar/redrick-react';
-import { TableLayout, Virtualizer, type Key, type SortDescriptor } from 'react-aria-components';
+import { Toolbar } from '@patricktabar/redrick-react/toolbar';
+import { IconChevronRight, IconX } from '@patricktabar/redrick-react';
+import { TableLayout, Virtualizer, type Key, type Selection, type SortDescriptor } from 'react-aria-components';
 import './data-table.css';
 
 export type DataTableSelectionMode = 'none' | 'single' | 'multiple';
+
+/** A row as one record: `href` makes the row header a link, `onAction` a button. */
+export interface DataTableRowAction<T> {
+  href?: (row: T) => string;
+  onAction?: (row: T) => void;
+}
+
+/**
+ * The surface a selection produces. The engine owns the count, the clear and the announcement; the
+ * consumer supplies the words. `sum` arrives formatted — the table never adds money.
+ */
+export interface DataTableSelectionBar<T> {
+  summary: (count: number) => ReactNode;
+  actions: ReactNode;
+  sum?: ReactNode;
+  onClear: () => void;
+  error?: ReactNode;
+  /** The checkbox's accessible name. Without it a checkbox column announces "checkbox", eight times. */
+  label: (row: T, index: number) => string;
+}
+
+/** Controls that keep their own press: a click on one of these must not travel to the row. */
+const NESTED = 'a,button,input,select,textarea,[role="button"],[role="checkbox"],[contenteditable="true"]';
+
+/**
+ * True when `next` is a strict narrowing of `previous` — a clear, or a box being unticked. Row-press
+ * selection can only widen the set, so this is how the Escape clear and the checkbox both survive the
+ * guard that turns row-press selection off under `rowAction`.
+ */
+const narrows = (next: Selection, previous: Selection | undefined) => {
+  if (next === 'all') return false;
+  if (previous === 'all') return true;
+  const prev = previous ?? new Set<Key>();
+  for (const key of next) if (!prev.has(key)) return false;
+  return true;
+};
 
 export interface DataTableProps<T> {
   /** Rows. Everything else is derived from `columns`. */
@@ -72,6 +117,20 @@ export interface DataTableProps<T> {
   virtualized?: boolean;
   /** Scroll height when `virtualized`. Default 24rem. */
   maxHeight?: string;
+  /**
+   * The whole row opens one record. The row header cell becomes the link (or button), so a row has
+   * exactly one navigation target; the rest of the row is a pointer target, not a second tab stop.
+   * Cells that own a control keep it: pressing the control does not navigate.
+   *
+   * With `selectionMode`, precedence is declared: `rowAction` turns off row-press selection. The
+   * checkbox column stays the only selection affordance, because a row cannot both open and select.
+   */
+  rowAction?: DataTableRowAction<T>;
+  /**
+   * The bar a non-empty selection produces: a floating toolbar with the caller's count, sum and
+   * actions. It appears with the selection and leaves with it, and it never takes focus on appear.
+   */
+  selectionBar?: DataTableSelectionBar<T>;
   className?: string;
 }
 
@@ -104,8 +163,20 @@ export function DataTable<T>({
   defaultGroupsExpanded = false,
   virtualized = false,
   maxHeight,
+  rowAction,
+  selectionBar,
   className,
 }: DataTableProps<T>) {
+  // A table that passes neither feature keeps React Aria's selection exactly as it was: uncontrolled
+  // unless `selectedKeys` arrives. Either feature needs the count and the row-press guard, so those
+  // tables hold the selection here and hand it to the grid as controlled state.
+  const managed = Boolean(rowAction || selectionBar);
+  const [picked, setPicked] = useState<Selection>(() =>
+    defaultSelectedKeys === 'all' ? 'all' : new Set(defaultSelectedKeys ?? []),
+  );
+  // A selection change that came from a checkbox is the only one `rowAction` lets through; a click on
+  // the row is a navigation, not a tick.
+  const ticked = useRef(false);
   const [groupsExpanded, setGroupsExpanded] = useState<ExpandedState>(defaultGroupsExpanded ? true : {});
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const expandable = Boolean(subRow) || Boolean(groupBy?.length);
@@ -165,6 +236,67 @@ export function DataTable<T>({
 
   const headers = table.getHeaderGroups()[0]?.headers ?? [];
   const rows = table.getRowModel().rows;
+  // `selectedKeys` stays the caller's when it is controlled; otherwise the local copy is the truth,
+  // because the bar and the row-press guard both need a number, and `'all'` has to become one.
+  const selection = (selectedKeys ?? (managed ? picked : undefined)) as Selection | undefined;
+  const count = selection === 'all' ? rows.length : selection instanceof Set ? selection.size : 0;
+
+  const handleSelectionChange = (keys: Selection) => {
+    if (managed) {
+      // Precedence, declared: `rowAction` makes the row a navigation, so a press that would widen the
+      // selection is dropped. A checkbox press, an untick and the Escape clear still land.
+      if (rowAction && !ticked.current && !narrows(keys, selection)) return;
+      if (selectedKeys === undefined) setPicked(keys);
+    }
+    onSelectionChange?.(keys);
+  };
+  // Which element started the interaction: a checkbox is the one press that may select.
+  const markTick = (event: { target: EventTarget | null }) => {
+    ticked.current = Boolean((event.target as Element | null)?.closest?.('input[type="checkbox"], label.rdk-checkbox'));
+  };
+  // React Aria names a selection checkbox after the row header, and `aria-labelledby` beats
+  // `aria-label`. `selectionBar.label` is the name this component promises, so the internal reference
+  // is dropped as the input mounts — the caller's sentence, not the cell's text, is what is announced.
+  const nameCheckbox = (el: HTMLLabelElement | null) => {
+    const input = el?.querySelector('input');
+    if (input?.hasAttribute('aria-labelledby')) input.removeAttribute('aria-labelledby');
+  };
+
+  // A press on a control inside a cell belongs to that control; anywhere else on a row opens it. The
+  // link is a real link, so a click on it navigates on its own and only the row's empty space needs
+  // forwarding — and that forwarding is a navigation, not a checkbox tick.
+  const openRow = (event: MouseEvent<Element>, row: T) => {
+    if (!rowAction || (event.target as Element).closest(NESTED)) return;
+    const link = (event.currentTarget as Element)
+      .closest('[role="row"]')
+      ?.querySelector<HTMLAnchorElement>('a.rdk-data-table__row-link[href]');
+    // Deferred by a tick: React Aria's press ends by swallowing the click that follows it, and this
+    // click would be swallowed too. One macrotask later it is an ordinary click a router can see.
+    if (link) setTimeout(() => link.click(), 0);
+    else rowAction.onAction?.(row);
+  };
+
+  /*
+   * React Aria treats a grid as a single tab stop and moves focus out of it on Tab. That is right for a
+   * table you arrow through and wrong for one whose rows are links: here the links *are* the tab stops.
+   * With `rowAction` the frame walks them itself — the link, then the controls in its row, then the next
+   * row — and hands the browser back the keys at either end.
+   */
+  const tabThrough = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (!rowAction || event.key !== 'Tab') return;
+    const stops = [
+      ...event.currentTarget.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])',
+      ),
+    ];
+    const at = stops.indexOf(document.activeElement as HTMLElement);
+    const next = at === -1 ? (event.shiftKey ? undefined : stops[0]) : stops[at + (event.shiftKey ? -1 : 1)];
+    if (!next) return;
+    event.preventDefault();
+    event.stopPropagation();
+    next.focus();
+  };
+
   // A detail panel is a body row, so the collection has to see it as one: an array of entries, not rows.
   // Memoized for the same reason as `tableState`: the collection keys itself on this array's identity.
   const entries = useMemo(
@@ -183,9 +315,9 @@ export function DataTable<T>({
       <Table.Root
         aria-label={label}
         selectionMode={selectionMode}
-        defaultSelectedKeys={defaultSelectedKeys}
-        selectedKeys={selectedKeys}
-        onSelectionChange={onSelectionChange}
+        defaultSelectedKeys={managed ? undefined : defaultSelectedKeys}
+        selectedKeys={managed ? selection : selectedKeys}
+        onSelectionChange={managed ? handleSelectionChange : onSelectionChange}
         sortDescriptor={sortDescriptor}
         onSortChange={(descriptor) =>
           table.setSorting(
@@ -316,19 +448,57 @@ export function DataTable<T>({
                 ) : null}
                 {selectionMode !== 'none' ? (
                   <Table.Cell>
-                    <Checkbox slot='selection' />
+                    <Checkbox
+                      slot='selection'
+                      aria-label={selectionBar?.label(row.original, row.index)}
+                      ref={selectionBar ? nameCheckbox : undefined}
+                    />
                   </Table.Cell>
                 ) : null}
-                {row.getVisibleCells().map((cell) => (
-                  <Table.Cell
-                    key={cell.id}
-                    style={{
-                      textAlign: (cell.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
-                    }}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </Table.Cell>
-                ))}
+                {row.getVisibleCells().map((cell) => {
+                  const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+                  const open = rowAction && cell.column.id === rowHeaderColumn;
+                  const href = open ? rowAction.href?.(row.original) : undefined;
+                  return (
+                    <Table.Cell
+                      key={cell.id}
+                      style={{
+                        textAlign: (cell.column.columnDef.meta as { align?: 'start' | 'end' } | undefined)?.align,
+                      }}
+                    >
+                      {!rowAction ? (
+                        content
+                      ) : (
+                        /* The press lands on this child, not on the cell: React Aria owns the cell and
+                           stops the event there, so the row's own space has to be a target of its own. */
+                        <div
+                          className='rdk-data-table__cell-hit'
+                          onClick={(event) => openRow(event, row.original)}
+                        >
+                          {!open ? (
+                            content
+                          ) : href ? (
+                            <a
+                              href={href}
+                              className='rdk-data-table__row-link'
+                              onClick={() => rowAction.onAction?.(row.original)}
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            <button
+                              type='button'
+                              className='rdk-data-table__row-link'
+                              onClick={() => rowAction.onAction?.(row.original)}
+                            >
+                              {content}
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </Table.Cell>
+                  );
+                })}
               </Table.Row>
             );
           }}
@@ -337,25 +507,75 @@ export function DataTable<T>({
   );
 
   return (
-    <div
-      className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
-      data-sticky-first={stickyFirstColumn ? 'true' : undefined}
-      data-resizable={resizable ? 'true' : undefined}
-      data-virtualized={virtualized ? 'true' : undefined}
-      style={virtualized && maxHeight ? ({ '--rdk-data-table-max-height': maxHeight } as CSSProperties) : undefined}
-    >
-      {virtualized ? (
-        <Virtualizer
-          layout={TableLayout}
-          layoutOptions={{ rowHeight: 40, headingHeight: 40 } as never}
+    <>
+      <div
+        className={className ? `rdk-data-table ${className}` : 'rdk-data-table'}
+        data-sticky-first={stickyFirstColumn ? 'true' : undefined}
+        data-resizable={resizable ? 'true' : undefined}
+        data-virtualized={virtualized ? 'true' : undefined}
+        data-row-action={rowAction ? 'true' : undefined}
+        onPointerDownCapture={managed ? markTick : undefined}
+        onKeyDownCapture={
+          rowAction || managed
+            ? (event) => {
+                markTick(event);
+                tabThrough(event);
+              }
+            : undefined
+        }
+        style={virtualized && maxHeight ? ({ '--rdk-data-table-max-height': maxHeight } as CSSProperties) : undefined}
+      >
+        {virtualized ? (
+          <Virtualizer
+            layout={TableLayout}
+            layoutOptions={{ rowHeight: 40, headingHeight: 40 } as never}
+          >
+            {grid}
+          </Virtualizer>
+        ) : resizable ? (
+          <Table.ResizableContainer>{grid}</Table.ResizableContainer>
+        ) : (
+          grid
+        )}
+      </div>
+      {selectionBar && count > 0 ? (
+        <div
+          className='rdk-data-table__selection'
+          role='region'
+          aria-label={`${label} selection`}
         >
-          {grid}
-        </Virtualizer>
-      ) : resizable ? (
-        <Table.ResizableContainer>{grid}</Table.ResizableContainer>
-      ) : (
-        grid
-      )}
-    </div>
+          <Toolbar.Root floating>
+            <span
+              className='rdk-data-table__selection-summary'
+              aria-live='polite'
+            >
+              {selectionBar.summary(count)}
+            </span>
+            {selectionBar.sum ? <span className='rdk-data-table__selection-total'>{selectionBar.sum}</span> : null}
+            {selectionBar.error ? (
+              <span
+                className='rdk-data-table__selection-error'
+                role='alert'
+              >
+                {selectionBar.error}
+              </span>
+            ) : null}
+            {selectionBar.actions}
+            <Button
+              emphasis='ghost'
+              size='sm'
+              isIconOnly
+              aria-label='Clear selection'
+              onPress={() => {
+                if (selectedKeys === undefined) setPicked(new Set());
+                selectionBar.onClear();
+              }}
+            >
+              <IconX />
+            </Button>
+          </Toolbar.Root>
+        </div>
+      ) : null}
+    </>
   );
 }
