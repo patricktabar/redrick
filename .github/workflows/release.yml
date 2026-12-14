@@ -132,14 +132,22 @@ jobs:
           # npm indexes a fresh publish asynchronously (the publish step says so itself), and it does not index
           # nine packages in the same instant. Waiting for one of them is not enough: 0.4.0's smoke test saw
           # redrick-react and then died on ETARGET for redrick-fonts, which it installs in the same breath.
+          # How long to wait for the registry: 15 minutes. 0.11.0 published all nine packages, wrote the tag and
+          # the GitHub release, and then failed this step because redrick-react — the largest tarball — took
+          # longer than five minutes to appear. The publish was fine; the patience was not.
+          ATTEMPTS=90
           for PACKAGE in $PACKAGES; do
-            for i in $(seq 1 30); do
+            for i in $(seq 1 $ATTEMPTS); do
               if npm view "${PACKAGE}@${VERSION}" version >/dev/null 2>&1; then
                 echo "${PACKAGE} ${VERSION} on the registry after $((i-1)) wait(s)"
                 break
               fi
-              [ "$i" = "30" ] && { echo "::error::${PACKAGE}@${VERSION} never appeared on the registry"; exit 1; }
-              echo "waiting for ${PACKAGE}@${VERSION} ($i/30)…"; sleep 10
+              if [ "$i" = "$ATTEMPTS" ]; then
+                echo "::error::${PACKAGE}@${VERSION} never appeared on the registry after $((ATTEMPTS * 10))s"
+                npm view "${PACKAGE}@${VERSION}" version 2>&1 | tail -5
+                exit 1
+              fi
+              echo "waiting for ${PACKAGE}@${VERSION} ($i/$ATTEMPTS)…"; sleep 10
             done
           done
           mkdir -p /tmp/rdk-smoke && cd /tmp/rdk-smoke && npm init -y >/dev/null
