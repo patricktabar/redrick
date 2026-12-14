@@ -61,12 +61,23 @@ function colour(column, row, density) {
 }
 
 const reset = '\x1b[0m';
-const padding_for = (count) => ' '.repeat(Math.max(0, count));
-const background = paintBackground ? `\x1b[48;2;${BACKGROUND.join(';')}m` : '';
-const out = [];
 
-out.push(background);
-for (const [row, line] of lines.entries()) {
+/**
+ * The ground, top to bottom: the cool black the tint field was first drawn against, into the warm black
+ * the art belongs on. A flat fill reads as a rectangle pasted over the terminal; a gradient reads as a
+ * plate the drawing sits on.
+ */
+const COOL = [0x0a, 0x0d, 0x12];
+const WARM = [0x14, 0x10, 0x0e];
+const blend = (row, rows) => {
+  const t = rows > 1 ? row / (rows - 1) : 0;
+  return COOL.map((channel, index) => Math.round(channel + (WARM[index] - channel) * t));
+};
+const backgroundFor = (row, rows) =>
+  paintBackground ? `\x1b[48;2;${blend(row, rows).join(';')}m` : '';
+
+/** The art, with its tints. One string per row; the ground is added around it below. */
+const artRows = lines.map((line, row) => {
   let current = null;
   let text = '';
   for (const [column, char] of [...line].entries()) {
@@ -76,8 +87,7 @@ for (const [row, line] of lines.entries()) {
       continue;
     }
     const [r, g, b] = colour(column, row, index / RAMP_END);
-    // Semicolons, not commas: `\x1b[38;2;r;g;bm` is the SGR form, and a comma makes the terminal print
-    // the sequence as text.
+    // Semicolons, not commas: `\x1b[38;2;r;g;bm` is the SGR form, and a comma makes one long colour name.
     const key = `${r};${g};${b}`;
     if (key !== current) {
       text += `\x1b[38;2;${key}m`;
@@ -85,16 +95,26 @@ for (const [row, line] of lines.entries()) {
     }
     text += char;
   }
-  const padding = ' '.repeat(Math.max(0, width - line.length));
-  out.push(`${background}${text}${padding}\x1b[K${reset}`);
-}
+  return text;
+});
 
-if (showCredit) {
-  // Uppercase: the console watermark is a wordmark, and a wordmark is set in caps.
-  const credit = `REDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick`;
-  const plain = 'REDRICK  ·  v' + VERSION + '  ·  github.com/patricktabar/redrick';
-  out.push(`${background}\x1b[K${reset}`);
-  out.push(`${background}\x1b[38;2;217;201;182m${credit}${' '.repeat(Math.max(0, width - plain.length))}\x1b[K${reset}`);
-}
+const creditPlain = `REDRICK  ·  v${VERSION}  ·  github.com/patricktabar/redrick`;
+const creditAnsi = `REDRICK  \x1b[38;2;120;106;96m·  v${VERSION}  ·\x1b[38;2;224;96;63m  github.com/patricktabar/redrick`;
+
+// One column of ground on each side and one row above and below, so the plate never touches the terminal's
+// own edge. The right column is the terminal's job — `\x1b[K` fills it.
+const PAD = ' ';
+const rows = [
+  '',
+  ...artRows,
+  ...(showCredit ? ['', creditAnsi] : []),
+  '',
+];
+const out = rows.map((text, row) => {
+  const plain = text.replace(/\x1b\[[0-9;]*m/g, '');
+  const padding = ' '.repeat(Math.max(0, width - plain.length - 1));
+  const body = text || (row === rows.length - 1 && showCredit ? '' : '');
+  return `${backgroundFor(row, rows.length)}${PAD}${body}${padding}\x1b[K${reset}`;
+});
 
 process.stdout.write(`${out.join('\n')}\n`);
