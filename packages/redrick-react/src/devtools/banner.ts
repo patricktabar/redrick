@@ -24,7 +24,7 @@ import { REDRICK_VERSION } from './version.ts';
  * mid-tones keep the animal's body instead of washing out.
  *
  * Two axes, and both are the drawing: the *glyph* is local ink coverage, the *colour* is a tint from
- * `ART_PALETTE` indexed by the same coverage. One axis alone gives either a silhouette (density, one
+ * `ART_TINTS` indexed by the same coverage. One axis alone gives either a silhouette (density, one
  * colour) or noise (colour, flat glyph) — the engraving reads because the letters are the grain and the
  * tints are the light.
  *
@@ -83,23 +83,41 @@ const ACCENT_DARK = '#ff7b7b';
 export const RAMP = " .'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8B@$";
 
 /**
- * Nine stops, cold to hot. The light set walks the accent down into its shadows; the dark set is the
- * reference's lighting — violet and blue in the thin edges, cyan and green through the mid-tones, amber
- * and coral in the body. Density picks the stop, so the drawing reads as an engraving with light on it
- * rather than a silhouette in one colour.
+ * The console draws its own plate, so the colour can be computed rather than listed: hue from the row —
+ * cool at the top of the plate, hot at the bottom — and lightness from the glyph's density. Quantised to
+ * six hues and three lights, which is what keeps the segment count inside a console's budget while the
+ * drawing still reads as lit rather than tinted flat.
  */
-export const ART_PALETTE: Record<Scheme, string[]> = {
-  // The floor matters: a near-white first stop is invisible on a light console, which is exactly how the
-  // art printed as a ghost until the ramp was raised.
-  light: ['#cf9076', '#c47b62', '#b8664f', '#ab5342', '#9d4237', '#8d322f', '#7a2629', '#611a20', '#3d0a10'],
-  dark: ['#d2a8ff', '#a5d6ff', '#58a6ff', '#39c5cf', '#7ce38b', '#ffd166', '#ffa657', '#ff7a70', '#ff5f87'],
-};
+const DENSITY_LIGHTS = [46, 64, 84];
+
+function tintFor(row: number, rows: number, level: number): string {
+  const down = rows > 1 ? row / (rows - 1) : 0;
+  const hue = Math.round(((220 - 185 * down) % 360 + 360) % 360);
+  const bucket = level <= 2 ? 0 : level <= 5 ? 1 : 2;
+  return `hsl(${hue} 82% ${DENSITY_LIGHTS[bucket]}%)`;
+}
+
+/**
+ * The nine stops a surface may tint with — the console computes its own from row and density, but the web
+ * previews, the studio and the docs use these.
+ */
+export const ART_TINTS = ['#d2a8ff', '#a5d6ff', '#58a6ff', '#39c5cf', '#7ce38b', '#ffd166', '#ffa657', '#ff7a70', '#ff5f87'];
+
+/** The plate the console draws behind the art: cool black at the top into warm black at the bottom. */
+const GROUND_COOL = [10, 13, 18];
+const GROUND_WARM = [30, 21, 15];
+
+function ground(row: number, rows: number): string {
+  const t = rows > 1 ? row / (rows - 1) : 0;
+  const [r, g, b] = GROUND_COOL.map((channel, index) => Math.round(channel + (GROUND_WARM[index]! - channel) * t));
+  return `rgb(${r}, ${g}, ${b})`;
+}
 
 /** The palette index for a glyph: its place on the ramp, quantised to the six stops. */
 export function toneIndex(char: string): number | null {
   const index = RAMP.indexOf(char);
   if (char === ' ' || index < 0) return null;
-  return Math.min(ART_PALETTE.light.length - 1, Math.round((index / (RAMP.length - 1)) * (ART_PALETTE.light.length - 1)));
+  return Math.min(ART_TINTS.length - 1, Math.round((index / (RAMP.length - 1)) * (ART_TINTS.length - 1)));
 }
 
 const REPOSITORY = 'github.com/patricktabar/redrick';
@@ -198,47 +216,54 @@ export function printBanner(options: BannerOptions = {}): () => void {
   const render = (scheme: Scheme) => {
     const accent = accentFor(scheme);
 
-    // A tint per glyph run, bounded. Full fidelity is ~1,800 colour changes and a console stops
-    // formatting long before that, so short runs collapse into their neighbour and the collapse widens
-    // until the message fits STYLE_BUDGET. The glyphs keep every detail; only the colour is merged.
-    const palette = ART_PALETTE[scheme];
+    // A tint per glyph run, bounded. Full fidelity is ~1,800 colour changes and a console stops formatting
+    // long before that, so short runs collapse into their neighbour and the collapse widens until the
+    // message fits STYLE_BUDGET. The glyphs keep every detail; only the colour is merged.
     const rows = ART.split('\n');
+    const width = Math.max(...rows.map((line) => line.length));
     let template = '';
     let styles: string[] = [];
 
     for (let minRun = 2; minRun <= 24; minRun += 1) {
       template = '';
       styles = [];
-      for (const line of rows) {
+      for (const [row, line] of rows.entries()) {
+        const background = ground(row, rows.length);
         const levels = mergeShortRuns(
-          [...line].map((char) => toneIndex(char)),
+          [...line].map((char) => {
+            const tone = toneIndex(char);
+            if (tone === null) return null;
+            // Three lights only: the hue already carries the row, so the segment boundary is the light.
+            return tone <= 2 ? 0 : tone <= 5 ? 1 : 2;
+          }),
           minRun,
         );
         let run = '';
         let current: number | null = null;
+        const flush = () => {
+          if (!run) return;
+          if (current === null) {
+            template += safe(run);
+          } else {
+            template += `%c${safe(run)}`;
+            styles.push(`${ART_STYLE} color: ${tintFor(row, rows.length, current)}; background: ${background};`);
+          }
+          run = '';
+        };
         for (const [index, char] of [...line].entries()) {
-          // Paper inherits the tone it sits in: a space has no ink, so colouring it costs nothing and
-          // keeping it on the current run stops every hole in the drawing from splitting a segment.
+          // Paper carries the ground: a space has no ink, but without its background the plate has holes.
           const level: number | null = char === ' ' ? current : (levels[index] ?? null);
           if (level !== current) {
-            if (run) {
-              if (current === null) template += safe(run);
-              else {
-                template += `%c${safe(run)}`;
-                styles.push(`${ART_STYLE} color: ${palette[current]};`);
-              }
-            }
-            run = '';
+            flush();
             current = level;
           }
           run += char;
         }
-        if (run) {
-          if (current === null) template += safe(run);
-          else {
-            template += `%c${safe(run)}`;
-            styles.push(`${ART_STYLE} color: ${palette[current]};`);
-          }
+        flush();
+        // Pad to the art's full width so the plate is a rectangle to the last row.
+        if (line.length < width) {
+          template += `%c${' '.repeat(width - line.length)}`;
+          styles.push(`${ART_STYLE} background: ${background};`);
         }
         template += '\n';
       }

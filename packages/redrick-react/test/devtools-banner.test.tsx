@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { StrictMode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { emojiSupported, printBanner, ART, ART_PALETTE } from '../src/devtools/banner.ts';
+import { emojiSupported, printBanner, ART } from '../src/devtools/banner.ts';
 import { RedrickProvider } from '../src/devtools/provider.tsx';
 
 const capture = () => {
@@ -51,21 +51,20 @@ describe('printBanner', () => {
 
     expect(calls).toHaveLength(2);
     const art = calls[0] ?? [];
-    // The art is shaded: one `%c` per run of equal density, so the drawing carries shadow and light in
-    // four depths of one hue instead of a single flat colour.
-    // Paper is printed unstyled, so the template starts with the art's left margin, not with `%c`.
     expect(art[0]).toContain('%c');
     expect(art[0]).not.toBe(`%c${ART}`);
-    // Two axes: the glyph is coverage, the tint is the accent family walked into its shadows.
-    const artStyles = (art.slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
-    // One style per line, and the light falls: more than one tint, all of them from the light palette.
-    // A style argument is the thing consoles cap, so the count is an invariant, not a detail: the
-    // renderer widens its colour runs until the message fits the budget.
+    // A style argument is the thing consoles cap, so the count is an invariant: the renderer widens its
+    // colour runs until the message fits the budget.
+    const artStyles = art.slice(1) as string[];
     expect(artStyles.length).toBeGreaterThan(1);
     expect(artStyles.length).toBeLessThanOrEqual(200);
-    expect(artStyles.every((tone) => ART_PALETTE.light.includes(tone ?? ''))).toBe(true);
-    // Cold-to-hot: the drawing uses several stops, not one flat tint.
-    expect(new Set(artStyles).size).toBeGreaterThanOrEqual(6);
+    // The art brings its own plate, so it survives a white console: every segment paints a ground.
+    expect(artStyles.every((style) => style.includes('background: rgb('))).toBe(true);
+    const tints = artStyles.map((style) => style.split('color: ')[1]?.split(';')[0] ?? '').filter(Boolean);
+    expect(tints.length).toBeGreaterThan(20);
+    expect(tints.every((tint) => tint.startsWith('hsl('))).toBe(true);
+    // Hue by row, lightness by density: several distinct tints, not one flat colour.
+    expect(new Set(tints).size).toBeGreaterThan(6);
 
     const line = calls[1] ?? [];
     const plain = (line[0] ?? '').replaceAll('%c', '');
@@ -80,13 +79,11 @@ describe('printBanner', () => {
     const { calls, target } = capture();
 
     const stop = printBanner({ target, version: '1.2.3' });
-    // On a dark console the art is drawn in the console's own ink at four densities — the red accent is
-    // too dark to read there, and a single white would lose the shadows.
-    const darkArtStyles = ((calls[0] ?? []).slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
-    expect(darkArtStyles.every((tone) => !tone?.includes('#b3232d'))).toBe(true);
-    expect(darkArtStyles.every((tone) => ART_PALETTE.dark.includes(tone ?? ''))).toBe(true);
+    // Same drawing and same plate on both schemes: the console's scheme decides the accent line, not the art.
+    const darkArtStyles = (calls[0] ?? []).slice(1) as string[];
+    expect(darkArtStyles.every((style) => style.includes('background: rgb('))).toBe(true);
+    expect(darkArtStyles.every((style) => !style.includes('#b3232d'))).toBe(true);
     expect(darkArtStyles.length).toBeLessThanOrEqual(200);
-    expect(new Set(darkArtStyles).size).toBeGreaterThanOrEqual(6);
     expect(calls[1]?.[2]).toContain('#ff7b7b');
     expect(calls[1]?.[4]).toContain('#ff7b7b');
 

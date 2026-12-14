@@ -1,6 +1,5 @@
-import { printBanner, RedrickProvider, ART, ART_PALETTE, toneIndex } from '@patricktabar/redrick-react/devtools';
+import { printBanner, RedrickProvider, ART, ART_TINTS, toneIndex } from '@patricktabar/redrick-react/devtools';
 import type { Meta, StoryObj } from '@storybook/react';
-import { useEffect, useState } from 'react';
 
 /**
  * The watermark goes to the console, not to the canvas: open the browser console on this page. The two
@@ -59,7 +58,7 @@ function artColor(column: number, row: number, rows: number, columns: number, de
 function ArtPreview() {
   const lines = ART.split('\n');
   const columns = Math.max(...lines.map((line) => line.length));
-  const stops = ART_PALETTE.light.length - 1;
+  const stops = ART_TINTS.length - 1;
 
   return (
     <pre
