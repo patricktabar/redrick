@@ -35,16 +35,15 @@ test('the watermark prints the wordmark, the built version and the accent for ea
 
   const art = light[0]?.[0] ?? '';
   const line = light[1] ?? [];
-  // The art is the octopus: 23 rows of ramp glyphs, drawn in the accent on a light console.
+  // The art is the octopus: 34 rows of ramp glyphs.
   expect(art.split('\n')).toHaveLength(34);
   expect(art).toMatch(/[#@MB]/);
-  // The art is shaded: four depths of the accent, one `%c` per run of equal density.
-  // One tint per line, and the light falls: several distinct tones, none of them off-palette.
+  // One style per run of equal density, over a ground of the art's own: a console in light mode renders
+  // the same plate, which is why the tints never have to survive a white background.
   const lightStops = (light[0] ?? []).slice(1) as string[];
-  // At most one style per row, and more than one: the light falls, without handing a console more
-  // arguments than it will format.
   expect(lightStops.length).toBeGreaterThan(1);
-  expect(lightStops.length).toBeLessThanOrEqual(34);
+  expect(lightStops.length).toBeLessThanOrEqual(200);
+  expect(lightStops.every((style) => !style.includes('background'))).toBe(true);
   expect(line[0]).toContain('@patricktabar/redrick');
   expect(line[0]).toMatch(/v\d+\.\d+\.\d+/);
   expect(line[0]).toContain('github.com/patricktabar/redrick');
@@ -55,10 +54,11 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect.poll(() => page.evaluate(() => window.__rdk?.length ?? 0)).toBeGreaterThanOrEqual(4);
   const dark = await page.evaluate(() => window.__rdk ?? []);
-  // On a dark console the art is drawn in white at the same four densities — the accent cannot read there.
+  // Same art, same plate: only the accent line follows the console's scheme.
   const darkStops = (dark[2] ?? []).slice(1) as string[];
-  expect(darkStops.length).toBeLessThanOrEqual(34);
+  expect(darkStops.length).toBeLessThanOrEqual(200);
   expect(darkStops.every((style) => !style.includes('#b3232d'))).toBe(true);
+  expect(darkStops.every((style) => !style.includes('background'))).toBe(true);
   expect(dark[3]?.[2]).toBe('color: #ff7b7b; font-weight: 600;');
   expect(dark[3]?.[4]).toBe('color: #ff7b7b;');
 });

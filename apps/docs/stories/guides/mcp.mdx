@@ -80,3 +80,45 @@ every documentation search is a hit that no longer exists.
   invented parts, unknown tokens and literal colours.
 - Do not describe a capability because a page mentions it in passing: `get_parity` is the list of
   what is real, and the family page is the list of how to use it.
+
+## Verificare che risponda
+
+Il server parla JSON-RPC su stdio, quindi si può interrogare senza un client MCP — utile in CI e quando
+"l'agente dice che non risponde":
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_token","arguments":{"name":"--rdk-space-400"}}}' \
+  | node node_modules/@patricktabar/redrick-mcp/dist/bin.js
+```
+
+La seconda riga risponde
+
+```json
+{"result":{"content":[{"type":"text","text":"{\n  \"name\": \"--rdk-space-400\",\n  \"value\": \"calc(16px * var(--rdk-scale-space))\",\n  \"group\": \"space\"\n}"}]},"jsonrpc":"2.0","id":2}
+```
+
+Se `initialize` risponde e `tools/call` no, il problema è nell'argomento, non nel trasporto: i nomi dei tool
+sono esatti e un nome sbagliato torna `unknown tool`.
+
+## Risorse e prompt
+
+| Tipo | Nome | Cosa dà |
+| --- | --- | --- |
+| resource | `redrick://family/{id}` | la pagina di una famiglia, in markdown |
+| resource | `redrick://preset/{id}` | i token che un preset sovrascrive |
+| resource | `redrick://tokens/{prefix}` | i token sotto un prefisso (`--rdk-space`) |
+| resource | `redrick://docs/{id}` | il documento di una famiglia o di una guida |
+| prompt | `build_screen` | sequenza i tool per costruire una schermata da una descrizione |
+| prompt | `audit_palette` | sequenza i tool per verificare due colori di brand |
+
+## Quando è sbagliato
+
+- **Risponde con dati vecchi**: il server legge dal disco alla prima chiamata e tiene in cache. Dopo un
+  `pnpm build` dei token o delle famiglie, riavvialo.
+- **`unknown family`**: l'id non è quello della famiglia ma il nome del componente. `list_families` dà gli id.
+- **`check_snippet` segnala token inesistenti ma il CSS li ha**: la snippet usa un nome senza prefisso
+  (`--space-400` invece di `--rdk-space-400`).
+- **Il client non vede il server**: il percorso in `args` è relativo alla directory da cui parte il client,
+  non alla radice del progetto. Con `pnpm dlx` o un client GUI conviene un percorso assoluto.

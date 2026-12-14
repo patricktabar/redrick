@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { StrictMode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { emojiSupported, printBanner, ART, ART_PALETTE } from '../src/devtools/banner.ts';
+import { emojiSupported, printBanner, ART, ART_TINTS } from '../src/devtools/banner.ts';
 import { RedrickProvider } from '../src/devtools/provider.tsx';
 
 const capture = () => {
@@ -51,19 +51,19 @@ describe('printBanner', () => {
 
     expect(calls).toHaveLength(2);
     const art = calls[0] ?? [];
-    // The art is shaded: one `%c` per run of equal density, so the drawing carries shadow and light in
-    // four depths of one hue instead of a single flat colour.
-    // Paper is printed unstyled, so the template starts with the art's left margin, not with `%c`.
     expect(art[0]).toContain('%c');
     expect(art[0]).not.toBe(`%c${ART}`);
-    // Two axes: the glyph is coverage, the tint is the accent family walked into its shadows.
-    const artStyles = (art.slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
-    // One style per line, and the light falls: more than one tint, all of them from the light palette.
-    // One style per run of equal-tinted lines, never more than one per row: a style argument is the
-    // thing consoles cap, so the count is an invariant, not a detail.
+    // A style argument is the thing consoles cap, so the count is an invariant.
+    const artStyles = art.slice(1) as string[];
     expect(artStyles.length).toBeGreaterThan(1);
-    expect(artStyles.length).toBeLessThanOrEqual(34);
-    expect(artStyles.every((tone) => ART_PALETTE.light.includes(tone ?? ''))).toBe(true);
+    expect(artStyles.length).toBeLessThanOrEqual(200);
+    // Drawn on the console's own ground: deep reds on light, the cold-to-hot field on dark. No background
+    // is painted — Chrome renders `%c` backgrounds as stripes between lines.
+    expect(artStyles.every((style) => !style.includes('background'))).toBe(true);
+    const tints = artStyles.map((style) => style.split('color: ')[1]?.split(';')[0] ?? '').filter(Boolean);
+    expect(tints.length).toBeGreaterThan(20);
+    expect(tints.every((tint) => ART_TINTS.light.includes(tint))).toBe(true);
+    expect(new Set(tints).size).toBeGreaterThanOrEqual(3);
 
     const line = calls[1] ?? [];
     const plain = (line[0] ?? '').replaceAll('%c', '');
@@ -78,12 +78,11 @@ describe('printBanner', () => {
     const { calls, target } = capture();
 
     const stop = printBanner({ target, version: '1.2.3' });
-    // On a dark console the art is drawn in the console's own ink at four densities — the red accent is
-    // too dark to read there, and a single white would lose the shadows.
-    const darkArtStyles = ((calls[0] ?? []).slice(1) as string[]).map((style) => style.split('color: ')[1]?.replace(';', ''));
-    expect(darkArtStyles.every((tone) => !tone?.includes('#b3232d'))).toBe(true);
-    expect(darkArtStyles.every((tone) => ART_PALETTE.dark.includes(tone ?? ''))).toBe(true);
-    expect(darkArtStyles.length).toBeLessThanOrEqual(34);
+    // Dark console: the same drawing, in the cold-to-hot field.
+    const darkArtStyles = ((calls[0] ?? []).slice(1) as string[]).map((style) => style.split('color: ')[1]?.split(';')[0] ?? '');
+    expect(darkArtStyles.every((tint) => !tint.includes('#b3232d'))).toBe(true);
+    expect(darkArtStyles.every((tint) => tint === '' || ART_TINTS.dark.includes(tint))).toBe(true);
+    expect(darkArtStyles.length).toBeLessThanOrEqual(200);
     expect(calls[1]?.[2]).toContain('#ff7b7b');
     expect(calls[1]?.[4]).toContain('#ff7b7b');
 
@@ -136,7 +135,8 @@ describe('emojiSupported', () => {
 });
 
 describe('RedrickProvider', () => {
-  it('prints nothing unless banner is set', () => {
+  it('prints by default', () => {
+    stubMedia(false);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     render(
       <RedrickProvider>
@@ -144,23 +144,34 @@ describe('RedrickProvider', () => {
       </RedrickProvider>,
     );
     expect(screen.getByText('app')).toBeInTheDocument();
+    // One block is two lines: the art and the version line.
+    expect(log).toHaveBeenCalledTimes(2);
+  });
+
+  it('stays silent when hideBanner is passed', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    render(
+      <RedrickProvider hideBanner>
+        <span>app</span>
+      </RedrickProvider>,
+    );
+    expect(screen.getByText('app')).toBeInTheDocument();
     expect(log).not.toHaveBeenCalled();
   });
 
-  it('prints once when banner is set, even under StrictMode, and not again on re-render', () => {
+  it('prints once even under StrictMode, and not again on re-render', () => {
     stubMedia(false);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
 
     const tree = (
       <StrictMode>
-        <RedrickProvider banner>
+        <RedrickProvider>
           <span>app</span>
         </RedrickProvider>
       </StrictMode>
     );
     const { rerender } = render(tree);
 
-    // One block is two lines: the wordmark and the version line.
     expect(log).toHaveBeenCalledTimes(2);
     rerender(tree);
     expect(log).toHaveBeenCalledTimes(2);
