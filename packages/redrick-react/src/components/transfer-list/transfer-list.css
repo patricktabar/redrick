@@ -1,0 +1,255 @@
+@layer rdk.components {
+  /* Two cards and one rail. The panels are the same object as the rail's neighbours, so they share a radius. */
+  /* Three columns: two panels of equal width and the rail between them, so the rail is always where the eye
+   * looks for it. Below 560px the rail turns horizontal and the panels stack. */
+  .rdk-transfer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--rdk-space-200);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  @media (max-width: 559px) {
+    .rdk-transfer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rdk-transfer__rail {
+      grid-auto-flow: column;
+      justify-self: center;
+    }
+
+    .rdk-transfer__segment + .rdk-transfer__segment {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--rdk-color-border-subtle);
+    }
+  }
+
+  .rdk-transfer__panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-lg);
+    background: var(--rdk-color-bg-surface);
+    overflow: hidden;
+    min-block-size: 0;
+  }
+
+  .rdk-transfer__top {
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-transfer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-150) var(--rdk-space-200);
+  }
+
+  .rdk-transfer__title {
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: 600;
+  }
+
+  .rdk-transfer__count {
+    padding: 1px var(--rdk-space-100);
+    border-radius: var(--rdk-radius-pill);
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 12%, transparent);
+    color: var(--rdk-color-accent-11);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-transfer__search {
+    display: grid;
+    padding: 0 var(--rdk-space-150) var(--rdk-space-150);
+  }
+
+  /* The label is the field's name for the a11y tree, not something to read twice: it is not painted. */
+  .rdk-transfer__search-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rdk-transfer__search-input {
+    block-size: var(--rdk-space-control-height-sm);
+    padding-inline: var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-field);
+    color: var(--rdk-color-fg-default);
+    font: inherit;
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-transfer__search-input:focus-visible {
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
+    outline: none;
+  }
+
+  .rdk-transfer__list {
+    padding: var(--rdk-space-50) var(--rdk-space-100);
+    margin: 0;
+    overflow: auto;
+    outline: none;
+    max-block-size: calc(280px * var(--rdk-scale-space));
+  }
+
+  .rdk-transfer__item {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-100) var(--rdk-space-150);
+    border-radius: var(--rdk-radius-inset);
+    font-size: var(--rdk-font-size-body-sm);
+    cursor: default;
+    outline: none;
+  }
+
+  .rdk-transfer__item[data-focused] {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  /* Selection is a state, not a checkbox column: the row tints, the dot fills, a tick closes the row. */
+  .rdk-transfer__item[data-selected] {
+    background: color-mix(in oklch, var(--rdk-color-accent-9) 10%, transparent);
+  }
+
+  .rdk-transfer__dot {
+    flex: none;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-fg-muted);
+    opacity: 0.35;
+  }
+
+  .rdk-transfer__item[data-selected] .rdk-transfer__dot {
+    background: var(--rdk-color-accent-9);
+    opacity: 1;
+  }
+
+  .rdk-transfer__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-transfer__description {
+    margin-inline-start: auto;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    white-space: nowrap;
+  }
+
+  .rdk-transfer__tick {
+    flex: none;
+    color: var(--rdk-color-accent-11);
+    font-size: var(--rdk-font-size-label-sm);
+    opacity: 0;
+  }
+
+  .rdk-transfer__item[data-selected] .rdk-transfer__tick {
+    opacity: 1;
+  }
+
+  .rdk-transfer__empty {
+    margin: 0;
+    padding: var(--rdk-space-300) var(--rdk-space-200);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+    text-align: center;
+  }
+
+  .rdk-transfer__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-100) var(--rdk-space-200);
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-transfer__select-all {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rdk-color-accent-11);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .rdk-transfer__select-all:disabled {
+    color: var(--rdk-color-fg-muted);
+    cursor: not-allowed;
+  }
+
+  .rdk-transfer__select-all:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--rdk-radius-inset);
+  }
+
+  /* One control with two segments: a shared border, no gap. Four floating buttons read as debris. */
+  .rdk-transfer__rail {
+    display: inline-grid;
+    align-self: center;
+    justify-self: center;
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-surface);
+    overflow: hidden;
+  }
+
+  .rdk-transfer__segment {
+    display: grid;
+    place-items: center;
+    inline-size: calc(30px * var(--rdk-scale-space));
+    block-size: calc(30px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rdk-color-fg-default);
+    cursor: pointer;
+  }
+
+  .rdk-transfer__segment + .rdk-transfer__segment {
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+  }
+
+  .rdk-transfer__segment:hover:not(:disabled) {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-transfer__segment:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .rdk-transfer__segment:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-transfer__segment,
+    .rdk-transfer__item {
+      transition: none;
+    }
+  }
+}
