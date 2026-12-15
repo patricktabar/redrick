@@ -1,0 +1,34 @@
+@layer rdk.components {
+  /*
+   * A speed dial is one surface, not four flying rows.
+   *
+   * The motion is the popover's own enter transition, inherited with its own `prefers-reduced-motion` guard:
+   * nothing here staggers, because a page that already moves does not need four more things moving on it.
+   * The radius is the menu's, so the stack and the button share a family resemblance.
+   */
+  .rdk-speed-dial__menu {
+    /* A stack of labelled rows is wider than an icon menu by construction — and it is the anchor's edge. */
+    min-inline-size: calc(180px * var(--rdk-scale-space));
+    border-radius: var(--rdk-radius-surface);
+  }
+
+  /* The panel grows out of the edge it is anchored to: away from the button, never towards it. */
+  .rdk-speed-dial__menu[data-placement='top'] {
+    transform-origin: bottom center;
+  }
+
+  .rdk-speed-dial__menu[data-placement='bottom'] {
+    transform-origin: top center;
+  }
+
+  /*
+   * Belt and braces on the one animation the panel inherits: a user who asked for stillness gets the stack
+   * already open, in the same place, with no movement to read through.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-speed-dial__menu[data-entering] {
+      animation: none;
+      transform-origin: center;
+    }
+  }
+}

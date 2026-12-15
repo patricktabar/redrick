@@ -405,6 +405,11 @@
       "import": "./dist/components/speech-input/index.js"
     },
     "./speech-input/styles.css": "./dist/components/speech-input/speech-input.css",
+    "./speed-dial": {
+      "types": "./dist/components/speed-dial/index.d.ts",
+      "import": "./dist/components/speed-dial/index.js"
+    },
+    "./speed-dial/styles.css": "./dist/components/speed-dial/speed-dial.css",
     "./spinner": {
       "types": "./dist/components/spinner/index.d.ts",
       "import": "./dist/components/spinner/index.js"
