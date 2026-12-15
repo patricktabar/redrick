@@ -35,8 +35,27 @@ import './sidebar.css';
  */
 export type SidebarTone = 'sunken' | 'raised' | 'plain' | 'glass';
 
+export interface SidebarLabels {
+  /** Icon button that opens the sheet, when the shell is narrow. */
+  open?: string;
+  /** The sheet's close button. */
+  close?: string;
+  /** The toggle's visible label when the rail is expanded. */
+  collapse?: string;
+  /** The toggle's visible label when the rail is collapsed. */
+  expand?: string;
+}
+
+const DEFAULT_LABELS: Required<SidebarLabels> = {
+  open: 'Open navigation',
+  close: 'Close navigation',
+  collapse: 'Collapse navigation',
+  expand: 'Expand navigation',
+};
+
 interface SidebarContextValue {
   collapsed: boolean;
+  labels: Required<SidebarLabels>;
   setCollapsed: (next: boolean) => void;
   bodyId: string;
 }
@@ -59,6 +78,14 @@ export interface SidebarRootProps extends Omit<HTMLAttributes<HTMLElement>, 'onC
   tone?: SidebarTone;
   /** Accessible name of the navigation landmark. */
   label?: string;
+  /**
+   * Every word the chrome speaks, so a product is not stuck with English.
+   *
+   * These are the strings a screen reader announces and a sighted user reads on the rail: the trigger that opens
+   * the sheet, the sheet's close, and the toggle that collapses and expands. `Collapse navigation` on screen in an
+   * Italian UI is the same defect as an English `Remove` on a tag.
+   */
+  labels?: SidebarLabels;
   /**
    * Force the sheet presentation. Normally the `AppShell` decides from its own inline size; this is
    * for a sidebar rendered outside a shell, or in a test that cannot measure.
@@ -85,6 +112,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
     onCollapsedChange,
     tone,
     label = 'Primary',
+    labels,
     narrow,
     footer,
     children,
@@ -106,6 +134,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   };
 
   /* One chip for the whole rail: the pointer moves, the element does not get rebuilt per item. */
+  const resolvedLabels = { ...DEFAULT_LABELS, ...labels };
   const [tip, setTip] = useState<{ label: string; y: number } | null>(null);
   const tipItem = useRef<HTMLElement | null>(null);
 
@@ -135,11 +164,11 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   if (isNarrow) {
     /* The sheet is always expanded: a rail has no width to collapse into, and the panel is temporary. */
     return (
-      <SidebarContext.Provider value={{ collapsed: false, setCollapsed, bodyId }}>
+      <SidebarContext.Provider value={{ collapsed: false, labels: resolvedLabels, setCollapsed, bodyId }}>
         <Sheet.Trigger>
           <RACButton
             className='rdk-sidebar__trigger'
-            aria-label='Open navigation'
+            aria-label={resolvedLabels.open}
           >
             <IconMenu />
           </RACButton>
@@ -153,7 +182,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
                   <Sheet.Header>
                     <Sheet.Title>{label}</Sheet.Title>
                     <Sheet.Close
-                      aria-label='Close navigation'
+                      aria-label={resolvedLabels.close}
                       onPress={close}
                     >
                       <IconX />
@@ -179,7 +208,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   }
 
   return (
-    <SidebarContext.Provider value={{ collapsed: isCollapsed, setCollapsed, bodyId }}>
+    <SidebarContext.Provider value={{ collapsed: isCollapsed, labels: resolvedLabels, setCollapsed, bodyId }}>
       <nav
         ref={(node) => {
           navRef.current = node;
@@ -384,7 +413,7 @@ const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFo
   { className, children, ...props },
   ref,
 ) {
-  const { collapsed, setCollapsed, bodyId } = useSidebarContext();
+  const { collapsed, labels, setCollapsed, bodyId } = useSidebarContext();
   return (
     <div
       ref={ref}
@@ -401,7 +430,7 @@ const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFo
         <span className='rdk-sidebar__icon'>
           <IconSidebar />
         </span>
-        <span className='rdk-sidebar__label'>{collapsed ? 'Expand navigation' : 'Collapse navigation'}</span>
+        <span className='rdk-sidebar__label'>{collapsed ? labels.expand : labels.collapse}</span>
       </RACButton>
     </div>
   );

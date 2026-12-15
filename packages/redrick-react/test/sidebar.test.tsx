@@ -119,3 +119,34 @@ describe('Sidebar', () => {
     expect(screen.getByRole('link', { name: 'Deploys' })).toBeInTheDocument();
   });
 });
+
+describe('the chrome speaks the product language', () => {
+  const renderWith = (labels: Record<string, string>) =>
+    render(
+      <Sidebar.Root
+        label='Navigazione'
+        labels={labels}
+      >
+        <Sidebar.Section label='Lavoro'>
+          <Sidebar.Item
+            label='Pratiche'
+            icon={<span />}
+          />
+        </Sidebar.Section>
+        <Sidebar.Footer />
+      </Sidebar.Root>,
+    );
+
+  it('defaults to English so nothing breaks on adoption', () => {
+    const { container } = renderWith({});
+    const toggle = container.querySelector('.rdk-sidebar__toggle');
+    expect(toggle?.textContent).toContain('Collapse navigation');
+  });
+
+  it('takes every word from the product', () => {
+    const { container } = renderWith({ collapse: 'Comprimi navigazione', expand: 'Espandi navigazione' });
+    const toggle = container.querySelector('.rdk-sidebar__toggle');
+    expect(toggle?.textContent).toContain('Comprimi navigazione');
+    expect(container.textContent).not.toMatch(/collapse navigation/i);
+  });
+});
