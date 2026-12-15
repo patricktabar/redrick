@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
 import { ListBox as RACListBox, ListBoxItem as RACListBoxItem, Popover as RACPopover, type Key } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
@@ -40,7 +41,7 @@ interface Ctx {
   filtered: MultiComboBoxItem[];
   placeholder?: string;
   isDisabled?: boolean;
-  removeLabel?: string;
+  removeLabel?: TagRemoveLabel;
 }
 
 const MultiComboBoxContext = createContext<Ctx | null>(null);
@@ -58,7 +59,7 @@ export interface MultiComboBoxRootProps {
   placeholder?: string;
   isDisabled?: boolean;
   size?: ControlSize;
-  removeLabel?: string;
+  removeLabel?: TagRemoveLabel;
   className?: string;
   children?: ReactNode;
 }

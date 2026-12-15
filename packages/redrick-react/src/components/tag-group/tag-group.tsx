@@ -136,15 +136,28 @@ export interface RedrickTagProps extends Omit<TagProps, 'children'> {
   /**
    * What a screen reader says on the remove button. Defaults to `Remove`; pass the product's word so the
    * announcement is not in a language the page is not written in.
+   *
+   * A function is the form a list of different values needs. One string repeated across five tags produces five
+   * buttons with the same name, and a screen reader listing the buttons cannot tell "remove Idraulico" from
+   * "remove Elettricista" — the label has to name what it removes.
    */
-  removeLabel?: string;
+  removeLabel?: TagRemoveLabel;
 }
+
+/** The tag's own text, so a function label can name what it removes. */
+export type TagRemoveLabel = string | ((textValue: string | undefined) => string);
+
+const resolveRemoveLabel = (removeLabel: TagRemoveLabel | undefined, textValue: string | undefined): string => {
+  if (typeof removeLabel === 'function') return removeLabel(textValue);
+  return removeLabel ?? 'Remove';
+};
 
 const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
   { className, children, tone = 'neutral', textValue, size, shape = 'pill', icon, avatar, removeLabel, ...props },
   ref,
 ) {
   const groupSize = useContext(TagSizeContext);
+  const resolvedTextValue = textValue ?? (typeof children === 'string' ? children : undefined);
   return (
     <RACTag
       ref={ref}
@@ -152,7 +165,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
       data-size={size ?? groupSize ?? 'md'}
       data-shape={shape}
       data-has-avatar={avatar ? 'true' : undefined}
-      textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
+      textValue={resolvedTextValue}
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
@@ -181,7 +194,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
               size='sm'
               // The package ships an English default; the product passes its own word — the label is read
               // aloud, and a screen reader announcing "Remove" inside an Italian table is a bug.
-              label={removeLabel ?? 'Remove'}
+              label={resolveRemoveLabel(removeLabel, resolvedTextValue)}
               className='rdk-tag__remove'
             />
           ) : null}
