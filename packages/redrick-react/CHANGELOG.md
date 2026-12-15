@@ -1,8 +1,9 @@
 # @patricktabar/redrick-react
 
-## 0.11.0
+## 0.12.0
 
 ### Minor Changes
+
 - `AppShell` and `Sidebar` — the chrome every product was assembling by hand and getting slightly wrong.
 
   **New:** `AppShell` (`Root` / `Header` / `Content`) sets `container-type: inline-size` and decides narrow by the **container**, not the viewport: an app inside a panel is not a phone.
@@ -40,7 +41,9 @@
 - `Button` keeps its label inside its own border. `white-space: nowrap` was already there; what was still broken was the inline axis — a 96px box painted the label 17.27px outside the border, over its sibling. The label is now its own element, because a text node in a flex container is an anonymous item and `text-overflow` can never reach it.
 
 
-- e12dedd: A Card family, multiple selection, and a disabled button that can explain itself.
+## 0.11.0
+
+### Minor Changes- e12dedd: A Card family, multiple selection, and a disabled button that can explain itself.
   
   **New:** `Card` — media, header, body and footer, `vertical` and `horizontal`, five tones, four densities,
   `isSelected` / `isDisabled`, and a whole-surface link that leaves the controls inside pressable. `Card.Media`

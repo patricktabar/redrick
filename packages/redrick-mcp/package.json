@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-mcp",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Model Context Protocol server exposing Redrick tokens, families and theme generation.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {
@@ -45,9 +45,9 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@patricktabar/redrick-react": "workspace:^",
-    "@patricktabar/redrick-themes": "workspace:^",
-    "@patricktabar/redrick-tokens": "workspace:^",
+    "@patricktabar/redrick-react": "^0.12.0",
+    "@patricktabar/redrick-themes": "^0.12.0",
+    "@patricktabar/redrick-tokens": "^0.12.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
