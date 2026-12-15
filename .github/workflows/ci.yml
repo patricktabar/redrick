@@ -83,8 +83,10 @@ jobs:
 
       # Dark-scheme visual pass. It only blocks once baselines are committed — generate them with the
       # `visual-baselines` workflow (it runs in the same image as CI, which is what makes the pixels match).
+      # On main always; on a pull request only when it carries the `visual` label — which is what a baseline
+      # refresh needs, since pixels cannot be compared anywhere but the runner that generates them.
       - name: Dark-scheme visual pass
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'visual')
         run: |
           if [ -d e2e/visual.spec.ts-snapshots ]; then
             pnpm test:visual
