@@ -1,24 +1,7 @@
 export { cx } from './lib/cx.ts';
 export { Slot } from './lib/slot.tsx';
 export { CONTROL_SIZES, type ControlSize } from './lib/types.ts';
-export {
-  IconAlert,
-  IconCalendar,
-  IconCheck,
-  IconCopy,
-  IconInfo,
-  IconChevronDown,
-  IconChevronLeft,
-  IconChevronRight,
-  IconMore,
-  IconSearch,
-  IconX,
-  IconFile,
-  IconImage,
-  IconPlus,
-  type IconSize,
-  type RdkIconProps,
-} from './lib/icons.tsx';
+export * from './lib/icons.tsx';
 export { Button, type ButtonProps, type Emphasis, type Tone, type Size } from './components/button/index.ts';
 export {
   Avatar,

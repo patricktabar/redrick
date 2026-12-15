@@ -6,7 +6,7 @@ import {
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
-import { Caret, CARET_SHAPES, type CaretShape } from '../../lib/caret.tsx';
+import { Caret, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
 import './tooltip.css';
 
@@ -19,8 +19,8 @@ export interface TooltipRootProps extends TooltipProps {
    */
   hideArrow?: boolean;
   /**
-   * `rounded` is two concave fillets and a rounded tip, which reads as part of the bubble; `wedge` is the plain
-   * triangle — sharper and half the height, for dense chrome where ten pixels is a lot.
+   * `star` is the house one: a five-point star whose lowest point meets the trigger. `rounded` is a triangle with
+   * softened corners, `wedge` the plain sharp one, for dense chrome where any height is a lot.
    */
   arrow?: CaretShape;
 }
@@ -38,7 +38,7 @@ function DefaultArrow({ shape }: { shape: CaretShape }) {
 }
 
 const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
-  { className, hideArrow = false, arrow = 'rounded', children, ...props },
+  { className, hideArrow = false, arrow = 'star', children, ...props },
   ref,
 ) {
   return (

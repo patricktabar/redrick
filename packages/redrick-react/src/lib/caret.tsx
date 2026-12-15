@@ -1,4 +1,4 @@
-export const CARET_SHAPES = ['wedge', 'rounded'] as const;
+export const CARET_SHAPES = ['star', 'rounded', 'wedge'] as const;
 
 export type CaretShape = (typeof CARET_SHAPES)[number];
 
@@ -6,33 +6,45 @@ interface Geometry {
   width: number;
   height: number;
   viewBox: string;
-  /** The closed outline, filled with the surface behind it. */
+  /** The silhouette, filled with the surface behind it. */
   fill: string;
-  /** The same outline with the base left open, so a stroke can trace the visible edge and not the seam. */
-  stroke: string;
+  /** The same outline with the base left open, so a border can trace the visible edge and not the seam. */
+  stroke?: string;
+  /**
+   * A stroke in the *fill's* colour, drawn round-joined. It is how the star gets its blunt points: at 24px a
+   * five-point polygon's corners are sharp enough to look like a shard, and 3.4px of round join is cheaper than
+   * a path with ten arcs in it.
+   */
+  soften?: number;
 }
 
 /**
- * Both carets point **down**, which is what a top-placed overlay needs; the other three placements rotate them.
+ * Every caret points **down**, which is what a top-placed overlay needs; the other three placements rotate it.
  *
- * The rounded one is two concave fillets and a rounded tip — the shape a wedge cannot produce. The fillets leave
- * the base horizontally and arrive at the slope, and the tip is a quarter of the height, so the peak stays a
- * peak instead of becoming a dome.
+ * `rounded` is still a triangle — straight slopes, softened corners — because rounding more than a couple of
+ * pixels turns the peak into a dome sitting on the edge, which reads as a lump and not as a pointer.
  */
 const GEOMETRY: Record<CaretShape, Geometry> = {
+  star: {
+    width: 24,
+    height: 24,
+    viewBox: '0 0 24 24',
+    fill: 'M12.00 0.84 L15.15 7.67 L22.61 8.55 L17.09 13.66 L18.56 21.03 L12.00 17.36 L5.44 21.03 L6.91 13.66 L1.39 8.55 L8.85 7.67 Z',
+    soften: 3.4,
+  },
+  rounded: {
+    width: 18,
+    height: 9,
+    viewBox: '0 0 18 9',
+    fill: 'M0 0 C0 2 0.7 2.7 2.2 3.6 L7 7.5 Q9 9 11 7.5 L15.8 3.6 C17.3 2.7 18 2 18 0 Z',
+    stroke: 'M0 0 C0 2 0.7 2.7 2.2 3.6 L7 7.5 Q9 9 11 7.5 L15.8 3.6 C17.3 2.7 18 2 18 0',
+  },
   wedge: {
     width: 10,
     height: 5,
     viewBox: '0 0 10 5',
     fill: 'M0 0 L5 5 L10 0 Z',
     stroke: 'M0 0 L5 5 L10 0',
-  },
-  rounded: {
-    width: 20,
-    height: 10,
-    viewBox: '0 0 20 10',
-    fill: 'M0 0 C0 3.1 1.1 4.4 3.3 6.1 L8.4 9.1 Q10 10 11.6 9.1 L16.7 6.1 C18.9 4.4 20 3.1 20 0 Z',
-    stroke: 'M0 0 C0 3.1 1.1 4.4 3.3 6.1 L8.4 9.1 Q10 10 11.6 9.1 L16.7 6.1 C18.9 4.4 20 3.1 20 0',
   },
 };
 
@@ -42,10 +54,10 @@ export interface CaretProps {
 }
 
 /**
- * The pointer of an overlay. `data-part` separates the fill from the hairline: the stroke path stops at the base
- * so the overlay's own border stays uninterrupted where the two meet.
+ * The pointer of an overlay. `data-part` separates the silhouette from the hairline, so a tooltip (filled, no
+ * border) and a popover (outlined) can share one geometry.
  */
-export function Caret({ shape = 'rounded', className }: CaretProps) {
+export function Caret({ shape = 'star', className }: CaretProps) {
   const geometry = GEOMETRY[shape];
 
   return (
@@ -61,12 +73,18 @@ export function Caret({ shape = 'rounded', className }: CaretProps) {
       <path
         d={geometry.fill}
         data-part='fill'
+        {...(geometry.soften ? { strokeWidth: geometry.soften, strokeLinejoin: 'round' as const } : null)}
       />
-      <path
-        d={geometry.stroke}
-        data-part='stroke'
-        fill='none'
-      />
+      {geometry.stroke ? (
+        <path
+          d={geometry.stroke}
+          data-part='stroke'
+          fill='none'
+        />
+      ) : null}
     </svg>
   );
 }
+
+/** The gap an overlay leaves for its caret: the shape's drawn height, so the point meets the trigger. */
+export const CARET_GAP: Record<CaretShape, number> = { star: 24, rounded: 9, wedge: 5 };

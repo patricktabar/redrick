@@ -27,10 +27,10 @@
     "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k (gzip) on the release that added Guides/Packages and the Home page — content, not code"
   },
   "redrick-react": {
-    "js": 128000,
+    "js": 130000,
     "css": 98000,
-    "assets": 82000,
-    "note": "devtools is opt-in and excluded; the rest is the vocabularies exported for Storybook argTypes (BADGE_TONES, CONTROL_SIZES, …), which are API surface a consumer really receives. Raised for Card, the multiple-mode pickers, Editable, TransferList, Stepper and the fifteen pattern textures.",
+    "assets": 84000,
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, the pattern textures and the forty base icons.",
     "exclude": [
       "dist/devtools/"
     ]
