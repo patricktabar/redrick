@@ -10,6 +10,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    # A change to prose cannot break a build. Skipping these is not cutting a corner: it is not paying for a
+    # corner that has nothing behind it. Stories are .tsx and still run the full gate.
+    paths-ignore:
+      - '**/*.md'
+      - '.changeset/**'
+      - 'docs/**'
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -33,27 +39,52 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # Turbo's own cache, keyed on the lockfile and the turbo config. Without it every run rebuilds every
+      # package, which is most of the bill: eleven packages, each built after its dependencies, on every push.
+      - name: Restore the turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'turbo.json') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'turbo.json') }}-
+            turbo-${{ runner.os }}-
+
       - name: Cache Playwright browsers
+        id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
+      # `--with-deps` also runs apt, which is half a minute spent reinstalling what the cache already holds.
       - name: Browser for the e2e specs
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Gate
+      # A pull request runs the gate that can catch a mistake in the change: types, tests, coverage, lint,
+      # build, size and the e2e specs. The four checks that are about release integrity — the docs crawl over
+      # 143 pages, the tarball verification, the consumer install and the clean-room MCP — run on main, where
+      # the code that ships actually is. Between them they are the larger half of the job.
+      - name: Gate (pull request)
+        if: github.event_name == 'pull_request'
+        run: pnpm check:pr
+
+      - name: Gate (main — the release gate)
+        if: github.event_name == 'push'
         run: pnpm check
 
       # The packed server, installed into an empty project: the unit and transport tests run against
       # the checkout, where every sibling package is a directory next door. This is the check that
       # would have caught the presets missing from the tokens tarball.
       - name: Clean-room MCP (packed tarballs, no monorepo)
+        if: github.event_name == 'push'
         run: node tools/cleanroom-mcp.mjs
 
       # Dark-scheme visual pass. It only blocks once baselines are committed — generate them with the
       # `visual-baselines` workflow (it runs in the same image as CI, which is what makes the pixels match).
       - name: Dark-scheme visual pass
+        if: github.event_name == 'push'
         run: |
           if [ -d e2e/visual.spec.ts-snapshots ]; then
             pnpm test:visual
