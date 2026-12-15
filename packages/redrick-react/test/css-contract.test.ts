@@ -89,3 +89,21 @@ describe('layer order', () => {
   });
 });
 
+describe('the skeleton sweep is visible in every scheme', () => {
+  const base = readFileSync(join(ROOT, 'src/styles/base.css'), 'utf8');
+  const skeleton = readFileSync(join(ROOT, 'src/components/skeleton/skeleton.css'), 'utf8');
+
+  it('derives the sheen from the base instead of pairing two ramp steps', () => {
+    // `bg-sunken` and `bg-hover` are the same step in light, so the sweep used to travel between two identical
+    // colours. A pair from the ramp can always collapse that way again; a mix of two ends cannot.
+    expect(base).toMatch(/--rdk-skeleton-sheen:\s*color-mix\(/);
+    expect(base).toMatch(/--rdk-skeleton-base:\s*var\(--rdk-color-bg-sunken\)/);
+  });
+
+  it('paints the line with the two skeleton ends, not with hover', () => {
+    const gradient = skeleton.slice(skeleton.indexOf('linear-gradient'), skeleton.indexOf('background-size'));
+    expect(gradient).toContain('--rdk-skeleton-base');
+    expect(gradient).toContain('--rdk-skeleton-sheen');
+    expect(gradient).not.toContain('--rdk-color-bg-hover');
+  });
+});
