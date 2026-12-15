@@ -14,6 +14,19 @@
   --rdk-scrollbar-thumb-hover: color-mix(in oklch, var(--rdk-color-accent-9) 62%, var(--rdk-color-fg-default));
 }
 
+/*
+ * The skeleton's two ends.
+ *
+ * `bg-sunken` and `bg-hover` are the same step in light (`neutral-4`), so the shipped sweep travelled between two
+ * identical colours and moved nothing. The sheen is derived from the base instead of paired from the ramp: 55% of
+ * the recessed step and 45% of the top one. That difference survives any theme and either scheme, because both
+ * ends are computed after the theme is resolved — and in dark it lifts proportionally, instead of glowing white.
+ */
+:root {
+  --rdk-skeleton-base: var(--rdk-color-bg-sunken);
+  --rdk-skeleton-sheen: color-mix(in oklab, var(--rdk-color-bg-sunken) 55%, var(--rdk-color-bg-raised));
+}
+
   *,
   *::before,
   *::after {
