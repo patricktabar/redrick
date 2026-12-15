@@ -10,7 +10,7 @@ type Story = StoryObj<typeof meta>;
 
 const GROUPS: Record<string, IconName[]> = {
   'Navigation and chrome': ['IconChevronDown', 'IconChevronLeft', 'IconChevronRight', 'IconChevronsUpDown', 'IconArrowLeft', 'IconArrowRight', 'IconExternal', 'IconMenu', 'IconSidebar'],
-  Actions: ['IconX', 'IconMore', 'IconPlus', 'IconMinus', 'IconEdit', 'IconTrash', 'IconCopy', 'IconDownload', 'IconUpload', 'IconFilter', 'IconSearch'],
+  Actions: ['IconX', 'IconMore', 'IconPlus', 'IconMinus', 'IconEdit', 'IconTrash', 'IconCopy', 'IconDownload', 'IconUpload', 'IconFilter', 'IconSearch', 'IconRefresh'],
   Status: ['IconCheck', 'IconSuccess', 'IconAlert', 'IconError', 'IconInfo', 'IconLoading', 'IconClock', 'IconEye', 'IconEyeOff'],
   Objects: ['IconFile', 'IconFolder', 'IconAttachment', 'IconLink', 'IconCalendar', 'IconUser', 'IconImage'],
   'Data and layout': ['IconList', 'IconGrid', 'IconSort'],

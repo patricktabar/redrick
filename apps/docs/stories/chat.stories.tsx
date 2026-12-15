@@ -1,7 +1,7 @@
 import { Avatar } from '@patricktabar/redrick-react/avatar';
 import { Bubble } from '@patricktabar/redrick-react/bubble';
 import { Button } from '@patricktabar/redrick-react/button';
-import { IconCopy } from '@patricktabar/redrick-react/icons';
+import { IconCopy, IconRefresh } from '@patricktabar/redrick-react/icons';
 import { Message } from '@patricktabar/redrick-react/message';
 import { MessageScroller } from '@patricktabar/redrick-react/message-scroller';
 import { PromptInput } from '@patricktabar/redrick-react/prompt-input';
@@ -152,9 +152,11 @@ function ChatDemo() {
                     <Button
                       emphasis='ghost'
                       size='sm'
+                      isIconOnly
+                      aria-label='Generate the reply again'
                       onPress={() => retry(turn.id)}
                     >
-                      Retry
+                      <IconRefresh />
                     </Button>
                   </div>
                 ) : undefined

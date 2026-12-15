@@ -1,4 +1,4 @@
-# 0012 · The base icon set is forty glyphs
+# 0012 · The base icon set is forty-one glyphs
 
 **Status** — proposed, awaiting review.
 **Context** — 17 icons ship today, all of them wrapped lucide: no catalogue, no stroke rule, no reason why one
@@ -19,8 +19,8 @@ Chevrons belong to a row (select, combo box, submenu, breadcrumb); arrows belong
 `ChevronsUpDown` is the one control whose opening direction is unknown until it opens. `PanelLeft` is the sidebar
 toggle we are about to build.
 
-**Actions (11)** — `X` · `MoreHorizontal` · `Plus` · `Minus` · `SquarePen` · `Trash2` · `Copy` · `Download` ·
-`Upload` · `Filter` · `Search`
+**Actions (12)** — `X` · `MoreHorizontal` · `Plus` · `Minus` · `SquarePen` · `Trash2` · `Copy` · `Download` ·
+`Upload` · `Filter` · `Search` · `RefreshCw` (`IconRefresh`)
 
 **Status (9)** — `Check` · `CircleCheck` · `TriangleAlert` · `CircleAlert` · `Info` · `LoaderCircle` · `Clock` ·
 `Eye` · `EyeOff`
@@ -34,13 +34,17 @@ toast that says it worked). Two alerts on purpose: a triangle warns, a circle ha
 
 **One that did not fit a group** — `Star`.
 
+**The forty-first, added later:** `RefreshCw` → `IconRefresh`. Retry is the first action a chat asks for, and the
+`Guides/Chat` example had to use a text button because the set did not carry a refresh glyph. A set is a rule, not
+a vow: this is the one entry the rule itself produced after the fact.
+
 ## What was considered and left out
 
 | Glyph | Why not |
 | --- | --- |
 | `ChevronUp` | The down chevron rotated covers every case; a second glyph would need its own optical correction. |
 | `Users` | The plural is rare in chrome; `User` plus a count is the pattern we use. |
-| `Bell`, `Settings`, `Share2`, `RefreshCw`, `GripVertical`, `Maximize2` | Second wave, when notifications, settings nav, reordering or fullscreen become families. Drawing them first means drawing glyphs nothing uses. |
+| `Bell`, `Settings`, `Share2`, `GripVertical`, `Maximize2` | Second wave, when notifications, settings nav, reordering or fullscreen become families. Drawing them first means drawing glyphs nothing uses. |
 | `Chrome`, `Figma`, product marks | Never: those are brand, and brand does not belong in an icon set. |
 
 ## Stroke and grid

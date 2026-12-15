@@ -36,6 +36,7 @@ import {
   Minus,
   PanelLeft,
   Paperclip,
+  RefreshCw,
   SquarePen,
   Trash2,
   Upload,
@@ -102,6 +103,8 @@ export const IconMinus = makeIcon(Minus, 'sm');
 export const IconEdit = makeIcon(SquarePen);
 export const IconTrash = makeIcon(Trash2);
 export const IconDownload = makeIcon(Download);
+/** Retry and refresh — the action a chat asks for first, and the one the base set was missing. */
+export const IconRefresh = makeIcon(RefreshCw);
 export const IconUpload = makeIcon(Upload);
 export const IconFilter = makeIcon(Filter);
 
@@ -144,6 +147,7 @@ export const ICON_SET = {
   IconTrash,
   IconCopy,
   IconDownload,
+  IconRefresh,
   IconUpload,
   IconFilter,
   IconSearch,
