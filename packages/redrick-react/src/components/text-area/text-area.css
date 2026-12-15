@@ -18,4 +18,17 @@
 @layer rdk.components {
 .rdk-field--textarea[data-size='sm'] { --rdk-textarea-min-height: calc(56px * var(--rdk-scale-space)); }
   .rdk-field--textarea[data-size='lg'] { --rdk-textarea-min-height: calc(88px * var(--rdk-scale-space)); }
+
+  /*
+   * `field-sizing: content` grows the box with its text in the engine; where it is missing the field keeps its
+   * rows and scrolls, which is the older behaviour and still a working one. No JS grower: measured on every
+   * keystroke it is a reflow nobody asked for, and it fights the CSS that already does it natively.
+   */
+  .rdk-field[data-auto-resize] .rdk-field__control--multiline {
+    field-sizing: content;
+    min-block-size: calc(var(--rdk-space-control-height) * 2);
+    max-block-size: 45ch;
+    resize: vertical;
+    overflow-y: auto;
+  }
 }

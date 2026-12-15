@@ -6,7 +6,7 @@ import {
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
-import { Caret, CARET_SHAPES, type CaretShape } from '../../lib/caret.tsx';
+import { Caret, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
 import './tooltip.css';
 
