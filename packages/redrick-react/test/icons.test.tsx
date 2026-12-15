@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { ICON_NAMES, ICON_SET } from '../src/lib/icons.tsx';
 
 describe('the base icon set', () => {
-  it('is forty glyphs', () => {
-    expect(ICON_NAMES).toHaveLength(40);
+  it('is forty-one glyphs', () => {
+    expect(ICON_NAMES).toHaveLength(41);
   });
 
   it('has a unique name per glyph', () => {
