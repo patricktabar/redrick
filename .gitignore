@@ -16,3 +16,6 @@ test-results/
 playwright-report/
 .release/
 packages/redrick-mcp/content/
+
+# Worktrees live inside the repo, so they are one `git worktree add .worktree/<name>` away and never push.
+.worktree/
