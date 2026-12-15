@@ -10,6 +10,8 @@ export interface PromptInputProps {
   isBusy?: boolean;
   /** The field's accessible name. The placeholder is not a label. */
   label?: string;
+  /** What the two icon buttons announce. Defaults are English; a product passes its own. */
+  labels?: { send?: string; stop?: string };
   placeholder?: string;
   /** Chips above the field: attachments already picked. */
   attachments?: ReactNode;
@@ -33,6 +35,7 @@ const LINE = 24;
  */
 export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(function PromptInput(
   {
+    labels,
     onSubmit,
     onStop,
     isBusy = false,
@@ -109,7 +112,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
         <div className='rdk-prompt__actions'>
           {children}
           {isBusy && onStop ? (
-            <button type='button' className='rdk-prompt__button' data-variant='stop' onClick={onStop} aria-label='Stop generating'>
+            <button type='button' className='rdk-prompt__button' data-variant='stop' onClick={onStop} aria-label={labels?.stop ?? 'Stop generating'}>
               <span className='rdk-prompt__square' aria-hidden='true' />
             </button>
           ) : (
@@ -117,7 +120,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
               type='submit'
               className='rdk-prompt__button'
               disabled={!value.trim() || disabled}
-              aria-label='Send message'
+              aria-label={labels?.send ?? 'Send message'}
             >
               <svg viewBox='0 0 16 16' width='14' height='14' aria-hidden='true'>
                 <path d='M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
