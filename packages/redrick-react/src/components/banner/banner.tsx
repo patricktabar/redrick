@@ -15,6 +15,8 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   title?: ReactNode;
   action?: ReactNode;
   dismissible?: boolean;
+  /** What the close button announces. English by default. */
+  labels?: { dismiss?: string };
   onDismiss?: () => void;
   icon?: ReactNode;
   children?: ReactNode;
@@ -38,6 +40,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     title,
     action,
     dismissible = false,
+    labels,
     onDismiss,
     icon,
     className,
@@ -72,7 +75,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       {dismissible ? (
         <RACButton
           className='rdk-banner__dismiss'
-          aria-label='Dismiss'
+          aria-label={labels?.dismiss ?? 'Dismiss'}
           onPress={onDismiss}
         >
           <IconX />

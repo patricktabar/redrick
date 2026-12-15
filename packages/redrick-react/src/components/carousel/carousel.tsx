@@ -21,6 +21,8 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   indicators?: boolean;
   /** How many slides are visible at once, from 1. */
   slidesPerView?: 1 | 2 | 3;
+  /** The two words the arrows announce. Defaults are English; a product passes its own. */
+  labels?: { previous?: string; next?: string };
 }
 
 /**
@@ -29,7 +31,7 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
  * slides. The arrows and the dots only call `scrollTo`.
  */
 const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
-  { className, children, label, controls = true, indicators = true, slidesPerView = 1, ...props },
+  { className, children, label, controls = true, indicators = true, slidesPerView = 1, labels, ...props },
   ref,
 ) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -100,7 +102,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
           <button
             type='button'
             className='rdk-carousel__arrow rdk-carousel__arrow--prev'
-            aria-label='Previous slide'
+            aria-label={labels?.previous ?? 'Previous slide'}
             disabled={active <= 0}
             onClick={() => goTo(Math.max(active - 1, 0))}
           >
@@ -109,7 +111,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
           <button
             type='button'
             className='rdk-carousel__arrow rdk-carousel__arrow--next'
-            aria-label='Next slide'
+            aria-label={labels?.next ?? 'Next slide'}
             disabled={active >= Math.max(count - 1, 0)}
             onClick={() => goTo(Math.min(active + 1, Math.max(count - 1, 0)))}
           >

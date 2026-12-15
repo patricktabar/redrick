@@ -12,6 +12,8 @@ export interface FloatingPanelProps {
   /** A close button. On by default; pass `onClose` to decide what closing means. */
   onClose?: () => void;
   closable?: boolean;
+  /** What the drag handle and the close button announce. English by default. */
+  labels?: { move?: string; close?: string };
   /** `solid` by default; `glass` frosts a panel meant to hover over the page. */
   surface?: 'solid' | 'glass';
   /** Pixels moved per arrow key. */
@@ -33,6 +35,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
     defaultPosition = { x: 24, y: 24 },
     onClose,
     closable = true,
+    labels,
     surface = 'solid',
     keyboardStep = 16,
     className,
@@ -122,7 +125,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
         tabIndex={0}
         onPointerDown={startDrag}
         onKeyDown={onKeyDown}
-        aria-label='Move panel'
+        aria-label={labels?.move ?? 'Move panel'}
         role='group'
       >
         <span className='rdk-floating-panel__title'>{title}</span>
@@ -130,7 +133,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
           <button
             type='button'
             className='rdk-floating-panel__close'
-            aria-label='Close'
+            aria-label={labels?.close ?? 'Close'}
             onClick={onClose}
           >
             <IconX />

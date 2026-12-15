@@ -17,6 +17,8 @@ export interface SearchFieldProps extends Omit<
   /** Accessible name; there is no visible label by default. */
   label?: string;
   placeholder?: string;
+  /** What the clear button announces. English by default. */
+  labels?: { clear?: string };
   size?: ControlSize;
 }
 
@@ -25,7 +27,7 @@ export interface SearchFieldProps extends Omit<
  * render props, so the clear button stays a real button rather than an icon with a click handler.
  */
 export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchField(
-  { label = 'Search', placeholder, size = 'md', ...props },
+  { label = 'Search', placeholder, size = 'md', labels, ...props },
   ref,
 ) {
   return (
@@ -51,7 +53,7 @@ export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function
           {!isEmpty ? (
             <RACButton
               className='rdk-search__clear'
-              aria-label='Clear search'
+              aria-label={labels?.clear ?? 'Clear search'}
               onPress={() => state.setValue('')}
             >
 <IconX />

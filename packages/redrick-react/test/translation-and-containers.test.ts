@@ -81,16 +81,8 @@ describe('a container query never targets its own container', () => {
 });
 
 describe('chrome strings come from props, not from literals', () => {
-  /** The debt as it stands. Every entry needs a `labels` prop; none may be added. */
-  const KNOWN = [
-    'carousel/carousel.tsx',
-    'prompt-input/prompt-input.tsx',
-    'audio-player/audio-player.tsx',
-    'banner/banner.tsx',
-    'transfer-list/transfer-list.tsx',
-    'floating-panel/floating-panel.tsx',
-    'search-field/search-field.tsx',
-  ];
+  /** The debt is paid: no component may carry an untranslatable chrome string. */
+  const KNOWN: string[] = [];
 
   it('does not grow', () => {
     const offenders = tsxFiles

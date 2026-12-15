@@ -44,6 +44,7 @@ export interface TransferListProps {
     search?: string;
     emptySource?: string;
     emptyTarget?: string;
+    rail?: string;
   };
   id?: string;
   className?: string;
@@ -78,6 +79,7 @@ const DEFAULT_LABELS = {
   search: 'Search',
   emptySource: 'Nothing here — everything has been moved',
   emptyTarget: 'Nothing chosen yet — pick on the left',
+  rail: 'Move between the panels',
 } as const;
 
 const TransferContext = createContext<TransferContextValue | null>(null);
@@ -307,7 +309,7 @@ const Rail = forwardRef<HTMLDivElement, { className?: string; toTargetLabel?: st
         ref={ref}
         className={cx('rdk-transfer__rail', className)}
         role='group'
-        aria-label='Move between the panels'
+        aria-label={transfer.labels.rail}
       >
         <button
           type='button'

@@ -15,6 +15,8 @@ export interface AudioPlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   compact?: boolean;
   /** How much of the clip stays visible: the default plays the whole track. */
   showVolume?: boolean;
+  /** What the scrubber announces. English by default. */
+  labels?: { seek?: string };
 }
 
 const clock = (seconds: number) => {
@@ -31,7 +33,7 @@ const clock = (seconds: number) => {
  * controls. Nothing here re-implements playback, which is why a five-second voice note costs no dependency.
  */
 export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function AudioPlayer(
-  { src, title, description, compact = false, showVolume = false, className, ...props },
+  { src, title, description, compact = false, showVolume = false, labels, className, ...props },
   ref,
 ) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -120,7 +122,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
           max={Number.isFinite(duration) ? duration : 0}
           step={0.1}
           value={time}
-          aria-label='Seek'
+          aria-label={labels?.seek ?? 'Seek'}
           aria-valuetext={`${clock(time)} of ${clock(duration)}`}
           onChange={(event) => seek(Number(event.target.value))}
         />
