@@ -2,6 +2,7 @@ export { cx } from './lib/cx.ts';
 export { Slot } from './lib/slot.tsx';
 export { CONTROL_SIZES, type ControlSize } from './lib/types.ts';
 export * from './lib/icons.tsx';
+export { Grid, GRID_ALIGN, GRID_GAPS, type GridAlign, type GridGap, type GridProps } from './components/grid/index.ts';
 export { Button, type ButtonProps, type Emphasis, type Tone, type Size } from './components/button/index.ts';
 export {
   Avatar,

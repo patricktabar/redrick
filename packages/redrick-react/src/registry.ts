@@ -134,6 +134,7 @@ const rows: Row[] = [
   ['scroll-field', 'ScrollField', 'B', [], ['Root'], { size: false, variant: false, tone: false }],
   ['timer', 'Timer', 'C', [], ['Root'], { size: true, variant: false, tone: false }],
   ['page', 'Page', 'D', [], ['Root', 'Header', 'Content'], { size: false, variant: false, tone: false }],
+  ['grid', 'Grid', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['split-view', 'SplitView', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['tile', 'Tile', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['marquee', 'Marquee', 'D', [], ['Root'], { size: false, variant: false, tone: false }],

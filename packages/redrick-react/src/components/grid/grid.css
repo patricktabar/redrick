@@ -1,0 +1,63 @@
+@layer rdk.components {
+  /*
+   * `auto-fill` with `minmax(min(var, 100%), 1fr)`: the `min()` keeps a narrow container from overflowing, and
+   * `1fr` lets the last row share the leftover instead of leaving a hole on the right.
+   */
+  .rdk-grid {
+    --rdk-grid-min: 14rem;
+    --rdk-grid-gap: var(--rdk-space-300);
+
+    display: grid;
+    gap: var(--rdk-grid-gap);
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--rdk-grid-min), 100%), 1fr));
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  /*
+   * A ceiling on the count is expressed as a floor on the width: if a column must be at least a third of the row
+   * (minus the gaps), auto-fill cannot place a fourth. It is the only way to cap columns without a media query.
+   */
+  .rdk-grid[data-capped] {
+    --rdk-grid-cap: calc((100% - (var(--rdk-grid-max) - 1) * var(--rdk-grid-gap)) / var(--rdk-grid-max));
+
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--rdk-grid-min), var(--rdk-grid-cap)), 1fr));
+  }
+
+  /* An exact count wins, because a caller who names a number means it. */
+  .rdk-grid[data-fixed] {
+    grid-template-columns: repeat(var(--rdk-grid-columns), minmax(0, 1fr));
+  }
+
+  .rdk-grid[data-gap='none'] {
+    --rdk-grid-gap: 0;
+  }
+
+  .rdk-grid[data-gap='xs'] {
+    --rdk-grid-gap: var(--rdk-space-100);
+  }
+
+  .rdk-grid[data-gap='sm'] {
+    --rdk-grid-gap: var(--rdk-space-200);
+  }
+
+  .rdk-grid[data-gap='md'] {
+    --rdk-grid-gap: var(--rdk-space-300);
+  }
+
+  .rdk-grid[data-gap='lg'] {
+    --rdk-grid-gap: var(--rdk-space-400);
+  }
+
+  .rdk-grid[data-gap='xl'] {
+    --rdk-grid-gap: var(--rdk-space-600);
+  }
+
+  .rdk-grid[data-align='start'] {
+    align-items: start;
+  }
+
+  .rdk-grid[data-align='center'] {
+    align-items: center;
+  }
+}
