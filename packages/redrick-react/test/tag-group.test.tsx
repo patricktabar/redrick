@@ -94,7 +94,6 @@ describe('the remove label can name what it removes', () => {
     render(
       <TagGroup.Root
         aria-label='Roles'
-        allowsRemoving
         onRemove={() => {}}
       >
         <TagGroup.List>
