@@ -62,6 +62,8 @@ export interface MultiComboBoxRootProps {
   isDisabled?: boolean;
   size?: ControlSize;
   removeLabel?: TagRemoveLabel;
+  /** The words the field speaks on its own: the empty list and nothing else. */
+  labels?: { empty?: string };
   className?: string;
   children?: ReactNode;
 }
@@ -89,6 +91,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
     isDisabled,
     size = 'md',
     removeLabel,
+    labels,
     className,
     children,
   },
@@ -155,6 +158,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
         setSelectedKeys,
         items,
         filtered,
+        labels,
         placeholder,
         isDisabled,
         removeLabel,

@@ -9,12 +9,13 @@ const people = [
   { id: 'grace', label: 'Grace Hopper' },
 ];
 
-function renderMulti(onSelectionChange = vi.fn()) {
+function renderMulti(onSelectionChange = vi.fn(), labels?: { empty?: string }) {
   render(
     <ComboBox.Root
       selectionMode='multiple'
       items={people}
       onSelectionChange={onSelectionChange}
+      labels={labels}
       placeholder='Search people'
     >
       <ComboBox.Label>Assignees</ComboBox.Label>
@@ -64,5 +65,16 @@ describe('ComboBox multiple', () => {
     await user.type(input, 'zzz');
     expect(screen.getByText('No results')).toBeInTheDocument();
     expect(screen.queryByText('Ada Lovelace')).not.toBeInTheDocument();
+  });
+
+  // The empty state was declared on the internal context for a release, so `labels.empty` type-checked and did
+  // nothing: the root never put the prop into that context. This test is the one that would have caught it —
+  // it asserts the word the product passes, not the default that happens to be there.
+  it('says nothing matches in the product\'s words', async () => {
+    const user = userEvent.setup();
+    const { input } = renderMulti(vi.fn(), { empty: 'Nessun risultato' });
+    await user.type(input, 'zzz');
+    expect(screen.getByText('Nessun risultato')).toBeInTheDocument();
+    expect(screen.queryByText('No results')).not.toBeInTheDocument();
   });
 });
