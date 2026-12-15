@@ -1,0 +1,369 @@
+@layer rdk.components {
+  /*
+   * Width is the only thing collapse changes here. 264 is a comfortable label measure next to a
+   * 16px glyph and a 40px row; 60 is the smallest rail that still holds that glyph with a 12px
+   * inset on each side, which lands inside the 56–64 rail range the design allows.
+   */
+  .rdk-sidebar {
+    --rdk-sidebar-width: calc(264px * var(--rdk-scale-space));
+    --rdk-sidebar-rail-width: calc(60px * var(--rdk-scale-space));
+    --rdk-sidebar-bg: var(--rdk-color-bg-sunken);
+    --rdk-sidebar-border: var(--rdk-color-border-subtle);
+    --rdk-sidebar-item-fg: var(--rdk-color-fg-muted);
+    --rdk-sidebar-item-fg-hover: var(--rdk-color-fg-default);
+    --rdk-sidebar-item-bg-current: var(--rdk-tone-accent-subtle);
+    --rdk-sidebar-item-fg-current: var(--rdk-color-fg-default);
+    --rdk-sidebar-item-ring-current: var(--rdk-tone-accent-border);
+    --rdk-sidebar-item-radius: var(--rdk-radius-sm);
+
+    position: relative;
+    z-index: var(--rdk-z-index-raised);
+    display: flex;
+    flex-direction: column;
+    inline-size: var(--rdk-sidebar-width);
+    max-inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    border-inline-end: 1px solid var(--rdk-sidebar-border);
+    background: var(--rdk-sidebar-bg);
+    color: var(--rdk-color-fg-default);
+  }
+
+  /*
+   * In dark the ramp is inverted, so a "sunken" surface reads as raised and a rail that should be
+   * chrome dissolves into the canvas. The default therefore follows the scheme: sunken in light,
+   * raised in dark. An explicit `tone` still wins — it is the app's call, not the theme's.
+   */
+  [data-rdk-scheme='dark'] .rdk-sidebar:not([data-tone]) {
+    --rdk-sidebar-bg: var(--rdk-color-bg-raised);
+  }
+
+  .rdk-sidebar[data-tone='raised'] {
+    --rdk-sidebar-bg: var(--rdk-color-bg-raised);
+
+    box-shadow: var(--rdk-elevation-surface);
+  }
+
+  .rdk-sidebar[data-tone='plain'] {
+    --rdk-sidebar-bg: transparent;
+  }
+
+  /*
+   * Glass is opt-in and constrained, because a rail is the worst element to blur: it stays put while
+   * the content scrolls behind it, so `backdrop-filter` repaints every frame. Three conditions, all
+   * enforced here rather than documented and forgotten:
+   *
+   * 1. something has to be behind it — an image or a gradient, not scrolling content;
+   * 2. the shell has to be at least 1024px wide, so the blur is over a still, wide budget;
+   * 3. the fill keeps a 70% surface veil under the blur, or labels lose contrast over a photo.
+   *
+   * Outside those conditions the rail falls back to the sunken surface: the same weight, no per-frame
+   * cost. The app still owns condition 1 — a sidebar over a flat canvas will simply look flat.
+   */
+  .rdk-sidebar[data-tone='glass'] {
+    --rdk-sidebar-bg: var(--rdk-color-bg-sunken);
+  }
+
+  @supports (container-type: inline-size) {
+    @container rdk-shell (min-width: 1024px) {
+      .rdk-sidebar[data-tone='glass'] {
+        --rdk-sidebar-bg: color-mix(in oklab, var(--rdk-color-bg-surface) 70%, transparent);
+
+        backdrop-filter: blur(var(--rdk-glass-blur)) saturate(1.4);
+      }
+    }
+  }
+
+  .rdk-sidebar[data-collapsed] {
+    inline-size: var(--rdk-sidebar-rail-width);
+  }
+
+  .rdk-sidebar__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--rdk-space-300) var(--rdk-space-200);
+  }
+
+  .rdk-sidebar__section + .rdk-sidebar__section {
+    margin-block-start: var(--rdk-space-400);
+  }
+
+  .rdk-sidebar__section-label {
+    margin: 0;
+    padding: var(--rdk-space-100) var(--rdk-space-300) var(--rdk-space-200);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    letter-spacing: var(--rdk-letter-spacing-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
+    text-transform: uppercase;
+  }
+
+  .rdk-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rdk-space-50);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rdk-sidebar__row {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .rdk-sidebar__item {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--rdk-space-300);
+    min-inline-size: 0;
+    min-block-size: var(--rdk-space-control-height);
+    padding: var(--rdk-space-200) var(--rdk-space-300);
+    border: 0;
+    border-radius: var(--rdk-sidebar-item-radius);
+    background: transparent;
+    color: var(--rdk-sidebar-item-fg);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+    line-height: var(--rdk-line-height-label-md);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .rdk-sidebar__item[data-hovered],
+  .rdk-sidebar__item:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-sidebar-item-fg-hover);
+  }
+
+  .rdk-sidebar__item[aria-current='page'] {
+    background: var(--rdk-sidebar-item-bg-current);
+    color: var(--rdk-sidebar-item-fg-current);
+    box-shadow: inset 0 0 0 1px var(--rdk-sidebar-item-ring-current);
+  }
+
+  .rdk-sidebar__item[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-sidebar__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rdk-sidebar__label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-sidebar__trailing {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--rdk-color-fg-subtle);
+    font-size: var(--rdk-font-size-label-sm);
+  }
+
+  /*
+   * Rail mode: the label is off screen, not removed — it is still the link's accessible name, and it
+   * is what the tooltip reads. `clip-path` keeps it out of the visual flow without the 1px cell
+   * catching a stray focus outline.
+   */
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__item {
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  /* A rail has no room for a count, and a badge hanging over the icons is worse than no badge. */
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__trailing {
+    display: none;
+  }
+
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__section-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__section + .rdk-sidebar__section {
+    margin-block-start: 0;
+    padding-block-start: var(--rdk-space-200);
+    border-block-start: 1px solid var(--rdk-sidebar-border);
+  }
+
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__body {
+    padding-inline: var(--rdk-space-200);
+  }
+
+  /* The nested group becomes a button plus a flyout; the chevron would push the glyph off centre. */
+  .rdk-sidebar[data-collapsed] .rdk-sidebar__group-chevron {
+    display: none;
+  }
+
+  .rdk-sidebar__group > .rdk-sidebar__list {
+    padding-inline-start: var(--rdk-space-600);
+  }
+
+  .rdk-sidebar__group {
+    min-inline-size: 0;
+  }
+
+  .rdk-sidebar__group-label {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    padding: var(--rdk-space-200) var(--rdk-space-300) var(--rdk-space-100);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+  }
+
+  .rdk-sidebar__flyout {
+    min-inline-size: calc(180px * var(--rdk-scale-space));
+    padding: var(--rdk-space-200);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-surface);
+    background: var(--rdk-color-bg-raised);
+    box-shadow: var(--rdk-elevation-overlay);
+    outline: none;
+  }
+
+  .rdk-sidebar__flyout-title {
+    margin: 0;
+    padding: var(--rdk-space-100) var(--rdk-space-300) var(--rdk-space-200);
+    color: var(--rdk-color-fg-subtle);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    text-transform: uppercase;
+  }
+
+  .rdk-sidebar__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rdk-space-100);
+    flex: none;
+    padding: var(--rdk-space-200);
+    border-block-start: 1px solid var(--rdk-sidebar-border);
+  }
+
+  .rdk-sidebar__footer-static {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rdk-space-100);
+    margin-block-start: auto;
+    padding: var(--rdk-space-200);
+    border-block-start: 1px solid var(--rdk-sidebar-border);
+  }
+
+  /*
+   * One chip, moved between rows. It is decoration — every item already carries its label as the
+   * accessible name — so it is `aria-hidden`: announcing the same word twice on focus is noise.
+   */
+  .rdk-sidebar__tooltip {
+    position: absolute;
+    inset-block-start: var(--rdk-sidebar-tooltip-y, 0);
+    inset-inline-start: calc(100% + var(--rdk-space-200));
+    z-index: var(--rdk-z-index-dropdown);
+    max-inline-size: calc(240px * var(--rdk-scale-space));
+    padding: var(--rdk-space-100) var(--rdk-space-200);
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-tooltip-bg);
+    color: var(--rdk-color-tooltip-fg);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 -50%;
+    visibility: hidden;
+    transition:
+      opacity var(--rdk-motion-duration) var(--rdk-motion-ease),
+      visibility var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-sidebar__tooltip[data-visible] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* The sheet presentation: the trigger floats over the header, the panel is the expanded sidebar. */
+  .rdk-sidebar__trigger {
+    position: absolute;
+    inset-block-start: var(--rdk-space-300);
+    inset-inline-start: var(--rdk-space-400);
+    z-index: var(--rdk-z-index-sticky);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--rdk-space-control-height);
+    block-size: var(--rdk-space-control-height);
+    padding: 0;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-raised);
+    color: var(--rdk-color-fg-default);
+    cursor: pointer;
+  }
+
+  .rdk-sidebar__trigger[data-hovered] {
+    background: var(--rdk-color-bg-hover);
+  }
+
+  .rdk-sidebar__trigger[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-sidebar--sheet {
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 0;
+    border-inline-end: 0;
+    background: transparent;
+  }
+
+  .rdk-sidebar--sheet .rdk-sidebar__body {
+    padding: 0;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-sidebar__tooltip {
+      transition: none;
+    }
+  }
+}

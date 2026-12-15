@@ -1,0 +1,81 @@
+@layer rdk.components {
+  /*
+   * The frame is a grid with three named areas. Navigation owns its column: `auto` follows whatever
+   * width the sidebar decides on, so widening or collapsing it is never a shell concern. The header
+   * and the content share the second column and never push the rail around.
+   *
+   * A container, not a viewport: `container-type: inline-size` makes the shell the reference for the
+   * two container-query blocks below, which is what lets the same app sit full bleed on a monitor and
+   * inside a pane at 640px without a media query anywhere.
+   */
+  .rdk-app-shell {
+    --rdk-app-shell-header-bg: var(--rdk-color-bg-surface);
+    --rdk-app-shell-content-padding: var(--rdk-space-600);
+
+    container-name: rdk-shell;
+    container-type: inline-size;
+
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      'sidebar header'
+      'sidebar content';
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: 100%;
+    min-block-size: 0;
+    background: var(--rdk-color-bg-canvas);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-app-shell > .rdk-sidebar {
+    grid-area: sidebar;
+  }
+
+  .rdk-app-shell__header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-400);
+    min-inline-size: 0;
+    padding: var(--rdk-space-300) var(--rdk-space-600);
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+    background: var(--rdk-app-shell-header-bg);
+  }
+
+  .rdk-app-shell__content {
+    grid-area: content;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: auto;
+    padding: var(--rdk-app-shell-content-padding);
+  }
+
+  /*
+   * Narrow: the rail is gone (its column collapses to nothing because nothing is placed in it), the
+   * header spans the frame, and the sidebar's own trigger sits over the header's start edge. The
+   * `padding-inline-start` reserves the trigger's 40px plus its inset so the title never runs under it.
+   *
+   * Guarded: the parts of the family that need container queries are progressive — without support the
+   * shell is simply always the wide frame, which still works.
+   */
+  @supports (container-type: inline-size) {
+    @container rdk-shell (max-width: 719px) {
+      .rdk-app-shell {
+        grid-template-areas:
+          'header'
+          'content';
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .rdk-app-shell__header {
+        padding-inline-start: calc(var(--rdk-space-1200) + var(--rdk-space-200));
+        padding-inline-end: var(--rdk-space-400);
+      }
+
+      .rdk-app-shell__content {
+        padding: var(--rdk-space-400);
+      }
+    }
+  }
+}
