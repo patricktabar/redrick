@@ -8,6 +8,8 @@ import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
 import type { Decorator } from '@storybook/react';
 import { I18nProvider } from 'react-aria-components';
+import { authoredSource } from './authored-source.ts';
+import './public-names.ts';
 import { RealCopyProvider, type RealLang } from '../stories/real-copy.tsx';
 import './preview.css';
 
@@ -105,10 +107,14 @@ const preview = {
      * The docs are the definition of done, and a story that cannot be read is a picture, not documentation:
      * the source panel is open by default on every canvas, so the JSX that produces the example is one glance
      * away instead of one click. A page that needs the room can still pass `sourceState='none'` on its Canvas.
+     *
+     * What the panel prints is Storybook's extraction, which wraps a `render` in the story object and keeps
+     * the `{...args}` spreads; `authoredSource` reduces it to the JSX a consumer types. A story whose code
+     * cannot be reached that way — one that renders a local helper — says it outright with `source.code`.
      */
     docs: {
       canvas: { sourceState: 'shown' },
-      source: { language: 'tsx' },
+      source: { language: 'tsx', transform: authoredSource },
     },
     /*
      * The component groups are a reading order, not an alphabet: you meet a Button before you meet the
