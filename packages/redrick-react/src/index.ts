@@ -1,4 +1,17 @@
 export { cx } from './lib/cx.ts';
+export {
+  applyScheme,
+  ColorSchemeScript,
+  colorSchemeScriptSource,
+  readSchemePreference,
+  resolveScheme,
+  SCHEME_PREFERENCE_KEY,
+  type ColorSchemePreference,
+  type ColorSchemeScriptProps,
+  type ResolvedScheme,
+  type SchemeScriptOptions,
+} from './lib/scheme.tsx';
+export { BREAKPOINTS, useBreakpoint, useMediaQuery, type Breakpoint } from './lib/breakpoints.ts';
 export { Slot } from './lib/slot.tsx';
 export { CONTROL_SIZES, type ControlSize } from './lib/types.ts';
 export * from './lib/icons.tsx';

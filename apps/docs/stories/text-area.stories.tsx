@@ -97,3 +97,20 @@ function TextAreaRealContent() {
 }
 
 export const RealContent: Story = { render: () => <TextAreaRealContent /> };
+
+/** `autoResize` grows with the text where the engine has `field-sizing`, and keeps `rows` where it does not. */
+export const AutoResize: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, maxInlineSize: 420 }}>
+      <TextArea.Root autoResize>
+        <TextArea.Label>Prompt</TextArea.Label>
+        <TextArea.Control rows={2} placeholder='Type a few lines: the box grows instead of scrolling' />
+        <TextArea.Description>Two rows to start, taller as you write.</TextArea.Description>
+      </TextArea.Root>
+      <TextArea.Root>
+        <TextArea.Label>Fixed for comparison</TextArea.Label>
+        <TextArea.Control rows={2} placeholder='This one stays two rows and scrolls' />
+      </TextArea.Root>
+    </div>
+  ),
+};

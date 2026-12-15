@@ -20,8 +20,20 @@ import { TextField } from '../text-field/text-field.tsx';
 const TextFieldCount = TextField.Count;
 import './text-area.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>(function TextAreaRoot(
-  { className, size = 'md', onChange, value, defaultValue, maxLength, ...props },
+export interface TextAreaRootProps extends TextFieldProps {
+  size?: ControlSize;
+  /**
+   * Grows with its content instead of scrolling in a fixed box.
+   *
+   * It is `field-sizing: content` where the engine has it — no measuring, no resize observer, no reflow on every
+   * keystroke. Where it does not, the field keeps its `rows` and scrolls: a textarea that cannot grow is still a
+   * working textarea, and a JavaScript grower is a layout thrash nobody asked for.
+   */
+  autoResize?: boolean;
+}
+
+const Root = forwardRef<HTMLDivElement, TextAreaRootProps>(function TextAreaRoot(
+  { className, size = 'md', autoResize = false, onChange, value, defaultValue, maxLength, ...props },
   ref,
 ) {
   // The same mirror as TextField: the counter needs the length, and React Aria keeps it private.
@@ -38,6 +50,7 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & { size?: ControlSize }>
           cx('rdk-field', 'rdk-field--textarea', typeof className === 'function' ? className(renderProps) : className)
         }
         data-size={size}
+        data-auto-resize={autoResize ? '' : undefined}
         maxLength={maxLength}
         value={value}
         defaultValue={defaultValue}
@@ -101,4 +114,3 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError
 });
 
 export const TextArea = { Root, Label, Control, Description, Error, Count: TextFieldCount };
-export type { TextFieldProps as TextAreaRootProps };
