@@ -49,7 +49,7 @@ describe('printBanner', () => {
     const stop = printBanner({ target, version: '1.2.3' });
     stop();
 
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(3);
     const art = calls[0] ?? [];
     expect(art[0]).toContain('%c');
     expect(art[0]).not.toBe(`%c${ART}`);
@@ -83,16 +83,23 @@ describe('printBanner', () => {
     expect(darkArtStyles.every((tint) => !tint.includes('#b3232d'))).toBe(true);
     expect(darkArtStyles.every((tint) => tint === '' || ART_TINTS.dark.includes(tint))).toBe(true);
     expect(darkArtStyles.length).toBeLessThanOrEqual(200);
-    expect(calls[1]?.[2]).toContain('#ff7b7b');
-    expect(calls[1]?.[4]).toContain('#ff7b7b');
+    // Find the link line by its content: indexing by position broke the moment the banner grew a third line.
+    const darkLink = calls.find((call) => String(call[0]).includes('%c@patricktabar/redrick'));
+    expect(darkLink?.[2]).toContain('#ff7b7b');
+    expect(darkLink?.[4]).toContain('#ff7b7b');
 
     media.flip(false);
-    expect(calls).toHaveLength(4);
-    expect(calls[3]?.[2]).toContain('#b3232d');
+    // Two schemes print six: art, version and the catalogue line each time.
+    expect(calls).toHaveLength(6);
+    const lightLink = calls
+      .slice(3)
+      .find((call) => String(call[0]).includes('%c@patricktabar/redrick'));
+    expect(lightLink?.[2]).toContain('#b3232d');
 
     stop();
     media.flip(true);
-    expect(calls).toHaveLength(4);
+    // Two schemes print six: art, version and the catalogue line each time.
+    expect(calls).toHaveLength(6);
   });
 });
 
@@ -144,8 +151,8 @@ describe('RedrickProvider', () => {
       </RedrickProvider>,
     );
     expect(screen.getByText('app')).toBeInTheDocument();
-    // One block is two lines: the art and the version line.
-    expect(log).toHaveBeenCalledTimes(2);
+    // Three lines: the art, the version line, and the catalogue hint a team that never opens the docs will read.
+    expect(log).toHaveBeenCalledTimes(3);
   });
 
   it('stays silent when hideBanner is passed', () => {
@@ -172,9 +179,9 @@ describe('RedrickProvider', () => {
     );
     const { rerender } = render(tree);
 
-    expect(log).toHaveBeenCalledTimes(2);
+    expect(log).toHaveBeenCalledTimes(3);
     rerender(tree);
-    expect(log).toHaveBeenCalledTimes(2);
+    expect(log).toHaveBeenCalledTimes(3);
   });
 });
 
@@ -184,5 +191,19 @@ describe('the built version', () => {
     const built = readFileSync(join(process.cwd(), 'dist/devtools/version.js'), 'utf8');
 
     expect(built).toContain(`export const REDRICK_VERSION = ${JSON.stringify(pkg.version)}`);
+  });
+
+  it('names the catalogue, and stays quiet when the app prints its own', () => {
+    stubMedia(false);
+    const { calls, target } = capture();
+    printBanner({ target, version: '1.2.3' })();
+
+    const hint = calls[2]?.[0] ?? '';
+    expect(hint).toContain('@patricktabar/redrick-agents');
+    expect(hint).toContain('@patricktabar/redrick-mcp');
+
+    const quiet = capture();
+    printBanner({ target: quiet.target, version: '1.2.3', quietCatalogue: true })();
+    expect(quiet.calls).toHaveLength(2);
   });
 });

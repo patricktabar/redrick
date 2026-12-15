@@ -141,6 +141,8 @@ const ART_STYLE =
   'font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 10px; line-height: 0.8; white-space: pre;';
 
 export interface BannerOptions {
+  /** The catalogue hint under the watermark: on in development, off when the app prints its own. */
+  quietCatalogue?: boolean;
   /** Defaults to the version stamped by the build. Passing one is for tests and previews. */
   version?: string;
   /** Where the link points. */
@@ -253,6 +255,21 @@ export function printBanner(options: BannerOptions = {}): () => void {
       'color: inherit;',
       `color: ${accent};`,
     );
+
+    // The one line a team that never opens the docs will still read. A consumer reported six defects that the
+    // catalogue already answered, because nothing in their project said the catalogue existed.
+    if (!options.quietCatalogue) {
+      target.log(
+        `%cWriting Redrick? %cAGENTS.md and the MCP server answer "does this exist" and "how do I use it": ` +
+          `%cnpx -y @patricktabar/redrick-agents%c · %cnpx -y @patricktabar/redrick-mcp%c`,
+        'color: inherit; opacity: 0.7; font-size: 11px;',
+        'color: inherit; opacity: 0.7; font-size: 11px;',
+        `color: ${accent}; font-size: 11px; font-family: ui-monospace, monospace;`,
+        'color: inherit; opacity: 0.7; font-size: 11px;',
+        `color: ${accent}; font-size: 11px; font-family: ui-monospace, monospace;`,
+        'color: inherit;',
+      );
+    }
   };
 
   render(currentScheme());
