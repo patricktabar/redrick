@@ -29,6 +29,99 @@
     color: var(--rdk-tone-danger-text);
   }
 
+  /*
+   * Floating: the same square, pinned to a corner of the viewport.
+   *
+   * The gate is the attribute, so the plain button matches none of this and keeps the `position` the
+   * Button has always had — the compatibility promise of #182. `inset-block`/`inset-inline` rather than
+   * `top`/`right`, because the corner is logical: `bottom-end` is the trailing corner of an Arabic page too.
+   */
+  .rdk-action-button[data-position] {
+    position: fixed;
+    /* Above content, below anything that opens over it: a popover, a tooltip, a toast. */
+    z-index: var(--rdk-z-index-overlay, 40);
+    --rdk-fab-offset: var(--rdk-space-400);
+    /*
+     * What a scroll container has to leave free at the bottom so the last row's trailing control is not under
+     * the button: the offset on both sides of the square, plus the button itself. Read it on the button, or
+     * declare the same variable on the wrapper that holds both — a custom property inherits downwards only.
+     */
+    --rdk-fab-clearance: calc(
+      var(--rdk-fab-offset) + env(safe-area-inset-bottom, 0px) + var(--rdk-action-size) + var(--rdk-fab-offset)
+    );
+    /* A fixed button casts onto the page, not onto a parent: the overlay step, not the surface one. */
+    box-shadow: var(--rdk-elevation-overlay);
+  }
+
+  .rdk-action-button[data-offset='0'] {
+    --rdk-fab-offset: var(--rdk-space-0);
+  }
+
+  .rdk-action-button[data-offset='100'] {
+    --rdk-fab-offset: var(--rdk-space-100);
+  }
+
+  .rdk-action-button[data-offset='200'] {
+    --rdk-fab-offset: var(--rdk-space-200);
+  }
+
+  .rdk-action-button[data-offset='300'] {
+    --rdk-fab-offset: var(--rdk-space-300);
+  }
+
+  .rdk-action-button[data-offset='400'] {
+    --rdk-fab-offset: var(--rdk-space-400);
+  }
+
+  .rdk-action-button[data-offset='600'] {
+    --rdk-fab-offset: var(--rdk-space-600);
+  }
+
+  .rdk-action-button[data-offset='800'] {
+    --rdk-fab-offset: var(--rdk-space-800);
+  }
+
+  /* The safe-area inset is the platform's, added on top of ours: a FAB on iOS is a FAB under the home bar. */
+  .rdk-action-button[data-position^='bottom'] {
+    inset-block-end: calc(var(--rdk-fab-offset) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .rdk-action-button[data-position^='top'] {
+    inset-block-start: calc(var(--rdk-fab-offset) + env(safe-area-inset-top, 0px));
+  }
+
+  .rdk-action-button[data-position$='end'] {
+    inset-inline-end: calc(var(--rdk-fab-offset) + env(safe-area-inset-right, 0px));
+  }
+
+  .rdk-action-button[data-position$='start'] {
+    inset-inline-start: calc(var(--rdk-fab-offset) + env(safe-area-inset-left, 0px));
+  }
+
+  /*
+   * Extended: icon + the label it always had, now visible. A pill, because a wide square is a rectangle that
+   * pretends to be a button, and the text is the point.
+   */
+  .rdk-action-button[data-extended='true'].rdk-button {
+    inline-size: auto;
+    padding-inline: var(--rdk-space-400);
+    gap: var(--rdk-space-200);
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  /* Below the small breakpoint the label goes and the pill becomes the square again — the name is in `aria-label`. */
+  @media (max-width: 640px) {
+    .rdk-action-button[data-extended='true'].rdk-button {
+      inline-size: var(--rdk-action-size);
+      padding-inline: 0;
+      border-radius: var(--rdk-radius-pill);
+    }
+
+    .rdk-action-button[data-extended='true'] .rdk-button__label {
+      display: none;
+    }
+  }
+
   /* A group is one object with three hit areas: joined edges, one hairline between neighbours. */
   .rdk-action-group {
     display: inline-flex;

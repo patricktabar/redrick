@@ -89,3 +89,22 @@ export { FileTrigger, DropZone, type RedrickFileTriggerProps } from './component
 export { TokenField } from './components/token-field/index.ts';
 export { NavigationTree } from './components/navigation-tree/index.ts';
 export { ColorPicker, type Color } from './components/color-picker/index.ts';
+export {
+  ActionButton,
+  ActionButtonGroup,
+  ACTION_BUTTON_EMPHASES,
+  ACTION_BUTTON_OFFSETS,
+  ACTION_BUTTON_POSITIONS,
+  ACTION_BUTTON_SIZES,
+  ACTION_BUTTON_TONES,
+  type ActionButtonOffset,
+  type ActionButtonPosition,
+  type ActionButtonProps,
+  type ActionButtonSize,
+} from './components/action-button/index.ts';
+export {
+  SPEED_DIAL_MAX_ACTIONS,
+  SpeedDial,
+  type SpeedDialAction,
+  type SpeedDialProps,
+} from './components/speed-dial/index.ts';
