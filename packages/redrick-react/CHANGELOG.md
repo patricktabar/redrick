@@ -1,5 +1,32 @@
 # @patricktabar/redrick-react
 
+## 0.13.0
+
+### Minor Changes
+
+- dc42c3a: `IconRefresh` joins the base set: `RefreshCw`, forty-first of forty-one. Retry is the first action a chat asks for
+  and the set did not carry it, so `Guides/Chat` had to fall back to a text button.
+- 0a826a8: `TagGroup.Tag removeLabel` takes a function as well as a string. A single string is fine for one tag and wrong for
+  five: the multi select and multi ComboBox passed the same label to every tag, so a field holding "Idraulico" and
+  "Elettricista" rendered two remove buttons both named "Rimuovi il ruolo", and a screen reader listing the buttons
+  could not tell which was which. `removeLabel={(textValue) => `Rimuovi ${textValue}`}` names what it removes.
+  
+  `Link` icons are sized like every other icon: `.rdk-link__icon > svg` now carries the same rule a button has, so an
+  icon child stops keeping its intrinsic 24px and growing a glyph twice the size of its own text.
+
+### Patch Changes
+
+- 0a826a8: `fg.subtle` moves from step 9 to step 10. Measured across all fourteen presets in the light scheme, step 9 reads
+  4.14–4.21:1 on the canvas and 3.88–3.92:1 on a sunken surface — under the 4.5:1 floor for text, and under it by
+  the same two hundredths in every theme, which is what made it an alias defect rather than a theme one. Step 10
+  measures 5.22–5.28 and 4.86–4.92, still dimmer than `muted` (6.42) and far dimmer than `default` (17:1), so the
+  hierarchy survives the correction.
+  
+  A test now computes that floor for every preset and both schemes, so the next alias that slips below it fails
+  where it is introduced.
+- Updated dependencies [0a826a8]
+  - @patricktabar/redrick-tokens@0.13.0
+
 ## 0.12.0
 
 ### Minor Changes
