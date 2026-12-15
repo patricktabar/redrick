@@ -42,6 +42,8 @@ interface Ctx {
   placeholder?: string;
   isDisabled?: boolean;
   removeLabel?: TagRemoveLabel;
+  /** The words the field speaks on its own: the empty list and nothing else. */
+  labels?: { empty?: string };
 }
 
 const MultiComboBoxContext = createContext<Ctx | null>(null);
@@ -123,9 +125,16 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
   };
 
   const filtered = useMemo(() => {
-    const needle = text.trim().toLowerCase();
+    // `normalize('NFD')` and the diacritic strip: typing "elettricista" has to find "Elettricista" and typing
+    // "citta" has to find "Città". A latin keyboard is not a reason to miss a result.
+    const fold = (value: string) =>
+      value
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase();
+    const needle = fold(text.trim());
     if (!needle) return items;
-    return items.filter((item) => item.label.toLowerCase().includes(needle));
+    return needle ? items.filter((item) => fold(item.label).includes(needle)) : items;
   }, [items, text]);
 
   return (
@@ -336,7 +345,7 @@ export const MultiComboBoxList = forwardRef<HTMLDivElement, { className?: string
         /* A pick answers the question the typing was asking: the field goes back to empty, the list stays open. */
         multi.setInputValue('');
       }}
-      renderEmptyState={() => <div className='rdk-combobox__empty'>No results</div>}
+      renderEmptyState={() => <div className='rdk-combobox__empty'>{multi.labels?.empty ?? 'No results'}</div>}
       className={cx('rdk-combobox__list', 'rdk-combobox__list--multiple', className)}
     >
       {multi.filtered.map((item) => (

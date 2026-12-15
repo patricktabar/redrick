@@ -137,6 +137,37 @@
 
   /* Only the corner X is absolute. A Cancel button that closes the dialog carries the same class but
      belongs in the footer with the other actions — it must not be hoisted into the header. */
+  /*
+   * The close button carries no variant of its own, so without this it renders as a bare `<button>`: browser
+   * chrome inside a panel that is otherwise fully styled. The corner X gets positioned below; this is the part
+   * that makes it look like a control anywhere else in the panel — a footer Close included.
+   */
+  .rdk-dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: calc(28px * var(--rdk-scale-space));
+    block-size: calc(28px * var(--rdk-scale-space));
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+    transition: background-color var(--rdk-motion-duration) var(--rdk-easing-standard);
+  }
+
+  .rdk-dialog__close:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-dialog__close:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-dialog__panel[data-close='true'] .rdk-dialog__close {
     position: absolute;
     /* The panel's own padding, not a smaller step: the gap above the X then equals the gap the footer

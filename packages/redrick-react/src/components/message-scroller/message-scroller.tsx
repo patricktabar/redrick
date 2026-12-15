@@ -34,6 +34,8 @@ export interface MessageScrollerProps extends HTMLAttributes<HTMLDivElement> {
   label?: string;
   /** How much of the previous turn stays visible above an anchored one, in pixels. */
   peek?: number;
+  /** What the jump button says. English by default, like every other chrome word. */
+  labels?: { jump?: string };
   /** Hide the jump-to-end button entirely, for a short thread that never overflows. */
   hideJumpButton?: boolean;
 }
@@ -49,7 +51,7 @@ const BOTTOM_THRESHOLD = 24;
  * something below. None of them touch the messages themselves.
  */
 const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageScroller(
-  { children, label = 'Messages', peek = 64, hideJumpButton, className, ...props },
+  { children, label = 'Messages', peek = 64, hideJumpButton, labels, className, ...props },
   ref,
 ) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -112,7 +114,7 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
         </div>
         {!hideJumpButton && !atBottom ? (
           <button type='button' className='rdk-scroller__jump' onClick={jumpToEnd}>
-            Jump to latest
+            {labels?.jump ?? 'Jump to latest'}
           </button>
         ) : null}
       </div>

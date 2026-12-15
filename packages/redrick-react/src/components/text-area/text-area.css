@@ -1,6 +1,6 @@
 @layer rdk.components {
   .rdk-field__control--multiline {
-    --rdk-textarea-min-height: calc(80px * var(--rdk-scale-space));
+    --rdk-textarea-min-height: calc(64px * var(--rdk-scale-space));
 
     block-size: auto;
     min-block-size: var(--rdk-textarea-min-height);

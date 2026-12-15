@@ -21,6 +21,10 @@ export interface PromptInputProps {
   /** Grows up to this many rows, then scrolls. */
   maxRows?: number;
   defaultValue?: string;
+  /** Controlled text. Omit it and the composer keeps its own state, as every field in the system does. */
+  value?: string;
+  /** Every keystroke, controlled or not — so a draft can be persisted without owning the field. */
+  onValueChange?: (value: string) => void;
   className?: string;
 }
 
@@ -46,11 +50,18 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
     disabled,
     maxRows = 8,
     defaultValue = '',
+    value: controlledValue,
+    onValueChange,
     className,
   },
   ref,
 ) {
-  const [value, setValue] = useState(defaultValue);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue ?? internalValue;
+  const setValue = (next: string) => {
+    if (controlledValue === undefined) setInternalValue(next);
+    onValueChange?.(next);
+  };
   const fieldRef = useRef<HTMLTextAreaElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
