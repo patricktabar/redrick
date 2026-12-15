@@ -59,6 +59,13 @@ export { Breadcrumbs } from './components/breadcrumbs/index.ts';
 export { Separator, type RedrickSeparatorProps } from './components/separator/index.ts';
 export { ProgressBar, type ProgressBarProps, type ProgressTone } from './components/progress-bar/index.ts';
 export { Meter, type MeterProps } from './components/meter/index.ts';
+export {
+  Pagination,
+  paginationRange,
+  type PaginationEntry,
+  type PaginationProps,
+  type PaginationLabels,
+} from './components/pagination/index.ts';
 export { Skeleton, type SkeletonProps } from './components/skeleton/index.ts';
 export { Keyboard, type RedrickKeyboardProps } from './components/keyboard/index.ts';
 export { Sheet, type SheetSide } from './components/sheet/index.ts';

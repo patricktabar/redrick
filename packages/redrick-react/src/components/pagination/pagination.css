@@ -1,0 +1,140 @@
+@layer rdk.components {
+  /*
+   * Pagination is one quiet row: the current page is ink, not a filled square. A filled accent cell
+   * would read as a second primary action beside whatever the page's real action is, so the current
+   * number takes the accent text and an underline hairline and every other number stays calm.
+   */
+  .rdk-pagination {
+    --rdk-pagination-item-size: calc(32px * var(--rdk-scale-space));
+    --rdk-pagination-gap: var(--rdk-space-50);
+    --rdk-pagination-current: var(--rdk-color-fg-accent);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-300);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-md);
+  }
+
+  .rdk-pagination[data-size='sm'] {
+    --rdk-pagination-item-size: calc(28px * var(--rdk-scale-space));
+  }
+
+  .rdk-pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-pagination-gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .rdk-pagination__pages > li {
+    display: flex;
+  }
+
+  /* Numbers and arrows share one square footprint, so the row is a steady rhythm rather than a
+   * ragged line of labels of different widths. */
+  .rdk-pagination__item,
+  .rdk-pagination__step {
+    min-inline-size: var(--rdk-pagination-item-size);
+    padding-inline: var(--rdk-space-100);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-pagination__step {
+    padding-inline: 0;
+  }
+
+  .rdk-pagination__item[data-current] {
+    --rdk-button-fg: var(--rdk-pagination-current);
+    --rdk-link-fg: var(--rdk-pagination-current);
+
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--rdk-pagination-current);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* A gap is a gap, not a control: it holds the column but takes no pointer and no focus. */
+  .rdk-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--rdk-pagination-item-size);
+    color: var(--rdk-color-fg-muted);
+    user-select: none;
+  }
+
+  .rdk-pagination__summary {
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-body-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rdk-pagination__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
+    margin-inline-start: auto;
+  }
+
+  .rdk-pagination__range {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .rdk-pagination__select {
+    min-inline-size: calc(72px * var(--rdk-scale-space));
+  }
+
+  /* The two tools read as one sentence: "Rows per page [20] · Go to page [4]". The field and the
+   * selector keep their own layout, so their labels are put on the same line rather than above. */
+  .rdk-pagination__size,
+  .rdk-pagination__go {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    inline-size: auto;
+  }
+
+  /* The NumberField root is the column; the wrapper only carries the key and the key events. */
+  .rdk-pagination__go .rdk-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-pagination__tool-label {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm, var(--rdk-font-family-body-md));
+    font-size: var(--rdk-font-size-body-sm);
+    white-space: nowrap;
+  }
+
+  .rdk-pagination__goto {
+    inline-size: calc(48px * var(--rdk-scale-space));
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* An arrow that means "back" points the other way in a right-to-left page. */
+  .rdk-pagination:dir(rtl) .rdk-pagination__icon {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 480px) {
+    .rdk-pagination__range {
+      display: none;
+    }
+  }
+}

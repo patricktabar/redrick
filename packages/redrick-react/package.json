@@ -305,6 +305,11 @@
       "import": "./dist/components/page/index.js"
     },
     "./page/styles.css": "./dist/components/page/page.css",
+    "./pagination": {
+      "types": "./dist/components/pagination/index.d.ts",
+      "import": "./dist/components/pagination/index.js"
+    },
+    "./pagination/styles.css": "./dist/components/pagination/pagination.css",
     "./pattern": {
       "types": "./dist/components/pattern/index.d.ts",
       "import": "./dist/components/pattern/index.js"
