@@ -17,6 +17,13 @@
     /* A button's label is one line. Without this the text wraps inside a fixed height and spills above and below
      * the border — the box was built for one line, so the line must not break. */
     white-space: nowrap;
+    /* The same rule on the other axis: the box is fixed, so nothing it holds may paint outside it. A label wider
+     * than the box is clipped and end-ellipsised by `__label`, never drawn over the control beside it. */
+    overflow: hidden;
+    /* And the box is not squeezed: a row with no room scrolls, which the caller can see and fix, instead of
+     * shrinking the button until its label is a stub. A caller who sets the width (a grid track, a
+     * max-inline-size) has said what the box is, and gets the ellipsis instead. */
+    flex: none;
     block-size: var(--rdk-button-height);
     padding-inline: var(--rdk-button-padding-x);
     border: 1px solid var(--rdk-button-border);
@@ -58,6 +65,21 @@
     display: inline-flex;
     align-items: center;
     gap: inherit;
+    /* The content is what gives way when the box is smaller than the label: without this a flex item's
+     * automatic minimum is its min-content width (the whole label), and nothing would ever shrink. */
+    min-inline-size: 0;
+  }
+
+  /*
+   * The label is the only part that shrinks. Icons keep their size (`flex: none`), the text takes the loss and
+   * ends in an ellipsis, and the whole string stays in the DOM — the accessible name is never the truncated
+   * one, so a screen reader and a spell-check of the source both still see "Open demo app ↗".
+   */
+  .rdk-button__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rdk-button__content[data-hidden='true'] {
