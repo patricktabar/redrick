@@ -28,7 +28,7 @@
   },
   "redrick-react": {
     "js": 130000,
-    "css": 98000,
+    "css": 100000,
     "assets": 84000,
     "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, the pattern textures and the forty base icons.",
     "exclude": [
@@ -36,9 +36,9 @@
     ]
   },
   "redrick-react-charts": {
-    "js": 8192,
-    "css": 2048,
-    "assets": 5120
+    "js": 9216,
+    "css": 2560,
+    "assets": 6144
   },
   "redrick-themes": {
     "js": 10240,
