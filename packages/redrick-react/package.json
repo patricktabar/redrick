@@ -45,6 +45,11 @@
       "import": "./dist/components/agent/index.js"
     },
     "./agent/styles.css": "./dist/components/agent/agent.css",
+    "./app-shell": {
+      "types": "./dist/components/app-shell/index.d.ts",
+      "import": "./dist/components/app-shell/index.js"
+    },
+    "./app-shell/styles.css": "./dist/components/app-shell/app-shell.css",
     "./artifact": {
       "types": "./dist/components/artifact/index.d.ts",
       "import": "./dist/components/artifact/index.js"
@@ -390,6 +395,11 @@
       "import": "./dist/components/sheet/index.js"
     },
     "./sheet/styles.css": "./dist/components/sheet/sheet.css",
+    "./sidebar": {
+      "types": "./dist/components/sidebar/index.d.ts",
+      "import": "./dist/components/sidebar/index.js"
+    },
+    "./sidebar/styles.css": "./dist/components/sidebar/sidebar.css",
     "./skeleton": {
       "types": "./dist/components/skeleton/index.d.ts",
       "import": "./dist/components/skeleton/index.js"

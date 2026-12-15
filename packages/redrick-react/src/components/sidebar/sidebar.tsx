@@ -1,0 +1,410 @@
+import {
+  Button as RACButton,
+  Dialog as RACDialog,
+  DialogTrigger as RACDialogTrigger,
+  Heading as RACHeading,
+  Link as RACLink,
+  Popover as RACPopover,
+  type LinkProps,
+} from 'react-aria-components';
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
+import { cx } from '../../lib/cx.ts';
+import { IconChevronRight, IconMenu, IconSidebar, IconX } from '../../lib/icons.tsx';
+import { useAppShellContext } from '../app-shell/app-shell.tsx';
+import { Sheet } from '../sheet/sheet.tsx';
+import './sidebar.css';
+
+/**
+ * How the rail reads against the content. Elevation in this system is a surface plus an edge, not a
+ * stack of shadows, so a tone is a choice between three existing surfaces:
+ *
+ * - `sunken` — darker than the page, a hairline on the trailing edge. The chrome around the sheet.
+ * - `raised` — lighter than the page, with the one shadow panels already carry. A tool above the sheet.
+ * - `plain` — the page's own surface, separated only by the border. The quietest, for dense navigation.
+ * - `glass` — opt-in only, and gated; see the constraints on `SidebarRootProps['tone']`.
+ */
+export type SidebarTone = 'sunken' | 'raised' | 'plain' | 'glass';
+
+interface SidebarContextValue {
+  collapsed: boolean;
+  setCollapsed: (next: boolean) => void;
+  bodyId: string;
+}
+
+const SidebarContext = createContext<SidebarContextValue | null>(null);
+
+const useSidebarContext = (): SidebarContextValue => {
+  const value = useContext(SidebarContext);
+  if (!value) throw new Error('Sidebar parts must be rendered inside <Sidebar.Root>.');
+  return value;
+};
+
+export interface SidebarRootProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
+  /** Controlled collapse. The app owns this when it persists the choice. */
+  collapsed?: boolean;
+  /** Starting state when uncontrolled. */
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
+  /** Defaults follow the scheme: `sunken` in light, `raised` in dark, chosen in CSS. */
+  tone?: SidebarTone;
+  /** Accessible name of the navigation landmark. */
+  label?: string;
+  /**
+   * Force the sheet presentation. Normally the `AppShell` decides from its own inline size; this is
+   * for a sidebar rendered outside a shell, or in a test that cannot measure.
+   */
+  narrow?: boolean;
+  /** Content for the bottom block, above the collapse toggle. */
+  footer?: ReactNode;
+  children: ReactNode;
+}
+
+/**
+ * Navigation that can stand aside. Expanded it is a list of destinations with their labels; collapsed
+ * it is a rail of icons where every destination is still one click away, and the tooltip carries the
+ * word the icon lost.
+ *
+ * The toggle lives in the footer, which is pinned to the bottom of the rail: collapsing changes the
+ * width and hides the labels, never the position of the control that undoes it.
+ */
+const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
+  {
+    className,
+    collapsed,
+    defaultCollapsed = false,
+    onCollapsedChange,
+    tone,
+    label = 'Primary',
+    narrow,
+    footer,
+    children,
+    ...props
+  },
+  ref,
+) {
+  const appShell = useAppShellContext();
+  const isNarrow = narrow ?? appShell.narrow;
+  const bodyId = useId();
+  const navRef = useRef<HTMLElement | null>(null);
+  const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
+  const isControlled = collapsed !== undefined;
+  const isCollapsed = isControlled ? collapsed : internalCollapsed;
+
+  const setCollapsed = (next: boolean) => {
+    if (!isControlled) setInternalCollapsed(next);
+    onCollapsedChange?.(next);
+  };
+
+  /* One chip for the whole rail: the pointer moves, the element does not get rebuilt per item. */
+  const [tip, setTip] = useState<{ label: string; y: number } | null>(null);
+  const tipItem = useRef<HTMLElement | null>(null);
+
+  const showTip = (target: EventTarget | null) => {
+    if (!isCollapsed) return;
+    const item = (target as HTMLElement | null)?.closest('.rdk-sidebar__item');
+    const nav = navRef.current;
+    if (!(item instanceof HTMLElement) || !nav) return;
+    if (tipItem.current === item) return;
+    const text = item.querySelector('.rdk-sidebar__label')?.textContent?.trim();
+    if (!text) return;
+    const itemBox = item.getBoundingClientRect();
+    const navBox = nav.getBoundingClientRect();
+    tipItem.current = item;
+    setTip({ label: text, y: itemBox.top - navBox.top + itemBox.height / 2 });
+  };
+
+  const hideTip = () => {
+    tipItem.current = null;
+    setTip(null);
+  };
+
+  /* A tooltip is a property of the rail: expanding the sidebar makes every label readable, so a chip
+   * left over from the rail is simply not rendered. */
+  const visibleTip = isCollapsed ? tip : null;
+
+  if (isNarrow) {
+    /* The sheet is always expanded: a rail has no width to collapse into, and the panel is temporary. */
+    return (
+      <SidebarContext.Provider value={{ collapsed: false, setCollapsed, bodyId }}>
+        <Sheet.Trigger>
+          <RACButton
+            className='rdk-sidebar__trigger'
+            aria-label='Open navigation'
+          >
+            <IconMenu />
+          </RACButton>
+          <Sheet.Overlay
+            side='left'
+            isDismissable
+          >
+            <Sheet.Panel className='rdk-sidebar__sheet'>
+              {({ close }) => (
+                <>
+                  <Sheet.Header>
+                    <Sheet.Title>{label}</Sheet.Title>
+                    <Sheet.Close
+                      aria-label='Close navigation'
+                      onPress={close}
+                    >
+                      <IconX />
+                    </Sheet.Close>
+                  </Sheet.Header>
+                  <nav
+                    ref={ref}
+                    aria-label={label}
+                    className={cx('rdk-sidebar', 'rdk-sidebar--sheet', className)}
+                    data-tone={tone}
+                    {...props}
+                  >
+                    <div className='rdk-sidebar__body'>{children}</div>
+                    {footer ? <div className='rdk-sidebar__footer-static'>{footer}</div> : null}
+                  </nav>
+                </>
+              )}
+            </Sheet.Panel>
+          </Sheet.Overlay>
+        </Sheet.Trigger>
+      </SidebarContext.Provider>
+    );
+  }
+
+  return (
+    <SidebarContext.Provider value={{ collapsed: isCollapsed, setCollapsed, bodyId }}>
+      <nav
+        ref={(node) => {
+          navRef.current = node;
+          if (typeof ref === 'function') ref(node);
+          else if (ref) ref.current = node;
+        }}
+        aria-label={label}
+        className={cx('rdk-sidebar', className)}
+        data-collapsed={isCollapsed ? 'true' : undefined}
+        data-tone={tone}
+        {...props}
+      >
+        <div
+          className='rdk-sidebar__body'
+          id={bodyId}
+          onPointerOver={(event) => showTip(event.target)}
+          onPointerOut={(event) => {
+            if (tipItem.current && !tipItem.current.contains(event.relatedTarget as Node | null)) hideTip();
+          }}
+          onPointerLeave={hideTip}
+          onFocus={(event) => showTip(event.target)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hideTip();
+          }}
+        >
+          {children}
+        </div>
+        <Footer>{footer}</Footer>
+        <div
+          className='rdk-sidebar__tooltip'
+          role='tooltip'
+          aria-hidden='true'
+          data-visible={visibleTip ? 'true' : undefined}
+          style={{ '--rdk-sidebar-tooltip-y': `${visibleTip?.y ?? 0}px` } as CSSProperties}
+        >
+          {visibleTip?.label}
+        </div>
+      </nav>
+    </SidebarContext.Provider>
+  );
+});
+
+export interface SidebarSectionProps extends HTMLAttributes<HTMLElement> {
+  /** The group heading. Visually hidden in rail mode, still the section's accessible name. */
+  label: string;
+}
+
+const Section = forwardRef<HTMLElement, SidebarSectionProps>(function SidebarSection(
+  { className, label, children, ...props },
+  ref,
+) {
+  const id = useId();
+  return (
+    <section
+      ref={ref}
+      className={cx('rdk-sidebar__section', className)}
+      aria-labelledby={id}
+      {...props}
+    >
+      <h2
+        className='rdk-sidebar__section-label'
+        id={id}
+      >
+        {label}
+      </h2>
+      <ul
+        role='list'
+        className='rdk-sidebar__list'
+      >
+        {children}
+      </ul>
+    </section>
+  );
+});
+
+export interface SidebarItemProps extends LinkProps {
+  /** The glyph that survives the collapse. */
+  icon?: ReactNode;
+  /** The destination's name. Visually hidden in rail mode; always the accessible name. */
+  label: ReactNode;
+  /** Marks the current page. Sets `aria-current='page'` and the accent surface. */
+  isCurrent?: boolean;
+  /** A count, a badge — anything that belongs to the row but is not its name. */
+  trailing?: ReactNode;
+}
+
+const Item = forwardRef<HTMLAnchorElement, SidebarItemProps>(function SidebarItem(
+  { className, icon, label, isCurrent = false, trailing, ...props },
+  ref,
+) {
+  return (
+    <li className='rdk-sidebar__row'>
+      <RACLink
+        ref={ref}
+        className={(renderProps) =>
+          cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps) : className)
+        }
+        aria-current={isCurrent ? 'page' : undefined}
+        {...props}
+      >
+        {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
+        <span className='rdk-sidebar__label'>{label}</span>
+        {trailing ? <span className='rdk-sidebar__trailing'> {trailing}</span> : null}
+      </RACLink>
+    </li>
+  );
+});
+
+export interface SidebarGroupProps {
+  /** Name of the nested section. Becomes the flyout's title in rail mode. */
+  label: string;
+  icon?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}
+
+/**
+ * A nested section. Expanded it is a labelled block inside the list; collapsed it cannot expand
+ * inline — there is no width to expand into — so the label becomes a button that opens the same items
+ * in a popover to the side of the rail.
+ */
+const Group = forwardRef<HTMLLIElement, SidebarGroupProps>(function SidebarGroup(
+  { className, label, icon, children },
+  ref,
+) {
+  const { collapsed } = useSidebarContext();
+
+  if (collapsed) {
+    return (
+      <li
+        ref={ref}
+        className={cx('rdk-sidebar__row', 'rdk-sidebar__group', className)}
+      >
+        <RACDialogTrigger>
+          <RACButton
+            className='rdk-sidebar__item'
+            aria-label={label}
+          >
+            {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
+            <span className='rdk-sidebar__label'>{label}</span>
+            <IconChevronRight className='rdk-sidebar__group-chevron' />
+          </RACButton>
+          <RACPopover
+            className='rdk-sidebar__flyout'
+            placement='right'
+            offset={8}
+          >
+            <RACDialog className='rdk-sidebar__flyout-panel'>
+              <RACHeading
+                slot='title'
+                className='rdk-sidebar__flyout-title'
+              >
+                {label}
+              </RACHeading>
+              <ul
+                role='list'
+                className='rdk-sidebar__list'
+              >
+                {children}
+              </ul>
+            </RACDialog>
+          </RACPopover>
+        </RACDialogTrigger>
+      </li>
+    );
+  }
+
+  return (
+    <li
+      ref={ref}
+      className={cx('rdk-sidebar__row', className)}
+    >
+      <div
+        className='rdk-sidebar__group'
+        role='group'
+        aria-label={label}
+      >
+        <div className='rdk-sidebar__group-label'>
+          {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
+          <span>{label}</span>
+        </div>
+        <ul
+          role='list'
+          className='rdk-sidebar__list'
+        >
+          {children}
+        </ul>
+      </div>
+    </li>
+  );
+});
+
+export interface SidebarFooterProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
+}
+
+/**
+ * The bottom block. `Root` always appends the collapse toggle after whatever is put here, so the
+ * control keeps its position whether the rail is expanded or not.
+ */
+const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFooter(
+  { className, children, ...props },
+  ref,
+) {
+  const { collapsed, setCollapsed, bodyId } = useSidebarContext();
+  return (
+    <div
+      ref={ref}
+      className={cx('rdk-sidebar__footer', className)}
+      {...props}
+    >
+      {children}
+      <RACButton
+        className='rdk-sidebar__item rdk-sidebar__toggle'
+        aria-expanded={!collapsed}
+        aria-controls={bodyId}
+        onPress={() => setCollapsed(!collapsed)}
+      >
+        <span className='rdk-sidebar__icon'>
+          <IconSidebar />
+        </span>
+        <span className='rdk-sidebar__label'>{collapsed ? 'Expand navigation' : 'Collapse navigation'}</span>
+      </RACButton>
+    </div>
+  );
+});
+
+export const Sidebar = { Root, Section, Item, Group, Footer };

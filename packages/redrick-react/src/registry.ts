@@ -134,6 +134,15 @@ const rows: Row[] = [
   ['scroll-field', 'ScrollField', 'B', [], ['Root'], { size: false, variant: false, tone: false }],
   ['timer', 'Timer', 'C', [], ['Root'], { size: true, variant: false, tone: false }],
   ['page', 'Page', 'D', [], ['Root', 'Header', 'Content'], { size: false, variant: false, tone: false }],
+  ['app-shell', 'AppShell', 'B', [], ['Root', 'Header', 'Content'], { size: false, variant: false, tone: false }],
+  [
+    'sidebar',
+    'Sidebar',
+    'B',
+    ['Link', 'Popover', 'Dialog', 'Heading'],
+    ['Root', 'Section', 'Item', 'Group', 'Footer'],
+    { size: false, variant: false, tone: true },
+  ],
   ['grid', 'Grid', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['split-view', 'SplitView', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
   ['tile', 'Tile', 'D', [], ['Root'], { size: false, variant: false, tone: false }],
@@ -516,6 +525,16 @@ const shipped: Record<string, string[]> = {
   'file-trigger': ['--rdk-dropzone', '--rdk-dropzone__label'],
   'token-field': ['--rdk-token-field__input', '--rdk-token-field__token'],
   'color-picker': ['--rdk-color__swatch', '--rdk-color__area', '--rdk-color__thumb'],
+  'app-shell': ['--rdk-app-shell-header-bg', '--rdk-app-shell-content-padding'],
+  sidebar: [
+    '--rdk-sidebar-width',
+    '--rdk-sidebar-rail-width',
+    '--rdk-sidebar-bg',
+    '--rdk-sidebar-border',
+    '--rdk-sidebar-item-fg',
+    '--rdk-sidebar-item-bg-current',
+    '--rdk-sidebar-item-radius',
+  ],
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {
