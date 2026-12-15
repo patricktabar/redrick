@@ -46,7 +46,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.9}"
+        "$value": "{color.neutral.10}",
+        "$description": "Tertiary text: captions, hints, a timestamp. Step 9 reads 4.19:1 on the canvas and 3.90:1 on a sunken surface in every light preset — under the 4.5:1 floor for text, and the failure is the alias's and not a theme's, because all fourteen presets land within two hundredths of each other. Step 10 clears it at 5.26 and 4.89 without reaching muted's 6.42, so the order still reads subtle < muted < default."
       },
       "on-accent": {
         "$type": "color",

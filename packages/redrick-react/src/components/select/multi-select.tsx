@@ -1,3 +1,4 @@
+import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
 import {
   createContext,
   forwardRef,
@@ -40,7 +41,7 @@ interface MultiSelectContextValue {
   items: MultiSelectItem[];
   placeholder: ReactNode;
   isDisabled?: boolean;
-  removeLabel?: string;
+  removeLabel?: TagRemoveLabel;
 }
 
 const MultiSelectContext = createContext<MultiSelectContextValue | null>(null);
@@ -57,7 +58,7 @@ export interface MultiSelectRootProps {
   onSelectionChange?: (keys: Set<Key>) => void;
   isDisabled?: boolean;
   size?: ControlSize;
-  removeLabel?: string;
+  removeLabel?: TagRemoveLabel;
   className?: string;
   children?: ReactNode;
 }

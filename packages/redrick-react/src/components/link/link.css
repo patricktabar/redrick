@@ -102,6 +102,17 @@
     color: var(--rdk-icon-ink, color-mix(in oklab, currentColor 85%, transparent));
     display: inline-flex;
     align-items: center;
+    flex: none;
+  }
+
+  /*
+   * The same rule a Button carries. Without it an icon child keeps its intrinsic 24px and the link grows a
+   * lopsided glyph twice the size of its own text — which is what a nav rail was showing.
+   */
+  .rdk-link__icon > svg {
+    inline-size: var(--rdk-icon-size-md);
+    block-size: var(--rdk-icon-size-md);
+    stroke-width: 1.75;
   }
 
   @media (prefers-reduced-motion: reduce) {

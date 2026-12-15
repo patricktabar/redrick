@@ -107,3 +107,10 @@ describe('the skeleton sweep is visible in every scheme', () => {
     expect(gradient).not.toContain('--rdk-color-bg-hover');
   });
 });
+
+describe('a link icon is sized like every other icon', () => {
+  it('carries the same > svg rule a button has', () => {
+    const link = readFileSync(join(ROOT, 'src/components/link/link.css'), 'utf8');
+    expect(link).toMatch(/\.rdk-link__icon\s*>\s*svg\s*\{[^}]*inline-size:/);
+  });
+});

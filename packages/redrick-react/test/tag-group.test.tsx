@@ -88,3 +88,41 @@ describe('TagGroup', () => {
     expect(document.querySelector('.rdk-tag')).toHaveAttribute('data-has-avatar', 'true');
   });
 });
+
+describe('the remove label can name what it removes', () => {
+  const renderTwo = (removeLabel: string | ((textValue?: string) => string)) =>
+    render(
+      <TagGroup.Root
+        aria-label='Roles'
+        onRemove={() => {}}
+      >
+        <TagGroup.List>
+          <TagGroup.Tag
+            id='plumber'
+            removeLabel={removeLabel}
+          >
+            Idraulico
+          </TagGroup.Tag>
+          <TagGroup.Tag
+            id='electrician'
+            removeLabel={removeLabel}
+          >
+            Elettricista
+          </TagGroup.Tag>
+        </TagGroup.List>
+      </TagGroup.Root>,
+    );
+
+  it('a single string is repeated, which is the defect a list exposes', () => {
+    renderTwo('Rimuovi');
+    const names = screen.getAllByRole('button').map((button) => button.getAttribute('aria-label') ?? button.textContent);
+    expect(names.every((name) => name === 'Rimuovi')).toBe(true);
+  });
+
+  it('a function gives every tag its own name', () => {
+    renderTwo((textValue) => `Rimuovi ${textValue ?? ''}`.trim());
+    const names = screen.getAllByRole('button').map((button) => button.getAttribute('aria-label') ?? button.textContent);
+    expect(names).toContain('Rimuovi Idraulico');
+    expect(names).toContain('Rimuovi Elettricista');
+  });
+});
