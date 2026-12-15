@@ -57,7 +57,10 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--rdk-space-200);
-    min-inline-size: calc(180px * var(--rdk-scale-space));
+    /* 180px was a form-field floor applied to every trigger, including a 104px pill inside a toolbar.
+     * The floor now exists so the trigger never collapses to a chevron, and a product overrides it with
+     * `--rdk-select-min` where the control is not a form field. */
+    min-inline-size: var(--rdk-select-min, calc(96px * var(--rdk-scale-space)));
     block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
