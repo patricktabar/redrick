@@ -22,14 +22,16 @@ Motion explains a change of state. If a user cannot say what moved, the animatio
 Durations and easings are tokens; keyframes are a stylesheet the system ships, because `@keyframes`
 cannot be a custom property. The names are the contract:
 
-| Keyframe | Duration token | Used by |
-| --- | --- | --- |
-| `rdk-spin` | `--rdk-motion-loop-fast` (700ms) | spinner arc, comet |
-| `rdk-dot` | `--rdk-motion-loop-base` (900ms) | spinner dots |
-| `rdk-ping` | `--rdk-motion-loop-ambient` (1800ms) | spinner pulse, live rings |
-| `rdk-blink` | 1400ms | a live dot that changes colour between two tones |
-| `rdk-sweep` | `--rdk-motion-loop-ambient` | skeleton shimmer |
-| `rdk-pulse` | `--rdk-motion-loop-slow` (1100ms) | opacity breathing, "reconnecting" |
+| Keyframe         | Duration token                       | Used by                                                |
+| ---------------- | ------------------------------------ | ------------------------------------------------------ |
+| `rdk-spin`       | `--rdk-motion-loop-fast` (700ms)     | spinner arc, comet                                     |
+| `rdk-dot`        | `--rdk-motion-loop-base` (900ms)     | spinner dots                                           |
+| `rdk-ping`       | `--rdk-motion-loop-ambient` (1800ms) | spinner pulse, live rings                              |
+| `rdk-blink`      | 1400ms                               | a live dot that changes colour between two tones       |
+| `rdk-sweep`      | `--rdk-motion-loop-ambient`          | `data-rdk-animate='sweep'`                             |
+| `rdk-fx-shimmer` | `--rdk-motion-loop-ambient`          | skeleton shimmer, `data-rdk-fx='shimmer'`              |
+| `rdk-fx-spin`    | `--rdk-motion-loop-ambient`          | `data-rdk-fx='border-spin'`, animates `--rdk-fx-angle` |
+| `rdk-pulse`      | `--rdk-motion-loop-slow` (1100ms)    | opacity breathing, "reconnecting", the glow halo       |
 
 Use them declaratively rather than by writing CSS:
 
@@ -48,4 +50,4 @@ than merely slowed.
 - Exit faster than you enter: a closing dialog that lingers reads as lag.
 - Reduced motion removes the transition, not the state change — the element must still end where it belongs.
 - Do not animate on scroll in product UI; it competes with the user's own motion.
-- A skeleton shimmer is the only looping animation we ship; everything else stops.
+- A skeleton shimmer is the only looping animation we ship outside the effects layer (`data-rdk-fx`); every loop stops under reduced motion.

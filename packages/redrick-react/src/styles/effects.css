@@ -1,0 +1,197 @@
+@property --rdk-fx-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer rdk.utilities {
+  /*
+   * Effects: three surface treatments behind one attribute, `data-rdk-fx="glow | border-spin | shimmer"`.
+   *
+   * They are treatments, not components — no props, no JS, and the markup is an attribute a consumer puts on
+   * an element it already has. Colours come from the tokens, durations from `--rdk-motion-loop-*`, so a theme
+   * or density preset that moves the ramp or the loop moves the effects with it; `--rdk-fx-color` and
+   * `--rdk-fx-duration` override one element.
+   *
+   * The contract is small surfaces only: a rotating border repaints a conic gradient every frame, which is
+   * free on a button and not free on a hundred list rows.
+   */
+
+  /*
+   * One shimmer, two targets. The sweep is a background-position travel across a 200%-wide gradient, so it
+   * looks the same whether the gradient is painted on a block (a skeleton line) or clipped to the glyphs (a
+   * heading) — the skeleton points at this keyframe instead of carrying a copy.
+   */
+  @keyframes rdk-fx-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  /*
+   * The spin animates the angle itself, not a transform: rotating the pseudo would rotate the corners out of
+   * alignment with the element. Without `@property` the property cannot interpolate, so it flips between the
+   * two endpoints — and `0deg` and `360deg` paint the same conic gradient, which is the static fallback the
+   * contract asks for rather than a jump.
+   */
+  @keyframes rdk-fx-spin {
+    to {
+      --rdk-fx-angle: 360deg;
+    }
+  }
+
+  /*
+   * Glow is a halo, not a second shadow: a radial gradient in a pseudo-element, masked to the band *outside*
+   * the element. That is how it stays behind the surface it decorates without a z-index trick — nothing is
+   * ever painted over the fill, so a card keeps its own colour and only the space around it is lit.
+   *
+   * `mask-composite` is the gate: without it the pseudo would paint a full radial wash over the content, so
+   * the effect is absent there instead of ugly.
+   */
+  [data-rdk-fx='glow'] {
+    position: relative;
+  }
+
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    [data-rdk-fx='glow']::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--rdk-fx-spread, var(--rdk-space-600)));
+      padding: var(--rdk-fx-spread, var(--rdk-space-600));
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        closest-side,
+        transparent 55%,
+        var(--rdk-fx-color, color-mix(in oklab, var(--rdk-color-accent-9) 70%, transparent)) 82%,
+        transparent 100%
+      );
+      filter: blur(var(--rdk-fx-blur, var(--rdk-blur-md)));
+      /* WebKit spellings first: in Chromium `-webkit-mask` is an alias of `mask`, so the standard pair has to
+       * come second or it resets the composite to `add` and the halo floods the surface. */
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    /* The halo breathes; with reduced motion it is simply lit. */
+    @media (prefers-reduced-motion: no-preference) {
+      [data-rdk-fx='glow']::before {
+        animation: rdk-pulse var(--rdk-fx-duration, var(--rdk-motion-loop-ambient)) ease-in-out infinite;
+      }
+    }
+  }
+
+  [data-rdk-fx='border-spin'] {
+    position: relative;
+  }
+
+  /*
+   * The ring is a conic gradient masked down to the edge band, so the element keeps its own background,
+   * radius and layout. `mask-composite` is the gate: without it the pseudo would paint a full conic block
+   * over the content, so the effect does not exist there and the hairline fallback below keeps the shape.
+   */
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    [data-rdk-fx='border-spin']::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: var(--rdk-fx-ring, 1px);
+      border-radius: inherit;
+      pointer-events: none;
+      background: conic-gradient(
+        /* The literal fallback matters: without `@property` the property has no value, and an invalid `from`
+         * would drop the whole ring instead of holding it still. */
+        from var(--rdk-fx-angle, 0deg),
+        transparent 0deg,
+        var(--rdk-fx-color, var(--rdk-color-accent-9)) 70deg,
+        transparent 150deg
+      );
+      /* WebKit spellings first: in Chromium `-webkit-mask` is an alias of `mask`, so the standard pair has to
+       * come second or it resets the composite to `add` and the ring paints over the content. */
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: rdk-fx-spin var(--rdk-fx-duration, var(--rdk-motion-loop-ambient)) linear infinite;
+    }
+  }
+
+  /* No mask, no ring: a hairline keeps the surface readable instead of silently losing its edge. */
+  @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    [data-rdk-fx='border-spin'] {
+      outline: 1px solid var(--rdk-fx-color, var(--rdk-color-border-default));
+      outline-offset: -1px;
+    }
+  }
+
+  /*
+   * Shimmer on a block: the skeleton's material, exposed. The pair is `sunken → raised`, which is a light
+   * sweep in both schemes (the ramp inverts, so it is the raised step either way); `--rdk-fx-color` moves the
+   * highlight, so a surface can shimmer in an accent instead of the neutral step.
+   */
+  [data-rdk-fx='shimmer'] {
+    --rdk-fx-shimmer-base: var(--rdk-color-bg-sunken);
+    background-image: linear-gradient(
+      90deg,
+      var(--rdk-fx-shimmer-base) 0%,
+      var(--rdk-fx-color, var(--rdk-color-bg-raised)) 50%,
+      var(--rdk-fx-shimmer-base) 100%
+    );
+    background-size: 200% 100%;
+    animation: rdk-fx-shimmer var(--rdk-fx-duration, var(--rdk-motion-loop-ambient)) linear infinite;
+  }
+
+  /*
+   * Shimmer on type: the same sweep clipped to the glyphs. The transparent ink lives inside the support
+   * query on purpose — outside it, an engine that cannot clip would paint invisible text.
+   */
+  [data-rdk-fx='shimmer'][data-rdk-fx-target='text'] {
+    font: inherit;
+  }
+
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    [data-rdk-fx='shimmer'][data-rdk-fx-target='text'] {
+      background-image: linear-gradient(
+        var(--rdk-fx-shimmer-angle, 100deg),
+        var(--rdk-color-fg-subtle) 0%,
+        var(--rdk-fx-color, var(--rdk-color-fg-default)) 50%,
+        var(--rdk-color-fg-subtle) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rdk-fx-shimmer var(--rdk-fx-duration, var(--rdk-motion-loop-ambient)) linear infinite;
+    }
+  }
+
+  /*
+   * Reduced motion: every effect keeps its shape and loses its movement — `!important` because the text
+   * shimmer's own rule is more specific, and this is the one place a preference has to win. The text
+   * shimmer also gets its ink back, because a frozen sweep on glyphs would leave a heading half-lit.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    [data-rdk-fx],
+    [data-rdk-fx]::before {
+      animation: none !important;
+    }
+
+    [data-rdk-fx='shimmer'][data-rdk-fx-target='text'] {
+      background-image: none;
+      color: var(--rdk-fx-color, var(--rdk-color-fg-default));
+    }
+  }
+}
