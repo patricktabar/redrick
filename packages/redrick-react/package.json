@@ -582,7 +582,7 @@
     "@codemirror/view": "^6.44.2",
     "@internationalized/date": "^3.12.4",
     "@lezer/highlight": "^1.2.5",
-    "@patricktabar/redrick-tokens": "^0.12.0",
+    "@patricktabar/redrick-tokens": "workspace:^",
     "@radix-ui/react-slot": "1.5.0",
     "class-variance-authority": "0.7.1",
     "lucide-react": "^1.82.0",

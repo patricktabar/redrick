@@ -45,9 +45,9 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@patricktabar/redrick-react": "^0.12.0",
-    "@patricktabar/redrick-themes": "^0.12.0",
-    "@patricktabar/redrick-tokens": "^0.12.0",
+    "@patricktabar/redrick-react": "workspace:^",
+    "@patricktabar/redrick-themes": "workspace:^",
+    "@patricktabar/redrick-tokens": "workspace:^",
     "zod": "^3.25.76"
   },
   "devDependencies": {
