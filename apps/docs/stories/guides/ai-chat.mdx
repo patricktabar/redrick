@@ -48,9 +48,21 @@ The five families that make a thread, and the rule for which one does what.
 
 ## Streaming
 
-`MessageScroller` follows content that grows through a `ResizeObserver`, so no event per token is needed.
-Set `aria-busy` on the content while a reply streams — the scroller does not guess, and a screen reader that
-is told "busy" waits for the finished turn instead of reading every fragment.
+A runnable version of everything below is [`Guides/Chat`](/story/guides-chat--streaming) — copy that page, not
+this paragraph.
+
+The contract is five rules, and the components only carry two of them:
+
+1. **Append to the same turn.** A streamed reply keeps one id from the first token to the last; a new `key` per
+   chunk makes the scroller see a new turn and the reader hear a new message.
+2. **Let the content grow.** `MessageScroller` follows a growing child through a `ResizeObserver`, so no event per
+   token is needed and no `scrollTo` is written by hand.
+3. **Say it is busy.** Set `aria-busy` on the content while a reply streams. The scroller does not guess when a
+   stream starts, and a screen reader told "busy" waits for the finished turn instead of reading every fragment.
+4. **A stop is a state, not an empty turn.** The partial text stays, the turn becomes `Stopped`, and Retry
+   restarts it in place. Deleting the turn on abort loses what the reader was reading.
+5. **A failure keeps the turn.** The reply stays on screen with a `Status tone='danger'` and the same Retry — a
+   turn that disappears on error leaves a gap where the answer was and no way to ask again.
 
 ## The work around the thread
 
@@ -74,9 +86,11 @@ was three releases out of date.
 
 Honestly, and short:
 
-- **Citations.** An answer that points at its sources has no family: today it is a list of `Link`s with no
-  numbering, no hover target on the sentence, and no shared state between the two.
 - **A feedback row.** Thumbs, regenerate, copy — assembled by hand from `Toolbar` and `Button` on every product.
 - **Suggested prompts.** The chips under an empty composer are `Button`s today; they have no group, no wrap
   rule and no keyboard order of their own.
-- **Per-turn actions.** Retry, edit, branch-from-here: `Message` has no actions slot, so each product adds one.
+- **A citation model.** An answer that points at its sources has no family: today it is a list of `Link`s with no
+  numbering, no hover target on the sentence, and no shared state between the two.
+
+The per-turn actions this page used to list as missing are not missing: `Message` takes an `actions` slot, which is
+where Copy and Retry sit in the `Guides/Chat` example.
