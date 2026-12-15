@@ -24,11 +24,14 @@ function Rail({ initial = false }: { initial?: boolean }) {
   return (
     <AppShell.Root style={{ blockSize: 420 }}>
       <Sidebar.Root collapsed={collapsed} onCollapsedChange={setCollapsed}>
-        <Sidebar.Section aria-label='Workspace'>
+        <Sidebar.Section label='Workspace'>
           {ITEMS.map(({ label, icon: Icon }) => (
-            <Sidebar.Item key={label} icon={<Icon />} href='#'>
-              {label}
-            </Sidebar.Item>
+            <Sidebar.Item
+              key={label}
+              label={label}
+              icon={<Icon />}
+              href='#'
+            />
           ))}
         </Sidebar.Section>
       </Sidebar.Root>

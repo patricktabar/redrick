@@ -23,7 +23,7 @@
   "redrick-mcp": {
     "js": 21504,
     "css": 0,
-    "assets": 212992,
+    "assets": 218000,
     "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k (gzip) on the release that added Guides/Packages and the Home page — content, not code"
   },
   "redrick-react": {
