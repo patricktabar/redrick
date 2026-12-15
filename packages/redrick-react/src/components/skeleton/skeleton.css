@@ -15,7 +15,8 @@
       var(--rdk-color-bg-sunken) 100%
     );
     background-size: 200% 100%;
-    animation: rdk-skeleton-shimmer 1.6s linear infinite;
+    /* The sweep is the effects layer's primitive (`styles/effects.css`), not a skeleton-owned copy. */
+    animation: rdk-fx-shimmer var(--rdk-motion-loop-ambient) linear infinite;
   }
 
   .rdk-skeleton__line[data-last] {
@@ -30,15 +31,6 @@
   }
   .rdk-skeleton[data-radius='pill'] .rdk-skeleton__line {
     border-radius: var(--rdk-radius-pill);
-  }
-
-  @keyframes rdk-skeleton-shimmer {
-    from {
-      background-position: 200% 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
