@@ -215,6 +215,11 @@
       "import": "./dist/components/form/index.js"
     },
     "./form/styles.css": "./dist/components/form/form.css",
+    "./grid": {
+      "types": "./dist/components/grid/index.d.ts",
+      "import": "./dist/components/grid/index.js"
+    },
+    "./grid/styles.css": "./dist/components/grid/grid.css",
     "./grid-list": {
       "types": "./dist/components/grid-list/index.d.ts",
       "import": "./dist/components/grid-list/index.js"
@@ -375,10 +380,6 @@
       "import": "./dist/components/select/index.js"
     },
     "./select/styles.css": "./dist/components/select/select.css",
-    "./grid": {
-      "types": "./dist/components/grid/index.d.ts",
-      "import": "./dist/components/grid/index.js"
-    },
     "./separator": {
       "types": "./dist/components/separator/index.d.ts",
       "import": "./dist/components/separator/index.js"
