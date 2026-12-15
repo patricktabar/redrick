@@ -114,3 +114,18 @@ describe('a link icon is sized like every other icon', () => {
     expect(link).toMatch(/\.rdk-link__icon\s*>\s*svg\s*\{[^}]*inline-size:/);
   });
 });
+
+describe('accent-9 is a fill, accent-11 is the ink', () => {
+  /**
+   * Step 9 is the solid fill: as text on the canvas it measures 4.45:1, under the 4.5:1 floor — which is exactly
+   * what a consumer's audit reported. Text takes step 11 (`--rdk-color-fg-accent`, which is what `fg.accent`
+   * already points at); step 9 belongs on backgrounds and borders.
+   */
+  it('is never painted as text in a component', () => {
+    const offenders = files
+      // Anchored at the declaration, so `border-color` and `background-color` are not mistaken for text.
+      .filter((file) => /^\s*color:\s*var\(--rdk-color-accent-9\)/m.test(readFileSync(file, 'utf8')))
+      .map((file) => file.replace(`${ROOT}/`, ''));
+    expect(offenders).toEqual([]);
+  });
+});
