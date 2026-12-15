@@ -61,11 +61,18 @@
    */
   @supports (container-type: inline-size) {
     @container rdk-shell (max-width: 719px) {
-      .rdk-app-shell {
-        grid-template-areas:
-          'header'
-          'content';
-        grid-template-columns: minmax(0, 1fr);
+      /*
+       * A container cannot restyle itself: the query matches descendants of the container, never the container
+       * element. The previous version asked `.rdk-app-shell` to change its own `grid-template-areas`, so that
+       * declaration never applied and the layout only looked right because the empty `auto` column collapsed to
+       * zero and the remaining track happened to be full width.
+       *
+       * The rail is out of the flow at this width (its own rule in sidebar.css hides it), so the honest fix is to
+       * stop placing the header and the content in the second column and let them span the whole frame.
+       */
+      .rdk-app-shell__header,
+      .rdk-app-shell__content {
+        grid-column: 1 / -1;
       }
 
       .rdk-app-shell__header {
