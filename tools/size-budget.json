@@ -27,10 +27,10 @@
     "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k (gzip) on the release that added Guides/Packages and the Home page — content, not code"
   },
   "redrick-react": {
-    "js": 130000,
-    "css": 100000,
-    "assets": 84000,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, the pattern textures and the forty base icons.",
+    "js": 136000,
+    "css": 104000,
+    "assets": 88000,
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, Pagination, the pattern textures, the forty base icons and the effects layer.",
     "exclude": [
       "dist/devtools/"
     ]
