@@ -3,6 +3,18 @@
 ## 0.11.0
 
 ### Minor Changes
+- `AppShell` and `Sidebar` — the chrome every product was assembling by hand and getting slightly wrong.
+
+  **New:** `AppShell` (`Root` / `Header` / `Content`) sets `container-type: inline-size` and decides narrow by the **container**, not the viewport: an app inside a panel is not a phone.
+
+  **New:** `Sidebar` (`Root` / `Section` / `Item` / `Group` / `Footer`) collapses to a **60px rail** rather than disappearing, so every destination stays one click away; the toggle lives in the rail's own footer so it never moves. Collapsed labels are visually hidden and not removed, so they remain the accessible name, and **one** tooltip moves between rows instead of one per row. `Group` opens a `Popover` flyout, because inline expansion is impossible in a rail. Below the container breakpoint the sidebar becomes a `Sheet`.
+
+  Elevation is a surface and not a shadow: `tone='sunken' | 'raised' | 'plain'` — sunken by default in light, raised in dark, because in dark an inset rail disappears into the black. `glass` is gated to a container of at least 1024px with a 70% veil, since a fixed rail with a `backdrop-filter` re-renders on every frame while content scrolls behind it.
+
+- `Pagination` — numbered, with ellipsis, previous/next, page size and a goto field. The window is `2×sibling+1` with both edges always visible, and an ellipsis appears only where a number is missing: `9/20 → 1 … 8 9 10 … 20`, while seven pages or fewer are drawn in full. `nav aria-label='Pagination'`, `aria-current='page'` on the current number, the ellipsis `aria-hidden` and out of the tab order, and the range line in a live region.
+
+- `ActionButton` gains `position`, `offset` and `extended`, and `SpeedDial` composes it with `Menu`. Floating is `position: fixed` at a logical corner, with `env(safe-area-inset-*)` added to the offset and `--rdk-fab-clearance` published so content can keep clear of it. `extended` is the label as a pill and collapses to the square below 640px. The dial is not modal: Enter/Space opens, arrows move, Escape closes and returns focus to the trigger, and Tab leaves the stack instead of being trapped.
+
 - Forty base icons, a Grid, an effects layer and three utilities — the families that were missing rather than the ones that were nice to have.
 
   **New:** `@patricktabar/redrick-react/icons` ships forty glyphs instead of seventeen. `PATTERN`-style: `ICON_SET` and `ICON_NAMES` are the list, so the gallery and the test read the same source and a name cannot be added to one and forgotten in the other. The rule for membership is in `docs/decisions/0012-base-icon-set.md`: an icon is in when a component here asks for it by meaning.
