@@ -1,0 +1,47 @@
+import { AppShell } from '@patricktabar/redrick-react/app-shell';
+import { Sidebar } from '@patricktabar/redrick-react/sidebar';
+import { IconFile, IconFolder, IconGrid, IconSearch, IconCalendar } from '@patricktabar/redrick-react/icons';
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
+
+const meta = {
+  title: 'Layout/Sidebar',
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const ITEMS = [
+  { label: 'Overview', icon: IconGrid },
+  { label: 'Documents', icon: IconFile },
+  { label: 'Folders', icon: IconFolder },
+  { label: 'Calendar', icon: IconCalendar },
+  { label: 'Search', icon: IconSearch },
+];
+
+function Rail({ initial = false }: { initial?: boolean }) {
+  const [collapsed, setCollapsed] = useState(initial);
+  return (
+    <AppShell.Root style={{ blockSize: 420 }}>
+      <Sidebar.Root collapsed={collapsed} onCollapsedChange={setCollapsed}>
+        <Sidebar.Section aria-label='Workspace'>
+          {ITEMS.map(({ label, icon: Icon }) => (
+            <Sidebar.Item key={label} icon={<Icon />} href='#'>
+              {label}
+            </Sidebar.Item>
+          ))}
+        </Sidebar.Section>
+      </Sidebar.Root>
+      <AppShell.Content>
+        <p style={{ margin: 24, fontFamily: 'var(--rdk-font-family-body-md)' }}>
+          {collapsed ? 'Rail: 60px, every destination still one click away.' : 'Expanded: 264px.'}
+        </p>
+      </AppShell.Content>
+    </AppShell.Root>
+  );
+}
+
+/** Expanded and collapsed, side by side: the rail keeps the destinations, not just the icons. */
+export const Playground: Story = { render: () => <Rail /> };
+
+export const Collapsed: Story = { render: () => <Rail initial /> };
