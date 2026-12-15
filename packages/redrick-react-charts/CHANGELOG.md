@@ -33,6 +33,8 @@
 ## 0.7.0
 
 ### Minor Changes
+- `Beam` — a light that travels the path it draws. The dash rides `pathLength="100"`, so a short edge and a long one are crossed at the same speed, and one dash equals one period, so the loop has no seam. Round caps and a shadow in the light's own colour carry the glow. Reduced motion parks the light mid-edge instead of removing it, because an edge without its light is still an edge, and a drawing that changes shape when the system asks for less movement is a different drawing.
+
 
 - 15dcb5f: `AreaChart` fills each series with a vertical gradient instead of a flat wash: the series colour at 32% on
   the line, 2% at the baseline. A flat 18% fill reads as a coloured block; the gradient reads as volume.

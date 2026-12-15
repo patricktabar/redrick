@@ -3,6 +3,30 @@
 ## 0.11.0
 
 ### Minor Changes
+- Forty base icons, a Grid, an effects layer and three utilities — the families that were missing rather than the ones that were nice to have.
+
+  **New:** `@patricktabar/redrick-react/icons` ships forty glyphs instead of seventeen. `PATTERN`-style: `ICON_SET` and `ICON_NAMES` are the list, so the gallery and the test read the same source and a name cannot be added to one and forgotten in the other. The rule for membership is in `docs/decisions/0012-base-icon-set.md`: an icon is in when a component here asks for it by meaning.
+
+  **New:** `Grid` — `minColumn`, `maxColumns` (a ceiling expressed as a floor on the width, the only way to cap a count without a media query), `columns` for the cases that must not reflow, `gap` from the scale. Deliberately not CSS `columns`, which flows content down one column and then the next and puts the visual order out of step with the tab order.
+
+  **New:** an effects layer — `data-rdk-fx='glow | border-spin | shimmer'`. No props, no JavaScript: a radial halo masked to the band outside the element, a conic edge on a registered `@property` angle, and a sweep the skeleton now shares instead of keeping a private copy of. Every one of them stops under `prefers-reduced-motion`, verified by frame-diffing.
+
+  **New:** `ColorSchemeScript` — the blocking snippet for `<head>` that writes `data-rdk-scheme` before the first paint. Without it a dark app flashes white for one frame on every cold load, which is the one defect the attribute alone cannot fix.
+
+  **New:** `TextArea autoResize` — `field-sizing: content` where the engine has it, `rows` and scroll where it does not. No JavaScript grower: measured on every keystroke it is a reflow nobody asked for.
+
+  **New:** `useMediaQuery` and `useBreakpoint`, on `useSyncExternalStore` with a server snapshot of `false` and a no-op when `matchMedia` is absent. React Aria in this version does not export its own, which is why products were writing their own with their own numbers; `BREAKPOINTS` fixes the numbers.
+
+  **New:** fifteen pattern textures, typed from one array. Nine are gradients; six are an SVG mask filled with `--rdk-pattern-ink`, which keeps them free of image requests and lets them follow the theme. The Storybook story finally has a select instead of a free-text field.
+
+  **New:** the caret gains a star — a five-point glyph whose lowest point meets the bubble, with a round-joined stroke in the fill's own colour so 24px corners do not look like shards. `Popover.Arrow` shares the geometry and, for the first time, draws something: it had been rendering an empty `OverlayArrow` with a rotation variable nobody set.
+
+- `Stepper` — a wizard sequence with `status` explicit (`complete | current | upcoming | error`), because deriving it from the index makes "go back and fix step one" impossible to express. `announceStep(2, 4, 'Payment')` builds the sentence for the caller's live region.
+
+- `TransferList` — two panels and one rail. The panels select, the rail is the only place with verbs, and the value is one list. Selection is a state and not a column: a checkbox column in a three-hundred-row permissions list is a column of noise.
+
+- `Button` keeps its label inside its own border. `white-space: nowrap` was already there; what was still broken was the inline axis — a 96px box painted the label 17.27px outside the border, over its sibling. The label is now its own element, because a text node in a flex container is an anonymous item and `text-overflow` can never reach it.
+
 
 - e12dedd: A Card family, multiple selection, and a disabled button that can explain itself.
   
