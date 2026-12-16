@@ -42,6 +42,11 @@ run(`rm -rf "${work}" && mkdir -p "${work}"`);
 run(`cp -R "${dist}/." "${work}/"`);
 run('touch .nojekyll', { cwd: work });
 
+// Docusaurus copies `static/` verbatim, so any dotfile that lives there — an ignore file included — arrives in
+// the artefact and then applies to the throwaway repository that publishes it. One such file excluded every
+// thumbnail from a deploy that reported success.
+run('rm -f .gitignore', { cwd: work });
+
 run('git init -q -b gh-pages', { cwd: work });
 run('git add -A', { cwd: work });
 run(
