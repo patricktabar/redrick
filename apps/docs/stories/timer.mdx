@@ -33,3 +33,13 @@ explicitly in the app, not here.
 - **`duration` is seconds.** Fractions allowed; the display rounds up, so it never shows 00:00 while running.
 - **`onComplete` fires once** per run, including a run that started from `autoStart`.
 - **`controls={false}`** for a read-only display driven by the app's own state.
+
+## Chrome
+
+Every word on it comes from `labels`, because none of them is the library's to choose:
+
+```tsx
+<Timer duration={300} labels={{ start: 'Avvia', pause: 'Pausa', resume: 'Riprendi', reset: 'Azzera', finished: 'Tempo scaduto.', name: 'Countdown' }} />
+```
+
+`label` names the timer on screen; `labels.name` is what a screen reader hears when there is no label.

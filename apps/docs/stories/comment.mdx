@@ -26,3 +26,11 @@ whatever the container is. Nesting is one level — `replies` puts a rail to the
   the render path of the comment.
 - **`role` is a word, not a colour.** "Owner" beside the name; the avatar stays a face.
 - **Actions are buttons, not icons on hover.** A reply nobody can find is a reply nobody sends.
+
+## Chrome
+
+A deleted comment's tombstone is a string a product should own:
+
+```tsx
+<Comment author={author} isDeleted labels={{ deleted: 'Questo commento è stato eliminato.' }} />
+```

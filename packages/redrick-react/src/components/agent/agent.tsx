@@ -14,7 +14,18 @@ export interface AgentTool {
   schema?: string;
 }
 
+export interface AgentLabels {
+  /** The heading over the prompt. */
+  instructions?: string;
+  /** The heading over the tool list. */
+  tools?: string;
+  /** The heading over the output schema. */
+  schema?: string;
+}
+
 export interface AgentProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** The three headings the card writes itself. English by default, like every other chrome word. */
+  labels?: AgentLabels;
   /** The agent's name. It names the card and the region. */
   name: string;
   /** The model id as the provider spells it: `claude-3-opus`, `gpt-4o`. */
@@ -36,7 +47,18 @@ export interface AgentProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
  *
  * It describes; it does not run anything. For what an agent did during a run, `Trace` is the family.
  */
-export function Agent({ name, model, instructions, tools = [], output, description, trailing, className, ...props }: AgentProps) {
+export function Agent({
+  name,
+  model,
+  instructions,
+  tools = [],
+  output,
+  description,
+  trailing,
+  labels,
+  className,
+  ...props
+}: AgentProps) {
   const titleId = useId();
   return (
     <section className={cx('rdk-agent', className)} role='region' aria-labelledby={titleId} {...props}>
@@ -53,14 +75,14 @@ export function Agent({ name, model, instructions, tools = [], output, descripti
 
       {instructions ? (
         <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>Instructions</h4>
+          <h4 className='rdk-agent__label'>{labels?.instructions ?? 'Instructions'}</h4>
           <p className='rdk-agent__instructions'>{instructions}</p>
         </section>
       ) : null}
 
       {tools.length ? (
         <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>Tools</h4>
+          <h4 className='rdk-agent__label'>{labels?.tools ?? 'Tools'}</h4>
           <Disclosure.Group className='rdk-agent__tools'>
             {tools.map((tool) => (
               <Disclosure.Root key={tool.id} id={tool.id}>
@@ -79,7 +101,7 @@ export function Agent({ name, model, instructions, tools = [], output, descripti
 
       {output ? (
         <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>Output schema</h4>
+          <h4 className='rdk-agent__label'>{labels?.schema ?? 'Output schema'}</h4>
           <CodeBlock language={(output.language as 'ts') ?? 'ts'} code={output.schema} copyable={false} />
         </section>
       ) : null}

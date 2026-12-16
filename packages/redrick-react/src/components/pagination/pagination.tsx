@@ -20,6 +20,8 @@ export interface PaginationLabels {
   goTo: string;
   /** The page-size selector's label. */
   pageSize: string;
+  /** The navigation landmark's own name. */
+  navigation: string;
   /** The summary the compact form shows instead of numbers. */
   pageOf: (page: number, pageCount: number) => string;
   /** The range line. `from`/`to` are 1-based row numbers. */
@@ -64,6 +66,7 @@ const DEFAULT_LABELS: PaginationLabels = {
   next: 'Next page',
   goTo: 'Go to page',
   pageSize: 'Rows per page',
+  navigation: 'Pagination',
   pageOf: (page, pageCount) => `Page ${page} of ${pageCount}`,
   range: (from, to, total) => `Showing ${from}–${to} of ${total}`,
 };
@@ -325,7 +328,7 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     <nav
       ref={ref}
       {...props}
-      aria-label={props['aria-label'] ?? 'Pagination'}
+      aria-label={props['aria-label'] ?? copy.navigation}
       className={cx('rdk-pagination', className)}
       data-size={size}
     >

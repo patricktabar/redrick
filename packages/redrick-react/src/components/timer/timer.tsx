@@ -68,6 +68,17 @@ export function formatClock(seconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
 }
 
+export interface TimerLabels {
+  start?: string;
+  pause?: string;
+  resume?: string;
+  reset?: string;
+  /** The announcement when the countdown ends. */
+  finished?: string;
+  /** The timer's own name when `label` is absent. */
+  name?: string;
+}
+
 export interface TimerProps {
   /** Seconds to count down from. */
   duration: number;
@@ -80,6 +91,8 @@ export interface TimerProps {
   size?: 'sm' | 'md' | 'lg';
   label?: string;
   className?: string;
+  /** The words the controls and the announcement use. English by default. */
+  labels?: TimerLabels;
 }
 
 /**
@@ -95,6 +108,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
     progress = true,
     size = 'md',
     label,
+    labels,
     className,
   },
   ref,
@@ -104,7 +118,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
     duration,
     autoStart,
     onComplete: () => {
-      setAnnouncement('Timer finished.');
+      setAnnouncement(labels?.finished ?? 'Timer finished.');
       onComplete?.();
     },
   });
@@ -123,7 +137,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
       <span
         className='rdk-timer__digits'
         role='timer'
-        aria-label={label ? `${label} timer` : 'Timer'}
+        aria-label={label ? `${label} timer` : (labels?.name ?? 'Timer')}
       >
         {formatClock(countdown.remaining)}
       </span>
@@ -146,7 +160,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
               size='sm'
               onPress={countdown.pause}
             >
-              Pause
+              {labels?.pause ?? 'Pause'}
             </Button>
           ) : (
             <Button
@@ -155,7 +169,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
               onPress={countdown.start}
               isDisabled={countdown.status === 'done'}
             >
-              {countdown.status === 'paused' ? 'Resume' : 'Start'}
+              {countdown.status === 'paused' ? (labels?.resume ?? 'Resume') : (labels?.start ?? 'Start')}
             </Button>
           )}
           <Button
@@ -164,7 +178,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
             onPress={countdown.reset}
             isDisabled={countdown.status === 'idle'}
           >
-            Reset
+            {labels?.reset ?? 'Reset'}
           </Button>
         </div>
       ) : null}

@@ -11,6 +11,8 @@ export interface CommentAuthor {
 }
 
 export interface CommentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** What a tombstone says. English by default, like every other chrome word. */
+  labels?: { deleted?: string };
   author: CommentAuthor;
   /** When it was said. A string: the app owns relative time (`formatRelativeTime`). */
   time?: ReactNode;
@@ -38,7 +40,7 @@ const initials = (name: string) =>
  * measure, and deletion is a state — not the absence of a node.
  */
 const Comment = forwardRef<HTMLDivElement, CommentProps>(function Comment(
-  { className, author, time, children, actions, isDeleted = false, replies, isOwn = false, ...props },
+  { className, author, time, children, actions, isDeleted = false, replies, isOwn = false, labels, ...props },
   ref,
 ) {
   return (
@@ -67,7 +69,7 @@ const Comment = forwardRef<HTMLDivElement, CommentProps>(function Comment(
           {time ? <time className='rdk-comment__time'>{time}</time> : null}
         </header>
         {isDeleted ? (
-          <p className='rdk-comment__deleted'>This comment was deleted.</p>
+          <p className='rdk-comment__deleted'>{labels?.deleted ?? 'This comment was deleted.'}</p>
         ) : (
           <div className='rdk-comment__content'>{children}</div>
         )}
