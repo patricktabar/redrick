@@ -23,7 +23,34 @@ function writeCategories(siteRoot) {
   for (const file of readdirSync(storiesDir)) {
     if (!file.endsWith('.stories.tsx')) continue;
     const source = readFileSync(join(storiesDir, file), 'utf8');
-    const title = /title:\s*'([^']+)'/.exec(source)?.[1];
+    /**
+     * The meta title is the one whose prefix is a section we have: `Pickers/Schedule`.
+     *
+     * Two wrong guesses came before this one. The first `title:` in the file is whatever the file happens to
+     * declare first — a calendar event, `title: 'Sopralluogo Querceta'`, became a sidebar group. Then "the title
+     * with a slash in it" made a group called `Fattura 042` out of an invoice numbered `042/2026`.
+     *
+     * The sections are a finite, known list, so the test is membership rather than shape: a title is the meta
+     * title when its prefix is one of the sections the sidebar renders.
+     */
+    const SECTIONS = [
+      'Actions',
+      'Forms',
+      'Pickers',
+      'Collections',
+      'Overlays',
+      'Feedback & status',
+      'Navigation',
+      'Layout',
+      'Content',
+      'Media',
+      'Data & AI',
+      'Foundations',
+      'Charts',
+      'Tools',
+    ];
+    const titles = [...source.matchAll(/title:\s*'([^']+)'/g)].map((match) => match[1]);
+    const title = titles.find((value) => SECTIONS.includes(value.split('/')[0]));
     if (!title) continue;
     categories[file.replace(/\.stories\.tsx$/, '')] = title.split('/')[0];
   }

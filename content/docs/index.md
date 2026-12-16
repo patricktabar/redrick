@@ -68,6 +68,6 @@ it writes its first component, and the reason it can ask the catalogue instead o
 
 ## Where to go next
 
-- **[Components](/components)** — a family at a time: parts, usage, and the rules it keeps.
+- **[Components](/docs/components)** — a family at a time: parts, usage, and the rules it keeps.
 - **[MCP](/docs/mcp)** — the ten tools, how to install them, and what they answer.
 - **[Studio](/studio)** — the theme generator, live, with contrast measured before you commit.

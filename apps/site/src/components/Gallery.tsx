@@ -1,6 +1,5 @@
-import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import styles from './components.module.css';
+import styles from './Gallery.module.css';
 import { registry } from '@patricktabar/redrick-react/registry';
 import categories from '../data/categories.json';
 import documented from '../data/documented.json';
@@ -53,11 +52,7 @@ export default function Components() {
   });
 
   return (
-    <Layout
-      title='Components'
-      description='Every family in Redrick, grouped as Storybook groups it and generated from the registry the MCP server reads.'
-    >
-      <div className={styles.main}>
+    <div className={styles.main}>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
             generated · {registry.length} families · {sections.length} sections
@@ -121,7 +116,6 @@ export default function Components() {
             </div>
           </section>
         ))}
-      </div>
-    </Layout>
+    </div>
   );
 }
