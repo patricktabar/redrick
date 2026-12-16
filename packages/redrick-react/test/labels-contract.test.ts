@@ -27,7 +27,7 @@ function exportedPropsBlocks(source: string): string[] {
   let match: RegExpExecArray | null;
   while ((match = re.exec(source))) {
     let depth = 0;
-    let index = match.index + match[0].length - 1;
+    const index = match.index + match[0].length - 1;
     for (let i = index; i < source.length; i += 1) {
       if (source[i] === '{') depth += 1;
       if (source[i] === '}') {
