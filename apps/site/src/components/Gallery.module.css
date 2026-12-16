@@ -95,6 +95,7 @@
 .thumb {
   display: grid;
   place-items: center;
+  position: relative;
   aspect-ratio: 16 / 9;
   background:
     radial-gradient(circle at 1px 1px, rgba(26, 21, 18, 0.07) 1px, transparent 0) 0 0 / 14px 14px,
@@ -104,9 +105,32 @@
 }
 
 .thumb img {
-  max-width: 88%;
-  max-height: 78%;
+  /*
+   * `contain` against a definite box. Percentages do not resolve inside a grid item whose height comes from
+   * `aspect-ratio`, so `height: 100%` fell back to auto, the image grew past its tile and `overflow: hidden`
+   * cropped it — a complete floating button arriving with its bottom missing. `inset` gives the box a size
+   * the browser cannot argue with.
+   */
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   object-fit: contain;
+}
+
+.thumbEmpty {
+  /* A family with no capture: a quiet plate with its initials, not a hole where a picture should be. */
+  background:
+    radial-gradient(circle at 1px 1px, rgba(26, 21, 18, 0.07) 1px, transparent 0) 0 0 / 14px 14px,
+    var(--site-bar);
+}
+
+.monogram {
+  font-family: var(--site-serif);
+  font-size: 22px;
+  color: var(--site-ink-3);
+  opacity: 0.55;
+  letter-spacing: 0.04em;
 }
 
 .cardBody {

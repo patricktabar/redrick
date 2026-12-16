@@ -2,6 +2,7 @@ import Link from '@docusaurus/Link';
 import styles from './Gallery.module.css';
 import { registry } from '@patricktabar/redrick-react/registry';
 import categories from '../data/categories.json';
+import thumbIds from '../data/thumbs.json';
 import documented from '../data/documented.json';
 
 /**
@@ -37,6 +38,7 @@ const ORDER = [
 
 const sectionOf = categories as Record<string, string>;
 const documentedIds = new Set(documented as string[]);
+const hasThumb = new Set(thumbIds as string[]);
 
 export default function Components() {
   const groups = new Map<string, typeof registry>();
@@ -93,16 +95,16 @@ export default function Components() {
                     className={styles.card}
                     {...(documentedIds.has(family.id) ? { to: `/docs/components/${family.id}` } : {})}
                   >
-                    <span className={styles.thumb}>
-                      <img
-                        src={`/redrick/thumbs/${family.id}.png`}
-                        alt=''
-                        loading='lazy'
-                        onError={(event) => {
-                          event.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </span>
+                    {hasThumb.has(family.id) ? (
+                      <span className={styles.thumb}>
+                        <img src={`/redrick/thumbs/${family.id}.png`} alt='' loading='lazy' />
+                      </span>
+                    ) : (
+                      // No capture, no empty plate: the card says what the family is made of and nothing more.
+                      <span className={`${styles.thumb} ${styles.thumbEmpty}`}>
+                        <span className={styles.monogram}>{family.name.slice(0, 2)}</span>
+                      </span>
+                    )}
                     <span className={styles.cardBody}>
                       <span className={styles.cardTitle}>{family.name}</span>
                       <span className={styles.parts}>

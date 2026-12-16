@@ -65,16 +65,25 @@ const registry = (await import(join(root, 'packages', 'redrick-react', 'dist', '
 const storiesByName = new Map();
 for (const entry of index.entries ? Object.values(index.entries) : []) {
   if (entry.type !== 'story') continue;
-  const name = String(entry.title ?? '').split('/').pop();
+  // `Clipboard Button` and `ClipboardButton` are the same family; the registry writes it without a space.
+  const name = String(entry.title ?? '').split('/').pop()?.replace(/[\s-]/g, '').toLowerCase();
   if (!name) continue;
   const list = storiesByName.get(name) ?? [];
   list.push(entry);
   storiesByName.set(name, list);
 }
 
+/**
+ * Where the family's name and its story's title disagree. Both are real: the registry calls the family
+ * `ClipboardButton`, the workshop calls the composition `Clipboard`. The alternative — renaming one to match the
+ * other — is a change to the public surface for the sake of a screenshot.
+ */
+const ALIASES = { clipboardbutton: 'clipboard' };
+
 const byFamily = new Map();
 for (const family of registry) {
-  const candidates = storiesByName.get(family.name) ?? [];
+  const key = family.name.replace(/[\s-]/g, '').toLowerCase();
+  const candidates = storiesByName.get(ALIASES[key] ?? key) ?? [];
   const story = candidates.find((c) => String(c.name).toLowerCase() === 'playground') ?? candidates[0];
   if (story) byFamily.set(family.id, { id: story.id });
 }
@@ -83,9 +92,20 @@ await mkdir(target, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({
-  viewport: { width: 640, height: 360 },
+  viewport: { width: 1600, height: 1000 },
   deviceScaleFactor: 2,
 });
+
+/**
+ * Two things made the first capture look torn rather than photographed.
+ *
+ * The frame was 640x360, so a toolbar wider than the viewport was cut in half mid-element — the close button
+ * thumbnail was a sliver of a close button. And a 32px control, captured honestly at 32px, had to be stretched
+ * four times to fill a card, which is a blur with a shadow.
+ *
+ * So: a frame big enough for the widest composition, and `zoom` on the root before measuring so a small control
+ * grows to the size the card will show it at — sharp, because the pixels are real, not interpolated.
+ */
 
 let captured = 0;
 const failures = [];
@@ -96,33 +116,121 @@ for (const [family, story] of byFamily) {
       timeout: 20_000,
     });
     /**
+     * The story paints its own canvas, and a canvas photographed inside a card is a grey rectangle the reader
+     * reads as a mistake. The specimen is the component; the card already has a surface of its own.
+     */
+    await page.addStyleTag({
+      content: 'html, body, #storybook-root { background: transparent !important; }',
+    });
+
+    /**
      * The component's own box, not the story frame. Screenshotting #storybook-root gave a 640x360 plate with a
      * 32px button in the middle of it — technically a capture, useless as a thumbnail. The union of the root's
      * children, with a little air, is the shape worth showing.
      */
-    const clip = await page.evaluate(() => {
-      const root = document.querySelector('#storybook-root');
-      if (!root) return null;
-      const boxes = [...root.children]
-        .map((child) => child.getBoundingClientRect())
-        .filter((box) => box.width > 0 && box.height > 0);
-      if (!boxes.length) return null;
-      const pad = 12;
-      const left = Math.max(0, Math.min(...boxes.map((b) => b.left)) - pad);
-      const top = Math.max(0, Math.min(...boxes.map((b) => b.top)) - pad);
-      const right = Math.max(...boxes.map((b) => b.right)) + pad;
-      const bottom = Math.max(...boxes.map((b) => b.bottom)) + pad;
-      return { x: left, y: top, width: right - left, height: bottom - top };
-    });
+    /**
+     * The ink, not the layout.
+     *
+     * `#storybook-root`'s children are often full-width containers with a control centred in them, so their union
+     * is the viewport: that is why the close button's thumbnail was a 2800-pixel-wide strip with a 24-pixel glyph
+     * somewhere in it. What the card wants is where the ink is — the text runs and the replaced elements — so the
+     * measurement walks the text nodes and the controls and unions those rectangles.
+     */
+    const measure = () =>
+      page.evaluate(() => {
+        const root = document.querySelector('#storybook-root');
+        if (!root) return null;
+        const text = [];
+        const controls = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          if (!walker.currentNode.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(walker.currentNode);
+          for (const rect of range.getClientRects()) {
+            if (rect.width > 1 && rect.height > 1) text.push(rect);
+          }
+        }
+        root
+          .querySelectorAll('svg, img, input, textarea, select, button, [role="slider"], [role="switch"], [role="checkbox"], [role="radio"]')
+          .forEach((element) => {
+            const rect = element.getBoundingClientRect();
+            if (rect.width > 1 && rect.height > 1) controls.push(rect);
+          });
 
-    if (!clip) throw new Error('no measurable story content');
+        /**
+         * A story that fills the viewport with a note in one corner and its control in another is a *screen*, not a
+         * specimen: SpeedDial's playground is a page with a floating button pinned bottom-right, and its union is
+         * the whole page — an empty plate with two specks on it.
+         *
+         * When the text ink is spread across most of the frame, the controls are the subject, so the measurement
+         * falls back to them: the floating button alone, the toolbar's four buttons alone.
+         */
+        const spans = (rects) => {
+          if (!rects.length) return 0;
+          const w = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+          const h = Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top));
+          return (w * h) / (window.innerWidth * window.innerHeight);
+        };
+        let rects = text.concat(controls);
+        if (spans(rects) > 0.6 && controls.length) rects = controls;
+        if (!rects.length) {
+          rects = [...root.children]
+            .map((child) => child.getBoundingClientRect())
+            .filter((rect) => rect.width > 1 && rect.height > 1);
+        }
+        if (!rects.length) return null;
+        return {
+          left: Math.min(...rects.map((r) => r.left)),
+          top: Math.min(...rects.map((r) => r.top)),
+          right: Math.max(...rects.map((r) => r.right)),
+          bottom: Math.max(...rects.map((r) => r.bottom)),
+          viewport: { width: window.innerWidth, height: window.innerHeight },
+        };
+      });
 
-    // Capped so one full-page story cannot produce a 4000px tall image.
-    const height = Math.min(clip.height, 900);
-    const width = Math.min(clip.width, 1200);
+    let box = await measure();
+    if (!box) throw new Error('no measurable story content');
+
+    /**
+     * One optical size for every card: a close button and a data table must not arrive at 20px and 2000px and
+     * leave the browser to sort it out. Small subjects are zoomed in — real pixels, not an upscale — and the zoom
+     * shrinks until the subject fits, because a floating button pinned to the corner of a zoomed page walks off the
+     * screen and gets photographed as a circle with its bottom missing.
+     */
+    const air = 16;
+    const longest = Math.max(box.right - box.left, box.bottom - box.top);
+    // 900, not 1400: a card shows about 300 CSS px, so 900 is already three times the pixels it needs — and the
+    // one capture with a photograph in it (the video player's poster) weighed 2.8 MB at 1400.
+    let scale = longest < 300 ? Math.min(4, 300 / longest) : Math.min(1, 900 / longest);
+
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      if (Math.abs(scale - 1) > 0.05) {
+        await page.evaluate((factor) => {
+          document.documentElement.style.zoom = String(factor);
+        }, scale);
+        const measured = await measure();
+        if (!measured) throw new Error('nothing left after zoom');
+        box = measured;
+      }
+      const overflows =
+        box.left - air < 0 ||
+        box.top - air < 0 ||
+        box.right + air > box.viewport.width ||
+        box.bottom + air > box.viewport.height;
+      if (!overflows) break;
+      scale = Math.max(0.4, scale * 0.85);
+    }
+
+    const clip = {
+      x: Math.max(0, Math.floor(box.left - air)),
+      y: Math.max(0, Math.floor(box.top - air)),
+      width: Math.min(1400, Math.ceil(box.right + air) - Math.max(0, Math.floor(box.left - air))),
+      height: Math.min(1000, Math.ceil(box.bottom + air) - Math.max(0, Math.floor(box.top - air))),
+    };
     await page.screenshot({
       path: join(target, `${family}.png`),
-      clip: { ...clip, width, height },
+      clip,
       omitBackground: true,
       timeout: 15_000,
     });
