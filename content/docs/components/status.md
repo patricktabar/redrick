@@ -1,3 +1,7 @@
+---
+title: Status
+---
+
 # Status
 
 A dot and a word: what a thing is doing right now.

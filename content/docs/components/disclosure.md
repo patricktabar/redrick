@@ -1,3 +1,9 @@
+---
+title: Disclosure
+---
+
+# Disclosure
+
 ## Disclosure
 
 ## Purpose

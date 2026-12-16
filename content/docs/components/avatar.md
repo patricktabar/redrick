@@ -1,3 +1,9 @@
+---
+title: Avatar
+---
+
+# Avatar
+
 <!-- controls: Playground -->
 
 ## Avatar

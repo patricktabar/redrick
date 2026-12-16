@@ -1,3 +1,7 @@
+---
+title: ContextualHelp
+---
+
 # ContextualHelp
 
 The question mark beside a label that needs one.

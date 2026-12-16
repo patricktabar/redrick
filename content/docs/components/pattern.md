@@ -1,3 +1,7 @@
+---
+title: Pattern
+---
+
 # Pattern
 
 A tiled background for empty states, hero bands and drop zones.

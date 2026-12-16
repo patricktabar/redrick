@@ -1,4 +1,5 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,9 +11,43 @@ import { fileURLToPath } from 'node:url';
  * breaks on a fresh clone — but it says so loudly, because a Studio page with an empty frame is worse than
  * a clear warning.
  */
+/**
+ * The gallery groups families the way Storybook does, which is the grouping the team already knows. Reading it
+ * from the story files — where the title is the truth — means the site cannot invent a second taxonomy or drift
+ * from the workshop by one rename.
+ */
+function writeCategories(siteRoot) {
+  const storiesDir = join(siteRoot, '..', 'docs', 'stories');
+  const categories = {};
+  for (const file of readdirSync(storiesDir)) {
+    if (!file.endsWith('.stories.tsx')) continue;
+    const source = readFileSync(join(storiesDir, file), 'utf8');
+    const title = /title:\s*'([^']+)'/.exec(source)?.[1];
+    if (!title) continue;
+    categories[file.replace(/\.stories\.tsx$/, '')] = title.split('/')[0];
+  }
+  const dataDir = join(siteRoot, 'src', 'data');
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(join(dataDir, 'categories.json'), `${JSON.stringify(categories, null, 2)}\n`);
+  console.log(`[site] ${Object.keys(categories).length} families grouped by their Storybook section`);
+
+  // Not every registry family has a page (a few are chart or tooling families documented elsewhere). A card
+  // that links to a page nobody wrote is a broken link the build catches — so the cards ask this list.
+  const docsDir = join(siteRoot, '..', '..', 'content', 'docs', 'components');
+  const documented = existsSync(docsDir)
+    ? readdirSync(docsDir)
+        .filter((file) => file.endsWith('.md'))
+        .map((file) => file.replace(/\.md$/, ''))
+    : [];
+  writeFileSync(join(dataDir, 'documented.json'), `${JSON.stringify(documented, null, 2)}\n`);
+  console.log(`[site] ${documented.length} families have a documentation page`);
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(here, '..');
-const target = join(siteRoot, 'static', 'studio');
+
+writeCategories(siteRoot);
+const target = join(siteRoot, 'static', 'studio-app');
 const sources = [
   join(siteRoot, '..', 'theme-studio', 'dist'),
   join(siteRoot, '..', 'theme-studio', 'build'),
@@ -21,11 +56,23 @@ const sources = [
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 
+// Built here, with the sub-path, so its asset URLs resolve where the site mounts it.
+try {
+  execFileSync('pnpm', ['--filter', '@patricktabar/redrick-theme-studio', 'build'], {
+    cwd: join(siteRoot, '..', '..'),
+    env: { ...process.env, REDRICK_STUDIO_BASE: '/redrick/studio-app/' },
+    stdio: 'pipe',
+  });
+  console.log('[site] studio built for /redrick/studio-app/');
+} catch (error) {
+  console.warn('[site] the studio did not build; /studio will render an empty frame');
+  console.warn(String(error.stderr ?? error.message).split('\n').slice(0, 3).join('\n'));
+}
+
 const source = sources.find((candidate) => existsSync(join(candidate, 'index.html')));
 
 if (!source) {
   console.warn('[site] apps/theme-studio has no build — /studio will render an empty frame.');
-  console.warn('[site] run: pnpm --filter @patricktabar/redrick-theme-studio build');
 } else {
   cpSync(source, target, { recursive: true });
   console.log(`[site] studio copied from ${source}`);

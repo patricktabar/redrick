@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["s1b"],{q4(a,e,t){t.r(e);var s=t("T");let r={name:"chart-no-axes-column-increasing",size:24,node:[["path",{d:"M5 21v-6",key:"1hz6c0"}],["path",{d:"M12 21V9",key:"uvy0l4"}],["path",{d:"M19 21V3",key:"11j9sm"}]],aliases:["bar-chart"]};r.node;let c=(0,s.A)(r);t.d(e,{},{__iconData:r,default:c})}}]);

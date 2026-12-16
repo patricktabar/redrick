@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["grd"],{qx(e,t,a){a.r(t);var d=a("T");let i={name:"square-padding-left",size:24,node:[["rect",{x:"3",y:"3",width:"18",height:"18",rx:"2",key:"h1oib"}],["path",{d:"M7 16V8",key:"meid6x"}]]};i.node;let r=(0,d.A)(i);a.d(t,{},{__iconData:i,default:r})}}]);

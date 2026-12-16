@@ -1,3 +1,7 @@
+---
+title: Persona
+---
+
 # Persona
 
 A person as one block: picture, name, a line of context, and optionally something to do with them.

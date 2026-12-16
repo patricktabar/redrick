@@ -1,3 +1,7 @@
+---
+title: Bubble
+---
+
 # Bubble
 
 The box around one spoken turn: geometry and colour only.

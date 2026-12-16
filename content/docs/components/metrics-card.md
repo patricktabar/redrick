@@ -1,3 +1,7 @@
+---
+title: MetricsCard
+---
+
 # MetricsCard
 
 One number, with the context that makes it mean something.

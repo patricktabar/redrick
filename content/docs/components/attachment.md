@@ -1,3 +1,7 @@
+---
+title: Attachment
+---
+
 # Attachment
 
 One file as a chip: what it is, how heavy, and where the upload got to.

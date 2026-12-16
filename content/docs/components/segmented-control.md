@@ -1,3 +1,7 @@
+---
+title: SegmentedControl
+---
+
 # SegmentedControl
 
 Two to five exclusive choices, all visible, one thumb.

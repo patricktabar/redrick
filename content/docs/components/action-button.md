@@ -1,3 +1,7 @@
+---
+title: ActionButton
+---
+
 # ActionButton
 
 Icon-only actions for dense places: a table row, a card corner, a toolbar.

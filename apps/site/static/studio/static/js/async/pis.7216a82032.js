@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["pis"],{XG(e,a,t){t.r(a);var i=t("T");let d={name:"tally-4",size:24,node:[["path",{d:"M4 4v16",key:"6qkkli"}],["path",{d:"M9 4v16",key:"81ygyz"}],["path",{d:"M14 4v16",key:"12vmem"}],["path",{d:"M19 4v16",key:"8ij5ei"}]]};d.node;let k=(0,i.A)(d);t.d(a,{},{__iconData:d,default:k})}}]);

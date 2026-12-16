@@ -1,3 +1,7 @@
+---
+title: CreditCard
+---
+
 # CreditCard
 
 A card, as it will be read aloud by someone holding it.

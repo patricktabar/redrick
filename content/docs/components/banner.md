@@ -1,3 +1,9 @@
+---
+title: Banner
+---
+
+# Banner
+
 <!-- controls: Playground -->
 
 ## Banner

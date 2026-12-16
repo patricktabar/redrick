@@ -1,3 +1,7 @@
+---
+title: Spinner
+---
+
 <!-- controls: Variants -->
 
 # Spinner

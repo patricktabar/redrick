@@ -1,3 +1,7 @@
+---
+title: Sidebar
+---
+
 # Sidebar
 
 The rail. It collapses to 60px instead of disappearing, because a navigation that vanishes costs a click every time and gives nothing back.

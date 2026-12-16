@@ -1,3 +1,7 @@
+---
+title: Badge
+---
+
 # Badge
 
 A small, non-interactive label: a model name, a tool count, a file state, a version.

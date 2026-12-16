@@ -1,3 +1,7 @@
+---
+title: ScrollField
+---
+
 # ScrollField
 
 A number chosen by scrolling — the wheel, not the keyboard.

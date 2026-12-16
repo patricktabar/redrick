@@ -1,3 +1,7 @@
+---
+title: Card
+---
+
 # Card
 
 The surface a product keeps rebuilding: media, a header, a body and a footer, stacked or side by side.

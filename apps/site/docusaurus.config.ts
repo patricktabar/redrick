@@ -18,7 +18,10 @@ const config: Config = {
 
   organizationName: 'patricktabar',
   projectName: 'redrick',
-  trailingSlash: false,
+  // `true`, because GitHub Pages is a file server with no rewriting: `/docs/components/button` has to be a
+  // directory with an `index.html`, or every clean URL 404s. The first deploy served `studio.html` and nothing
+  // at `/studio`.
+  trailingSlash: true,
 
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },

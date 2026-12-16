@@ -1,3 +1,7 @@
+---
+title: ThemeToggle
+---
+
 # ThemeToggle
 
 The three-state scheme control: **light → dark → system**, the order every consumer ships and the one users

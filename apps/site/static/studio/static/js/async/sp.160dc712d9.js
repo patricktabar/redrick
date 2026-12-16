@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["sp"],{Wi(a,e,t){t.r(e);var d=t("T");let r={name:"armenian-dram",size:24,node:[["path",{d:"M11 10h8",key:"cn0dty"}],["path",{d:"M11 14h8",key:"lksjnm"}],["path",{d:"M17 20V10a6 6 0 0 0-12 0",key:"1gdsmd"}]]};r.node;let s=(0,d.A)(r);t.d(e,{},{__iconData:r,default:s})}}]);

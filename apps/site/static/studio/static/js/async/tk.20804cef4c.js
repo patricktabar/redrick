@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["tk"],{Hb(a,e,t){t.r(e);var h=t("T");let k={name:"kazakh-tenge",size:24,node:[["path",{d:"M12 8v12",key:"rrnztl"}],["path",{d:"M6 4h12",key:"1x2ag7"}],["path",{d:"M6 8h12",key:"6g4wlu"}]]};k.node;let r=(0,h.A)(k);t.d(e,{},{__iconData:k,default:r})}}]);

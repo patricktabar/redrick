@@ -1,3 +1,9 @@
+---
+title: Tabs
+---
+
+# Tabs
+
 ## Tabs
 
 ## Purpose

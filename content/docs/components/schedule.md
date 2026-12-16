@@ -1,3 +1,7 @@
+---
+title: Schedule
+---
+
 # Schedule
 
 A month, a week and a day, for anything with a start: appointments, deadlines, shifts.

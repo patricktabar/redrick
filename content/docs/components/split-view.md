@@ -1,3 +1,7 @@
+---
+title: SplitView
+---
+
 # SplitView
 
 Two panes and a handle that is not a rumour.

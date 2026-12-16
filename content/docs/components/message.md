@@ -1,3 +1,7 @@
+---
+title: Message
+---
+
 # Message
 
 One turn: the sender's picture, their name, the content, and what can be done with it.

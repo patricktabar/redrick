@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["muv"],{Uqg(e,a,t){t.r(a);var i=t("T");let r={name:"wifi-zero",size:24,node:[["path",{d:"M12 20h.01",key:"zekei9"}]]};r.node;let d=(0,i.A)(r);t.d(a,{},{__iconData:r,default:d})}}]);

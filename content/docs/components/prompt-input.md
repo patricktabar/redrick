@@ -1,3 +1,7 @@
+---
+title: PromptInput
+---
+
 # PromptInput
 
 The composer: a field that sends on Enter, breaks on Shift+Enter, and turns its button into Stop while the

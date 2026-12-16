@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["7t"],{BS(t,e,a){a.r(e);var r=a("T");let h={name:"touchpad",size:24,node:[["rect",{width:"20",height:"16",x:"2",y:"4",rx:"2",key:"18n3k1"}],["path",{d:"M2 14h20",key:"myj16y"}],["path",{d:"M12 20v-6",key:"1rm09r"}]]};h.node;let d=(0,r.A)(h);a.d(e,{},{__iconData:h,default:d})}}]);

@@ -1,78 +1,123 @@
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
 import styles from './components.module.css';
 import { registry } from '@patricktabar/redrick-react/registry';
+import categories from '../data/categories.json';
+import documented from '../data/documented.json';
 
 /**
- * The gallery, generated from the registry the MCP server serves.
+ * The gallery, generated from the registry and grouped the way Storybook groups it.
  *
- * This is the point of the registry being a data structure rather than a document: a family cannot be
- * shipped, documented and unlisted at the same time, because this page has no list of its own to forget.
+ * The first version grouped by the registry's internal tiers (A/B/C/D) — an inventory concept that means
+ * nothing to a reader, and which rendered a section literally labelled "D". The sections now come from the
+ * story files, because the title there is the truth the team already reads: a family that moves between
+ * sections should not be one place here and another there.
+ *
+ * Thumbnails are captured from the workshop by `pnpm site:thumbs` — the same rendering a reader would see,
+ * not a redrawing. When a capture is missing the card falls back to its parts line, so the page still builds
+ * on a fresh clone.
  */
 
-const tierLabel: Record<string, string> = {
-  A: 'Core',
-  B: 'Composite',
-  C: 'Specialist',
-};
+/** The workshop's reading order, not an alphabet. */
+const ORDER = [
+  'Actions',
+  'Forms',
+  'Pickers',
+  'Collections',
+  'Overlays',
+  'Feedback & status',
+  'Navigation',
+  'Layout',
+  'Content',
+  'Media',
+  'Data & AI',
+  'Foundations',
+  'Charts',
+  'Tools',
+];
+
+const sectionOf = categories as Record<string, string>;
+const documentedIds = new Set(documented as string[]);
 
 export default function Components() {
-  const byTier = registry.reduce<Record<string, typeof registry>>((acc, family) => {
-    (acc[family.tier] ??= []).push(family);
-    return acc;
-  }, {});
+  const groups = new Map<string, typeof registry>();
+  for (const family of registry) {
+    const section = sectionOf[family.id] ?? 'Unstoried';
+    groups.set(section, [...(groups.get(section) ?? []), family]);
+  }
 
-  const tiers = Object.keys(byTier).sort();
-  const tested = registry.filter((f) => f.status === 'tested').length;
+  const sections = [...groups.keys()].sort((a, b) => {
+    const ai = ORDER.indexOf(a);
+    const bi = ORDER.indexOf(b);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  });
 
   return (
     <Layout
       title='Components'
-      description='Every family in Redrick, generated from the same registry the MCP server reads.'
+      description='Every family in Redrick, grouped as Storybook groups it and generated from the registry the MCP server reads.'
     >
       <div className={styles.main}>
         <header className={styles.head}>
-          <p className={styles.eyebrow}>generated · {registry.length} families</p>
+          <p className={styles.eyebrow}>
+            generated · {registry.length} families · {sections.length} sections
+          </p>
           <h1 className={styles.h1}>Components</h1>
           <p className={styles.lede}>
-            Every family is a namespace of parts, and every part has one job. This list is not written by
-            hand: it is the registry the MCP server answers from, so a family cannot be shipped, documented
-            and unlisted at the same time.
+            The sections are the sections you already know from the workshop — Actions, Forms, Pickers,
+            Collections and the rest. Each card is a rendering of the family's playground story, and each one
+            opens into its page: parts, usage, and the rules it keeps.
           </p>
           <div className={styles.meta}>
             <span>
               <b>{registry.length}</b> families
             </span>
             <span>
-              <b>{tested}</b> at tested status
+              <b>{registry.reduce((n, f) => n + f.parts.length, 0)}</b> parts
             </span>
             <span>
-              <b>{registry.reduce((n, f) => n + f.parts.length, 0)}</b> parts
+              <b>{registry.filter((f) => f.status === 'tested').length}</b> tested
             </span>
           </div>
         </header>
 
-        {tiers.map((tier) => (
-          <section key={tier} className={styles.section}>
+        {sections.map((section) => (
+          <section key={section} className={styles.section}>
             <h2 className={styles.h2}>
-              {tierLabel[tier] ?? tier}
-              <span className={styles.count}>{byTier[tier].length}</span>
+              {section}
+              <span className={styles.count}>{groups.get(section)!.length}</span>
             </h2>
             <div className={styles.grid}>
-              {byTier[tier].map((family) => (
-                <article key={family.id} className={styles.card} id={family.id}>
-                  <h3 className={styles.cardTitle}>{family.name}</h3>
-                  <code className={styles.cardId}>.rdk-{family.id}</code>
-                  <p className={styles.parts}>
-                    {family.parts.slice(0, 6).join(' · ')}
-                    {family.parts.length > 6 ? ` · +${family.parts.length - 6}` : ''}
-                  </p>
-                  <div className={styles.axes}>
-                    {family.axes.size ? <span>size</span> : null}
-                    {family.axes.variant ? <span>variant</span> : null}
-                    {family.axes.tone ? <span>tone</span> : null}
-                  </div>
-                </article>
-              ))}
+              {[...groups.get(section)!]
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((family) => {
+                  const Tag = documentedIds.has(family.id) ? Link : 'div';
+                  return (
+                  <Tag
+                    key={family.id}
+                    className={styles.card}
+                    {...(documentedIds.has(family.id) ? { to: `/docs/components/${family.id}` } : {})}
+                  >
+                    <span className={styles.thumb}>
+                      <img
+                        src={`/redrick/thumbs/${family.id}.png`}
+                        alt=''
+                        loading='lazy'
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </span>
+                    <span className={styles.cardBody}>
+                      <span className={styles.cardTitle}>{family.name}</span>
+                      <span className={styles.parts}>
+                        {family.parts.slice(0, 3).join(' · ')}
+                        {family.parts.length > 3 ? ` · +${family.parts.length - 3}` : ''}
+                      </span>
+                    </span>
+                  </Tag>
+                  );
+                })}
             </div>
           </section>
         ))}

@@ -1,3 +1,7 @@
+---
+title: Masonry
+---
+
 # Masonry
 
 Cards of unequal height, packed into columns.

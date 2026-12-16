@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["j8m"],{Nx(a,e,t){t.r(e);var r=t("T");let i={name:"signal-zero",size:24,node:[["path",{d:"M2 20h.01",key:"4haj6o"}]]};i.node;let s=(0,r.A)(i);t.d(e,{},{__iconData:i,default:s})}}]);

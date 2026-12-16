@@ -1,3 +1,7 @@
+---
+title: SpeechInput
+---
+
 # SpeechInput
 
 A microphone button: press to start, press to stop, with a level meter that is decoration and a status line

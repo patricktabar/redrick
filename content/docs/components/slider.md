@@ -1,3 +1,9 @@
+---
+title: Slider
+---
+
+# Slider
+
 ## Slider
 
 ## Purpose

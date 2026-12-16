@@ -1,3 +1,7 @@
+---
+title: CodeEditor
+---
+
 # CodeEditor
 
 A code field with the editor's manners: highlighting, undo, find, bracket matching, tab indentation.

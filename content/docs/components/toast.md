@@ -1,3 +1,9 @@
+---
+title: Toast
+---
+
+# Toast
+
 ## Toast
 
 ## Purpose

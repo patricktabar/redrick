@@ -1,3 +1,9 @@
+---
+title: Tooltip
+---
+
+# Tooltip
+
 ## Tooltip
 
 ## Purpose

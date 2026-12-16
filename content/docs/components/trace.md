@@ -1,3 +1,7 @@
+---
+title: Trace
+---
+
 # Trace
 
 What the agent did, one line per step, each opening onto what it returned.

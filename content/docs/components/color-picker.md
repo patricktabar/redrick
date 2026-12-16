@@ -1,3 +1,9 @@
+---
+title: ColorPicker
+---
+
+# ColorPicker
+
 ## ColorPicker
 
 ## Purpose

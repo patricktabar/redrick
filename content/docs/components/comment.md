@@ -1,3 +1,7 @@
+---
+title: Comment
+---
+
 # Comment
 
 One voice in a thread.

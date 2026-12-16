@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["h4"],{fD(e,t,a){a.r(t);var r=a("T");let c={name:"git-commit-vertical",size:24,node:[["path",{d:"M12 3v6",key:"1holv5"}],["circle",{cx:"12",cy:"12",r:"3",key:"1v7zrd"}],["path",{d:"M12 15v6",key:"a9ows0"}]]};c.node;let i=(0,r.A)(c);a.d(t,{},{__iconData:c,default:i})}}]);

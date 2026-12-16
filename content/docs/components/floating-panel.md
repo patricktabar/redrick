@@ -1,3 +1,7 @@
+---
+title: FloatingPanel
+---
+
 # FloatingPanel
 
 A panel that floats over the page and can be moved out of the way.

@@ -1,3 +1,7 @@
+---
+title: SpeedDial
+---
+
 # SpeedDial
 
 A floating button that opens a short stack of actions above itself.

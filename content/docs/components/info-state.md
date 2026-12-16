@@ -1,3 +1,7 @@
+---
+title: InfoState
+---
+
 # InfoState
 
 The screen's answer when there is nothing to show: empty, broken, or waiting.

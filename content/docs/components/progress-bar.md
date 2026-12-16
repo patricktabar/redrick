@@ -1,3 +1,9 @@
+---
+title: ProgressBar
+---
+
+# ProgressBar
+
 <!-- controls: Playground -->
 
 ## ProgressBar

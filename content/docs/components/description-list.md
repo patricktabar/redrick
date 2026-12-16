@@ -1,3 +1,7 @@
+---
+title: DescriptionList
+---
+
 # DescriptionList
 
 Label and value, in three rhythms.

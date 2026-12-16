@@ -1,3 +1,7 @@
+---
+title: CanvasNode
+---
+
 # CanvasNode
 
 One step of a flow, as a card: a kicker, a title, one line of context, a status chip, a body slot, a footer,

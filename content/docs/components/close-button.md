@@ -1,3 +1,7 @@
+---
+title: CloseButton
+---
+
 # CloseButton
 
 The one dismiss control in the system. A dialog corner, a dismissible tag, a banner, a toast and a

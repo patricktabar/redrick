@@ -1,3 +1,7 @@
+---
+title: Stepper
+---
+
 # Stepper
 
 A wizard's sequence: where you are, what is done, what is left.

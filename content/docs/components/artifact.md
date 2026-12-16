@@ -1,3 +1,7 @@
+---
+title: Artifact
+---
+
 # Artifact
 
 The panel that holds what the model made, apart from the conversation about it.
