@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 import {
   CalendarDays,
+  EllipsisVertical,
   Eye,
   EyeOff,
   ChevronDown,
@@ -28,12 +29,17 @@ import {
   Download,
   Filter,
   Folder,
+  GripVertical,
   LayoutGrid,
   Link,
   List,
   LoaderCircle,
+  Lock,
+  LogOut,
   Menu,
   Minus,
+  OctagonAlert,
+  Package,
   PanelLeft,
   Paperclip,
   RefreshCw,
@@ -77,6 +83,11 @@ export const IconChevronDown = makeIcon(ChevronDown, 'sm');
 export const IconChevronLeft = makeIcon(ChevronLeft);
 export const IconChevronRight = makeIcon(ChevronRight, 'sm');
 export const IconMore = makeIcon(MoreHorizontal);
+/**
+ * The row kebab. `IconMore` is horizontal because a breadcrumb trail overflows sideways; a table row overflows
+ * downwards, and the glyphs are what tell a user which one they are looking at.
+ */
+export const IconMoreVertical = makeIcon(EllipsisVertical);
 export const IconSearch = makeIcon(Search);
 export const IconX = makeIcon(X, 'sm');
 export const IconCheck = makeIcon(Check, 'sm');
@@ -108,22 +119,32 @@ export const IconRefresh = makeIcon(RefreshCw);
 export const IconUpload = makeIcon(Upload);
 export const IconFilter = makeIcon(Filter);
 
-/* Status — a tick that answers, a circle that judges. */
+/* Status — a tick that answers, a circle that judges, an octagon that stops. */
 export const IconSuccess = makeIcon(CircleCheck);
 export const IconError = makeIcon(CircleAlert);
+/**
+ * The destructive mark. `IconError` is a circle because a form error is a thing to read; a toast that tells you
+ * something was deleted is a thing that already happened, and an octagon is the shape that says stop.
+ */
+export const IconDanger = makeIcon(OctagonAlert);
 export const IconLoading = makeIcon(LoaderCircle);
 export const IconClock = makeIcon(Clock);
 
 /* Objects */
 export const IconFolder = makeIcon(Folder);
+export const IconPackage = makeIcon(Package);
 export const IconAttachment = makeIcon(Paperclip, 'sm');
 export const IconLink = makeIcon(Link);
 export const IconUser = makeIcon(User);
+export const IconLock = makeIcon(Lock);
+export const IconSignOut = makeIcon(LogOut);
 
 /* Data and layout */
 export const IconList = makeIcon(List);
 export const IconGrid = makeIcon(LayoutGrid);
 export const IconSort = makeIcon(ArrowUpDown, 'sm');
+/** The grab handle. Reordering belongs to the app; the handle that affords it belongs to the set. */
+export const IconDragHandle = makeIcon(GripVertical, 'sm');
 
 /**
  * The forty of decision 0012, in one object: the Storybook gallery and the test that every glyph still renders
@@ -141,6 +162,7 @@ export const ICON_SET = {
   IconSidebar,
   IconX,
   IconMore,
+  IconMoreVertical,
   IconPlus,
   IconMinus,
   IconEdit,
@@ -162,15 +184,20 @@ export const ICON_SET = {
   IconEyeOff,
   IconFile,
   IconFolder,
+  IconPackage,
   IconAttachment,
   IconLink,
   IconCalendar,
   IconUser,
+  IconLock,
+  IconSignOut,
   IconImage,
   IconList,
   IconGrid,
   IconSort,
+  IconDragHandle,
   IconStar,
+  IconDanger,
 } as const;
 
 export type IconName = keyof typeof ICON_SET;
