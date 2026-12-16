@@ -11,7 +11,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
  * The first attempt used the artwork's own alpha, and the artwork has none: it is a photograph of an engraving, so
  * the mask was a solid rectangle and the navbar brand was a red blob. A mask needs the drawing, not the rectangle.
  *
- * It is the head, not the whole animal — at 26px the tentacles are a smudge and the mantle with the eye is a mark.
+ * It is the whole animal, not the head: rendered side by side at navbar size, the silhouette of the octopus reads as
+ * an octopus, and a 24px crop of the mantle reads as a red smudge with details in it.
  */
 export default function NavbarLogo(): ReactNode {
   const mark = useBaseUrl('/img/octopus-mark.png');
