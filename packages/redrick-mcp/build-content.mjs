@@ -22,10 +22,19 @@ rmSync(content, { recursive: true, force: true });
 mkdirSync(content, { recursive: true });
 
 const copies = [
-  // The prose, as the site and Storybook read it. Copied first: this is the corpus, the .mdx below are
-  // wrappers that render it and carry no text of their own.
-  [join(root, 'content', 'docs'), join(content, 'docs'), (file) => file.endsWith('.md')],
-  [join(root, 'apps', 'docs', 'stories'), join(content, 'stories'), (file) => file.endsWith('.mdx')],
+  // The prose an agent can use: the families and the guides. Not the site's own landing pages — an
+  // introduction and an MCP page explain the library to a reader, and shipping them to a server made the
+  // corpus 14 KB heavier to answer questions nobody asks it.
+  [
+    join(root, 'content', 'docs', 'components'),
+    join(content, 'docs', 'components'),
+    (file) => file.endsWith('.md'),
+  ],
+  [join(root, 'content', 'docs', 'guides'), join(content, 'docs', 'guides'), (file) => file.endsWith('.md')],
+  // No `content/stories`: after the split those files are four-line wrappers whose only job is to import the
+  // prose four directories up. Shipping them cost the corpus about a quarter of its weight to answer nothing —
+  // the loaders read `content/docs` first, and a checkout still has `apps/docs/stories` next to the packages.
+
   [join(root, 'apps', 'docs', 'stories', 'guides'), join(content, 'stories', 'guides'), (file) => file.endsWith('.mdx')],
   [join(root, 'docs', 'patterns'), join(content, 'patterns'), (file) => file.endsWith('.md')],
   [join(root, 'docs', 'analysis'), join(content, 'analysis'), (file) => file.endsWith('.md')],
