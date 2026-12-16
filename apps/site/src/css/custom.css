@@ -128,8 +128,9 @@ body {
  */
 .rdk-mark {
   display: inline-block;
-  inline-size: 30px;
-  block-size: 22px;
+  /* The head crop is 708x903, so the box is nearly square; the drawing keeps its proportions inside it. */
+  inline-size: 24px;
+  block-size: 24px;
   background: linear-gradient(118deg, var(--site-accent) 0%, #cf3f39 54%, #d8a05a 100%);
   mask-size: contain;
   mask-repeat: no-repeat;
