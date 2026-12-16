@@ -62,7 +62,10 @@
     "size": "node tools/size-budget.mjs",
     "theme:pairs": "node tools/theme-pairs.mjs",
     "content:split": "node tools/split-mdx.mjs",
-    "content:check": "node tools/split-mdx.mjs --check"
+    "content:check": "node tools/split-mdx.mjs --check",
+    "site:dev": "pnpm --filter @patricktabar/redrick-site dev",
+    "site:build": "pnpm --filter @patricktabar/redrick-site build",
+    "site:deploy": "node tools/deploy-site.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
