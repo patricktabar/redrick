@@ -168,6 +168,42 @@
     outline-offset: 2px;
   }
 
+  /*
+   * `Close` in a footer is a different control from the corner X: it carries a word, so it is a ghost button
+   * rather than a 28px square. It deliberately does not take `__close` — that class is positioned in the
+   * corner — and for a release it took nothing at all, which is how a footer Close shipped as a bare
+   * `<button>` with the browser's own border and padding.
+   */
+  .rdk-dialog__close-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rdk-space-100);
+    min-block-size: calc(32px * var(--rdk-scale-space));
+    padding-block: var(--rdk-space-100);
+    padding-inline: var(--rdk-space-200);
+    border: 0;
+    border-radius: var(--rdk-radius-sm);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
+    cursor: pointer;
+    transition: background-color var(--rdk-motion-duration) var(--rdk-easing-standard);
+  }
+
+  .rdk-dialog__close-action:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-dialog__close-action:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-dialog__panel[data-close='true'] .rdk-dialog__close {
     position: absolute;
     /* The panel's own padding, not a smaller step: the gap above the X then equals the gap the footer
