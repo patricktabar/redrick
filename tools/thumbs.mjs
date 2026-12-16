@@ -200,7 +200,9 @@ for (const [family, story] of byFamily) {
      */
     const air = 16;
     const longest = Math.max(box.right - box.left, box.bottom - box.top);
-    let scale = longest < 300 ? Math.min(4, 300 / longest) : Math.min(1, 1200 / longest);
+    // 900, not 1400: a card shows about 300 CSS px, so 900 is already three times the pixels it needs — and the
+    // one capture with a photograph in it (the video player's poster) weighed 2.8 MB at 1400.
+    let scale = longest < 300 ? Math.min(4, 300 / longest) : Math.min(1, 900 / longest);
 
     for (let attempt = 0; attempt < 6; attempt += 1) {
       if (Math.abs(scale - 1) > 0.05) {

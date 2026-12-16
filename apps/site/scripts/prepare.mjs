@@ -76,6 +76,13 @@ function writeCategories(siteRoot) {
    * failed to render, and there to see on the ClipboardButton card.
    */
   const thumbsDir = join(siteRoot, 'static', 'thumbs');
+  if (!existsSync(thumbsDir) || readdirSync(thumbsDir).length === 0) {
+    /**
+     * Loud, because the failure is silent otherwise: the site builds, every card renders its monogram, and the
+     * page looks deliberate. A deploy without captures is a deploy nobody notices is wrong.
+     */
+    console.warn('[site] no thumbnails. The gallery will render monograms. Run: pnpm site:thumbs');
+  }
   const thumbs = existsSync(thumbsDir)
     ? readdirSync(thumbsDir)
         .filter((file) => file.endsWith('.png'))
