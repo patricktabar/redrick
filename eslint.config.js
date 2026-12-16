@@ -14,6 +14,12 @@ export default tseslint.config(
       '**/dist/**',
       '**/coverage/**',
       '**/storybook-static/**',
+      // The site's own build output and its generated types: Docusaurus writes `build/`, `.docusaurus/` and
+      // copies the mounted apps into `static/`. Linting those is linting someone else's compiled JavaScript —
+      // 13,536 errors from files no one edits.
+      'apps/site/build/**',
+      'apps/site/.docusaurus/**',
+      'apps/site/static/**',
       '**/.turbo/**',
       '.cache/**',
       '.cache.*/**',

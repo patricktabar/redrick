@@ -1,5 +1,6 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,4 +77,17 @@ if (!source) {
 } else {
   cpSync(source, target, { recursive: true });
   console.log(`[site] studio copied from ${source}`);
+
+  /**
+   * A hash of what was copied, so the frame's URL changes when the build does.
+   *
+   * Without it a deploy leaves every returning reader on the cached application: the site is new, the studio
+   * inside it is the version from before the fix, and the difference is invisible until someone clears the cache.
+   */
+  const indexHtml = readFileSync(join(source, 'index.html'), 'utf8');
+  const hash = createHash('sha256').update(indexHtml).digest('hex').slice(0, 10);
+  const dataDir = join(siteRoot, 'src', 'data');
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(join(dataDir, 'studio.json'), `${JSON.stringify({ version: hash }, null, 2)}\n`);
+  console.log(`[site] studio build ${hash}`);
 }

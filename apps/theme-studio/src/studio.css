@@ -7,6 +7,14 @@ html,
 body {
   margin: 0;
   block-size: 100%;
+  /*
+   * The document does not scroll — not the body, and not the root either.
+   *
+   * `body` was already 100% and did not scroll, but `html` did: something inside (the open inspector, a panel
+   * with its own floor) grew the root's scroll area, and the browser drew that as a bar just inside the frame's
+   * edge. Two bars, one screen, and the outer one belonged to nothing the reader could name.
+   */
+  overflow: hidden;
 }
 
 body {

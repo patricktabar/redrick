@@ -14,7 +14,7 @@
  *
  * Run with `--check` to verify the split is complete without writing anything: the guard the CI needs.
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,7 +24,6 @@ const storiesDir = join(root, 'apps', 'docs', 'stories');
 const contentDir = join(root, 'content', 'docs');
 const check = process.argv.includes('--check');
 
-const META = /^import .*(addon-docs\/blocks).*$/gm;
 // Canvas is not the only block a page can carry: Controls, ArgTypes, Source and Stories all bind to a
 // story the same way, and any one of them left behind is a page the site cannot render.
 const STORY = /<([A-Z][A-Za-z]*)\s+of=\{Stories\.([A-Za-z0-9_]+)\}\s*\/>/g;
