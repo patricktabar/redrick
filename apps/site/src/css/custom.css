@@ -147,15 +147,15 @@ body {
  */
 .rdk-ascii {
   position: fixed;
-  inset-block-end: -6px;
-  inset-inline-end: 10px;
+  inset-block-end: -4px;
+  inset-inline-end: 4px;
   margin: 0;
   padding: 0;
   font-family: var(--site-mono);
-  font-size: 8.5px;
+  font-size: 7px;
   line-height: 1;
   color: var(--site-accent);
-  opacity: 0.085;
+  opacity: 0.07;
   pointer-events: none;
   user-select: none;
   z-index: 0;
