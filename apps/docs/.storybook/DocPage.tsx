@@ -1,5 +1,5 @@
 import { Fragment, type ComponentType } from 'react';
-import { Canvas, Markdown } from '@storybook/addon-docs/blocks';
+import { ArgTypes, Canvas, Controls, Markdown, Source, Stories } from '@storybook/addon-docs/blocks';
 
 /**
  * Renders a documentation page written once, in `content/docs`.
@@ -11,16 +11,18 @@ import { Canvas, Markdown } from '@storybook/addon-docs/blocks';
  */
 type Stories = Record<string, ComponentType>;
 
-const MARKER = /<!-- story: ([A-Za-z0-9_]+) -->/g;
+const MARKER = /<!-- (canvas|controls|argtypes|source|stories): ([A-Za-z0-9_]+) -->/g;
+
+const BLOCKS = { canvas: Canvas, controls: Controls, argtypes: ArgTypes, source: Source, stories: Stories } as const;
 
 export function DocPage({ source, stories }: { source: string; stories: Stories }) {
-  const parts: Array<{ text: string } | { story: string }> = [];
+  const parts: Array<{ text: string } | { block: string; story: string }> = [];
   let last = 0;
 
   for (const match of source.matchAll(MARKER)) {
     const index = match.index ?? 0;
     if (index > last) parts.push({ text: source.slice(last, index) });
-    parts.push({ story: match[1] ?? '' });
+    parts.push({ block: match[1] ?? 'canvas', story: match[2] ?? '' });
     last = index + match[0].length;
   }
   if (last < source.length) parts.push({ text: source.slice(last) });
@@ -33,9 +35,10 @@ export function DocPage({ source, stories }: { source: string; stories: Stories 
           return trimmed ? <Markdown key={i}>{trimmed}</Markdown> : null;
         }
         const Story = stories[part.story];
+        const Block = BLOCKS[part.block as keyof typeof BLOCKS] ?? Canvas;
         return Story ? (
           <Fragment key={i}>
-            <Canvas of={Story as never} />
+            <Block of={Story as never} />
           </Fragment>
         ) : null;
       })}

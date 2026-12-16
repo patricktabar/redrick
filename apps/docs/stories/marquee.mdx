@@ -1,25 +1,8 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './marquee.stories';
+import source from '../../../content/docs/components/marquee.md';
+import { DocPage } from '../.storybook/DocPage';
 
 <Meta of={Stories} />
 
-# Marquee
-
-A loop that repeats without a seam.
-
-<Canvas of={Stories.Playground} />
-<Controls of={Stories.Playground} />
-
-## How the seam disappears
-
-The children are rendered twice and the track translates by exactly **−50%**: when the first copy has left,
-the second is where it started. No JavaScript clock, no per-frame reflow, and the copy is the same content —
-which is why it is `aria-hidden` on the duplicate and not announced twice.
-
-## Rules
-
-- **`pauseOnHover` is on by default.** A moving target cannot be read or clicked; the loop resumes when the
-  pointer leaves.
-- **Reduced motion turns it into a scroller.** The animation stops and the strip scrolls horizontally, so the
-  content is still all reachable.
-- **Not for navigation.** A marquee that hides the item you need is a ticker, not a menu.
+<DocPage source={source} stories={Stories} />

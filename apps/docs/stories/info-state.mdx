@@ -1,30 +1,8 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './info-state.stories';
+import source from '../../../content/docs/components/info-state.md';
+import { DocPage } from '../.storybook/DocPage';
 
 <Meta of={Stories} />
 
-# InfoState
-
-The screen's answer when there is nothing to show: empty, broken, or waiting.
-
-<Canvas of={Stories.Playground} />
-<Controls of={Stories.Playground} />
-
-## One component, three states
-
-| State | Tone | What the copy does |
-| --- | --- | --- |
-| empty | `neutral` | says how to fill it |
-| error | `danger` | says what broke and the way out |
-| not yet | `pending` | says what will arrive and what to do meanwhile — dashed, muted, never hidden |
-| waiting | `accent` | says who or what it is waiting for |
-
-Three implementations of this layout drift into three vertical rhythms and three different button gaps.
-
-## Rules
-
-- **The measure is 42ch**, centred, with the padding from the size ladder — not the container's width.
-- **One primary action.** A state offers a way out; two primaries is a fork, and the reader paused for a reason.
-- **The description explains, it does not apologise.** "The registry rejected the token" is usable;
-  "Something went wrong" is not.
-- **`icon` is decoration.** It is `aria-hidden`; anything it meant is in the title.
+<DocPage source={source} stories={Stories} />

@@ -20,7 +20,9 @@ const config: StorybookConfig = {
    * file feeds the site and the MCP server. Webpack calls that asset/source; Vite would call it ?raw, and
    * Storybook builds with webpack.
    */
-  webpackFinal: async (config) => {
+  // Storybook 10 builds with Rspack, so `webpackFinal` never runs here — the rule has to be declared on
+  // the builder that is actually used, or the import silently resolves to nothing.
+  rspackFinal: async (config) => {
     config.module?.rules?.push({ test: /\.md$/, type: 'asset/source' });
     return config;
   },

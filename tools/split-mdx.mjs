@@ -2,7 +2,7 @@
 /**
  * One source of prose.
  *
- * Every family's documentation is written once, in `content/docs/**/*.md`. Storybook renders it beside the
+ * Every family's documentation is written once, in the `content/docs` folder. Storybook renders it beside the
  * stories, the site renders it as a page, and the MCP server answers from it — three readers, one file.
  *
  * This tool performs that split for the files that still hold prose in `.mdx`:
@@ -25,7 +25,9 @@ const contentDir = join(root, 'content', 'docs');
 const check = process.argv.includes('--check');
 
 const META = /^import .*(addon-docs\/blocks).*$/gm;
-const STORY = /<Canvas\s+of=\{Stories\.([A-Za-z0-9_]+)\}\s*\/>/g;
+// Canvas is not the only block a page can carry: Controls, ArgTypes, Source and Stories all bind to a
+// story the same way, and any one of them left behind is a page the site cannot render.
+const STORY = /<([A-Z][A-Za-z]*)\s+of=\{Stories\.([A-Za-z0-9_]+)\}\s*\/>/g;
 
 function area(file) {
   // stories/guides/*.mdx → guides; everything else is a component page
@@ -42,7 +44,7 @@ function convert(file) {
   const body = source
     .replace(/^import .*$/gm, '')
     .replace(/<Meta[^>]*\/>/g, '')
-    .replace(STORY, (_, story) => `<!-- story: ${story} -->`)
+    .replace(STORY, (_, block, story) => `<!-- ${block.toLowerCase()}: ${story} -->`)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
@@ -81,16 +83,20 @@ for (const w of written) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${w.name}.md`), w.body + '\n');
 
-  const depth = w.storiesPath.startsWith('../') ? '../../' : '../';
-  if (w.area === 'guides') {
-    // guides keep their own folder; the import path is one level deeper
-  }
+  // The import is computed, not assumed: a guides page sits one folder deeper than a component page, and
+  // an assumed depth is exactly the mistake that made 108 wrappers unresolved in one go.
+  const mdFile = join(contentDir, w.area, `${w.name}.md`);
+  const mdImport = relative(dirname(w.file), mdFile).split('\\').join('/');
+  const docPage = relative(dirname(w.file), join(root, 'apps', 'docs', '.storybook', 'DocPage'))
+    .split('\\')
+    .join('/');
+
   writeFileSync(
     w.file,
     `import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '${w.storiesPath}';
-import source from '${'../../content/docs/' + w.area + '/' + w.name}.md';
-import { DocPage } from '../.storybook/DocPage';
+import source from '${mdImport}';
+import { DocPage } from '${docPage}';
 
 <Meta of={Stories} />
 

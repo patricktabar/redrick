@@ -1,15 +1,8 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './pagination.stories';
+import source from '../../../content/docs/components/pagination.md';
+import { DocPage } from '../.storybook/DocPage';
 
 <Meta of={Stories} />
 
-# Pagination
-
-Numbers, arrows, page size and a goto field for the end of a list.
-
-<Canvas of={Stories.Playground} />
-
-## Chrome
-
-`labels` is the whole navigation sentence: `previous`, `next`, `goTo`, `pageSize`, `navigation` (the landmark's name),
-plus the `pageOf` and `range` functions, so even the summary is the product's wording.
+<DocPage source={source} stories={Stories} />

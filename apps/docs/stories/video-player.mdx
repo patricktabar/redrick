@@ -1,27 +1,8 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './video-player.stories';
+import source from '../../../content/docs/components/video-player.md';
+import { DocPage } from '../.storybook/DocPage';
 
 <Meta of={Stories} />
 
-# VideoPlayer
-
-A video in the system's frame, with the browser's controls.
-
-<Canvas of={Stories.Playground} />
-<Controls of={Stories.Playground} />
-
-## Why the native controls
-
-They are accessible, translated, keyboard-operable, and already know about picture-in-picture, casting and
-playback rate. A custom control bar is a project, not a component — and the first thing it loses is the
-keyboard.
-
-What this component owns is the frame: aspect ratio, radius, border, poster, `playsInline`, and the captions
-tracks. Nothing that would make the player worse.
-
-## Rules
-
-- **`ratio` is the frame's, not the file's.** A file that does not match is letterboxed (`object-fit: contain`),
-  never stretched.
-- **Captions are a prop, not an afterthought**: `captions=[{ src, lang, label, default }]`.
-- **`preload='metadata'`** until the video is actually played; a poster should not cost a megabyte.
+<DocPage source={source} stories={Stories} />

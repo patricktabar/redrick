@@ -21,7 +21,7 @@ const config: Config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
 
   i18n: { defaultLocale: 'en', locales: ['en'] },
 
@@ -30,9 +30,8 @@ const config: Config = {
       'classic',
       {
         docs: {
-          // Phase 1 points this at ../../content/docs, the folder the MCP server serves and Storybook
-          // includes. One folder, three renderers.
-          path: 'docs',
+          // The same folder Storybook renders and the MCP server serves. One folder, three renderers.
+          path: '../../content/docs',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
         },
