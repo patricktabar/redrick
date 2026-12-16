@@ -77,7 +77,7 @@ describe('every chrome string is the product\'s', () => {
       <Agent
         name='Ritocco'
         instructions='Rispondi in italiano.'
-        tools={[{ name: 'search', description: 'Cerca' }]}
+        tools={[{ id: 'search', name: 'search', description: 'Cerca' }]}
         labels={{ instructions: 'Istruzioni', tools: 'Strumenti', schema: 'Schema di output' }}
       />,
     );
