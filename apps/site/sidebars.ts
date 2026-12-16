@@ -64,6 +64,8 @@ const sidebars: SidebarsConfig = {
   docs: [
     'index',
     'mcp',
+    'charts',
+    'utilities',
     'components/index',
     ...sections.map((section) => ({
       type: 'category' as const,

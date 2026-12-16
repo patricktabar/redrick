@@ -28,6 +28,25 @@ const entries = [
   },
 ];
 
+/**
+ * The ecosystem, named.
+ *
+ * A reader arriving from a search engine sees components and assumes one package; the system is nine, and they
+ * ship together — one version, always. The list is the map: what each package answers, before the reader has to
+ * discover it by following an import.
+ */
+const packages: Array<[string, string]> = [
+  ['redrick-react', '105 component families: React Aria behaviour, plain CSS surfaces, tokens for every value.'],
+  ['redrick-react-charts', 'Four plots and two shapes, coloured only by chart tokens, each with its table.'],
+  ['redrick-data-table', 'TanStack for the model, React Aria for the semantics, Redrick for the surface.'],
+  ['redrick-tokens', 'DTCG JSON compiled into CSS custom properties, JS and the schema design tools read.'],
+  ['redrick-themes', 'Light and dark palettes on twelve-step OKLCH ramps, ready to switch at runtime.'],
+  ['redrick-fonts', 'The serif, sans and mono trio, as @font-face CSS and font files.'],
+  ['redrick-formats', 'Intl wrapped once: numbers, currency, dates, bytes, durations.'],
+  ['redrick-mcp', 'The catalogue as a service: ten tools that answer with our own documentation.'],
+  ['redrick-agents', 'AGENTS.md and DESIGN.md — how to write code with Redrick, in the form a model reads.'],
+];
+
 const numbers = [
   ['105', 'families'],
   ['47', 'glyphs'],
@@ -153,6 +172,30 @@ export default function Home() {
               <b>{value}</b>
               <span>{label}</span>
             </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={`${styles.wrap} ${styles.eco}`}>
+        <div className={styles.ecoHead}>
+          <h2 className={styles.ecoH2}>Nine packages, one version.</h2>
+          <p className={styles.ecoP}>
+            Redrick ships in lockstep: the tokens the CSS reads, the themes that recolour them, the fonts, the
+            formatters, the table, the charts, the families, and the two documents an agent works from — all at
+            the same version, so nothing has to be reconciled by hand.
+          </p>
+        </div>
+        <div className={styles.ecoGrid}>
+          {packages.map(([name, body]) => (
+            <a
+              key={name}
+              className={styles.pkg}
+              href={`https://www.npmjs.com/package/@patricktabar/${name}`}
+              rel='noreferrer'
+            >
+              <code>@patricktabar/{name}</code>
+              <span>{body}</span>
+            </a>
           ))}
         </div>
       </div>
