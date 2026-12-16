@@ -118,3 +118,65 @@ body {
   border-inline-end: 1px solid var(--site-line);
   overflow-x: hidden;
 }
+
+
+/* ── the mark, in two colours ──────────────────────────────────────────────────────────────────── */
+
+/*
+ * The engraving cannot be recoloured — it is one ink drawing — but it can paint. The PNG is the mask, the accent
+ * ramp is the paint, and the drawing's own line work stays visible because the mask keeps its alpha.
+ */
+.rdk-mark {
+  display: inline-block;
+  inline-size: 30px;
+  block-size: 22px;
+  background: linear-gradient(118deg, var(--site-accent) 0%, #cf3f39 54%, #d8a05a 100%);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* ── the watermark ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Printed on the page, not written on it: eight percent, bottom right, and out of the way of every click. The
+ * Studio excludes itself (see `theme/Root.tsx`) because a live canvas does not need a second layer.
+ */
+.rdk-ascii {
+  position: fixed;
+  inset-block-end: -6px;
+  inset-inline-end: 10px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--site-mono);
+  font-size: 8.5px;
+  line-height: 1;
+  color: var(--site-accent);
+  opacity: 0.085;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: pre;
+}
+
+@media (max-width: 900px) {
+  .rdk-ascii { display: none; }
+}
+
+/* ── the docs sidebar scrolls on its own ──────────────────────────────────────────────────────── */
+
+/*
+ * Sidebar and article used to scroll together, because the sidebar container had no height of its own: it grew to
+ * the length of the article and travelled with it. It now holds the viewport below the navbar and scrolls inside.
+ */
+.theme-doc-sidebar-container {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  align-self: flex-start;
+  block-size: calc(100dvh - var(--ifm-navbar-height) - 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -52,8 +52,8 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: 'Redrick',
-      logo: { alt: 'Redrick', src: 'img/octopus.png' },
+      // The brand is a swizzled component (`src/theme/Navbar/Logo`) because the mark is painted through a mask in
+      // the two brand colours, and an <img> cannot be painted. The title lives inside it, so it is not repeated here.
       items: [
         { to: '/docs', label: 'Docs', position: 'left' },
         { to: '/docs/components', label: 'Components', position: 'left' },
