@@ -47,10 +47,25 @@ run('touch .nojekyll', { cwd: work });
 // thumbnail from a deploy that reported success.
 run('rm -f .gitignore', { cwd: work });
 
+/**
+ * The author is the repository owner, and it is read rather than typed.
+ *
+ * The first version used `redrick@users.noreply.github.com` — a plausible-looking bot address that happens to
+ * belong to a real GitHub account called `redrick`, so every deploy was attributed to a stranger, avatar and
+ * all. GitHub maps `<username>@users.noreply.github.com` to the user of that name; there is no namespace of
+ * neutral addresses. The push is made with the owner's token, so the owner is also the honest author.
+ */
+const owner = execSync('git remote get-url origin', { cwd: root })
+  .toString()
+  .trim()
+  .replace(/\/$/, '')
+  .split(/[/:]/)
+  .slice(-2)[0];
+
 run('git init -q -b gh-pages', { cwd: work });
 run('git add -A', { cwd: work });
 run(
-  'git -c user.name="redrick" -c user.email="redrick@users.noreply.github.com" commit -qm "site: publish"',
+  `git -c user.name="${owner}" -c user.email="${owner}@users.noreply.github.com" commit -qm "site: publish"`,
   { cwd: work },
 );
 // The remote, not this checkout: the first version pushed into the local repository and reported success
