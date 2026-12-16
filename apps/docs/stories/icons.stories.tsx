@@ -17,7 +17,7 @@ const GROUPS: Record<string, IconName[]> = {
   Other: ['IconStar'],
 };
 
-/** The forty of decision 0012, in the three sizes they are used at. */
+/** The forty-seven of decision 0012, in the three sizes they are used at. */
 export const Gallery: Story = {
   render: () => (
     <div style={{ padding: 24, display: 'grid', gap: 24 }}>

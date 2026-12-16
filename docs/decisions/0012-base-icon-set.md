@@ -73,3 +73,21 @@ enough that the redraw is days, not weeks.
 - A pipeline `.svg` → React component: `viewBox` normalised, `stroke="currentColor"`, no ids, no fill.
 - A size matrix at 16/20/24 with a visual baseline per glyph, in both schemes.
 - Duotone only where the glyph has a region designed for it.
+
+## Amendment — six more, on a consumer's evidence
+
+The rule held, and the set grew by six because a consumer's product asked for them, one use at a time, with the
+reason written down:
+
+| Glyph | Lucide | Why the set could not cover it |
+| --- | --- | --- |
+| `IconDragHandle` | `GripVertical` | Reordering is deliberately the app's; the handle that affords it is the one thing the app cannot draw from the set. |
+| `IconLock` | `Lock` | `IconEye`/`IconEyeOff` answer visibility; nothing answers immutable — the state a signed record enters. |
+| `IconSignOut` | `LogOut` | `IconUser` is identity; nothing covers leaving. |
+| `IconPackage` | `Package` | A folder is a container and a file is a document; a work order is neither. |
+| `IconMoreVertical` | `EllipsisVertical` | `IconMore` overflows sideways (a breadcrumb); a row overflows downwards. The glyph is what tells them apart. |
+| `IconDanger` | `OctagonAlert` | `IconError` is a circle because an error is a thing to read. An octagon is the mark that says something already happened. |
+
+**The set is now forty-seven.** The rule for the next one is unchanged: an icon enters when a component needs it
+for a meaning the set does not already carry, and the reason is written here.
+
