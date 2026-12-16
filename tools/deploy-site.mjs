@@ -62,12 +62,24 @@ const owner = execSync('git remote get-url origin', { cwd: root })
   .split(/[/:]/)
   .slice(-2)[0];
 
+/**
+ * Who signs the publish. The default is the repository owner — the person whose token pushes the branch — and
+ * `--as-agent` signs as the brand instead, for the automated case where the distinction matters.
+ *
+ * The agent address is on the project's own domain, deliberately: an address at `users.noreply.github.com`
+ * resolves to whatever account holds that name, which is how a publish once ended up attributed to a stranger.
+ * An address on a domain nobody else controls cannot do that.
+ */
+const asAgent = process.argv.includes('--as-agent');
+const authorName = asAgent ? 'Redrick Agent' : owner;
+const authorEmail = asAgent ? 'agent@redrick.dev' : `${owner}@users.noreply.github.com`;
+
 run('git init -q -b gh-pages', { cwd: work });
 run('git add -A', { cwd: work });
-run(
-  `git -c user.name="${owner}" -c user.email="${owner}@users.noreply.github.com" commit -qm "site: publish"`,
-  { cwd: work },
-);
+run(`git -c user.name="${authorName}" -c user.email="${authorEmail}" commit -qm "site: publish"`, {
+  cwd: work,
+});
+console.log(`[deploy] signed as ${authorName} <${authorEmail}>`);
 // The remote, not this checkout: the first version pushed into the local repository and reported success
 // while `origin` had no such branch at all — a publish that verified nothing.
 const remote = execSync('git remote get-url origin', { cwd: root }).toString().trim();
