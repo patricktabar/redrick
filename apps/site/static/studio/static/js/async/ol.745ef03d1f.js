@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["ol"],{Ck(a,t,e){e.r(t);var h=e("T");let d={name:"chart-no-axes-gantt",size:24,node:[["path",{d:"M6 5h12",key:"fvfigv"}],["path",{d:"M4 12h10",key:"oujl3d"}],["path",{d:"M12 19h8",key:"baeox8"}]],aliases:["gantt-chart"]};d.node;let r=(0,h.A)(d);e.d(t,{},{__iconData:d,default:r})}}]);

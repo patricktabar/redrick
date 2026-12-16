@@ -1,4 +1,6 @@
 .main {
+  /* The layout's main wrapper is a flex row: without this the column shrinks to its content. */
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   padding: 48px 36px 72px;

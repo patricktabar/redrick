@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "docusaurus start --port 4321",
-    "build": "docusaurus build",
+    "dev": "node scripts/prepare.mjs && docusaurus start --port 4321",
+    "build": "node scripts/prepare.mjs && docusaurus build",
     "serve": "docusaurus serve --port 4322",
     "clear": "docusaurus clear"
   },
@@ -13,6 +13,7 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-classic": "3.10.2",
     "@mdx-js/react": "^3.1.1",
+    "@patricktabar/redrick-react": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:^",
     "clsx": "^2.1.1",
     "react": "^19.2.0",

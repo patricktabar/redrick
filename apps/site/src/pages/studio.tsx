@@ -9,7 +9,7 @@ import styles from './studio.module.css';
 export default function Studio() {
   return (
     <Layout title='Studio' description='Fourteen presets, twelve OKLCH steps, contrast measured on every pair.'>
-      <main className={styles.main}>
+      <div className={styles.main}>
         <div className={styles.head}>
           <h1 className={styles.h1}>Studio</h1>
           <p className={styles.p}>
@@ -25,7 +25,7 @@ export default function Studio() {
             loading='lazy'
           />
         </div>
-      </main>
+      </div>
     </Layout>
   );
 }

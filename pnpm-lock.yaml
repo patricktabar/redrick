@@ -370,6 +370,9 @@ importers:
       '@mdx-js/react':
         specifier: ^3.1.1
         version: 3.1.1(@types/react@19.3.2)(react@19.3.1)
+      '@patricktabar/redrick-react':
+        specifier: workspace:^
+        version: link:../../packages/redrick-react
       '@patricktabar/redrick-tokens':
         specifier: workspace:^
         version: link:../../packages/redrick-tokens

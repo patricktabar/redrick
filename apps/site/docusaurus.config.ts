@@ -54,7 +54,7 @@ const config: Config = {
       logo: { alt: 'Redrick', src: 'img/octopus.png' },
       items: [
         { to: '/docs', label: 'Docs', position: 'left' },
-        { to: '/docs/components', label: 'Components', position: 'left' },
+        { to: '/components', label: 'Components', position: 'left' },
         { to: '/docs/mcp', label: 'MCP', position: 'left' },
         { to: '/studio', label: 'Studio', position: 'left' },
         {
@@ -71,7 +71,7 @@ const config: Config = {
           title: 'Surfaces',
           items: [
             { label: 'Docs', to: '/docs' },
-            { label: 'Components', to: '/docs/components' },
+            { label: 'Components', to: '/components' },
             { label: 'Studio', to: '/studio' },
           ],
         },

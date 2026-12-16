@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["s9q"],{Kx(e,a,c){c.r(a);var t=c("T");let r={name:"clock-9",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 6v6H8",key:"u39vzm"}]]};r.node;let i=(0,t.A)(r);c.d(a,{},{__iconData:r,default:i})}}]);
