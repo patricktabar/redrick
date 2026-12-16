@@ -23,8 +23,8 @@
   "redrick-mcp": {
     "js": 21504,
     "css": 0,
-    "assets": 218000,
-    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k (gzip) on the release that added Guides/Packages and the Home page — content, not code"
+    "assets": 219200,
+    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k on the release that added Guides/Packages and the Home page, then 214.0k on the one that gave five families a Chrome section — content, not code, and the content is the point"
   },
   "redrick-react": {
     "js": 145000,
