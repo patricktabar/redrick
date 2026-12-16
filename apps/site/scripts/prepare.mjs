@@ -69,6 +69,20 @@ function writeCategories(siteRoot) {
     : [];
   writeFileSync(join(dataDir, 'documented.json'), `${JSON.stringify(documented, null, 2)}\n`);
   console.log(`[site] ${documented.length} families have a documentation page`);
+
+  /**
+   * Which families have a capture. The card used to point every family at `/thumbs/<id>.png` and hide the image
+   * on error, which leaves an empty plate where a preview should be — indistinguishable from a component that
+   * failed to render, and there to see on the ClipboardButton card.
+   */
+  const thumbsDir = join(siteRoot, 'static', 'thumbs');
+  const thumbs = existsSync(thumbsDir)
+    ? readdirSync(thumbsDir)
+        .filter((file) => file.endsWith('.png'))
+        .map((file) => file.replace(/\.png$/, ''))
+    : [];
+  writeFileSync(join(dataDir, 'thumbs.json'), `${JSON.stringify(thumbs, null, 2)}\n`);
+  console.log(`[site] ${thumbs.length} families have a thumbnail`);
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
