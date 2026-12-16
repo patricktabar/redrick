@@ -1,5 +1,6 @@
 import Layout from '@theme/Layout';
 import styles from './studio.module.css';
+import studio from '../data/studio.json';
 
 /**
  * The Studio is its own build (`apps/theme-studio`), copied into `static/studio-app/` by the site's prepare step
@@ -21,7 +22,7 @@ export default function Studio() {
       <div className={styles.main}>
         <iframe
           title='Redrick Studio'
-          src='/redrick/studio-app/index.html'
+          src={`/redrick/studio-app/index.html?v=${studio.version}`}
           className={styles.iframe}
         />
       </div>

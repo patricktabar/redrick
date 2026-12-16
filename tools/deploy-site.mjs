@@ -55,12 +55,7 @@ run('rm -f .gitignore', { cwd: work });
  * all. GitHub maps `<username>@users.noreply.github.com` to the user of that name; there is no namespace of
  * neutral addresses. The push is made with the owner's token, so the owner is also the honest author.
  */
-const owner = execSync('git remote get-url origin', { cwd: root })
-  .toString()
-  .trim()
-  .replace(/\/$/, '')
-  .split(/[/:]/)
-  .slice(-2)[0];
+
 
 /**
  * Agentic publishes, decided rather than guessed.

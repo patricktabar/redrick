@@ -54,7 +54,6 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve));
 
 const index = JSON.parse(await readFile(join(storybook, 'index.json'), 'utf8'));
-const entries = Object.entries(index.entries ?? {});
 
 /**
  * One story per family, matched on the component name rather than on the id: the id is
