@@ -65,6 +65,27 @@ export const WithControls: Story = {
   ),
 };
 
+/**
+ * The three sizes, side by side. They change the save and cancel controls, not the text: the preview and the
+ * field inherit whatever type you put around them, so a title stays a title while being edited.
+ */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, maxInlineSize: 420 }}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Editable key={size} defaultValue={`Size ${size}`} size={size}>
+          <Editable.Preview />
+          <Editable.Input />
+          <Editable.Controls>
+            <Editable.Submit>Save</Editable.Submit>
+            <Editable.Cancel>Cancel</Editable.Cancel>
+          </Editable.Controls>
+        </Editable>
+      ))}
+    </div>
+  ),
+};
+
 /** A field-sized editable, in a line of prose: it inherits the paragraph's type. */
 export const Inline: Story = {
   render: () => (

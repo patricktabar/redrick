@@ -150,6 +150,36 @@
     outline-offset: 2px;
   }
 
+  /*
+   * `size` scales the chrome of editing, not the text.
+   *
+   * The preview and the field inherit the caller's type on purpose — a title stays a title while it is being
+   * edited — so a size that changed the font would make the words jump the moment the editor opened. What does
+   * change is the affordance: the save and cancel controls, which in a table cell must not be the size of the
+   * ones beside a page heading. The prop has to do something, and this is the something that is true.
+   */
+  .rdk-editable[data-size='sm'] .rdk-editable__control {
+    padding: var(--rdk-space-25) var(--rdk-space-100);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    line-height: 1.2;
+  }
+
+  .rdk-editable[data-size='lg'] .rdk-editable__control {
+    padding: var(--rdk-space-50) var(--rdk-space-200);
+    font-family: var(--rdk-font-family-label-md);
+    font-size: var(--rdk-font-size-label-md);
+    line-height: 1.4;
+  }
+
+  .rdk-editable[data-size='sm'] .rdk-editable__controls {
+    gap: var(--rdk-space-25);
+  }
+
+  .rdk-editable[data-size='lg'] .rdk-editable__controls {
+    gap: var(--rdk-space-100);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .rdk-editable__preview {
       transition: none;
