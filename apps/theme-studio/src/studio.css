@@ -127,9 +127,13 @@ body {
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-  /* With the panel open the rail and the panel can take most of the viewport. The body scrolls and the
-   * stage keeps a floor, so the page under the panel is whole instead of being clipped to a strip. */
-  overflow-y: auto;
+  /*
+   * The body does not scroll. It used to, so that an open panel could take most of the viewport — but that
+   * produced a second scrollbar beside the canvas's own, and a reader cannot tell which one they are holding.
+   * The canvas keeps the scroll; the panel gets its own column, which is its own pane and scrolls only when it
+   * is open.
+   */
+  overflow: hidden;
 }
 
 .rail {
@@ -482,9 +486,10 @@ body {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-inline-size: 0;
-  /* A floor, not a fraction: the page under the open panel stays a page you can read. */
-  min-block-size: 34rem;
-  flex: 1 0 auto;
+  /* It fills what the body leaves and yields: the canvas inside is the scroller, so this must be able to
+   * shrink to the space available instead of growing past it. */
+  min-block-size: 0;
+  flex: 1 1 auto;
 }
 
 .stage__bar {

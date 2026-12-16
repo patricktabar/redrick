@@ -1,50 +1,20 @@
+/**
+ * One viewport, one scroller.
+ *
+ * The application inside owns the scroll (its canvas is the only thing longer than the screen). This page holds
+ * the frame at exactly the height left under the navbar, so the document itself never scrolls and the reader
+ * sees a single bar — the one belonging to what they are actually reading.
+ */
 .main {
-  /* Full bleed: the studio is an application, and a 1280px well in the middle of a page is not how it is used. */
   width: 100%;
-  padding: 0;
-}
-
-.head {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 44px 36px 26px;
-}
-
-.h1 {
-  font-family: var(--site-serif);
-  font-weight: 500;
-  font-size: 44px;
-  letter-spacing: -0.03em;
-  margin: 0 0 10px;
-  color: var(--site-ink);
-}
-
-.p {
-  color: var(--site-ink-2);
-  font-size: 16.5px;
-  margin: 0;
-  max-width: 62ch;
-}
-
-.frame {
-  border: 0;
-  border-top: 1px solid var(--site-line);
+  height: calc(100dvh - var(--ifm-navbar-height, 60px));
+  overflow: hidden;
   background: var(--site-card);
 }
 
 .iframe {
   display: block;
   width: 100%;
-  /* The studio is a full application surface: it gets the viewport, not a panel. */
-  height: calc(100vh - 66px);
+  height: 100%;
   border: 0;
-}
-
-.note {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 14px 36px 0;
-  font-family: var(--site-mono);
-  font-size: 12px;
-  color: var(--site-accent);
 }
