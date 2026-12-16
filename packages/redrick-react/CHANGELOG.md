@@ -1,5 +1,59 @@
 # @patricktabar/redrick-react
 
+## 0.17.0
+
+### Minor Changes
+
+- 392ae6e: Five families whose chrome was English with no way out now take `labels`, with the English kept as the default:
+  
+  - `Agent` — `instructions`, `tools`, `schema` (the three headings).
+  - `Comment` — `deleted` (the tombstone).
+  - `CreditCard` — `holder`, `expires`, `cvc` (the field labels).
+  - `Timer` — `start`, `pause`, `resume`, `reset`, `finished`, `name`.
+  - `Pagination` — `navigation` joins the existing copy map, so the landmark has a name the product chooses.
+  
+  A component that writes a word a user reads, and offers no way to change it, is an English string on an Italian
+  page. The rule is now the same everywhere: chrome comes in through `labels`, English is only the default.
+  
+  Each of the five is documented in its story — which is also what the MCP server serves — and covered by a sentinel
+  test asserting the product's word rather than the default.
+- e0b5b9e: Six glyphs join the base set — forty-one to forty-seven — each one asked for by a consumer whose product needed a
+  meaning the set did not carry:
+  
+  | Name | Lucide | Meaning it was missing |
+  | --- | --- | --- |
+  | `IconDragHandle` | `GripVertical` | the grab handle a reorderable row affords |
+  | `IconLock` | `Lock` | immutable — the state a signed record enters |
+  | `IconSignOut` | `LogOut` | leaving, as opposed to identity |
+  | `IconPackage` | `Package` | a work order, which is neither a folder nor a file |
+  | `IconMoreVertical` | `EllipsisVertical` | an overflow that opens downwards, not sideways |
+  | `IconDanger` | `OctagonAlert` | a consequence that already happened, not an error to read |
+  
+  `IconError` stays a circle: an error is a thing to read, an octagon is a thing that stopped.
+  
+  Decision 0012 records why each one earned its place, and a new test reads the source to pin which glyphs default to
+  the dense size — the list is a design opinion, so it is listed rather than implied by whoever added the last glyph.
+
+### Patch Changes
+
+- f8fad43: `Dialog.Close` in a footer is a control again. It carried `rdk-dialog__close-action` — a name chosen so it would not
+  inherit the corner X's absolute positioning — and no stylesheet rule at all, so a footer Close rendered as a bare
+  `<button>`: browser border, browser padding, browser font, inside a panel styled down to the last pixel.
+  
+  It is now a ghost control at the small size: 32px minimum height, the label typography, muted ink, a hover wash and a
+  focus ring, with no corner positioning.
+  
+  Found by a consumer on the first day of 0.16.0. The guard is geometric: an e2e measures the rendered button — height,
+  inline padding, border width, radius — because a presence assertion cannot tell a control from browser chrome.
+- 2017a3a: `labels.empty` on the multiple ComboBox now reaches the DOM. The property was declared on the internal context and
+  read by the empty state, but the root never accepted it as a prop nor put it in that context, so the option
+  type-checked and did nothing: every product still saw "No results".
+  
+  Found by a consumer on the first day of 0.16.0, which is what a release is for. The regression test asserts the word
+  the product passes rather than the default that happens to be there — the assertion that was missing, and the reason
+  the defect shipped with a green suite.
+- @patricktabar/redrick-tokens@0.17.0
+
 ## 0.16.0
 
 ### Minor Changes

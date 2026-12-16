@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-data-table",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "TanStack Table for the model, React Aria for the semantics, Redrick for the surface.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {
