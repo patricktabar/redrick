@@ -1,3 +1,7 @@
+---
+title: Agent
+---
+
 # Agent
 
 A card that describes an agent **before** it runs: model, system prompt, the tools it may call with their input

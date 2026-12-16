@@ -1,3 +1,7 @@
+---
+title: Tile
+---
+
 # Tile
 
 A card that behaves like a link.

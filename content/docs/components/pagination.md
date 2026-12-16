@@ -1,3 +1,7 @@
+---
+title: Pagination
+---
+
 # Pagination
 
 Numbers, arrows, page size and a goto field for the end of a list.

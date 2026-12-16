@@ -1,3 +1,7 @@
+---
+title: PinInput
+---
+
 # PinInput
 
 A one-time code: six slots, one field.

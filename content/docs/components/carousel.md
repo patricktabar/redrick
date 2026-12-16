@@ -1,3 +1,7 @@
+---
+title: Carousel
+---
+
 # Carousel
 
 A strip that snaps, scrolled by the browser.

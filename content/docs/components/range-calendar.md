@@ -1,3 +1,9 @@
+---
+title: RangeCalendar
+---
+
+# RangeCalendar
+
 ## RangeCalendar
 
 ## Purpose

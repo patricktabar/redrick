@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["l5"],{Dvh(e,a,t){t.r(a);var r=t("T");let s={name:"half-note",size:24,node:[["circle",{cx:"12",cy:"18",r:"4",key:"m3r9ws"}],["path",{d:"M16 18V2",key:"40x2m5"}]],aliases:["music-3"]};s.node;let c=(0,r.A)(s);t.d(a,{},{__iconData:s,default:c})}}]);

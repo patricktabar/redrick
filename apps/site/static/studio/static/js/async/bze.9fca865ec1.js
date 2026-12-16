@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["bze"],{RP(a,e,t){t.r(e);var d=t("T");let i={name:"bangladeshi-taka",size:24,node:[["path",{d:"M6 5a2 2 0 0 1 4 0v12a4 4 0 0 0 8 0 2 2 0 0 0-4 0",key:"1rv5si"}],["path",{d:"M6 9h12",key:"oae0tv"}]]};i.node;let r=(0,d.A)(i);t.d(e,{},{__iconData:i,default:r})}}]);

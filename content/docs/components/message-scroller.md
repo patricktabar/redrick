@@ -1,3 +1,7 @@
+---
+title: MessageScroller
+---
+
 # MessageScroller
 
 The transcript: a scrollable region that follows a reply while it streams, stops the moment the reader

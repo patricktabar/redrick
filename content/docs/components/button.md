@@ -1,3 +1,7 @@
+---
+title: Button
+---
+
 <!-- controls: Playground -->
 
 # Button

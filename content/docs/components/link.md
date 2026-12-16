@@ -1,3 +1,7 @@
+---
+title: Link
+---
+
 <!-- controls: Playground -->
 
 # Link

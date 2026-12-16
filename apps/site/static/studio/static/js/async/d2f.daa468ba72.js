@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["d2f"],{Pd(e,a,r){r.r(a);var c=r("T");let t={name:"circle-chevrons-up",size:24,node:[["path",{d:"M15 10L12 7L9 10",key:"x6fbge"}],["path",{d:"M15 16L12 13L9 16",key:"ouerij"}],["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}]]};t.node;let d=(0,c.A)(t);r.d(a,{},{__iconData:t,default:d})}}]);

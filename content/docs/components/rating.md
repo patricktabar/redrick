@@ -1,3 +1,7 @@
+---
+title: Rating
+---
+
 # Rating
 
 A whole number between one and `max`, chosen from a row of stars.

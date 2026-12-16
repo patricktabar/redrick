@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["5i"],{LaN(e,t,a){a.r(t);var r=a("T");let i={name:"usb-c-port",size:24,node:[["path",{d:"M6 12h12",key:"8npq4p"}],["rect",{x:"2",y:"8",width:"20",height:"8",rx:"4",key:"86l77p"}]]};i.node;let h=(0,r.A)(i);a.d(t,{},{__iconData:i,default:h})}}]);

@@ -1,3 +1,9 @@
+---
+title: Skeleton
+---
+
+# Skeleton
+
 ## Skeleton
 
 ## Purpose

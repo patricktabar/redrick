@@ -1,3 +1,7 @@
+---
+title: VideoPlayer
+---
+
 # VideoPlayer
 
 A video in the system's frame, with the browser's controls.

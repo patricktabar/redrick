@@ -1,3 +1,7 @@
+---
+title: AudioPlayer
+---
+
 # AudioPlayer
 
 Play, seek, time and volume around a native `<audio>`.

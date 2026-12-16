@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["z2"],{J2y(e,t,a){a.r(t);var r=a("T");let h={name:"chevrons-right-left-offset",size:24,node:[["path",{d:"m17 13-5-5 5-5",key:"1xfuvm"}],["path",{d:"m7 21 5-5-5-5",key:"1v4h2r"}]]};h.node;let s=(0,r.A)(h);a.d(t,{},{__iconData:h,default:s})}}]);

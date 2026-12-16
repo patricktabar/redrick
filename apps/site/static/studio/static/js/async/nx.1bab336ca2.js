@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["nx"],{Fj(e,t,a){a.r(t);var o=a("T");let r={name:"arrow-down-to-dot",size:24,node:[["path",{d:"M12 2v14",key:"jyx4ut"}],["path",{d:"m19 9-7 7-7-7",key:"1oe3oy"}],["circle",{cx:"12",cy:"21",r:"1",key:"o0uj5v"}]]};r.node;let d=(0,o.A)(r);a.d(t,{},{__iconData:r,default:d})}}]);

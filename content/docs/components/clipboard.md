@@ -1,4 +1,8 @@
-# Clipboard
+---
+title: ClipboardButton
+---
+
+# ClipboardButton
 
 Copy, and say so for a moment.
 

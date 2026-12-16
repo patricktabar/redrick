@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["b6r"],{hz(e,a,t){t.r(a);var r=t("T");let i={name:"line-squiggle",size:24,node:[["path",{d:"M7 3.5c5-2 7 2.5 3 4C1.5 10 2 15 5 16c5 2 9-10 14-7s.5 13.5-4 12c-5-2.5.5-11 6-2",key:"1lrphd"}]]};i.node;let s=(0,r.A)(i);t.d(a,{},{__iconData:i,default:s})}}]);

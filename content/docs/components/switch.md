@@ -1,3 +1,9 @@
+---
+title: Switch
+---
+
+# Switch
+
 ## Switch
 
 ## Purpose

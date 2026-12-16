@@ -1,3 +1,7 @@
+---
+title: Marquee
+---
+
 # Marquee
 
 A loop that repeats without a seam.

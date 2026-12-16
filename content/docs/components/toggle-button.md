@@ -1,3 +1,9 @@
+---
+title: ToggleButton
+---
+
+# ToggleButton
+
 <!-- controls: Playground -->
 
 ## ToggleButton

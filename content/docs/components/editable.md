@@ -1,3 +1,7 @@
+---
+title: Editable
+---
+
 # Editable
 
 Text that becomes a field where it stands, and goes back to text when you are done.

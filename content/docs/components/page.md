@@ -1,3 +1,7 @@
+---
+title: Page
+---
+
 # Page
 
 The shell every screen sits in.

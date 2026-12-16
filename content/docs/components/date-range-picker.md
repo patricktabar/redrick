@@ -1,3 +1,9 @@
+---
+title: DateRangePicker
+---
+
+# DateRangePicker
+
 ## DateRangePicker
 
 ## Purpose

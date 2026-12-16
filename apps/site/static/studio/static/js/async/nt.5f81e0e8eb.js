@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["nt"],{FT(e,t,a){a.r(t);var r=a("T");let d={name:"thermometer",size:24,node:[["path",{d:"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z",key:"17jzev"}]]};d.node;let i=(0,r.A)(d);a.d(t,{},{__iconData:d,default:i})}}]);

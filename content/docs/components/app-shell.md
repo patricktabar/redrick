@@ -1,3 +1,7 @@
+---
+title: AppShell
+---
+
 # AppShell
 
 The chrome around the content: a rail, a header, and the page. It decides "narrow" by the **container**, not the viewport.

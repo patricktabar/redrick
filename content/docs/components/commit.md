@@ -1,3 +1,7 @@
+---
+title: Commit
+---
+
 # Commit
 
 A commit as one card: what it says, who made it, when, and which files it touched.

@@ -1,3 +1,7 @@
+---
+title: TagsInput
+---
+
 # TagsInput
 
 A field where the value is a list.

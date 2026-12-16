@@ -1,3 +1,9 @@
+---
+title: Dialog
+---
+
+# Dialog
+
 ## Dialog
 
 ## Purpose

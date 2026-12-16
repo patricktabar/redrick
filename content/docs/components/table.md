@@ -1,3 +1,9 @@
+---
+title: Table
+---
+
+# Table
+
 ## Table
 
 ## Purpose

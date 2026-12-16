@@ -1,3 +1,7 @@
+---
+title: SplitButton
+---
+
 # SplitButton
 
 One primary action, and the menu of the things beside it.

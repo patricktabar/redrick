@@ -1,3 +1,9 @@
+---
+title: Checkbox
+---
+
+# Checkbox
+
 ## Checkbox
 
 ## Purpose

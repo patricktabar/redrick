@@ -65,7 +65,8 @@
     "content:check": "node tools/split-mdx.mjs --check",
     "site:dev": "pnpm --filter @patricktabar/redrick-site dev",
     "site:build": "pnpm --filter @patricktabar/redrick-site build",
-    "site:deploy": "node tools/deploy-site.mjs"
+    "site:deploy": "node tools/deploy-site.mjs",
+    "site:thumbs": "node tools/thumbs.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

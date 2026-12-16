@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["y9s"],{Q1(e,a,t){t.r(a);var i=t("T");let r={name:"exclamation-mark",size:24,node:[["path",{d:"M12 15V4",key:"1w66p8"}],["path",{d:"M12 20h.01",key:"zekei9"}]]};r.node;let d=(0,i.A)(r);t.d(a,{},{__iconData:r,default:d})}}]);

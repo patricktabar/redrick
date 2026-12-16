@@ -1,3 +1,7 @@
+---
+title: Timer
+---
+
 # Timer
 
 A countdown you can watch.

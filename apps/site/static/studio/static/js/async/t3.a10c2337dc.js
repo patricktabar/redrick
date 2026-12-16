@@ -1,1 +1,0 @@
-"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["t3"],{Ha(e,t,a){a.r(t);var r=a("T");let s={name:"ellipse",size:24,node:[["ellipse",{cx:"12",cy:"12",rx:"10",ry:"6",key:"swdkt4"}]]};s.node;let i=(0,r.A)(s);a.d(t,{},{__iconData:s,default:i})}}]);

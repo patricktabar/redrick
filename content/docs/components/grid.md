@@ -1,3 +1,7 @@
+---
+title: Grid
+---
+
 # Grid
 
 As many columns as fit, equal widths, one gap — the layout every product re-writes by hand.

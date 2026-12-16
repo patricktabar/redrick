@@ -1,3 +1,9 @@
+---
+title: TextArea
+---
+
+# TextArea
+
 ## TextArea
 
 ## Purpose

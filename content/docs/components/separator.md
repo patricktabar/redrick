@@ -1,3 +1,9 @@
+---
+title: Separator
+---
+
+# Separator
+
 ## Separator
 
 ## Purpose
