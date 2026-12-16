@@ -73,3 +73,48 @@ body {
   background: transparent;
   color: var(--site-ink-3);
 }
+
+/* ── sidebar ────────────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * A sidebar of 108 families is a column of identical rows until something breaks it up. The group titles do that
+ * job: uppercase, letterspaced, in the accent, one per workshop section — and the families beneath them stay
+ * quiet so the eye can skip a section it does not need.
+ */
+.menu__list .sidebar-group > .menu__list-item-collapsible > .menu__link {
+  font-family: var(--site-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+  font-weight: 600;
+  margin-top: 14px;
+  opacity: 0.85;
+}
+
+.menu__list .sidebar-group:first-child > .menu__list-item-collapsible > .menu__link {
+  margin-top: 4px;
+}
+
+.menu__list .sidebar-group > .menu__list-item-collapsible > .menu__link::after {
+  /* The caret Docusaurus draws for a collapsible category, kept but de-emphasised next to the label. */
+  opacity: 0.6;
+}
+
+.menu__list-item a.menu__link {
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding-block: 4px;
+  color: var(--site-ink-2);
+}
+
+.menu__list-item a.menu__link--active {
+  color: var(--site-accent);
+  background: color-mix(in oklch, var(--site-accent) 8%, transparent);
+}
+
+/* The docs sidebar keeps its own scroll; the page under it does not scroll horizontally at 108 entries. */
+.theme-doc-sidebar-container {
+  border-inline-end: 1px solid var(--site-line);
+  overflow-x: hidden;
+}

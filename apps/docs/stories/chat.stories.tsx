@@ -10,7 +10,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const meta = {
-  title: 'Guides/Chat',
+  title: 'Content/Chat',
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 export default meta;
