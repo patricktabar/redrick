@@ -7,6 +7,13 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  /**
+   * Capped deliberately. These specs drive animated surfaces, and on this machine `fullyParallel` across 22
+   * cores launched enough Chromium contexts to crash two of them — `browserContext.newPage: Target crashed`
+   * — which reads exactly like a product failure and is not one. Four workers run the 25 tests in about ten
+   * seconds; the ceiling is the point, not the throughput.
+   */
+  workers: process.env.CI ? 2 : 4,
   reporter: [['list']],
   use: {
     baseURL: 'http://127.0.0.1:6173',
