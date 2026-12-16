@@ -15,17 +15,9 @@ const config: StorybookConfig = {
   // so the same file a page uses is the one the chrome uses.
   staticDirs: ['../public', { from: '../static', to: '/' }],
 
-  /**
-   * The prose lives in `content/docs`, outside this package, and is imported as a string so that the same
-   * file feeds the site and the MCP server. Webpack calls that asset/source; Vite would call it ?raw, and
-   * Storybook builds with webpack.
-   */
-  // Storybook 10 builds with Rspack, so `webpackFinal` never runs here — the rule has to be declared on
-  // the builder that is actually used, or the import silently resolves to nothing.
-  rspackFinal: async (config) => {
-    config.module?.rules?.push({ test: /\.md$/, type: 'asset/source' });
-    return config;
-  },
+  // The prose lives in `content/docs`, outside this package, and is imported as a string. Storybook 10 resolves
+  // a `.md` import natively — no builder rule needed, and the one that lived here (`rspackFinal`) is not a real
+  // option: TypeScript rejects it, and at runtime it was ignored. Removing it changed nothing on the page.
   framework: { name: 'storybook-react-rsbuild', options: {} },
 };
 
