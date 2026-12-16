@@ -49,23 +49,24 @@ jobs:
           echo "::error::refusing to publish: type \"publish\" into the confirmation field"
           exit 1
 
+      # Publishing from an unverified commit is the defect this replaces: 0.17.0 reached the registry
+      # while `main` was red, because the release never asked the gate anything.
+      #
+      # It asked by *reading* a gate run, which only exists if `main` is gated on every push — and that
+      # is exactly what was burning the Actions budget: 175 runs and 693 minutes in sixteen days for a
+      # signal the pull request had already given. So the release runs the gate **itself**, on the exact
+      # commit it is about to publish. Same guarantee, once per release instead of once per push.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
-        # no `version:` — the action reads the packageManager pin from package.json
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-          # No `registry-url`: it writes `_authToken=${NODE_AUTH_TOKEN}` into .npmrc, and with no token in
-          # this workflow that line is empty — npm then reports "not logged in" instead of exchanging the
-          # OIDC token. npm already defaults to registry.npmjs.org.
 
-      # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
-      # with the runner's Node is not a version we control. Pin the floor, not a floating latest.
       - name: npm that speaks trusted publishing
         run: |
           npm install -g npm@^11.5.0
@@ -73,6 +74,17 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # Playwright fetches a browser it will not find on the runner, and the e2e specs are part of `check`.
+      - name: Browser for the e2e specs
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: The gate, on the commit being published
+        run: pnpm check
+
+
+      # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
+      # with the runner's Node is not a version we control. Pin the floor, not a floating latest.
 
       - name: What would ship
         run: pnpm release:status
@@ -100,7 +112,7 @@ jobs:
 
       - name: Tag and release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
