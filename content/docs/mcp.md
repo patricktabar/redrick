@@ -3,6 +3,8 @@ title: MCP
 sidebar_position: 3
 ---
 
+![Redrick Agent](/redrick/img/agent.jpg)
+
 The catalogue is not a site to browse: it is a service. Two packages make it readable by an agent, and they read
 the same files this page is rendered from.
 

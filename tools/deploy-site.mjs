@@ -63,25 +63,25 @@ const owner = execSync('git remote get-url origin', { cwd: root })
   .slice(-2)[0];
 
 /**
- * The author is always the repository owner, and the agent is credited as a co-author.
+ * Agentic publishes, decided rather than guessed.
  *
- * GitHub decides the avatar from the author's email — it is the picture of the account that owns that address,
- * and there is no per-commit image. So "your address, the bot's face" is not a thing GitHub can render. What it
- * can render is two names in one commit: the owner as author (their avatar, their responsibility), and
- * `Co-authored-by: Redrick Agent` in the body, which appears in the commit and in the blame.
+ * The author is the owner's personal address — one identity for everything the account does, no invented
+ * mailbox — and the name says which half of it did the work: `Redrick Agent`. GitHub draws the avatar of that
+ * address from the account (or service) that owns it, so the character in `brand/agent.jpg` appears beside these
+ * commits only if it is the picture on that account or its Gravatar. There is no per-commit image; anyone who
+ * says otherwise has not tried it.
  */
-const authorName = owner;
-const authorEmail = `${owner}@users.noreply.github.com`;
-const coAuthor = 'Redrick Agent <agent@redrick.dev>';
+const authorName = 'Redrick Agent';
+const authorEmail = 'patrick.tabarelli@gmail.com';
 
 run('git init -q -b gh-pages', { cwd: work });
 run('git add -A', { cwd: work });
-const message = `site: publish\n\nCo-authored-by: ${coAuthor}`;
+const message = 'site: publish';
 run(
   `git -c user.name="${authorName}" -c user.email="${authorEmail}" commit -q -m "${message}"`,
   { cwd: work },
 );
-console.log(`[deploy] authored by ${authorName} <${authorEmail}>, co-authored by Redrick Agent`);
+console.log(`[deploy] authored by ${authorName} <${authorEmail}>`);
 // The remote, not this checkout: the first version pushed into the local repository and reported success
 // while `origin` had no such branch at all — a publish that verified nothing.
 const remote = execSync('git remote get-url origin', { cwd: root }).toString().trim();
