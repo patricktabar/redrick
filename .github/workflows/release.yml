@@ -134,6 +134,30 @@ jobs:
             gh release create "$TAG" --generate-notes --title "$TAG"
           fi
 
+      # The docs are snapshotted last, and on purpose.
+      #
+      # `docusaurus docs:version` is one command; running it before the registry confirms the tarball publishes a
+      # `/docs/<version>` page for a release that may still fail — which is exactly what the gate in this workflow
+      # exists to prevent. So it runs here, after the smoke test has seen all nine packages answer.
+      #
+      # The snapshot has to persist for the next release (otherwise the previous version is lost), so it is a bot
+      # commit on `main`. Nothing is built from it in this job: the site is deployed separately, and will pick it up.
+      - name: Snapshot the docs for this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./.release/manifest.json').versions[0]")
+          node tools/docs-version.mjs "$VERSION"
+          if git diff --quiet -- apps/site/versions.json apps/site/versioned_docs apps/site/versioned_sidebars; then
+            echo "no snapshot change for ${VERSION}"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/site/versions.json apps/site/versioned_docs apps/site/versioned_sidebars
+          git commit -m "docs: snapshot ${VERSION}"
+          git push origin HEAD:main
+
       - name: Clean stale dist-tags
         run: node tools/dist-tags.mjs
 

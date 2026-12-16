@@ -173,3 +173,21 @@ already resolved the bad version keep breaking, and the tarball stays in caches.
 
 Below 1.0, while nobody consumes the packages, the opposite rule applies: no deprecation layers, clean
 breaks. That ends the day the first version is published.
+
+## The docs are snapshotted after the tarball, never before
+
+`tools/docs-version.mjs <version>` writes a `docusaurus docs:version` snapshot and keeps the last **three**
+archived versions. It runs from `release.yml`, **after** the smoke test has seen all nine packages on the
+registry — never from the versioning step.
+
+The order is the whole point. A snapshot taken before publishing writes a `/docs/<version>` page for a release
+that can still fail; 0.17.0 came close. A snapshot taken after is a page that describes something that exists.
+
+What a reader gets once a version exists:
+
+- `/docs` is the newest **released** version, not the newest commit
+- `/docs/next` is `main`
+- a version dropdown in the navbar, which Docusaurus hides while there is only one entry
+
+Three versions, then the oldest is dropped: past that, a documentation site becomes a museum of its own history,
+and the reader looking for very old behaviour is better served by the package's own README.
