@@ -33,8 +33,6 @@ concurrency:
 permissions:
   contents: write # tag the release and create the GitHub Release
   id-token: write # the OIDC token npm exchanges for a short-lived publish credential
-  checks: read # read the gate's conclusion on this commit before publishing anything
-  actions: read # the same, resolved through workflow runs rather than check runs
 
 jobs:
   publish:
@@ -51,71 +49,24 @@ jobs:
           echo "::error::refusing to publish: type \"publish\" into the confirmation field"
           exit 1
 
-      # The gate has never been able to block a publish, only to arrive after it: 0.17.0 reached the
-      # registry while `main` was red on lint. This step asks the question first.
+      # Publishing from an unverified commit is the defect this replaces: 0.17.0 reached the registry
+      # while `main` was red, because the release never asked the gate anything.
       #
-      # It waits while the gate is running, because publishing straight after pushing the release commit
-      # is the normal sequence and failing there would only teach people to press the button twice. It
-      # refuses when the gate has finished with anything but success, and it refuses when no gate ran at
-      # all — "nobody checked" is not the same as "nobody objected".
-      - name: The gate on this commit must be green
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.sha }}
-          REPO: ${{ github.repository }}
-        run: |
-          seen=0
-          for attempt in $(seq 1 40); do
-            verdict=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&per_page=50" \
-              --jq '[.workflow_runs[] | select(.name == "ci")] | sort_by(.created_at) | last | select(. != null) | "\(.id) \(.status) \(.conclusion // "-")"')
-
-            if [ -z "$verdict" ]; then
-              echo "no ci run has been created for $SHA yet ($attempt/40)"
-            else
-              seen=1
-              read -r run_id status conclusion <<< "$verdict"
-              echo "ci run $run_id on $SHA: $status ${conclusion}"
-              case "$status" in
-                completed)
-                  if [ "$conclusion" != "success" ]; then
-                    echo "::error::refusing to publish: the gate on $SHA finished as '$conclusion'"
-                    echo "See https://github.com/$REPO/actions/runs/$run_id"
-                    exit 1
-                  fi
-                  echo "gate green — publishing may proceed"
-                  exit 0
-                  ;;
-              esac
-            fi
-            sleep 20
-          done
-
-          if [ "$seen" = 1 ]; then
-            echo "::error::refusing to publish: the gate on $SHA has not finished after 13 minutes"
-          else
-            echo "::error::refusing to publish: no ci run exists for $SHA"
-            echo "Nothing checked this commit, which is not the same as nothing objecting to it."
-          fi
-          echo "Run it again once https://github.com/$REPO/actions/workflows/ci.yml shows green for this commit."
-          exit 1
-
+      # It asked by *reading* a gate run, which only exists if `main` is gated on every push — and that
+      # is exactly what was burning the Actions budget: 175 runs and 693 minutes in sixteen days for a
+      # signal the pull request had already given. So the release runs the gate **itself**, on the exact
+      # commit it is about to publish. Same guarantee, once per release instead of once per push.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
-        # no `version:` — the action reads the packageManager pin from package.json
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-          # No `registry-url`: it writes `_authToken=${NODE_AUTH_TOKEN}` into .npmrc, and with no token in
-          # this workflow that line is empty — npm then reports "not logged in" instead of exchanging the
-          # OIDC token. npm already defaults to registry.npmjs.org.
 
-      # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
-      # with the runner's Node is not a version we control. Pin the floor, not a floating latest.
       - name: npm that speaks trusted publishing
         run: |
           npm install -g npm@^11.5.0
@@ -123,6 +74,17 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # Playwright fetches a browser it will not find on the runner, and the e2e specs are part of `check`.
+      - name: Browser for the e2e specs
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: The gate, on the commit being published
+        run: pnpm check
+
+
+      # Trusted publishing needs an npm that knows how to exchange the OIDC token; the one bundled
+      # with the runner's Node is not a version we control. Pin the floor, not a floating latest.
 
       - name: What would ship
         run: pnpm release:status

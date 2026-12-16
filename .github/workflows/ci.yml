@@ -7,8 +7,15 @@ name: ci
 # and a workflow that can publish is a workflow that can publish by accident.
 
 on:
-  push:
-    branches: [main]
+  # `main` is no longer gated on every push — see the note on the gate step. A merge is verified by the
+  # pull request that produced it, and the release verifies its own commit before publishing. What was
+  # left here was a full gate on every push to main: 175 runs and 693 billed minutes in sixteen days,
+  # for a signal the PR had already given.
+  schedule:
+    # One nightly run, so a regression introduced by a merge surfaces within a day rather than at the
+    # next release. 5 minutes a day is the whole of the cost.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
   pull_request:
     # A change to prose cannot break a build. Skipping these is not cutting a corner: it is not paying for a
     # corner that has nothing behind it. Stories are .tsx and still run the full gate.
@@ -71,7 +78,7 @@ jobs:
         run: pnpm check:pr
 
       - name: Gate (main — the release gate)
-        if: github.event_name == 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pnpm check
 
       # The packed server, installed into an empty project: the unit and transport tests run against

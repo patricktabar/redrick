@@ -75,19 +75,27 @@ Two things worth knowing before the first push: the history is 34.5 MiB, of whic
 release assets later is a legitimate cleanup. And `.hermes/` (plans and decisions in progress) is ignored
 on purpose: it is the working notebook, not the record.
 
-### The gate must be green first
+### The gate runs inside the release
 
-`release.yml` asks this question before it builds anything: it reads the most recent `ci` run for the exact commit
-and refuses to publish unless that run finished as `success`.
+`release.yml` runs `pnpm check` on the commit it is about to publish, before it builds anything to ship. A red or
+unfinished gate therefore stops the release where it can still be stopped: at the release, not after it.
 
-- **Unfinished** — it waits up to about thirteen minutes, then stops and says the gate has not finished. Run it
-  again once the Actions tab shows green.
-- **Red** — it stops immediately and links the failing run.
-- **No run at all** — it stops. Nothing checked this commit, which is not the same as nothing objecting to it.
+This replaced two things at once:
 
-This exists because 0.17.0 reached the registry while `main` was red: the workflow had no dependency on the gate, so
-a red gate could only arrive *after* the publish, never before it. The gate is still not a trigger — the button is
-still a person's — but it is now a precondition.
+- **Reading a gate run** — the previous version asked the API whether some *other* run on this SHA had passed. That
+  only works if `main` is gated on every push, which is what it was: 175 runs and 693 billed minutes in sixteen
+  days, for a signal the pull request had already given.
+- **Being gated on every push to `main`** — now a merge is verified by its pull request, `main` gets one nightly
+  gate for early warning, and the release verifies its own commit. Same guarantee, once per release instead of once
+  per push.
+
+**Cost, measured**: December used 1,822 Actions minutes of a 2,000 allowance, 1,686 of them from `ci` — 408 runs,
+233 from pull requests and 175 from pushes to `main`. Removing the push-to-`main` trigger alone removes roughly 690
+minutes a month; the release adds back ~4 per publish.
+
+If a publish refuses, the message says which of the three it is: the gate failed, the gate is still running, or —
+with the dispatch path — nothing has checked this commit at all. (The last two cannot happen when the release runs
+the gate itself, which is the point.)
 
 ## 4. Publish
 
