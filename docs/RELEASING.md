@@ -75,6 +75,20 @@ Two things worth knowing before the first push: the history is 34.5 MiB, of whic
 release assets later is a legitimate cleanup. And `.hermes/` (plans and decisions in progress) is ignored
 on purpose: it is the working notebook, not the record.
 
+### The gate must be green first
+
+`release.yml` asks this question before it builds anything: it reads the most recent `ci` run for the exact commit
+and refuses to publish unless that run finished as `success`.
+
+- **Unfinished** — it waits up to about thirteen minutes, then stops and says the gate has not finished. Run it
+  again once the Actions tab shows green.
+- **Red** — it stops immediately and links the failing run.
+- **No run at all** — it stops. Nothing checked this commit, which is not the same as nothing objecting to it.
+
+This exists because 0.17.0 reached the registry while `main` was red: the workflow had no dependency on the gate, so
+a red gate could only arrive *after* the publish, never before it. The gate is still not a trigger — the button is
+still a person's — but it is now a precondition.
+
 ## 4. Publish
 
 ```bash
