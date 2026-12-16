@@ -3,6 +3,10 @@ title: MCP
 sidebar_position: 3
 ---
 
+<!-- Raw HTML on purpose: Docusaurus resolves Markdown images against the source tree, and this one is a static
+asset served from /redrick/img. The resolver cannot see it, and would fail the build. -->
+<img src="/redrick/img/agent.jpg" alt="Redrick Agent" width="220" height="220" />
+
 The catalogue is not a site to browse: it is a service. Two packages make it readable by an agent, and they read
 the same files this page is rendered from.
 

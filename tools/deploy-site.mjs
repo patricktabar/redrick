@@ -47,12 +47,41 @@ run('touch .nojekyll', { cwd: work });
 // thumbnail from a deploy that reported success.
 run('rm -f .gitignore', { cwd: work });
 
+/**
+ * The author is the repository owner, and it is read rather than typed.
+ *
+ * The first version used `redrick@users.noreply.github.com` — a plausible-looking bot address that happens to
+ * belong to a real GitHub account called `redrick`, so every deploy was attributed to a stranger, avatar and
+ * all. GitHub maps `<username>@users.noreply.github.com` to the user of that name; there is no namespace of
+ * neutral addresses. The push is made with the owner's token, so the owner is also the honest author.
+ */
+const owner = execSync('git remote get-url origin', { cwd: root })
+  .toString()
+  .trim()
+  .replace(/\/$/, '')
+  .split(/[/:]/)
+  .slice(-2)[0];
+
+/**
+ * Agentic publishes, decided rather than guessed.
+ *
+ * The author is the owner's personal address — one identity for everything the account does, no invented
+ * mailbox — and the name says which half of it did the work: `Redrick Agent`. GitHub draws the avatar of that
+ * address from the account (or service) that owns it, so the character in `brand/agent.jpg` appears beside these
+ * commits only if it is the picture on that account or its Gravatar. There is no per-commit image; anyone who
+ * says otherwise has not tried it.
+ */
+const authorName = 'Redrick Agent';
+const authorEmail = 'patrick.tabarelli@gmail.com';
+
 run('git init -q -b gh-pages', { cwd: work });
 run('git add -A', { cwd: work });
+const message = 'site: publish';
 run(
-  'git -c user.name="redrick" -c user.email="redrick@users.noreply.github.com" commit -qm "site: publish"',
+  `git -c user.name="${authorName}" -c user.email="${authorEmail}" commit -q -m "${message}"`,
   { cwd: work },
 );
+console.log(`[deploy] authored by ${authorName} <${authorEmail}>`);
 // The remote, not this checkout: the first version pushed into the local repository and reported success
 // while `origin` had no such branch at all — a publish that verified nothing.
 const remote = execSync('git remote get-url origin', { cwd: root }).toString().trim();
