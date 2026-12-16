@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["ch9"],{yW(a,e,t){t.r(e);var r=t("T");let d={name:"belarusian-ruble",size:24,node:[["path",{d:"M3 16 L13 16",key:"16et0b"}],["path",{d:"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7",key:"1d39ym"}]]};d.node;let h=(0,r.A)(d);t.d(e,{},{__iconData:d,default:h})}}]);

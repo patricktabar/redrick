@@ -234,12 +234,22 @@ export function presetTokens(id: string): Record<string, string> {
  * Docs pages live in the docs app, which is not part of the published package: the server reads them
  * from the repo when the docs checkout is next to the packages, and reports absence otherwise.
  */
-const docsDirs = [
-  new URL('../../../apps/docs/stories/', import.meta.url),
-  new URL('../../docs/stories/', import.meta.url),
-  // Shipped with the package: an install has no repo, and without this every doc tool answers
-  // "not in this checkout".
-  new URL('../content/stories/', import.meta.url),
+/**
+ * The prose lives in `content/docs` — the folder the site renders and Storybook includes. The `.mdx`
+ * paths stay as a fallback for a checkout from before the split, where they still hold the text.
+ */
+const docsSources: Array<{ dir: URL; ext: string }> = [
+  { dir: new URL('../../../content/docs/components/', import.meta.url), ext: '.md' },
+  { dir: new URL('../content/docs/components/', import.meta.url), ext: '.md' },
+  { dir: new URL('../../../apps/docs/stories/', import.meta.url), ext: '.mdx' },
+  { dir: new URL('../content/stories/', import.meta.url), ext: '.mdx' },
+];
+
+const guideSources: Array<{ dir: URL; ext: string }> = [
+  { dir: new URL('../../../content/docs/guides/', import.meta.url), ext: '.md' },
+  { dir: new URL('../content/docs/guides/', import.meta.url), ext: '.md' },
+  { dir: new URL('../../../apps/docs/stories/guides/', import.meta.url), ext: '.mdx' },
+  { dir: new URL('../content/stories/guides/', import.meta.url), ext: '.mdx' },
 ];
 
 const patternsDirs = [
@@ -265,12 +275,23 @@ function readFirst(dirs: URL[], file: string): string | null {
   return null;
 }
 
+function readFromSources(sources: Array<{ dir: URL; ext: string }>, file: string): string | null {
+  for (const { dir, ext } of sources) {
+    try {
+      return readFileSync(fileURLToPath(new URL(`${file}${ext}`, dir)), 'utf8');
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
 export function docsFor(id: string): string | null {
-  return readFirst(docsDirs, `${id}.mdx`);
+  return readFromSources(docsSources, id);
 }
 
 export function guideFor(id: string): string | null {
-  return readFirst(docsDirs, `guides/${id}.mdx`);
+  return readFromSources(guideSources, id);
 }
 
 export function parityFor(): string | null {
@@ -297,11 +318,11 @@ export interface GuideEntry {
 
 /** Guides are the cross-family pages; their title is the first heading, not the filename. */
 export function listGuides(): GuideEntry[] {
-  for (const dir of docsDirs) {
+  for (const { dir, ext } of guideSources) {
     try {
-      const folder = fileURLToPath(new URL('guides/', dir));
+      const folder = fileURLToPath(new URL('.', dir));
       return readdirSync(folder)
-        .filter((file) => file.endsWith('.mdx'))
+        .filter((file) => file.endsWith(ext))
         .map((file) => {
           const id = file.replace(/\.mdx$/, '');
           const text = readFileSync(`${folder}/${file}`, 'utf8');
@@ -466,8 +487,15 @@ export function loadDocsIndex(): DocSection[] {
     }
   };
   collect(patternsDirs, 'pattern');
-  collect(docsDirs, 'component');
-  collect(docsDirs, 'guide', 'guides/');
+  // collect already accepts both extensions, so the sources are just their directories.
+  collect(
+    docsSources.map(({ dir }) => dir),
+    'component',
+  );
+  collect(
+    guideSources.map(({ dir }) => dir),
+    'guide',
+  );
   collect(analysisDirs, 'analysis');
   sectionsCache = sections;
   return sections;

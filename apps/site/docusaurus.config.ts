@@ -1,0 +1,98 @@
+import type { Config } from '@docusaurus/types';
+import type { Options as ClassicOptions } from '@docusaurus/preset-classic';
+
+/**
+ * The public surface: guide, references and the Studio, all from one build.
+ *
+ * - `baseUrl` is the project page path. A custom domain means changing this to '/' and adding a CNAME.
+ * - The octopus is the illustration the Storybook theme already uses, copied in rather than redrawn, so the
+ *   site and the workshop are the same object.
+ */
+const config: Config = {
+  title: 'Redrick',
+  tagline: 'The design system your agent can read',
+  favicon: 'img/octopus.png',
+
+  url: 'https://patricktabar.github.io',
+  baseUrl: '/redrick/',
+
+  organizationName: 'patricktabar',
+  projectName: 'redrick',
+  trailingSlash: false,
+
+  onBrokenLinks: 'throw',
+  markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
+
+  i18n: { defaultLocale: 'en', locales: ['en'] },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          // The same folder Storybook renders and the MCP server serves. One folder, three renderers.
+          path: '../../content/docs',
+          routeBasePath: 'docs',
+          sidebarPath: './sidebars.ts',
+        },
+        blog: false,
+        theme: { customCss: './src/css/custom.css' },
+      } satisfies ClassicOptions,
+    ],
+  ],
+
+  themeConfig: {
+    image: 'img/octopus.png',
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: true,
+      respectPrefersColorScheme: false,
+    },
+    navbar: {
+      title: 'Redrick',
+      logo: { alt: 'Redrick', src: 'img/octopus.png' },
+      items: [
+        { to: '/docs', label: 'Docs', position: 'left' },
+        { to: '/components', label: 'Components', position: 'left' },
+        { to: '/docs/mcp', label: 'MCP', position: 'left' },
+        { to: '/studio', label: 'Studio', position: 'left' },
+        {
+          href: 'https://github.com/patricktabar/redrick',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'light',
+      links: [
+        {
+          title: 'Surfaces',
+          items: [
+            { label: 'Docs', to: '/docs' },
+            { label: 'Components', to: '/components' },
+            { label: 'Studio', to: '/studio' },
+          ],
+        },
+        {
+          title: 'For agents',
+          items: [
+            { label: 'MCP server', to: '/docs/mcp' },
+            { label: 'npm: redrick-mcp', href: 'https://www.npmjs.com/package/@patricktabar/redrick-mcp' },
+            { label: 'npm: redrick-agents', href: 'https://www.npmjs.com/package/@patricktabar/redrick-agents' },
+          ],
+        },
+        {
+          title: 'Source',
+          items: [
+            { label: 'GitHub', href: 'https://github.com/patricktabar/redrick' },
+            { label: 'npm', href: 'https://www.npmjs.com/org/patricktabar' },
+          ],
+        },
+      ],
+      copyright: `MIT · @patricktabar on npm`,
+    },
+  },
+};
+
+export default config;

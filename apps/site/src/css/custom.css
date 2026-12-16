@@ -1,0 +1,75 @@
+/**
+ * The site's own theme. Four colours, declared once, and taken from the Storybook manager rather than
+ * chosen again — a site that invents its palette is a second brand within one release.
+ *
+ * Everything below them (space, radius, type, motion) comes from @patricktabar/redrick-tokens.
+ */
+@import '@patricktabar/redrick-tokens/tokens.css';
+
+:root {
+  --site-paper: #f6f2f0;
+  --site-card: #fffdfc;
+  --site-bar: #faf6f4;
+  --site-ink: #1a1512;
+  --site-ink-2: #4c433c;
+  --site-ink-3: #7c7169;
+  --site-line: rgba(26, 21, 18, 0.1);
+  --site-accent: #b3232d;
+  --site-accent-2: #e0533f;
+  --site-amber: #d8a05a;
+  --site-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --site-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Docusaurus reads these; point them at the same four colours so the chrome matches the page. */
+  --ifm-background-color: var(--site-paper);
+  --ifm-color-primary: var(--site-accent);
+  --ifm-color-primary-dark: #9c1e28;
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  --ifm-heading-font-family: var(--site-serif);
+  --ifm-heading-font-weight: 500;
+  --ifm-link-color: var(--site-accent);
+  --ifm-navbar-background-color: rgba(246, 242, 240, 0.78);
+  --ifm-navbar-shadow: none;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+
+/* The navbar is glass: the octopus must be allowed to pass under it. */
+.navbar {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.navbar__title {
+  font-weight: 660;
+  letter-spacing: -0.025em;
+}
+
+.navbar__logo img {
+  filter: grayscale(1);
+  height: 30px;
+  width: auto;
+}
+
+.navbar__link {
+  font-size: 14.5px;
+  color: var(--site-ink-2);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--site-ink);
+}
+
+.footer {
+  border-top: 1px solid var(--site-line);
+  background: transparent;
+  color: var(--site-ink-3);
+}

@@ -20,6 +20,9 @@ engineStrict: true
 # pnpm 10+ blocks postinstall scripts by default; esbuild needs its binary link.
 allowBuilds:
   esbuild: true
+  # core-js's postinstall prints a funding notice and nothing else. Denied explicitly rather than left
+  # to the "ignored" branch, which pnpm 12 treats as an error.
+  core-js: false
 
 minimumReleaseAgeExclude:
   - '@types/node@26.6.10'
