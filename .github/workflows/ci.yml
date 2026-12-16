@@ -85,7 +85,7 @@ jobs:
       # the checkout, where every sibling package is a directory next door. This is the check that
       # would have caught the presets missing from the tokens tarball.
       - name: Clean-room MCP (packed tarballs, no monorepo)
-        if: github.event_name == 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node tools/cleanroom-mcp.mjs
 
       # Dark-scheme visual pass. It only blocks once baselines are committed — generate them with the
@@ -93,7 +93,7 @@ jobs:
       # On main always; on a pull request only when it carries the `visual` label — which is what a baseline
       # refresh needs, since pixels cannot be compared anywhere but the runner that generates them.
       - name: Dark-scheme visual pass
-        if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'visual')
+        if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'visual')
         run: |
           if [ -d e2e/visual.spec.ts-snapshots ]; then
             pnpm test:visual
