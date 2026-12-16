@@ -58,6 +58,9 @@ const config: Config = {
         { to: '/docs', label: 'Docs', position: 'left' },
         { to: '/docs/components', label: 'Components', position: 'left' },
         { to: '/docs/mcp', label: 'MCP', position: 'left' },
+        // Appears only when there is something to choose: Docusaurus hides a dropdown with one entry, so the
+        // site has no "versions" control until the first release has been snapshotted.
+        { type: 'docsVersionDropdown', position: 'left', dropdownActiveClassDisabled: true },
         { to: '/studio', label: 'Studio', position: 'left' },
         {
           href: 'https://github.com/patricktabar/redrick',
