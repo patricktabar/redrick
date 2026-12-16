@@ -120,24 +120,26 @@ body {
 }
 
 
-/* ── the mark, in two colours ──────────────────────────────────────────────────────────────────── */
+/* ── the wordmark, in two reds ─────────────────────────────────────────────────────────────────── */
 
 /*
- * The engraving cannot be recoloured — it is one ink drawing — but it can paint. The PNG is the mask, the accent
- * ramp is the paint, and the drawing's own line work stays visible because the mask keeps its alpha.
+ * `Red` in the accent, `rick` in the deeper red — the split the workshop's own lockup uses. The mark keeps its
+ * ink; the colour is the name's job.
  */
-.rdk-mark {
-  display: inline-block;
-  /* The silhouette is 96x44 — the animal's own proportions, kept. */
-  inline-size: 46px;
-  block-size: 22px;
-  background: linear-gradient(118deg, var(--site-accent) 0%, #cf3f39 54%, #d8a05a 100%);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+.rdk-wordmark {
+  display: inline-flex;
+  font-family: var(--site-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rdk-wordmark__red {
+  color: var(--site-accent);
+}
+
+.rdk-wordmark__deep {
+  color: #7f1620;
 }
 
 /* ── the watermark ─────────────────────────────────────────────────────────────────────────────── */
