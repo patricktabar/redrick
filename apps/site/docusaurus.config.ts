@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Config } from '@docusaurus/types';
 import type { Options as ClassicOptions } from '@docusaurus/preset-classic';
 
@@ -8,6 +9,14 @@ import type { Options as ClassicOptions } from '@docusaurus/preset-classic';
  * - The octopus is the illustration the Storybook theme already uses, copied in rather than redrawn, so the
  *   site and the workshop are the same object.
  */
+/**
+ * The versions `docs:version` has archived, newest first. Read at config time because the navbar item has to exist
+ * or not exist — a control that appears with nothing behind it is worse than no control.
+ */
+const publishedVersions: string[] = JSON.parse(
+  readFileSync(new URL('./versions.json', import.meta.url), 'utf8'),
+);
+
 const config: Config = {
   title: 'Redrick',
   tagline: 'The design system your agent can read',
@@ -58,9 +67,11 @@ const config: Config = {
         { to: '/docs', label: 'Docs', position: 'left' },
         { to: '/docs/components', label: 'Components', position: 'left' },
         { to: '/docs/mcp', label: 'MCP', position: 'left' },
-        // Appears only when there is something to choose: Docusaurus hides a dropdown with one entry, so the
-        // site has no "versions" control until the first release has been snapshotted.
-        { type: 'docsVersionDropdown', position: 'left', dropdownActiveClassDisabled: true },
+        // Only when there is something to choose. Docusaurus renders a dropdown even with no archived version —
+        // it shows a single entry called `Next` — so the item is added conditionally rather than left to the theme.
+        ...(publishedVersions.length
+          ? [{type: 'docsVersionDropdown' as const, position: 'left' as const, dropdownActiveClassDisabled: true}]
+          : []),
         { to: '/studio', label: 'Studio', position: 'left' },
         {
           href: 'https://github.com/patricktabar/redrick',

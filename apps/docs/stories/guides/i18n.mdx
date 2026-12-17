@@ -1,30 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import source from '../../../../content/docs/guides/i18n.md';
+import { DocPage } from '../../.storybook/DocPage';
 
 <Meta title='Guides/Internationalization' />
 
-# Internationalization
-
-React Aria owns internationalisation. The system owns two things: not hard-coding strings, and not breaking the layout when text grows.
-
-## What is automatic
-
-- Locale context (`I18nProvider`), date and number formatting, calendar systems.
-- Segment order and hour cycle in date and time fields.
-- Right-to-left layout, because every component uses logical properties.
-- Screen-reader announcements for overlays and collections.
-
-## What your app must do
-
-| Task                                        | Where                                                         |
-| ------------------------------------------- | ------------------------------------------------------------- |
-| Set the locale once                         | `<I18nProvider locale="it-IT">` at the root                   |
-| Provide translated labels                   | a labels provider for Close, Dismiss, Clear, Next, Previous   |
-| Format dates and numbers in your own markup | `Intl` with the active locale, never `String(value)`          |
-| Send the locale to the server               | `Accept-Language` or a query param, and render the same thing |
-
-## Layout rules
-
-- Leave 30–40% horizontal slack in buttons and tabs; German and Finnish run long.
-- Never `text-transform: uppercase` on localised text — it breaks Turkish `i` and Devanagari shaping.
-- Do not cap a label with `text-overflow: ellipsis` if the label is the only name for the control.
-- Test at `de-DE`, `ar-EG` and `ja-JP`: long words, RTL, and CJK leading respectively.
+<DocPage source={source} stories={{}} />

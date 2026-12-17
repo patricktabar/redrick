@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
@@ -60,13 +60,49 @@ const sections = [...groups.keys()].sort((a, b) => {
   return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
 });
 
+/**
+ * The prose groups, read from the front matter the split tool wrote.
+ *
+ * `Guides` is how a system is used, `Foundations` is what it is made of, `Patterns` is what people build with it —
+ * three questions a reader arrives with, and three groups rather than one alphabetical list of 33 titles.
+ */
+function proseGroup(dir: string): Array<{ id: string; title: string }> {
+  const folder = join(contentDir, dir);
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => {
+      const source = readFileSync(join(folder, file), 'utf8');
+      const title = /^title:\s*(.+)$/m.exec(source)?.[1]?.trim() ?? file.replace(/\.md$/, '');
+      return { id: `${dir}/${file.replace(/\.md$/, '')}`, title };
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const PROSE: Array<[string, string]> = [
+  ['guides', 'GUIDES'],
+  ['foundations', 'FOUNDATIONS'],
+  ['patterns', 'PATTERNS'],
+];
+
 const sidebars: SidebarsConfig = {
   docs: [
     'index',
     'mcp',
-    'charts',
-    'utilities',
     'components/index',
+    ...PROSE.filter(([dir]) => proseGroup(dir).length).map(([dir, label]) => {
+      const items = proseGroup(dir).map((entry) => entry.id);
+      return {
+        type: 'category' as const,
+        label,
+        className: `sidebar-group sidebar-group--${dir}`,
+        collapsible: true,
+        collapsed: false,
+        items,
+        // The label opens the first page: `/docs/guides/` is a folder, and a folder with no index is a 404.
+        link: { type: 'doc' as const, id: items[0] },
+      };
+    }),
     ...sections.map((section) => ({
       type: 'category' as const,
       label: section.toUpperCase(),
