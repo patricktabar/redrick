@@ -42,8 +42,11 @@ const config: Config = {
       'classic',
       {
         docs: {
-          // The same folder Storybook renders and the MCP server serves. One folder, three renderers.
-          path: '../../content/docs',
+          // A generated copy of `content/docs` (see `scripts/prepare.mjs`): same prose, with the canvas markers
+          // rewritten into `<Canvas />`. One source folder, three renderers — the copy exists because the marker has
+          // to become an element before MDX compiles, and a post-processing step is a promise the next plugin version
+          // can break.
+          path: './.content/docs',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
         },

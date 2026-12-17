@@ -1,0 +1,8 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './chart-parts.stories';
+import source from '../../../content/docs/components/chart-parts.md';
+import { DocPage } from '../.storybook/DocPage';
+
+<Meta of={Stories} />
+
+<DocPage source={source} stories={Stories} />
