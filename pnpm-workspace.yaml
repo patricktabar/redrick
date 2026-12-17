@@ -55,3 +55,11 @@ minimumReleaseAgeExclude:
 
 onlyBuiltDependencies:
   - esbuild
+
+# Two advisories that reach a published package, not just the tooling.
+#
+# `@modelcontextprotocol/sdk` asks for `cross-spawn ^7.0.5`, which resolves to 7.0.6 — the version with the
+# 2024 command-injection advisory. 7.1.2 is the fixed minor: same API, no major bump, and an override is the only
+# lever we have over a dependency of a dependency.
+overrides:
+  cross-spawn: ^7.1.2

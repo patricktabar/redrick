@@ -48,7 +48,7 @@
     "@patricktabar/redrick-react": "workspace:^",
     "@patricktabar/redrick-themes": "workspace:^",
     "@patricktabar/redrick-tokens": "workspace:^",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "typescript": "6.0.3",
