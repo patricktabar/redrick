@@ -92,6 +92,11 @@ const sidebars: SidebarsConfig = {
     'components/index',
     ...PROSE.filter(([dir]) => proseGroup(dir).length).map(([dir, label]) => {
       const items = proseGroup(dir).map((entry) => entry.id);
+      /**
+       * No `link` on the category. With one, Docusaurus renders the label as a link *and* a separate caret button,
+       * which is a different row from the family sections — 37px with the text sitting 14px below the caret, beside
+       * 42px rows with no caret at all. Two shapes of row in one column, and the eye reads it as a mistake.
+       */
       return {
         type: 'category' as const,
         label,
@@ -99,8 +104,6 @@ const sidebars: SidebarsConfig = {
         collapsible: true,
         collapsed: false,
         items,
-        // The label opens the first page: `/docs/guides/` is a folder, and a folder with no index is a 404.
-        link: { type: 'doc' as const, id: items[0] },
       };
     }),
     ...sections.map((section) => ({
@@ -108,7 +111,7 @@ const sidebars: SidebarsConfig = {
       label: section.toUpperCase(),
       className: `sidebar-group sidebar-group--${section.toLowerCase().replace(/[^a-z]+/g, '-')}`,
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       items: groups.get(section)!.map((entry) => `components/${entry.id}`),
     })),
   ],
