@@ -41,3 +41,13 @@ says what the press does, without reading the label.
 
 - **Command menu** (`/` for tools, `@` for files). It is a popover over the field, not part of this contract.
 - **Voice input.** `SpeechInput` is a separate family in wave J.
+
+## Labels
+
+| key | default | what it is |
+| --- | --- | --- |
+| `labels.send` | `Send message` | the send button's accessible name |
+| `labels.stop` | `Stop generating` | the stop button's accessible name |
+| `labels.hint` | the `Enter` / `Shift + Enter` line | the sentence under the field — a `ReactNode`, because the `<kbd>` markup is not the same shape in every language. `false` removes the line. |
+| `placeholder` | `Ask anything…` | the field's placeholder — a prop of its own, since it is visible copy |
+| `label` | `Message` | the field's accessible name |

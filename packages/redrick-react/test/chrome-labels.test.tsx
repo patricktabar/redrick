@@ -120,4 +120,20 @@ describe('every chrome string is the product\'s', () => {
     );
     expect(container.querySelector('nav')?.getAttribute('aria-label')).toBe('Paginazione');
   });
+
+  it('lets a product replace the keyboard hint, or drop it', () => {
+    const { rerender } = render(
+      <PromptInput
+        label='Messaggio'
+        labels={{ hint: <>Invio per inviare · Maiusc + Invio per andare a capo</> }}
+        onSubmit={() => {}}
+      />,
+    );
+    expect(screen.getByText(/Invio per inviare/)).toBeTruthy();
+    expect(screen.queryByText(/for a new line/)).toBeNull();
+
+    rerender(<PromptInput label='Messaggio' labels={{ hint: false }} onSubmit={() => {}} />);
+    expect(screen.queryByText(/Invio per inviare/)).toBeNull();
+    expect(screen.queryByText(/for a new line/)).toBeNull();
+  });
 });
