@@ -1,0 +1,144 @@
+---
+title: ComboBox
+---
+
+# ComboBox
+
+## ComboBox
+
+## Purpose
+
+A text input that filters a list as you type. Use it when the option set is long, remote, or the user may not know the exact label — but still must pick from a known set. For free text, use TextField.
+
+## Anatomy
+
+| Part                    | RAC export              | Responsibility                                         |
+| ----------------------- | ----------------------- | ------------------------------------------------------ |
+| `ComboBox.Root`         | `ComboBox`              | query, selection, filtering                            |
+| `ComboBox.Label`        | `Label`                 | names the input                                        |
+| `ComboBox.Group`        | `Group`                 | the bordered row; `data-focus-within`                  |
+| `ComboBox.Input`        | `Input`                 | `role=combobox`; typing opens the list                 |
+| `ComboBox.Toggle`       | `Button`                | opens the full list without typing                     |
+| `ComboBox.Popover`      | `Popover`               | anchored list, `min-inline-size: var(--trigger-width)` |
+| `ComboBox.List / .Item` | `ListBox / ListBoxItem` | filtered options                                       |
+
+## Usage
+
+```tsx
+
+<ComboBox.Root>
+  <ComboBox.Label>City</ComboBox.Label>
+  <ComboBox.Group>
+    <ComboBox.Input placeholder='Start typing' />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+  <ComboBox.Popover>
+    <ComboBox.List>
+      <ComboBox.Item id='berlin'>Berlin</ComboBox.Item>
+    </ComboBox.List>
+  </ComboBox.Popover>
+</ComboBox.Root>;
+```
+
+<!-- canvas: Playground -->
+
+## Selected value
+
+The input text becomes the selected label; `data-selected` marks the option in the list.
+
+<!-- canvas: Selected -->
+
+## Disabled
+
+<!-- canvas: Disabled -->
+
+## Tokens
+
+| Variable                 | Default                |
+| ------------------------ | ---------------------- |
+| `--rdk-combobox__group`  | height, border, radius |
+| `--rdk-combobox__input`  | transparent input      |
+| `--rdk-combobox__toggle` | 24px chevron button    |
+
+## Accessibility
+
+- The input carries `role="combobox"`, `aria-expanded` and `aria-controls` pointing at the listbox.
+- Typing opens the list and filters; clicking the field alone does not — the toggle does.
+- Label the control; a placeholder is not a name.
+
+## Composition recipes
+
+**Pick a country**
+
+```tsx
+<ComboBox.Root>
+  <ComboBox.Label>Country</ComboBox.Label>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+  <ComboBox.Popover>
+    <ComboBox.List>
+      <ComboBox.Item id='pt'>Portugal</ComboBox.Item>
+    </ComboBox.List>
+  </ComboBox.Popover>
+</ComboBox.Root>
+```
+
+**Async search**
+
+```tsx
+<ComboBox.Root onInputChange={search}>
+  <ComboBox.Label>Customer</ComboBox.Label>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+  <ComboBox.Popover>
+    <ComboBox.List>
+      {results.map((r) => (
+        <ComboBox.Item
+          key={r.id}
+          id={r.id}
+        >
+          {r.name}
+        </ComboBox.Item>
+      ))}
+    </ComboBox.List>
+  </ComboBox.Popover>
+</ComboBox.Root>
+```
+
+**Allows custom value**
+
+```tsx
+<ComboBox.Root
+  allowsCustomValue
+  menuTrigger='focus'
+>
+  <ComboBox.Label>Tag</ComboBox.Label>
+  <ComboBox.Group>
+    <ComboBox.Input />
+    <ComboBox.Toggle />
+  </ComboBox.Group>
+</ComboBox.Root>
+```
+
+## Do / Don't
+
+| Do                                       | Don't                      |
+| ---------------------------------------- | -------------------------- |
+| Use ComboBox for long or remote lists    | Use it for 3 fixed options |
+| Debounce `onInputChange` for remote data | Query on every keystroke   |
+| Keep `id` stable and semantic            | Use array indices as ids   |
+
+## Not yet
+
+- **Async loading.** No spinner while results load, no "load more" at the end.
+- **Empty state.** No "no results" row.
+- **Multiple values.** One value per field; multi-select chips are not built.
+- **Creatable values.** The list is the only source of a value.
+
+## Related
+
+Components/Select · Components/SearchField · Components/Autocomplete (next)
