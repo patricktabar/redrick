@@ -7,22 +7,23 @@ name: ci
 # and a workflow that can publish is a workflow that can publish by accident.
 
 on:
-  # `main` is no longer gated on every push — see the note on the gate step. A merge is verified by the
-  # pull request that produced it, and the release verifies its own commit before publishing. What was
-  # left here was a full gate on every push to main: 175 runs and 693 billed minutes in sixteen days,
-  # for a signal the PR had already given.
+  # `main`, on every push — restored the day the repository went public.
+  #
+  # It was removed while private, when every merge re-ran a gate the pull request had already run: 175 runs and
+  # 693 billed minutes in sixteen days. Actions minutes are free on public repositories, and the signal is not
+  # redundant after all: a pull request is tested against the base it branched from, and a squash-merge produces
+  # a commit no check has ever seen. This is the only place that commit is verified before a release asks.
+  push:
+    branches: [main]
   schedule:
     # One nightly run, so a regression introduced by a merge surfaces within a day rather than at the
     # next release. 5 minutes a day is the whole of the cost.
     - cron: '17 3 * * *'
   workflow_dispatch:
   pull_request:
-    # A change to prose cannot break a build. Skipping these is not cutting a corner: it is not paying for a
-    # corner that has nothing behind it. Stories are .tsx and still run the full gate.
-    paths-ignore:
-      - '**/*.md'
-      - '.changeset/**'
-      - 'docs/**'
+    # A change to prose used to skip this. It should not: `content/docs/*.md` is compiled by the site, checked
+    # for a single source by `content:check` and weighed against the MCP budget — a broken link in a guide fails
+    # the build. The saving was real while minutes were billed; now it is a gap.
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -78,14 +79,14 @@ jobs:
         run: pnpm check:pr
 
       - name: Gate (main — the release gate)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pnpm check
 
       # The packed server, installed into an empty project: the unit and transport tests run against
       # the checkout, where every sibling package is a directory next door. This is the check that
       # would have caught the presets missing from the tokens tarball.
       - name: Clean-room MCP (packed tarballs, no monorepo)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node tools/cleanroom-mcp.mjs
 
       # Dark-scheme visual pass. It only blocks once baselines are committed — generate them with the
