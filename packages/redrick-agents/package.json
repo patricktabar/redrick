@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-agents",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "description": "The two documents an agent needs to use Redrick: AGENTS.md (how to write code with it) and DESIGN.md (the tokens, in the schema design tools read).",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {
