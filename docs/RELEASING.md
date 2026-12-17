@@ -80,22 +80,19 @@ on purpose: it is the working notebook, not the record.
 `release.yml` runs `pnpm check` on the commit it is about to publish, before it builds anything to ship. A red or
 unfinished gate therefore stops the release where it can still be stopped: at the release, not after it.
 
-This replaced two things at once:
+This replaced one thing:
 
-- **Reading a gate run** — the previous version asked the API whether some *other* run on this SHA had passed. That
-  only works if `main` is gated on every push, which is what it was: 175 runs and 693 billed minutes in sixteen
-  days, for a signal the pull request had already given.
-- **Being gated on every push to `main`** — now a merge is verified by its pull request, `main` gets one nightly
-  gate for early warning, and the release verifies its own commit. Same guarantee, once per release instead of once
-  per push.
+- **Reading a gate run** — the previous version asked the API whether some *other* run on this SHA had passed, which
+  is a question with no answer when nobody ran anything. The release now verifies itself, so the guarantee does not
+  depend on someone else's trigger staying on.
 
-**Cost, measured**: December used 1,822 Actions minutes of a 2,000 allowance, 1,686 of them from `ci` — 408 runs,
-233 from pull requests and 175 from pushes to `main`. Removing the push-to-`main` trigger alone removes roughly 690
-minutes a month; the release adds back ~4 per publish.
+The push gate on `main` came back the day the repository went public: Actions minutes are free there, and the signal
+turns out not to be redundant. A pull request is tested against the base it branched from; a squash-merge produces a
+commit **no check has ever seen**. With the push gate on, that commit is verified before a release asks about it —
+and if the release's own `pnpm check` disagrees with it, that disagreement is the finding.
 
-If a publish refuses, the message says which of the three it is: the gate failed, the gate is still running, or —
-with the dispatch path — nothing has checked this commit at all. (The last two cannot happen when the release runs
-the gate itself, which is the point.)
+If a publish refuses, it refuses on the gate's own output: there is no third party to ask whether this commit was
+checked, and no window in which "probably fine" counts as fine.
 
 ## 4. Publish
 

@@ -52,10 +52,10 @@ jobs:
       # Publishing from an unverified commit is the defect this replaces: 0.17.0 reached the registry
       # while `main` was red, because the release never asked the gate anything.
       #
-      # It asked by *reading* a gate run, which only exists if `main` is gated on every push — and that
-      # is exactly what was burning the Actions budget: 175 runs and 693 minutes in sixteen days for a
-      # signal the pull request had already given. So the release runs the gate **itself**, on the exact
-      # commit it is about to publish. Same guarantee, once per release instead of once per push.
+      # It used to ask by *reading* a gate run, which is a question with no answer when nobody ran anything.
+      # So the release runs the gate **itself**, on the exact commit it is about to publish: the guarantee
+      # does not depend on another workflow's trigger staying on. `main` is gated on push as well (restored
+      # when the repository went public, where minutes are free), and the two disagreeing is itself a finding.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
