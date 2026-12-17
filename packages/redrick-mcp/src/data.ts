@@ -324,7 +324,9 @@ export function listGuides(): GuideEntry[] {
       return readdirSync(folder)
         .filter((file) => file.endsWith(ext))
         .map((file) => {
-          const id = file.replace(/\.mdx$/, '');
+          // Both extensions: the guides are `.md` since the split, and the id is the filename without either —
+          // an agent asking for `forms` should not have to know which file it came from.
+          const id = file.replace(/\.mdx?$/, '');
           const text = readFileSync(`${folder}/${file}`, 'utf8');
           const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? id;
           return { id, title };
