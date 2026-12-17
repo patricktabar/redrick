@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-react",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "description": "Redrick's React component families — React Aria semantics, plain CSS surfaces, token-driven styling.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {

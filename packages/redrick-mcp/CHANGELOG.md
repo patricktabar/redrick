@@ -1,5 +1,29 @@
 # @patricktabar/redrick-mcp
 
+## 0.17.1
+
+### Patch Changes
+
+- 5ce8a1d: `turbo.json` declares `content/**` as a build output, so a turbo cache hit restores the documentation the server
+  ships instead of only the compiled JavaScript.
+  
+  The defect it fixes was invisible from a working tree: after a cache hit the build log still said *"162 files
+  shipped with the server"*, while the disk had no `content/` at all. A fresh clone with a warm cache packed an MCP
+  tarball with no docs, patterns or parity analysis. `release.mjs verify` refuses that tarball, so it failed closed —
+  but at the moment a release was being prepared, and only because a second check knew what the first had claimed.
+  
+  Found by running the gate in a throwaway worktree, which is the only place the stale state is absent.
+- 5b295bf: The guide ids no longer carry an extension: `list_guides` answered `accessibility.md` where an agent expects
+  `accessibility`, so a request by name — `forms`, `data-tables` — matched nothing. Both `.md` and `.mdx` are
+  handled, and there is a test that asks for the two guides by name.
+  
+  Two dependency advisories that reached this package are gone: `cross-spawn` (critical, through the MCP SDK) is
+  pinned to its fixed minor, and `zod` moves to 4, which the SDK already accepts, leaving one copy in the tree.
+- Updated dependencies [2f345c3]
+  - @patricktabar/redrick-react@0.17.1
+  - @patricktabar/redrick-themes@0.17.1
+  - @patricktabar/redrick-tokens@0.17.1
+
 ## 0.17.0
 
 ### Patch Changes
