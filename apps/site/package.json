@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/prepare.mjs && docusaurus start --port 4321",
-    "build": "node scripts/prepare.mjs && docusaurus build",
+    "build": "node scripts/prepare.mjs && docusaurus build && node scripts/check-brand-link.mjs",
     "serve": "docusaurus serve --port 4322",
     "clear": "docusaurus clear"
   },
