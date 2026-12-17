@@ -15,6 +15,14 @@ export interface PromptInputProps {
   placeholder?: string;
   /** Chips above the field: attachments already picked. */
   attachments?: ReactNode;
+  /**
+   * Send even with an empty field.
+   *
+   * A composer that carries attachments has a valid send with no text: an image and nothing to say about it. The
+   * component cannot know that by itself — it renders the chips, it does not own the upload — so the product says
+   * it, once, instead of every product rebuilding the composer to get one branch.
+   */
+  allowsEmptySubmit?: boolean;
   /** Icon buttons beside the send button: attach, model picker, tools. */
   children?: ReactNode;
   disabled?: boolean;
@@ -46,6 +54,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
     label = 'Message',
     placeholder = 'Ask anything…',
     attachments,
+    allowsEmptySubmit = false,
     children,
     disabled,
     maxRows = 8,
@@ -78,7 +87,8 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
 
   const send = () => {
     const text = value.trim();
-    if (!text || isBusy || disabled) return;
+    // Empty is a reason to refuse only when the field is the whole message.
+    if ((!text && !allowsEmptySubmit) || isBusy || disabled) return;
     onSubmit(text);
     setValue('');
   };
@@ -130,7 +140,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
             <button
               type='submit'
               className='rdk-prompt__button'
-              disabled={!value.trim() || disabled}
+              disabled={(!value.trim() && !allowsEmptySubmit) || disabled}
               aria-label={labels?.send ?? 'Send message'}
             >
               <svg viewBox='0 0 16 16' width='14' height='14' aria-hidden='true'>

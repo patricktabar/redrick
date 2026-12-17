@@ -8,7 +8,7 @@
     "js": 9216,
     "css": 4096,
     "assets": 5120,
-    "note": "rowAction, selectionBar and addRow: a link/button row header with its own press-and-tab path, the floating selection surface, and the in-frame creation slot with its form state. measured 4445 -> 8329 js, 2939 -> 3897 css (gzip bytes) on the release that added all three. TanStack v9 (native useTable + tableFeatures): 8348 -> 9067 js and 3.9k -> 4544 assets (declarations, which now spell out the feature set), css unchanged — v9 is not smaller here: a consumer bundle of this package measures 103,313 -> 105,754 js gzip, the store layer v9 adds costs more than the tree-shaken row models save"
+    "note": "rowAction, selectionBar and addRow: a link/button row header with its own press-and-tab path, the floating selection surface, and the in-frame creation slot with its form state. measured 4445 -> 8329 js, 2939 -> 3897 css (gzip bytes) on the release that added all three. TanStack v9 (native useTable + tableFeatures): 8348 -> 9067 js and 3.9k -> 4544 assets (declarations, which now spell out the feature set), css unchanged \u2014 v9 is not smaller here: a consumer bundle of this package measures 103,313 -> 105,754 js gzip, the store layer v9 adds costs more than the tree-shaken row models save"
   },
   "redrick-fonts": {
     "js": 0,
@@ -21,16 +21,16 @@
     "assets": 2048
   },
   "redrick-mcp": {
-    "js": 21504,
+    "js": 22528,
     "css": 0,
     "assets": 219200,
-    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from. Measured 196.0k -> 198.3k on the release that added Guides/Packages and the Home page, then 214.0k on the one that gave five families a Chrome section — content, not code, and the content is the point"
+    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 21.0k -> 22.0k on the release that made the class gate read shape instead of names: the arbitrary-value resolver, the variant stripper and the layout-utility grammar \u2014 the difference between a gate a consumer trusts and one they learn to ignore"
   },
   "redrick-react": {
     "js": 145000,
     "css": 110000,
-    "assets": 93000,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the forty base icons and the effects layer.",
+    "assets": 93696,
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. assets 90.8k -> 91.3k on the release that added FileInput: a native file field with a drawn drop area \u2014 one part and two rules, not a new family",
     "exclude": [
       "dist/devtools/"
     ]

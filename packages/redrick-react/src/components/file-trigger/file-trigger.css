@@ -3,6 +3,44 @@
     display: inline-flex;
   }
 
+  /* A file field: the input is the field, the drawn area is its label. */
+  .rdk-file-input {
+    display: grid;
+    position: relative;
+  }
+
+  /*
+   * Hidden from the eye, not from the keyboard: `display: none` and `visibility: hidden` both take the input out of
+   * the tab order, and a file input nobody can reach is a file input nobody can use.
+   */
+  .rdk-file-input__field {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rdk-file-input__area {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+  }
+
+  .rdk-file-input__field:focus-visible + .rdk-file-input__area {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-file-input__area[data-dragging] {
+    border-color: var(--rdk-color-accent-9);
+    background: var(--rdk-color-accent-2);
+    color: var(--rdk-color-accent-11);
+  }
+
   .rdk-dropzone {
     display: grid;
     place-items: center;

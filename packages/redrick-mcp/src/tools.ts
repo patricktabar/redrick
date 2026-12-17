@@ -31,6 +31,53 @@ const asText = (value: unknown): ToolResult => ({
   content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
 });
 
+/**
+ * A class is not always a name to look up; some are a *shape* that says what they are.
+ *
+ * `border-[color:var(--rdk-color-border-subtle)]` is the form the brief prescribes — an arbitrary value holding a
+ * token — and the old check warned about it because it was not in the consumer's name list. A gate that flags the
+ * correct code teaches people to ignore the gate.
+ */
+const ARBITRARY_TOKEN = /^[a-z-]+-\[(?:[a-z-]+:)?var\((--rdk-[a-z0-9-]+)\)\]$/;
+
+/**
+ * `group-focus-within:block` — the variant is a prefix, not part of the utility.
+ *
+ * The colon inside an arbitrary value is a different animal: `border-[color:var(--rdk-x)]` is one utility whose
+ * value happens to be typed. Splitting on every colon turned it into `var(--rdk-x)]`, which then matched nothing —
+ * the class fell through to "unmapped", which is the bug this whole rule exists to stop.
+ */
+const stripVariants = (cls: string): string => {
+  const bracket = cls.indexOf('[');
+  const head = bracket === -1 ? cls : cls.slice(0, bracket);
+  const tail = bracket === -1 ? '' : cls.slice(bracket);
+  return `${head.split(':').pop() ?? head}${tail}`;
+};
+
+/**
+ * Structural utilities. They carry no design decision: whether a box shrinks is layout, and Redrick has no opinion
+ * about a consumer's flex container. Deliberately narrow — `text-sm` and `gap-2` are design decisions, and must be
+ * mapped.
+ */
+const LAYOUT_STEMS = new Set([
+  'flex', 'grid', 'block', 'inline', 'hidden', 'contents',
+  'shrink', 'grow', 'basis', 'order',
+  'absolute', 'relative', 'fixed', 'sticky', 'static',
+  'top', 'right', 'bottom', 'left', 'inset', 'z',
+  'overflow', 'truncate', 'whitespace', 'break',
+  'items', 'justify', 'content', 'self', 'place',
+  'col', 'row', 'aspect', 'object',
+  'pointer-events', 'select-none', 'sr-only',
+  'min-w', 'max-w', 'min-h', 'max-h', 'w', 'h',
+  'space-x', 'space-y', 'divide',
+]);
+
+const isLayoutUtility = (cls: string): boolean => {
+  const utility = stripVariants(cls);
+  const stem = utility.split('-')[0] ?? utility;
+  return LAYOUT_STEMS.has(utility) || LAYOUT_STEMS.has(stem);
+};
+
 /** Tool handlers, kept free of transport so they can be unit-tested directly. */
 export const handlers = {
   list_families(args: { tier?: string; status?: string } = {}) {
@@ -331,6 +378,7 @@ export const handlers = {
       } else {
         const unmapped = new Set<string>();
         const passthrough = mapping.passthrough ?? [];
+        const tokenNames = new Set(tokensFor().map((token) => token.name));
         for (const cls of classStrings.flatMap((value) => value.split(/\s+/)).filter(Boolean)) {
           const entry = mapping.classes[cls];
           if (entry) {
@@ -338,6 +386,23 @@ export const handlers = {
             if (entry.note) warnings.push(`${cls}: ${entry.note}`);
             continue;
           }
+
+          /**
+           * An arbitrary value holding a token is a token reference, whatever it is called: resolve it and check
+           * that the token exists. Correct code stops being reported as unmapped, and a typo in a token name — the
+           * failure that actually matters — is reported instead.
+           */
+          const arbitrary = ARBITRARY_TOKEN.exec(stripVariants(cls));
+          if (arbitrary) {
+            const token = arbitrary[1] ?? '';
+            // The scan above already reports a token it does not know, with suggestions; this only decides that
+            // the class itself is a token reference and not an unmapped utility.
+            mapped[cls] = { token: tokenNames.has(token) ? token : `${token} (unknown)` };
+            continue;
+          }
+
+          // Layout is not a design decision, and a consumer's flex container is not our business.
+          if (isLayoutUtility(cls)) continue;
           const neutral = passthrough.some((pattern) =>
             pattern.endsWith('-') || pattern.endsWith(':') ? cls.startsWith(pattern) : cls === pattern,
           );

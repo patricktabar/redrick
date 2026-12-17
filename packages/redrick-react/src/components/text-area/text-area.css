@@ -26,7 +26,9 @@
    */
   .rdk-field[data-auto-resize] .rdk-field__control--multiline {
     field-sizing: content;
-    min-block-size: calc(var(--rdk-space-control-height) * 2);
+    /* The same lever as the branch above. It used to hardcode two control heights here, so a product that set
+     * `--rdk-textarea-min-height` got its number on one path and 64px on the other. */
+    min-block-size: var(--rdk-textarea-min-height);
     max-block-size: 45ch;
     resize: vertical;
     overflow-y: auto;

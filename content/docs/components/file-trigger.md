@@ -15,6 +15,7 @@ Opens the operating system's file picker from any element you like, and accepts 
 | Part             | RAC export        | Responsibility                                                    |
 | ---------------- | ----------------- | ----------------------------------------------------------------- |
 | `FileTrigger`    | `FileTrigger`     | picker trigger; `acceptedFileTypes`, `allowsMultiple`, `onSelect` |
+| `FileInput`      | native `<input>`  | the field: `name`, `accept`, `multiple`, `id`, `aria-describedby` |
 | `DropZone.Root`  | `DropZone`        | a region that accepts drops, with `onDrop`                        |
 | `DropZone.Label` | `Text slot=label` | the always-visible instruction                                    |
 
@@ -83,3 +84,21 @@ The drop zone is focusable and opens the picker on Enter or click.
 
 Components/Button · Components/ProgressBar · guides/forms
 ````
+
+## FileInput, when the file has to be submitted
+
+`FileTrigger` opens the picker and owns no `name`, so it cannot be the file input of a form that posts a file. `FileInput` is that field: a native `<input type="file">`, hidden from the eye but present in the tab order and in the submitted data, wrapped in a label whose drawn area is also the drop target.
+
+```tsx
+<FileInput label='Import a quote' name='file' accept='.csv,.xlsx'>
+  <strong>Drop a CSV here</strong>
+  <span>or click to choose one</span>
+</FileInput>
+```
+
+What it guarantees, and why each one is there:
+
+- **`name` submits.** The input is the form control; nothing is assembled in JavaScript.
+- **Focus is visible.** The area draws the focus ring through `:focus-visible` on the input, because the input itself is clipped to a pixel.
+- **A drop is a pick.** Dropped files are assigned to `input.files`, so the rest of the form cannot tell the difference.
+- **The area is the label.** Clicking it opens the picker without a second button, and the accessible name comes from `label`.
