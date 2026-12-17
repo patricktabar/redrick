@@ -11,7 +11,16 @@ export interface PromptInputProps {
   /** The field's accessible name. The placeholder is not a label. */
   label?: string;
   /** What the two icon buttons announce. Defaults are English; a product passes its own. */
-  labels?: { send?: string; stop?: string };
+  labels?: {
+    send?: string;
+    stop?: string;
+    /**
+     * The line under the field — the keyboard hint. A ReactNode, because the sentence is not the same length in
+     * every language and the `<kbd>` markup may not even be the right shape; `false` removes the line, which is the
+     * sanctioned way to say "this product does not need it" instead of hiding it with CSS.
+     */
+    hint?: ReactNode | false;
+  };
   placeholder?: string;
   /** Chips above the field: attachments already picked. */
   attachments?: ReactNode;
@@ -150,9 +159,15 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
           )}
         </div>
       </div>
-      <p className='rdk-prompt__hint'>
-        <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
-      </p>
+      {labels?.hint === false ? null : (
+        <p className='rdk-prompt__hint'>
+          {labels?.hint ?? (
+            <>
+              <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
+            </>
+          )}
+        </p>
+      )}
     </form>
   );
 });
