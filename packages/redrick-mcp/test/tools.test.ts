@@ -92,6 +92,39 @@ describe('redrick-mcp tools', () => {
     expect(out.errors).toEqual([]);
   });
 
+  it('resolves an arbitrary value that holds a token, by shape', () => {
+    const out = parse(
+      handlers.check_snippet({
+        code: `const x = <div className="border-[color:var(--rdk-color-border-subtle)] rounded-[var(--rdk-radius-control)]" />;`,
+      }),
+    );
+    // Correct code: no warning about a class that is a token reference wearing an arbitrary value.
+    expect(out.warnings.filter((w: string) => w.includes('unmapped'))).toEqual([]);
+    expect(out.mapped['border-[color:var(--rdk-color-border-subtle)]']).toEqual({
+      token: '--rdk-color-border-subtle',
+    });
+  });
+
+  it('warns when the token inside the arbitrary value does not exist', () => {
+    const out = parse(
+      handlers.check_snippet({ code: `const x = <div className="border-[color:var(--rdk-color-border-subtel)]" />;` }),
+    );
+    // The existing token scan speaks first, and with suggestions; the class rule must not add noise on top.
+    expect(out.warnings.join(' ')).toContain('unknown token --rdk-color-border-subtel');
+    expect(out.mapped['border-[color:var(--rdk-color-border-subtel)]']).toEqual({
+      token: '--rdk-color-border-subtel (unknown)',
+    });
+  });
+
+  it('leaves layout utilities alone, variants included', () => {
+    const out = parse(
+      handlers.check_snippet({
+        code: `const x = <div className="shrink-0 group-focus-within:block flex items-center" />;`,
+      }),
+    );
+    expect(out.warnings.filter((w: string) => w.includes('unmapped'))).toEqual([]);
+  });
+
   it('flags an import the family does not export', () => {
     const out = parse(handlers.check_snippet({ code: "import { Buton } from '@patricktabar/redrick-react/button';" }));
     expect(out.ok).toBe(false);

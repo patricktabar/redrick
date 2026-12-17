@@ -117,6 +117,23 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 | Always render a Label                   | Use the placeholder as the only name |
 | Set `id` to the value you want in state | Map ids back to values on submit     |
 
+## Fitting a trigger that is not a form field
+
+Two variables, both set on the instance — no new prop, no size name:
+
+| variable | default | for |
+| --- | --- | --- |
+| `--rdk-select-min` | `calc(96px * var(--rdk-scale-space))` | the floor that keeps a trigger from collapsing to a chevron. A 104px pill inside a toolbar, or a picker in a 64px track, sets its own. |
+| `--rdk-space-control-height` | the size step | the trigger's block size, when the row it sits in is 24px and the form step is 32. |
+
+```tsx
+<Select.Root aria-label='VAT rate' style={{ '--rdk-select-min': '104px', '--rdk-space-control-height': '24px' }}>
+  …
+</Select.Root>
+```
+
+The 180px these replaced was a form-field floor applied to every trigger, including ones that are not form fields.
+
 ## Not yet
 
 - **Async loading.** No spinner row and no "load more".

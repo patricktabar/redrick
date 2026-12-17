@@ -126,8 +126,10 @@ const rows: Row[] = [
     'file-trigger',
     'FileTrigger',
     'A',
+    // The fourth column is the RAC export list, and `FileInput` is not a RAC export — it is ours, and the
+    // registry test says so. It belongs with the parts.
     ['FileTrigger', 'DropZone', 'DropIndicator'],
-    ['Root', 'Trigger', 'DropTarget'],
+    ['Root', 'Trigger', 'DropTarget', 'FileInput'],
     { size: false, variant: false, tone: false },
   ],
   ['banner', 'Banner', 'A', [], ['Root', 'Title', 'Action', 'Dismiss'], { size: false, variant: true, tone: true }],
@@ -539,7 +541,7 @@ const shipped: Record<string, string[]> = {
   'date-picker': ['--rdk-datepicker__group'],
   'range-calendar': ['--rdk-calendar-cell'],
   'date-range-picker': ['--rdk-datepicker__group'],
-  'file-trigger': ['--rdk-dropzone', '--rdk-dropzone__label'],
+  'file-trigger': ['--rdk-dropzone', '--rdk-dropzone__label', '--rdk-file-input'],
   'token-field': ['--rdk-token-field__input', '--rdk-token-field__token'],
   'color-picker': ['--rdk-color__swatch', '--rdk-color__area', '--rdk-color__thumb'],
   'app-shell': ['--rdk-app-shell-header-bg', '--rdk-app-shell-content-padding'],

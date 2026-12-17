@@ -1,5 +1,5 @@
 import { Button } from '@patricktabar/redrick-react/button';
-import { DropZone, FileTrigger } from '@patricktabar/redrick-react/file-trigger';
+import { DropZone, FileInput, FileTrigger } from '@patricktabar/redrick-react/file-trigger';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -34,6 +34,33 @@ export const DropZoneStory: Story = {
 };
 
 /** The attachment step: a drop zone that says what it accepts, and the file that is already in it. */
+/**
+ * The field, not the trigger: this one has a `name` and submits.
+ *
+ * The area is the label and the drop target; the input is hidden from the eye and present in the form.
+ */
+export const FileInputStory: Story = {
+  render: () => (
+    <form
+      style={{ maxWidth: 420 }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const file = new FormData(event.currentTarget).get('file');
+        // eslint-disable-next-line no-console
+        console.log('would post:', file instanceof File ? `${file.name} (${file.size} bytes)` : 'nothing yet');
+      }}
+    >
+      <FileInput label='Import a quote' name='file' accept='.csv,.xlsx'>
+        <strong>Drop a CSV here</strong>
+        <span>or click to choose one — it posts with the form</span>
+      </FileInput>
+      <Button type='submit' emphasis='outline' style={{ marginBlockStart: 'var(--rdk-space-200)' }}>
+        Import
+      </Button>
+    </form>
+  ),
+};
+
 function FileTriggerRealContent() {
   const copy = useRealCopy();
   return (
