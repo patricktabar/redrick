@@ -81,6 +81,28 @@ body {
  * job: uppercase, letterspaced, in the accent, one per workshop section — and the families beneath them stay
  * quiet so the eye can skip a section it does not need.
  */
+.menu__list .sidebar-group > .menu__list-item-collapsible {
+  /* The row owns the spacing and the height; the label and the caret only fill it. */
+  margin-top: 14px;
+  min-block-size: 34px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.menu__list .sidebar-group:first-child > .menu__list-item-collapsible {
+  margin-top: 4px;
+}
+
+.menu__list .sidebar-group > .menu__list-item-collapsible > .menu__link,
+.menu__list .sidebar-group > .menu__list-item-collapsible > .menu__caret {
+  min-block-size: 34px;
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+  padding-block: 0;
+}
+
 .menu__list .sidebar-group > .menu__list-item-collapsible > .menu__link {
   font-family: var(--site-mono);
   font-size: 10.5px;
@@ -88,12 +110,7 @@ body {
   text-transform: uppercase;
   color: var(--site-accent);
   font-weight: 600;
-  margin-top: 14px;
   opacity: 0.85;
-}
-
-.menu__list .sidebar-group:first-child > .menu__list-item-collapsible > .menu__link {
-  margin-top: 4px;
 }
 
 .menu__list .sidebar-group > .menu__list-item-collapsible > .menu__link::after {

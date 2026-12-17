@@ -4,8 +4,12 @@ sidebar_position: 3
 ---
 
 <!-- Raw HTML on purpose: Docusaurus resolves Markdown images against the source tree, and this one is a static
-asset served from /redrick/img. The resolver cannot see it, and would fail the build. -->
-<img src="/redrick/img/agent.jpg" alt="Redrick Agent" width="220" height="220" />
+asset served from /redrick/img. The resolver cannot see it, and would fail the build.
+
+The mark, set as type: the octopus the console banner prints, captured from the workshop page that renders it
+(`tools/capture-wordmark.mjs`). It replaces the illustrated adventurer, who was a face for a product that has a
+mark already. -->
+<img src="/redrick/img/wordmark.png" alt="Redrick, set as type" width="720" />
 
 The catalogue is not a site to browse: it is a service. Two packages make it readable by an agent, and they read
 the same files this page is rendered from.
