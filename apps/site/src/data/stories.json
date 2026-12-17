@@ -1,0 +1,3525 @@
+{
+  "home.mdx": {
+    "title": "Home",
+    "docs": "home--docs",
+    "stories": []
+  },
+  "guides/color.mdx": {
+    "title": "Foundations/Color",
+    "docs": "foundations-color--docs",
+    "stories": []
+  },
+  "guides/elevation.mdx": {
+    "title": "Foundations/Surfaces",
+    "docs": "foundations-surfaces--elevation",
+    "stories": []
+  },
+  "guides/spacing.mdx": {
+    "title": "Foundations/Spacing & Radius",
+    "docs": "foundations-spacing-radius--docs",
+    "stories": []
+  },
+  "guides/typography.mdx": {
+    "title": "Foundations/Typography",
+    "docs": "foundations-typography--docs",
+    "stories": []
+  },
+  "guides/z-index.mdx": {
+    "title": "Foundations/Z-index",
+    "docs": "foundations-z-index--docs",
+    "stories": []
+  },
+  "color-scheme": {
+    "title": "Foundations/Color scheme",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Preference",
+        "id": "foundations-color-scheme--preference"
+      }
+    ]
+  },
+  "effects": {
+    "title": "Foundations/Effects",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Overview",
+        "id": "foundations-effects--overview"
+      },
+      {
+        "name": "In Context",
+        "id": "foundations-effects--in-context"
+      }
+    ]
+  },
+  "form-controls": {
+    "title": "Foundations/Form controls",
+    "docs": null,
+    "stories": [
+      {
+        "name": "All Sizes",
+        "id": "foundations-form-controls--all-sizes"
+      },
+      {
+        "name": "States",
+        "id": "foundations-form-controls--states"
+      },
+      {
+        "name": "Affixes",
+        "id": "foundations-form-controls--affixes"
+      },
+      {
+        "name": "Counter",
+        "id": "foundations-form-controls--counter"
+      },
+      {
+        "name": "Counter Multiline",
+        "id": "foundations-form-controls--counter-multiline"
+      }
+    ]
+  },
+  "gradients": {
+    "title": "Foundations/Gradients",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Presets",
+        "id": "foundations-gradients--presets"
+      },
+      {
+        "name": "On A Surface",
+        "id": "foundations-gradients--on-a-surface"
+      }
+    ]
+  },
+  "icons": {
+    "title": "Foundations/Icons",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Gallery",
+        "id": "foundations-icons--gallery"
+      }
+    ]
+  },
+  "surfaces": {
+    "title": "Foundations/Surfaces",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Glass",
+        "id": "foundations-surfaces--glass"
+      },
+      {
+        "name": "Ladder",
+        "id": "foundations-surfaces--ladder"
+      },
+      {
+        "name": "Nested",
+        "id": "foundations-surfaces--nested"
+      }
+    ]
+  },
+  "action-button.mdx": {
+    "title": "Actions/ActionButton",
+    "docs": "actions-actionbutton--docs",
+    "stories": []
+  },
+  "button.mdx": {
+    "title": "Actions/Button",
+    "docs": "actions-button--docs",
+    "stories": []
+  },
+  "clipboard.mdx": {
+    "title": "Actions/Clipboard",
+    "docs": "actions-clipboard--docs",
+    "stories": []
+  },
+  "close-button.mdx": {
+    "title": "Actions/CloseButton",
+    "docs": "actions-closebutton--docs",
+    "stories": []
+  },
+  "speed-dial.mdx": {
+    "title": "Actions/SpeedDial",
+    "docs": "actions-speeddial--docs",
+    "stories": []
+  },
+  "split-button.mdx": {
+    "title": "Actions/SplitButton",
+    "docs": "actions-splitbutton--docs",
+    "stories": []
+  },
+  "toggle-button.mdx": {
+    "title": "Actions/ToggleButton",
+    "docs": "actions-togglebutton--docs",
+    "stories": []
+  },
+  "toolbar.mdx": {
+    "title": "Actions/Toolbar",
+    "docs": "actions-toolbar--docs",
+    "stories": []
+  },
+  "action-button": {
+    "title": "Actions/ActionButton",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-actionbutton--playground"
+      },
+      {
+        "name": "Sizes",
+        "id": "actions-actionbutton--sizes"
+      },
+      {
+        "name": "Floating",
+        "id": "actions-actionbutton--floating"
+      },
+      {
+        "name": "Corners",
+        "id": "actions-actionbutton--corners"
+      },
+      {
+        "name": "Extended",
+        "id": "actions-actionbutton--extended"
+      },
+      {
+        "name": "Group",
+        "id": "actions-actionbutton--group"
+      },
+      {
+        "name": "Pill Group",
+        "id": "actions-actionbutton--pill-group"
+      }
+    ]
+  },
+  "button": {
+    "title": "Actions/Button",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-button--playground"
+      },
+      {
+        "name": "Sizes",
+        "id": "actions-button--sizes"
+      },
+      {
+        "name": "Emphasis Matrix",
+        "id": "actions-button--emphasis-matrix"
+      },
+      {
+        "name": "Emphasis Matrix Greyscale",
+        "id": "actions-button--emphasis-matrix-greyscale"
+      },
+      {
+        "name": "States",
+        "id": "actions-button--states"
+      },
+      {
+        "name": "In Context",
+        "id": "actions-button--in-context"
+      },
+      {
+        "name": "Pending",
+        "id": "actions-button--pending"
+      },
+      {
+        "name": "Icon Only",
+        "id": "actions-button--icon-only"
+      },
+      {
+        "name": "Gradient",
+        "id": "actions-button--gradient"
+      },
+      {
+        "name": "Real Content",
+        "id": "actions-button--real-content"
+      }
+    ]
+  },
+  "clipboard": {
+    "title": "Actions/Clipboard",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-clipboard--playground"
+      },
+      {
+        "name": "Icon Only",
+        "id": "actions-clipboard--icon-only"
+      },
+      {
+        "name": "Custom Labels",
+        "id": "actions-clipboard--custom-labels"
+      }
+    ]
+  },
+  "close-button": {
+    "title": "Actions/CloseButton",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-closebutton--playground"
+      }
+    ]
+  },
+  "speed-dial": {
+    "title": "Actions/SpeedDial",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-speeddial--playground"
+      },
+      {
+        "name": "Top Start",
+        "id": "actions-speeddial--top-start"
+      },
+      {
+        "name": "Two Actions",
+        "id": "actions-speeddial--two-actions"
+      },
+      {
+        "name": "With Disabled Action",
+        "id": "actions-speeddial--with-disabled-action"
+      },
+      {
+        "name": "The Rule",
+        "id": "actions-speeddial--the-rule"
+      }
+    ]
+  },
+  "split-button": {
+    "title": "Actions/SplitButton",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-splitbutton--playground"
+      },
+      {
+        "name": "Outline",
+        "id": "actions-splitbutton--outline"
+      },
+      {
+        "name": "Small",
+        "id": "actions-splitbutton--small"
+      },
+      {
+        "name": "Disabled",
+        "id": "actions-splitbutton--disabled"
+      },
+      {
+        "name": "Pill",
+        "id": "actions-splitbutton--pill"
+      }
+    ]
+  },
+  "toggle-button": {
+    "title": "Actions/ToggleButton",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-togglebutton--playground"
+      },
+      {
+        "name": "Selected",
+        "id": "actions-togglebutton--selected"
+      },
+      {
+        "name": "Group",
+        "id": "actions-togglebutton--group"
+      },
+      {
+        "name": "Multi",
+        "id": "actions-togglebutton--multi"
+      },
+      {
+        "name": "Disabled",
+        "id": "actions-togglebutton--disabled"
+      },
+      {
+        "name": "Pill",
+        "id": "actions-togglebutton--pill"
+      },
+      {
+        "name": "Real Content",
+        "id": "actions-togglebutton--real-content"
+      }
+    ]
+  },
+  "toolbar": {
+    "title": "Actions/Toolbar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "actions-toolbar--playground"
+      },
+      {
+        "name": "Vertical",
+        "id": "actions-toolbar--vertical"
+      },
+      {
+        "name": "Floating",
+        "id": "actions-toolbar--floating"
+      },
+      {
+        "name": "Pill Bar",
+        "id": "actions-toolbar--pill-bar"
+      },
+      {
+        "name": "Glass Bar",
+        "id": "actions-toolbar--glass-bar"
+      },
+      {
+        "name": "Real Content",
+        "id": "actions-toolbar--real-content"
+      }
+    ]
+  },
+  "checkbox.mdx": {
+    "title": "Forms/Checkbox",
+    "docs": "forms-checkbox--docs",
+    "stories": []
+  },
+  "combo-box.mdx": {
+    "title": "Forms/ComboBox",
+    "docs": "forms-combobox--docs",
+    "stories": []
+  },
+  "editable.mdx": {
+    "title": "Forms/Editable",
+    "docs": "forms-editable--docs",
+    "stories": []
+  },
+  "file-trigger.mdx": {
+    "title": "Forms/FileTrigger",
+    "docs": "forms-filetrigger--docs",
+    "stories": []
+  },
+  "form.mdx": {
+    "title": "Forms/Form",
+    "docs": "forms-form--docs",
+    "stories": []
+  },
+  "number-field.mdx": {
+    "title": "Forms/NumberField",
+    "docs": "forms-numberfield--docs",
+    "stories": []
+  },
+  "pin-input.mdx": {
+    "title": "Forms/PinInput",
+    "docs": "forms-pininput--docs",
+    "stories": []
+  },
+  "radio.mdx": {
+    "title": "Forms/Radio",
+    "docs": "forms-radio--docs",
+    "stories": []
+  },
+  "rating.mdx": {
+    "title": "Forms/Rating",
+    "docs": "forms-rating--docs",
+    "stories": []
+  },
+  "scroll-field.mdx": {
+    "title": "Forms/ScrollField",
+    "docs": "forms-scrollfield--docs",
+    "stories": []
+  },
+  "search-field.mdx": {
+    "title": "Forms/SearchField",
+    "docs": "forms-searchfield--docs",
+    "stories": []
+  },
+  "segmented-control.mdx": {
+    "title": "Forms/SegmentedControl",
+    "docs": "forms-segmentedcontrol--docs",
+    "stories": []
+  },
+  "select.mdx": {
+    "title": "Forms/Select",
+    "docs": "forms-select--docs",
+    "stories": []
+  },
+  "slider.mdx": {
+    "title": "Forms/Slider",
+    "docs": "forms-slider--docs",
+    "stories": []
+  },
+  "switch.mdx": {
+    "title": "Forms/Switch",
+    "docs": "forms-switch--docs",
+    "stories": []
+  },
+  "tags-input.mdx": {
+    "title": "Forms/TagsInput",
+    "docs": "forms-tagsinput--docs",
+    "stories": []
+  },
+  "text-area.mdx": {
+    "title": "Forms/TextArea",
+    "docs": "forms-textarea--docs",
+    "stories": []
+  },
+  "text-field.mdx": {
+    "title": "Forms/TextField",
+    "docs": "forms-textfield--docs",
+    "stories": []
+  },
+  "theme-toggle.mdx": {
+    "title": "Forms/ThemeToggle",
+    "docs": "forms-themetoggle--docs",
+    "stories": []
+  },
+  "token-field.mdx": {
+    "title": "Forms/TokenField",
+    "docs": "forms-tokenfield--docs",
+    "stories": []
+  },
+  "checkbox": {
+    "title": "Forms/Checkbox",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-checkbox--playground"
+      },
+      {
+        "name": "Selected",
+        "id": "forms-checkbox--selected"
+      },
+      {
+        "name": "Indeterminate",
+        "id": "forms-checkbox--indeterminate"
+      },
+      {
+        "name": "Group",
+        "id": "forms-checkbox--group"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-checkbox--sizes"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-checkbox--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-checkbox--real-content"
+      }
+    ]
+  },
+  "combo-box": {
+    "title": "Forms/ComboBox",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-combobox--playground"
+      },
+      {
+        "name": "Selected",
+        "id": "forms-combobox--selected"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-combobox--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-combobox--real-content"
+      },
+      {
+        "name": "Multiple",
+        "id": "forms-combobox--multiple"
+      }
+    ]
+  },
+  "editable": {
+    "title": "Forms/Editable",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Document Title",
+        "id": "forms-editable--document-title"
+      },
+      {
+        "name": "With Controls",
+        "id": "forms-editable--with-controls"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-editable--sizes"
+      },
+      {
+        "name": "Inline",
+        "id": "forms-editable--inline"
+      },
+      {
+        "name": "Multiline",
+        "id": "forms-editable--multiline"
+      },
+      {
+        "name": "Validation",
+        "id": "forms-editable--validation"
+      },
+      {
+        "name": "Activation",
+        "id": "forms-editable--activation"
+      },
+      {
+        "name": "Programmatic Only",
+        "id": "forms-editable--programmatic-only"
+      }
+    ]
+  },
+  "file-trigger": {
+    "title": "Forms/FileTrigger",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-filetrigger--playground"
+      },
+      {
+        "name": "Drop Zone Story",
+        "id": "forms-filetrigger--drop-zone-story"
+      },
+      {
+        "name": "File Input Story",
+        "id": "forms-filetrigger--file-input-story"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-filetrigger--real-content"
+      }
+    ]
+  },
+  "form": {
+    "title": "Forms/Form",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-form--playground"
+      },
+      {
+        "name": "With Server Error",
+        "id": "forms-form--with-server-error"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-form--real-content"
+      }
+    ]
+  },
+  "number-field": {
+    "title": "Forms/NumberField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-numberfield--playground"
+      },
+      {
+        "name": "With Description",
+        "id": "forms-numberfield--with-description"
+      },
+      {
+        "name": "Invalid",
+        "id": "forms-numberfield--invalid"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-numberfield--real-content"
+      }
+    ]
+  },
+  "pin-input": {
+    "title": "Forms/PinInput",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-pininput--playground"
+      },
+      {
+        "name": "Completing",
+        "id": "forms-pininput--completing"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-pininput--sizes"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-pininput--disabled"
+      }
+    ]
+  },
+  "radio": {
+    "title": "Forms/Radio",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-radio--playground"
+      },
+      {
+        "name": "Selected",
+        "id": "forms-radio--selected"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-radio--disabled"
+      },
+      {
+        "name": "In Card",
+        "id": "forms-radio--in-card"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-radio--real-content"
+      }
+    ]
+  },
+  "rating": {
+    "title": "Forms/Rating",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-rating--playground"
+      },
+      {
+        "name": "Controlled",
+        "id": "forms-rating--controlled"
+      },
+      {
+        "name": "Read Only",
+        "id": "forms-rating--read-only"
+      },
+      {
+        "name": "Average",
+        "id": "forms-rating--average"
+      },
+      {
+        "name": "Average Low",
+        "id": "forms-rating--average-low"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-rating--sizes"
+      },
+      {
+        "name": "Max",
+        "id": "forms-rating--max"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-rating--disabled"
+      }
+    ]
+  },
+  "scroll-field": {
+    "title": "Forms/ScrollField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-scrollfield--playground"
+      },
+      {
+        "name": "Measures",
+        "id": "forms-scrollfield--measures"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-scrollfield--sizes"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-scrollfield--disabled"
+      }
+    ]
+  },
+  "search-field": {
+    "title": "Forms/SearchField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-searchfield--playground"
+      },
+      {
+        "name": "With Value",
+        "id": "forms-searchfield--with-value"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-searchfield--sizes"
+      },
+      {
+        "name": "In Toolbar",
+        "id": "forms-searchfield--in-toolbar"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-searchfield--real-content"
+      }
+    ]
+  },
+  "segmented-control": {
+    "title": "Forms/SegmentedControl",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-segmentedcontrol--playground"
+      },
+      {
+        "name": "Controlled",
+        "id": "forms-segmentedcontrol--controlled"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-segmentedcontrol--sizes"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-segmentedcontrol--disabled"
+      },
+      {
+        "name": "Rtl",
+        "id": "forms-segmentedcontrol--rtl"
+      }
+    ]
+  },
+  "select": {
+    "title": "Forms/Select",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-select--playground"
+      },
+      {
+        "name": "With Placeholder",
+        "id": "forms-select--with-placeholder"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-select--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-select--real-content"
+      },
+      {
+        "name": "Multiple",
+        "id": "forms-select--multiple"
+      }
+    ]
+  },
+  "slider": {
+    "title": "Forms/Slider",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-slider--playground"
+      },
+      {
+        "name": "Range",
+        "id": "forms-slider--range"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-slider--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-slider--real-content"
+      }
+    ]
+  },
+  "switch": {
+    "title": "Forms/Switch",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-switch--playground"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-switch--sizes"
+      },
+      {
+        "name": "Checked",
+        "id": "forms-switch--checked"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-switch--disabled"
+      },
+      {
+        "name": "In Settings Row",
+        "id": "forms-switch--in-settings-row"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-switch--real-content"
+      }
+    ]
+  },
+  "tags-input": {
+    "title": "Forms/TagsInput",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-tagsinput--playground"
+      },
+      {
+        "name": "With Max",
+        "id": "forms-tagsinput--with-max"
+      },
+      {
+        "name": "Invalid",
+        "id": "forms-tagsinput--invalid"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-tagsinput--sizes"
+      }
+    ]
+  },
+  "text-area": {
+    "title": "Forms/TextArea",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-textarea--playground"
+      },
+      {
+        "name": "With Description",
+        "id": "forms-textarea--with-description"
+      },
+      {
+        "name": "Invalid",
+        "id": "forms-textarea--invalid"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-textarea--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-textarea--real-content"
+      },
+      {
+        "name": "Auto Resize",
+        "id": "forms-textarea--auto-resize"
+      }
+    ]
+  },
+  "text-field": {
+    "title": "Forms/TextField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-textfield--playground"
+      },
+      {
+        "name": "With Description",
+        "id": "forms-textfield--with-description"
+      },
+      {
+        "name": "Invalid",
+        "id": "forms-textfield--invalid"
+      },
+      {
+        "name": "Required",
+        "id": "forms-textfield--required"
+      },
+      {
+        "name": "Disabled",
+        "id": "forms-textfield--disabled"
+      },
+      {
+        "name": "Sizes",
+        "id": "forms-textfield--sizes"
+      },
+      {
+        "name": "Pending",
+        "id": "forms-textfield--pending"
+      },
+      {
+        "name": "Password",
+        "id": "forms-textfield--password"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-textfield--real-content"
+      }
+    ]
+  },
+  "theme-toggle": {
+    "title": "Forms/ThemeToggle",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-themetoggle--playground"
+      },
+      {
+        "name": "Custom Glyph",
+        "id": "forms-themetoggle--custom-glyph"
+      },
+      {
+        "name": "Italian",
+        "id": "forms-themetoggle--italian"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-themetoggle--real-content"
+      }
+    ]
+  },
+  "token-field": {
+    "title": "Forms/TokenField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "forms-tokenfield--playground"
+      },
+      {
+        "name": "Real Content",
+        "id": "forms-tokenfield--real-content"
+      }
+    ]
+  },
+  "calendar.mdx": {
+    "title": "Pickers/Calendar",
+    "docs": "pickers-calendar--docs",
+    "stories": []
+  },
+  "color-picker.mdx": {
+    "title": "Pickers/ColorPicker",
+    "docs": "pickers-colorpicker--docs",
+    "stories": []
+  },
+  "date-field.mdx": {
+    "title": "Pickers/DateField",
+    "docs": "pickers-datefield--docs",
+    "stories": []
+  },
+  "date-picker.mdx": {
+    "title": "Pickers/DatePicker",
+    "docs": "pickers-datepicker--docs",
+    "stories": []
+  },
+  "date-range-picker.mdx": {
+    "title": "Pickers/DateRangePicker",
+    "docs": "pickers-daterangepicker--docs",
+    "stories": []
+  },
+  "range-calendar.mdx": {
+    "title": "Pickers/RangeCalendar",
+    "docs": "pickers-rangecalendar--docs",
+    "stories": []
+  },
+  "schedule.mdx": {
+    "title": "Pickers/Schedule",
+    "docs": "pickers-schedule--docs",
+    "stories": []
+  },
+  "time-field.mdx": {
+    "title": "Pickers/TimeField",
+    "docs": "pickers-timefield--docs",
+    "stories": []
+  },
+  "calendar": {
+    "title": "Pickers/Calendar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-calendar--playground"
+      },
+      {
+        "name": "Disabled",
+        "id": "pickers-calendar--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-calendar--real-content"
+      }
+    ]
+  },
+  "color-picker": {
+    "title": "Pickers/ColorPicker",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-colorpicker--playground"
+      },
+      {
+        "name": "Swatches Only",
+        "id": "pickers-colorpicker--swatches-only"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-colorpicker--real-content"
+      }
+    ]
+  },
+  "date-field": {
+    "title": "Pickers/DateField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-datefield--playground"
+      },
+      {
+        "name": "With Description",
+        "id": "pickers-datefield--with-description"
+      },
+      {
+        "name": "Invalid",
+        "id": "pickers-datefield--invalid"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-datefield--real-content"
+      }
+    ]
+  },
+  "date-picker": {
+    "title": "Pickers/DatePicker",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-datepicker--playground"
+      },
+      {
+        "name": "Empty",
+        "id": "pickers-datepicker--empty"
+      },
+      {
+        "name": "Disabled",
+        "id": "pickers-datepicker--disabled"
+      },
+      {
+        "name": "Presets",
+        "id": "pickers-datepicker--presets"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-datepicker--real-content"
+      }
+    ]
+  },
+  "date-range-picker": {
+    "title": "Pickers/DateRangePicker",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-daterangepicker--playground"
+      },
+      {
+        "name": "With Presets",
+        "id": "pickers-daterangepicker--with-presets"
+      },
+      {
+        "name": "Empty",
+        "id": "pickers-daterangepicker--empty"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-daterangepicker--real-content"
+      }
+    ]
+  },
+  "range-calendar": {
+    "title": "Pickers/RangeCalendar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-rangecalendar--playground"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-rangecalendar--real-content"
+      }
+    ]
+  },
+  "schedule": {
+    "title": "Pickers/Schedule",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-schedule--playground"
+      },
+      {
+        "name": "Week",
+        "id": "pickers-schedule--week"
+      },
+      {
+        "name": "Day",
+        "id": "pickers-schedule--day"
+      },
+      {
+        "name": "Week Narrow",
+        "id": "pickers-schedule--week-narrow"
+      },
+      {
+        "name": "Dense",
+        "id": "pickers-schedule--dense"
+      },
+      {
+        "name": "All Day",
+        "id": "pickers-schedule--all-day"
+      }
+    ]
+  },
+  "time-field": {
+    "title": "Pickers/TimeField",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "pickers-timefield--playground"
+      },
+      {
+        "name": "With Seconds",
+        "id": "pickers-timefield--with-seconds"
+      },
+      {
+        "name": "Real Content",
+        "id": "pickers-timefield--real-content"
+      }
+    ]
+  },
+  "carousel.mdx": {
+    "title": "Collections/Carousel",
+    "docs": "collections-carousel--docs",
+    "stories": []
+  },
+  "data-table.mdx": {
+    "title": "Collections/DataTable",
+    "docs": "collections-datatable--docs",
+    "stories": []
+  },
+  "grid-list.mdx": {
+    "title": "Collections/GridList",
+    "docs": "collections-gridlist--docs",
+    "stories": []
+  },
+  "list-box.mdx": {
+    "title": "Collections/ListBox",
+    "docs": "collections-listbox--docs",
+    "stories": []
+  },
+  "masonry.mdx": {
+    "title": "Collections/Masonry",
+    "docs": "collections-masonry--docs",
+    "stories": []
+  },
+  "menu.mdx": {
+    "title": "Collections/Menu",
+    "docs": "collections-menu--docs",
+    "stories": []
+  },
+  "navigation-tree.mdx": {
+    "title": "Collections/NavigationTree",
+    "docs": "collections-navigationtree--docs",
+    "stories": []
+  },
+  "pagination.mdx": {
+    "title": "Collections/Pagination",
+    "docs": "collections-pagination--docs",
+    "stories": []
+  },
+  "table.mdx": {
+    "title": "Collections/Table",
+    "docs": "collections-table--docs",
+    "stories": []
+  },
+  "tag-group.mdx": {
+    "title": "Collections/TagGroup",
+    "docs": "collections-taggroup--docs",
+    "stories": []
+  },
+  "transfer-list.mdx": {
+    "title": "Collections/TransferList",
+    "docs": "collections-transferlist--docs",
+    "stories": []
+  },
+  "tree.mdx": {
+    "title": "Collections/Tree",
+    "docs": "collections-tree--docs",
+    "stories": []
+  },
+  "carousel": {
+    "title": "Collections/Carousel",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-carousel--playground"
+      },
+      {
+        "name": "Two Per View",
+        "id": "collections-carousel--two-per-view"
+      },
+      {
+        "name": "Bare",
+        "id": "collections-carousel--bare"
+      }
+    ]
+  },
+  "data-table": {
+    "title": "Collections/DataTable",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-datatable--playground"
+      },
+      {
+        "name": "Selection With Bulk Actions",
+        "id": "collections-datatable--selection-with-bulk-actions"
+      },
+      {
+        "name": "Sorted",
+        "id": "collections-datatable--sorted"
+      },
+      {
+        "name": "Compact",
+        "id": "collections-datatable--compact"
+      },
+      {
+        "name": "Wide With Pinned Column",
+        "id": "collections-datatable--wide-with-pinned-column"
+      },
+      {
+        "name": "Long Values",
+        "id": "collections-datatable--long-values"
+      },
+      {
+        "name": "Many Rows",
+        "id": "collections-datatable--many-rows"
+      },
+      {
+        "name": "Hidden Columns",
+        "id": "collections-datatable--hidden-columns"
+      },
+      {
+        "name": "Empty",
+        "id": "collections-datatable--empty"
+      },
+      {
+        "name": "Resizable",
+        "id": "collections-datatable--resizable"
+      },
+      {
+        "name": "Expandable Rows",
+        "id": "collections-datatable--expandable-rows"
+      },
+      {
+        "name": "Grouped",
+        "id": "collections-datatable--grouped"
+      },
+      {
+        "name": "Virtualized",
+        "id": "collections-datatable--virtualized"
+      },
+      {
+        "name": "Row Action",
+        "id": "collections-datatable--row-action"
+      },
+      {
+        "name": "Row Action With Selection",
+        "id": "collections-datatable--row-action-with-selection"
+      },
+      {
+        "name": "Selection Bar",
+        "id": "collections-datatable--selection-bar"
+      },
+      {
+        "name": "Add Row",
+        "id": "collections-datatable--add-row"
+      }
+    ]
+  },
+  "grid-list": {
+    "title": "Collections/GridList",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-gridlist--playground"
+      },
+      {
+        "name": "Sections",
+        "id": "collections-gridlist--sections"
+      },
+      {
+        "name": "Real Content",
+        "id": "collections-gridlist--real-content"
+      }
+    ]
+  },
+  "list-box": {
+    "title": "Collections/ListBox",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-listbox--playground"
+      },
+      {
+        "name": "Sections",
+        "id": "collections-listbox--sections"
+      },
+      {
+        "name": "Real Content",
+        "id": "collections-listbox--real-content"
+      }
+    ]
+  },
+  "masonry": {
+    "title": "Collections/Masonry",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-masonry--playground"
+      },
+      {
+        "name": "Fixed Columns",
+        "id": "collections-masonry--fixed-columns"
+      }
+    ]
+  },
+  "menu": {
+    "title": "Collections/Menu",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-menu--playground"
+      },
+      {
+        "name": "Selection",
+        "id": "collections-menu--selection"
+      },
+      {
+        "name": "With Descriptions",
+        "id": "collections-menu--with-descriptions"
+      },
+      {
+        "name": "With Shortcuts",
+        "id": "collections-menu--with-shortcuts"
+      },
+      {
+        "name": "Sections",
+        "id": "collections-menu--sections"
+      },
+      {
+        "name": "Submenu",
+        "id": "collections-menu--submenu"
+      },
+      {
+        "name": "Alternate Slots",
+        "id": "collections-menu--alternate-slots"
+      },
+      {
+        "name": "Async",
+        "id": "collections-menu--async"
+      },
+      {
+        "name": "Empty",
+        "id": "collections-menu--empty"
+      },
+      {
+        "name": "Links",
+        "id": "collections-menu--links"
+      },
+      {
+        "name": "Real Content",
+        "id": "collections-menu--real-content"
+      }
+    ]
+  },
+  "navigation-tree": {
+    "title": "Collections/NavigationTree",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-navigationtree--playground"
+      }
+    ]
+  },
+  "pagination": {
+    "title": "Collections/Pagination",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-pagination--playground"
+      },
+      {
+        "name": "Edges",
+        "id": "collections-pagination--edges"
+      },
+      {
+        "name": "Links",
+        "id": "collections-pagination--links"
+      },
+      {
+        "name": "Range And Size",
+        "id": "collections-pagination--range-and-size"
+      },
+      {
+        "name": "Compact",
+        "id": "collections-pagination--compact"
+      }
+    ]
+  },
+  "table": {
+    "title": "Collections/Table",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-table--playground"
+      },
+      {
+        "name": "Selectable",
+        "id": "collections-table--selectable"
+      },
+      {
+        "name": "Empty",
+        "id": "collections-table--empty"
+      },
+      {
+        "name": "Real Content",
+        "id": "collections-table--real-content"
+      }
+    ]
+  },
+  "tag-group": {
+    "title": "Collections/TagGroup",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-taggroup--playground"
+      },
+      {
+        "name": "Selectable",
+        "id": "collections-taggroup--selectable"
+      },
+      {
+        "name": "Tones",
+        "id": "collections-taggroup--tones"
+      },
+      {
+        "name": "Sizes And Shapes",
+        "id": "collections-taggroup--sizes-and-shapes"
+      },
+      {
+        "name": "Assignees",
+        "id": "collections-taggroup--assignees"
+      },
+      {
+        "name": "Real Content",
+        "id": "collections-taggroup--real-content"
+      }
+    ]
+  },
+  "transfer-list": {
+    "title": "Collections/TransferList",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-transferlist--playground"
+      },
+      {
+        "name": "Controlled",
+        "id": "collections-transferlist--controlled"
+      },
+      {
+        "name": "Empty Target",
+        "id": "collections-transferlist--empty-target"
+      }
+    ]
+  },
+  "tree": {
+    "title": "Collections/Tree",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "collections-tree--playground"
+      },
+      {
+        "name": "Checkboxes",
+        "id": "collections-tree--checkboxes"
+      },
+      {
+        "name": "Drag And Drop",
+        "id": "collections-tree--drag-and-drop"
+      }
+    ]
+  },
+  "contextual-help.mdx": {
+    "title": "Overlays/ContextualHelp",
+    "docs": "overlays-contextualhelp--docs",
+    "stories": []
+  },
+  "dialog.mdx": {
+    "title": "Overlays/Dialog",
+    "docs": "overlays-dialog--docs",
+    "stories": []
+  },
+  "floating-panel.mdx": {
+    "title": "Overlays/FloatingPanel",
+    "docs": "overlays-floatingpanel--docs",
+    "stories": []
+  },
+  "popover.mdx": {
+    "title": "Overlays/Popover",
+    "docs": "overlays-popover--docs",
+    "stories": []
+  },
+  "sheet.mdx": {
+    "title": "Overlays/Sheet",
+    "docs": "overlays-sheet--docs",
+    "stories": []
+  },
+  "tooltip.mdx": {
+    "title": "Overlays/Tooltip",
+    "docs": "overlays-tooltip--docs",
+    "stories": []
+  },
+  "contextual-help": {
+    "title": "Overlays/ContextualHelp",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-contextualhelp--playground"
+      },
+      {
+        "name": "Beside A Label",
+        "id": "overlays-contextualhelp--beside-a-label"
+      }
+    ]
+  },
+  "dialog": {
+    "title": "Overlays/Dialog",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-dialog--playground"
+      },
+      {
+        "name": "Destructive",
+        "id": "overlays-dialog--destructive"
+      },
+      {
+        "name": "Scrims",
+        "id": "overlays-dialog--scrims"
+      },
+      {
+        "name": "Glass Panel",
+        "id": "overlays-dialog--glass-panel"
+      },
+      {
+        "name": "Sizes",
+        "id": "overlays-dialog--sizes"
+      },
+      {
+        "name": "Corner Close",
+        "id": "overlays-dialog--corner-close"
+      },
+      {
+        "name": "No Corner Close",
+        "id": "overlays-dialog--no-corner-close"
+      },
+      {
+        "name": "Real Content",
+        "id": "overlays-dialog--real-content"
+      }
+    ]
+  },
+  "floating-panel": {
+    "title": "Overlays/FloatingPanel",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-floatingpanel--playground"
+      },
+      {
+        "name": "Glass",
+        "id": "overlays-floatingpanel--glass"
+      }
+    ]
+  },
+  "popover": {
+    "title": "Overlays/Popover",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-popover--playground"
+      },
+      {
+        "name": "With Arrow",
+        "id": "overlays-popover--with-arrow"
+      },
+      {
+        "name": "Real Content",
+        "id": "overlays-popover--real-content"
+      }
+    ]
+  },
+  "sheet": {
+    "title": "Overlays/Sheet",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-sheet--playground"
+      },
+      {
+        "name": "Bottom",
+        "id": "overlays-sheet--bottom"
+      },
+      {
+        "name": "Glass",
+        "id": "overlays-sheet--glass"
+      },
+      {
+        "name": "Real Content",
+        "id": "overlays-sheet--real-content"
+      }
+    ]
+  },
+  "tooltip": {
+    "title": "Overlays/Tooltip",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "overlays-tooltip--playground"
+      },
+      {
+        "name": "Arrows",
+        "id": "overlays-tooltip--arrows"
+      },
+      {
+        "name": "Custom Arrow",
+        "id": "overlays-tooltip--custom-arrow"
+      },
+      {
+        "name": "Hide Arrow",
+        "id": "overlays-tooltip--hide-arrow"
+      },
+      {
+        "name": "Placements",
+        "id": "overlays-tooltip--placements"
+      },
+      {
+        "name": "Real Content",
+        "id": "overlays-tooltip--real-content"
+      }
+    ]
+  },
+  "breadcrumbs.mdx": {
+    "title": "Navigation/Breadcrumbs",
+    "docs": "navigation-breadcrumbs--docs",
+    "stories": []
+  },
+  "disclosure.mdx": {
+    "title": "Navigation/Disclosure",
+    "docs": "navigation-disclosure--docs",
+    "stories": []
+  },
+  "link.mdx": {
+    "title": "Navigation/Link",
+    "docs": "navigation-link--docs",
+    "stories": []
+  },
+  "split-view.mdx": {
+    "title": "Navigation/SplitView",
+    "docs": "navigation-splitview--docs",
+    "stories": []
+  },
+  "stepper.mdx": {
+    "title": "Navigation/Stepper",
+    "docs": "navigation-stepper--docs",
+    "stories": []
+  },
+  "tabs.mdx": {
+    "title": "Navigation/Tabs",
+    "docs": "navigation-tabs--docs",
+    "stories": []
+  },
+  "breadcrumbs": {
+    "title": "Navigation/Breadcrumbs",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-breadcrumbs--playground"
+      },
+      {
+        "name": "Long",
+        "id": "navigation-breadcrumbs--long"
+      },
+      {
+        "name": "Collapsed",
+        "id": "navigation-breadcrumbs--collapsed"
+      },
+      {
+        "name": "Real Content",
+        "id": "navigation-breadcrumbs--real-content"
+      }
+    ]
+  },
+  "disclosure": {
+    "title": "Navigation/Disclosure",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-disclosure--playground"
+      },
+      {
+        "name": "Group",
+        "id": "navigation-disclosure--group"
+      },
+      {
+        "name": "FAQ",
+        "id": "navigation-disclosure--faq"
+      },
+      {
+        "name": "Multiple",
+        "id": "navigation-disclosure--multiple"
+      },
+      {
+        "name": "Densities",
+        "id": "navigation-disclosure--densities"
+      },
+      {
+        "name": "Filled",
+        "id": "navigation-disclosure--filled"
+      },
+      {
+        "name": "Real Content",
+        "id": "navigation-disclosure--real-content"
+      }
+    ]
+  },
+  "link": {
+    "title": "Navigation/Link",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-link--playground"
+      },
+      {
+        "name": "Emphases",
+        "id": "navigation-link--emphases"
+      },
+      {
+        "name": "Inline In Prose",
+        "id": "navigation-link--inline-in-prose"
+      },
+      {
+        "name": "External",
+        "id": "navigation-link--external"
+      },
+      {
+        "name": "Sizes",
+        "id": "navigation-link--sizes"
+      },
+      {
+        "name": "Disabled",
+        "id": "navigation-link--disabled"
+      },
+      {
+        "name": "Real Content",
+        "id": "navigation-link--real-content"
+      }
+    ]
+  },
+  "split-view": {
+    "title": "Navigation/SplitView",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-splitview--playground"
+      },
+      {
+        "name": "Narrow Left",
+        "id": "navigation-splitview--narrow-left"
+      }
+    ]
+  },
+  "stepper": {
+    "title": "Navigation/Stepper",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-stepper--playground"
+      },
+      {
+        "name": "Vertical",
+        "id": "navigation-stepper--vertical"
+      },
+      {
+        "name": "Navigable",
+        "id": "navigation-stepper--navigable"
+      }
+    ]
+  },
+  "tabs": {
+    "title": "Navigation/Tabs",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "navigation-tabs--playground"
+      },
+      {
+        "name": "With Disabled",
+        "id": "navigation-tabs--with-disabled"
+      },
+      {
+        "name": "Manual Activation",
+        "id": "navigation-tabs--manual-activation"
+      },
+      {
+        "name": "Vertical",
+        "id": "navigation-tabs--vertical"
+      },
+      {
+        "name": "Overflow",
+        "id": "navigation-tabs--overflow"
+      },
+      {
+        "name": "Variants",
+        "id": "navigation-tabs--variants"
+      },
+      {
+        "name": "Sizes",
+        "id": "navigation-tabs--sizes"
+      },
+      {
+        "name": "Real Content",
+        "id": "navigation-tabs--real-content"
+      }
+    ]
+  },
+  "app-shell.mdx": {
+    "title": "Layout/AppShell",
+    "docs": "layout-appshell--docs",
+    "stories": []
+  },
+  "canvas-node.mdx": {
+    "title": "Layout/CanvasNode",
+    "docs": "layout-canvasnode--docs",
+    "stories": []
+  },
+  "grid.mdx": {
+    "title": "Layout/Grid",
+    "docs": "layout-grid--docs",
+    "stories": []
+  },
+  "marquee.mdx": {
+    "title": "Layout/Marquee",
+    "docs": "layout-marquee--docs",
+    "stories": []
+  },
+  "page.mdx": {
+    "title": "Layout/Page",
+    "docs": "layout-page--docs",
+    "stories": []
+  },
+  "pattern.mdx": {
+    "title": "Layout/Pattern",
+    "docs": "layout-pattern--docs",
+    "stories": []
+  },
+  "scroll-area.mdx": {
+    "title": "Layout/ScrollArea",
+    "docs": "layout-scrollarea--docs",
+    "stories": []
+  },
+  "separator.mdx": {
+    "title": "Layout/Separator",
+    "docs": "layout-separator--docs",
+    "stories": []
+  },
+  "sidebar.mdx": {
+    "title": "Layout/Sidebar",
+    "docs": "layout-sidebar--docs",
+    "stories": []
+  },
+  "tile.mdx": {
+    "title": "Layout/Tile",
+    "docs": "layout-tile--docs",
+    "stories": []
+  },
+  "timeline.mdx": {
+    "title": "Layout/Timeline",
+    "docs": "layout-timeline--docs",
+    "stories": []
+  },
+  "app-shell": {
+    "title": "Layout/AppShell",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-appshell--playground"
+      },
+      {
+        "name": "Rail",
+        "id": "layout-appshell--rail"
+      },
+      {
+        "name": "Narrow",
+        "id": "layout-appshell--narrow"
+      },
+      {
+        "name": "Tones",
+        "id": "layout-appshell--tones"
+      },
+      {
+        "name": "Toggle Positions",
+        "id": "layout-appshell--toggle-positions"
+      }
+    ]
+  },
+  "canvas-node": {
+    "title": "Layout/CanvasNode",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-canvasnode--playground"
+      },
+      {
+        "name": "Tones",
+        "id": "layout-canvasnode--tones"
+      },
+      {
+        "name": "Ports",
+        "id": "layout-canvasnode--ports"
+      },
+      {
+        "name": "Schemes",
+        "id": "layout-canvasnode--schemes"
+      },
+      {
+        "name": "Vertical Flow",
+        "id": "layout-canvasnode--vertical-flow"
+      },
+      {
+        "name": "Real Content",
+        "id": "layout-canvasnode--real-content"
+      }
+    ]
+  },
+  "grid": {
+    "title": "Layout/Grid",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-grid--playground"
+      },
+      {
+        "name": "Min Columns",
+        "id": "layout-grid--min-columns"
+      },
+      {
+        "name": "Cap And Fixed",
+        "id": "layout-grid--cap-and-fixed"
+      }
+    ]
+  },
+  "marquee": {
+    "title": "Layout/Marquee",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-marquee--playground"
+      },
+      {
+        "name": "Fast",
+        "id": "layout-marquee--fast"
+      },
+      {
+        "name": "Reverse",
+        "id": "layout-marquee--reverse"
+      }
+    ]
+  },
+  "page": {
+    "title": "Layout/Page",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-page--playground"
+      },
+      {
+        "name": "Wide",
+        "id": "layout-page--wide"
+      },
+      {
+        "name": "Real Content",
+        "id": "layout-page--real-content"
+      }
+    ]
+  },
+  "pattern": {
+    "title": "Layout/Pattern",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-pattern--playground"
+      },
+      {
+        "name": "All",
+        "id": "layout-pattern--all"
+      }
+    ]
+  },
+  "scroll-area": {
+    "title": "Layout/ScrollArea",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-scrollarea--playground"
+      },
+      {
+        "name": "Horizontal",
+        "id": "layout-scrollarea--horizontal"
+      },
+      {
+        "name": "Real Content",
+        "id": "layout-scrollarea--real-content"
+      },
+      {
+        "name": "Overlay",
+        "id": "layout-scrollarea--overlay"
+      },
+      {
+        "name": "Fade",
+        "id": "layout-scrollarea--fade"
+      }
+    ]
+  },
+  "separator": {
+    "title": "Layout/Separator",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-separator--playground"
+      },
+      {
+        "name": "Variants",
+        "id": "layout-separator--variants"
+      },
+      {
+        "name": "Vertical",
+        "id": "layout-separator--vertical"
+      },
+      {
+        "name": "Real Content",
+        "id": "layout-separator--real-content"
+      }
+    ]
+  },
+  "sidebar": {
+    "title": "Layout/Sidebar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-sidebar--playground"
+      },
+      {
+        "name": "Collapsed",
+        "id": "layout-sidebar--collapsed"
+      }
+    ]
+  },
+  "tile": {
+    "title": "Layout/Tile",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-tile--playground"
+      },
+      {
+        "name": "Interactive",
+        "id": "layout-tile--interactive"
+      },
+      {
+        "name": "With Status",
+        "id": "layout-tile--with-status"
+      },
+      {
+        "name": "Row",
+        "id": "layout-tile--row"
+      }
+    ]
+  },
+  "timeline": {
+    "title": "Layout/Timeline",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "layout-timeline--playground"
+      },
+      {
+        "name": "Inline",
+        "id": "layout-timeline--inline"
+      }
+    ]
+  },
+  "attachment.mdx": {
+    "title": "Content/Attachment",
+    "docs": "content-attachment--docs",
+    "stories": []
+  },
+  "avatar.mdx": {
+    "title": "Content/Avatar",
+    "docs": "content-avatar--docs",
+    "stories": []
+  },
+  "card.mdx": {
+    "title": "Content/Card",
+    "docs": "content-card--docs",
+    "stories": []
+  },
+  "code-block.mdx": {
+    "title": "Content/CodeBlock",
+    "docs": "content-codeblock--docs",
+    "stories": []
+  },
+  "code-editor.mdx": {
+    "title": "Content/CodeEditor",
+    "docs": "content-codeeditor--docs",
+    "stories": []
+  },
+  "comment.mdx": {
+    "title": "Content/Comment",
+    "docs": "content-comment--docs",
+    "stories": []
+  },
+  "credit-card.mdx": {
+    "title": "Content/CreditCard",
+    "docs": "content-creditcard--docs",
+    "stories": []
+  },
+  "description-list.mdx": {
+    "title": "Content/DescriptionList",
+    "docs": "content-descriptionlist--docs",
+    "stories": []
+  },
+  "keyboard.mdx": {
+    "title": "Content/Keyboard",
+    "docs": "content-keyboard--docs",
+    "stories": []
+  },
+  "marker.mdx": {
+    "title": "Content/Marker",
+    "docs": "content-marker--docs",
+    "stories": []
+  },
+  "message.mdx": {
+    "title": "Content/Message",
+    "docs": "content-message--docs",
+    "stories": []
+  },
+  "persona.mdx": {
+    "title": "Content/Persona",
+    "docs": "content-persona--docs",
+    "stories": []
+  },
+  "qr-code.mdx": {
+    "title": "Content/QRCode",
+    "docs": "content-qrcode--docs",
+    "stories": []
+  },
+  "typography.mdx": {
+    "title": "Content/Typography",
+    "docs": "content-typography--docs",
+    "stories": []
+  },
+  "attachment": {
+    "title": "Content/Attachment",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-attachment--playground"
+      },
+      {
+        "name": "States",
+        "id": "content-attachment--states"
+      },
+      {
+        "name": "Sizes",
+        "id": "content-attachment--sizes"
+      },
+      {
+        "name": "Images",
+        "id": "content-attachment--images"
+      }
+    ]
+  },
+  "avatar": {
+    "title": "Content/Avatar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-avatar--playground"
+      },
+      {
+        "name": "Sizes",
+        "id": "content-avatar--sizes"
+      },
+      {
+        "name": "Shapes",
+        "id": "content-avatar--shapes"
+      },
+      {
+        "name": "Fallback",
+        "id": "content-avatar--fallback"
+      },
+      {
+        "name": "Group",
+        "id": "content-avatar--group"
+      },
+      {
+        "name": "In Context",
+        "id": "content-avatar--in-context"
+      },
+      {
+        "name": "Accessibility",
+        "id": "content-avatar--accessibility"
+      },
+      {
+        "name": "Presence",
+        "id": "content-avatar--presence"
+      },
+      {
+        "name": "Real Content",
+        "id": "content-avatar--real-content"
+      }
+    ]
+  },
+  "card": {
+    "title": "Content/Card",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-card--playground"
+      },
+      {
+        "name": "Horizontal",
+        "id": "content-card--horizontal"
+      },
+      {
+        "name": "Tones",
+        "id": "content-card--tones"
+      },
+      {
+        "name": "Densities",
+        "id": "content-card--densities"
+      },
+      {
+        "name": "Interactive",
+        "id": "content-card--interactive"
+      },
+      {
+        "name": "States",
+        "id": "content-card--states"
+      },
+      {
+        "name": "Media Overlay",
+        "id": "content-card--media-overlay"
+      },
+      {
+        "name": "Text Only",
+        "id": "content-card--text-only"
+      },
+      {
+        "name": "Real Content",
+        "id": "content-card--real-content"
+      }
+    ]
+  },
+  "chat": {
+    "title": "Content/Chat",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Streaming",
+        "id": "content-chat--streaming"
+      }
+    ]
+  },
+  "code-block": {
+    "title": "Content/CodeBlock",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-codeblock--playground"
+      },
+      {
+        "name": "Numbered",
+        "id": "content-codeblock--numbered"
+      },
+      {
+        "name": "Shell",
+        "id": "content-codeblock--shell"
+      },
+      {
+        "name": "Json",
+        "id": "content-codeblock--json"
+      },
+      {
+        "name": "Diff",
+        "id": "content-codeblock--diff"
+      },
+      {
+        "name": "Diff By Number",
+        "id": "content-codeblock--diff-by-number"
+      }
+    ]
+  },
+  "code-editor": {
+    "title": "Content/CodeEditor",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-codeeditor--playground"
+      },
+      {
+        "name": "Read Only",
+        "id": "content-codeeditor--read-only"
+      },
+      {
+        "name": "Wrapped",
+        "id": "content-codeeditor--wrapped"
+      }
+    ]
+  },
+  "comment": {
+    "title": "Content/Comment",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-comment--playground"
+      },
+      {
+        "name": "Thread",
+        "id": "content-comment--thread"
+      },
+      {
+        "name": "Deleted",
+        "id": "content-comment--deleted"
+      },
+      {
+        "name": "Own",
+        "id": "content-comment--own"
+      }
+    ]
+  },
+  "credit-card": {
+    "title": "Content/CreditCard",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-creditcard--playground"
+      },
+      {
+        "name": "Back",
+        "id": "content-creditcard--back"
+      },
+      {
+        "name": "Generic",
+        "id": "content-creditcard--generic"
+      }
+    ]
+  },
+  "description-list": {
+    "title": "Content/DescriptionList",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-descriptionlist--playground"
+      },
+      {
+        "name": "Stacked",
+        "id": "content-descriptionlist--stacked"
+      },
+      {
+        "name": "Columns",
+        "id": "content-descriptionlist--columns"
+      },
+      {
+        "name": "Missing",
+        "id": "content-descriptionlist--missing"
+      }
+    ]
+  },
+  "keyboard": {
+    "title": "Content/Keyboard",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-keyboard--playground"
+      },
+      {
+        "name": "Shortcuts",
+        "id": "content-keyboard--shortcuts"
+      },
+      {
+        "name": "Real Content",
+        "id": "content-keyboard--real-content"
+      }
+    ]
+  },
+  "marker": {
+    "title": "Content/Marker",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-marker--playground"
+      },
+      {
+        "name": "Checkpoint",
+        "id": "content-marker--checkpoint"
+      },
+      {
+        "name": "Date Rule",
+        "id": "content-marker--date-rule"
+      },
+      {
+        "name": "Label",
+        "id": "content-marker--label"
+      }
+    ]
+  },
+  "message": {
+    "title": "Content/Message",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-message--playground"
+      },
+      {
+        "name": "Thread",
+        "id": "content-message--thread"
+      }
+    ]
+  },
+  "persona": {
+    "title": "Content/Persona",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-persona--playground"
+      },
+      {
+        "name": "Sizes",
+        "id": "content-persona--sizes"
+      },
+      {
+        "name": "Presence",
+        "id": "content-persona--presence"
+      },
+      {
+        "name": "Roster",
+        "id": "content-persona--roster"
+      },
+      {
+        "name": "Vertical",
+        "id": "content-persona--vertical"
+      }
+    ]
+  },
+  "qr-code": {
+    "title": "Content/QRCode",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-qrcode--playground"
+      },
+      {
+        "name": "Large",
+        "id": "content-qrcode--large"
+      },
+      {
+        "name": "Dense",
+        "id": "content-qrcode--dense"
+      }
+    ]
+  },
+  "typography": {
+    "title": "Content/Typography",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "content-typography--playground"
+      },
+      {
+        "name": "Roles",
+        "id": "content-typography--roles"
+      },
+      {
+        "name": "Heading Levels",
+        "id": "content-typography--heading-levels"
+      },
+      {
+        "name": "Tones",
+        "id": "content-typography--tones"
+      },
+      {
+        "name": "Numbers",
+        "id": "content-typography--numbers"
+      },
+      {
+        "name": "Gradient Heading",
+        "id": "content-typography--gradient-heading"
+      },
+      {
+        "name": "Quotes",
+        "id": "content-typography--quotes"
+      },
+      {
+        "name": "Marked",
+        "id": "content-typography--marked"
+      },
+      {
+        "name": "Highlighted",
+        "id": "content-typography--highlighted"
+      },
+      {
+        "name": "Footnotes",
+        "id": "content-typography--footnotes"
+      },
+      {
+        "name": "Real Content",
+        "id": "content-typography--real-content"
+      }
+    ]
+  },
+  "audio-player.mdx": {
+    "title": "Media/AudioPlayer",
+    "docs": "media-audioplayer--docs",
+    "stories": []
+  },
+  "bubble.mdx": {
+    "title": "Media/Bubble",
+    "docs": "media-bubble--docs",
+    "stories": []
+  },
+  "message-scroller.mdx": {
+    "title": "Media/MessageScroller",
+    "docs": "media-messagescroller--docs",
+    "stories": []
+  },
+  "video-player.mdx": {
+    "title": "Media/VideoPlayer",
+    "docs": "media-videoplayer--docs",
+    "stories": []
+  },
+  "audio-player": {
+    "title": "Media/AudioPlayer",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "media-audioplayer--playground"
+      },
+      {
+        "name": "Compact",
+        "id": "media-audioplayer--compact"
+      },
+      {
+        "name": "With Volume",
+        "id": "media-audioplayer--with-volume"
+      }
+    ]
+  },
+  "bubble": {
+    "title": "Media/Bubble",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "media-bubble--playground"
+      },
+      {
+        "name": "Variants",
+        "id": "media-bubble--variants"
+      },
+      {
+        "name": "Alignment",
+        "id": "media-bubble--alignment"
+      }
+    ]
+  },
+  "message-scroller": {
+    "title": "Media/MessageScroller",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Streaming",
+        "id": "media-messagescroller--streaming"
+      },
+      {
+        "name": "Short",
+        "id": "media-messagescroller--short"
+      }
+    ]
+  },
+  "video-player": {
+    "title": "Media/VideoPlayer",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "media-videoplayer--playground"
+      },
+      {
+        "name": "Square",
+        "id": "media-videoplayer--square"
+      },
+      {
+        "name": "Portrait",
+        "id": "media-videoplayer--portrait"
+      }
+    ]
+  },
+  "badge.mdx": {
+    "title": "Feedback & status/Badge",
+    "docs": "feedback-status-badge--docs",
+    "stories": []
+  },
+  "banner.mdx": {
+    "title": "Feedback & status/Banner",
+    "docs": "feedback-status-banner--docs",
+    "stories": []
+  },
+  "info-state.mdx": {
+    "title": "Feedback & status/InfoState",
+    "docs": "feedback-status-infostate--docs",
+    "stories": []
+  },
+  "meter.mdx": {
+    "title": "Feedback & status/Meter",
+    "docs": "feedback-status-meter--docs",
+    "stories": []
+  },
+  "progress-bar.mdx": {
+    "title": "Feedback & status/ProgressBar",
+    "docs": "feedback-status-progressbar--docs",
+    "stories": []
+  },
+  "skeleton.mdx": {
+    "title": "Feedback & status/Skeleton",
+    "docs": "feedback-status-skeleton--docs",
+    "stories": []
+  },
+  "spinner.mdx": {
+    "title": "Feedback & status/Spinner",
+    "docs": "feedback-status-spinner--docs",
+    "stories": []
+  },
+  "status.mdx": {
+    "title": "Feedback & status/Status",
+    "docs": "feedback-status-status--docs",
+    "stories": []
+  },
+  "timer.mdx": {
+    "title": "Feedback & status/Timer",
+    "docs": "feedback-status-timer--docs",
+    "stories": []
+  },
+  "toast.mdx": {
+    "title": "Feedback & status/Toast",
+    "docs": "feedback-status-toast--docs",
+    "stories": []
+  },
+  "badge": {
+    "title": "Feedback & status/Badge",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-badge--playground"
+      },
+      {
+        "name": "Tones",
+        "id": "feedback-status-badge--tones"
+      },
+      {
+        "name": "Sizes",
+        "id": "feedback-status-badge--sizes"
+      },
+      {
+        "name": "In Context",
+        "id": "feedback-status-badge--in-context"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-badge--real-content"
+      }
+    ]
+  },
+  "banner": {
+    "title": "Feedback & status/Banner",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-banner--playground"
+      },
+      {
+        "name": "With Title",
+        "id": "feedback-status-banner--with-title"
+      },
+      {
+        "name": "Tones",
+        "id": "feedback-status-banner--tones"
+      },
+      {
+        "name": "Dismissible",
+        "id": "feedback-status-banner--dismissible"
+      },
+      {
+        "name": "Outline",
+        "id": "feedback-status-banner--outline"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-banner--real-content"
+      }
+    ]
+  },
+  "info-state": {
+    "title": "Feedback & status/InfoState",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-infostate--playground"
+      },
+      {
+        "name": "Empty",
+        "id": "feedback-status-infostate--empty"
+      },
+      {
+        "name": "Error State",
+        "id": "feedback-status-infostate--error-state"
+      },
+      {
+        "name": "Waiting",
+        "id": "feedback-status-infostate--waiting"
+      },
+      {
+        "name": "Small",
+        "id": "feedback-status-infostate--small"
+      },
+      {
+        "name": "Not Yet",
+        "id": "feedback-status-infostate--not-yet"
+      }
+    ]
+  },
+  "meter": {
+    "title": "Feedback & status/Meter",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-meter--playground"
+      },
+      {
+        "name": "Thresholds",
+        "id": "feedback-status-meter--thresholds"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-meter--real-content"
+      }
+    ]
+  },
+  "progress-bar": {
+    "title": "Feedback & status/ProgressBar",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-progressbar--playground"
+      },
+      {
+        "name": "Indeterminate",
+        "id": "feedback-status-progressbar--indeterminate"
+      },
+      {
+        "name": "Tones",
+        "id": "feedback-status-progressbar--tones"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-progressbar--real-content"
+      }
+    ]
+  },
+  "skeleton": {
+    "title": "Feedback & status/Skeleton",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-skeleton--playground"
+      },
+      {
+        "name": "Paragraph",
+        "id": "feedback-status-skeleton--paragraph"
+      },
+      {
+        "name": "Card",
+        "id": "feedback-status-skeleton--card"
+      },
+      {
+        "name": "Avatar",
+        "id": "feedback-status-skeleton--avatar"
+      },
+      {
+        "name": "Circles",
+        "id": "feedback-status-skeleton--circles"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-skeleton--real-content"
+      }
+    ]
+  },
+  "spinner": {
+    "title": "Feedback & status/Spinner",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Variants",
+        "id": "feedback-status-spinner--variants"
+      },
+      {
+        "name": "Sizes",
+        "id": "feedback-status-spinner--sizes"
+      },
+      {
+        "name": "In Button",
+        "id": "feedback-status-spinner--in-button"
+      },
+      {
+        "name": "Labelled",
+        "id": "feedback-status-spinner--labelled"
+      },
+      {
+        "name": "Duo Tone",
+        "id": "feedback-status-spinner--duo-tone"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-spinner--real-content"
+      }
+    ]
+  },
+  "status": {
+    "title": "Feedback & status/Status",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-status--playground"
+      },
+      {
+        "name": "Tones",
+        "id": "feedback-status-status--tones"
+      },
+      {
+        "name": "Live",
+        "id": "feedback-status-status--live"
+      },
+      {
+        "name": "Sizes",
+        "id": "feedback-status-status--sizes"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-status--real-content"
+      }
+    ]
+  },
+  "timer": {
+    "title": "Feedback & status/Timer",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-timer--playground"
+      },
+      {
+        "name": "Running",
+        "id": "feedback-status-timer--running"
+      },
+      {
+        "name": "Finished",
+        "id": "feedback-status-timer--finished"
+      },
+      {
+        "name": "Digits Only",
+        "id": "feedback-status-timer--digits-only"
+      }
+    ]
+  },
+  "toast": {
+    "title": "Feedback & status/Toast",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "feedback-status-toast--playground"
+      },
+      {
+        "name": "With Timeout",
+        "id": "feedback-status-toast--with-timeout"
+      },
+      {
+        "name": "Stacked",
+        "id": "feedback-status-toast--stacked"
+      },
+      {
+        "name": "Glass",
+        "id": "feedback-status-toast--glass"
+      },
+      {
+        "name": "Undo",
+        "id": "feedback-status-toast--undo"
+      },
+      {
+        "name": "Action Only",
+        "id": "feedback-status-toast--action-only"
+      },
+      {
+        "name": "Toaster",
+        "id": "feedback-status-toast--toaster"
+      },
+      {
+        "name": "Progress Bottom",
+        "id": "feedback-status-toast--progress-bottom"
+      },
+      {
+        "name": "Progress Top",
+        "id": "feedback-status-toast--progress-top"
+      },
+      {
+        "name": "Promise Toast",
+        "id": "feedback-status-toast--promise-toast"
+      },
+      {
+        "name": "Real Content",
+        "id": "feedback-status-toast--real-content"
+      },
+      {
+        "name": "Tones",
+        "id": "feedback-status-toast--tones"
+      }
+    ]
+  },
+  "agent.mdx": {
+    "title": "Data & AI/Agent",
+    "docs": "data-ai-agent--docs",
+    "stories": []
+  },
+  "artifact.mdx": {
+    "title": "Data & AI/Artifact",
+    "docs": "data-ai-artifact--docs",
+    "stories": []
+  },
+  "charts.mdx": {
+    "title": "Data & AI/Charts",
+    "docs": "data-ai-charts--docs",
+    "stories": []
+  },
+  "commit.mdx": {
+    "title": "Data & AI/Commit",
+    "docs": "data-ai-commit--docs",
+    "stories": []
+  },
+  "metrics-card.mdx": {
+    "title": "Data & AI/MetricsCard",
+    "docs": "data-ai-metricscard--docs",
+    "stories": []
+  },
+  "prompt-input.mdx": {
+    "title": "Data & AI/PromptInput",
+    "docs": "data-ai-promptinput--docs",
+    "stories": []
+  },
+  "speech-input.mdx": {
+    "title": "Data & AI/SpeechInput",
+    "docs": "data-ai-speechinput--docs",
+    "stories": []
+  },
+  "trace.mdx": {
+    "title": "Data & AI/Trace",
+    "docs": "data-ai-trace--docs",
+    "stories": []
+  },
+  "agent": {
+    "title": "Data & AI/Agent",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-agent--playground"
+      },
+      {
+        "name": "Team",
+        "id": "data-ai-agent--team"
+      },
+      {
+        "name": "With Status",
+        "id": "data-ai-agent--with-status"
+      }
+    ]
+  },
+  "artifact": {
+    "title": "Data & AI/Artifact",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-artifact--playground"
+      },
+      {
+        "name": "Document",
+        "id": "data-ai-artifact--document"
+      }
+    ]
+  },
+  "charts": {
+    "title": "Data & AI/Charts",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Line",
+        "id": "data-ai-charts--line"
+      },
+      {
+        "name": "Bars",
+        "id": "data-ai-charts--bars"
+      },
+      {
+        "name": "Stacked",
+        "id": "data-ai-charts--stacked"
+      },
+      {
+        "name": "Area",
+        "id": "data-ai-charts--area"
+      },
+      {
+        "name": "Single Series",
+        "id": "data-ai-charts--single-series"
+      },
+      {
+        "name": "Scatter",
+        "id": "data-ai-charts--scatter"
+      },
+      {
+        "name": "Sequential",
+        "id": "data-ai-charts--sequential"
+      },
+      {
+        "name": "With Reference",
+        "id": "data-ai-charts--with-reference"
+      }
+    ]
+  },
+  "commit": {
+    "title": "Data & AI/Commit",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-commit--playground"
+      },
+      {
+        "name": "File Statuses",
+        "id": "data-ai-commit--file-statuses"
+      },
+      {
+        "name": "History",
+        "id": "data-ai-commit--history"
+      }
+    ]
+  },
+  "metrics-card": {
+    "title": "Data & AI/MetricsCard",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-metricscard--playground"
+      },
+      {
+        "name": "Row",
+        "id": "data-ai-metricscard--row"
+      },
+      {
+        "name": "Plain",
+        "id": "data-ai-metricscard--plain"
+      },
+      {
+        "name": "Delta Tones",
+        "id": "data-ai-metricscard--delta-tones"
+      },
+      {
+        "name": "With Slot",
+        "id": "data-ai-metricscard--with-slot"
+      }
+    ]
+  },
+  "prompt-input": {
+    "title": "Data & AI/PromptInput",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-promptinput--playground"
+      },
+      {
+        "name": "With Attachments",
+        "id": "data-ai-promptinput--with-attachments"
+      },
+      {
+        "name": "Busy",
+        "id": "data-ai-promptinput--busy"
+      }
+    ]
+  },
+  "speech-input": {
+    "title": "Data & AI/SpeechInput",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "data-ai-speechinput--playground"
+      },
+      {
+        "name": "Recording",
+        "id": "data-ai-speechinput--recording"
+      },
+      {
+        "name": "Small",
+        "id": "data-ai-speechinput--small"
+      }
+    ]
+  },
+  "trace": {
+    "title": "Data & AI/Trace",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Steps",
+        "id": "data-ai-trace--steps"
+      },
+      {
+        "name": "Plan",
+        "id": "data-ai-trace--plan"
+      },
+      {
+        "name": "Reasoning",
+        "id": "data-ai-trace--reasoning"
+      }
+    ]
+  },
+  "activity-ring.mdx": {
+    "title": "Charts/ActivityRing",
+    "docs": "charts-activityring--docs",
+    "stories": []
+  },
+  "beam.mdx": {
+    "title": "Charts/Beam",
+    "docs": "charts-beam--docs",
+    "stories": []
+  },
+  "activity-ring": {
+    "title": "Charts/ActivityRing",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Concentric",
+        "id": "charts-activityring--concentric"
+      },
+      {
+        "name": "Donut",
+        "id": "charts-activityring--donut"
+      },
+      {
+        "name": "Sizes",
+        "id": "charts-activityring--sizes"
+      }
+    ]
+  },
+  "beam": {
+    "title": "Charts/Beam",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Diagram",
+        "id": "charts-beam--diagram"
+      },
+      {
+        "name": "Orthogonal",
+        "id": "charts-beam--orthogonal"
+      },
+      {
+        "name": "Colour And Speed",
+        "id": "charts-beam--colour-and-speed"
+      }
+    ]
+  },
+  "console-watermark": {
+    "title": "Tools/Console watermark",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Provider",
+        "id": "tools-console-watermark--provider"
+      },
+      {
+        "name": "On Demand",
+        "id": "tools-console-watermark--on-demand"
+      },
+      {
+        "name": "Wordmark",
+        "id": "tools-console-watermark--wordmark"
+      }
+    ]
+  },
+  "theme-studio": {
+    "title": "Tools/Theme studio",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Playground",
+        "id": "tools-theme-studio--playground"
+      }
+    ]
+  },
+  "guides/accessibility.mdx": {
+    "title": "Guides/Accessibility",
+    "docs": "guides-accessibility--docs",
+    "stories": []
+  },
+  "guides/ai-chat.mdx": {
+    "title": "Guides/AI chat",
+    "docs": "guides-ai-chat--docs",
+    "stories": []
+  },
+  "guides/canvas.mdx": {
+    "title": "Guides/Canvas",
+    "docs": "guides-canvas--docs",
+    "stories": []
+  },
+  "guides/charts.mdx": {
+    "title": "Guides/Charts",
+    "docs": "guides-charts--docs",
+    "stories": []
+  },
+  "guides/composition.mdx": {
+    "title": "Guides/Composition",
+    "docs": "guides-composition--docs",
+    "stories": []
+  },
+  "guides/data.mdx": {
+    "title": "Guides/Data display",
+    "docs": "guides-data-display--docs",
+    "stories": []
+  },
+  "guides/density.mdx": {
+    "title": "Guides/Density",
+    "docs": "guides-density--docs",
+    "stories": []
+  },
+  "guides/feedback.mdx": {
+    "title": "Guides/Feedback",
+    "docs": "guides-feedback--docs",
+    "stories": []
+  },
+  "guides/formats.mdx": {
+    "title": "Guides/Formatting",
+    "docs": "guides-formatting--docs",
+    "stories": []
+  },
+  "guides/forms.mdx": {
+    "title": "Guides/Forms",
+    "docs": "guides-forms--docs",
+    "stories": []
+  },
+  "guides/i18n.mdx": {
+    "title": "Guides/Internationalization",
+    "docs": "guides-internationalization--docs",
+    "stories": []
+  },
+  "guides/integration.mdx": {
+    "title": "Guides/Integration",
+    "docs": "guides-integration--docs",
+    "stories": []
+  },
+  "guides/layout.mdx": {
+    "title": "Guides/Layout",
+    "docs": "guides-layout--docs",
+    "stories": []
+  },
+  "guides/loading.mdx": {
+    "title": "Guides/Loading states",
+    "docs": "guides-loading-states--docs",
+    "stories": []
+  },
+  "guides/mcp.mdx": {
+    "title": "Guides/Agent integration (MCP)",
+    "docs": "guides-agent-integration-mcp--docs",
+    "stories": []
+  },
+  "guides/motion.mdx": {
+    "title": "Guides/Motion",
+    "docs": "guides-motion--docs",
+    "stories": []
+  },
+  "guides/navigation.mdx": {
+    "title": "Guides/Navigation",
+    "docs": "guides-navigation--docs",
+    "stories": []
+  },
+  "guides/packages.mdx": {
+    "title": "Guides/Packages and the repository",
+    "docs": "guides-packages-and-the-repository--docs",
+    "stories": []
+  },
+  "guides/parity.mdx": {
+    "title": "Guides/Parity with other systems",
+    "docs": "guides-parity-with-other-systems--docs",
+    "stories": []
+  },
+  "guides/presets.mdx": {
+    "title": "Guides/Presets",
+    "docs": "guides-presets--docs",
+    "stories": []
+  },
+  "guides/rtl.mdx": {
+    "title": "Guides/Right-to-left",
+    "docs": "guides-right-to-left--docs",
+    "stories": []
+  },
+  "guides/shape-and-surface.mdx": {
+    "title": "Guides/Shape and surface",
+    "docs": "guides-shape-and-surface--docs",
+    "stories": []
+  },
+  "guides/support.mdx": {
+    "title": "Guides/Support",
+    "docs": "guides-support--docs",
+    "stories": []
+  },
+  "guides/theming.mdx": {
+    "title": "Guides/Theming",
+    "docs": "guides-theming--docs",
+    "stories": []
+  },
+  "context.mdx": {
+    "title": "Patterns/Context",
+    "docs": "patterns-context--docs",
+    "stories": []
+  },
+  "stack-trace.mdx": {
+    "title": "Patterns/Stack trace",
+    "docs": "patterns-stack-trace--docs",
+    "stories": []
+  },
+  "guides/data-tables.mdx": {
+    "title": "data-tables",
+    "docs": "data-tables--docs",
+    "stories": []
+  },
+  "guides/patterns.mdx": {
+    "title": "patterns",
+    "docs": "patterns--docs",
+    "stories": []
+  }
+}
