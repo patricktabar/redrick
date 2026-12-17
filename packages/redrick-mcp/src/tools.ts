@@ -27,6 +27,63 @@ export interface ToolResult {
   isError?: boolean;
 }
 
+/*
+ * A hex literal is a colour when it cannot be an issue reference.
+ *
+ * `#[0-9a-fA-F]{3,8}` matched `(#1014)` in a doc comment as readily as `#faf8f4` in a stylesheet, and franco's tree
+ * produced 279 matches of which 276 were ticket numbers — the gate could not be run on a whole file without failing on
+ * its own comments. The rule is now about shape and context, in this order:
+ *
+ *   · comments are stripped first: a hex described in a comment is not painted
+ *   · 6 and 8 digits are always a colour ("#faf8f4", "#faf8f4ff")
+ *   · 3 and 4 digits are a colour only if they carry a letter ("#fff") or sit in a colour context
+ *   · manifest metadata cannot be a custom property, so it is a warning, not an error
+ *   · rgb()/hsl() are warned about, not failed: a shadow legitimately spells rgb(0 0 0 / .08)
+ */
+const COLOUR_CONTEXT = /(className\s*=\s*['"`][^'"`]*|style\s*=\s*\{\{[^}]*|fill\s*=\s*['"][^'"]*|stroke\s*=\s*['"][^'"]*|color\s*:|background\s*:)\s*$/;
+const MANIFEST_KEYS = /(themeColor|background_color|theme_color|msapplication-TileColor)/;
+
+/** Comments out of the way, without eating the `//` of a URL. */
+const stripComments = (code: string): string =>
+  code
+    .replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, ' '))
+    .replace(/(^|[^:])\/\/[^\n]*/g, (line, lead: string) => lead + ' '.repeat(line.length - lead.length));
+
+/** The colour literals in a snippet, as errors and as warnings, by the rule above. */
+export function findColourLiterals(code: string): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const clean = stripComments(code);
+
+  for (const match of clean.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    const digits = match[0].slice(1);
+    const index = match.index ?? 0;
+    const before = clean.slice(Math.max(0, index - 80), index);
+    const after = clean.slice(index + match[0].length, index + match[0].length + 80);
+
+    if (MANIFEST_KEYS.test(clean.slice(Math.max(0, index - 40), index))) {
+      warnings.push(`manifest colour ${match[0]} — a manifest cannot reference a custom property; keep it in step by hand`);
+      continue;
+    }
+    if (digits.length === 6 || digits.length === 8) {
+      errors.push(`literal colour ${match[0]} — a theme cannot repaint it`);
+      continue;
+    }
+    const carriesLetter = /[a-f]/i.test(digits);
+    const insideBrackets = /\[[^\]]*$/.test(before) && /^[^\]]*\]/.test(after);
+    if (!carriesLetter && !insideBrackets && !COLOUR_CONTEXT.test(before)) continue;
+    errors.push(`literal colour ${match[0]} — a theme cannot repaint it`);
+  }
+
+  for (const match of clean.matchAll(/\b(rgba?|hsla?)\([^)]*\)/g)) {
+    warnings.push(
+      `colour ${match[0]} written without a token — a shadow may spell this legitimately; a surface may not`,
+    );
+  }
+
+  return { errors, warnings };
+}
+
 const asText = (value: unknown): ToolResult => ({
   content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
 });
@@ -352,8 +409,10 @@ export const handlers = {
       );
     }
 
-    for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-      errors.push(`literal colour ${match[0]}; use a --rdk-* token or a theme variable`);
+    {
+      const colours = findColourLiterals(code);
+      errors.push(...colours.errors);
+      warnings.push(...colours.warnings);
     }
     if (/style=\{\{[^}]*color:/.test(code)) {
       warnings.push('inline colour style; prefer tone props or component variables');
@@ -629,8 +688,10 @@ export const handlers = {
       }
     }
 
-    for (const match of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-      errors.push(`literal colour ${match[0]} — a theme cannot repaint it`);
+    {
+      const colours = findColourLiterals(code);
+      errors.push(...colours.errors);
+      warnings.push(...colours.warnings);
     }
 
     if (/(<Tile\b[\s\S]{0,400}<Tile\b)|(className=['"][^'"]*\bcard\b[^'"]*['"][\s\S]{0,200}<div[^>]*className=['"][^'"]*\bcard\b)/.test(code)) {

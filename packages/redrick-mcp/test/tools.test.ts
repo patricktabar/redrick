@@ -492,4 +492,56 @@ describe('redrick-mcp tools', () => {
       .map((family) => family.id);
     expect(missing).toEqual([]);
   });
+
+describe('the colour rule', () => {
+  const run = (code: string) => parse(handlers.check_snippet({ code }));
+
+  it('does not mistake an issue reference for a colour', () => {
+    const out = run(`
+      /** Fixed in (#1014) and again in #859. */
+      const sent = true; // see #1069
+    `);
+    expect(out.errors).toEqual([]);
+  });
+
+  it('does not read a hex described in a comment', () => {
+    const out = run(`// the old value was #faf8f4, retired\nconst x = 1;`);
+    expect(out.errors).toEqual([]);
+  });
+
+  it('still fails a hex where a colour is painted', () => {
+    for (const code of [
+      `const x = <div className="bg-[#fff]" />;`,
+      `const s = { background: '#faf8f4' };`,
+      `const x = <svg fill="#abc" />;`,
+      `const x = <div style={{ color: '#f00' }} />;`,
+    ]) {
+      expect(run(code).errors.join(' ')).toContain('literal colour');
+    }
+  });
+
+  it('lets an all-digit short literal stand when nothing says it is a colour', () => {
+    // The documented loosening: indistinguishable from an issue reference.
+    expect(run(`const TINT = "#000";`).errors).toEqual([]);
+    // …while the six-digit spelling stays the way to write it.
+    expect(run(`const TINT = "#000000";`).errors.join(' ')).toContain('literal colour');
+  });
+
+  it('warns about manifest colours instead of failing them', () => {
+    const out = run(`export const metadata = { themeColor: '#b3232d', background_color: '#fff' };`);
+    expect(out.errors).toEqual([]);
+    expect(out.warnings.join(' ')).toContain('manifest colour');
+  });
+
+  it('warns about rgb() and hsl(), because a shadow may spell them', () => {
+    const out = run(`const shadow = '0 1px 2px rgba(0,0,0,.08)';`);
+    expect(out.errors).toEqual([]);
+    expect(out.warnings.join(' ')).toContain('rgba(0,0,0,.08)');
+  });
+
+  it('does not eat a URL while stripping comments', () => {
+    const out = run(`const url = 'https://example.com/a#b';`);
+    expect(out.errors).toEqual([]);
+  });
+});
 });
