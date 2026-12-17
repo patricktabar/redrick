@@ -59,6 +59,32 @@ function writeCategories(siteRoot) {
   writeFileSync(join(dataDir, 'categories.json'), `${JSON.stringify(categories, null, 2)}\n`);
   console.log(`[site] ${Object.keys(categories).length} families grouped by their Storybook section`);
 
+  /**
+   * Every family's Storybook ids, read from the workshop's own `index.json` rather than derived from the titles.
+   *
+   * The ids are the manager's truth — `data--ai-charts--bars` is what the router will accept — and slugifying a title
+   * by hand gets the edge cases wrong (`Data & AI` costs one dash, not three). Reading them means the "open in
+   * Storybook" link and any embed cannot rot when a family is renamed: the map is regenerated from the same build
+   * that is deployed.
+   */
+  const storybookIndex = join(siteRoot, '..', 'docs', 'storybook-static', 'index.json');
+  if (!existsSync(storybookIndex)) {
+    console.warn('[site] no Storybook build — the workshop link and chart embeds will be missing. Run: pnpm docs:build');
+    writeFileSync(join(dataDir, 'stories.json'), '{}\n');
+  } else {
+    const entries = Object.values(JSON.parse(readFileSync(storybookIndex, 'utf8')).entries ?? {});
+    const stories = {};
+    for (const entry of entries) {
+      const file = String(entry.importPath ?? '').replace(/^\.\/stories\//, '').replace(/\.stories\.tsx$/, '');
+      if (!file) continue;
+      const record = (stories[file] ??= { title: entry.title, docs: null, stories: [] });
+      if (entry.type === 'docs') record.docs = entry.id;
+      else record.stories.push({ name: entry.name, id: entry.id });
+    }
+    writeFileSync(join(dataDir, 'stories.json'), `${JSON.stringify(stories, null, 2)}\n`);
+    console.log(`[site] ${Object.keys(stories).length} families have Storybook ids`);
+  }
+
   // Not every registry family has a page (a few are chart or tooling families documented elsewhere). A card
   // that links to a page nobody wrote is a broken link the build catches — so the cards ask this list.
   const docsDir = join(siteRoot, '..', '..', 'content', 'docs', 'components');
@@ -138,4 +164,35 @@ if (!source) {
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(join(dataDir, 'studio.json'), `${JSON.stringify({ version: hash }, null, 2)}\n`);
   console.log(`[site] studio build ${hash}`);
+}
+
+/**
+ * The workshop, hosted beside the docs.
+ *
+ * Storybook is served from `/redrick/storybook/` and every asset it writes is referenced relative (`./sb-common-assets/…`),
+ * so a `<base>` at the top of `index.html` and `iframe.html` is enough to make the whole tree resolve under the
+ * sub-path — no rebuild with a different `publicPath`, and the artefact stays the one the workshop builds.
+ *
+ * Missing build is a warning, not a failure: a fresh clone has no Storybook, and a site that cannot be built without
+ * a sibling artefact is a site that breaks on a fresh clone. The links then point at nothing, which the "no build"
+ * warning above this line has already said.
+ */
+const storybookSource = join(siteRoot, '..', 'docs', 'storybook-static');
+const storybookTarget = join(siteRoot, 'static', 'storybook');
+
+if (!existsSync(join(storybookSource, 'index.html'))) {
+  console.warn('[site] apps/docs has no Storybook build — /storybook will 404. Run: pnpm docs:build');
+  rmSync(storybookTarget, { recursive: true, force: true });
+} else {
+  rmSync(storybookTarget, { recursive: true, force: true });
+  cpSync(storybookSource, storybookTarget, { recursive: true });
+  const base = '<base href="/redrick/storybook/">';
+  for (const page of ['index.html', 'iframe.html']) {
+    const file = join(storybookTarget, page);
+    if (!existsSync(file)) continue;
+    const html = readFileSync(file, 'utf8');
+    if (html.includes('<base ')) continue;
+    writeFileSync(file, html.replace(/<head>/i, `<head>${base}`));
+  }
+  console.log('[site] storybook copied and mounted at /redrick/storybook/');
 }

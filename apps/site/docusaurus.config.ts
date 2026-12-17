@@ -73,6 +73,15 @@ const config: Config = {
           ? [{type: 'docsVersionDropdown' as const, position: 'left' as const, dropdownActiveClassDisabled: true}]
           : []),
         { to: '/studio', label: 'Studio', position: 'left' },
+        // The workshop is hosted beside the docs (see prepare.mjs), so the manager is reachable when not on the box
+        // that builds it. The URL is absolute because Docusaurus validates `href` against its own routes: a
+        // same-origin path to a static tree it does not own reads as a broken link, and it is not one.
+        {
+          href: 'https://patricktabar.github.io/redrick/storybook/',
+          label: 'Storybook',
+          position: 'left',
+          target: '_blank',
+        },
         {
           href: 'https://github.com/patricktabar/redrick',
           label: 'GitHub',
@@ -89,6 +98,7 @@ const config: Config = {
             { label: 'Docs', to: '/docs' },
             { label: 'Components', to: '/docs/components' },
             { label: 'Studio', to: '/studio' },
+            { label: 'Storybook', href: 'https://patricktabar.github.io/redrick/storybook/' },
           ],
         },
         {
