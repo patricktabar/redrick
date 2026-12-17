@@ -42,6 +42,7 @@ Series colour comes from position, not from the data: the first series is always
 | Grid            | `--rdk-chart-grid`                |
 | Axis            | `--rdk-chart-axis`                |
 | Tick labels     | `--rdk-chart-label`               |
+| Track (not yet) | `--rdk-chart-track`               |
 | Ordered buckets | `--rdk-chart-sequential-1…5`      |
 
 <!-- canvas: Bars -->
@@ -91,7 +92,18 @@ stacked series.
 | `--rdk-chart-grid`                | `--rdk-color-neutral-4`          |
 | `--rdk-chart-axis`                | `--rdk-color-neutral-8`          |
 | `--rdk-chart-label`               | `--rdk-color-neutral-11`         |
+| `--rdk-chart-track`               | `--rdk-color-neutral-5`          |
 | `--rdk-chart-sequential-1…5`      | accent ramp 3, 5, 7, 9, 11       |
+
+`--rdk-chart-track` is the fill for the part of a bar that has not happened yet — a progress row, a schedule, a
+budget consumed. It is the one chart role that is *quiet*: `chart-sequential-1` and `chart-grid` measure 1.16:1 and
+1.24:1 on the light card, a 6px bar you cannot see, and the categorical seeds are all saturated. The track wants
+about 1.5:1 against the card face in **each** scheme, which is what `neutral-5` gives — an alias, not a new ramp
+step, because the value already exists in both ramps and a border token used as a fill is not a role.
+
+Pick it by what the empty part means, not by what is left over. A filled bar and an unfilled one are one quantity
+seen two ways; the moment the empty part is a different *thing* — a target, a capacity, an estimate — it is a second
+series and it takes a categorical colour.
 
 ## Accessibility
 

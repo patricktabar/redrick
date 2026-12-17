@@ -1078,6 +1078,10 @@
       "$type": "color",
       "$value": "{color.neutral.11}"
     },
+    "track": {
+      "$type": "color",
+      "$value": "{color.neutral.5}"
+    },
     "sequential-1": {
       "$type": "color",
       "$value": "{color.accent.3}"

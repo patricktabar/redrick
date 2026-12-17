@@ -24,6 +24,19 @@ ink, still has to work.
 The connector fills rather than draws: the line behind the current step is accent, ahead of it is the hairline.
 Nothing animates beyond the colour, because a stepper that moves is a stepper you watch instead of the form.
 
+### The current ring needs 2px of air
+
+`data-status='current'` is accent-9 border, accent-11 text, and a
+`0 0 0 3px color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent)` ring — the sanctioned cue for "current".
+It is a 3px ring **outside** the box, so it needs at least 2px of surrounding space to land in.
+
+Borrow the recipe on a 6px bar inside a 4px gap and it paints 12px tall, eating 3 of the 4px: it reads as a thicker
+bar bleeding into its neighbour, and the meaning is lost. If the surface has no room for the ring, the honest
+alternatives are a taller row or a different cue — not shrinking the ring, which is what makes it legible.
+
+`error` is the fourth status: `--rdk-color-fg-danger`, and a `!` rather than a number. It exists in the vocabulary
+and no product uses it yet; when one does, the glyph carries the meaning and the colour confirms it.
+
 ## Links only where going back is allowed
 
 `href` turns a step into an anchor. Forward steps and the current one stay text: a link to a step that will
