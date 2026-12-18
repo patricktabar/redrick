@@ -1,5 +1,17 @@
 # @patricktabar/redrick-data-table
 
+## 0.20.1
+
+### Patch Changes
+
+- 9ad9eb1: Docs only. The site serves `/docs` from the last release's snapshot, so the Charts section page — and the gallery that
+  now lists the seven chart families at all — does not exist at the path readers land on until a release carries it. This
+  patch publishes no runtime change: the tarballs differ from 0.20.0 in the version string and the changelog, and the
+  site's `next` snapshot becomes the default.
+- Updated dependencies [9ad9eb1]
+  - @patricktabar/redrick-tokens@0.20.1
+  - @patricktabar/redrick-react@0.20.1
+
 ## 0.20.0
 
 ### Patch Changes
