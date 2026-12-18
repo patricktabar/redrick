@@ -4,6 +4,7 @@ import { registry } from '@patricktabar/redrick-react/registry';
 import categories from '../data/categories.json';
 import thumbIds from '../data/thumbs.json';
 import documented from '../data/documented.json';
+import familyIndex from '../data/families.json';
 
 /**
  * The gallery, generated from the registry and grouped the way Storybook groups it.
@@ -36,54 +37,110 @@ const ORDER = [
   'Tools',
 ];
 
-const sectionOf = categories as Record<string, string>;
+interface Family {
+  id: string;
+  name: string;
+  section: string;
+  /** From the React registry, when the family ships from it. The charts ship from another package. */
+  parts: string[];
+  tested: boolean;
+}
+
 const documentedIds = new Set(documented as string[]);
 const hasThumb = new Set(thumbIds as string[]);
+const sectionOf = categories as Record<string, string>;
 
-export default function Components() {
-  const groups = new Map<string, typeof registry>();
-  for (const family of registry) {
-    const section = sectionOf[family.id] ?? 'Unstoried';
+/**
+ * One entry per documented family: the story files name them, `categories.json` groups them, and the registry fills
+ * in parts and test status where it has the family.
+ *
+ * The registry is not the list because it is not the only package: `redrick-react-charts` has its own exports and no
+ * registry export, so a gallery built from the registry had no charts in it — a section with nothing under it.
+ */
+const byId = new Map(registry.map((family) => [family.id, family]));
+const allFamilies: Family[] = (familyIndex as { id: string; name: string; section: string }[]).map((entry) => {
+  const known = byId.get(entry.id);
+  return {
+    id: entry.id,
+    name: known?.name ?? entry.name,
+    section: sectionOf[entry.id] ?? entry.section,
+    parts: known?.parts ?? [],
+    tested: known?.status === 'tested',
+  };
+});
+
+/**
+ * One section, or all of them.
+ *
+ * `section` exists because "Components" is a menu item, so a reader reasonably expects the sections inside it to be
+ * menu items too — and a menu item has to land on a page. Rather than a second gallery written by hand, the same
+ * component takes a section name: `/docs/charts` is this page with one group in it, and a family that changes section
+ * moves in both views at once.
+ */
+export default function Components({ section }: { section?: string } = {}) {
+  const only = Boolean(section);
+  const groups = new Map<string, Family[]>();
+  for (const family of allFamilies) {
+    const section = family.section ?? 'Unstoried';
     groups.set(section, [...(groups.get(section) ?? []), family]);
   }
 
-  const sections = [...groups.keys()].sort((a, b) => {
-    const ai = ORDER.indexOf(a);
-    const bi = ORDER.indexOf(b);
-    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-  });
+  const sections = [...groups.keys()]
+    .filter((name) => !section || name === section)
+    .sort((a, b) => {
+      const ai = ORDER.indexOf(a);
+      const bi = ORDER.indexOf(b);
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
+
+  const families = sections.flatMap((name) => groups.get(name)!);
+  const parts = families.reduce((n, family) => n + family.parts.length, 0);
 
   return (
     <div className={styles.main}>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
-            generated · {registry.length} families · {sections.length} sections
+            {section
+              ? `generated · ${families.length} ${families.length === 1 ? 'family' : 'families'}`
+              : `generated · ${allFamilies.length} families · ${sections.length} sections`}
           </p>
-          <h1 className={styles.h1}>Components</h1>
+          <h1 className={styles.h1}>{section ?? 'Components'}</h1>
           <p className={styles.lede}>
-            The sections are the sections you already know from the workshop — Actions, Forms, Pickers,
-            Collections and the rest. Each card is a rendering of the family's playground story, and each one
-            opens into its page: parts, usage, and the rules it keeps.
+            {section === 'Charts'
+              ? 'Four shapes and the parts they are built from — line, bar, area and scatter, on top of Recharts, with the palette, the axes, the tooltip and the table fallback already decided. Each card opens into its page.'
+              : section
+                ? 'The families in this section, in the order the workshop reads them. Each card opens into its page: parts, usage, and the rules it keeps.'
+                : "The sections are the sections you already know from the workshop — Actions, Forms, Pickers, Collections and the rest. Each card is a rendering of the family's playground story, and each one opens into its page: parts, usage, and the rules it keeps."}
           </p>
           <div className={styles.meta}>
             <span>
-              <b>{registry.length}</b> families
+              <b>{families.length}</b> {families.length === 1 ? 'family' : 'families'}
             </span>
-            <span>
-              <b>{registry.reduce((n, f) => n + f.parts.length, 0)}</b> parts
-            </span>
-            <span>
-              <b>{registry.filter((f) => f.status === 'tested').length}</b> tested
-            </span>
+            {/* Parts and test status come from the React registry. The charts ship from another package, so for them
+                the honest line is the family count — "0 parts" would read as a fact about the charts. */}
+            {parts > 0 && (
+              <span>
+                <b>{parts}</b> parts
+              </span>
+            )}
+            {families.some((f) => f.tested) && (
+              <span>
+                <b>{families.filter((f) => f.tested).length}</b> tested
+              </span>
+            )}
           </div>
         </header>
 
         {sections.map((section) => (
           <section key={section} className={styles.section}>
-            <h2 className={styles.h2}>
-              {section}
-              <span className={styles.count}>{groups.get(section)!.length}</span>
-            </h2>
+            {/* On the section's own page the h1 already says it; a second 'Charts' under 'Charts' is a heading
+                about itself. The count stays. */}
+            {!only && (
+              <h2 className={styles.h2}>
+                {section}
+                <span className={styles.count}>{groups.get(section)!.length}</span>
+              </h2>
+            )}
             <div className={styles.grid}>
               {[...groups.get(section)!]
                 .sort((a, b) => a.name.localeCompare(b.name))

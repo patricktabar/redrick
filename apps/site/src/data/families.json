@@ -1,0 +1,612 @@
+[
+  {
+    "name": "ActionButton",
+    "section": "Actions",
+    "id": "action-button"
+  },
+  {
+    "name": "ActivityRing",
+    "section": "Charts",
+    "id": "activity-ring"
+  },
+  {
+    "name": "Agent",
+    "section": "Data & AI",
+    "id": "agent"
+  },
+  {
+    "name": "AppShell",
+    "section": "Layout",
+    "id": "app-shell"
+  },
+  {
+    "name": "AreaChart",
+    "section": "Charts",
+    "id": "area-chart"
+  },
+  {
+    "name": "Artifact",
+    "section": "Data & AI",
+    "id": "artifact"
+  },
+  {
+    "name": "Attachment",
+    "section": "Content",
+    "id": "attachment"
+  },
+  {
+    "name": "AudioPlayer",
+    "section": "Media",
+    "id": "audio-player"
+  },
+  {
+    "name": "Avatar",
+    "section": "Content",
+    "id": "avatar"
+  },
+  {
+    "name": "Badge",
+    "section": "Feedback & status",
+    "id": "badge"
+  },
+  {
+    "name": "Banner",
+    "section": "Feedback & status",
+    "id": "banner"
+  },
+  {
+    "name": "BarChart",
+    "section": "Charts",
+    "id": "bar-chart"
+  },
+  {
+    "name": "Beam",
+    "section": "Charts",
+    "id": "beam"
+  },
+  {
+    "name": "Breadcrumbs",
+    "section": "Navigation",
+    "id": "breadcrumbs"
+  },
+  {
+    "name": "Bubble",
+    "section": "Media",
+    "id": "bubble"
+  },
+  {
+    "name": "Button",
+    "section": "Actions",
+    "id": "button"
+  },
+  {
+    "name": "Calendar",
+    "section": "Pickers",
+    "id": "calendar"
+  },
+  {
+    "name": "CanvasNode",
+    "section": "Layout",
+    "id": "canvas-node"
+  },
+  {
+    "name": "Card",
+    "section": "Content",
+    "id": "card"
+  },
+  {
+    "name": "Carousel",
+    "section": "Collections",
+    "id": "carousel"
+  },
+  {
+    "name": "Chart parts",
+    "section": "Charts",
+    "id": "chart-parts"
+  },
+  {
+    "name": "Chat",
+    "section": "Content",
+    "id": "chat"
+  },
+  {
+    "name": "Checkbox",
+    "section": "Forms",
+    "id": "checkbox"
+  },
+  {
+    "name": "ClipboardButton",
+    "section": "Actions",
+    "id": "clipboard"
+  },
+  {
+    "name": "CloseButton",
+    "section": "Actions",
+    "id": "close-button"
+  },
+  {
+    "name": "code-block",
+    "section": "Content",
+    "id": "code-block"
+  },
+  {
+    "name": "CodeEditor",
+    "section": "Content",
+    "id": "code-editor"
+  },
+  {
+    "name": "ColorPicker",
+    "section": "Pickers",
+    "id": "color-picker"
+  },
+  {
+    "name": "Color scheme",
+    "section": "Foundations",
+    "id": "color-scheme"
+  },
+  {
+    "name": "ComboBox",
+    "section": "Forms",
+    "id": "combo-box"
+  },
+  {
+    "name": "Comment",
+    "section": "Content",
+    "id": "comment"
+  },
+  {
+    "name": "Commit",
+    "section": "Data & AI",
+    "id": "commit"
+  },
+  {
+    "name": "Console watermark",
+    "section": "Tools",
+    "id": "console-watermark"
+  },
+  {
+    "name": "ContextualHelp",
+    "section": "Overlays",
+    "id": "contextual-help"
+  },
+  {
+    "name": "CreditCard",
+    "section": "Content",
+    "id": "credit-card"
+  },
+  {
+    "name": "DataTable",
+    "section": "Collections",
+    "id": "data-table"
+  },
+  {
+    "name": "DateField",
+    "section": "Pickers",
+    "id": "date-field"
+  },
+  {
+    "name": "DatePicker",
+    "section": "Pickers",
+    "id": "date-picker"
+  },
+  {
+    "name": "DateRangePicker",
+    "section": "Pickers",
+    "id": "date-range-picker"
+  },
+  {
+    "name": "DescriptionList",
+    "section": "Content",
+    "id": "description-list"
+  },
+  {
+    "name": "Dialog",
+    "section": "Overlays",
+    "id": "dialog"
+  },
+  {
+    "name": "Disclosure",
+    "section": "Navigation",
+    "id": "disclosure"
+  },
+  {
+    "name": "Editable",
+    "section": "Forms",
+    "id": "editable"
+  },
+  {
+    "name": "Effects",
+    "section": "Foundations",
+    "id": "effects"
+  },
+  {
+    "name": "FileTrigger",
+    "section": "Forms",
+    "id": "file-trigger"
+  },
+  {
+    "name": "FloatingPanel",
+    "section": "Overlays",
+    "id": "floating-panel"
+  },
+  {
+    "name": "Form controls",
+    "section": "Foundations",
+    "id": "form-controls"
+  },
+  {
+    "name": "Form",
+    "section": "Forms",
+    "id": "form"
+  },
+  {
+    "name": "Gradients",
+    "section": "Foundations",
+    "id": "gradients"
+  },
+  {
+    "name": "GridList",
+    "section": "Collections",
+    "id": "grid-list"
+  },
+  {
+    "name": "Grid",
+    "section": "Layout",
+    "id": "grid"
+  },
+  {
+    "name": "Icons",
+    "section": "Foundations",
+    "id": "icons"
+  },
+  {
+    "name": "InfoState",
+    "section": "Feedback & status",
+    "id": "info-state"
+  },
+  {
+    "name": "Keyboard",
+    "section": "Content",
+    "id": "keyboard"
+  },
+  {
+    "name": "LineChart",
+    "section": "Charts",
+    "id": "line-chart"
+  },
+  {
+    "name": "Link",
+    "section": "Navigation",
+    "id": "link"
+  },
+  {
+    "name": "ListBox",
+    "section": "Collections",
+    "id": "list-box"
+  },
+  {
+    "name": "Marker",
+    "section": "Content",
+    "id": "marker"
+  },
+  {
+    "name": "Marquee",
+    "section": "Layout",
+    "id": "marquee"
+  },
+  {
+    "name": "Masonry",
+    "section": "Collections",
+    "id": "masonry"
+  },
+  {
+    "name": "Menu",
+    "section": "Collections",
+    "id": "menu"
+  },
+  {
+    "name": "MessageScroller",
+    "section": "Media",
+    "id": "message-scroller"
+  },
+  {
+    "name": "Message",
+    "section": "Content",
+    "id": "message"
+  },
+  {
+    "name": "Meter",
+    "section": "Feedback & status",
+    "id": "meter"
+  },
+  {
+    "name": "MetricsCard",
+    "section": "Data & AI",
+    "id": "metrics-card"
+  },
+  {
+    "name": "NavigationTree",
+    "section": "Collections",
+    "id": "navigation-tree"
+  },
+  {
+    "name": "NumberField",
+    "section": "Forms",
+    "id": "number-field"
+  },
+  {
+    "name": "Page",
+    "section": "Layout",
+    "id": "page"
+  },
+  {
+    "name": "Pagination",
+    "section": "Collections",
+    "id": "pagination"
+  },
+  {
+    "name": "Pattern",
+    "section": "Layout",
+    "id": "pattern"
+  },
+  {
+    "name": "Persona",
+    "section": "Content",
+    "id": "persona"
+  },
+  {
+    "name": "PinInput",
+    "section": "Forms",
+    "id": "pin-input"
+  },
+  {
+    "name": "Popover",
+    "section": "Overlays",
+    "id": "popover"
+  },
+  {
+    "name": "ProgressBar",
+    "section": "Feedback & status",
+    "id": "progress-bar"
+  },
+  {
+    "name": "PromptInput",
+    "section": "Data & AI",
+    "id": "prompt-input"
+  },
+  {
+    "name": "QRCode",
+    "section": "Content",
+    "id": "qr-code"
+  },
+  {
+    "name": "Radio",
+    "section": "Forms",
+    "id": "radio"
+  },
+  {
+    "name": "RangeCalendar",
+    "section": "Pickers",
+    "id": "range-calendar"
+  },
+  {
+    "name": "Rating",
+    "section": "Forms",
+    "id": "rating"
+  },
+  {
+    "name": "ScatterChart",
+    "section": "Charts",
+    "id": "scatter-chart"
+  },
+  {
+    "name": "Schedule",
+    "section": "Pickers",
+    "id": "schedule"
+  },
+  {
+    "name": "ScrollArea",
+    "section": "Layout",
+    "id": "scroll-area"
+  },
+  {
+    "name": "ScrollField",
+    "section": "Forms",
+    "id": "scroll-field"
+  },
+  {
+    "name": "SearchField",
+    "section": "Forms",
+    "id": "search-field"
+  },
+  {
+    "name": "SegmentedControl",
+    "section": "Forms",
+    "id": "segmented-control"
+  },
+  {
+    "name": "Select",
+    "section": "Forms",
+    "id": "select"
+  },
+  {
+    "name": "Separator",
+    "section": "Layout",
+    "id": "separator"
+  },
+  {
+    "name": "Sheet",
+    "section": "Overlays",
+    "id": "sheet"
+  },
+  {
+    "name": "Sidebar",
+    "section": "Layout",
+    "id": "sidebar"
+  },
+  {
+    "name": "Skeleton",
+    "section": "Feedback & status",
+    "id": "skeleton"
+  },
+  {
+    "name": "Slider",
+    "section": "Forms",
+    "id": "slider"
+  },
+  {
+    "name": "SpeechInput",
+    "section": "Data & AI",
+    "id": "speech-input"
+  },
+  {
+    "name": "SpeedDial",
+    "section": "Actions",
+    "id": "speed-dial"
+  },
+  {
+    "name": "Spinner",
+    "section": "Feedback & status",
+    "id": "spinner"
+  },
+  {
+    "name": "SplitButton",
+    "section": "Actions",
+    "id": "split-button"
+  },
+  {
+    "name": "SplitView",
+    "section": "Navigation",
+    "id": "split-view"
+  },
+  {
+    "name": "Status",
+    "section": "Feedback & status",
+    "id": "status"
+  },
+  {
+    "name": "Stepper",
+    "section": "Navigation",
+    "id": "stepper"
+  },
+  {
+    "name": "Surfaces",
+    "section": "Foundations",
+    "id": "surfaces"
+  },
+  {
+    "name": "Switch",
+    "section": "Forms",
+    "id": "switch"
+  },
+  {
+    "name": "Table",
+    "section": "Collections",
+    "id": "table"
+  },
+  {
+    "name": "Tabs",
+    "section": "Navigation",
+    "id": "tabs"
+  },
+  {
+    "name": "TagGroup",
+    "section": "Collections",
+    "id": "tag-group"
+  },
+  {
+    "name": "TagsInput",
+    "section": "Forms",
+    "id": "tags-input"
+  },
+  {
+    "name": "TextArea",
+    "section": "Forms",
+    "id": "text-area"
+  },
+  {
+    "name": "TextField",
+    "section": "Forms",
+    "id": "text-field"
+  },
+  {
+    "name": "Theme studio",
+    "section": "Tools",
+    "id": "theme-studio"
+  },
+  {
+    "name": "ThemeToggle",
+    "section": "Forms",
+    "id": "theme-toggle"
+  },
+  {
+    "name": "Tile",
+    "section": "Layout",
+    "id": "tile"
+  },
+  {
+    "name": "TimeField",
+    "section": "Pickers",
+    "id": "time-field"
+  },
+  {
+    "name": "Timeline",
+    "section": "Layout",
+    "id": "timeline"
+  },
+  {
+    "name": "Timer",
+    "section": "Feedback & status",
+    "id": "timer"
+  },
+  {
+    "name": "Toast",
+    "section": "Feedback & status",
+    "id": "toast"
+  },
+  {
+    "name": "ToggleButton",
+    "section": "Actions",
+    "id": "toggle-button"
+  },
+  {
+    "name": "TokenField",
+    "section": "Forms",
+    "id": "token-field"
+  },
+  {
+    "name": "Toolbar",
+    "section": "Actions",
+    "id": "toolbar"
+  },
+  {
+    "name": "Tooltip",
+    "section": "Overlays",
+    "id": "tooltip"
+  },
+  {
+    "name": "Trace",
+    "section": "Data & AI",
+    "id": "trace"
+  },
+  {
+    "name": "TransferList",
+    "section": "Collections",
+    "id": "transfer-list"
+  },
+  {
+    "name": "Tree",
+    "section": "Collections",
+    "id": "tree"
+  },
+  {
+    "name": "Typography",
+    "section": "Content",
+    "id": "typography"
+  },
+  {
+    "name": "VideoPlayer",
+    "section": "Media",
+    "id": "video-player"
+  }
+]
