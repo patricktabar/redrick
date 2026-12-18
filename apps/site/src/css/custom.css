@@ -41,9 +41,29 @@ body {
   color: var(--site-ink);
 }
 
-/* The navbar is glass: the octopus must be allowed to pass under it. */
-.navbar {
+/* The navbar is glass: the octopus must be allowed to pass under it.
+ *
+ * The blur lives on a pseudo-element, not on `.navbar`, because `backdrop-filter` (like `filter` and `transform`)
+ * makes an element the containing block for its fixed descendants — and the mobile drawer `.navbar-sidebar` is a
+ * fixed child of `.navbar`. With the filter on the navbar, the drawer's `top: 0; bottom: 0` resolved against the
+ * 59px navbar instead of the viewport: it opened as a 59px strip with a 0px list, so the hamburger looked dead. */
+/* The drawer is a surface, not a pane. Behind it is the hero, and the hero's headline and the navbar's own wordmark
+ * show through a translucent panel — at 0.78 the drawer's brand sat on top of the page's brand, which read as a ghost
+ * wordmark. A menu you can read the page through is a menu you cannot read. */
+.navbar-sidebar {
+  background-color: var(--site-bar);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   backdrop-filter: blur(12px);
+}
+
+.navbar {
   border-bottom: 1px solid var(--site-line);
 }
 
