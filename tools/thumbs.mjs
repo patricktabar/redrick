@@ -13,6 +13,7 @@
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
 import { readFile, mkdir, readdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,10 +79,26 @@ for (const entry of index.entries ? Object.values(index.entries) : []) {
  * `ClipboardButton`, the workshop calls the composition `Clipboard`. The alternative — renaming one to match the
  * other — is a change to the public surface for the sake of a screenshot.
  */
-const ALIASES = { clipboardbutton: 'clipboard' };
+const ALIASES = { clipboardbutton: 'clipboard', chartparts: 'parts' };
+
+/**
+ * The capture list is the documented families, not the React registry.
+ *
+ * The charts ship from `redrick-react-charts`, which has no registry export, so a workshop capture keyed to the
+ * registry had nothing to say about them and the gallery showed a monogram plate at card height. Every documented
+ * family has a page and a story; that is what a thumbnail is for.
+ */
+const documentedFamilies = JSON.parse(
+  readFileSync(join(root, 'apps', 'site', 'src', 'data', 'families.json'), 'utf8'),
+);
+const registryById = new Map(registry.map((family) => [family.id, family]));
+const captureList = documentedFamilies.map((entry) => ({
+  id: entry.id,
+  name: registryById.get(entry.id)?.name ?? entry.name,
+}));
 
 const byFamily = new Map();
-for (const family of registry) {
+for (const family of captureList) {
   const key = family.name.replace(/[\s-]/g, '').toLowerCase();
   const candidates = storiesByName.get(ALIASES[key] ?? key) ?? [];
   const story = candidates.find((c) => String(c.name).toLowerCase() === 'playground') ?? candidates[0];
