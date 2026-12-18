@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunkdocs||=[]).push([["a"],{"../../node_modules/.pnpm/@mdx-js+react@3.1.1_@types+react@19.3.2_react@19.3.1/node_modules/@mdx-js/react/index.js"(e,s,d){var r=d("../../node_modules/.pnpm/@mdx-js+react@3.1.1_@types+react@19.3.2_react@19.3.1/node_modules/@mdx-js/react/lib/index.js");d.d(s,{MDXProvider:()=>r.x})}}]);

@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["4f1"],{imX(e,a,t){t.r(a);var c=t("T");let r={name:"zodiac-taurus",size:24,node:[["circle",{cx:"12",cy:"15",r:"6",key:"lhqcmb"}],["path",{d:"M18 3A6 6 0 0 1 6 3",key:"1p399e"}]]};r.node;let i=(0,c.A)(r);t.d(a,{},{__iconData:r,default:i})}}]);
