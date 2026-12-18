@@ -69,6 +69,21 @@ const config: Config = {
       items: [
         { to: '/docs', label: 'Docs', position: 'left' },
         { to: '/docs/components', label: 'Components', position: 'left' },
+        // A menu, not a jump to one family. A single link would need a landing page, and a landing page added today
+        // lives only under `/docs/next` until the next release snapshots it — the menu would be broken on `/docs`,
+        // which is the path a reader actually lands on. These five routes exist in every published version.
+        {
+          type: 'dropdown' as const,
+          label: 'Charts',
+          position: 'left' as const,
+          items: [
+            { to: '/docs/components/line-chart', label: 'LineChart' },
+            { to: '/docs/components/bar-chart', label: 'BarChart' },
+            { to: '/docs/components/area-chart', label: 'AreaChart' },
+            { to: '/docs/components/scatter-chart', label: 'ScatterChart' },
+            { to: '/docs/components/chart-parts', label: 'Chart parts' },
+          ],
+        },
         { to: '/docs/mcp', label: 'MCP', position: 'left' },
         // Only when there is something to choose. Docusaurus renders a dropdown even with no archived version —
         // it shows a single entry called `Next` — so the item is added conditionally rather than left to the theme.
