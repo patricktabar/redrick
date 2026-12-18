@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
  * from the workshop by one rename.
  */
 function writeCategories(siteRoot) {
+  /** id -> { name, section }, straight from the story titles. */
+  const familiesById = {};
   const storiesDir = join(siteRoot, '..', 'docs', 'stories');
   const categories = {};
   for (const file of readdirSync(storiesDir)) {
@@ -52,12 +54,33 @@ function writeCategories(siteRoot) {
     const titles = [...source.matchAll(/title:\s*'([^']+)'/g)].map((match) => match[1]);
     const title = titles.find((value) => SECTIONS.includes(value.split('/')[0]));
     if (!title) continue;
-    categories[file.replace(/\.stories\.tsx$/, '')] = title.split('/')[0];
+    const id = file.replace(/\.stories\.tsx$/, '');
+    categories[id] = title.split('/')[0];
+    familiesById[id] = { name: title.split('/').slice(1).join('/'), section: title.split('/')[0] };
   }
   const dataDir = join(siteRoot, 'src', 'data');
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(join(dataDir, 'categories.json'), `${JSON.stringify(categories, null, 2)}\n`);
-  console.log(`[site] ${Object.keys(categories).length} families grouped by their Storybook section`);
+  /**
+   * The gallery's list is the workshop's, not the React registry's.
+   *
+   * `@patricktabar/redrick-react/registry` describes the component package, and the charts live in a different
+   * package — so a gallery built from the registry had no chart at all, and the section it was asked to show came
+   * back empty. Every family that has a story and a page exists here, whatever package it ships from; the registry
+   * is then used for what only it knows (parts and test status) and its absence is not an absence from the site.
+   */
+  const pageTitle = (id) => {
+    const file = join(siteRoot, '..', '..', 'content', 'docs', 'components', `${id}.md`);
+    if (!existsSync(file)) return null;
+    return /^title:\s*(.+)$/m.exec(readFileSync(file, 'utf8'))?.[1]?.trim() ?? null;
+  };
+  const families = Object.entries(familiesById).map(([id, entry]) => ({
+    ...entry,
+    id,
+    name: pageTitle(id) ?? entry.name,
+  }));
+  writeFileSync(join(dataDir, 'families.json'), `${JSON.stringify(families, null, 2)}\n`);
+  console.log(`[site] ${families.length} documented families, ${Object.keys(categories).length} grouped by section`);
 
   /**
    * Every family's Storybook ids, read from the workshop's own `index.json` rather than derived from the titles.

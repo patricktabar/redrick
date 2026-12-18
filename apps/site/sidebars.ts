@@ -90,6 +90,7 @@ const sidebars: SidebarsConfig = {
     'index',
     'mcp',
     'components/index',
+    'charts',
     ...PROSE.filter(([dir]) => proseGroup(dir).length).map(([dir, label]) => {
       const items = proseGroup(dir).map((entry) => entry.id);
       /**
