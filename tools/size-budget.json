@@ -21,10 +21,10 @@
     "assets": 2048
   },
   "redrick-mcp": {
-    "js": 22528,
+    "js": 23552,
     "css": 0,
     "assets": 219200,
-    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 21.0k -> 22.0k on the release that made the class gate read shape instead of names: the arbitrary-value resolver, the variant stripper and the layout-utility grammar \u2014 the difference between a gate a consumer trusts and one they learn to ignore"
+    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 22.0k -> 23.0k on the release that made the colour rule read shape and context (comment stripping, the colour-context test, manifest and rgb() handling) and split the single charts page into five, which the catalogue carries"
   },
   "redrick-react": {
     "js": 145000,

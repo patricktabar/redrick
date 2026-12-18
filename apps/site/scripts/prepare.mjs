@@ -118,10 +118,53 @@ function writeCategories(siteRoot) {
   console.log(`[site] ${thumbs.length} families have a thumbnail`);
 }
 
+
+/**
+ * `content/docs` with the canvas markers turned into elements.
+ *
+ * The prose is written once, in `content/docs`, and three things render it: Storybook (whose DocPage reads the marker
+ * out of the raw text), the MCP server (which serves the text), and this site. Only the site needs the marker to be an
+ * element, because only the site has to actually mount something where it sits — so the copy happens here, at the last
+ * moment, and the original stays the one file anyone edits.
+ */
+function writeContent(siteRoot) {
+  const source = join(siteRoot, '..', '..', 'content', 'docs');
+  const target = join(siteRoot, '.content', 'docs');
+  rmSync(join(siteRoot, '.content'), { recursive: true, force: true });
+
+  let rewritten = 0;
+  const copy = (from, to) => {
+    mkdirSync(to, { recursive: true });
+    for (const entry of readdirSync(from, { withFileTypes: true })) {
+      const fromPath = join(from, entry.name);
+      const toPath = join(to, entry.name);
+      if (entry.isDirectory()) {
+        copy(fromPath, toPath);
+        continue;
+      }
+      if (!entry.name.endsWith('.md') && !entry.name.endsWith('.mdx')) {
+        cpSync(fromPath, toPath);
+        continue;
+      }
+      const family = entry.name.replace(/\.mdx?$/, '');
+      const text = readFileSync(fromPath, 'utf8');
+      const next = text.replace(/<!--\s*canvas:\s*(.+?)\s*-->/g, (_match, name) => {
+        rewritten += 1;
+        return `<Canvas name="${String(name).trim()}" family="${family}" />`;
+      });
+      writeFileSync(toPath, next);
+    }
+  };
+
+  copy(source, target);
+  console.log(`[site] content copied to .content/docs, ${rewritten} canvas markers bound`);
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(here, '..');
 
 writeCategories(siteRoot);
+writeContent(siteRoot);
 const target = join(siteRoot, 'static', 'studio-app');
 const sources = [
   join(siteRoot, '..', 'theme-studio', 'dist'),

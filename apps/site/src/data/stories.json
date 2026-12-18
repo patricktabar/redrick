@@ -3110,11 +3110,6 @@
     "docs": "data-ai-artifact--docs",
     "stories": []
   },
-  "charts.mdx": {
-    "title": "Data & AI/Charts",
-    "docs": "data-ai-charts--docs",
-    "stories": []
-  },
   "commit.mdx": {
     "title": "Data & AI/Commit",
     "docs": "data-ai-commit--docs",
@@ -3169,44 +3164,6 @@
       {
         "name": "Document",
         "id": "data-ai-artifact--document"
-      }
-    ]
-  },
-  "charts": {
-    "title": "Data & AI/Charts",
-    "docs": null,
-    "stories": [
-      {
-        "name": "Line",
-        "id": "data-ai-charts--line"
-      },
-      {
-        "name": "Bars",
-        "id": "data-ai-charts--bars"
-      },
-      {
-        "name": "Stacked",
-        "id": "data-ai-charts--stacked"
-      },
-      {
-        "name": "Area",
-        "id": "data-ai-charts--area"
-      },
-      {
-        "name": "Single Series",
-        "id": "data-ai-charts--single-series"
-      },
-      {
-        "name": "Scatter",
-        "id": "data-ai-charts--scatter"
-      },
-      {
-        "name": "Sequential",
-        "id": "data-ai-charts--sequential"
-      },
-      {
-        "name": "With Reference",
-        "id": "data-ai-charts--with-reference"
       }
     ]
   },
@@ -3313,9 +3270,34 @@
     "docs": "charts-activityring--docs",
     "stories": []
   },
+  "area-chart.mdx": {
+    "title": "Charts/AreaChart",
+    "docs": "charts-areachart--docs",
+    "stories": []
+  },
+  "bar-chart.mdx": {
+    "title": "Charts/BarChart",
+    "docs": "charts-barchart--docs",
+    "stories": []
+  },
   "beam.mdx": {
     "title": "Charts/Beam",
     "docs": "charts-beam--docs",
+    "stories": []
+  },
+  "chart-parts.mdx": {
+    "title": "Charts/Parts",
+    "docs": "charts-parts--docs",
+    "stories": []
+  },
+  "line-chart.mdx": {
+    "title": "Charts/LineChart",
+    "docs": "charts-linechart--docs",
+    "stories": []
+  },
+  "scatter-chart.mdx": {
+    "title": "Charts/ScatterChart",
+    "docs": "charts-scatterchart--docs",
     "stories": []
   },
   "activity-ring": {
@@ -3336,6 +3318,42 @@
       }
     ]
   },
+  "area-chart": {
+    "title": "Charts/AreaChart",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Area",
+        "id": "charts-areachart--area"
+      },
+      {
+        "name": "Single",
+        "id": "charts-areachart--single"
+      }
+    ]
+  },
+  "bar-chart": {
+    "title": "Charts/BarChart",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Bars",
+        "id": "charts-barchart--bars"
+      },
+      {
+        "name": "Stacked",
+        "id": "charts-barchart--stacked"
+      },
+      {
+        "name": "Sequential",
+        "id": "charts-barchart--sequential"
+      },
+      {
+        "name": "With Reference",
+        "id": "charts-barchart--with-reference"
+      }
+    ]
+  },
   "beam": {
     "title": "Charts/Beam",
     "docs": null,
@@ -3351,6 +3369,48 @@
       {
         "name": "Colour And Speed",
         "id": "charts-beam--colour-and-speed"
+      }
+    ]
+  },
+  "chart-parts": {
+    "title": "Charts/Parts",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Frame",
+        "id": "charts-parts--frame"
+      },
+      {
+        "name": "Table",
+        "id": "charts-parts--table"
+      }
+    ]
+  },
+  "line-chart": {
+    "title": "Charts/LineChart",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Line",
+        "id": "charts-linechart--line"
+      },
+      {
+        "name": "Single Series",
+        "id": "charts-linechart--single-series"
+      },
+      {
+        "name": "Dashboard Card",
+        "id": "charts-linechart--dashboard-card"
+      }
+    ]
+  },
+  "scatter-chart": {
+    "title": "Charts/ScatterChart",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Scatter",
+        "id": "charts-scatterchart--scatter"
       }
     ]
   },

@@ -203,3 +203,35 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* A live story, framed. The bar under it is the way out to the workshop when the frame is not enough. */
+.canvas {
+  margin: 1.5rem 0;
+  border: 1px solid var(--rdk-color-border-subtle, #e6e1dd);
+  border-radius: var(--rdk-radius-card, 12px);
+  overflow: hidden;
+  background: var(--rdk-color-bg-raised, #fffdfc);
+}
+
+.canvas__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.canvas__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--rdk-color-border-subtle, #e6e1dd);
+  font-size: 0.75rem;
+}
+
+.canvas-missing {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--rdk-color-fg-danger, #b3232d);
+  background: var(--rdk-color-bg-sunken, #faf6f4);
+  font-size: 0.875rem;
+}
