@@ -2,6 +2,7 @@ import { Button as RACButton, type ButtonProps as RACButtonProps } from 'react-a
 import { forwardRef, type ReactNode } from 'react';
 import { Spinner } from '../spinner/spinner.tsx';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './button.css';
 
 export const BUTTON_EMPHASES = ['solid', 'soft', 'surface', 'outline', 'ghost', 'gradient'] as const;
@@ -87,6 +88,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
               : 'accent'
             : undefined
       }
+      data-rdk-part={markedName('rdk-button')}
       data-tone={tone}
       data-size={size}
       data-icon-only={isIconOnly ? 'true' : undefined}
@@ -106,12 +108,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {/* Pending replaces the visible content with the spinner and keeps the label in the DOM as a
           measuring stick: the button must not change width while it works. */}
       <span
-        className='rdk-button__content'
+        {...part('rdk-button__content')}
         data-hidden={isPending ? 'true' : undefined}
       >
         {startIcon ? (
           <span
-            className='rdk-button__icon'
+            {...part('rdk-button__icon')}
             aria-hidden='true'
           >
             {startIcon}
@@ -119,10 +121,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         ) : null}
         {/* The label is its own box so it can be the part that truncates: a text node in a flex container is an
             anonymous item with no style of its own, so `text-overflow` never reaches it. */}
-        <span className='rdk-button__label'>{children}</span>
+        <span {...part('rdk-button__label')}>{children}</span>
         {endIcon ? (
           <span
-            className='rdk-button__icon'
+            {...part('rdk-button__icon')}
             aria-hidden='true'
           >
             {endIcon}
