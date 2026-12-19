@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './card.css';
 
 export const CARD_ORIENTATIONS = ['vertical', 'horizontal'] as const;
@@ -98,7 +98,7 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function Card(
   const surface = (
     <div
       ref={ref}
-      className={cx('rdk-card', className)}
+      {...part('rdk-card', className)}
       data-orientation={orientation}
       data-tone={tone}
       data-padding={padding}
@@ -122,11 +122,11 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function Card(
    */
   return (
     <div
-      className='rdk-card-frame'
+      {...part('rdk-card-frame')}
       data-linked=''
     >
       <a
-        className='rdk-card__anchor'
+        {...part('rdk-card__anchor')}
         href={href}
         aria-label={label}
       />
@@ -142,7 +142,7 @@ const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(function CardMedia(
   return (
     <div
       ref={ref}
-      className={cx('rdk-card__media', className)}
+      {...part('rdk-card__media', className)}
       data-aspect={aspect}
       data-fit={fit}
       data-scrim={scrim ? '' : undefined}
@@ -161,17 +161,17 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(function CardHead
   return (
     <div
       ref={ref}
-      className={cx('rdk-card__header', className)}
+      {...part('rdk-card__header', className)}
       {...props}
     >
-      {eyebrow ? <span className='rdk-card__eyebrow'>{eyebrow}</span> : null}
+      {eyebrow ? <span {...part('rdk-card__eyebrow')}>{eyebrow}</span> : null}
       {title || actions ? (
-        <div className='rdk-card__title-row'>
-          {title ? <span className='rdk-card__title'>{title}</span> : null}
-          {actions ? <div className='rdk-card__title-actions'>{actions}</div> : null}
+        <div {...part('rdk-card__title-row')}>
+          {title ? <span {...part('rdk-card__title')}>{title}</span> : null}
+          {actions ? <div {...part('rdk-card__title-actions')}>{actions}</div> : null}
         </div>
       ) : null}
-      {description ? <p className='rdk-card__description'>{description}</p> : null}
+      {description ? <p {...part('rdk-card__description')}>{description}</p> : null}
       {children}
     </div>
   );
@@ -181,7 +181,7 @@ const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(function CardBody({ c
   return (
     <div
       ref={ref}
-      className={cx('rdk-card__body', className)}
+      {...part('rdk-card__body', className)}
       {...props}
     />
   );
@@ -191,7 +191,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(function CardFoot
   return (
     <div
       ref={ref}
-      className={cx('rdk-card__footer', className)}
+      {...part('rdk-card__footer', className)}
       {...props}
     />
   );
