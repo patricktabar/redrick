@@ -2,6 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import 'overlayscrollbars/overlayscrollbars.css';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './scroll-area.css';
 
 export const SCROLL_AREA_ORIENTATIONS = ['vertical', 'horizontal', 'both'] as const;
@@ -49,6 +50,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
   ref,
 ) {
   const shared = {
+    'data-rdk-part': markedName('rdk-scroll-area'),
     'data-orientation': orientation,
     'data-fade': fade === 'none' ? undefined : fade,
     className: cx(
@@ -86,7 +88,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       ref={ref}
       {...shared}
     >
-      <div className='rdk-scroll-area__viewport'>{children}</div>
+      <div {...part('rdk-scroll-area__viewport')}>{children}</div>
     </div>
   );
 });

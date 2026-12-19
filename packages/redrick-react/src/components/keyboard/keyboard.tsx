@@ -1,6 +1,6 @@
 import { Keyboard as RACKeyboard } from 'react-aria-components';
 import { forwardRef, type ComponentProps } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './keyboard.css';
 
 export const KEYBOARD_SIZES = ['sm', 'md'] as const;
@@ -19,7 +19,7 @@ export const Keyboard = forwardRef<HTMLElement, RedrickKeyboardProps>(function K
     <RACKeyboard
       ref={ref}
       data-size={size}
-      className={cx('rdk-kbd', className)}
+      {...part('rdk-kbd', className)}
       {...props}
     />
   );

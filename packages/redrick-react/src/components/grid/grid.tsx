@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './grid.css';
 
 export const GRID_GAPS = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -53,7 +53,7 @@ export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
   return (
     <div
       ref={ref}
-      className={cx('rdk-grid', className)}
+      {...part('rdk-grid', className)}
       data-gap={gap}
       data-align={align}
       data-fixed={columns ? '' : undefined}

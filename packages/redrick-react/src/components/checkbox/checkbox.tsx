@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './checkbox.css';
 
@@ -17,7 +18,7 @@ export interface CheckboxProps extends Omit<RACCheckboxProps, 'children'> {
 
 const Box = () => (
   <span
-    className='rdk-checkbox__box'
+    {...part('rdk-checkbox__box')}
     aria-hidden='true'
   />
 );
@@ -30,6 +31,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
     <RACCheckbox
       ref={ref}
       data-size={size}
+      data-rdk-part={markedName('rdk-checkbox')}
       className={(renderProps) =>
         cx('rdk-checkbox', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -56,6 +58,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps2>(fun
   return (
     <RACCheckboxGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-checkbox-group')}
       className={(renderProps) =>
         cx('rdk-checkbox-group', typeof className === 'function' ? className(renderProps) : className)
       }

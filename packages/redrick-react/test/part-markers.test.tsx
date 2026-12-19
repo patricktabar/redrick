@@ -1,8 +1,18 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
+import { Bubble } from '../src/components/bubble/index.ts';
 import { Button } from '../src/components/button/index.ts';
 import { Card } from '../src/components/card/index.ts';
+import { Checkbox } from '../src/components/checkbox/index.ts';
+import { CodeEditor } from '../src/components/code-editor/index.ts';
+import { Grid } from '../src/components/grid/index.ts';
+import { Keyboard } from '../src/components/keyboard/index.ts';
+import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
+import { Radio, RadioGroup } from '../src/components/radio/index.ts';
+import { ScrollArea } from '../src/components/scroll-area/index.ts';
+import { Separator } from '../src/components/separator/index.ts';
+import { ToggleButton } from '../src/components/toggle-button/index.ts';
 import { part } from '../src/lib/part.ts';
 
 /**
@@ -14,10 +24,13 @@ import { part } from '../src/lib/part.ts';
  *
  * The rule is the one the issue states, and it is checked structurally rather than by listing selectors: any
  * element whose class list carries an `rdk-` token that is *not* a modifier (`rdk-button--solid` is a state, not
- * a part) must carry `data-rdk-part`, and the value must be that token without the prefix.
+ * a part) must carry `data-rdk-part`, and the value must be one of the tokens that element actually carries.
  *
- * Families are added to `SWEPT` as the sweep reaches them. A family that is not in the list can still mark its
- * parts — the assertion simply does not visit it yet.
+ * The value does not have to start with the family name — `Keyboard` renders `.rdk-kbd` and `ToggleButton`
+ * renders `.rdk-toggle` beside `.rdk-button` — because the marker mirrors the class, and the class is the truth.
+ *
+ * Families join `SWEPT` as the sweep reaches them. A family that is not in the list can still mark its parts;
+ * the assertion simply does not visit it yet.
  */
 const SWEPT: { family: string; render: () => ReactElement }[] = [
   {
@@ -52,6 +65,47 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       </Card>
     ),
   },
+  {
+    family: 'scroll-area',
+    render: () => (
+      <ScrollArea style={{ height: 80 }}>
+        <div style={{ height: 400 }}>x</div>
+      </ScrollArea>
+    ),
+  },
+  { family: 'checkbox', render: () => <Checkbox>Accept</Checkbox> },
+  {
+    family: 'radio',
+    render: () => (
+      <RadioGroup aria-label='Pick one'>
+        <Radio value='a'>A</Radio>
+      </RadioGroup>
+    ),
+  },
+  { family: 'toggle-button', render: () => <ToggleButton>Bold</ToggleButton> },
+  { family: 'bubble', render: () => <Bubble>Hello</Bubble> },
+  {
+    family: 'code-editor',
+    render: () => (
+      <CodeEditor
+        label='Snippet'
+        defaultValue='x = 1'
+        height={120}
+      />
+    ),
+  },
+  {
+    family: 'grid',
+    render: () => (
+      <Grid columns={2}>
+        <div>a</div>
+        <div>b</div>
+      </Grid>
+    ),
+  },
+  { family: 'keyboard', render: () => <Keyboard>⌘K</Keyboard> },
+  { family: 'pattern', render: () => <Pattern variant={PATTERN_VARIANTS[0]} /> },
+  { family: 'separator', render: () => <Separator /> },
 ];
 
 const isPartToken = (name: string): boolean => /^rdk-[a-z0-9-]+$/.test(name) && !name.includes('--');
@@ -65,6 +119,7 @@ describe('every part says which part it is', () => {
   it.each(SWEPT)('$family: no part is marked with a class alone', ({ family, render: view }) => {
     const { container } = render(view());
     const unmarked: string[] = [];
+    let markedCount = 0;
 
     for (const element of container.querySelectorAll<HTMLElement>('*')) {
       const tokens = [...element.classList].filter(isPartToken);
@@ -75,12 +130,13 @@ describe('every part says which part it is', () => {
         unmarked.push(`${tokens.join(' ')} <${element.tagName.toLowerCase()}>`);
         continue;
       }
+      markedCount += 1;
       // The value has to name a token the element actually carries; a marker pointing at another family is a
       // marker that lies about the element.
       expect(tokens.map((token) => token.replace(/^rdk-/, ''))).toContain(marked);
-      expect(marked.startsWith(family)).toBe(true);
     }
 
     expect(unmarked, `unmarked parts in ${family}`).toEqual([]);
+    expect(markedCount, `${family} rendered no marked part`).toBeGreaterThan(0);
   });
 });

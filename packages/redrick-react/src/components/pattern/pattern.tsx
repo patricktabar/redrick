@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './pattern.css';
 
 /**
@@ -50,7 +50,7 @@ export function Pattern({ variant, size = 16, intensity = 'subtle', className, s
   return (
     <div
       aria-hidden='true'
-      className={cx('rdk-pattern', `rdk-pattern--${variant}`, `rdk-pattern--${intensity}`, className)}
+      {...part('rdk-pattern', `rdk-pattern--${variant}`, `rdk-pattern--${intensity}`, className)}
       style={{ ...style, '--rdk-pattern-size': `${size}px` } as CSSProperties}
     />
   );
