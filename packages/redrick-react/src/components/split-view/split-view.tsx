@@ -9,6 +9,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './split-view.css';
 
 export interface SplitViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -98,13 +99,14 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
+      data-rdk-part={markedName('rdk-split-view')}
       className={cx('rdk-split-view', className)}
       style={{ '--rdk-split-size': `${current}%` } as React.CSSProperties}
       {...props}
     >
-      <div className='rdk-split-view__pane'>{children[0]}</div>
+      <div {...part('rdk-split-view__pane')}>{children[0]}</div>
       <div
-        className='rdk-split-view__handle'
+        {...part('rdk-split-view__handle')}
         role='separator'
         tabIndex={0}
         aria-label={label}
@@ -117,7 +119,7 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
         onKeyDown={onKeyDown}
         onDoubleClick={() => commit(defaultValue)}
       />
-      <div className='rdk-split-view__pane'>{children[1]}</div>
+      <div {...part('rdk-split-view__pane')}>{children[1]}</div>
     </div>
   );
 });

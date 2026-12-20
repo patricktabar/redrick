@@ -1,6 +1,7 @@
 import { forwardRef, useMemo, type HTMLAttributes } from 'react';
 import qrcode from 'qrcode-generator';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './qr-code.css';
 
 export type QrErrorCorrection = 'L' | 'M' | 'Q' | 'H';
@@ -48,11 +49,12 @@ const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-qr-code')}
       className={cx('rdk-qr-code', className)}
       {...props}
     >
       <svg
-        className='rdk-qr-code__canvas'
+        {...part('rdk-qr-code__canvas')}
         viewBox={`0 0 ${modules} ${modules}`}
         width={size}
         height={size}
@@ -70,7 +72,7 @@ const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
           fill='var(--rdk-color-neutral-12)'
         />
       </svg>
-      {caption ? <span className='rdk-qr-code__caption'>{caption}</span> : null}
+      {caption ? <span {...part('rdk-qr-code__caption')}>{caption}</span> : null}
     </div>
   );
 });

@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './message-scroller.css';
 
 interface ScrollerContext {
@@ -102,18 +103,19 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
     <Context.Provider value={{ viewportRef, stickRef, peek }}>
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-scroller')}
         className={cx('rdk-scroller', className)}
         {...props}
       >
         <div
           ref={viewportRef}
-          className='rdk-scroller__viewport'
+          {...part('rdk-scroller__viewport')}
           role='region'
           aria-label={label}
           tabIndex={0}
         >
           <div
-            className='rdk-scroller__content'
+            {...part('rdk-scroller__content')}
             role='log'
             aria-live='polite'
             aria-relevant='additions'
@@ -124,7 +126,7 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
         {!hideJumpButton && !atBottom ? (
           <button
             type='button'
-            className='rdk-scroller__jump'
+            {...part('rdk-scroller__jump')}
             onClick={jumpToEnd}
           >
             {labels?.jump ?? 'Jump to latest'}
@@ -167,6 +169,7 @@ const Item = forwardRef<HTMLDivElement, MessageScrollerItemProps>(function Messa
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
+      data-rdk-part={markedName('rdk-scroller__item')}
       className={cx('rdk-scroller__item', className)}
       {...props}
     >

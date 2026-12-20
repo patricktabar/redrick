@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Button } from '../button/button.tsx';
 import './timer.css';
 
@@ -119,13 +120,14 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-timer')}
       className={cx('rdk-timer', className)}
       data-size={size}
       data-status={countdown.status}
     >
-      {label ? <span className='rdk-timer__label'>{label}</span> : null}
+      {label ? <span {...part('rdk-timer__label')}>{label}</span> : null}
       <span
-        className='rdk-timer__digits'
+        {...part('rdk-timer__digits')}
         role='timer'
         aria-label={label ? `${label} timer` : (labels?.name ?? 'Timer')}
       >
@@ -133,17 +135,17 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
       </span>
       {progress ? (
         <span
-          className='rdk-timer__track'
+          {...part('rdk-timer__track')}
           aria-hidden='true'
         >
           <span
-            className='rdk-timer__bar'
+            {...part('rdk-timer__bar')}
             style={{ inlineSize: `${ratio * 100}%` }}
           />
         </span>
       ) : null}
       {controls ? (
-        <div className='rdk-timer__controls'>
+        <div {...part('rdk-timer__controls')}>
           {running ? (
             <Button
               emphasis='outline'
@@ -173,7 +175,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
         </div>
       ) : null}
       <span
-        className='rdk-timer__sr'
+        {...part('rdk-timer__sr')}
         aria-live='polite'
       >
         {announcement}
