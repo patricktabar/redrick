@@ -22,6 +22,7 @@ import type { DateValue } from '@internationalized/date';
 import { forwardRef, useContext, type ReactNode } from 'react';
 import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import '../date-field/date-field.css';
@@ -35,6 +36,7 @@ const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue> & { size
       <RACDateRangePicker
         ref={ref}
         data-size={size}
+        data-rdk-part={markedName('rdk-daterange')}
         className={(renderProps) =>
           cx('rdk-datepicker', 'rdk-daterange', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -48,6 +50,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateRangePickerL
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-date__label')}
       className={cx('rdk-date__label', className)}
       {...props}
     />
@@ -58,6 +61,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function DateRangePickerGro
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx(
           'rdk-date__group',
@@ -78,6 +82,7 @@ const StartInput = forwardRef<HTMLDivElement, DateInputProps>(function DateRange
     <RACDateInput
       ref={ref}
       slot='start'
+      data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx(
           'rdk-date__input',
@@ -95,6 +100,7 @@ const EndInput = forwardRef<HTMLDivElement, DateInputProps>(function DateRangePi
     <RACDateInput
       ref={ref}
       slot='end'
+      data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx(
           'rdk-date__input',
@@ -114,6 +120,7 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DateRangeP
   return (
     <RACDateSegment
       ref={ref}
+      data-rdk-part={markedName('rdk-date__segment')}
       className={(renderProps) =>
         cx('rdk-date__segment', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -129,6 +136,7 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DateRange
   return (
     <RACButton
       ref={ref}
+      data-rdk-part={markedName('rdk-datepicker__button')}
       className={(renderProps) =>
         cx('rdk-datepicker__button', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -144,6 +152,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function DateRangePicke
     <RPopover.Root
       ref={ref}
       offset={4}
+      data-rdk-part={markedName('rdk-datepicker__popover')}
       className={(renderProps) =>
         cx('rdk-datepicker__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -174,6 +183,7 @@ const Presets = forwardRef<HTMLDivElement, { className?: string; presets: DatePr
         ref={ref}
         role='group'
         aria-label={label}
+        data-rdk-part={markedName('rdk-daterange__presets')}
         className={cx('rdk-daterange__presets', className)}
         {...props}
       >
@@ -183,7 +193,7 @@ const Presets = forwardRef<HTMLDivElement, { className?: string; presets: DatePr
             <button
               key={preset.id}
               type='button'
-              className='rdk-daterange__preset'
+              {...part('rdk-daterange__preset')}
               aria-pressed={active}
               onClick={() => {
                 state.setValue({ start: preset.start, end: preset.end });
@@ -207,6 +217,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function DateRangePickerD
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-date__hint')}
       className={cx('rdk-date__hint', className)}
       {...props}
     />
@@ -217,6 +228,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DateRangePick
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-date__error')}
       className={(renderProps) =>
         cx('rdk-date__error', typeof className === 'function' ? className(renderProps) : className)
       }
