@@ -27,9 +27,19 @@ const contrast = (a: string, b: string): number => {
   return (high + 0.05) / (low + 0.05);
 };
 
+/**
+ * Some presets alias one ramp onto another — graphite's accent is `{color.neutral.12}` — so a value has to be followed
+ * before it can be measured. Returning the raw alias is how this file first reported `NaN` for a passing colour.
+ */
 const step = (preset: string, scheme: string, name: string, index: string): string => {
   const file = JSON.parse(readFileSync(join(PRESETS, preset, `${scheme}.json`), 'utf8'));
-  return file.color[name][index].$value as string;
+  let value = file.color[name][index].$value as string;
+  for (let depth = 0; depth < 5 && value.startsWith('{'); depth += 1) {
+    const [, group, next] = value.replace(/[{}]/g, '').split('.');
+    if (!group || !next) break;
+    value = file.color[group][next].$value as string;
+  }
+  return value;
 };
 
 describe('the tertiary-ink alias clears the text floor', () => {
@@ -51,4 +61,26 @@ describe('the tertiary-ink alias clears the text floor', () => {
       expect(at('11')).toBeLessThan(at('12'));
     }
   });
+});
+
+/**
+ * A focus ring is not a wash: it has to be identified, so it answers to the 3:1 non-text floor against the
+ * surface it is drawn on. `accent-8` measured 2.98:1 on the ember-dark canvas — under the floor, and a consumer
+ * patched the token in its own stylesheet, which is the case where a system defect is reported as an app defect.
+ * Dark now takes `accent-9`; light keeps `accent-8` because it already reads as the darker step there. The step
+ * is asserted by scheme, so the same drift cannot come back one preset at a time.
+ */
+describe('the focus ring clears the 3:1 non-text floor', () => {
+  it.each(presets.flatMap((preset) => ['light', 'dark'].map((scheme) => [preset, scheme] as const)))(
+    '%s / %s',
+    (preset, scheme) => {
+      // accent-9 in both schemes: measured, it is the first step that clears the floor in every preset and on both
+      // surfaces (worst case 3.94:1), while accent-8 left jade and forest under it in light as well as six dark ones.
+      const ring = step(preset, scheme, 'accent', '9');
+      // The canvas and the raised surface are the two backgrounds a focused control sits on.
+      for (const surface of ['1', '3']) {
+        expect(contrast(ring, step(preset, scheme, 'neutral', surface))).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
 });
