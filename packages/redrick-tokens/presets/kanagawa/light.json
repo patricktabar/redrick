@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#725e8c",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#9f4141",
+        "$description": "Owner-chosen brick red. 5.88:1 on the canvas — the first chosen value that clears the floor as given. 19 degrees from the danger ramp, which is the closest a passing colour has come; against this family's blue accent it reads as a deliberate second voice rather than an error."
       }
     }
   },

@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#56b6a4",
-        "$description": "Owner-chosen mint. Measured 2.26:1 on the canvas at the eyebrow size (the lowest of the set), 44 degrees from the success ramp and 34 from this family's own blue accent. A passing step of the same hue is #007465 (5.30:1)."
+        "$value": "#007465",
+        "$description": "Owner-chosen mint at L .50 — same hue as 56B6A4, darkened to clear the floor (5.30:1)."
       }
     }
   },
