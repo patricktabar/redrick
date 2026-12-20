@@ -26,7 +26,7 @@ colors:
   danger-ink: "#834025"
   success: "#548138"
   warning: "#b17822"
-  focus-ring: "#e44349"
+  focus-ring: "#c33a3f"
   tooltip-surface: "#121010"
   tooltip-ink: "#fffffe"
   glass: "color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent)"
@@ -281,7 +281,7 @@ in both. The emitted variants are in `dist/themes/`: thirteen families, two sche
 | `danger-ink` | #f2a588 |
 | `success` | #6d9b52 |
 | `warning` | #905d00 |
-| `focus-ring` | #c1192d |
+| `focus-ring` | #e25858 |
 | `tooltip-surface` | #444241 |
 | `tooltip-ink` | #e9e7e7 |
 | `glass` | color-mix(in oklab, var(--rdk-color-neutral-1) 46%, transparent) |

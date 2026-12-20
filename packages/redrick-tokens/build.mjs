@@ -72,6 +72,17 @@ const tooltipTones = (scheme) =>
     ? { bg: '{color.neutral.6}', fg: '{color.neutral.12}' }
     : { bg: '{color.neutral.12}', fg: '{color.neutral.1}' };
 
+/**
+ * The focus ring has one job the hover wash does not: it has to be *identified*, so it answers to the 3:1
+ * non-text floor against the surface it is drawn on, not to "one step lighter than the fill".
+ *
+ * accent-8 measured 2.98:1 on the ember-dark canvas and 2.98:1 on jade's light neutral-3 — the same failure mirrored,
+ * so moving dark alone would have left two light presets under the floor. Measured across all thirteen presets and both
+ * schemes, accent-9 is the first step that clears it everywhere: worst case 3.94:1 (jade light), against 2.87 for the
+ * lowest accent-8 case. One step for both schemes is a rule; a per-preset exception list is not.
+ */
+const focusRing = () => '{color.accent.9}';
+
 for (const variant of manifest.variants) {
   /*
    * `color-scheme` belongs to the block, not to the page: a theme file has to carry it or a dark
@@ -113,6 +124,15 @@ for (const variant of manifest.variants) {
       label: { $type: 'color', $value: '{color.support.10}' },
     };
   }
+  /*
+   * The focus ring has to be *identified*, so it answers to the 3:1 non-text floor rather than to "one step lighter than
+   * the fill". accent-8 measured 2.98:1 on ember's dark canvas and on jade's light one; accent-9 is the first step that
+   * clears the floor in every preset and both schemes.
+   */
+  themeTokens.color.focus = {
+    ...themeTokens.color.focus,
+    ring: { $type: 'color', $value: focusRing() },
+  };
   await new StyleDictionary(
     config({ tokens: themeTokens, destination: `themes/${variant.id}.css`, blocks }),
   ).buildAllPlatforms();
