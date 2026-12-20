@@ -45,6 +45,35 @@
     box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
+  /*
+   * Autofill is the browser painting a background we own. Chrome ignores `background` and `background-clip` here, so
+   * the only reliable cover is a 1000px inset shadow filled with the control's own background colour. Without it a
+   * themed control turns pale blue in light (`rgb(232, 240, 254)`) and a bright rectangle in dark — on login,
+   * checkout and address fields, which is where autofill lives.
+   *
+   * The `:focus` variants are listed because the focused rule above declares its own shadow and would otherwise
+   * replace the cover; the last rule restates both shadows so autofill plus keyboard focus keeps the ring.
+   */
+  .rdk-field__control:-webkit-autofill,
+  .rdk-field__control:-webkit-autofill:hover,
+  .rdk-field__control:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--rdk-color-fg-default);
+    caret-color: var(--rdk-color-fg-default);
+    box-shadow: inset 0 0 0 1000px var(--rdk-field-control-bg);
+  }
+
+  /* Firefox's half of the same trick, and the only motion in this family: an instant transition keeps the painted
+   * autofill colour from coming back, so it is offered only to people who have not asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rdk-field__control:-webkit-autofill {
+      transition: background-color 9999s ease-out;
+    }
+  }
+
+  .rdk-field__control[data-focus-visible]:-webkit-autofill {
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring), inset 0 0 0 1000px var(--rdk-field-control-bg);
+  }
+
   .rdk-field__control[data-invalid] {
     border-color: var(--rdk-tone-danger-border);
   }
@@ -72,6 +101,17 @@
   .rdk-field__group:focus-within {
     border-color: var(--rdk-color-focus-ring);
     box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
+  }
+
+  /*
+   * One ring, one meaning. The group rule clears the control's border and outline but not its box-shadow, so a
+   * focused control inside a group painted two rings — the group's rounded one and the input's square one, both 1px
+   * and both from this sheet. The second selector is not redundant: it keeps the intent legible if the group rule is
+   * ever reordered, and says the suppression is deliberate rather than an omission.
+   */
+  .rdk-field__group .rdk-field__control,
+  .rdk-field__group .rdk-field__control[data-focus-visible] {
+    box-shadow: none;
   }
 
   .rdk-field__group .rdk-field__control {
