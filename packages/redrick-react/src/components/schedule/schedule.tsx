@@ -648,23 +648,27 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
       <span {...part('rdk-schedule__day-number')}>{day.getDate()}</span>
       <div {...part('rdk-schedule__chips')}>
         {shown.map((event) => {
-          const time = new Intl.DateTimeFormat(api.locale, {
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(event.start);
+          // An all-day event has no time to show: week/day sends it to the all-day lane, so month has to agree or the
+          // same event reads "00:00 DURC in scadenza" in one view and "DURC in scadenza" in the other.
+          const time = event.allDay
+            ? null
+            : new Intl.DateTimeFormat(api.locale, {
+                hour: '2-digit',
+                minute: '2-digit',
+              }).format(event.start);
           return (
             <span
               key={event.id}
               {...part('rdk-schedule__chip')}
               data-tone={event.tone ?? 'neutral'}
-              title={`${event.title} · ${time}`}
+              title={time ? `${event.title} · ${time}` : event.title}
               tabIndex={0}
             >
               <span
                 {...part('rdk-schedule__chip-dot')}
                 aria-hidden='true'
               />
-              <span {...part('rdk-schedule__chip-time')}>{time}</span>
+              {time ? <span {...part('rdk-schedule__chip-time')}>{time}</span> : null}
               <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
             </span>
           );

@@ -106,6 +106,28 @@ describe('Schedule', () => {
     expect(onGrid.join(' ')).not.toContain('DURC');
   });
 
+  it('does not put a time on an all-day event in the month grid', () => {
+    // The month branch had no `allDay` exclusion, so the same event read "00:00 DURC in scadenza" here and
+    // "DURC in scadenza" in week view — one event, two stories, and the wrong one on the default view.
+    const { container } = render(<Surface />);
+    const chip = [...container.querySelectorAll('.rdk-schedule__chip')].find((node) =>
+      node.textContent?.includes('DURC'),
+    );
+    expect(chip).toBeTruthy();
+    expect(chip?.textContent).not.toMatch(/\d{2}:\d{2}/);
+    expect(chip?.querySelector('.rdk-schedule__chip-time')).toBeNull();
+    // The tooltip interpolated the same time, so it announced 00:00 as well.
+    expect(chip?.getAttribute('title')).toBe('DURC in scadenza');
+  });
+
+  it('still puts a time on a timed event in the month grid', () => {
+    const { container } = render(<Surface />);
+    const chip = [...container.querySelectorAll('.rdk-schedule__chip')].find((node) =>
+      node.textContent?.includes('Sopralluogo'),
+    );
+    expect(chip?.querySelector('.rdk-schedule__chip-time')?.textContent).toMatch(/\d{2}:\d{2}/);
+  });
+
   it('keeps a block inside the day it starts in, at its hour', () => {
     const { container } = render(<Surface view='week' />);
     const block = [...container.querySelectorAll('.rdk-schedule__event')].find((node) =>
