@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#755d8a",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#d74022",
+        "$description": "Owner-chosen vermillion. Measured 4.21:1 on the canvas — just under the 4.5 text floor — and 8.7 degrees from the danger ramp, the closest to a semantic hue in the set. A passing step of the same hue is #a24b39 (5.43:1)."
       }
     }
   },
