@@ -31,6 +31,11 @@ const PageRoot = forwardRef<HTMLDivElement, PageProps>(function Page({ className
 export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The trail above the title. A node, because the last crumb is usually a menu. */
   breadcrumbs?: ReactNode;
+  /**
+   * A label for the page, above the title: the section, the record type, the workspace. Not a crumb — a page can carry
+   * both a trail and an eyebrow, and the eyebrow names what you are looking at rather than the path you took.
+   */
+  eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   /** Statuses, tags, owner — anything that qualifies the title without competing with it. */
@@ -54,6 +59,7 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
   {
     className,
     breadcrumbs,
+    eyebrow,
     title,
     description,
     metadata,
@@ -75,6 +81,7 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
       {...(props as HTMLAttributes<HTMLElement>)}
     >
       {breadcrumbs ? <div {...part('rdk-page__breadcrumbs')}>{breadcrumbs}</div> : null}
+      {eyebrow ? <span {...part('rdk-page__eyebrow')}>{eyebrow}</span> : null}
       <div {...part('rdk-page__title-row')}>
         <div {...part('rdk-page__titles')}>
           <h1 {...part('rdk-page__title')}>{title}</h1>

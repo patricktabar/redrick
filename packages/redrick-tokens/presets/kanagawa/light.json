@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #101014 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#9f4141",
+        "$description": "Owner-chosen brick red. 5.88:1 on the canvas — the first chosen value that clears the floor as given. 19 degrees from the danger ramp, which is the closest a passing colour has come; against this family's blue accent it reads as a deliberate second voice rather than an error."
+      }
     }
   },
   "tone": {

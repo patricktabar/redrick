@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #111110 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#930060",
+        "$description": "Owner-chosen burgundy-magenta. 8.10:1 on the canvas — the highest contrast in the set — and 52 degrees clear of the danger ramp. Reads as a dyed label on a warm sand page rather than a tint."
+      }
     }
   },
   "tone": {

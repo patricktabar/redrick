@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #111012 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#657900",
+        "$description": "Owner-chosen olive at L .54 with its chroma kept — 4.56:1, the green of 9AB149 without the highlight weight."
+      }
     }
   },
   "tone": {

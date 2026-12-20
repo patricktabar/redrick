@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #111112 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#bc2bc6",
+        "$description": "Owner-chosen magenta at L .58 with its chroma kept (.241) — 4.53:1, the vividness of D145DB rather than a dimmed version of it."
+      }
     }
   },
   "tone": {

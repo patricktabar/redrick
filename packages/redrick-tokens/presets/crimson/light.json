@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #121011 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#8a4792",
+        "$description": "Owner-chosen purple. 5.76:1 on the canvas, 53 degrees clear of the nearest semantic ramp (info)."
+      }
     }
   },
   "tone": {

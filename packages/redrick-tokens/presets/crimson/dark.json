@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #e9e7e8 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#ca95cf",
+        "$description": "The same hue lifted for dark (8.38:1)."
+      }
     }
   },
   "tone": {

@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #121010 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#a45133",
+        "$description": "Owner-chosen terracotta at L .53 — the same hue as C35F3B, darkened until the label clears 4.5:1 (4.96)."
+      }
     }
   },
   "tone": {

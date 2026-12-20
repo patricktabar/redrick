@@ -303,6 +303,13 @@
     "overlay": {
       "$type": "color",
       "$value": "color-mix(in oklab, #0f1112 40%, transparent)"
+    },
+    "support": {
+      "10": {
+        "$type": "color",
+        "$value": "#007465",
+        "$description": "Owner-chosen mint at L .50 — same hue as 56B6A4, darkened to clear the floor (5.30:1)."
+      }
     }
   },
   "tone": {
