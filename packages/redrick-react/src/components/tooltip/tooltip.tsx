@@ -8,6 +8,7 @@ import {
 import { forwardRef, type ReactNode } from 'react';
 import { Caret, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './tooltip.css';
 
 const Trigger = RACTooltipTrigger;
@@ -29,7 +30,7 @@ export interface TooltipRootProps extends TooltipProps {
 function DefaultArrow({ shape }: { shape: CaretShape }) {
   return (
     <RACArrow
-      className='rdk-tooltip__arrow'
+      {...part('rdk-tooltip__arrow')}
       data-shape={shape}
     >
       <Caret shape={shape} />
@@ -45,6 +46,7 @@ const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
     <RACTooltip
       ref={ref}
       data-arrow={hideArrow ? 'none' : arrow}
+      data-rdk-part={markedName('rdk-tooltip')}
       className={(renderProps) =>
         cx('rdk-tooltip', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -62,7 +64,7 @@ const Root = forwardRef<HTMLDivElement, TooltipRootProps>(function TooltipRoot(
 
 /** A caret of your own shape. It replaces the default one, and is still placed by React Aria. */
 const Arrow = ({ children }: { children?: ReactNode }) => (
-  <RACArrow className='rdk-tooltip__arrow'>{children}</RACArrow>
+  <RACArrow {...part('rdk-tooltip__arrow')}>{children}</RACArrow>
 );
 
 export const Tooltip = { Trigger, Root, Arrow };
