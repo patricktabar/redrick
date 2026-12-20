@@ -17,12 +17,14 @@ import {
 import type { Time } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './time-field.css';
 
 const Root = forwardRef<HTMLDivElement, TimeFieldProps<Time>>(function TimeFieldRoot({ className, ...props }, ref) {
   return (
     <RACTimeField
       ref={ref}
+      data-rdk-part={markedName('rdk-date')}
       className={(renderProps) =>
         cx('rdk-date', 'rdk-time', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -35,6 +37,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TimeFieldLabel({
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-date__label')}
       className={cx('rdk-date__label', className)}
       {...props}
     />
@@ -45,6 +48,7 @@ const Input = forwardRef<HTMLDivElement, DateInputProps>(function TimeFieldInput
   return (
     <RACDateInput
       ref={ref}
+      data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx('rdk-date__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -57,6 +61,7 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function TimeFieldS
   return (
     <RACDateSegment
       ref={ref}
+      data-rdk-part={markedName('rdk-date__segment')}
       className={(renderProps) =>
         cx('rdk-date__segment', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -69,6 +74,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function TimeFieldGroup({ c
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx('rdk-date__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -82,6 +88,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TimeFieldDescrip
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-date__hint')}
       className={cx('rdk-date__hint', className)}
       {...props}
     />
@@ -92,6 +99,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TimeFieldErro
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-date__error')}
       className={(renderProps) =>
         cx('rdk-date__error', typeof className === 'function' ? className(renderProps) : className)
       }

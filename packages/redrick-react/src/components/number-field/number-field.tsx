@@ -16,13 +16,18 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './number-field.css';
 
-const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot({ className, size = 'md', ...props }, ref) {
+const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot(
+  { className, size = 'md', ...props },
+  ref,
+) {
   return (
     <RACNumberField
       ref={ref}
+      data-rdk-part={markedName('rdk-field')}
       className={(renderProps) =>
         cx('rdk-field', 'rdk-number', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -36,6 +41,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-field__label')}
       className={cx('rdk-field__label', className)}
       {...props}
     />
@@ -46,6 +52,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-number__group')}
       className={(renderProps) =>
         cx('rdk-number__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -58,6 +65,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
   return (
     <RACInput
       ref={ref}
+      data-rdk-part={markedName('rdk-number__input')}
       className={(renderProps) =>
         cx('rdk-number__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -71,14 +79,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function NumberFieldInput
  * know which end it drives; without it the component throws "a slot prop is required".
  */
 const makeStepper = (slot: 'increment' | 'decrement') =>
-  forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper(
-    { className, slot: slotProp, ...props },
-    ref,
-  ) {
+  forwardRef<HTMLButtonElement, ButtonProps>(function NumberFieldStepper({ className, slot: slotProp, ...props }, ref) {
     return (
       <RACButton
         ref={ref}
         slot={slotProp ?? slot}
+        data-rdk-part={markedName('rdk-number__stepper')}
         className={(renderProps) =>
           cx('rdk-number__stepper', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -95,6 +101,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function NumberFieldDescr
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-field__hint')}
       className={cx('rdk-field__hint', className)}
       {...props}
     />
@@ -105,6 +112,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldEr
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-field__error')}
       className={(renderProps) =>
         cx('rdk-field__error', typeof className === 'function' ? className(renderProps) : className)
       }

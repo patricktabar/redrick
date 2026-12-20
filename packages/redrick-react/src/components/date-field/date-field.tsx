@@ -17,6 +17,7 @@ import {
 import type { DateValue } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './date-field.css';
 
@@ -27,6 +28,7 @@ const Root = forwardRef<HTMLDivElement, DateFieldProps<DateValue> & { size?: Con
   return (
     <RACDateField
       ref={ref}
+      data-rdk-part={markedName('rdk-date')}
       className={(renderProps) => cx('rdk-date', typeof className === 'function' ? className(renderProps) : className)}
       data-size={size}
       {...props}
@@ -38,6 +40,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateFieldLabel({
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-date__label')}
       className={cx('rdk-date__label', className)}
       {...props}
     />
@@ -48,6 +51,7 @@ const Input = forwardRef<HTMLDivElement, DateInputProps>(function DateFieldInput
   return (
     <RACDateInput
       ref={ref}
+      data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx('rdk-date__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -60,6 +64,7 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DateFieldS
   return (
     <RACDateSegment
       ref={ref}
+      data-rdk-part={markedName('rdk-date__segment')}
       className={(renderProps) =>
         cx('rdk-date__segment', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -72,6 +77,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function DateFieldGroup({ c
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx('rdk-date__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -85,6 +91,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function DateFieldDescrip
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-date__hint')}
       className={cx('rdk-date__hint', className)}
       {...props}
     />
@@ -95,6 +102,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DateFieldErro
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-date__error')}
       className={(renderProps) =>
         cx('rdk-date__error', typeof className === 'function' ? className(renderProps) : className)
       }

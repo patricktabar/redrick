@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './badge.css';
 
 export const BADGE_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
@@ -40,14 +41,15 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
+      data-rdk-part={markedName('rdk-badge')}
       className={cx('rdk-badge', className)}
       data-tone={tone}
       data-emphasis={emphasis}
       data-size={size}
       {...props}
     >
-      <span className='rdk-badge__label'>{children}</span>
-      {suffix ? <span className='rdk-badge__suffix'>{suffix}</span> : null}
+      <span {...part('rdk-badge__label')}>{children}</span>
+      {suffix ? <span {...part('rdk-badge__suffix')}>{suffix}</span> : null}
     </span>
   );
 }

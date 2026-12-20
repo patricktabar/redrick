@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, useState } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { FieldStateProvider } from '../../lib/field-state.tsx';
 import '../text-field/text-field.css';
@@ -46,6 +47,7 @@ const Root = forwardRef<HTMLDivElement, TextAreaRootProps>(function TextAreaRoot
     >
       <RACTextField
         ref={ref}
+        data-rdk-part={markedName('rdk-field')}
         className={(renderProps) =>
           cx('rdk-field', 'rdk-field--textarea', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -68,6 +70,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ 
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-field__label')}
       className={cx('rdk-field__label', className)}
       {...props}
     />
@@ -78,6 +81,7 @@ const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea
   return (
     <RACTextArea
       ref={ref}
+      data-rdk-part={markedName('rdk-field__control')}
       className={(renderProps) =>
         cx(
           'rdk-field__control',
@@ -95,6 +99,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TextAreaDescript
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-field__hint')}
       className={cx('rdk-field__hint', className)}
       {...props}
     />
@@ -105,6 +110,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextAreaError
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-field__error')}
       className={(renderProps) =>
         cx('rdk-field__error', typeof className === 'function' ? className(renderProps) : className)
       }

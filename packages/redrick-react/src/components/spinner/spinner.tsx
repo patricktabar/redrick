@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './spinner.css';
 
 export const SPINNER_VARIANTS = ['arc', 'dots', 'comet', 'pulse'] as const;
@@ -45,6 +46,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-spinner')}
       className={cx('rdk-spinner', `rdk-spinner--${variant}`, className)}
       data-variant={variant}
       data-size={size}
@@ -52,13 +54,13 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       {...(label ? { role: 'status', 'aria-label': label } : { 'aria-hidden': true })}
       {...props}
     >
-      {variant === 'pulse' ? <span className='rdk-spinner__core' /> : null}
+      {variant === 'pulse' ? <span {...part('rdk-spinner__core')} /> : null}
       {variant === 'dots' || variant === 'pulse' ? (
-        <span className='rdk-spinner__parts'>
+        <span {...part('rdk-spinner__parts')}>
           {Array.from({ length: variant === 'dots' ? DOTS : 2 }, (_, index) => (
             <span
               key={index}
-              className='rdk-spinner__part'
+              {...part('rdk-spinner__part')}
             />
           ))}
         </span>

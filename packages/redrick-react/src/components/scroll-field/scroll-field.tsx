@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './scroll-field.css';
 
 export interface ScrollFieldProps {
@@ -109,13 +110,14 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-scroll-field')}
       className={cx('rdk-scroll-field', className)}
       data-disabled={isDisabled || undefined}
       data-digits={digits}
     >
-      <span className={cx('rdk-scroll-field__label', isLabelHidden && 'rdk-scroll-field__sr')}>{label}</span>
+      <span {...part('rdk-scroll-field__label', isLabelHidden && 'rdk-scroll-field__sr')}>{label}</span>
       <div
-        className='rdk-scroll-field__frame'
+        {...part('rdk-scroll-field__frame')}
         role='spinbutton'
         tabIndex={isDisabled ? -1 : 0}
         aria-valuemin={min}
@@ -129,22 +131,20 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
         <div
           ref={listRef}
           id={listId}
-          className='rdk-scroll-field__list'
+          {...part('rdk-scroll-field__list')}
           onScroll={isDisabled ? undefined : handleScroll}
         >
           {values.map((rowValue) => (
             <div
               key={rowValue}
-              className='rdk-scroll-field__row'
+              {...part('rdk-scroll-field__row')}
               data-current={rowValue === current || undefined}
             >
               {rowValue}
             </div>
           ))}
         </div>
-        {unit ? (
-          <span className='rdk-scroll-field__unit'>{unit}</span>
-        ) : null}
+        {unit ? <span {...part('rdk-scroll-field__unit')}>{unit}</span> : null}
         {name ? (
           <input
             type='hidden'

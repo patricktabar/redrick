@@ -12,26 +12,42 @@ import {
 } from 'react-aria-components';
 import { Children, forwardRef, isValidElement, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { FieldStateProvider, useFieldState } from '../../lib/field-state.tsx';
 import { IconEye, IconEyeOff, IconX } from '../../lib/icons.tsx';
 import { Spinner } from '../spinner/spinner.tsx';
 import './text-field.css';
 
-const Root = forwardRef<HTMLDivElement, TextFieldProps & {
-  size?: ControlSize;
-  /**
-   * The field is waiting for the server. It stays editable unless you also disable it — a field that
-   * freezes on every keystroke's round trip is a field nobody can type in.
-   */
-  isPending?: boolean;
-  /**
-   * Adds the show/hide toggle to a password field. Off by default and it stays the consumer's call:
-   * some products forbid revealing a credential, and a reveal button is a policy, not a nicety.
-   */
-  revealable?: boolean;
-}>(function TextFieldRoot(
-  { className, size = 'md', type, onChange, value, defaultValue, maxLength, isPending = false, revealable = false, children, ...props },
+const Root = forwardRef<
+  HTMLDivElement,
+  TextFieldProps & {
+    size?: ControlSize;
+    /**
+     * The field is waiting for the server. It stays editable unless you also disable it — a field that
+     * freezes on every keystroke's round trip is a field nobody can type in.
+     */
+    isPending?: boolean;
+    /**
+     * Adds the show/hide toggle to a password field. Off by default and it stays the consumer's call:
+     * some products forbid revealing a credential, and a reveal button is a policy, not a nicety.
+     */
+    revealable?: boolean;
+  }
+>(function TextFieldRoot(
+  {
+    className,
+    size = 'md',
+    type,
+    onChange,
+    value,
+    defaultValue,
+    maxLength,
+    isPending = false,
+    revealable = false,
+    children,
+    ...props
+  },
   ref,
 ) {
   const [revealed, setRevealed] = useState(false);
@@ -60,7 +76,10 @@ const Root = forwardRef<HTMLDivElement, TextFieldProps & {
     >
       <RACTextField
         ref={ref}
-        className={(renderProps) => cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)}
+        data-rdk-part={markedName('rdk-field')}
+        className={(renderProps) =>
+          cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)
+        }
         data-size={size}
         data-pending={isPending ? 'true' : undefined}
         /* The type has to change here: the root owns it, so an input that sets its own is ignored. */
@@ -96,6 +115,7 @@ const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactN
     <div
       ref={ref}
       data-rdk-sheen='true'
+      data-rdk-part={markedName('rdk-field__group')}
       className={cx('rdk-field__group', className)}
       {...props}
     >
@@ -113,6 +133,7 @@ const Addon = forwardRef<HTMLSpanElement, { className?: string; side?: 'start' |
       <span
         ref={ref}
         data-side={side}
+        data-rdk-part={markedName('rdk-field__addon')}
         className={cx('rdk-field__addon', className)}
         {...props}
       />
@@ -132,6 +153,7 @@ const Clear = forwardRef<HTMLButtonElement, { className?: string; label?: string
       ref={ref}
       type='button'
       aria-label={label}
+      data-rdk-part={markedName('rdk-field__clear')}
       className={cx('rdk-field__clear', className)}
       onClick={clear}
       {...props}
@@ -145,6 +167,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-field__label')}
       className={cx('rdk-field__label', className)}
       {...props}
     />
@@ -158,6 +181,7 @@ const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput
       ref={ref}
       /* React Aria puts the input's type on the root; announcing the wait belongs on the control. */
       aria-busy={pending || undefined}
+      data-rdk-part={markedName('rdk-field__control')}
       className={(renderProps) =>
         cx('rdk-field__control', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -179,6 +203,7 @@ const Reveal = forwardRef<HTMLButtonElement, { className?: string; showLabel?: s
         type='button'
         aria-pressed={revealed}
         aria-label={revealed ? hideLabel : showLabel}
+        data-rdk-part={markedName('rdk-field__reveal')}
         className={cx('rdk-field__reveal', className)}
         onClick={toggleReveal}
         {...props}
@@ -200,6 +225,7 @@ const Pending = forwardRef<HTMLSpanElement, { className?: string; label?: string
     <span
       ref={ref}
       aria-hidden='true'
+      data-rdk-part={markedName('rdk-field__pending')}
       className={cx('rdk-field__pending', className)}
       {...props}
     >
@@ -217,6 +243,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function TextFieldDescrip
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-field__hint')}
       className={cx('rdk-field__hint', className)}
       {...props}
     />
@@ -227,6 +254,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldErro
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-field__error')}
       className={(renderProps) =>
         cx('rdk-field__error', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -242,13 +270,17 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function TextFieldErro
  * `aria-live="polite"` so a screen reader hears the limit approaching, but not on every keystroke —
  * React Aria's `Text` already announces errors and descriptions, this adds only the number.
  */
-const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextFieldCount({ className, ...props }, ref) {
+const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextFieldCount(
+  { className, ...props },
+  ref,
+) {
   const { length, maxLength } = useFieldState();
   const ratio = maxLength ? length / maxLength : 0;
   const over = maxLength !== undefined && length > maxLength;
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-field__count')}
       className={cx('rdk-field__count', className)}
       data-near-limit={maxLength && ratio >= 0.9 && !over ? 'true' : undefined}
       data-over-limit={over ? 'true' : undefined}
