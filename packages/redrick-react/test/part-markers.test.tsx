@@ -45,6 +45,11 @@ import { Pagination } from '../src/components/pagination/index.ts';
 import { PinInput } from '../src/components/pin-input/index.ts';
 import { ProgressBar } from '../src/components/progress-bar/index.ts';
 import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
+import { AppShell } from '../src/components/app-shell/index.ts';
+import { Page } from '../src/components/page/index.ts';
+import { RangeCalendar } from '../src/components/range-calendar/index.ts';
+import { Table } from '../src/components/table/index.ts';
+import { Trace, TraceItem } from '../src/components/trace/index.ts';
 import { Popover } from '../src/components/popover/index.ts';
 import { Radio, RadioGroup } from '../src/components/radio/index.ts';
 import { ScrollField } from '../src/components/scroll-field/index.ts';
@@ -895,6 +900,69 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         expiry='12/29'
         holder='P. TABARELLI'
       />
+    ),
+  },
+  {
+    family: 'app-shell',
+    render: () => (
+      <AppShell.Root>
+        <AppShell.Header>Redrick</AppShell.Header>
+        <AppShell.Content>Body</AppShell.Content>
+      </AppShell.Root>
+    ),
+  },
+  {
+    family: 'range-calendar',
+    render: () => (
+      <RangeCalendar.Root aria-label='Stay'>
+        <RangeCalendar.Header>
+          <RangeCalendar.NavButton direction='previous' />
+          <RangeCalendar.Heading />
+          <RangeCalendar.NavButton direction='next' />
+        </RangeCalendar.Header>
+        <RangeCalendar.Grid>
+          <RangeCalendar.GridHeader>
+            {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+          </RangeCalendar.GridHeader>
+          <RangeCalendar.GridBody>{(date) => <RangeCalendar.Cell date={date} />}</RangeCalendar.GridBody>
+        </RangeCalendar.Grid>
+      </RangeCalendar.Root>
+    ),
+  },
+  {
+    family: 'trace',
+    render: () => (
+      <Trace summary='Two steps'>
+        <TraceItem title='Search the web'>Results</TraceItem>
+      </Trace>
+    ),
+  },
+  {
+    family: 'page',
+    render: () => (
+      <Page.Root>
+        <Page.Header
+          title='Orders'
+          description='Everything placed this week.'
+        />
+        <Page.Content>Rows</Page.Content>
+      </Page.Root>
+    ),
+  },
+  {
+    family: 'table',
+    render: () => (
+      <Table.Root aria-label='Orders'>
+        <Table.Header>
+          <Table.Column isRowHeader>Order</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>#1042</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+        <Table.Footer>1 of 1</Table.Footer>
+      </Table.Root>
     ),
   },
   { family: 'separator', render: () => <Separator /> },

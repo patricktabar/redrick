@@ -11,6 +11,7 @@ import {
   type Ref,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './app-shell.css';
 
 /**
@@ -80,6 +81,7 @@ const Root = forwardRef<HTMLDivElement, AppShellProps>(function AppShellRoot({ c
     <AppShellContext.Provider value={{ narrow }}>
       <div
         ref={assignRef}
+        data-rdk-part={markedName('rdk-app-shell')}
         className={cx('rdk-app-shell', className)}
         data-narrow={narrow ? 'true' : undefined}
         {...props}
@@ -97,6 +99,7 @@ const Header = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(function App
   return (
     <header
       ref={ref}
+      data-rdk-part={markedName('rdk-app-shell__header')}
       className={cx('rdk-app-shell__header', className)}
       {...props}
     />
@@ -110,6 +113,7 @@ const Content = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(function Ap
   return (
     <main
       ref={ref}
+      data-rdk-part={markedName('rdk-app-shell__content')}
       className={cx('rdk-app-shell__content', className)}
       {...props}
     />

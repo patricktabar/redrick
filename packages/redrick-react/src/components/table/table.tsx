@@ -17,6 +17,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './table.css';
 
 const Root = forwardRef<HTMLTableElement, TableProps>(function TableRoot({ className, ...props }, ref) {
@@ -25,9 +26,10 @@ const Root = forwardRef<HTMLTableElement, TableProps>(function TableRoot({ class
    * instead of itself. The wrapper is the scroll container; the table keeps its class and its ref.
    */
   return (
-    <div className='rdk-table__scroll'>
+    <div {...part('rdk-table__scroll')}>
       <RACTable
         ref={ref}
+        data-rdk-part={markedName('rdk-table')}
         className={(renderProps) =>
           cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -42,6 +44,7 @@ const ResizableContainer = forwardRef<HTMLDivElement, { className?: string; chil
     return (
       <RACResizableContainer
         ref={ref}
+        data-rdk-part={markedName('rdk-table__resizer-wrap')}
         className={cx('rdk-table__resizer-wrap', className)}
         {...props}
       />
@@ -56,6 +59,7 @@ const Header = forwardRef<HTMLTableSectionElement, TableHeaderProps<object>>(fun
   return (
     <RACTableHeader
       ref={ref}
+      data-rdk-part={markedName('rdk-table__header')}
       className={(renderProps) =>
         cx('rdk-table__header', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -68,6 +72,7 @@ const Column = forwardRef<HTMLTableCellElement, ColumnProps>(function TableColum
   return (
     <RACColumn
       ref={ref}
+      data-rdk-part={markedName('rdk-table__column')}
       className={(renderProps) =>
         cx('rdk-table__column', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -80,6 +85,7 @@ const Resizer = forwardRef<HTMLDivElement, { className?: string }>(function Tabl
   return (
     <RACColumnResizer
       ref={ref}
+      data-rdk-part={markedName('rdk-table__resizer')}
       className={cx('rdk-table__resizer', className)}
       {...props}
     />
@@ -93,6 +99,7 @@ const Body = forwardRef<HTMLTableSectionElement, TableBodyProps<object>>(functio
   return (
     <RACTableBody
       ref={ref}
+      data-rdk-part={markedName('rdk-table__body')}
       className={(renderProps) =>
         cx('rdk-table__body', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -105,6 +112,7 @@ const Row = forwardRef<HTMLTableRowElement, RowProps<object>>(function TableRow(
   return (
     <RACRow
       ref={ref}
+      data-rdk-part={markedName('rdk-table__row')}
       className={(renderProps) =>
         cx('rdk-table__row', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -117,6 +125,7 @@ const Cell = forwardRef<HTMLTableCellElement, CellProps>(function TableCell({ cl
   return (
     <RACCel
       ref={ref}
+      data-rdk-part={markedName('rdk-table__cell')}
       className={(renderProps) =>
         cx('rdk-table__cell', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -130,6 +139,7 @@ const Footer = forwardRef<HTMLTableSectionElement, { className?: string; childre
     return (
       <RACTableFooter
         ref={ref}
+        data-rdk-part={markedName('rdk-table__footer')}
         className={cx('rdk-table__footer', className)}
         {...props}
       />
