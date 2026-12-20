@@ -46,6 +46,58 @@ stopOutline();
 hand-rolled separator, an icon box — and lists them in the console. Both return a cleanup function and add nothing to
 the page but one overlay.
 
+## Before you report a bug
+
+Most "the DS is broken" reports are one of three things, and all three are visible from outside the library — no source
+access needed.
+
+### Is your own CSS winning?
+
+Every family stylesheet lives inside `@layer rdk.components`. **Unlayered CSS beats every layer regardless of
+specificity**, so a product rule does not compete with ours — it replaces them:
+
+```css
+.my-input { border: 0; outline: none }
+```
+
+No amount of `:focus-visible` in our sheet brings that ring back. That is how a rule that "only set a width" can remove a
+focus indicator, and it is the most common cause of a state that looks unthemed.
+
+Do not target `rdk-*` classes, and do not use `data-rdk-part` as a styling hook — it exists to answer *what is this
+element?*, not to give you a selector. Two sanctioned routes, in order:
+
+1. **Set a token.** The `--rdk-*` variables are the public surface: `--rdk-color-*`, `--rdk-space-*`, `--rdk-radius-*`,
+   `--rdk-font-*`, `--rdk-tone-*`. A product that wants a different control height or radius sets the token and every
+   family follows.
+2. **Put the rule in `@layer rdk.overrides`.** The layer is declared and deliberately empty (`layers.css`), and it sits
+   after `rdk.components` — so it wins without leaving the cascade that keeps themes, density and schemes working.
+
+### Is a wrapper changing the shape?
+
+Look at the parent before concluding a part is broken. Two shapes account for most of it:
+
+- **A flex or grid parent that shrink-wraps the part.** A tab bar whose horizon stops at the tab group, a card that is
+  narrower than its region, a control that will not fill its cell: the part is sized by its container, so a `flex …
+  justify-between` row makes it fit its content. The family is doing what it was told; the box around it is the bug.
+- **An `overflow` container or a stacking context between the part and the page.** Overlays render in place —
+  popovers, tooltips, menus are positioned inside the nearest positioned ancestor — so a table cell with `overflow:
+  auto` clips them and a later sibling paints over them. Nothing in the sheet lifts an overlay out of that; an editor
+  inside a scroll container is a composition decision, not a styling one.
+
+### Did you count, or did you confirm?
+
+*Is the part marked?* and *how many rings does the family draw?* are different questions, and the first one answers
+"yes" in cases where the second is the actual defect. When the report is about a **count** — rings, markers, warnings,
+duplicated labels — enumerate every emission site, in the artifact the consumer installed:
+
+```bash
+npm pack @patricktabar/redrick-react@<version>
+grep -n "box-shadow" package/dist/components/text-field/text-field.css
+```
+
+Name the version and the file in the report. A green check that does not say what it enumerated is a claim wearing a
+check's clothes.
+
 ## Coverage
 
 Every family is marked. `part()` in `lib/part.ts` writes the class and the marker together, and a test renders each family
