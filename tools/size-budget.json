@@ -30,7 +30,7 @@
     "js": 149504,
     "css": 110000,
     "assets": 94720,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 630 marker sites across 95 families",
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 669 marker sites across 100 families",
     "exclude": [
       "dist/devtools/"
     ]

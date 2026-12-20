@@ -2,6 +2,7 @@ import { RangeCalendar as RACRangeCalendar, type RangeCalendarProps } from 'reac
 import type { DateValue } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import { Calendar } from '../calendar/calendar.tsx';
 import '../calendar/calendar.css';
 import './range-calendar.css';
@@ -14,6 +15,7 @@ const Root = forwardRef<HTMLDivElement, RangeCalendarProps<DateValue>>(function 
   return (
     <RACRangeCalendar
       ref={ref}
+      data-rdk-part={markedName('rdk-range-calendar')}
       className={(renderProps) =>
         cx('rdk-calendar', 'rdk-range-calendar', typeof className === 'function' ? className(renderProps) : className)
       }

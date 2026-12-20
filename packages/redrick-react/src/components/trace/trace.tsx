@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconAlert, IconCheck, IconChevronRight } from '../../lib/icons.tsx';
 import './trace.css';
 
@@ -27,13 +28,14 @@ export interface TraceProps extends HTMLAttributes<HTMLDivElement> {
 export function Trace({ children, variant = 'steps', summary, status, className, ...props }: TraceProps) {
   return (
     <div
+      data-rdk-part={markedName('rdk-trace')}
       className={cx('rdk-trace', className)}
       data-variant={variant}
       data-status={status}
       {...props}
     >
-      {summary ? <p className='rdk-trace__summary'>{summary}</p> : null}
-      <ol className='rdk-trace__list'>{children}</ol>
+      {summary ? <p {...part('rdk-trace__summary')}>{summary}</p> : null}
+      <ol {...part('rdk-trace__list')}>{children}</ol>
     </div>
   );
 }
@@ -59,53 +61,55 @@ export function TraceItem({ title, status, icon, children, defaultOpen, meta, cl
   const line = (
     <>
       <span
-        className='rdk-trace__glyph'
+        {...part('rdk-trace__glyph')}
         data-status={status}
       >
         {status === 'running' && !icon ? (
           <span
-            className='rdk-trace__pulse'
+            {...part('rdk-trace__pulse')}
             aria-hidden='true'
           />
         ) : (
           glyph
         )}
       </span>
-      <span className='rdk-trace__title'>{title}</span>
-      {meta ? <span className='rdk-trace__meta'>{meta}</span> : null}
+      <span {...part('rdk-trace__title')}>{title}</span>
+      {meta ? <span {...part('rdk-trace__meta')}>{meta}</span> : null}
     </>
   );
 
   if (!children) {
     return (
       <li
+        data-rdk-part={markedName('rdk-trace__item')}
         className={cx('rdk-trace__item', className)}
         data-status={status}
         {...props}
       >
-        <span className='rdk-trace__line'>{line}</span>
+        <span {...part('rdk-trace__line')}>{line}</span>
       </li>
     );
   }
 
   return (
     <li
+      data-rdk-part={markedName('rdk-trace__item')}
       className={cx('rdk-trace__item', className)}
       data-status={status}
       {...props}
     >
       <details
-        className='rdk-trace__details'
+        {...part('rdk-trace__details')}
         open={defaultOpen}
       >
-        <summary className='rdk-trace__line'>
+        <summary {...part('rdk-trace__line')}>
           {line}
           <IconChevronRight
             size='sm'
-            className='rdk-trace__chevron'
+            {...part('rdk-trace__chevron')}
           />
         </summary>
-        <div className='rdk-trace__output'>{children}</div>
+        <div {...part('rdk-trace__output')}>{children}</div>
       </details>
     </li>
   );

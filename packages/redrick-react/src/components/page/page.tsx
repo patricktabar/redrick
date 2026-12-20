@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Button } from '../button/button.tsx';
 import { Menu } from '../menu/menu.tsx';
 import { IconMore } from '../../lib/icons.tsx';
@@ -19,6 +20,7 @@ const PageRoot = forwardRef<HTMLDivElement, PageProps>(function Page({ className
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-page')}
       className={cx('rdk-page', className)}
       data-width={width}
       {...props}
@@ -67,18 +69,19 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
   return (
     <header
       ref={ref as React.Ref<HTMLElement>}
+      data-rdk-part={markedName('rdk-page__header')}
       className={cx('rdk-page__header', className)}
       data-divider={divider || undefined}
       {...(props as HTMLAttributes<HTMLElement>)}
     >
-      {breadcrumbs ? <div className='rdk-page__breadcrumbs'>{breadcrumbs}</div> : null}
-      <div className='rdk-page__title-row'>
-        <div className='rdk-page__titles'>
-          <h1 className='rdk-page__title'>{title}</h1>
-          {description ? <p className='rdk-page__description'>{description}</p> : null}
+      {breadcrumbs ? <div {...part('rdk-page__breadcrumbs')}>{breadcrumbs}</div> : null}
+      <div {...part('rdk-page__title-row')}>
+        <div {...part('rdk-page__titles')}>
+          <h1 {...part('rdk-page__title')}>{title}</h1>
+          {description ? <p {...part('rdk-page__description')}>{description}</p> : null}
         </div>
         {actions || overflowActions ? (
-          <div className='rdk-page__actions'>
+          <div {...part('rdk-page__actions')}>
             {actions}
             {overflowActions ? (
               <Menu.Trigger>
@@ -97,8 +100,8 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
           </div>
         ) : null}
       </div>
-      {metadata ? <div className='rdk-page__metadata'>{metadata}</div> : null}
-      {tabs ? <div className='rdk-page__tabs'>{tabs}</div> : null}
+      {metadata ? <div {...part('rdk-page__metadata')}>{metadata}</div> : null}
+      {tabs ? <div {...part('rdk-page__tabs')}>{tabs}</div> : null}
     </header>
   );
 });
@@ -115,6 +118,7 @@ const PageContent = forwardRef<HTMLDivElement, PageContentProps>(function PageCo
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-page__content')}
       className={cx('rdk-page__content', className)}
       data-layout={layout}
       {...props}
