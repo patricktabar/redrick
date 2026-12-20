@@ -14,6 +14,7 @@ import {
 import { Children, forwardRef, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocale } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { useSlidingIndicator } from '../../lib/use-sliding-indicator.ts';
 import { Menu } from '../menu/menu.tsx';
 import './tabs.css';
@@ -36,6 +37,7 @@ const Root = forwardRef<HTMLDivElement, TabsRootProps>(function TabsRoot(
       ref={ref}
       data-variant={variant}
       data-size={size}
+      data-rdk-part={markedName('rdk-tabs')}
       className={(renderProps) => cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     />
@@ -55,7 +57,10 @@ interface ListProps extends TabListProps<object> {
  * overflowed tabs instead would leave them in React Aria's collection, so the arrow keys would move
  * the selection to tabs nobody can see.
  */
-const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className, moreLabel, children, ...props }, ref) {
+const List = forwardRef<HTMLDivElement, ListProps>(function TabsList(
+  { className, moreLabel, children, ...props },
+  ref,
+) {
   const state = useContext(TabListStateContext);
   const listRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -101,6 +106,7 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
         if (typeof ref === 'function') ref(node);
         else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
       }}
+      data-rdk-part={markedName('rdk-tabs__list')}
       className={(renderProps) =>
         cx('rdk-tabs__list', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -113,7 +119,7 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
   const indicator = (
     <span
       ref={attachIndicator}
-      className='rdk-tabs__indicator'
+      {...part('rdk-tabs__indicator')}
       aria-hidden='true'
     />
   );
@@ -122,7 +128,7 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
     return (
       <div
         ref={barRef}
-        className='rdk-tabs__bar'
+        {...part('rdk-tabs__bar')}
         data-compact='true'
       >
         {list}
@@ -134,13 +140,13 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList({ className
   return (
     <div
       ref={barRef}
-      className='rdk-tabs__bar'
+      {...part('rdk-tabs__bar')}
     >
       {list}
       {overflowing ? (
         <Menu.Trigger>
           <Menu.Button
-            className='rdk-tabs__more'
+            {...part('rdk-tabs__more')}
             aria-label={moreLabel}
           >
             ···
@@ -169,6 +175,7 @@ const Tab = forwardRef<HTMLDivElement, TabProps>(function TabsTab({ className, .
   return (
     <RACTab
       ref={ref}
+      data-rdk-part={markedName('rdk-tabs__tab')}
       className={(renderProps) =>
         cx('rdk-tabs__tab', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -181,6 +188,7 @@ const Panel = forwardRef<HTMLDivElement, TabPanelProps>(function TabsPanel({ cla
   return (
     <RACTabPanel
       ref={ref}
+      data-rdk-part={markedName('rdk-tabs__panel')}
       className={(renderProps) =>
         cx('rdk-tabs__panel', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -193,6 +201,7 @@ const Panels = forwardRef<HTMLDivElement, TabPanelsProps<object>>(function TabsP
   return (
     <RACTabPanels
       ref={ref}
+      data-rdk-part={markedName('rdk-tabs__panels')}
       className={cx('rdk-tabs__panels', className)}
       {...props}
     />

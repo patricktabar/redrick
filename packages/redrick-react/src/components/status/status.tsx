@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './status.css';
 
 export const STATUS_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
@@ -28,6 +29,7 @@ const Status = forwardRef<HTMLSpanElement, StatusProps>(function Status(
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-status')}
       className={cx('rdk-status', className)}
       data-tone={tone}
       data-size={size}
@@ -35,10 +37,10 @@ const Status = forwardRef<HTMLSpanElement, StatusProps>(function Status(
       {...props}
     >
       <span
-        className='rdk-status__dot'
+        {...part('rdk-status__dot')}
         aria-hidden='true'
       />
-      <span className='rdk-status__label'>{children ?? label}</span>
+      <span {...part('rdk-status__label')}>{children ?? label}</span>
     </span>
   );
 });

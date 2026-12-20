@@ -19,6 +19,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './tag-group.css';
 import { CONTROL_SIZES, type ControlSize } from '../../lib/types.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
@@ -37,6 +38,7 @@ const Root = forwardRef<HTMLDivElement, TagGroupProps & { size?: ControlSize }>(
     <TagSizeContext.Provider value={size ?? null}>
       <RACTagGroup
         ref={ref}
+        data-rdk-part={markedName('rdk-tag-group')}
         className={cx('rdk-tag-group', className)}
         {...props}
       />
@@ -48,6 +50,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TagGroupLabel({ 
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-tag-group__label')}
       className={cx('rdk-tag-group__label', className)}
       {...props}
     />
@@ -79,8 +82,9 @@ const List = forwardRef<
   // The counter sits *beside* the list, not inside it: React Aria's collection only keeps the tags it
   // collected, and a button among them is silently dropped.
   return (
-    <div className='rdk-tag-group__row'>
+    <div {...part('rdk-tag-group__row')}>
       <RACTagList
+        data-rdk-part={markedName('rdk-tag-group__list')}
         className={(renderProps) =>
           cx('rdk-tag-group__list', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -96,13 +100,13 @@ const List = forwardRef<
             emphasis='ghost'
             aria-label={overflowLabel}
             data-size={size ?? 'md'}
-            className='rdk-tag-group__more'
+            {...part('rdk-tag-group__more')}
           >
             +{hidden.length}
           </Button>
           <Popover.Root placement='bottom start'>
             <Popover.Panel>
-              <ul className='rdk-tag-group__hidden'>
+              <ul {...part('rdk-tag-group__hidden')}>
                 {hidden.map((item, index) => (
                   <li key={index}>
                     {item.props.textValue ?? (typeof item.props.children === 'string' ? item.props.children : '')}
@@ -166,6 +170,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
       data-shape={shape}
       data-has-avatar={avatar ? 'true' : undefined}
       textValue={resolvedTextValue}
+      data-rdk-part={markedName('rdk-tag')}
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
@@ -173,7 +178,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
         <>
           {avatar ? (
             <span
-              className='rdk-tag__avatar'
+              {...part('rdk-tag__avatar')}
               aria-hidden='true'
             >
               {avatar}
@@ -181,13 +186,13 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
           ) : null}
           {icon ? (
             <span
-              className='rdk-tag__icon'
+              {...part('rdk-tag__icon')}
               aria-hidden='true'
             >
               {icon}
             </span>
           ) : null}
-          <span className='rdk-tag__label'>{typeof children === 'function' ? children(renderProps) : children}</span>
+          <span {...part('rdk-tag__label')}>{typeof children === 'function' ? children(renderProps) : children}</span>
           {renderProps.allowsRemoving ? (
             <CloseButton
               slot='remove'
@@ -195,7 +200,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
               // The package ships an English default; the product passes its own word — the label is read
               // aloud, and a screen reader announcing "Remove" inside an Italian table is a bug.
               label={resolveRemoveLabel(removeLabel, resolvedTextValue)}
-              className='rdk-tag__remove'
+              {...part('rdk-tag__remove')}
             />
           ) : null}
         </>
