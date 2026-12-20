@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, useRef, useState, type CSSProperties, type Key } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { useSlidingIndicator } from '../../lib/use-sliding-indicator.ts';
 import { useLocale } from 'react-aria-components';
 import './segmented-control.css';
@@ -41,6 +42,7 @@ const Root = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segmente
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
+      data-rdk-part={markedName('rdk-segmented')}
       className={cx('rdk-segmented', className)}
       data-size={size}
     >
@@ -50,13 +52,13 @@ const Root = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segmente
           setSelection([...keys]);
           onSelectionChange?.(keys);
         }}
-        className='rdk-segmented__group'
+        {...part('rdk-segmented__group')}
       >
         {(renderProps) => (
           <>
             <span
               ref={indicatorRef}
-              className='rdk-segmented__indicator'
+              {...part('rdk-segmented__indicator')}
               aria-hidden='true'
               style={{ '--rdk-segmented-count': 1 } as CSSProperties}
             />
@@ -78,6 +80,7 @@ const Item = forwardRef<HTMLButtonElement, SegmentedControlItemProps>(function S
     <RACToggleButton
       ref={ref}
       {...props}
+      data-rdk-part={markedName('rdk-segmented__item')}
       className={(renderProps) =>
         cx('rdk-segmented__item', typeof className === 'function' ? className(renderProps) : className)
       }

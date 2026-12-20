@@ -18,11 +18,24 @@ import { Link } from '../src/components/link/index.ts';
 import { Keyboard } from '../src/components/keyboard/index.ts';
 import { Menu } from '../src/components/menu/index.ts';
 import { NumberField } from '../src/components/number-field/index.ts';
+import { Pagination } from '../src/components/pagination/index.ts';
+import { PinInput } from '../src/components/pin-input/index.ts';
+import { ProgressBar } from '../src/components/progress-bar/index.ts';
 import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
 import { Popover } from '../src/components/popover/index.ts';
 import { Radio, RadioGroup } from '../src/components/radio/index.ts';
 import { ScrollField } from '../src/components/scroll-field/index.ts';
+import { Rating } from '../src/components/rating/index.ts';
+import { SegmentedControl } from '../src/components/segmented-control/index.ts';
 import { Skeleton } from '../src/components/skeleton/index.ts';
+import { Status } from '../src/components/status/index.ts';
+import { Stepper } from '../src/components/stepper/index.ts';
+import { Tabs } from '../src/components/tabs/index.ts';
+import { TagGroup } from '../src/components/tag-group/index.ts';
+import { TimelineList } from '../src/components/timeline/index.ts';
+import { Toolbar } from '../src/components/toolbar/index.ts';
+import { Meter } from '../src/components/meter/index.ts';
+import { DescriptionList } from '../src/components/description-list/index.ts';
 import { Slider } from '../src/components/slider/index.ts';
 import { Spinner } from '../src/components/spinner/index.ts';
 import { ScrollArea } from '../src/components/scroll-area/index.ts';
@@ -70,7 +83,10 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
   {
     family: 'card',
     render: () => (
-      <Card href='/orders/42' label='Order 42'>
+      <Card
+        href='/orders/42'
+        label='Order 42'
+      >
         <Card.Media>
           <img
             src='/x.png'
@@ -185,7 +201,12 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
               <Dialog.Header>
                 <Dialog.Title>Delete the order?</Dialog.Title>
                 <Dialog.Description>This cannot be undone.</Dialog.Description>
-                <button type='button' onClick={close}>Cancel</button>
+                <button
+                  type='button'
+                  onClick={close}
+                >
+                  Cancel
+                </button>
               </Dialog.Header>
             )}
           </Dialog.Panel>
@@ -214,7 +235,12 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         <Menu.Popover>
           <Menu.Root>
             <Menu.Section aria-label='Actions'>
-              <Menu.Item id='rename' shortcut='R'>Rename</Menu.Item>
+              <Menu.Item
+                id='rename'
+                shortcut='R'
+              >
+                Rename
+              </Menu.Item>
             </Menu.Section>
           </Menu.Root>
         </Menu.Popover>
@@ -322,6 +348,140 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       <Avatar.Root>
         <Avatar.Fallback>AL</Avatar.Fallback>
       </Avatar.Root>
+    ),
+  },
+  {
+    family: 'pagination',
+    render: () => (
+      <Pagination.Root
+        page={2}
+        pageCount={10}
+        onPageChange={() => {}}
+      />
+    ),
+  },
+  {
+    family: 'tabs',
+    render: () => (
+      <Tabs.Root defaultSelectedKey='a'>
+        <Tabs.List aria-label='Sections'>
+          <Tabs.Tab id='a'>Overview</Tabs.Tab>
+          <Tabs.Tab id='b'>Activity</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel id='a'>Body</Tabs.Panel>
+      </Tabs.Root>
+    ),
+  },
+  {
+    family: 'stepper',
+    render: () => (
+      <Stepper label='Checkout'>
+        <Stepper.Step
+          status='complete'
+          title='Cart'
+        />
+        <Stepper.Step
+          status='current'
+          title='Address'
+        />
+      </Stepper>
+    ),
+  },
+  {
+    family: 'timeline',
+    render: () => (
+      <TimelineList.Root>
+        <TimelineList.Item
+          title='Created'
+          time='09:00'
+        />
+        <TimelineList.Item
+          title='Shipped'
+          time='12:30'
+        />
+      </TimelineList.Root>
+    ),
+  },
+  {
+    family: 'tag-group',
+    render: () => (
+      <TagGroup.Root
+        aria-label='Tags'
+        selectionMode='multiple'
+      >
+        <TagGroup.List>
+          <TagGroup.Tag id='a'>Urgent</TagGroup.Tag>
+          <TagGroup.Tag id='b'>Retail</TagGroup.Tag>
+        </TagGroup.List>
+      </TagGroup.Root>
+    ),
+  },
+  {
+    family: 'description-list',
+    render: () => (
+      <DescriptionList.Root>
+        <DescriptionList.Item term='Order'>#1042</DescriptionList.Item>
+        <DescriptionList.Item term='Total'>€48.00</DescriptionList.Item>
+      </DescriptionList.Root>
+    ),
+  },
+  {
+    family: 'segmented-control',
+    render: () => (
+      <SegmentedControl.Root
+        aria-label='Range'
+        defaultSelectedKeys={['day']}
+      >
+        <SegmentedControl.Item id='day'>Day</SegmentedControl.Item>
+        <SegmentedControl.Item id='week'>Week</SegmentedControl.Item>
+      </SegmentedControl.Root>
+    ),
+  },
+  {
+    family: 'toolbar',
+    render: () => (
+      <Toolbar.Root aria-label='Actions'>
+        <Toolbar.Group>
+          <Button emphasis='ghost'>Bold</Button>
+        </Toolbar.Group>
+      </Toolbar.Root>
+    ),
+  },
+  { family: 'status', render: () => <Status tone='success'>Live</Status> },
+  {
+    family: 'meter',
+    render: () => (
+      <Meter
+        label='Storage'
+        value={40}
+      />
+    ),
+  },
+  {
+    family: 'progress-bar',
+    render: () => (
+      <ProgressBar
+        label='Uploading'
+        value={40}
+      />
+    ),
+  },
+  {
+    family: 'rating',
+    render: () => (
+      <Rating
+        label='Rating'
+        defaultValue={3}
+      />
+    ),
+  },
+  {
+    family: 'pin-input',
+    render: () => (
+      <PinInput
+        length={4}
+        aria-label='Code'
+      />
     ),
   },
   { family: 'separator', render: () => <Separator /> },

@@ -9,10 +9,10 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './pin-input.css';
 
-export interface PinInputProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children'> {
+export interface PinInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children'> {
   /** How many characters the code has. Six is the default because that is what a phone sends. */
   length?: number;
   /** Controlled value. Uncontrolled with `defaultValue` otherwise. */
@@ -74,8 +74,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
   const current = value ?? internal;
   const completeRef = useRef<string | null>(null);
 
-  const sanitise = (raw: string) =>
-    (type === 'numeric' ? raw.replace(/\D/g, '') : raw).slice(0, length);
+  const sanitise = (raw: string) => (type === 'numeric' ? raw.replace(/\D/g, '') : raw).slice(0, length);
 
   const commit = (next: string) => {
     if (value === undefined) setInternal(next);
@@ -106,6 +105,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
 
   return (
     <div
+      data-rdk-part={markedName('rdk-pin')}
       className={cx('rdk-pin', className)}
       data-size={size}
       data-disabled={isDisabled || undefined}
@@ -114,14 +114,14 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
     >
       {label ? (
         <label
-          className='rdk-pin__label'
+          {...part('rdk-pin__label')}
           htmlFor={inputId}
         >
           {label}
         </label>
       ) : null}
       <div
-        className='rdk-pin__frame'
+        {...part('rdk-pin__frame')}
         onMouseDown={() => innerRef.current?.focus()}
       >
         <input
@@ -132,7 +132,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
           }}
           id={inputId}
           name={name}
-          className='rdk-pin__input'
+          {...part('rdk-pin__input')}
           value={current}
           onChange={handleChange}
           onPaste={handlePaste}
@@ -149,13 +149,13 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
           autoCorrect='off'
         />
         <div
-          className='rdk-pin__slots'
+          {...part('rdk-pin__slots')}
           aria-hidden='true'
         >
           {slots.map((character, index) => (
             <span
               key={index}
-              className='rdk-pin__slot'
+              {...part('rdk-pin__slot')}
               data-filled={character ? '' : undefined}
               data-active={index === activeIndex && current.length < length ? '' : undefined}
             >
@@ -167,7 +167,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       {description ? (
         <p
           id={descriptionId}
-          className='rdk-pin__description'
+          {...part('rdk-pin__description')}
         >
           {description}
         </p>
@@ -175,7 +175,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       {errorMessage ? (
         <p
           id={errorId}
-          className='rdk-pin__error'
+          {...part('rdk-pin__error')}
         >
           {errorMessage}
         </p>

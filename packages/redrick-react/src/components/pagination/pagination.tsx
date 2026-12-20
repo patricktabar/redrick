@@ -1,5 +1,6 @@
 import { forwardRef, useState, type HTMLAttributes, type Key, type ReactNode, type Ref } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronLeft, IconChevronRight } from '../../lib/icons.tsx';
 import { Button } from '../button/button.tsx';
 import { Link } from '../link/link.tsx';
@@ -106,13 +107,11 @@ export function paginationRange(page: number, pageCount: number, siblingCount = 
 }
 
 /** A gap, not a button: `aria-hidden` and outside the tab order. */
-const Ellipsis = forwardRef<HTMLSpanElement, { className?: string }>(function PaginationEllipsis(
-  { className },
-  ref,
-) {
+const Ellipsis = forwardRef<HTMLSpanElement, { className?: string }>(function PaginationEllipsis({ className }, ref) {
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-pagination__ellipsis')}
       className={cx('rdk-pagination__ellipsis', className)}
       aria-hidden='true'
       tabIndex={-1}
@@ -141,6 +140,7 @@ const Item = forwardRef<HTMLElement, PaginationItemProps>(function PaginationIte
     'aria-current': isCurrent ? ('page' as const) : undefined,
     'aria-label': `Page ${page}`,
     'data-current': isCurrent ? '' : undefined,
+    'data-rdk-part': markedName('rdk-pagination__item'),
     className: cx('rdk-pagination__item', className),
   };
   if (href) {
@@ -188,9 +188,10 @@ const Previous = forwardRef<HTMLElement, PaginationStepProps>(function Paginatio
   const shared = {
     'aria-label': label,
     'data-direction': 'previous',
+    'data-rdk-part': markedName('rdk-pagination__step'),
     className: cx('rdk-pagination__step', className),
   };
-  const content = <IconChevronLeft className='rdk-pagination__icon' />;
+  const content = <IconChevronLeft {...part('rdk-pagination__icon')} />;
   if (href && !isDisabled) {
     return (
       <Link
@@ -227,9 +228,10 @@ const Next = forwardRef<HTMLElement, PaginationStepProps>(function PaginationNex
   const shared = {
     'aria-label': label,
     'data-direction': 'next',
+    'data-rdk-part': markedName('rdk-pagination__step'),
     className: cx('rdk-pagination__step', className),
   };
-  const content = <IconChevronRight className='rdk-pagination__icon' />;
+  const content = <IconChevronRight {...part('rdk-pagination__icon')} />;
   if (href && !isDisabled) {
     return (
       <Link
@@ -329,20 +331,17 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
       ref={ref}
       {...props}
       aria-label={props['aria-label'] ?? copy.navigation}
+      data-rdk-part={markedName('rdk-pagination')}
       className={cx('rdk-pagination', className)}
       data-size={size}
     >
-      {compact ? (
-        <span className='rdk-pagination__summary'>{copy.pageOf(current, count)}</span>
-      ) : null}
+      {compact ? <span {...part('rdk-pagination__summary')}>{copy.pageOf(current, count)}</span> : null}
 
-      <ol className='rdk-pagination__pages'>
+      <ol {...part('rdk-pagination__pages')}>
         {count > 1 ? (
           <li>
             <Previous
-              label={
-                current > 1 ? `${copy.previous}, ${current - 1}` : copy.previous
-              }
+              label={current > 1 ? `${copy.previous}, ${current - 1}` : copy.previous}
               isDisabled={current <= 1}
               href={hrefFor(current - 1)}
               size={size}
@@ -397,10 +396,10 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
       </ol>
 
       {count > 1 ? (
-        <div className='rdk-pagination__tools'>
+        <div {...part('rdk-pagination__tools')}>
           {showRange ? (
             <p
-              className='rdk-pagination__range'
+              {...part('rdk-pagination__range')}
               aria-live='polite'
             >
               {copy.range(from, to, total as number)}
@@ -410,7 +409,7 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           {onPageSizeChange ? (
             <Select.Root
               aria-label={copy.pageSize}
-              className='rdk-pagination__size'
+              {...part('rdk-pagination__size')}
               selectedKey={String(resolvedSize)}
               onSelectionChange={(key: Key | Set<Key> | null) => {
                 if (key === null || key instanceof Set) return;
@@ -418,8 +417,8 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               }}
               size={size}
             >
-              <Select.Label className='rdk-pagination__tool-label'>{copy.pageSize}</Select.Label>
-              <Select.Trigger className='rdk-pagination__select'>
+              <Select.Label {...part('rdk-pagination__tool-label')}>{copy.pageSize}</Select.Label>
+              <Select.Trigger {...part('rdk-pagination__select')}>
                 <Select.Value />
               </Select.Trigger>
               <Select.Popover>
@@ -440,7 +439,7 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           {showGoto ? (
             <div
               key={`${current}-${gotoEpoch}`}
-              className='rdk-pagination__go'
+              {...part('rdk-pagination__go')}
               onKeyDownCapture={(event) => {
                 if (event.key !== 'Enter') return;
                 if (!(event.target instanceof HTMLInputElement)) return;
@@ -458,12 +457,12 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                 maxValue={count}
                 size={size}
               >
-              <NumberField.Label className='rdk-pagination__tool-label'>{copy.goTo}</NumberField.Label>
-              <NumberField.Group>
-                <NumberField.Input
-                  className='rdk-pagination__goto'
-                  placeholder={String(current)}
-                />
+                <NumberField.Label {...part('rdk-pagination__tool-label')}>{copy.goTo}</NumberField.Label>
+                <NumberField.Group>
+                  <NumberField.Input
+                    {...part('rdk-pagination__goto')}
+                    placeholder={String(current)}
+                  />
                 </NumberField.Group>
               </NumberField.Root>
             </div>

@@ -1,6 +1,7 @@
 import { Group as RACGroup, Toolbar as RACToolbar, type GroupProps, type ToolbarProps } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './toolbar.css';
 
 export interface ToolbarRootProps extends ToolbarProps {
@@ -28,6 +29,7 @@ const Root = forwardRef<HTMLDivElement, ToolbarRootProps>(function ToolbarRoot(
   return (
     <RACToolbar
       ref={ref}
+      data-rdk-part={markedName('rdk-toolbar')}
       className={(renderProps) =>
         cx(
           'rdk-toolbar',
@@ -47,6 +49,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ToolbarGroup({ cla
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-toolbar__group')}
       className={(renderProps) =>
         cx('rdk-toolbar__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -64,6 +67,7 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function To
       ref={ref}
       role='separator'
       aria-orientation='vertical'
+      data-rdk-part={markedName('rdk-toolbar__separator')}
       className={cx('rdk-toolbar__separator', className)}
       {...props}
     />

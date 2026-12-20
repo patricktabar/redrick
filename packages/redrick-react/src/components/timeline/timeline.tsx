@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './timeline.css';
 
 export const TIMELINE_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
@@ -27,23 +28,24 @@ const TimelineItem = forwardRef<HTMLLIElement, TimelineItemProps>(function Timel
   return (
     <li
       ref={ref}
+      data-rdk-part={markedName('rdk-timeline__item')}
       className={cx('rdk-timeline__item', className)}
       data-tone={tone}
       data-last={isLast || undefined}
       data-icon={icon ? '' : undefined}
       {...props}
     >
-      {time ? <span className='rdk-timeline__time'>{time}</span> : null}
+      {time ? <span {...part('rdk-timeline__time')}>{time}</span> : null}
       <span
-        className='rdk-timeline__dot'
+        {...part('rdk-timeline__dot')}
         aria-hidden='true'
       >
         {icon}
       </span>
-      <div className='rdk-timeline__body'>
-        <p className='rdk-timeline__title'>{title}</p>
-        {description ? <p className='rdk-timeline__description'>{description}</p> : null}
-        {actor ? <p className='rdk-timeline__actor'>{actor}</p> : null}
+      <div {...part('rdk-timeline__body')}>
+        <p {...part('rdk-timeline__title')}>{title}</p>
+        {description ? <p {...part('rdk-timeline__description')}>{description}</p> : null}
+        {actor ? <p {...part('rdk-timeline__actor')}>{actor}</p> : null}
       </div>
     </li>
   );
@@ -66,6 +68,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(function Timeline(
   return (
     <ol
       ref={ref}
+      data-rdk-part={markedName('rdk-timeline')}
       className={cx('rdk-timeline', className)}
       data-time={timePosition}
       {...props}

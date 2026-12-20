@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './description-list.css';
 
 export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
@@ -24,6 +25,7 @@ const DescriptionListRoot = forwardRef<HTMLDListElement, DescriptionListProps>(f
   return (
     <dl
       ref={ref}
+      data-rdk-part={markedName('rdk-description-list')}
       className={cx('rdk-description-list', className)}
       data-layout={layout}
       data-columns={layout === 'columns' ? columns : undefined}
@@ -49,13 +51,14 @@ const DescriptionListItem = forwardRef<HTMLDivElement, DescriptionListItemProps>
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-description-list__item')}
       className={cx('rdk-description-list__item', className)}
       {...props}
     >
-      <dt className='rdk-description-list__term'>{term}</dt>
-      <dd className='rdk-description-list__details'>
-        {details ?? <span className='rdk-description-list__empty'>—</span>}
-        {hint ? <span className='rdk-description-list__hint'>{hint}</span> : null}
+      <dt {...part('rdk-description-list__term')}>{term}</dt>
+      <dd {...part('rdk-description-list__details')}>
+        {details ?? <span {...part('rdk-description-list__empty')}>—</span>}
+        {hint ? <span {...part('rdk-description-list__hint')}>{hint}</span> : null}
       </dd>
     </div>
   );

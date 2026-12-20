@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './stepper.css';
 
 export const STEPPER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
@@ -44,6 +45,7 @@ const StepperRoot = forwardRef<HTMLOListElement, StepperProps>(function Stepper(
     <ol
       ref={ref}
       aria-label={label}
+      data-rdk-part={markedName('rdk-stepper')}
       className={cx('rdk-stepper', className)}
       data-orientation={orientation}
       {...props}
@@ -62,14 +64,14 @@ const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
   const content = (
     <>
       <span
-        className='rdk-stepper__marker'
+        {...part('rdk-stepper__marker')}
         aria-hidden='true'
       >
         {glyph}
       </span>
-      <span className='rdk-stepper__body'>
-        <span className='rdk-stepper__title'>{title}</span>
-        {description ? <span className='rdk-stepper__description'>{description}</span> : null}
+      <span {...part('rdk-stepper__body')}>
+        <span {...part('rdk-stepper__title')}>{title}</span>
+        {description ? <span {...part('rdk-stepper__description')}>{description}</span> : null}
       </span>
     </>
   );
@@ -77,6 +79,7 @@ const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
   return (
     <li
       ref={ref}
+      data-rdk-part={markedName('rdk-stepper__step')}
       className={cx('rdk-stepper__step', className)}
       data-status={status}
       aria-current={status === 'current' ? 'step' : undefined}
@@ -84,13 +87,13 @@ const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
     >
       {href && status !== 'upcoming' ? (
         <a
-          className='rdk-stepper__link'
+          {...part('rdk-stepper__link')}
           href={href}
         >
           {content}
         </a>
       ) : (
-        <span className='rdk-stepper__face'>{content}</span>
+        <span {...part('rdk-stepper__face')}>{content}</span>
       )}
     </li>
   );

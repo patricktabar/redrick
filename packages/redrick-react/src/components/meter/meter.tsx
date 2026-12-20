@@ -1,6 +1,7 @@
 import { Label as RACLabel, Meter as RACMeter, type MeterProps as RACMeterProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './meter.css';
 
 export const METER_SIZES = ['sm', 'md'] as const;
@@ -31,18 +32,19 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
       ref={ref}
       data-size={size}
       data-tone={tone}
+      data-rdk-part={markedName('rdk-meter')}
       className={(renderProps) => cx('rdk-meter', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
       {({ percentage, valueText }) => (
         <>
-          <div className='rdk-meter__meta'>
-            {label ? <RACLabel className='rdk-meter__label'>{label}</RACLabel> : null}
-            {showValue ? <span className='rdk-meter__value'>{valueText}</span> : null}
+          <div {...part('rdk-meter__meta')}>
+            {label ? <RACLabel {...part('rdk-meter__label')}>{label}</RACLabel> : null}
+            {showValue ? <span {...part('rdk-meter__value')}>{valueText}</span> : null}
           </div>
-          <div className='rdk-meter__track'>
+          <div {...part('rdk-meter__track')}>
             <div
-              className='rdk-meter__fill'
+              {...part('rdk-meter__fill')}
               data-low={percentage < 25 || undefined}
               data-high={percentage > 90 || undefined}
               style={{ inlineSize: `${percentage ?? 0}%` }}

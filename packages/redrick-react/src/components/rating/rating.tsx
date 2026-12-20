@@ -1,6 +1,7 @@
 import { Radio as RACRadio, RadioGroup as RACRadioGroup } from 'react-aria-components';
 import { forwardRef, useState } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconStar } from '../../lib/icons.tsx';
 import './rating.css';
 
@@ -53,6 +54,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   return (
     <RACRadioGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-rating')}
       className={cx('rdk-rating', className)}
       data-size={size}
       data-readonly={isReadOnly || undefined}
@@ -68,8 +70,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       }}
       aria-label={label}
     >
-      {!isLabelHidden ? <span className='rdk-rating__label'>{label}</span> : null}
-      <div className='rdk-rating__stars'>
+      {!isLabelHidden ? <span {...part('rdk-rating__label')}>{label}</span> : null}
+      <div {...part('rdk-rating__stars')}>
         {stars.map((star) => {
           // 4.5 means the fifth star is half drawn: the fraction is a fact about the average, not a value
           // the group can hold, so the radio underneath still says "5 stars" for the keyboard.
@@ -80,16 +82,16 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
               value={String(star)}
               // No `--on` class: the filled state is `data-filled`, which the stylesheet reads. A modifier
               // nothing styles is a class a consumer will find in the DOM and try to override.
-              className='rdk-rating__star'
-              data-filled={(fill > 0) || undefined}
+              {...part('rdk-rating__star')}
+              data-filled={fill > 0 || undefined}
               data-half={(fill > 0 && fill < 1) || undefined}
             >
-              <IconStar className='rdk-rating__star-outline' />
+              <IconStar {...part('rdk-rating__star-outline')} />
               <IconStar
-                className='rdk-rating__star-solid'
+                {...part('rdk-rating__star-solid')}
                 style={{ clipPath: `inset(0 ${(1 - fill) * 100}% 0 0)` }}
               />
-              <span className='rdk-rating__sr'>
+              <span {...part('rdk-rating__sr')}>
                 {star} star{star === 1 ? '' : 's'}
               </span>
             </RACRadio>
@@ -97,7 +99,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         })}
       </div>
       {current !== null && !Number.isInteger(current) ? (
-        <span className='rdk-rating__sr'>{`Rated ${current} out of ${max}`}</span>
+        <span {...part('rdk-rating__sr')}>{`Rated ${current} out of ${max}`}</span>
       ) : null}
     </RACRadioGroup>
   );
