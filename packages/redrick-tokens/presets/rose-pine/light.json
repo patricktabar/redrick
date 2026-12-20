@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#8b5c3f",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#974ab1",
+        "$description": "Owner-chosen violet. 4.96:1 on the canvas, 47 degrees clear of the nearest semantic ramp (info) — and it separates from the family's rose accent instead of echoing it."
       }
     }
   },
