@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { BUTTON_EMPHASES, BUTTON_SIZES, BUTTON_TONES, type Emphasis, type Size, type Tone } from '../button/button.tsx';
 import '../button/button.css';
 import './toggle-button.css';
@@ -34,6 +35,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
       data-emphasis={emphasis}
       data-tone={tone}
       data-size={size}
+      data-rdk-part={markedName('rdk-toggle')}
       className={(renderProps) =>
         cx(
           'rdk-button',
@@ -47,7 +49,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
     >
       {startIcon ? (
         <span
-          className='rdk-button__icon'
+          {...part('rdk-button__icon')}
           aria-hidden='true'
         >
           {startIcon}
@@ -74,6 +76,7 @@ export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupPro
   return (
     <RACToggleButtonGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-toggle-group')}
       className={(renderProps) =>
         cx(
           'rdk-toggle-group',

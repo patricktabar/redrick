@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './bubble.css';
 
 export type BubbleVariant = 'default' | 'muted' | 'tint' | 'outline' | 'danger' | 'ghost';
@@ -27,7 +27,7 @@ export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
 export function Bubble({ children, align = 'start', variant = 'default', fullWidth, className, ...props }: BubbleProps) {
   return (
     <div
-      className={cx('rdk-bubble', className)}
+      {...part('rdk-bubble', className)}
       data-align={align}
       data-variant={variant}
       data-full-width={fullWidth ? '' : undefined}

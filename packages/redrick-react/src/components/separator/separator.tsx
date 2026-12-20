@@ -1,6 +1,6 @@
 import { Separator as RACSeparator, type SeparatorProps } from 'react-aria-components';
 import { forwardRef } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './separator.css';
 
 export interface RedrickSeparatorProps extends SeparatorProps {
@@ -15,7 +15,7 @@ export const Separator = forwardRef<HTMLDivElement, RedrickSeparatorProps>(funct
     <RACSeparator
       ref={ref}
       data-variant={variant}
-      className={cx('rdk-separator', className)}
+      {...part('rdk-separator', className)}
       {...props}
     />
   );

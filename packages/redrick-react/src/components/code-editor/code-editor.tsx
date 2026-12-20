@@ -4,7 +4,7 @@ import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { forwardRef, useEffect, useRef, type HTMLAttributes } from 'react';
-import { cx } from '../../lib/cx.ts';
+import { part } from '../../lib/part.ts';
 import './code-editor.css';
 
 export interface CodeEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
@@ -177,7 +177,7 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
-      className={cx('rdk-code-editor', className)}
+      {...part('rdk-code-editor', className)}
       style={height ? { height } : undefined}
       data-read-only={readOnly ? '' : undefined}
       role='group'

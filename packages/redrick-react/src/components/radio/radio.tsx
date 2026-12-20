@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { createContext, forwardRef, useContext, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './radio.css';
 
@@ -28,13 +29,14 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
     <RACRadio
       ref={ref}
       data-size={resolved}
+      data-rdk-part={markedName('rdk-radio')}
       className={(renderProps) => cx('rdk-radio', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
       {(renderProps) => (
         <>
           <span
-            className='rdk-radio__circle'
+            {...part('rdk-radio__circle')}
             aria-hidden='true'
           />
           {typeof children === 'function' ? children(renderProps) : children}
@@ -58,6 +60,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupWrapperProps>(fun
     <RACRadioGroup
       ref={ref}
       data-size={size}
+      data-rdk-part={markedName('rdk-radio-group')}
       className={(renderProps) =>
         cx('rdk-radio-group', typeof className === 'function' ? className(renderProps) : className)
       }
