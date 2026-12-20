@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { ClipboardButton } from '../clipboard/clipboard.tsx';
 import { Badge, type BadgeTone } from '../badge/badge.tsx';
 import './commit.css';
@@ -82,17 +83,18 @@ export function Commit({
   const short = hash.slice(0, SHORT);
   return (
     <article
+      data-rdk-part={markedName('rdk-commit')}
       className={cx('rdk-commit', className)}
       {...props}
     >
-      <header className='rdk-commit__header'>
+      <header {...part('rdk-commit__header')}>
         <span
-          className='rdk-commit__author'
+          {...part('rdk-commit__author')}
           aria-hidden='true'
         >
           {author.src ? (
             <img
-              className='rdk-commit__avatar'
+              {...part('rdk-commit__avatar')}
               src={author.src}
               alt=''
             />
@@ -100,10 +102,10 @@ export function Commit({
             (author.initials ?? author.name.slice(0, 2).toUpperCase())
           )}
         </span>
-        <div className='rdk-commit__heading'>
-          <h4 className='rdk-commit__message'>{message}</h4>
-          <p className='rdk-commit__meta'>
-            <code className='rdk-commit__hash'>{short}</code>
+        <div {...part('rdk-commit__heading')}>
+          <h4 {...part('rdk-commit__message')}>{message}</h4>
+          <p {...part('rdk-commit__meta')}>
+            <code {...part('rdk-commit__hash')}>{short}</code>
             <span>·</span>
             <span>{author.name}</span>
             <span>·</span>
@@ -123,11 +125,11 @@ export function Commit({
         />
       </header>
       {files.length ? (
-        <ul className='rdk-commit__files'>
+        <ul {...part('rdk-commit__files')}>
           {files.map((file) => (
             <li
               key={file.path}
-              className='rdk-commit__file'
+              {...part('rdk-commit__file')}
             >
               <Badge
                 size='2xs'
@@ -135,10 +137,10 @@ export function Commit({
               >
                 {STATUS_LABEL[file.status]}
               </Badge>
-              <span className='rdk-commit__path'>{file.path}</span>
-              <span className='rdk-commit__counts'>
-                {file.additions ? <span className='rdk-commit__add'>+{file.additions}</span> : null}
-                {file.deletions ? <span className='rdk-commit__del'>−{file.deletions}</span> : null}
+              <span {...part('rdk-commit__path')}>{file.path}</span>
+              <span {...part('rdk-commit__counts')}>
+                {file.additions ? <span {...part('rdk-commit__add')}>+{file.additions}</span> : null}
+                {file.deletions ? <span {...part('rdk-commit__del')}>−{file.deletions}</span> : null}
               </span>
             </li>
           ))}

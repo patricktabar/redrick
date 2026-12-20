@@ -1,5 +1,6 @@
 import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Badge } from '../badge/badge.tsx';
 import { CodeBlock } from '../code-block/code-block.tsx';
 import { Disclosure } from '../disclosure/disclosure.tsx';
@@ -62,22 +63,23 @@ export function Agent({
   const titleId = useId();
   return (
     <section
+      data-rdk-part={markedName('rdk-agent')}
       className={cx('rdk-agent', className)}
       role='region'
       aria-labelledby={titleId}
       {...props}
     >
-      <header className='rdk-agent__header'>
-        <div className='rdk-agent__heading'>
+      <header {...part('rdk-agent__header')}>
+        <div {...part('rdk-agent__heading')}>
           <h3
-            className='rdk-agent__name'
+            {...part('rdk-agent__name')}
             id={titleId}
           >
             {name}
           </h3>
-          {description ? <p className='rdk-agent__description'>{description}</p> : null}
+          {description ? <p {...part('rdk-agent__description')}>{description}</p> : null}
         </div>
-        <div className='rdk-agent__trailing'>
+        <div {...part('rdk-agent__trailing')}>
           {model ? (
             <Badge
               tone='accent'
@@ -91,16 +93,16 @@ export function Agent({
       </header>
 
       {instructions ? (
-        <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>{labels?.instructions ?? 'Instructions'}</h4>
-          <p className='rdk-agent__instructions'>{instructions}</p>
+        <section {...part('rdk-agent__section')}>
+          <h4 {...part('rdk-agent__label')}>{labels?.instructions ?? 'Instructions'}</h4>
+          <p {...part('rdk-agent__instructions')}>{instructions}</p>
         </section>
       ) : null}
 
       {tools.length ? (
-        <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>{labels?.tools ?? 'Tools'}</h4>
-          <Disclosure.Group className='rdk-agent__tools'>
+        <section {...part('rdk-agent__section')}>
+          <h4 {...part('rdk-agent__label')}>{labels?.tools ?? 'Tools'}</h4>
+          <Disclosure.Group {...part('rdk-agent__tools')}>
             {tools.map((tool) => (
               <Disclosure.Root
                 key={tool.id}
@@ -110,7 +112,7 @@ export function Agent({
                   <Disclosure.Trigger>{tool.name}</Disclosure.Trigger>
                 </Disclosure.Heading>
                 <Disclosure.Panel>
-                  {tool.description ? <p className='rdk-agent__tool-description'>{tool.description}</p> : null}
+                  {tool.description ? <p {...part('rdk-agent__tool-description')}>{tool.description}</p> : null}
                   {tool.schema ? (
                     <CodeBlock
                       language='json'
@@ -126,8 +128,8 @@ export function Agent({
       ) : null}
 
       {output ? (
-        <section className='rdk-agent__section'>
-          <h4 className='rdk-agent__label'>{labels?.schema ?? 'Output schema'}</h4>
+        <section {...part('rdk-agent__section')}>
+          <h4 {...part('rdk-agent__label')}>{labels?.schema ?? 'Output schema'}</h4>
           <CodeBlock
             language={(output.language as 'ts') ?? 'ts'}
             code={output.schema}

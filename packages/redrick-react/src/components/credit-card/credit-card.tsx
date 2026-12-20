@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './credit-card.css';
 
 export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'generic';
@@ -47,6 +48,7 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-credit-card')}
       className={cx('rdk-credit-card', className)}
       data-brand={brand}
       data-face={face}
@@ -54,35 +56,35 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
     >
       {face === 'front' ? (
         <>
-          <div className='rdk-credit-card__top'>
-            <span className='rdk-credit-card__brand'>{BRAND_LABEL[brand]}</span>
+          <div {...part('rdk-credit-card__top')}>
+            <span {...part('rdk-credit-card__brand')}>{BRAND_LABEL[brand]}</span>
             <span
-              className='rdk-credit-card__chip'
+              {...part('rdk-credit-card__chip')}
               aria-hidden='true'
             />
           </div>
-          <p className='rdk-credit-card__number'>{groups.join(' ')}</p>
-          <div className='rdk-credit-card__bottom'>
-            <span className='rdk-credit-card__field'>
-              <span className='rdk-credit-card__label'>{labels?.holder ?? 'Card holder'}</span>
-              <span className='rdk-credit-card__value'>{holder}</span>
+          <p {...part('rdk-credit-card__number')}>{groups.join(' ')}</p>
+          <div {...part('rdk-credit-card__bottom')}>
+            <span {...part('rdk-credit-card__field')}>
+              <span {...part('rdk-credit-card__label')}>{labels?.holder ?? 'Card holder'}</span>
+              <span {...part('rdk-credit-card__value')}>{holder}</span>
             </span>
-            <span className='rdk-credit-card__field'>
-              <span className='rdk-credit-card__label'>{labels?.expires ?? 'Expires'}</span>
-              <span className='rdk-credit-card__value'>{expiry}</span>
+            <span {...part('rdk-credit-card__field')}>
+              <span {...part('rdk-credit-card__label')}>{labels?.expires ?? 'Expires'}</span>
+              <span {...part('rdk-credit-card__value')}>{expiry}</span>
             </span>
           </div>
         </>
       ) : (
         <>
           <span
-            className='rdk-credit-card__magnetic'
+            {...part('rdk-credit-card__magnetic')}
             aria-hidden='true'
           />
-          <div className='rdk-credit-card__bottom'>
-            <span className='rdk-credit-card__field'>
-              <span className='rdk-credit-card__label'>{labels?.cvc ?? 'Security code'}</span>
-              <span className='rdk-credit-card__value'>
+          <div {...part('rdk-credit-card__bottom')}>
+            <span {...part('rdk-credit-card__field')}>
+              <span {...part('rdk-credit-card__label')}>{labels?.cvc ?? 'Security code'}</span>
+              <span {...part('rdk-credit-card__value')}>
                 {cvc ? '•'.repeat(Math.max(cvc.length - 1, 0)) + cvc.slice(-1) : '•••'}
               </span>
             </span>

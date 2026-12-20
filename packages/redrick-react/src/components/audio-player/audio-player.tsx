@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconCheck } from '../../lib/icons.tsx';
 import './audio-player.css';
 
@@ -102,6 +103,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-audio')}
       className={cx('rdk-audio', className)}
       data-compact={compact ? '' : undefined}
       onKeyDown={onKeyDown}
@@ -114,28 +116,28 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
       />
       <button
         type='button'
-        className='rdk-audio__play'
+        {...part('rdk-audio__play')}
         onClick={toggle}
         aria-label={playing ? 'Pause' : 'Play'}
       >
         {playing ? (
           <span
-            className='rdk-audio__pause-glyph'
+            {...part('rdk-audio__pause-glyph')}
             aria-hidden='true'
           />
         ) : (
           <span
-            className='rdk-audio__play-glyph'
+            {...part('rdk-audio__play-glyph')}
             aria-hidden='true'
           />
         )}
       </button>
 
-      <div className='rdk-audio__body'>
-        {title ? <p className='rdk-audio__title'>{title}</p> : null}
-        {description ? <p className='rdk-audio__description'>{description}</p> : null}
+      <div {...part('rdk-audio__body')}>
+        {title ? <p {...part('rdk-audio__title')}>{title}</p> : null}
+        {description ? <p {...part('rdk-audio__description')}>{description}</p> : null}
         <input
-          className='rdk-audio__seek'
+          {...part('rdk-audio__seek')}
           type='range'
           min={0}
           max={Number.isFinite(duration) ? duration : 0}
@@ -145,7 +147,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
           aria-valuetext={`${clock(time)} of ${clock(duration)}`}
           onChange={(event) => seek(Number(event.target.value))}
         />
-        <div className='rdk-audio__time'>
+        <div {...part('rdk-audio__time')}>
           <span>{clock(time)}</span>
           <span aria-hidden='true'>/</span>
           <span>{compact ? `-${clock(Math.max(0, (duration || 0) - time))}` : clock(duration)}</span>
@@ -155,7 +157,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
       {showVolume ? (
         <button
           type='button'
-          className='rdk-audio__mute'
+          {...part('rdk-audio__mute')}
           aria-label={muted ? 'Unmute' : 'Mute'}
           aria-pressed={muted}
           onClick={() => {
@@ -169,7 +171,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
             <IconCheck />
           ) : (
             <span
-              className='rdk-audio__wave'
+              {...part('rdk-audio__wave')}
               aria-hidden='true'
             />
           )}
