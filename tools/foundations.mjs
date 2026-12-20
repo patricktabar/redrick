@@ -241,7 +241,13 @@ ${table(
       ? 'popovers, dialogs, toasts'
       : t.name.includes('inset')
         ? 'inner ring on inputs'
-        : 'raised cards',
+        : t.name.includes('ring-cue-width')
+          ? 'the clearance the cue ring needs — equals its own width'
+          : t.name.includes('ring-cue-soft')
+            ? 'the same cue at half strength, for a bordered field'
+            : t.name.includes('ring-cue')
+              ? 'the current-state cue, outside the box'
+              : 'raised cards',
   ]),
 )}
 

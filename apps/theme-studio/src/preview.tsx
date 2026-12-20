@@ -596,6 +596,9 @@ const RAMP: { token: string; label: string }[] = [
   { token: 'color.fg.muted', label: 'muted' },
   { token: 'color.fg.subtle', label: 'subtle' },
   { token: 'color.fg.accent', label: 'accent' },
+  // The label role: a palette's quiet second voice, used by an eyebrow or a section label. It is checked here with the
+  // same 4.5:1 floor as the other ink, because it is text even when it is a label.
+  { token: 'color.fg.label', label: 'label' },
   { token: 'color.border.subtle', label: 'border' },
 ];
 

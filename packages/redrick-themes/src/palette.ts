@@ -29,6 +29,24 @@ export function hueOf(colour: string): number {
   return parsed.h ?? 0;
 }
 
+/**
+ * The palette's quiet second voice: a label colour that is neither the accent (structural) nor a semantic tone (a
+ * condition). It is the accent's hue rotated 40° on the warm side, at the eyebrow's lightness — which is what ochre is
+ * next to ember's orange — nudged away from the semantic ramps when it lands within 8° of one. A family whose accent is a
+ * neutral reports its own step 10 instead; the caller passes `null` for the hue in that case.
+ */
+export function supportFor(accentHex: string, scheme: Scheme, seedHues: number[], neutralStep?: string): string {
+  if (neutralStep) return neutralStep;
+  const base = (hueOf(accentHex) + 40) % 360;
+  let hue = base;
+  for (let i = 0; i < 12; i += 1) {
+    const nearest = Math.min(...seedHues.map((seed) => Math.min(Math.abs(hue - seed), 360 - Math.abs(hue - seed))));
+    if (nearest >= 8) break;
+    hue = (hue + 4) % 360;
+  }
+  return seedAtHue(hue, scheme === 'light' ? 0.52 : 0.78, scheme === 'light' ? 0.075 : 0.065);
+}
+
 /** A hex for a hue at a fixed lightness and chroma — the seed a tone ramp is synthesised from. */
 export function seedAtHue(hue: number, lightness: number, chroma: number): string {
   const hex = formatHex(clampChroma({ mode: 'oklch', l: lightness, c: chroma, h: hue }, 'oklch'));
