@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconAlert, IconCheck, IconFile, IconX } from '../../lib/icons.tsx';
 import { Spinner } from '../spinner/spinner.tsx';
 import './attachment.css';
@@ -52,15 +53,16 @@ export function Attachment({
   const busy = state === 'uploading' || state === 'processing';
   return (
     <div
+      data-rdk-part={markedName('rdk-attachment')}
       className={cx('rdk-attachment', className)}
       data-state={state}
       data-size={size}
       {...props}
     >
-      <div className='rdk-attachment__media'>
+      <div {...part('rdk-attachment__media')}>
         {thumbnail ? (
           <img
-            className='rdk-attachment__thumb'
+            {...part('rdk-attachment__thumb')}
             src={thumbnail}
             alt=''
           />
@@ -79,21 +81,21 @@ export function Attachment({
         {/* A finished file keeps its own glyph, so success needs a mark of its own: colour alone is not a state. */}
         {state === 'done' && (thumbnail || icon) ? (
           <span
-            className='rdk-attachment__tick'
+            {...part('rdk-attachment__tick')}
             aria-hidden='true'
           >
             <IconCheck size='sm' />
           </span>
         ) : null}
       </div>
-      <div className='rdk-attachment__text'>
-        <span className='rdk-attachment__name'>{name}</span>
-        <span className='rdk-attachment__meta'>{meta ?? STATE_LABEL[state]}</span>
+      <div {...part('rdk-attachment__text')}>
+        <span {...part('rdk-attachment__name')}>{name}</span>
+        <span {...part('rdk-attachment__meta')}>{meta ?? STATE_LABEL[state]}</span>
       </div>
       {onRemove || onCancel ? (
         <button
           type='button'
-          className='rdk-attachment__action'
+          {...part('rdk-attachment__action')}
           aria-label={busy ? `Cancel uploading ${name}` : `Remove ${name}`}
           onClick={busy ? onCancel : onRemove}
         >

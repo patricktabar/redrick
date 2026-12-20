@@ -1,6 +1,7 @@
 import { Button as RACButton, type ButtonProps } from 'react-aria-components';
 import { forwardRef, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { useTheme, type ThemeScheme } from '../../lib/theme.ts';
 import './theme-toggle.css';
@@ -121,6 +122,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
   return (
     <RACButton
       ref={ref}
+      data-rdk-part={markedName('rdk-theme-toggle')}
       className={(renderProps) =>
         cx('rdk-theme-toggle', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -134,14 +136,14 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
       {customIcon ? (
         // The slot, not the glyph, owns the size: a consumer's icon lands in the same box as the built-in.
         <span
-          className='rdk-theme-toggle__icon'
+          {...part('rdk-theme-toggle__icon')}
           aria-hidden='true'
         >
           {customIcon}
         </span>
       ) : (
         <svg
-          className='rdk-theme-toggle__icon'
+          {...part('rdk-theme-toggle__icon')}
           viewBox='0 0 16 16'
           aria-hidden='true'
           focusable='false'
@@ -154,7 +156,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
           {GLYPHS[choice]}
         </svg>
       )}
-      <span className='rdk-theme-toggle__label'>{labels[choice]}</span>
+      <span {...part('rdk-theme-toggle__label')}>{labels[choice]}</span>
     </RACButton>
   );
 });

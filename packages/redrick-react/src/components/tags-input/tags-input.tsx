@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconX } from '../../lib/icons.tsx';
 import '../tag-group/tag-group.css';
 import './tags-input.css';
@@ -154,6 +155,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
 
   return (
     <div
+      data-rdk-part={markedName('rdk-tags-input')}
       className={cx('rdk-tags-input', className)}
       data-size={size}
       data-disabled={isDisabled || undefined}
@@ -162,14 +164,14 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     >
       {label ? (
         <label
-          className='rdk-tags-input__label'
+          {...part('rdk-tags-input__label')}
           htmlFor={inputId}
         >
           {label}
         </label>
       ) : null}
       <div
-        className='rdk-tags-input__frame'
+        {...part('rdk-tags-input__frame')}
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) inputRef.current?.focus();
         }}
@@ -177,14 +179,14 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
         {tags.map((tag, index) => (
           <span
             key={`${tag}-${index}`}
-            className='rdk-tag rdk-tags-input__tag'
+            {...part('rdk-tag', 'rdk-tags-input__tag')}
             data-shape='rounded'
             data-size='sm'
           >
-            <span className='rdk-tag__label'>{tag}</span>
+            <span {...part('rdk-tag__label')}>{tag}</span>
             <button
               type='button'
-              className='rdk-tag__remove rdk-tags-input__remove'
+              {...part('rdk-tag__remove', 'rdk-tags-input__remove')}
               aria-label={`Remove ${tag}`}
               disabled={isDisabled}
               onClick={() => removeAt(index)}
@@ -201,7 +203,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           }}
           id={inputId}
           name={name}
-          className='rdk-tags-input__entry'
+          {...part('rdk-tags-input__entry')}
           value={draft}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
@@ -215,7 +217,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
         />
       </div>
       <span
-        className='rdk-tags-input__sr'
+        {...part('rdk-tags-input__sr')}
         aria-live='polite'
       >
         {announcement}
@@ -223,7 +225,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       {description ? (
         <p
           id={descriptionId}
-          className='rdk-tags-input__description'
+          {...part('rdk-tags-input__description')}
         >
           {full ? `That is the maximum — remove one to add another.` : description}
         </p>
@@ -231,7 +233,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       {errorMessage ? (
         <p
           id={errorId}
-          className='rdk-tags-input__error'
+          {...part('rdk-tags-input__error')}
         >
           {errorMessage}
         </p>

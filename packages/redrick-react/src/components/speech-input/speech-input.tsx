@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './speech-input.css';
 
 export interface SpeechInputProps extends HTMLAttributes<HTMLDivElement> {
@@ -49,6 +50,7 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-speech')}
       className={cx('rdk-speech', className)}
       data-recording={isRecording ? '' : undefined}
       data-size={size}
@@ -56,20 +58,20 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
     >
       <button
         type='button'
-        className='rdk-speech__button'
+        {...part('rdk-speech__button')}
         aria-pressed={isRecording}
         aria-label={isRecording ? 'Stop recording' : label}
         onClick={isRecording ? onStop : onStart}
       >
         <span
-          className='rdk-speech__mic'
+          {...part('rdk-speech__mic')}
           aria-hidden='true'
         />
       </button>
-      <div className='rdk-speech__body'>
+      <div {...part('rdk-speech__body')}>
         {isRecording ? (
           <span
-            className='rdk-speech__meter'
+            {...part('rdk-speech__meter')}
             aria-hidden='true'
           >
             {Array.from({ length: BARS }, (_, index) => {
@@ -77,7 +79,7 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
               return (
                 <span
                   key={index}
-                  className='rdk-speech__bar'
+                  {...part('rdk-speech__bar')}
                   data-on={clamped >= threshold ? '' : undefined}
                   style={{ ['--rdk-speech-bar' as string]: `${0.35 + threshold * 0.65}` }}
                 />
@@ -85,7 +87,7 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
             })}
           </span>
         ) : null}
-        <span className='rdk-speech__text'>{isRecording ? (status ?? 'Recording…') : hint}</span>
+        <span {...part('rdk-speech__text')}>{isRecording ? (status ?? 'Recording…') : hint}</span>
       </div>
     </div>
   );

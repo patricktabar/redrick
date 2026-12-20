@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconPlus } from '../../lib/icons.tsx';
 import {
   ActionButton,
@@ -94,6 +95,7 @@ export const SpeedDial = forwardRef<HTMLButtonElement, SpeedDialProps>(function 
     <Menu.Trigger>
       <ActionButton
         ref={ref}
+        data-rdk-part={markedName('rdk-speed-dial__trigger')}
         className={cx('rdk-speed-dial__trigger', className)}
         label={label}
         icon={icon}
@@ -113,7 +115,7 @@ export const SpeedDial = forwardRef<HTMLButtonElement, SpeedDialProps>(function 
         offset={size === 'xs' || size === 'sm' ? 8 : 12}
         // The page behind a speed dial stays usable: this is a menu, not a modal sheet.
         isNonModal
-        className='rdk-speed-dial__menu'
+        {...part('rdk-speed-dial__menu')}
       >
         <Menu.Root
           aria-label={label}

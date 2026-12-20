@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './prompt-input.css';
 
 export interface PromptInputProps {
@@ -130,15 +131,16 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
+      data-rdk-part={markedName('rdk-prompt')}
       className={cx('rdk-prompt', className)}
       onSubmit={onFormSubmit}
       data-busy={isBusy ? '' : undefined}
     >
-      {attachments ? <div className='rdk-prompt__attachments'>{attachments}</div> : null}
-      <div className='rdk-prompt__field'>
+      {attachments ? <div {...part('rdk-prompt__attachments')}>{attachments}</div> : null}
+      <div {...part('rdk-prompt__field')}>
         <textarea
           ref={fieldRef}
-          className='rdk-prompt__textarea'
+          {...part('rdk-prompt__textarea')}
           aria-label={label}
           placeholder={placeholder}
           value={value}
@@ -147,25 +149,25 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={onKeyDown}
         />
-        <div className='rdk-prompt__actions'>
+        <div {...part('rdk-prompt__actions')}>
           {children}
           {isBusy && onStop ? (
             <button
               type='button'
-              className='rdk-prompt__button'
+              {...part('rdk-prompt__button')}
               data-variant='stop'
               onClick={onStop}
               aria-label={labels?.stop ?? 'Stop generating'}
             >
               <span
-                className='rdk-prompt__square'
+                {...part('rdk-prompt__square')}
                 aria-hidden='true'
               />
             </button>
           ) : (
             <button
               type='submit'
-              className='rdk-prompt__button'
+              {...part('rdk-prompt__button')}
               disabled={(!value.trim() && !allowsEmptySubmit) || disabled}
               aria-label={labels?.send ?? 'Send message'}
             >
@@ -189,7 +191,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
         </div>
       </div>
       {labels?.hint === false ? null : (
-        <p className='rdk-prompt__hint'>
+        <p {...part('rdk-prompt__hint')}>
           {labels?.hint ?? (
             <>
               <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line

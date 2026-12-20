@@ -1,5 +1,6 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './masonry.css';
 
 export interface MasonryProps extends HTMLAttributes<HTMLDivElement> {
@@ -29,6 +30,7 @@ const Masonry = forwardRef<HTMLDivElement, MasonryProps>(function Masonry(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-masonry')}
       className={cx('rdk-masonry', className)}
       style={style}
       {...props}
@@ -47,6 +49,7 @@ const MasonryItem = forwardRef<HTMLDivElement, MasonryItemProps>(function Masonr
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-masonry__item')}
       className={cx('rdk-masonry__item', className)}
       {...props}
     />

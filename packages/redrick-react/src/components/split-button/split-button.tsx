@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Button } from '../button/button.tsx';
 import { Menu } from '../menu/menu.tsx';
 import { IconChevronDown } from '../../lib/icons.tsx';
@@ -55,10 +56,11 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
       ref={ref}
       data-emphasis={emphasis}
       data-size={size}
+      data-rdk-part={markedName('rdk-split-button')}
       className={cx('rdk-split-button', shape === 'pill' && 'rdk-split-button--pill', className)}
     >
       <Button
-        className='rdk-split-button__primary rdk-button'
+        {...part('rdk-split-button__primary', 'rdk-button')}
         emphasis={emphasis}
         size={size}
         isDisabled={isDisabled}
@@ -68,7 +70,7 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
       </Button>
       <Menu.Trigger>
         <Menu.Button
-          className='rdk-split-button__toggle'
+          {...part('rdk-split-button__toggle')}
           aria-label={menuLabel}
           isDisabled={isDisabled}
         >

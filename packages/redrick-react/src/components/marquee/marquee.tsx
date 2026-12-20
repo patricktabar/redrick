@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './marquee.css';
 
 export interface MarqueeProps extends HTMLAttributes<HTMLDivElement> {
@@ -28,17 +29,18 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-marquee')}
       className={cx('rdk-marquee', className)}
       data-pause={pauseOnHover || undefined}
       data-reverse={reverse || undefined}
       style={{ '--rdk-marquee-duration': `${duration}s`, '--rdk-marquee-gap': gap } as React.CSSProperties}
       {...props}
     >
-      <div className='rdk-marquee__track'>
-        <div className='rdk-marquee__group'>{children}</div>
+      <div {...part('rdk-marquee__track')}>
+        <div {...part('rdk-marquee__group')}>{children}</div>
         {/* The duplicate is decoration: a screen reader reading the list twice is a bug, not a feature. */}
         <div
-          className='rdk-marquee__group'
+          {...part('rdk-marquee__group')}
           aria-hidden='true'
         >
           {children}

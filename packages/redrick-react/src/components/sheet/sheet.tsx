@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './sheet.css';
 
 export type SheetSide = 'right' | 'left' | 'bottom';
@@ -28,6 +29,7 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { side?: SheetSid
     <RACModal
       ref={ref}
       data-side={side}
+      data-rdk-part={markedName('rdk-sheet__overlay')}
       className={(renderProps) =>
         cx('rdk-sheet__overlay', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -48,6 +50,7 @@ const Panel = forwardRef<HTMLDivElement, SheetPanelProps>(function SheetPanel(
   return (
     <RACDialog
       ref={ref}
+      data-rdk-part={markedName('rdk-sheet__panel')}
       className={cx('rdk-sheet__panel', surface === 'glass' && 'rdk-surface-glass', className)}
       {...props}
     />
@@ -61,6 +64,7 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-sheet__header')}
       className={cx('rdk-sheet__header', className)}
       {...props}
     />
@@ -72,6 +76,7 @@ const Title = forwardRef<HTMLHeadingElement, HeadingProps>(function SheetTitle({
     <RACHeading
       ref={ref}
       slot='title'
+      data-rdk-part={markedName('rdk-sheet__title')}
       className={cx('rdk-sheet__title', className)}
       {...props}
     />
@@ -83,6 +88,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function SheetDescription
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-sheet__description')}
       className={cx('rdk-sheet__description', className)}
       {...props}
     />
@@ -94,6 +100,7 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function SheetClose({ c
     <RACButton
       ref={ref}
       slot='close'
+      data-rdk-part={markedName('rdk-sheet__close')}
       className={(renderProps) =>
         cx('rdk-sheet__close', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -109,6 +116,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-sheet__footer')}
       className={cx('rdk-sheet__footer', className)}
       {...props}
     />

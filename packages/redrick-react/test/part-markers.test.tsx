@@ -4,6 +4,21 @@ import type { ReactElement } from 'react';
 import { Bubble } from '../src/components/bubble/index.ts';
 import { Button } from '../src/components/button/index.ts';
 import { Avatar } from '../src/components/avatar/index.ts';
+import { ActionButton } from '../src/components/action-button/index.ts';
+import { Attachment } from '../src/components/attachment/index.ts';
+import { Marquee } from '../src/components/marquee/index.ts';
+import { Masonry, MasonryItem } from '../src/components/masonry/index.ts';
+import { MessageScroller } from '../src/components/message-scroller/index.ts';
+import { PromptInput } from '../src/components/prompt-input/index.ts';
+import { QRCode } from '../src/components/qr-code/index.ts';
+import { Sheet } from '../src/components/sheet/index.ts';
+import { SpeechInput } from '../src/components/speech-input/index.ts';
+import { SpeedDial } from '../src/components/speed-dial/index.ts';
+import { SplitButton } from '../src/components/split-button/index.ts';
+import { SplitView } from '../src/components/split-view/index.ts';
+import { TagsInput } from '../src/components/tags-input/index.ts';
+import { ThemeToggle } from '../src/components/theme-toggle/index.ts';
+import { Timer } from '../src/components/timer/index.ts';
 import { Badge } from '../src/components/badge/index.ts';
 import { Card } from '../src/components/card/index.ts';
 import { Checkbox } from '../src/components/checkbox/index.ts';
@@ -604,6 +619,104 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
     ),
   },
   { family: 'banner', render: () => <Banner>Payment failed.</Banner> },
+  {
+    family: 'attachment',
+    render: () => (
+      <Attachment
+        name='invoice.pdf'
+        meta='PDF · 2.4 MB'
+        state='done'
+      />
+    ),
+  },
+  { family: 'speech-input', render: () => <SpeechInput aria-label='Dictate' /> },
+  { family: 'timer', render: () => <Timer duration={90} /> },
+  { family: 'prompt-input', render: () => <PromptInput onSubmit={() => {}} /> },
+  {
+    family: 'tags-input',
+    render: () => (
+      <TagsInput
+        label='Tags'
+        defaultValue={['urgent']}
+      />
+    ),
+  },
+  {
+    family: 'message-scroller',
+    render: () => (
+      <MessageScroller>
+        <MessageScroller.Item>Hello</MessageScroller.Item>
+        <MessageScroller.Item>Hi</MessageScroller.Item>
+      </MessageScroller>
+    ),
+  },
+  {
+    family: 'masonry',
+    render: () => (
+      <Masonry columns={2}>
+        <MasonryItem>One</MasonryItem>
+        <MasonryItem>Two</MasonryItem>
+      </Masonry>
+    ),
+  },
+  { family: 'qr-code', render: () => <QRCode value='https://redrick.dev' /> },
+  { family: 'theme-toggle', render: () => <ThemeToggle storageKey='spec-theme' /> },
+  {
+    family: 'split-button',
+    render: () => (
+      <SplitButton
+        label='Save'
+        items={[{ id: 'save-as', label: 'Save as…' }]}
+        onItemAction={() => {}}
+      />
+    ),
+  },
+  {
+    family: 'split-view',
+    render: () => (
+      <SplitView label='Editor'>
+        <div>Left</div>
+        <div>Right</div>
+      </SplitView>
+    ),
+  },
+  {
+    family: 'speed-dial',
+    render: () => (
+      <SpeedDial
+        label='Create'
+        actions={[{ id: 'new', label: 'New order', icon: <span /> }]}
+      />
+    ),
+  },
+  {
+    family: 'action-button',
+    render: () => (
+      <ActionButton
+        label='Compose'
+        icon={<span />}
+      />
+    ),
+  },
+  {
+    family: 'marquee',
+    render: () => (
+      <Marquee>
+        <span>Shipping is free over €50</span>
+      </Marquee>
+    ),
+  },
+  {
+    family: 'sheet',
+    render: () => (
+      <Sheet.Trigger defaultOpen>
+        <Button emphasis='outline'>Open</Button>
+        <Sheet.Panel>
+          <div>Sheet body</div>
+        </Sheet.Panel>
+      </Sheet.Trigger>
+    ),
+  },
   { family: 'separator', render: () => <Separator /> },
 ];
 

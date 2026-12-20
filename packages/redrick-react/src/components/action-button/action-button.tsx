@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import { Button, type ButtonProps } from '../button/button.tsx';
 import './action-button.css';
 
@@ -78,6 +79,7 @@ export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(fun
   return (
     <Button
       ref={ref}
+      data-rdk-part={markedName('rdk-action-button')}
       className={cx('rdk-action-button', className)}
       data-size={size}
       data-tone={tone}
@@ -113,6 +115,7 @@ export const ActionButtonGroup = forwardRef<HTMLDivElement, ActionButtonGroupPro
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-action-group')}
       className={cx('rdk-action-group', className, shape === 'pill' && 'rdk-action-group--pill')}
       role='group'
       aria-label={label}
