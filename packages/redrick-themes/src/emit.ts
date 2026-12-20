@@ -4,6 +4,7 @@ import {
   aliasAccentRamp,
   ensureContrast,
   hueOf,
+  supportFor,
   monochromeCategorical,
   SURFACE_LADDER,
   synthesizeCategorical,
@@ -152,6 +153,21 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   ([3, 5, 7, 9, 11] as const).forEach((step, index) => {
     semantics[`chart.sequential-${index + 1}`] = at('accent', step);
   });
+
+  /*
+   * The label role: a palette's second voice, for an eyebrow or a section label. It rides the family's own accent rather
+   * than the theme's neutral, so a generated theme matches the presets it is meant to resemble, and it is emitted as a
+   * real token plus the semantic alias the components read.
+   */
+  const support = supportFor(
+    facets.palette.accent,
+    scheme,
+    [facets.palette.danger ?? DEFAULT_SEEDS.danger, facets.palette.success ?? DEFAULT_SEEDS.success,
+     facets.palette.warning ?? DEFAULT_SEEDS.warning, facets.palette.info ?? DEFAULT_SEEDS.info].map(hueOf),
+    facets.accentAlias === undefined ? undefined : at('neutral', 10),
+  );
+  semantics['color.support.10'] = support;
+  semantics['color.fg.label'] = support;
 
   // The same trap one level up: ink on a solid tone and the tone's own text colour.
   semantics['color.fg.on-accent'] = ensureContrast(at('neutral', 1), at('accent', 9), 4.5);
