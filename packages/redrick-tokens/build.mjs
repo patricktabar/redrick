@@ -102,6 +102,17 @@ for (const variant of manifest.variants) {
     bg: { $type: 'color', $value: tooltip.bg },
     fg: { $type: 'color', $value: tooltip.fg },
   };
+  /*
+   * The label role is the family's own second voice — an overline, a section label, an eyebrow. Each preset carries a
+   * support colour computed from its own accent, and the semantic alias points there, so the label belongs to the family
+   * it is printed in. The base sheet keeps accent-9 so a theme-less build still resolves.
+   */
+  if (themeTokens.color.support) {
+    themeTokens.color.fg = {
+      ...themeTokens.color.fg,
+      label: { $type: 'color', $value: '{color.support.10}' },
+    };
+  }
   await new StyleDictionary(
     config({ tokens: themeTokens, destination: `themes/${variant.id}.css`, blocks }),
   ).buildAllPlatforms();

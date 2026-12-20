@@ -2119,6 +2119,10 @@
       {
         "name": "Real Content",
         "id": "layout-page--real-content"
+      },
+      {
+        "name": "Eyebrow",
+        "id": "layout-page--eyebrow"
       }
     ]
   },

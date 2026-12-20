@@ -123,3 +123,31 @@ function PageRealContent() {
 }
 
 export const RealContent: Story = { render: () => <PageRealContent /> };
+
+/**
+ * The eyebrow is the page's label — the section or the record type — and it is not a breadcrumb: a page can carry the
+ * path it took and the name of what you are looking at. It rides the family's own support colour, so it belongs to the
+ * palette without competing with the accent or borrowing a semantic tone.
+ */
+export const Eyebrow: Story = {
+  render: () => (
+    <Page.Root>
+      <Page.Header
+        breadcrumbs={<span>Progetti / Apollo</span>}
+        eyebrow='Configurazioni'
+        title='Impostazioni dell’account'
+        description='Metodi di accesso, indirizzi di recupero e preferenze di notifica.'
+        metadata={<Status tone='success'>Account in regola</Status>}
+        actions={
+          <>
+            <Button>Impostazioni</Button>
+            <Button variant='solid'>Nuovo deployment</Button>
+          </>
+        }
+      />
+      <Page.Content>
+        <p>Il contenuto della pagina.</p>
+      </Page.Content>
+    </Page.Root>
+  ),
+};

@@ -72,6 +72,11 @@
       "info": {
         "$type": "color",
         "$value": "{color.info.11}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.accent.9}",
+        "$description": "The quieter second voice of a palette: an overline above a title, a section label, an eyebrow. Not the accent (which is structural) and not a semantic tone (which states a condition). The default shown here is a placeholder for a theme-less build; every preset re-points it at its own support colour at build time, so the label belongs to the family it is printed in."
       }
     },
     "border": {

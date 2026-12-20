@@ -47,7 +47,8 @@
   },
   "redrick-tokens": {
     "js": 4096,
-    "css": 229376,
-    "assets": 45056
+    "css": 234496,
+    "assets": 49152,
+    "note": "css 224k -> 229k and assets 44k -> 48k for the support colour: every one of the fourteen themes now carries --rdk-color-support-10 and the fg.label alias, and DESIGN.md documents the role. Fourteen variants x two declarations is the whole of the growth; shortening the preset description clawed back 0.4k"
   }
 }

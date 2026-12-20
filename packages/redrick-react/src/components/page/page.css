@@ -35,6 +35,19 @@
     font-size: var(--rdk-font-size-label-sm);
   }
 
+  /*
+   * The eyebrow is a label, not a crumb and not a heading: uppercase, tracked, and in the family's support colour —
+   * the quiet second voice that belongs to the palette without competing with the accent or borrowing a semantic tone.
+   */
+  .rdk-page__eyebrow {
+    color: var(--rdk-color-fg-label);
+    font-family: var(--rdk-font-family-sans);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .rdk-page__title-row {
     display: flex;
     align-items: start;
