@@ -42,6 +42,11 @@ as the current item. The clearance equals the width, and the width is `--rdk-ele
 `Editable` uses the same shape at half strength (`--rdk-elevation-ring-cue-soft`, 7%) because the field is already
 bordered. `Avatar`'s double ring is **not** this cue: it is a mask between stacked faces.
 
+The comparison is a story, because prose is what gets skipped: four panels at 4px and 8px in both schemes, with the
+measurements printed on them, and the 12px marker beside the 6px bar so the size-relative part needs no explanation.
+
+<!-- canvas: Ring Clearance -->
+
 `error` is the fourth status: `--rdk-color-fg-danger`, and a `!` rather than a number. It exists in the vocabulary
 and no product uses it yet; when one does, the glyph carries the meaning and the colour confirms it.
 
