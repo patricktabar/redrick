@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#62703d",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#930060",
+        "$description": "Owner-chosen burgundy-magenta. 8.10:1 on the canvas — the highest contrast in the set — and 52 degrees clear of the danger ramp. Reads as a dyed label on a warm sand page rather than a tint."
       }
     }
   },
