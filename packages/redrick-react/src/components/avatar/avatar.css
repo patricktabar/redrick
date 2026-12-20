@@ -191,6 +191,8 @@
 
   .rdk-avatar-group .rdk-avatar {
     /* Stacked avatars overlap: the gap colour is what separates one circle from the next. */
+    /* Not the cue ring on purpose: this two-ring sandwich is a mask between stacked faces, not a state.
+     * The cue names a state; this one separates two avatars. Different job, different token. */
     box-shadow: 0 0 0 2px var(--rdk-avatar-gap-color), 0 0 0 3px var(--rdk-avatar-ring);
   }
 

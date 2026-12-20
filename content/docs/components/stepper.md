@@ -24,15 +24,23 @@ ink, still has to work.
 The connector fills rather than draws: the line behind the current step is accent, ahead of it is the hairline.
 Nothing animates beyond the colour, because a stepper that moves is a stepper you watch instead of the form.
 
-### The current ring needs 2px of air
+### The current ring needs 8px of air, not 2
 
-`data-status='current'` is accent-9 border, accent-11 text, and a
-`0 0 0 3px color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent)` ring — the sanctioned cue for "current".
-It is a 3px ring **outside** the box, so it needs at least 2px of surrounding space to land in.
+`data-status='current'` is accent-9 border, accent-11 text, and `--rdk-elevation-ring-cue`: a
+`0 0 0 var(--rdk-elevation-ring-cue-width) color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent)` ring, the
+sanctioned cue for "current".
 
-Borrow the recipe on a 6px bar inside a 4px gap and it paints 12px tall, eating 3 of the 4px: it reads as a thicker
-bar bleeding into its neighbour, and the meaning is lost. If the surface has no room for the ring, the honest
-alternatives are a taller row or a different cue — not shrinking the ring, which is what makes it legible.
+The ring is **3px**, and it sits **outside** the box — so it needs 3px of clearance, not 2. Give it two ladder steps (8px)
+and it reads as a cue; give it 4px and it reads as a smudge. A surface with no room for the ring does not get a thinner
+ring: the ring is what makes the state legible, so the surface changes (a taller row, a different cue) or the recipe is not
+borrowed.
+
+That arithmetic is the whole reason the token exists. A 6px bar carrying `--rdk-elevation-ring-cue` paints **12px tall** and
+reaches 3px into each side: inside a 4px gap it leaves 1px and bleeds into its neighbour, inside 8px it leaves 5px and reads
+as the current item. The clearance equals the width, and the width is `--rdk-elevation-ring-cue-width`.
+
+`Editable` uses the same shape at half strength (`--rdk-elevation-ring-cue-soft`, 7%) because the field is already
+bordered. `Avatar`'s double ring is **not** this cue: it is a mask between stacked faces.
 
 `error` is the fourth status: `--rdk-color-fg-danger`, and a `!` rather than a number. It exists in the vocabulary
 and no product uses it yet; when one does, the glyph carries the meaning and the colour confirms it.

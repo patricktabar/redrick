@@ -865,6 +865,21 @@
     "inset-ring": {
       "$type": "shadow",
       "$value": "{shadow.inset-ring}"
+    },
+    "ring-cue-width": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "How far the current-state cue ring reaches outside its box — and therefore the clearance it needs. A surface that borrows the recipe must leave this much air, not 2px; two ladder steps (8px) is the comfortable amount."
+    },
+    "ring-cue": {
+      "$type": "shadow",
+      "$value": "0 0 0 {elevation.ring-cue-width} color-mix(in oklch, {color.accent.9} 14%, transparent)",
+      "$description": "The sanctioned cue for \"current\": a ring outside the box, not a border inside it. Use it on a surface that can give it ring-cue-width of clearance."
+    },
+    "ring-cue-soft": {
+      "$type": "shadow",
+      "$value": "0 0 0 {elevation.ring-cue-width} color-mix(in oklch, {color.accent.9} 7%, transparent)",
+      "$description": "The same cue at half strength, for an element that is already bordered and only needs to read as active (Editable)."
     }
   },
   "material": {

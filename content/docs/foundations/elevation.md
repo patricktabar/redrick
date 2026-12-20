@@ -13,6 +13,9 @@ Three elevation levels, five durations and three easings. Motion is a state chan
 | `--rdk-elevation-surface` | `var(--rdk-shadow-surface)` | raised cards |
 | `--rdk-elevation-overlay` | `var(--rdk-shadow-overlay)` | popovers, dialogs, toasts |
 | `--rdk-elevation-inset-ring` | `var(--rdk-shadow-inset-ring)` | inner ring on inputs |
+| `--rdk-elevation-ring-cue-width` | `3px` | the clearance the cue ring needs — equals its own width |
+| `--rdk-elevation-ring-cue` | `0 0 0 var(--rdk-elevation-ring-cue-width)` + 14% accent-9 | the "current" state, outside the box |
+| `--rdk-elevation-ring-cue-soft` | same, 7% accent-9 | an already-bordered element that only needs "active" |
 
 ## Background levels
 
