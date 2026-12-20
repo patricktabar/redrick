@@ -103,6 +103,18 @@ import { Slider } from '../src/components/slider/index.ts';
 import { Spinner } from '../src/components/spinner/index.ts';
 import { ScrollArea } from '../src/components/scroll-area/index.ts';
 import { SearchField } from '../src/components/search-field/index.ts';
+import {
+  Schedule,
+  ScheduleAllDayRow,
+  ScheduleHeader,
+  ScheduleMonthGrid,
+  ScheduleNav,
+  ScheduleTitle,
+  ScheduleViewSwitcher,
+  ScheduleViews,
+  ScheduleWeekGrid,
+  useSchedule,
+} from '../src/components/schedule/index.ts';
 import { Select } from '../src/components/select/index.ts';
 import { Separator } from '../src/components/separator/index.ts';
 import { ToggleButton } from '../src/components/toggle-button/index.ts';
@@ -1051,6 +1063,84 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         />
       </TransferList>
     ),
+  },
+  {
+    family: 'schedule',
+    render: () => {
+      const MonthSpecimen = () => {
+        const schedule = useSchedule({
+          events: [
+            {
+              id: '1',
+              title: 'Standup',
+              start: new Date('2026-12-17T09:00:00Z'),
+              end: new Date('2026-12-17T09:15:00Z'),
+              meta: 'Room 2',
+            },
+            {
+              id: '2',
+              title: 'Company offsite',
+              start: new Date('2026-12-17T00:00:00Z'),
+              end: new Date('2026-12-18T00:00:00Z'),
+              allDay: true,
+            },
+            // Five on one day, so the cell has to fold: that is the only way `__more` and `__dot-more` render.
+            ...['Review', 'Retro', 'Demo', 'Planning', 'Sync'].map((title, index) => ({
+              id: `extra-${index}`,
+              title,
+              start: new Date(`2026-12-16T${String(9 + index * 2).padStart(2, '0')}:00:00Z`),
+              end: new Date(`2026-12-16T${String(9 + index * 2).padStart(2, '0')}:30:00Z`),
+            })),
+          ],
+          defaultAnchor: new Date('2026-12-17T12:00:00Z'),
+          defaultView: 'month',
+        });
+
+        return (
+          <Schedule schedule={schedule}>
+            <ScheduleHeader>
+              <ScheduleTitle>December</ScheduleTitle>
+              <ScheduleViewSwitcher />
+              {/* No children: the nav draws its own step, today and chevron. */}
+              <ScheduleNav />
+            </ScheduleHeader>
+            <ScheduleAllDayRow />
+            <ScheduleMonthGrid maxPerDay={3} />
+          </Schedule>
+        );
+      };
+
+      return <MonthSpecimen />;
+    },
+  },
+  {
+    family: 'schedule-week',
+    render: () => {
+      const WeekSpecimen = () => {
+        const schedule = useSchedule({
+          events: [
+            {
+              id: '1',
+              title: 'Standup',
+              start: new Date('2026-12-17T09:00:00Z'),
+              end: new Date('2026-12-17T09:15:00Z'),
+              meta: 'Room 2',
+            },
+          ],
+          defaultAnchor: new Date('2026-12-17T12:00:00Z'),
+          defaultView: 'week',
+        });
+
+        return (
+          <Schedule schedule={schedule}>
+            <ScheduleWeekGrid />
+            <ScheduleViews />
+          </Schedule>
+        );
+      };
+
+      return <WeekSpecimen />;
+    },
   },
   { family: 'separator', render: () => <Separator /> },
 ];

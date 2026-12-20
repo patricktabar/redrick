@@ -48,6 +48,14 @@ the page but one overlay.
 
 ## Coverage
 
-The attribute is being swept across the families in batches. `part()` in `lib/part.ts` writes the class and the marker
-together, and a test renders each swept family and fails on any `rdk-` class that is neither a modifier nor marked. A
-family that is not swept yet still renders correctly; it simply does not answer the question yet.
+Every family is marked. `part()` in `lib/part.ts` writes the class and the marker together, and a test renders each family
+and fails on any `rdk-` class that is neither a modifier nor marked, or on a marker that names a token the element does not
+carry.
+
+Marked and exercised are different claims, and the difference is worth knowing when you trust the overlay:
+
+- parts that only exist inside a **closed overlay** (a colour picker's wheel, a date range's presets, a toast's title) are
+  marked but not reached by that test — the ones that matter have a second test that opens the overlay first;
+- parts that need a **different viewport or interaction** (a sidebar's sheet variant, a flyout) are marked only.
+
+If you are debugging one of those, `outlineCustom()` is the more useful half: it draws what is inside a part but is not one.
