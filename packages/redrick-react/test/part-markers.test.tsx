@@ -4,6 +4,14 @@ import type { ReactElement } from 'react';
 import { Bubble } from '../src/components/bubble/index.ts';
 import { Button } from '../src/components/button/index.ts';
 import { Avatar } from '../src/components/avatar/index.ts';
+import { Agent } from '../src/components/agent/index.ts';
+import { Artifact } from '../src/components/artifact/index.ts';
+import { AudioPlayer } from '../src/components/audio-player/index.ts';
+import { CanvasNode } from '../src/components/canvas-node/index.ts';
+import { ClipboardButton } from '../src/components/clipboard/index.ts';
+import { Comment } from '../src/components/comment/index.ts';
+import { Commit } from '../src/components/commit/index.ts';
+import { CreditCard } from '../src/components/credit-card/index.ts';
 import { ActionButton } from '../src/components/action-button/index.ts';
 import { Attachment } from '../src/components/attachment/index.ts';
 import { Marquee } from '../src/components/marquee/index.ts';
@@ -810,6 +818,82 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       <VideoPlayer
         src='/clip.mp4'
         aria-label='Product tour'
+      />
+    ),
+  },
+  {
+    family: 'agent',
+    render: () => (
+      <Agent
+        name='Researcher'
+        tools={[{ id: 'search', name: 'search', description: 'Web search' }]}
+      />
+    ),
+  },
+  {
+    family: 'artifact',
+    render: () => (
+      <Artifact title='invoice-1042.html'>
+        <div>Preview</div>
+      </Artifact>
+    ),
+  },
+  {
+    family: 'audio-player',
+    render: () => (
+      <AudioPlayer
+        src='/clip.mp3'
+        aria-label='Voicemail'
+      />
+    ),
+  },
+  {
+    family: 'canvas-node',
+    render: () => (
+      <CanvasNode.Root>
+        <CanvasNode.Kicker>Step 1</CanvasNode.Kicker>
+        <CanvasNode.Title>Ingest</CanvasNode.Title>
+        <CanvasNode.Meta>2 files</CanvasNode.Meta>
+        <CanvasNode.Status>Done</CanvasNode.Status>
+        <CanvasNode.Footer>Done</CanvasNode.Footer>
+      </CanvasNode.Root>
+    ),
+  },
+  {
+    family: 'clipboard',
+    render: () => (
+      <ClipboardButton
+        value='rdk_9f2c'
+        aria-label='Copy key'
+      />
+    ),
+  },
+  {
+    family: 'comment',
+    render: () => (
+      <Comment author={{ name: 'Ada Lovelace' }}>
+        <p>Looks right.</p>
+      </Comment>
+    ),
+  },
+  {
+    family: 'commit',
+    render: () => (
+      <Commit
+        message='fix(site): the drawer opens'
+        hash='66c9a8c'
+        author={{ name: 'Patrick Tabarelli' }}
+        date={new Date('2026-12-17T09:00:00Z')}
+      />
+    ),
+  },
+  {
+    family: 'credit-card',
+    render: () => (
+      <CreditCard
+        number='4242 4242 4242 4242'
+        expiry='12/29'
+        holder='P. TABARELLI'
       />
     ),
   },

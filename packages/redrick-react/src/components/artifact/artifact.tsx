@@ -1,5 +1,6 @@
 import { useId, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './artifact.css';
 
 // `title` on an HTML element is a tooltip string; here it is the panel's heading, so it is replaced.
@@ -27,25 +28,26 @@ export function Artifact({ title, description, actions, children, fill, classNam
   const titleId = useId();
   return (
     <section
+      data-rdk-part={markedName('rdk-artifact')}
       className={cx('rdk-artifact', className)}
       data-fill={fill ? '' : undefined}
       role='region'
       aria-labelledby={titleId}
       {...props}
     >
-      <header className='rdk-artifact__header'>
-        <div className='rdk-artifact__heading'>
+      <header {...part('rdk-artifact__header')}>
+        <div {...part('rdk-artifact__heading')}>
           <h3
-            className='rdk-artifact__title'
+            {...part('rdk-artifact__title')}
             id={titleId}
           >
             {title}
           </h3>
-          {description ? <p className='rdk-artifact__description'>{description}</p> : null}
+          {description ? <p {...part('rdk-artifact__description')}>{description}</p> : null}
         </div>
-        {actions ? <div className='rdk-artifact__actions'>{actions}</div> : null}
+        {actions ? <div {...part('rdk-artifact__actions')}>{actions}</div> : null}
       </header>
-      <div className='rdk-artifact__content'>{children}</div>
+      <div {...part('rdk-artifact__content')}>{children}</div>
     </section>
   );
 }

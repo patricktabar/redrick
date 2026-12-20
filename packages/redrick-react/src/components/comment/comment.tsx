@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './comment.css';
 
 export interface CommentAuthor {
@@ -46,12 +47,13 @@ const Comment = forwardRef<HTMLDivElement, CommentProps>(function Comment(
   return (
     <article
       ref={ref as React.Ref<HTMLElement>}
+      data-rdk-part={markedName('rdk-comment')}
       className={cx('rdk-comment', className)}
       data-deleted={isDeleted || undefined}
       data-own={isOwn || undefined}
       {...(props as HTMLAttributes<HTMLElement>)}
     >
-      <div className='rdk-comment__avatar'>
+      <div {...part('rdk-comment__avatar')}>
         {author.avatarSrc ? (
           <img
             src={author.avatarSrc}
@@ -62,19 +64,19 @@ const Comment = forwardRef<HTMLDivElement, CommentProps>(function Comment(
           <span aria-hidden='true'>{initials(author.name)}</span>
         )}
       </div>
-      <div className='rdk-comment__body'>
-        <header className='rdk-comment__head'>
-          <span className='rdk-comment__author'>{author.name}</span>
-          {author.role ? <span className='rdk-comment__role'>{author.role}</span> : null}
-          {time ? <time className='rdk-comment__time'>{time}</time> : null}
+      <div {...part('rdk-comment__body')}>
+        <header {...part('rdk-comment__head')}>
+          <span {...part('rdk-comment__author')}>{author.name}</span>
+          {author.role ? <span {...part('rdk-comment__role')}>{author.role}</span> : null}
+          {time ? <time {...part('rdk-comment__time')}>{time}</time> : null}
         </header>
         {isDeleted ? (
-          <p className='rdk-comment__deleted'>{labels?.deleted ?? 'This comment was deleted.'}</p>
+          <p {...part('rdk-comment__deleted')}>{labels?.deleted ?? 'This comment was deleted.'}</p>
         ) : (
-          <div className='rdk-comment__content'>{children}</div>
+          <div {...part('rdk-comment__content')}>{children}</div>
         )}
-        {actions && !isDeleted ? <div className='rdk-comment__actions'>{actions}</div> : null}
-        {replies ? <div className='rdk-comment__replies'>{replies}</div> : null}
+        {actions && !isDeleted ? <div {...part('rdk-comment__actions')}>{actions}</div> : null}
+        {replies ? <div {...part('rdk-comment__replies')}>{replies}</div> : null}
       </div>
     </article>
   );

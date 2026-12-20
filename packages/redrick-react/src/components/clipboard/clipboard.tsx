@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconCheck, IconCopy } from '../../lib/icons.tsx';
 import './clipboard.css';
 
@@ -79,6 +80,7 @@ const ClipboardButton = forwardRef<HTMLButtonElement, ClipboardButtonProps>(func
     <button
       ref={ref}
       type='button'
+      data-rdk-part={markedName('rdk-clipboard')}
       className={cx('rdk-clipboard', className)}
       data-copied={copied || undefined}
       aria-label={iconOnly ? (copied ? copiedLabel : label) : undefined}
@@ -86,7 +88,7 @@ const ClipboardButton = forwardRef<HTMLButtonElement, ClipboardButtonProps>(func
       {...props}
     >
       {copied ? <IconCheck /> : <IconCopy />}
-      {iconOnly ? null : <span className='rdk-clipboard__label'>{copied ? copiedLabel : label}</span>}
+      {iconOnly ? null : <span {...part('rdk-clipboard__label')}>{copied ? copiedLabel : label}</span>}
     </button>
   );
 });

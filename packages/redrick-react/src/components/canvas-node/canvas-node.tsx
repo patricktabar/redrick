@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './canvas-node.css';
 
 /**
@@ -95,6 +96,7 @@ const Root = forwardRef<HTMLDivElement, CanvasNodeRootProps>(function CanvasNode
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node')}
       className={cx('rdk-canvas-node', className)}
       data-tone={resolvedTone}
       data-position={position}
@@ -103,7 +105,7 @@ const Root = forwardRef<HTMLDivElement, CanvasNodeRootProps>(function CanvasNode
       {CANVAS_NODE_PORTS[position].map((port) => (
         <span
           key={port.id}
-          className='rdk-canvas-node__port'
+          {...part('rdk-canvas-node__port')}
           data-port={port.id}
           data-side={port.side}
         >
@@ -114,7 +116,7 @@ const Root = forwardRef<HTMLDivElement, CanvasNodeRootProps>(function CanvasNode
       {title ? <Title>{title}</Title> : null}
       {meta ? <Meta>{meta}</Meta> : null}
       {status ? <Status>{status}</Status> : null}
-      {children ? <div className='rdk-canvas-node__body'>{children}</div> : null}
+      {children ? <div {...part('rdk-canvas-node__body')}>{children}</div> : null}
       {footer ? <Footer>{footer}</Footer> : null}
     </div>
   );
@@ -128,6 +130,7 @@ const Kicker = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(func
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node__kicker')}
       className={cx('rdk-canvas-node__kicker', className)}
       {...props}
     />
@@ -141,6 +144,7 @@ const Title = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>
   return (
     <h4
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node__title')}
       className={cx('rdk-canvas-node__title', className)}
       {...props}
     />
@@ -154,6 +158,7 @@ const Meta = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElemen
   return (
     <p
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node__meta')}
       className={cx('rdk-canvas-node__meta', className)}
       {...props}
     />
@@ -172,6 +177,7 @@ const Status = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(func
   return (
     <span
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node__status')}
       className={cx('rdk-canvas-node__status', className)}
       {...props}
     />
@@ -185,6 +191,7 @@ const Footer = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(function Can
   return (
     <footer
       ref={ref}
+      data-rdk-part={markedName('rdk-canvas-node__footer')}
       className={cx('rdk-canvas-node__footer', className)}
       {...props}
     />
