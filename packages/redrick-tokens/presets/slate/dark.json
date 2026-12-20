@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#d79080",
-        "$description": "The same hue lifted for dark (7.86:1)."
+        "$value": "#e7907d",
+        "$description": "The same hue and chroma lifted for dark (8.33:1)."
       }
     }
   },

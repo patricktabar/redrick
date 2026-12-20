@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#d145db",
-        "$description": "Owner-chosen magenta. Measured 3.49:1 on the canvas (under the 4.5 text floor) and 55 degrees clear of the nearest semantic ramp; chroma .241, the most saturated support colour in the set. A passing step of the same hue is #a14da7 at L .56 (4.71:1)."
+        "$value": "#bc2bc6",
+        "$description": "Owner-chosen magenta at L .58 with its chroma kept (.241) — 4.53:1, the vividness of D145DB rather than a dimmed version of it."
       }
     }
   },
