@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
 import { Bubble } from '../src/components/bubble/index.ts';
@@ -75,6 +75,8 @@ import {
 import { Breadcrumbs } from '../src/components/breadcrumbs/index.ts';
 import { Carousel } from '../src/components/carousel/index.ts';
 import { CodeBlock } from '../src/components/code-block/index.ts';
+import { ColorPicker } from '../src/components/color-picker/index.ts';
+import { DateRangePicker } from '../src/components/date-range-picker/index.ts';
 import { Calendar } from '../src/components/calendar/index.ts';
 import { FileInput } from '../src/components/file-trigger/index.ts';
 import { Form } from '../src/components/form/index.ts';
@@ -965,6 +967,47 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       </Table.Root>
     ),
   },
+  {
+    family: 'color-picker',
+    render: () => (
+      <ColorPicker.Root defaultValue='#b3232d'>
+        <ColorPicker.Label>Accent</ColorPicker.Label>
+        <ColorPicker.Trigger />
+        <ColorPicker.Popover>
+          <ColorPicker.Area>
+            <ColorPicker.Thumb />
+          </ColorPicker.Area>
+          <ColorPicker.Slider channel='alpha'>
+            <ColorPicker.SliderTrack />
+          </ColorPicker.Slider>
+          <ColorPicker.Field>
+            <ColorPicker.FieldInput />
+          </ColorPicker.Field>
+          <ColorPicker.SwatchPicker aria-label='Presets'>
+            <ColorPicker.SwatchPickerItem color='#b3232d' />
+          </ColorPicker.SwatchPicker>
+        </ColorPicker.Popover>
+      </ColorPicker.Root>
+    ),
+  },
+  {
+    family: 'date-range-picker',
+    render: () => (
+      <DateRangePicker.Root>
+        <DateRangePicker.Label>Stay</DateRangePicker.Label>
+        <DateRangePicker.Group>
+          <DateRangePicker.StartInput>
+            {(segment) => <DateRangePicker.Segment segment={segment} />}
+          </DateRangePicker.StartInput>
+          <DateRangePicker.EndInput>
+            {(segment) => <DateRangePicker.Segment segment={segment} />}
+          </DateRangePicker.EndInput>
+          <DateRangePicker.Button aria-label='Choose dates' />
+        </DateRangePicker.Group>
+        <DateRangePicker.Description>Two nights.</DateRangePicker.Description>
+      </DateRangePicker.Root>
+    ),
+  },
   { family: 'separator', render: () => <Separator /> },
 ];
 
@@ -978,8 +1021,7 @@ describe('every part says which part it is', () => {
     expect(part('rdk-card', 'mine')).toEqual({ className: 'rdk-card mine', 'data-rdk-part': 'card' });
   });
 
-  it.each(SWEPT)('$family: no part is marked with a class alone', ({ family, render: view }) => {
-    render(view());
+  const walk = (family: string) => {
     const unmarked: string[] = [];
     let markedCount = 0;
 
@@ -1002,5 +1044,44 @@ describe('every part says which part it is', () => {
 
     expect(unmarked, `unmarked parts in ${family}`).toEqual([]);
     expect(markedCount, `${family} rendered no marked part`).toBeGreaterThan(0);
+  };
+
+  it.each(SWEPT)('$family: no part is marked with a class alone', ({ family, render: view }) => {
+    render(view());
+    walk(family);
+  });
+
+  /*
+   * The overlays that the fixtures cannot open from props. `ColorPicker.Root` owns its open state and takes no
+   * `isOpen`, so the only way to reach the ten parts inside its popover is to press the trigger — which is also the
+   * only way a person reaches them.
+   */
+  it('color-picker: the parts inside the popover are marked too', () => {
+    render(
+      <ColorPicker.Root defaultValue='#b3232d'>
+        <ColorPicker.Label>Accent</ColorPicker.Label>
+        <ColorPicker.Trigger />
+        <ColorPicker.Popover>
+          <ColorPicker.Area>
+            <ColorPicker.Thumb />
+          </ColorPicker.Area>
+          <ColorPicker.Slider channel='alpha'>
+            <ColorPicker.SliderTrack />
+          </ColorPicker.Slider>
+          <ColorPicker.Field>
+            <ColorPicker.FieldInput />
+          </ColorPicker.Field>
+          <ColorPicker.SwatchPicker aria-label='Presets'>
+            <ColorPicker.SwatchPickerItem color='#b3232d' />
+          </ColorPicker.SwatchPicker>
+        </ColorPicker.Popover>
+      </ColorPicker.Root>,
+    );
+
+    fireEvent.click(document.querySelector('[data-rdk-part="color__trigger"]')!);
+    // A closed picker renders three parts; the popover holds the other ten. If the click stops opening it, this
+    // number is what notices — `walk` alone would pass on the three outside.
+    expect(document.querySelectorAll('[data-rdk-part]').length).toBeGreaterThanOrEqual(10);
+    walk('color-picker');
   });
 });

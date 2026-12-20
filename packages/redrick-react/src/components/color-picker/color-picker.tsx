@@ -38,6 +38,7 @@ import {
   type RefObject,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './color-picker.css';
@@ -78,7 +79,10 @@ const Root = ({ className, children, ...props }: ColorPickerProps & { className?
   );
 
   return (
-    <div className={cx('rdk-color', className)}>
+    <div
+      data-rdk-part={markedName('rdk-color')}
+      className={cx('rdk-color', className)}
+    >
       <OverlayContext.Provider value={overlay}>
         <RACColorPicker {...props}>{children}</RACColorPicker>
       </OverlayContext.Provider>
@@ -90,6 +94,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ColorPickerLabel
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-color__label')}
       className={cx('rdk-color__label', className)}
       {...props}
     />
@@ -120,6 +125,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerT
         overlay?.setOpen(!overlay.isOpen);
         onPress?.(event);
       }}
+      data-rdk-part={markedName('rdk-color__trigger')}
       className={(renderProps) =>
         cx('rdk-color__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -145,6 +151,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
       isOpen={overlay?.isOpen}
       onOpenChange={overlay?.setOpen}
       aria-labelledby={name}
+      data-rdk-part={markedName('rdk-color__popover')}
       className={(renderProps) =>
         cx('rdk-color__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -157,6 +164,7 @@ const Area = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPickerArea
   return (
     <RACColorArea
       ref={ref}
+      data-rdk-part={markedName('rdk-color__area')}
       className={(renderProps) =>
         cx('rdk-color__area', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -176,6 +184,7 @@ const Thumb = forwardRef<HTMLDivElement, ColorThumbProps>(function ColorPickerTh
   return (
     <RACColorThumb
       ref={ref}
+      data-rdk-part={markedName('rdk-color__thumb')}
       className={(renderProps) =>
         cx('rdk-color__thumb', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -188,6 +197,7 @@ const Slider = forwardRef<HTMLDivElement, ColorSliderProps>(function ColorPicker
   return (
     <RACColorSlider
       ref={ref}
+      data-rdk-part={markedName('rdk-color__slider')}
       className={(renderProps) =>
         cx('rdk-color__slider', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -203,6 +213,7 @@ const SliderTrack = forwardRef<HTMLDivElement, SliderTrackProps>(function ColorP
   return (
     <RACSliderTrack
       ref={ref}
+      data-rdk-part={markedName('rdk-color__track')}
       className={(renderProps) =>
         cx('rdk-color__track', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -215,6 +226,7 @@ const Field = forwardRef<HTMLDivElement, ColorFieldProps>(function ColorPickerFi
   return (
     <RACColorField
       ref={ref}
+      data-rdk-part={markedName('rdk-color__field')}
       className={(renderProps) =>
         cx('rdk-color__field', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -230,6 +242,7 @@ const FieldInput = forwardRef<HTMLInputElement, InputProps>(function ColorPicker
   return (
     <RACInput
       ref={ref}
+      data-rdk-part={markedName('rdk-color__input')}
       className={(renderProps) =>
         cx('rdk-color__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -242,6 +255,7 @@ const Swatch = forwardRef<HTMLDivElement, ColorSwatchProps>(function ColorPicker
   return (
     <RACColorSwatch
       ref={ref}
+      data-rdk-part={markedName('rdk-color__swatch')}
       className={(renderProps) =>
         cx('rdk-color__swatch', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -257,6 +271,7 @@ const SwatchPicker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function
   return (
     <RACColorSwatchPicker
       ref={ref}
+      data-rdk-part={markedName('rdk-color__swatches')}
       className={(renderProps) =>
         cx('rdk-color__swatches', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -272,6 +287,7 @@ const SwatchPickerItem = forwardRef<HTMLDivElement, ColorSwatchPickerItemProps>(
   return (
     <RACColorSwatchPickerItem
       ref={ref}
+      data-rdk-part={markedName('rdk-color__swatch-item')}
       className={(renderProps) =>
         cx('rdk-color__swatch-item', typeof className === 'function' ? className(renderProps) : className)
       }
