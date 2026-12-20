@@ -1,14 +1,5 @@
 import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
-import {
-  createContext,
-  forwardRef,
-  useCallback,
-  useContext,
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, forwardRef, useCallback, useContext, useId, useRef, useState, type ReactNode } from 'react';
 import {
   Button as RACButton,
   ListBox as RACListBox,
@@ -17,6 +8,7 @@ import {
   type ListBoxProps,
 } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import type { ControlSize } from '../../lib/types.ts';
 import { TagGroup } from '../tag-group/tag-group.tsx';
@@ -129,6 +121,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
     >
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-select')}
         className={cx('rdk-select', 'rdk-select--multiple', className)}
         data-size={size}
         data-disabled={isDisabled ? '' : undefined}
@@ -148,6 +141,7 @@ export const MultiLabel = forwardRef<HTMLLabelElement, { className?: string; chi
         ref={ref}
         id={multi?.labelId}
         htmlFor={multi?.fieldId}
+        data-rdk-part={markedName('rdk-select__label')}
         className={cx('rdk-select__label', className)}
         {...props}
       >
@@ -176,7 +170,7 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
           <TagGroup.Root
             size='sm'
             onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
-            className='rdk-select__tags'
+            {...part('rdk-select__tags')}
           >
             <TagGroup.List>
               {tags.map((tag) => (
@@ -205,15 +199,14 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
           aria-expanded={multi.isOpen}
           aria-labelledby={multi.labelId}
           aria-controls={multi.listRef.current?.id}
+          data-rdk-part={markedName('rdk-select__trigger')}
           className={cx('rdk-select__trigger', 'rdk-select__trigger--summary', className)}
           onPress={() => multi.setOpen(!multi.isOpen)}
           {...props}
         >
-          <span className='rdk-select__placeholder'>
-            {children ?? multi.placeholder}
-          </span>
+          <span {...part('rdk-select__placeholder')}>{children ?? multi.placeholder}</span>
           <span
-            className='rdk-select__caret'
+            {...part('rdk-select__caret')}
             aria-hidden='true'
           >
             <IconChevronDown />
@@ -237,6 +230,7 @@ export const MultiPopover = forwardRef<HTMLDivElement, { className?: string; chi
         onOpenChange={multi.setOpen}
         offset={4}
         data-rdk-sheen='true'
+        data-rdk-part={markedName('rdk-select__popover')}
         className={cx('rdk-select__popover', className)}
         {...props}
       >
@@ -248,24 +242,25 @@ export const MultiPopover = forwardRef<HTMLDivElement, { className?: string; chi
 
 export const MultiList = forwardRef<HTMLDivElement, Omit<ListBoxProps<object>, 'className'> & { className?: string }>(
   function MultiSelectList({ className, children, ...props }, ref) {
-  const multi = useMultiSelect();
-  if (!multi) return null;
-  return (
-    <RACListBox
-      ref={(node: HTMLDivElement | null) => {
-        multi.registerList(node);
-        if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
-        else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-      }}
-      id={`${multi.fieldId}-list`}
-      selectionMode='multiple'
-      selectionBehavior='toggle'
-      selectedKeys={new Set(multi.selectedKeys)}
-      onSelectionChange={(keys) => multi.setSelectedKeys([...keys])}
-      className={cx('rdk-select__list', 'rdk-select__list--multiple', className)}
-      {...props}
-    >
-      {children}
+    const multi = useMultiSelect();
+    if (!multi) return null;
+    return (
+      <RACListBox
+        ref={(node: HTMLDivElement | null) => {
+          multi.registerList(node);
+          if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        }}
+        id={`${multi.fieldId}-list`}
+        selectionMode='multiple'
+        selectionBehavior='toggle'
+        selectedKeys={new Set(multi.selectedKeys)}
+        onSelectionChange={(keys) => multi.setSelectedKeys([...keys])}
+        data-rdk-part={markedName('rdk-select__list')}
+        className={cx('rdk-select__list', 'rdk-select__list--multiple', className)}
+        {...props}
+      >
+        {children}
       </RACListBox>
     );
   },

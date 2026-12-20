@@ -11,8 +11,14 @@ import {
   type ReactNode,
 } from 'react';
 import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
-import { ListBox as RACListBox, ListBoxItem as RACListBoxItem, Popover as RACPopover, type Key } from 'react-aria-components';
+import {
+  ListBox as RACListBox,
+  ListBoxItem as RACListBoxItem,
+  Popover as RACPopover,
+  type Key,
+} from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import type { ControlSize } from '../../lib/types.ts';
 import { TagGroup } from '../tag-group/tag-group.tsx';
@@ -166,6 +172,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
     >
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-combobox')}
         className={cx('rdk-combobox', 'rdk-combobox--multiple', className)}
         data-size={size}
         data-disabled={isDisabled ? '' : undefined}
@@ -185,6 +192,7 @@ export const MultiComboBoxLabel = forwardRef<HTMLLabelElement, { className?: str
         ref={ref}
         id={multi?.labelId}
         htmlFor={multi?.fieldId}
+        data-rdk-part={markedName('rdk-combobox__label')}
         className={cx('rdk-combobox__label', className)}
         {...props}
       >
@@ -210,6 +218,7 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
           if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
+        data-rdk-part={markedName('rdk-combobox__group')}
         className={cx('rdk-combobox__group', 'rdk-combobox__group--multiple', className)}
         data-disabled={multi.isDisabled ? '' : undefined}
         onMouseDown={(event) => {
@@ -222,7 +231,7 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
           <TagGroup.Root
             size='sm'
             onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
-            className='rdk-combobox__tags'
+            {...part('rdk-combobox__tags')}
           >
             <TagGroup.List>
               {tags.map((tag) => (
@@ -241,7 +250,7 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
         {children}
         <button
           type='button'
-          className='rdk-combobox__caret'
+          {...part('rdk-combobox__caret')}
           tabIndex={-1}
           aria-hidden='true'
           onClick={() => multi.inputRef.current?.focus()}
@@ -291,6 +300,7 @@ export const MultiComboBoxInput = forwardRef<HTMLInputElement, { className?: str
       disabled={multi.isDisabled}
       value={multi.inputValue}
       placeholder={multi.placeholder}
+      data-rdk-part={markedName('rdk-combobox__input')}
       className={cx('rdk-combobox__input', className)}
       onChange={(event) => {
         multi.setInputValue(event.target.value);
@@ -317,6 +327,7 @@ export const MultiComboBoxPopover = forwardRef<HTMLDivElement, { className?: str
         onOpenChange={multi.setOpen}
         offset={4}
         data-rdk-sheen='true'
+        data-rdk-part={markedName('rdk-combobox__popover')}
         className={cx('rdk-combobox__popover', className)}
         {...props}
       >
@@ -349,7 +360,8 @@ export const MultiComboBoxList = forwardRef<HTMLDivElement, { className?: string
         /* A pick answers the question the typing was asking: the field goes back to empty, the list stays open. */
         multi.setInputValue('');
       }}
-      renderEmptyState={() => <div className='rdk-combobox__empty'>{multi.labels?.empty ?? 'No results'}</div>}
+      renderEmptyState={() => <div {...part('rdk-combobox__empty')}>{multi.labels?.empty ?? 'No results'}</div>}
+      data-rdk-part={markedName('rdk-combobox__list')}
       className={cx('rdk-combobox__list', 'rdk-combobox__list--multiple', className)}
     >
       {multi.filtered.map((item) => (
@@ -357,7 +369,7 @@ export const MultiComboBoxList = forwardRef<HTMLDivElement, { className?: string
           key={item.id}
           id={item.id}
           textValue={item.label}
-          className='rdk-combobox__item'
+          {...part('rdk-combobox__item')}
         >
           {item.label}
         </RACListBoxItem>

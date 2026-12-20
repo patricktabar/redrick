@@ -15,6 +15,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
@@ -60,6 +61,7 @@ const Root = forwardRef<HTMLDivElement, RedrickSelectProps>(function SelectRoot(
   return (
     <RACSelect
       ref={ref}
+      data-rdk-part={markedName('rdk-select')}
       className={(renderProps) => {
         const resolved = typeof className === 'function' ? className(renderProps) : className;
         return cx('rdk-select', resolved);
@@ -84,6 +86,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function SelectLabel({ cl
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-select__label')}
       className={cx('rdk-select__label', className)}
       {...props}
     />
@@ -109,6 +112,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   return (
     <RACButton
       ref={ref}
+      data-rdk-part={markedName('rdk-select__trigger')}
       className={(renderProps) =>
         cx('rdk-select__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -118,10 +122,10 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
         <>
           {typeof children === 'function' ? children(renderProps) : children}
           <span
-            className='rdk-select__caret'
+            {...part('rdk-select__caret')}
             aria-hidden='true'
           >
-<IconChevronDown />
+            <IconChevronDown />
           </span>
         </>
       )}
@@ -136,6 +140,7 @@ const Value = forwardRef<HTMLSpanElement, { className?: string; children?: React
   return (
     <RACSelectValue
       ref={ref}
+      data-rdk-part={markedName('rdk-select__value')}
       className={cx('rdk-select__value', className)}
       {...props}
     />
@@ -158,6 +163,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function SelectPopover(
       ref={ref}
       offset={4}
       data-rdk-sheen='true'
+      data-rdk-part={markedName('rdk-select__popover')}
       className={(renderProps) =>
         cx('rdk-select__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -180,6 +186,7 @@ const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function SelectLis
   return (
     <RACListBox
       ref={ref}
+      data-rdk-part={markedName('rdk-select__list')}
       className={(renderProps) =>
         cx('rdk-select__list', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -192,6 +199,7 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem({ 
   return (
     <RACListBoxItem
       ref={ref}
+      data-rdk-part={markedName('rdk-select__item')}
       className={(renderProps) =>
         cx('rdk-select__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -207,6 +215,7 @@ const SectionSeparator = forwardRef<HTMLDivElement, { className?: string }>(func
   return (
     <RACSeparator
       ref={ref}
+      data-rdk-part={markedName('rdk-select__separator')}
       className={cx('rdk-select__separator', className)}
       {...props}
     />
