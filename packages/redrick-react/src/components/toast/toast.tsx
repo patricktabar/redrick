@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { UNSAFE_PortalProvider } from 'react-aria';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './toast.css';
 import { IconAlert, IconCheck, IconInfo } from '../../lib/icons.tsx';
 import { Spinner } from '../spinner/spinner.tsx';
@@ -127,11 +128,11 @@ function ToastProgress({
 }) {
   return (
     <span
-      className='rdk-toast__progress-clip'
+      {...part('rdk-toast__progress-clip')}
       aria-hidden='true'
     >
       <span
-        className='rdk-toast__progress-line'
+        {...part('rdk-toast__progress-line')}
         data-placement={placement}
         style={{ '--rdk-toast-timer': `${timeout}ms` } as CSSProperties}
       />
@@ -189,6 +190,7 @@ export function Toast({
   return (
     <div
       ref={stackRef}
+      data-rdk-part={markedName('rdk-toast__stack')}
       className={cx('rdk-toast__stack', className)}
       data-expanded={isOpen ? 'true' : undefined}
       data-paused={paused ? 'true' : undefined}
@@ -221,7 +223,7 @@ export function Toast({
         <RACToastRegion
           queue={queue}
           aria-label={ariaLabel}
-          className='rdk-toast__region'
+          {...part('rdk-toast__region')}
         >
           {({ toast }) => {
             const index = visible.findIndex((queued) => queued.key === toast.key);
@@ -229,14 +231,14 @@ export function Toast({
             return (
               <RACToast
                 toast={toast}
-                className='rdk-toast'
+                {...part('rdk-toast')}
                 data-tone={toast.content.tone ?? 'neutral'}
                 data-variant={variant}
                 data-rdk-sheen={variant === 'solid' ? 'true' : undefined}
                 data-hidden={hidden ? 'true' : undefined}
               >
                 <span
-                  className='rdk-toast__icon'
+                  {...part('rdk-toast__icon')}
                   aria-hidden='true'
                 >
                   {toast.content.pending ? (
@@ -252,17 +254,17 @@ export function Toast({
                     <IconInfo />
                   )}
                 </span>
-                <RACToastContent className='rdk-toast__content'>
+                <RACToastContent {...part('rdk-toast__content')}>
                   <RACText
                     slot='title'
-                    className='rdk-toast__title'
+                    {...part('rdk-toast__title')}
                   >
                     {toast.content.title}
                   </RACText>
                   {toast.content.description ? (
                     <RACText
                       slot='description'
-                      className='rdk-toast__description'
+                      {...part('rdk-toast__description')}
                     >
                       {toast.content.description}
                     </RACText>
@@ -271,7 +273,7 @@ export function Toast({
                 {toast.content.action ? (
                   <button
                     type='button'
-                    className='rdk-toast__action'
+                    {...part('rdk-toast__action')}
                     onClick={() => {
                       toast.content.action?.onAction();
                       queue.close(toast.key);
@@ -291,7 +293,7 @@ export function Toast({
                     slot='close'
                     size='md'
                     label='Dismiss'
-                    className='rdk-toast__close'
+                    {...part('rdk-toast__close')}
                   />
                 )}
               </RACToast>
@@ -303,7 +305,7 @@ export function Toast({
       {hiddenCount > 0 && !expanded ? (
         <button
           type='button'
-          className='rdk-toast__fold'
+          {...part('rdk-toast__fold')}
           onClick={() => setExpanded(true)}
         >
           +{hiddenCount} more

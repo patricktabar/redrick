@@ -14,6 +14,7 @@ import {
 } from 'react-aria-components';
 import { Children, forwardRef, isValidElement, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { CloseButton } from '../close-button/close-button.tsx';
 import './dialog.css';
 
@@ -29,6 +30,7 @@ const Overlay = forwardRef<HTMLDivElement, ModalOverlayProps & { shade?: DialogS
     <RACModal
       ref={ref}
       data-shade={shade}
+      data-rdk-part={markedName('rdk-dialog__overlay')}
       className={(renderProps) =>
         cx('rdk-dialog__overlay', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -61,7 +63,9 @@ const Panel = forwardRef<
   // panel's direct children.
   const containsClose = (node: React.ReactNode): boolean =>
     Children.toArray(node).some(
-      (child) => isValidElement(child) && (child.type === Close || containsClose((child.props as { children?: React.ReactNode }).children)),
+      (child) =>
+        isValidElement(child) &&
+        (child.type === Close || containsClose((child.props as { children?: React.ReactNode }).children)),
     );
   const hasOwnClose = typeof children !== 'function' && containsClose(children);
   const showClose = !hideCloseButton && !hasOwnClose;
@@ -74,6 +78,7 @@ const Panel = forwardRef<
       data-glass={glass ? 'true' : undefined}
       data-rdk-sheen={glass ? undefined : 'true'}
       data-close={showClose ? 'true' : 'false'}
+      data-rdk-part={markedName('rdk-dialog__panel')}
       className={cx('rdk-dialog__panel', className)}
       {...props}
     >
@@ -84,7 +89,7 @@ const Panel = forwardRef<
             // Last in the DOM so the first tab stop stays on the dialog's content, first in the eye.
             <CloseButton
               slot='close'
-              className='rdk-dialog__close'
+              {...part('rdk-dialog__close')}
             />
           ) : null}
         </>
@@ -101,6 +106,7 @@ const Header = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-dialog__header')}
       className={cx('rdk-dialog__header', className)}
       {...props}
     />
@@ -112,6 +118,7 @@ const Title = forwardRef<HTMLHeadingElement, HeadingProps>(function DialogTitle(
     <RACHeading
       ref={ref}
       slot='title'
+      data-rdk-part={markedName('rdk-dialog__title')}
       className={cx('rdk-dialog__title', className)}
       {...props}
     />
@@ -123,6 +130,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function DialogDescriptio
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-dialog__description')}
       className={cx('rdk-dialog__description', className)}
       {...props}
     />
@@ -134,6 +142,7 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function DialogClose({ 
     <RACButton
       ref={ref}
       slot='close'
+      data-rdk-part={markedName('rdk-dialog__close-action')}
       className={(renderProps) =>
         // Not `__close`: that class means the corner X and is positioned as such. This is a footer action.
         cx('rdk-dialog__close-action', typeof className === 'function' ? className(renderProps) : className)
@@ -151,6 +160,7 @@ const Footer = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functi
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-dialog__footer')}
       className={cx('rdk-dialog__footer', className)}
       {...props}
     />

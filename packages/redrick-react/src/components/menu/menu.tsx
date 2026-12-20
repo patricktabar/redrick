@@ -19,6 +19,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './menu.css';
@@ -40,6 +41,7 @@ const Root = forwardRef<HTMLDivElement, MenuRootProps>(function MenuRoot(
   return (
     <RACMenu
       ref={ref}
+      data-rdk-part={markedName('rdk-menu')}
       className={(renderProps) => cx('rdk-menu', typeof className === 'function' ? className(renderProps) : className)}
       renderEmptyState={renderEmptyState ?? (emptyState ? () => emptyState : undefined)}
       {...props}
@@ -60,13 +62,14 @@ const Loading = forwardRef<HTMLDivElement, { label?: string; className?: string 
       ref={ref}
       isDisabled
       textValue={label}
-      className={cx('rdk-menu__item rdk-menu__loading', className)}
+      data-rdk-part={markedName('rdk-menu__item')}
+      className={cx('rdk-menu__item', 'rdk-menu__loading', className)}
     >
       <Spinner
         size='sm'
         label={label}
       />
-      <span className='rdk-menu__item-label'>{label}</span>
+      <span {...part('rdk-menu__item-label')}>{label}</span>
     </RACMenuItem>
   );
 });
@@ -74,13 +77,16 @@ const Loading = forwardRef<HTMLDivElement, { label?: string; className?: string 
 /**
  * The last row of a long menu: fetch the next page, or say you are fetching it.
  */
-const LoadMore = forwardRef<HTMLDivElement, {
-  onLoadMore?: () => void;
-  isLoading?: boolean;
-  label?: string;
-  loadingLabel?: string;
-  className?: string;
-}>(function MenuLoadMore(
+const LoadMore = forwardRef<
+  HTMLDivElement,
+  {
+    onLoadMore?: () => void;
+    isLoading?: boolean;
+    label?: string;
+    loadingLabel?: string;
+    className?: string;
+  }
+>(function MenuLoadMore(
   { onLoadMore, isLoading = false, label = 'Load more', loadingLabel = 'Loading…', className },
   ref,
 ) {
@@ -106,27 +112,29 @@ const LoadMore = forwardRef<HTMLDivElement, {
 });
 
 /** The panel a menu shows when its collection is empty. */
-const EmptyState = forwardRef<HTMLDivElement, { title?: string; description?: string; icon?: ReactNode; className?: string }>(
-  function MenuEmptyState({ title = 'Nothing here', description, icon, className }, ref) {
-    return (
-      <div
-        ref={ref}
-        className={cx('rdk-menu__empty', className)}
-      >
-        {icon ? (
-          <span
-            className='rdk-menu__empty-icon'
-            aria-hidden='true'
-          >
-            {icon}
-          </span>
-        ) : null}
-        <span className='rdk-menu__empty-title'>{title}</span>
-        {description ? <span className='rdk-menu__empty-description'>{description}</span> : null}
-      </div>
-    );
-  },
-);
+const EmptyState = forwardRef<
+  HTMLDivElement,
+  { title?: string; description?: string; icon?: ReactNode; className?: string }
+>(function MenuEmptyState({ title = 'Nothing here', description, icon, className }, ref) {
+  return (
+    <div
+      ref={ref}
+      data-rdk-part={markedName('rdk-menu__empty')}
+      className={cx('rdk-menu__empty', className)}
+    >
+      {icon ? (
+        <span
+          {...part('rdk-menu__empty-icon')}
+          aria-hidden='true'
+        >
+          {icon}
+        </span>
+      ) : null}
+      <span {...part('rdk-menu__empty-title')}>{title}</span>
+      {description ? <span {...part('rdk-menu__empty-description')}>{description}</span> : null}
+    </div>
+  );
+});
 
 const Popover = forwardRef<HTMLDivElement, PopoverProps>(function MenuPopover({ className, ...props }, ref) {
   return (
@@ -134,6 +142,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function MenuPopover({ 
       ref={ref}
       offset={4}
       data-rdk-sheen='true'
+      data-rdk-part={markedName('rdk-menu__popover')}
       className={(renderProps) =>
         cx('rdk-menu__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -149,6 +158,7 @@ const Section = forwardRef<HTMLDivElement, MenuSectionProps<object>>(function Me
   return (
     <RACMenuSection
       ref={ref}
+      data-rdk-part={markedName('rdk-menu__section')}
       className={cx('rdk-menu__section', className)}
       {...props}
     />
@@ -160,6 +170,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     return (
       <RACHeader
         ref={ref}
+        data-rdk-part={markedName('rdk-menu__section-header')}
         className={cx('rdk-menu__section-header', className)}
         {...props}
       />
@@ -194,6 +205,7 @@ const Item = forwardRef<
       data-danger={emphasis === 'danger' ? 'true' : undefined}
       data-icon-side={iconSide}
       data-indicator-side={indicatorSide}
+      data-rdk-part={markedName('rdk-menu__item')}
       className={(renderProps) =>
         cx('rdk-menu__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -205,25 +217,25 @@ const Item = forwardRef<
           <>
             {icon ? (
               <span
-                className='rdk-menu__item-icon'
+                {...part('rdk-menu__item-icon')}
                 aria-hidden='true'
               >
                 {icon}
               </span>
             ) : null}
-            <span className='rdk-menu__item-label'>{content}</span>
-            {shortcut ? <RACKeyboard className='rdk-menu__shortcut'>{shortcut}</RACKeyboard> : null}
+            <span {...part('rdk-menu__item-label')}>{content}</span>
+            {shortcut ? <RACKeyboard {...part('rdk-menu__shortcut')}>{shortcut}</RACKeyboard> : null}
             {/* One indicator for both roles: CSS decides check vs dot from the role RAC sets. */}
             <span
-              className='rdk-menu__indicator'
+              {...part('rdk-menu__indicator')}
               aria-hidden='true'
             >
-              <IconCheck className='rdk-menu__indicator-check' />
-              <span className='rdk-menu__indicator-dot' />
+              <IconCheck {...part('rdk-menu__indicator-check')} />
+              <span {...part('rdk-menu__indicator-dot')} />
             </span>
             {renderProps.hasSubmenu ? (
               <span
-                className='rdk-menu__item-caret'
+                {...part('rdk-menu__item-caret')}
                 aria-hidden='true'
               >
                 <IconChevronRight />
@@ -244,6 +256,7 @@ const ItemDescription = forwardRef<HTMLElement, TextProps & { className?: string
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-menu__item-description')}
       className={cx('rdk-menu__item-description', className)}
       {...props}
     />
@@ -257,6 +270,7 @@ const Shortcut = forwardRef<HTMLElement, { className?: string; children?: React.
   return (
     <RACKeyboard
       ref={ref}
+      data-rdk-part={markedName('rdk-menu__shortcut')}
       className={cx('rdk-menu__shortcut', className)}
       {...props}
     />
@@ -270,6 +284,7 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function Me
   return (
     <RACSeparator
       ref={ref}
+      data-rdk-part={markedName('rdk-menu__separator')}
       className={cx('rdk-menu__separator', className)}
       {...props}
     />

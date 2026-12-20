@@ -13,6 +13,7 @@ import {
 import { forwardRef } from 'react';
 import { Caret, type CaretShape } from '../../lib/caret.tsx';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './popover.css';
 
 const Trigger = RACDialogTrigger;
@@ -30,6 +31,7 @@ const Root = forwardRef<HTMLDivElement, PopoverRootProps>(function PopoverRoot(
     <RACPopover
       ref={ref}
       data-rdk-sheen='true'
+      data-rdk-part={markedName('rdk-popover')}
       className={(renderProps) =>
         cx(
           'rdk-popover',
@@ -48,7 +50,7 @@ const Root = forwardRef<HTMLDivElement, PopoverRootProps>(function PopoverRoot(
  */
 const Arrow = ({ shape = 'rounded' }: { shape?: CaretShape } = {}) => (
   <RACArrow
-    className='rdk-popover__arrow'
+    {...part('rdk-popover__arrow')}
     data-shape={shape}
   >
     <Caret shape={shape} />
@@ -59,6 +61,7 @@ const Panel = forwardRef<HTMLDivElement, DialogProps>(function PopoverPanel({ cl
   return (
     <RACDialog
       ref={ref}
+      data-rdk-part={markedName('rdk-popover__panel')}
       className={cx('rdk-popover__panel', className)}
       {...props}
     />
@@ -70,6 +73,7 @@ const Title = forwardRef<HTMLHeadingElement, HeadingProps>(function PopoverTitle
     <RACHeading
       ref={ref}
       slot='title'
+      data-rdk-part={markedName('rdk-popover__title')}
       className={cx('rdk-popover__title', className)}
       {...props}
     />
@@ -81,6 +85,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function PopoverDescripti
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-popover__description')}
       className={cx('rdk-popover__description', className)}
       {...props}
     />

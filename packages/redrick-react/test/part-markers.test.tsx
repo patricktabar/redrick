@@ -8,15 +8,19 @@ import { Checkbox } from '../src/components/checkbox/index.ts';
 import { CodeEditor } from '../src/components/code-editor/index.ts';
 import { ComboBox } from '../src/components/combo-box/index.ts';
 import { DatePicker } from '../src/components/date-picker/index.ts';
+import { Dialog } from '../src/components/dialog/index.ts';
 import { Grid } from '../src/components/grid/index.ts';
 import { Keyboard } from '../src/components/keyboard/index.ts';
+import { Menu } from '../src/components/menu/index.ts';
 import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
+import { Popover } from '../src/components/popover/index.ts';
 import { Radio, RadioGroup } from '../src/components/radio/index.ts';
 import { ScrollArea } from '../src/components/scroll-area/index.ts';
 import { SearchField } from '../src/components/search-field/index.ts';
 import { Select } from '../src/components/select/index.ts';
 import { Separator } from '../src/components/separator/index.ts';
 import { ToggleButton } from '../src/components/toggle-button/index.ts';
+import { Tooltip } from '../src/components/tooltip/index.ts';
 import { part } from '../src/lib/part.ts';
 
 /**
@@ -155,10 +159,68 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       </DatePicker.Root>
     ),
   },
+  {
+    family: 'dialog',
+    render: () => (
+      <Dialog.Trigger defaultOpen>
+        <Button emphasis='outline'>Delete</Button>
+        <Dialog.Overlay isDismissable>
+          <Dialog.Panel role='alertdialog'>
+            {({ close }) => (
+              <Dialog.Header>
+                <Dialog.Title>Delete the order?</Dialog.Title>
+                <Dialog.Description>This cannot be undone.</Dialog.Description>
+                <button type='button' onClick={close}>Cancel</button>
+              </Dialog.Header>
+            )}
+          </Dialog.Panel>
+        </Dialog.Overlay>
+      </Dialog.Trigger>
+    ),
+  },
+  {
+    family: 'popover',
+    render: () => (
+      <Popover.Trigger defaultOpen>
+        <Button emphasis='outline'>Filters</Button>
+        <Popover.Root>
+          <Popover.Panel>
+            <Popover.Title>Filters</Popover.Title>
+          </Popover.Panel>
+        </Popover.Root>
+      </Popover.Trigger>
+    ),
+  },
+  {
+    family: 'menu',
+    render: () => (
+      <Menu.Trigger defaultOpen>
+        <Button emphasis='outline'>Actions</Button>
+        <Menu.Popover>
+          <Menu.Root>
+            <Menu.Section aria-label='Actions'>
+              <Menu.Item id='rename' shortcut='R'>Rename</Menu.Item>
+            </Menu.Section>
+          </Menu.Root>
+        </Menu.Popover>
+      </Menu.Trigger>
+    ),
+  },
+  {
+    family: 'tooltip',
+    render: () => (
+      <Tooltip.Trigger defaultOpen>
+        <Button emphasis='outline'>Hover me</Button>
+        <Tooltip.Root>The order is locked.</Tooltip.Root>
+      </Tooltip.Trigger>
+    ),
+  },
   { family: 'separator', render: () => <Separator /> },
 ];
 
-const isPartToken = (name: string): boolean => /^rdk-[a-z0-9-]+$/.test(name) && !name.includes('--');
+// Underscores matter: `rdk-card__header` is a part, `rdk-card--solid` is a state. The earlier version of this
+// regex left `__` out and silently skipped every part, so the gate was passing on roots alone.
+const isPartToken = (name: string): boolean => /^rdk-[a-z0-9_-]+$/.test(name) && !name.includes('--');
 
 describe('every part says which part it is', () => {
   it('the helper emits the class and the marker from one token', () => {
@@ -167,11 +229,13 @@ describe('every part says which part it is', () => {
   });
 
   it.each(SWEPT)('$family: no part is marked with a class alone', ({ family, render: view }) => {
-    const { container } = render(view());
+    render(view());
     const unmarked: string[] = [];
     let markedCount = 0;
 
-    for (const element of container.querySelectorAll<HTMLElement>('*')) {
+    // Portalled parts (dialog, popover, menu, tooltip, toast) mount under <body>, not inside the render
+    // container, so the walk starts at the document body.
+    for (const element of document.body.querySelectorAll<HTMLElement>('*')) {
       const tokens = [...element.classList].filter(isPartToken);
       if (!tokens.length) continue;
 
