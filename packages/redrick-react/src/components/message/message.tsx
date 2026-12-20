@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './message.css';
 
 export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
@@ -24,17 +25,22 @@ export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function Message({ children, side = 'start', name, meta, avatar, actions, className, ...props }: MessageProps) {
   return (
-    <div className={cx('rdk-message', className)} data-side={side} {...props}>
-      {avatar ? <div className='rdk-message__avatar'>{avatar}</div> : null}
-      <div className='rdk-message__column'>
+    <div
+      data-rdk-part={markedName('rdk-message')}
+      className={cx('rdk-message', className)}
+      data-side={side}
+      {...props}
+    >
+      {avatar ? <div {...part('rdk-message__avatar')}>{avatar}</div> : null}
+      <div {...part('rdk-message__column')}>
         {name || meta ? (
-          <div className='rdk-message__header'>
-            {name ? <span className='rdk-message__name'>{name}</span> : null}
-            {meta ? <span className='rdk-message__meta'>{meta}</span> : null}
+          <div {...part('rdk-message__header')}>
+            {name ? <span {...part('rdk-message__name')}>{name}</span> : null}
+            {meta ? <span {...part('rdk-message__meta')}>{meta}</span> : null}
           </div>
         ) : null}
-        <div className='rdk-message__content'>{children}</div>
-        {actions ? <div className='rdk-message__actions'>{actions}</div> : null}
+        <div {...part('rdk-message__content')}>{children}</div>
+        {actions ? <div {...part('rdk-message__actions')}>{actions}</div> : null}
       </div>
     </div>
   );

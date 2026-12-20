@@ -1,5 +1,10 @@
 import { Compartment, EditorState, type Extension } from '@codemirror/state';
-import { EditorView, keymap, lineNumbers as lineNumbersExtension, placeholder as placeholderExtension } from '@codemirror/view';
+import {
+  EditorView,
+  keymap,
+  lineNumbers as lineNumbersExtension,
+  placeholder as placeholderExtension,
+} from '@codemirror/view';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
@@ -43,7 +48,11 @@ function buildHighlight(host: HTMLElement) {
     { tag: tags.keyword, color: readVar(host, '--rdk-syntax-keyword') },
     { tag: [tags.string, tags.special(tags.string)], color: readVar(host, '--rdk-syntax-string') },
     { tag: [tags.number, tags.bool, tags.null], color: readVar(host, '--rdk-syntax-number') },
-    { tag: [tags.comment, tags.lineComment, tags.blockComment], color: readVar(host, '--rdk-syntax-comment'), fontStyle: 'italic' },
+    {
+      tag: [tags.comment, tags.lineComment, tags.blockComment],
+      color: readVar(host, '--rdk-syntax-comment'),
+      fontStyle: 'italic',
+    },
     { tag: [tags.propertyName, tags.attributeName], color: readVar(host, '--rdk-color-fg-default') },
     { tag: [tags.function(tags.variableName), tags.labelName], color: readVar(host, '--rdk-tone-accent-text') },
     { tag: tags.punctuation, color: readVar(host, '--rdk-color-fg-muted') },
@@ -51,7 +60,8 @@ function buildHighlight(host: HTMLElement) {
 }
 
 function buildTheme(host: HTMLElement): Extension {
-  const dark = readVar(host, '--rdk-color-bg-canvas').startsWith('#0') || readVar(host, '--rdk-color-fg-default').startsWith('#e');
+  const dark =
+    readVar(host, '--rdk-color-bg-canvas').startsWith('#0') || readVar(host, '--rdk-color-fg-default').startsWith('#e');
   return EditorView.theme(
     {
       '&': {
@@ -91,7 +101,20 @@ function buildTheme(host: HTMLElement): Extension {
  * theme, the React lifecycle and the accessible name.
  */
 export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function CodeEditor(
-  { value, defaultValue = '', onChange, language, readOnly = false, lineNumbers = true, wrap = false, label, height, placeholder, className, ...props },
+  {
+    value,
+    defaultValue = '',
+    onChange,
+    language,
+    readOnly = false,
+    lineNumbers = true,
+    wrap = false,
+    label,
+    height,
+    placeholder,
+    className,
+    ...props
+  },
   ref,
 ) {
   const hostRef = useRef<HTMLDivElement | null>(null);

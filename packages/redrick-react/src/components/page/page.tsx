@@ -15,10 +15,7 @@ export interface PageProps extends HTMLAttributes<HTMLDivElement> {
  * page instead of a component gallery. It sets nothing else — the header, the toolbar and the content are
  * still yours to compose.
  */
-const PageRoot = forwardRef<HTMLDivElement, PageProps>(function Page(
-  { className, width = 'default', ...props },
-  ref,
-) {
+const PageRoot = forwardRef<HTMLDivElement, PageProps>(function Page({ className, width = 'default', ...props }, ref) {
   return (
     <div
       ref={ref}
@@ -52,7 +49,19 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
 }
 
 const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHeader(
-  { className, breadcrumbs, title, description, metadata, actions, overflowActions, overflowLabel, tabs, divider = true, ...props },
+  {
+    className,
+    breadcrumbs,
+    title,
+    description,
+    metadata,
+    actions,
+    overflowActions,
+    overflowLabel,
+    tabs,
+    divider = true,
+    ...props
+  },
   ref,
 ) {
   return (

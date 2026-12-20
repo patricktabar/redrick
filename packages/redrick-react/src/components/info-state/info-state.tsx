@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './info-state.css';
 
 export const INFO_STATE_TONES = [
@@ -37,6 +38,7 @@ const InfoState = forwardRef<HTMLDivElement, InfoStateProps>(function InfoState(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-info-state')}
       className={cx('rdk-info-state', className)}
       data-tone={tone}
       data-size={size}
@@ -44,15 +46,15 @@ const InfoState = forwardRef<HTMLDivElement, InfoStateProps>(function InfoState(
     >
       {icon ? (
         <span
-          className='rdk-info-state__icon'
+          {...part('rdk-info-state__icon')}
           aria-hidden='true'
         >
           {icon}
         </span>
       ) : null}
-      <p className='rdk-info-state__title'>{title}</p>
-      {description ? <p className='rdk-info-state__description'>{description}</p> : null}
-      {actions ? <div className='rdk-info-state__actions'>{actions}</div> : null}
+      <p {...part('rdk-info-state__title')}>{title}</p>
+      {description ? <p {...part('rdk-info-state__description')}>{description}</p> : null}
+      {actions ? <div {...part('rdk-info-state__actions')}>{actions}</div> : null}
     </div>
   );
 });

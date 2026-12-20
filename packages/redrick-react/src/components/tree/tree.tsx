@@ -131,15 +131,10 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
   },
   ref,
 ) {
-  const hierarchy = useMemo(
-    () => readHierarchy(typeof children === 'function' ? [] : children),
-    [children],
-  );
+  const hierarchy = useMemo(() => readHierarchy(typeof children === 'function' ? [] : children), [children]);
   const [internal, setInternal] = useState<Set<Key>>(() => new Set(defaultSelectedKeys ?? []));
   const controlled = selectedKeys !== undefined;
-  const current = controlled
-    ? new Set(selectedKeys === 'all' ? [...hierarchy.keys()] : selectedKeys)
-    : internal;
+  const current = controlled ? new Set(selectedKeys === 'all' ? [...hierarchy.keys()] : selectedKeys) : internal;
 
   const commit = (next: Set<Key>) => {
     if (!controlled) setInternal(next);
@@ -187,7 +182,9 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
       {/* Always controlled: cascade has to own the set, or `aria-selected` and the checkbox disagree. */}
       <RACTree
         ref={ref}
-        className={(renderProps) => cx('rdk-tree', typeof className === 'function' ? className(renderProps) : className)}
+        className={(renderProps) =>
+          cx('rdk-tree', typeof className === 'function' ? className(renderProps) : className)
+        }
         selectionMode={selectionMode ?? (showCheckboxes ? 'multiple' : undefined)}
         selectedKeys={current as unknown as 'all' | Iterable<Key>}
         onSelectionChange={(keys) => {
@@ -224,50 +221,56 @@ const Item = forwardRef<HTMLDivElement, TreeItemProps<object>>(function TreeItem
   );
 });
 
-const ItemContent = forwardRef<
-  HTMLDivElement,
-  { className?: string; children?: React.ReactNode; itemKey?: Key }
->(function TreeItemContent({ className, children, itemKey }, ref) {
-  const selection = useContext(TreeSelectionContext);
-  const state = selection && itemKey !== undefined ? selection.state(itemKey) : null;
-  const list = Children.toArray(children);
-  const box =
-    selection?.showCheckboxes && state ? (
-      /* Decorative: the row is the control, so the checkbox must not be a second one inside it. */
-      <span
-        key='rdk-tree-checkbox'
-        aria-hidden='true'
-        data-size='md'
-        data-selected={state.isSelected || undefined}
-        data-indeterminate={state.isMixed || undefined}
-        className='rdk-checkbox rdk-tree__checkbox'
-      >
-        <span className='rdk-checkbox__box' />
-      </span>
-    ) : null;
-  // The disclosure comes first, then the box, then the label — the order the eye reads a file tree in.
-  const chevronAt = Children.toArray(children).findIndex(
-    (child) => isValidElement(child) && child.type === ExpandButton,
-  );
-  // A leaf has no chevron, but its box still has to line up with the folder boxes above it.
-  const spacer = box && chevronAt < 0 ? <span key='rdk-tree-spacer' aria-hidden='true' className='rdk-tree__spacer' /> : null;
-  const content = box
-    ? chevronAt >= 0
-      ? [...list.slice(0, chevronAt + 1), box, ...list.slice(chevronAt + 1)]
-      : [spacer, box, ...list]
-    : list;
+const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: React.ReactNode; itemKey?: Key }>(
+  function TreeItemContent({ className, children, itemKey }, ref) {
+    const selection = useContext(TreeSelectionContext);
+    const state = selection && itemKey !== undefined ? selection.state(itemKey) : null;
+    const list = Children.toArray(children);
+    const box =
+      selection?.showCheckboxes && state ? (
+        /* Decorative: the row is the control, so the checkbox must not be a second one inside it. */
+        <span
+          key='rdk-tree-checkbox'
+          aria-hidden='true'
+          data-size='md'
+          data-selected={state.isSelected || undefined}
+          data-indeterminate={state.isMixed || undefined}
+          className='rdk-checkbox rdk-tree__checkbox'
+        >
+          <span className='rdk-checkbox__box' />
+        </span>
+      ) : null;
+    // The disclosure comes first, then the box, then the label — the order the eye reads a file tree in.
+    const chevronAt = Children.toArray(children).findIndex(
+      (child) => isValidElement(child) && child.type === ExpandButton,
+    );
+    // A leaf has no chevron, but its box still has to line up with the folder boxes above it.
+    const spacer =
+      box && chevronAt < 0 ? (
+        <span
+          key='rdk-tree-spacer'
+          aria-hidden='true'
+          className='rdk-tree__spacer'
+        />
+      ) : null;
+    const content = box
+      ? chevronAt >= 0
+        ? [...list.slice(0, chevronAt + 1), box, ...list.slice(chevronAt + 1)]
+        : [spacer, box, ...list]
+      : list;
 
-  return (
-    <RACTreeItemContent>
-      <div
-        ref={ref}
-        className={cx('rdk-tree__content', className)}
-      >
-        {content}
-      </div>
-    </RACTreeItemContent>
-  );
-});
+    return (
+      <RACTreeItemContent>
+        <div
+          ref={ref}
+          className={cx('rdk-tree__content', className)}
+        >
+          {content}
+        </div>
+      </RACTreeItemContent>
+    );
+  },
+);
 
 const ExpandButton = forwardRef<HTMLButtonElement, ButtonProps>(function TreeExpandButton(
   { className, ...props },

@@ -1,12 +1,7 @@
-import {
-  Button as RACButton,
-  Dialog,
-  DialogTrigger,
-  Popover,
-  type Placement,
-} from 'react-aria-components';
+import { Button as RACButton, Dialog, DialogTrigger, Popover, type Placement } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconInfo } from '../../lib/icons.tsx';
 import './contextual-help.css';
 
@@ -33,21 +28,25 @@ export const ContextualHelp = forwardRef<HTMLDivElement, ContextualHelpProps>(fu
 ) {
   return (
     <DialogTrigger>
-      <RACButton className={cx('rdk-contextual-help__trigger', className)} aria-label={label}>
+      <RACButton
+        data-rdk-part={markedName('rdk-contextual-help__trigger')}
+        className={cx('rdk-contextual-help__trigger', className)}
+        aria-label={label}
+      >
         <IconInfo />
       </RACButton>
       <Popover
         placement={placement}
-        className='rdk-contextual-help'
+        {...part('rdk-contextual-help')}
         offset={6}
       >
         <Dialog
           ref={ref}
-          className='rdk-contextual-help__dialog'
+          {...part('rdk-contextual-help__dialog')}
         >
-          <p className='rdk-contextual-help__title'>{title}</p>
-          <div className='rdk-contextual-help__body'>{children}</div>
-          {link ? <div className='rdk-contextual-help__link'>{link}</div> : null}
+          <p {...part('rdk-contextual-help__title')}>{title}</p>
+          <div {...part('rdk-contextual-help__body')}>{children}</div>
+          {link ? <div {...part('rdk-contextual-help__link')}>{link}</div> : null}
         </Dialog>
       </Popover>
     </DialogTrigger>

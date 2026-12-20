@@ -53,12 +53,12 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     'data-rdk-part': markedName('rdk-scroll-area'),
     'data-orientation': orientation,
     'data-fade': fade === 'none' ? undefined : fade,
-    className: cx(
-      'rdk-scroll-area',
-      variant === 'overlay' && 'rdk-scroll-area--overlay',
-      className,
-    ),
-    style: { maxHeight, ...(fadeSize ? ({ '--rdk-scroll-fade': fadeSize } as Record<string, string>) : null), ...style },
+    className: cx('rdk-scroll-area', variant === 'overlay' && 'rdk-scroll-area--overlay', className),
+    style: {
+      maxHeight,
+      ...(fadeSize ? ({ '--rdk-scroll-fade': fadeSize } as Record<string, string>) : null),
+      ...style,
+    },
     ...props,
   } as const;
 
@@ -74,7 +74,10 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
             autoHideDelay: 400,
             clickScroll: true,
           },
-          overflow: { x: orientation === 'horizontal' ? 'scroll' : 'hidden', y: orientation === 'vertical' ? 'scroll' : 'hidden' },
+          overflow: {
+            x: orientation === 'horizontal' ? 'scroll' : 'hidden',
+            y: orientation === 'vertical' ? 'scroll' : 'hidden',
+          },
         }}
         {...shared}
       >

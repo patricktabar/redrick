@@ -32,8 +32,10 @@ export const FileTrigger = forwardRef<never, RedrickFileTriggerProps>(function F
   );
 });
 
-export interface RedrickFileInputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'size'> {
+export interface RedrickFileInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'type' | 'onChange' | 'size'
+> {
   /**
    * The area is the label and the hidden input is the field, so one of them has to name it: a file input with no
    * accessible name is a blank box a screen reader announces as "button".

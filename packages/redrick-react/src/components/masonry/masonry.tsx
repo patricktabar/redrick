@@ -43,10 +43,7 @@ export interface MasonryItemProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** The wrapper that keeps a card from being split across two columns. */
-const MasonryItem = forwardRef<HTMLDivElement, MasonryItemProps>(function MasonryItem(
-  { className, ...props },
-  ref,
-) {
+const MasonryItem = forwardRef<HTMLDivElement, MasonryItemProps>(function MasonryItem({ className, ...props }, ref) {
   return (
     <div
       ref={ref}

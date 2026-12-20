@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './tile.css';
 
 export interface TileProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -26,17 +27,18 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   const content = (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-tile')}
       className={cx('rdk-tile', className)}
       data-interactive={interactive || undefined}
       {...props}
     >
-      {media ? <div className='rdk-tile__media'>{media}</div> : null}
-      <div className='rdk-tile__body'>
-        <div className='rdk-tile__head'>
-          <span className='rdk-tile__title'>{title}</span>
-          {meta ? <span className='rdk-tile__meta'>{meta}</span> : null}
+      {media ? <div {...part('rdk-tile__media')}>{media}</div> : null}
+      <div {...part('rdk-tile__body')}>
+        <div {...part('rdk-tile__head')}>
+          <span {...part('rdk-tile__title')}>{title}</span>
+          {meta ? <span {...part('rdk-tile__meta')}>{meta}</span> : null}
         </div>
-        {description ? <p className='rdk-tile__description'>{description}</p> : null}
+        {description ? <p {...part('rdk-tile__description')}>{description}</p> : null}
         {children}
       </div>
     </div>
@@ -45,7 +47,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   if (!href) return content;
   return (
     <a
-      className='rdk-tile__anchor'
+      {...part('rdk-tile__anchor')}
       href={href}
     >
       {content}

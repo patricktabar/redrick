@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components';
 import { Children, forwardRef, isValidElement, type ReactElement } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Button } from '../button/button.tsx';
 import { Popover } from '../popover/popover.tsx';
 import './breadcrumbs.css';
@@ -38,25 +39,26 @@ const Root = forwardRef<HTMLOListElement, BreadcrumbsRootProps>(function Breadcr
   return (
     <RACBreadcrumbs
       ref={ref}
+      data-rdk-part={markedName('rdk-breadcrumbs')}
       className={cx('rdk-breadcrumbs', className)}
       {...props}
     >
       {head}
       {collapsed ? (
-        <Item className='rdk-breadcrumbs__more'>
+        <Item {...part('rdk-breadcrumbs__more')}>
           <Popover.Trigger>
             <Button
               emphasis='ghost'
               size='sm'
               aria-label={overflowLabel}
-              className='rdk-breadcrumbs__ellipsis'
+              {...part('rdk-breadcrumbs__ellipsis')}
             >
               …
             </Button>
             {/* The trigger needs the overlay wrapper: a bare dialog renders in the flow of the list. */}
             <Popover.Root placement='bottom start'>
               <Popover.Panel>
-                <ol className='rdk-breadcrumbs__hidden'>
+                <ol {...part('rdk-breadcrumbs__hidden')}>
                   {hidden.map((item, index) => (
                     <li key={index}>{item.props.children}</li>
                   ))}
@@ -75,6 +77,7 @@ const Item = forwardRef<HTMLLIElement, BreadcrumbProps>(function BreadcrumbsItem
   return (
     <RACBreadcrumb
       ref={ref}
+      data-rdk-part={markedName('rdk-breadcrumbs__item')}
       className={(renderProps) =>
         cx('rdk-breadcrumbs__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -87,6 +90,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function BreadcrumbsLink({
   return (
     <RACLink
       ref={ref}
+      data-rdk-part={markedName('rdk-breadcrumbs__link')}
       className={(renderProps) =>
         cx('rdk-breadcrumbs__link', typeof className === 'function' ? className(renderProps) : className)
       }

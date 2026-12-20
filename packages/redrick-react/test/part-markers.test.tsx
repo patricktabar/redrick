@@ -34,6 +34,30 @@ import { Tabs } from '../src/components/tabs/index.ts';
 import { TagGroup } from '../src/components/tag-group/index.ts';
 import { TimelineList } from '../src/components/timeline/index.ts';
 import { Toolbar } from '../src/components/toolbar/index.ts';
+import { Banner } from '../src/components/banner/index.ts';
+import {
+  Blockquote,
+  FootnoteList,
+  Footnote,
+  Heading,
+  Highlight,
+  Mark,
+  Text,
+} from '../src/components/typography/index.ts';
+import { Breadcrumbs } from '../src/components/breadcrumbs/index.ts';
+import { Carousel } from '../src/components/carousel/index.ts';
+import { CodeBlock } from '../src/components/code-block/index.ts';
+import { ContextualHelp } from '../src/components/contextual-help/index.ts';
+import { Disclosure } from '../src/components/disclosure/index.ts';
+import { Editable } from '../src/components/editable/index.ts';
+import { FloatingPanel } from '../src/components/floating-panel/index.ts';
+import { GridList } from '../src/components/grid-list/index.ts';
+import { InfoState } from '../src/components/info-state/index.ts';
+import { Marker } from '../src/components/marker/index.ts';
+import { Message } from '../src/components/message/index.ts';
+import { MetricsCard } from '../src/components/metrics-card/index.ts';
+import { Persona } from '../src/components/persona/index.ts';
+import { Tile } from '../src/components/tile/index.ts';
 import { Meter } from '../src/components/meter/index.ts';
 import { DescriptionList } from '../src/components/description-list/index.ts';
 import { Slider } from '../src/components/slider/index.ts';
@@ -484,6 +508,102 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       />
     ),
   },
+  { family: 'heading', render: () => <Heading level={2}>Orders</Heading> },
+  { family: 'text', render: () => <Text>Body copy.</Text> },
+  { family: 'blockquote', render: () => <Blockquote>Quoted.</Blockquote> },
+  { family: 'mark', render: () => <Mark>Highlighted</Mark> },
+  {
+    family: 'highlight',
+    render: () => (
+      <Highlight
+        text='three of eight'
+        query='eight'
+      />
+    ),
+  },
+  { family: 'footnote', render: () => <Footnote id='n1'>Source.</Footnote> },
+  {
+    family: 'footnote-list',
+    render: () => <FootnoteList items={[{ id: 'n1', content: 'Source.' }]} />,
+  },
+  {
+    family: 'code-block',
+    render: () => (
+      <CodeBlock
+        code='const x = 1;'
+        language='ts'
+      />
+    ),
+  },
+  { family: 'message', render: () => <Message>Saved to drafts.</Message> },
+  { family: 'tile', render: () => <Tile title='Orders' /> },
+  { family: 'persona', render: () => <Persona name='Ada Lovelace' /> },
+  {
+    family: 'breadcrumbs',
+    render: () => (
+      <Breadcrumbs.Root>
+        <Breadcrumbs.Item>Home</Breadcrumbs.Item>
+        <Breadcrumbs.Item>Orders</Breadcrumbs.Item>
+      </Breadcrumbs.Root>
+    ),
+  },
+  {
+    family: 'carousel',
+    render: () => (
+      <Carousel label='Featured'>
+        <div>One</div>
+      </Carousel>
+    ),
+  },
+  { family: 'marker', render: () => <Marker>12</Marker> },
+  {
+    family: 'contextual-help',
+    render: () => <ContextualHelp title='What is this?'>An explanation.</ContextualHelp>,
+  },
+  {
+    family: 'disclosure',
+    render: () => (
+      <Disclosure.Root>
+        <Disclosure.Trigger>Details</Disclosure.Trigger>
+        <Disclosure.Panel>Body</Disclosure.Panel>
+      </Disclosure.Root>
+    ),
+  },
+  {
+    family: 'editable',
+    render: () => (
+      <Editable defaultValue='Order 42'>
+        <Editable.Input />
+      </Editable>
+    ),
+  },
+  {
+    family: 'floating-panel',
+    render: () => (
+      <FloatingPanel title='Notes'>
+        <div>Body</div>
+      </FloatingPanel>
+    ),
+  },
+  {
+    family: 'grid-list',
+    render: () => (
+      <GridList.Root aria-label='Items'>
+        <GridList.Item id='a'>A</GridList.Item>
+      </GridList.Root>
+    ),
+  },
+  { family: 'info-state', render: () => <InfoState title='Nothing here' /> },
+  {
+    family: 'metrics-card',
+    render: () => (
+      <MetricsCard
+        label='Revenue'
+        value='€12,480'
+      />
+    ),
+  },
+  { family: 'banner', render: () => <Banner>Payment failed.</Banner> },
   { family: 'separator', render: () => <Separator /> },
 ];
 

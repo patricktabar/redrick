@@ -1,6 +1,7 @@
 import { Button as RACButton } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './banner.css';
 import { IconX } from '../../lib/icons.tsx';
 
@@ -56,25 +57,26 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       role={role}
       data-tone={TONE_ROLE[tone]}
       data-emphasis={emphasis}
+      data-rdk-part={markedName('rdk-banner')}
       className={cx('rdk-banner', `rdk-banner--${tone}`, className)}
       {...props}
     >
       {icon ? (
         <span
-          className='rdk-banner__icon'
+          {...part('rdk-banner__icon')}
           aria-hidden='true'
         >
           {icon}
         </span>
       ) : null}
-      <div className='rdk-banner__body'>
-        {title ? <p className='rdk-banner__title'>{title}</p> : null}
-        {children ? <div className='rdk-banner__content'>{children}</div> : null}
+      <div {...part('rdk-banner__body')}>
+        {title ? <p {...part('rdk-banner__title')}>{title}</p> : null}
+        {children ? <div {...part('rdk-banner__content')}>{children}</div> : null}
       </div>
-      {action ? <div className='rdk-banner__action'>{action}</div> : null}
+      {action ? <div {...part('rdk-banner__action')}>{action}</div> : null}
       {dismissible ? (
         <RACButton
-          className='rdk-banner__dismiss'
+          {...part('rdk-banner__dismiss')}
           aria-label={labels?.dismiss ?? 'Dismiss'}
           onPress={onDismiss}
         >

@@ -31,17 +31,7 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
  * the rows, and is the only one of the two that can say "cards of 280px, as many as fit".
  */
 export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
-  {
-    className,
-    minColumn = '14rem',
-    maxColumns,
-    columns,
-    gap = 'md',
-    align = 'stretch',
-    style,
-    children,
-    ...props
-  },
+  { className, minColumn = '14rem', maxColumns, columns, gap = 'md', align = 'stretch', style, children, ...props },
   ref,
 ) {
   const variables = {

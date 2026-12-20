@@ -75,11 +75,16 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
         </>
       ) : (
         <>
-          <span className='rdk-credit-card__magnetic' aria-hidden='true' />
+          <span
+            className='rdk-credit-card__magnetic'
+            aria-hidden='true'
+          />
           <div className='rdk-credit-card__bottom'>
             <span className='rdk-credit-card__field'>
               <span className='rdk-credit-card__label'>{labels?.cvc ?? 'Security code'}</span>
-              <span className='rdk-credit-card__value'>{cvc ? '•'.repeat(Math.max(cvc.length - 1, 0)) + cvc.slice(-1) : '•••'}</span>
+              <span className='rdk-credit-card__value'>
+                {cvc ? '•'.repeat(Math.max(cvc.length - 1, 0)) + cvc.slice(-1) : '•••'}
+              </span>
             </span>
           </div>
         </>

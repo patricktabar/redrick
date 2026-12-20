@@ -1,6 +1,7 @@
 import { Heading as RACHeading } from 'react-aria-components';
 import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './typography.css';
 
 export const TEXT_ROLES = [
@@ -59,6 +60,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Hea
       level={level}
       data-role={role}
       data-tone={tone}
+      data-rdk-part={markedName('rdk-text')}
       className={cx('rdk-text', 'rdk-heading', `rdk-heading--${level}`, className)}
       style={{ textWrap: 'balance' } as React.CSSProperties}
       {...props}
@@ -90,6 +92,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
       data-tone={tone}
       data-family={family}
       data-numeric={numeric ? '' : undefined}
+      data-rdk-part={markedName('rdk-text')}
       className={cx('rdk-text', className)}
       {...props}
     >
@@ -122,12 +125,13 @@ export const Blockquote = forwardRef<HTMLQuoteElement, BlockquoteProps>(function
       ref={ref}
       data-variant={variant}
       data-size={size}
+      data-rdk-part={markedName('rdk-blockquote')}
       className={cx('rdk-blockquote', className)}
       {...props}
     >
-      <div className='rdk-blockquote__body'>{children}</div>
+      <div {...part('rdk-blockquote__body')}>{children}</div>
       {citation ? (
-        <footer className='rdk-blockquote__citation'>
+        <footer {...part('rdk-blockquote__citation')}>
           <span aria-hidden='true'>— </span>
           {citation}
         </footer>
@@ -152,6 +156,7 @@ export const Mark = forwardRef<HTMLElement, MarkProps>(function Mark({ className
     <mark
       ref={ref}
       data-tone={tone}
+      data-rdk-part={markedName('rdk-mark')}
       className={cx('rdk-mark', className)}
       {...props}
     />
@@ -179,6 +184,7 @@ export const Highlight = forwardRef<HTMLElement, HighlightProps>(function Highli
   return (
     <span
       ref={ref as React.Ref<HTMLSpanElement>}
+      data-rdk-part={markedName('rdk-highlight')}
       className={cx('rdk-highlight', className)}
       {...props}
     >
@@ -229,6 +235,7 @@ export const Footnote = forwardRef<HTMLElement, FootnoteProps>(function Footnote
     <sup
       ref={ref as React.Ref<HTMLElement>}
       id={`fnref-${id}`}
+      data-rdk-part={markedName('rdk-footnote')}
       className={cx('rdk-footnote', className)}
       {...props}
     >
@@ -258,6 +265,7 @@ export const FootnoteList = forwardRef<HTMLOListElement, FootnoteListProps>(func
     <ol
       ref={ref}
       aria-label={label}
+      data-rdk-part={markedName('rdk-footnote-list')}
       className={cx('rdk-footnote-list', className)}
       {...props}
     >
@@ -265,13 +273,13 @@ export const FootnoteList = forwardRef<HTMLOListElement, FootnoteListProps>(func
         <li
           key={item.id}
           id={`fn-${item.id}`}
-          className='rdk-footnote-list__item'
+          {...part('rdk-footnote-list__item')}
         >
-          <span className='rdk-footnote-list__index'>{item.id}</span>
-          <span className='rdk-footnote-list__content'>{item.content}</span>
+          <span {...part('rdk-footnote-list__index')}>{item.id}</span>
+          <span {...part('rdk-footnote-list__content')}>{item.content}</span>
           <a
             href={`#fnref-${item.id}`}
-            className='rdk-footnote-list__back'
+            {...part('rdk-footnote-list__back')}
             aria-label={`Back to reference ${item.id}`}
           >
             ↩
