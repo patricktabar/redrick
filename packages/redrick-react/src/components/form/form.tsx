@@ -1,6 +1,7 @@
 import { Form as RACForm, type FormProps } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import './form.css';
 
 const Root = forwardRef<HTMLFormElement, FormProps>(function FormRoot(
@@ -11,6 +12,7 @@ const Root = forwardRef<HTMLFormElement, FormProps>(function FormRoot(
     <RACForm
       ref={ref}
       validationBehavior={validationBehavior}
+      data-rdk-part={markedName('rdk-form')}
       className={cx('rdk-form', className)}
       {...props}
     />
@@ -23,6 +25,7 @@ const Actions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { ch
     return (
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-form__actions')}
         className={cx('rdk-form__actions', className)}
         {...props}
       />
@@ -42,6 +45,7 @@ const Error = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
     <div
       ref={ref}
       role='alert'
+      data-rdk-part={markedName('rdk-form__error')}
       className={cx('rdk-form__error', className)}
       {...props}
     />

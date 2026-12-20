@@ -26,6 +26,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 // The row reuses the checkbox's box, so it has to bring its stylesheet along.
 import '../checkbox/checkbox.css';
 import './tree.css';
@@ -105,6 +106,7 @@ const DropIndicator = forwardRef<HTMLDivElement, DropIndicatorProps>(function Tr
   return (
     <RACDropIndicator
       ref={ref}
+      data-rdk-part={markedName('rdk-tree__drop')}
       className={(renderProps) =>
         cx(
           'rdk-tree__drop',
@@ -182,6 +184,7 @@ const Root = forwardRef<HTMLDivElement, TreeRootProps>(function TreeRoot(
       {/* Always controlled: cascade has to own the set, or `aria-selected` and the checkbox disagree. */}
       <RACTree
         ref={ref}
+        data-rdk-part={markedName('rdk-tree')}
         className={(renderProps) =>
           cx('rdk-tree', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -207,6 +210,7 @@ const Item = forwardRef<HTMLDivElement, TreeItemProps<object>>(function TreeItem
   return (
     <RACTreeItem
       ref={ref}
+      data-rdk-part={markedName('rdk-tree__item')}
       className={(renderProps) =>
         cx('rdk-tree__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -235,9 +239,9 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
           data-size='md'
           data-selected={state.isSelected || undefined}
           data-indeterminate={state.isMixed || undefined}
-          className='rdk-checkbox rdk-tree__checkbox'
+          {...part('rdk-checkbox', 'rdk-tree__checkbox')}
         >
-          <span className='rdk-checkbox__box' />
+          <span {...part('rdk-checkbox__box')} />
         </span>
       ) : null;
     // The disclosure comes first, then the box, then the label — the order the eye reads a file tree in.
@@ -250,7 +254,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
         <span
           key='rdk-tree-spacer'
           aria-hidden='true'
-          className='rdk-tree__spacer'
+          {...part('rdk-tree__spacer')}
         />
       ) : null;
     const content = box
@@ -263,6 +267,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
       <RACTreeItemContent>
         <div
           ref={ref}
+          data-rdk-part={markedName('rdk-tree__content')}
           className={cx('rdk-tree__content', className)}
         >
           {content}
@@ -280,6 +285,7 @@ const ExpandButton = forwardRef<HTMLButtonElement, ButtonProps>(function TreeExp
     <RACButton
       ref={ref}
       slot='chevron'
+      data-rdk-part={markedName('rdk-tree__chevron')}
       className={(renderProps) =>
         cx('rdk-tree__chevron', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -295,6 +301,7 @@ const Section = forwardRef<HTMLDivElement, SectionProps<object>>(function TreeSe
   return (
     <RACTreeSection
       ref={ref}
+      data-rdk-part={markedName('rdk-tree__section')}
       className={cx('rdk-tree__section', className)}
       {...props}
     />
@@ -306,6 +313,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     return (
       <RACHeader
         ref={ref}
+        data-rdk-part={markedName('rdk-tree__section-header')}
         className={cx('rdk-tree__section-header', className)}
         {...props}
       />

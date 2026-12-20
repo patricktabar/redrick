@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './file-trigger.css';
 
 export interface RedrickFileTriggerProps extends Omit<FileTriggerProps, 'children'> {
@@ -24,6 +25,7 @@ export const FileTrigger = forwardRef<never, RedrickFileTriggerProps>(function F
     <RACFileTrigger {...props}>
       <span
         ref={ref as never}
+        data-rdk-part={markedName('rdk-file-trigger')}
         className={cx('rdk-file-trigger', className)}
       >
         {children}
@@ -78,7 +80,10 @@ export const FileInput = forwardRef<HTMLInputElement, RedrickFileInputProps>(fun
   };
 
   return (
-    <label className={cx('rdk-file-input', className)}>
+    <label
+      data-rdk-part={markedName('rdk-file-input')}
+      className={cx('rdk-file-input', className)}
+    >
       <input
         {...props}
         ref={(node) => {
@@ -87,12 +92,12 @@ export const FileInput = forwardRef<HTMLInputElement, RedrickFileInputProps>(fun
           else if (ref) ref.current = node;
         }}
         type='file'
-        className='rdk-file-input__field'
+        {...part('rdk-file-input__field')}
         aria-label={label}
         onChange={(event) => accept(event.target.files)}
       />
       <span
-        className='rdk-file-input__area rdk-dropzone'
+        {...part('rdk-file-input__area', 'rdk-dropzone')}
         data-dragging={dragging ? '' : undefined}
         onDragOver={(event) => {
           event.preventDefault();
@@ -111,6 +116,7 @@ const DropZoneRoot = forwardRef<HTMLDivElement, DropZoneProps>(function DropZone
   return (
     <RACDropZone
       ref={ref}
+      data-rdk-part={markedName('rdk-dropzone')}
       className={(renderProps) =>
         cx('rdk-dropzone', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -124,6 +130,7 @@ const DropZoneLabel = forwardRef<HTMLElement, TextProps>(function DropZoneLabel(
     <RACText
       ref={ref}
       slot='label'
+      data-rdk-part={markedName('rdk-dropzone__label')}
       className={cx('rdk-dropzone__label', className)}
       {...props}
     />

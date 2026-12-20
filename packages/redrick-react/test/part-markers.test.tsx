@@ -62,6 +62,13 @@ import {
 import { Breadcrumbs } from '../src/components/breadcrumbs/index.ts';
 import { Carousel } from '../src/components/carousel/index.ts';
 import { CodeBlock } from '../src/components/code-block/index.ts';
+import { Calendar } from '../src/components/calendar/index.ts';
+import { FileInput } from '../src/components/file-trigger/index.ts';
+import { Form } from '../src/components/form/index.ts';
+import { ListBox } from '../src/components/list-box/index.ts';
+import { NavigationTree } from '../src/components/navigation-tree/index.ts';
+import { Tree } from '../src/components/tree/index.ts';
+import { VideoPlayer } from '../src/components/video-player/index.ts';
 import { ContextualHelp } from '../src/components/contextual-help/index.ts';
 import { Disclosure } from '../src/components/disclosure/index.ts';
 import { Editable } from '../src/components/editable/index.ts';
@@ -715,6 +722,95 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
           <div>Sheet body</div>
         </Sheet.Panel>
       </Sheet.Trigger>
+    ),
+  },
+  {
+    family: 'list-box',
+    render: () => (
+      <ListBox.Root
+        aria-label='Items'
+        selectionMode='single'
+      >
+        <ListBox.Item id='a'>Alpha</ListBox.Item>
+        <ListBox.Item id='b'>Beta</ListBox.Item>
+      </ListBox.Root>
+    ),
+  },
+  {
+    family: 'tree',
+    render: () => (
+      <Tree.Root aria-label='Files'>
+        <Tree.Item
+          id='src'
+          textValue='src'
+        >
+          <Tree.ItemContent>src</Tree.ItemContent>
+          <Tree.Item
+            id='index'
+            textValue='index.ts'
+          >
+            <Tree.ItemContent>index.ts</Tree.ItemContent>
+          </Tree.Item>
+        </Tree.Item>
+      </Tree.Root>
+    ),
+  },
+  {
+    family: 'navigation-tree',
+    render: () => (
+      <NavigationTree.Root aria-label='Sections'>
+        <NavigationTree.Item
+          id='docs'
+          textValue='Docs'
+        >
+          <NavigationTree.ItemContent>Docs</NavigationTree.ItemContent>
+        </NavigationTree.Item>
+      </NavigationTree.Root>
+    ),
+  },
+  {
+    family: 'calendar',
+    render: () => (
+      <Calendar.Root aria-label='Date'>
+        <Calendar.Header>
+          <Calendar.NavButton direction='previous' />
+          <Calendar.Heading />
+          <Calendar.NavButton direction='next' />
+        </Calendar.Header>
+        <Calendar.Grid>
+          <Calendar.GridHeader>{(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}</Calendar.GridHeader>
+          <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
+        </Calendar.Grid>
+      </Calendar.Root>
+    ),
+  },
+  {
+    family: 'file-trigger',
+    render: () => (
+      <FileInput
+        label='Attachments'
+        onSelect={() => {}}
+      />
+    ),
+  },
+  {
+    family: 'form',
+    render: () => (
+      <Form.Root aria-label='Settings'>
+        <div>Fields</div>
+        <Form.Actions>
+          <Button>Save</Button>
+        </Form.Actions>
+      </Form.Root>
+    ),
+  },
+  {
+    family: 'video-player',
+    render: () => (
+      <VideoPlayer
+        src='/clip.mp4'
+        aria-label='Product tour'
+      />
     ),
   },
   { family: 'separator', render: () => <Separator /> },

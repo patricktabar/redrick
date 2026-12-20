@@ -10,12 +10,14 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './list-box.css';
 
 const Root = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ListBoxRoot({ className, ...props }, ref) {
   return (
     <RACListBox
       ref={ref}
+      data-rdk-part={markedName('rdk-listbox')}
       className={(renderProps) =>
         cx('rdk-listbox', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -32,6 +34,7 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps<object>>(function ListB
     <RACListBoxItem
       ref={ref}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
+      data-rdk-part={markedName('rdk-listbox__item')}
       className={(renderProps) =>
         cx('rdk-listbox__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -39,12 +42,12 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps<object>>(function ListB
     >
       {(renderProps) => (
         <>
-          <span className='rdk-listbox__label'>
+          <span {...part('rdk-listbox__label')}>
             {typeof children === 'function' ? children(renderProps) : children}
           </span>
           {renderProps.isSelected ? (
             <span
-              className='rdk-listbox__check'
+              {...part('rdk-listbox__check')}
               aria-hidden='true'
             >
               ✓
@@ -63,6 +66,7 @@ const Section = forwardRef<HTMLDivElement, ListBoxSectionProps<object>>(function
   return (
     <RACListBoxSection
       ref={ref}
+      data-rdk-part={markedName('rdk-listbox__section')}
       className={cx('rdk-listbox__section', className)}
       {...props}
     />
@@ -74,6 +78,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     return (
       <RACHeader
         ref={ref}
+        data-rdk-part={markedName('rdk-listbox__section-header')}
         className={cx('rdk-listbox__section-header', className)}
         {...props}
       />
@@ -88,6 +93,7 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function Li
   return (
     <RACSeparator
       ref={ref}
+      data-rdk-part={markedName('rdk-listbox__separator')}
       className={cx('rdk-listbox__separator', className)}
       {...props}
     />

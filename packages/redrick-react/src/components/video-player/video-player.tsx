@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './video-player.css';
 
 export interface CaptionTrack {
@@ -35,12 +36,13 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoPlayerProps>(function VideoP
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-video-player')}
       className={cx('rdk-video-player', className)}
       data-ratio={ratio}
       {...props}
     >
       <video
-        className='rdk-video-player__video'
+        {...part('rdk-video-player__video')}
         src={src}
         poster={poster}
         controls
