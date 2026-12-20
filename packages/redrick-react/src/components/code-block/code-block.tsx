@@ -1,6 +1,7 @@
 import { Highlight, Prism, type Language, type PrismTheme } from 'prism-react-renderer';
 import { forwardRef, useState, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Button } from '../button/button.tsx';
 import { IconCheck, IconCopy } from '../../lib/icons.tsx';
 import './code-block.css';
@@ -43,7 +44,10 @@ const theme: PrismTheme = {
     backgroundColor: 'transparent',
   },
   styles: [
-    { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: 'var(--rdk-syntax-comment)', fontStyle: 'italic' } },
+    {
+      types: ['comment', 'prolog', 'doctype', 'cdata'],
+      style: { color: 'var(--rdk-syntax-comment)', fontStyle: 'italic' },
+    },
     { types: ['punctuation'], style: { color: 'var(--rdk-syntax-punctuation)' } },
     { types: ['property', 'tag', 'constant', 'symbol'], style: { color: 'var(--rdk-syntax-name)' } },
     { types: ['boolean', 'number'], style: { color: 'var(--rdk-syntax-number)' } },
@@ -110,16 +114,7 @@ function diffFromText(code: string): CodeBlockDiff {
 }
 
 export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
-  {
-    className,
-    code,
-    language = 'plain',
-    filename,
-    showLineNumbers = false,
-    copyable = true,
-    diff,
-    ...props
-  },
+  { className, code, language = 'plain', filename, showLineNumbers = false, copyable = true, diff, ...props },
   ref,
 ) {
   const [copied, setCopied] = useState(false);
@@ -139,16 +134,17 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-code')}
       className={cx('rdk-code', className)}
       {...props}
     >
-      <div className='rdk-code__bar'>
-        <span className='rdk-code__label'>{filename ?? language}</span>
+      <div {...part('rdk-code__bar')}>
+        <span {...part('rdk-code__label')}>{filename ?? language}</span>
         {copyable ? (
           <Button
             emphasis='ghost'
             size='sm'
-            className='rdk-code__copy'
+            {...part('rdk-code__copy')}
             aria-label={copied ? 'Copied' : 'Copy code'}
             onPress={copy}
           >
@@ -163,8 +159,8 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
         language={language as Language}
       >
         {({ tokens, getLineProps, getTokenProps }) => (
-          <pre className='rdk-code__pre'>
-            <code className='rdk-code__code'>
+          <pre {...part('rdk-code__pre')}>
+            <code {...part('rdk-code__code')}>
               {tokens.map((line, index) => {
                 const lineProps = getLineProps({ line });
                 const kind = kindOf(index + 1);
@@ -173,11 +169,12 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
                     {...lineProps}
                     key={index}
                     data-diff={kind}
+                    data-rdk-part={markedName('rdk-code__line')}
                     className={cx('rdk-code__line', lineProps.className)}
                   >
                     {marked ? (
                       <span
-                        className='rdk-code__mark'
+                        {...part('rdk-code__mark')}
                         aria-hidden='true'
                       >
                         {kind === 'added' ? '+' : kind === 'removed' ? '−' : ''}
@@ -185,18 +182,16 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
                     ) : null}
                     {showLineNumbers ? (
                       <span
-                        className='rdk-code__number'
+                        {...part('rdk-code__number')}
                         aria-hidden='true'
                       >
                         {index + 1}
                       </span>
                     ) : null}
                     {kind ? (
-                      <span className='rdk-code__sr'>
-                        {kind === 'added' ? 'Added line: ' : 'Removed line: '}
-                      </span>
+                      <span {...part('rdk-code__sr')}>{kind === 'added' ? 'Added line: ' : 'Removed line: '}</span>
                     ) : null}
-                    <span className='rdk-code__content'>
+                    <span {...part('rdk-code__content')}>
                       {(kind ? withoutSign(line, kind) : line).map((token, key) => (
                         <span
                           {...getTokenProps({ token })}
@@ -214,7 +209,6 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
     </div>
   );
 });
-
 
 /**
  * The async clipboard API is unavailable in an iframe without `clipboard-write` and on plain http. Falling

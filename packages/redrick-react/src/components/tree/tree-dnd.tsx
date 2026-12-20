@@ -12,14 +12,14 @@ export interface TreeDragAndDropOptions<T = object> extends DragAndDropOptions<T
  * reorganisation happens: React Aria tells you which keys moved and where they landed; your data,
  * your reducer.
  */
-export function useTreeDragAndDrop<T = object>(options: TreeDragAndDropOptions<T>): {
+export function useTreeDragAndDrop<T = object>(
+  options: TreeDragAndDropOptions<T>,
+): {
   dragAndDropHooks: DragAndDropHooks<T>;
 } {
   return useDragAndDrop<T>({
     ...options,
     getItems: options.getItems ?? (() => []),
-    renderDropIndicator:
-      options.renderDropIndicator ??
-      ((target) => createElement(DropIndicator, { target })),
+    renderDropIndicator: options.renderDropIndicator ?? ((target) => createElement(DropIndicator, { target })),
   });
 }

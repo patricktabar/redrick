@@ -37,9 +37,12 @@ export function useClipboard({ resetAfter = 1600 }: UseClipboardOptions = {}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) window.clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const copy = useCallback(
     async (text: string) => {

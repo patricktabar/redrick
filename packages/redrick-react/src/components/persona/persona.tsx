@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Avatar, type AvatarPresence, type AvatarSize } from '../avatar/avatar.tsx';
 import './persona.css';
 
@@ -45,23 +46,32 @@ export function Persona({
 }: PersonaProps) {
   return (
     <div
+      data-rdk-part={markedName('rdk-persona')}
       className={cx('rdk-persona', className)}
       data-size={size}
       data-layout={layout}
       {...props}
     >
-      <Avatar.Root size={size} presence={presence}>
-        {src ? <Avatar.Image src={src} alt='' /> : null}
+      <Avatar.Root
+        size={size}
+        presence={presence}
+      >
+        {src ? (
+          <Avatar.Image
+            src={src}
+            alt=''
+          />
+        ) : null}
         <Avatar.Fallback>{initials}</Avatar.Fallback>
       </Avatar.Root>
-      <span className='rdk-persona__text'>
-        <span className='rdk-persona__line'>
-          <span className='rdk-persona__name'>{name}</span>
-          {meta ? <span className='rdk-persona__meta'>{meta}</span> : null}
+      <span {...part('rdk-persona__text')}>
+        <span {...part('rdk-persona__line')}>
+          <span {...part('rdk-persona__name')}>{name}</span>
+          {meta ? <span {...part('rdk-persona__meta')}>{meta}</span> : null}
         </span>
-        {description ? <span className='rdk-persona__description'>{description}</span> : null}
+        {description ? <span {...part('rdk-persona__description')}>{description}</span> : null}
       </span>
-      {trailing ? <span className='rdk-persona__trailing'>{trailing}</span> : null}
+      {trailing ? <span {...part('rdk-persona__trailing')}>{trailing}</span> : null}
     </div>
   );
 }

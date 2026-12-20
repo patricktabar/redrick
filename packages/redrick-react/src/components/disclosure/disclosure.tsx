@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { createContext, forwardRef, useContext } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import './disclosure.css';
 
@@ -19,6 +20,7 @@ const Root = forwardRef<HTMLDivElement, DisclosureProps>(function DisclosureRoot
   return (
     <RACDisclosure
       ref={ref}
+      data-rdk-part={markedName('rdk-disclosure')}
       className={(renderProps) =>
         cx('rdk-disclosure', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -41,10 +43,13 @@ export type DisclosureVariant = 'plain' | 'filled';
 /** The trigger needs to know the surface to decide whether it carries the shared sheen. */
 const VariantContext = createContext<DisclosureVariant>('plain');
 
-const Group = forwardRef<HTMLDivElement, DisclosureGroupProps & {
-  density?: DisclosureDensity;
-  variant?: DisclosureVariant;
-}>(function DisclosureGroupRoot(
+const Group = forwardRef<
+  HTMLDivElement,
+  DisclosureGroupProps & {
+    density?: DisclosureDensity;
+    variant?: DisclosureVariant;
+  }
+>(function DisclosureGroupRoot(
   { className, allowsMultipleExpanded = false, density = 'standard', variant = 'plain', ...props },
   ref,
 ) {
@@ -56,6 +61,7 @@ const Group = forwardRef<HTMLDivElement, DisclosureGroupProps & {
         data-density={density}
         data-variant={variant}
         allowsMultipleExpanded={allowsMultipleExpanded}
+        data-rdk-part={markedName('rdk-disclosure-group')}
         className={(renderProps) =>
           cx('rdk-disclosure-group', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -73,6 +79,7 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Disclosure
     <RACHeading
       ref={ref}
       level={level}
+      data-rdk-part={markedName('rdk-disclosure__heading')}
       className={cx('rdk-disclosure__heading', className)}
       {...props}
     />
@@ -90,6 +97,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
       slot='trigger'
       /* A filled header takes the same sheen as every other filled surface in the system. */
       data-rdk-sheen={variant === 'filled' ? 'true' : undefined}
+      data-rdk-part={markedName('rdk-disclosure__trigger')}
       className={(renderProps) =>
         cx('rdk-disclosure__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -99,7 +107,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
         <>
           {typeof children === 'function' ? children(renderProps) : children}
           {/* The same chevron the menus use, at the same size: a drawn triangle is not a second icon set. */}
-          <IconChevronDown className='rdk-disclosure__chevron' />
+          <IconChevronDown {...part('rdk-disclosure__chevron')} />
         </>
       )}
     </RACButton>
@@ -113,6 +121,7 @@ const Panel = forwardRef<HTMLDivElement, DisclosurePanelProps>(function Disclosu
   return (
     <RACDisclosurePanel
       ref={ref}
+      data-rdk-part={markedName('rdk-disclosure__panel')}
       className={(renderProps) =>
         cx('rdk-disclosure__panel', typeof className === 'function' ? className(renderProps) : className)
       }

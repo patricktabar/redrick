@@ -100,7 +100,11 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
 
   return (
     <Context.Provider value={{ viewportRef, stickRef, peek }}>
-      <div ref={ref} className={cx('rdk-scroller', className)} {...props}>
+      <div
+        ref={ref}
+        className={cx('rdk-scroller', className)}
+        {...props}
+      >
         <div
           ref={viewportRef}
           className='rdk-scroller__viewport'
@@ -108,12 +112,21 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
           aria-label={label}
           tabIndex={0}
         >
-          <div className='rdk-scroller__content' role='log' aria-live='polite' aria-relevant='additions'>
+          <div
+            className='rdk-scroller__content'
+            role='log'
+            aria-live='polite'
+            aria-relevant='additions'
+          >
             {children}
           </div>
         </div>
         {!hideJumpButton && !atBottom ? (
-          <button type='button' className='rdk-scroller__jump' onClick={jumpToEnd}>
+          <button
+            type='button'
+            className='rdk-scroller__jump'
+            onClick={jumpToEnd}
+          >
             {labels?.jump ?? 'Jump to latest'}
           </button>
         ) : null}

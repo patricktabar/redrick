@@ -107,9 +107,28 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
       onKeyDown={onKeyDown}
       {...props}
     >
-      <audio ref={audioRef} src={src} preload='metadata' />
-      <button type='button' className='rdk-audio__play' onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
-        {playing ? <span className='rdk-audio__pause-glyph' aria-hidden='true' /> : <span className='rdk-audio__play-glyph' aria-hidden='true' />}
+      <audio
+        ref={audioRef}
+        src={src}
+        preload='metadata'
+      />
+      <button
+        type='button'
+        className='rdk-audio__play'
+        onClick={toggle}
+        aria-label={playing ? 'Pause' : 'Play'}
+      >
+        {playing ? (
+          <span
+            className='rdk-audio__pause-glyph'
+            aria-hidden='true'
+          />
+        ) : (
+          <span
+            className='rdk-audio__play-glyph'
+            aria-hidden='true'
+          />
+        )}
       </button>
 
       <div className='rdk-audio__body'>
@@ -146,7 +165,14 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
             setMuted(audio.muted);
           }}
         >
-          {muted ? <IconCheck /> : <span className='rdk-audio__wave' aria-hidden='true' />}
+          {muted ? (
+            <IconCheck />
+          ) : (
+            <span
+              className='rdk-audio__wave'
+              aria-hidden='true'
+            />
+          )}
         </button>
       ) : null}
     </div>

@@ -9,12 +9,14 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './grid-list.css';
 
 const Root = forwardRef<HTMLDivElement, GridListProps<object>>(function GridListRoot({ className, ...props }, ref) {
   return (
     <RACGridList
       ref={ref}
+      data-rdk-part={markedName('rdk-grid-list')}
       className={(renderProps) =>
         cx('rdk-grid-list', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -31,13 +33,14 @@ const Item = forwardRef<HTMLDivElement, GridListItemProps<object>>(function Grid
     <RACGridListItem
       ref={ref}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
+      data-rdk-part={markedName('rdk-grid-list__item')}
       className={(renderProps) =>
         cx('rdk-grid-list__item', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     >
       {(renderProps) => (
-        <span className='rdk-grid-list__content'>
+        <span {...part('rdk-grid-list__content')}>
           {typeof children === 'function' ? children(renderProps) : children}
         </span>
       )}
@@ -52,6 +55,7 @@ const Section = forwardRef<HTMLDivElement, GridListSectionProps<object>>(functio
   return (
     <RACGridListSection
       ref={ref}
+      data-rdk-part={markedName('rdk-grid-list__section')}
       className={cx('rdk-grid-list__section', className)}
       {...props}
     />
@@ -63,6 +67,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     return (
       <RACHeader
         ref={ref}
+        data-rdk-part={markedName('rdk-grid-list__section-header')}
         className={cx('rdk-grid-list__section-header', className)}
         {...props}
       />

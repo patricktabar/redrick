@@ -1,13 +1,4 @@
-import {
-  createContext,
-  forwardRef,
-  useCallback,
-  useContext,
-  useId,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, forwardRef, useCallback, useContext, useId, useMemo, useState, type ReactNode } from 'react';
 import { ListBox as RACListBox, ListBoxItem as RACListBoxItem, type Key } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
 import { IconChevronLeft, IconChevronRight } from '../../lib/icons.tsx';
@@ -120,7 +111,10 @@ const Root = forwardRef<HTMLDivElement, TransferListProps>(function TransferRoot
   });
 
   const targetSet = useMemo(() => new Set(moved), [moved]);
-  const sourceKeys = useMemo(() => items.filter((item) => !targetSet.has(item.id)).map((item) => item.id), [items, targetSet]);
+  const sourceKeys = useMemo(
+    () => items.filter((item) => !targetSet.has(item.id)).map((item) => item.id),
+    [items, targetSet],
+  );
   const targetKeysOrdered = useMemo(() => {
     if (targetOrder === 'source') return items.filter((item) => targetSet.has(item.id)).map((item) => item.id);
     return moved.filter((key) => items.some((item) => item.id === key));
@@ -158,10 +152,13 @@ const Root = forwardRef<HTMLDivElement, TransferListProps>(function TransferRoot
     setPanel((current) => ({ ...current, [side]: { ...current[side], query } }));
   }, []);
 
-  const selectAll = useCallback((side: TransferSide) => {
-    const keys = side === 'source' ? sourceKeys : targetKeysOrdered;
-    setPanel((current) => ({ ...current, [side]: { ...current[side], selected: new Set(keys) } }));
-  }, [sourceKeys, targetKeysOrdered]);
+  const selectAll = useCallback(
+    (side: TransferSide) => {
+      const keys = side === 'source' ? sourceKeys : targetKeysOrdered;
+      setPanel((current) => ({ ...current, [side]: { ...current[side], selected: new Set(keys) } }));
+    },
+    [sourceKeys, targetKeysOrdered],
+  );
 
   return (
     <TransferContext.Provider
@@ -201,8 +198,15 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
 
     const visible = useMemo(() => {
       const query = state.query.trim().toLowerCase();
-      const list = items.filter((item) => (side === 'source' ? !transfer.targetSet.has(item.id) : transfer.targetSet.has(item.id)));
-      const ordered = side === 'target' ? keys.map((key) => list.find((item) => item.id === key)).filter((item): item is TransferItem => Boolean(item)) : list;
+      const list = items.filter((item) =>
+        side === 'source' ? !transfer.targetSet.has(item.id) : transfer.targetSet.has(item.id),
+      );
+      const ordered =
+        side === 'target'
+          ? keys
+              .map((key) => list.find((item) => item.id === key))
+              .filter((item): item is TransferItem => Boolean(item))
+          : list;
       return query ? ordered.filter((item) => item.label.toLowerCase().includes(query)) : ordered;
     }, [items, keys, side, state.query, transfer.targetSet]);
 
@@ -233,7 +237,9 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
           className='rdk-transfer__list'
           style={maxHeight ? { maxHeight } : undefined}
           renderEmptyState={() => (
-            <p className='rdk-transfer__empty'>{side === 'source' ? transfer.labels.emptySource : transfer.labels.emptyTarget}</p>
+            <p className='rdk-transfer__empty'>
+              {side === 'source' ? transfer.labels.emptySource : transfer.labels.emptyTarget}
+            </p>
           )}
         >
           {visible.map((item) => (
@@ -243,10 +249,18 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
               textValue={item.label}
               className='rdk-transfer__item'
             >
-              <span className='rdk-transfer__dot' aria-hidden='true' />
+              <span
+                className='rdk-transfer__dot'
+                aria-hidden='true'
+              />
               <span className='rdk-transfer__label'>{item.label}</span>
               {item.description ? <span className='rdk-transfer__description'>{item.description}</span> : null}
-              <span className='rdk-transfer__tick' aria-hidden='true'>✓</span>
+              <span
+                className='rdk-transfer__tick'
+                aria-hidden='true'
+              >
+                ✓
+              </span>
             </RACListBoxItem>
           ))}
         </RACListBox>

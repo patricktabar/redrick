@@ -24,7 +24,14 @@ export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
  * It is geometry and colour only: no avatar, no name, no time. Those belong to `Message`, which places the
  * bubble among them — a bubble with a name inside it makes every thread repeat the sender on each line.
  */
-export function Bubble({ children, align = 'start', variant = 'default', fullWidth, className, ...props }: BubbleProps) {
+export function Bubble({
+  children,
+  align = 'start',
+  variant = 'default',
+  fullWidth,
+  className,
+  ...props
+}: BubbleProps) {
   return (
     <div
       {...part('rdk-bubble', className)}

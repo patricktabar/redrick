@@ -100,17 +100,7 @@ export interface TimerProps {
  * announcing every second is a screen reader nobody works with. The end is announced, once.
  */
 const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
-  {
-    duration,
-    onComplete,
-    autoStart = false,
-    controls = true,
-    progress = true,
-    size = 'md',
-    label,
-    labels,
-    className,
-  },
+  { duration, onComplete, autoStart = false, controls = true, progress = true, size = 'md', label, labels, className },
   ref,
 ) {
   const [announcement, setAnnouncement] = useState('');

@@ -13,8 +13,7 @@ import { IconX } from '../../lib/icons.tsx';
 import '../tag-group/tag-group.css';
 import './tags-input.css';
 
-export interface TagsInputProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children'> {
+export interface TagsInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children'> {
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (value: string[]) => void;
@@ -88,9 +87,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
         blocked = true;
         break;
       }
-      const exists = [...tags, ...accepted].some(
-        (existing) => existing.toLowerCase() === tag.toLowerCase(),
-      );
+      const exists = [...tags, ...accepted].some((existing) => existing.toLowerCase() === tag.toLowerCase());
       if (exists && !allowDuplicates) continue;
       accepted.push(tag);
     }
@@ -100,7 +97,9 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       return false;
     }
     commit([...tags, ...accepted]);
-    setAnnouncement(`${accepted.length} tag${accepted.length > 1 ? 's' : ''} added. ${tags.length + accepted.length} in total.`);
+    setAnnouncement(
+      `${accepted.length} tag${accepted.length > 1 ? 's' : ''} added. ${tags.length + accepted.length} in total.`,
+    );
     return true;
   };
 
@@ -240,4 +239,3 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     </div>
   );
 });
-

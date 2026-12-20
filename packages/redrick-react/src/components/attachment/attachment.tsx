@@ -51,31 +51,44 @@ export function Attachment({
 }: AttachmentProps) {
   const busy = state === 'uploading' || state === 'processing';
   return (
-    <div className={cx('rdk-attachment', className)} data-state={state} data-size={size} {...props}>
+    <div
+      className={cx('rdk-attachment', className)}
+      data-state={state}
+      data-size={size}
+      {...props}
+    >
       <div className='rdk-attachment__media'>
         {thumbnail ? (
-          <img className='rdk-attachment__thumb' src={thumbnail} alt='' />
+          <img
+            className='rdk-attachment__thumb'
+            src={thumbnail}
+            alt=''
+          />
         ) : busy ? (
           /* Busy and failed are transient signals, so they outrank the file's own glyph: the icon says what
              the file is, the spinner says what is happening to it, and only one fits in 28px. */
-          <Spinner size='sm' variant='arc' />
+          <Spinner
+            size='sm'
+            variant='arc'
+          />
         ) : state === 'error' ? (
           <IconAlert size='sm' />
         ) : (
-          icon ?? (state === 'done' ? <IconCheck size='sm' /> : <IconFile size='sm' />)
+          (icon ?? (state === 'done' ? <IconCheck size='sm' /> : <IconFile size='sm' />))
         )}
         {/* A finished file keeps its own glyph, so success needs a mark of its own: colour alone is not a state. */}
         {state === 'done' && (thumbnail || icon) ? (
-          <span className='rdk-attachment__tick' aria-hidden='true'>
+          <span
+            className='rdk-attachment__tick'
+            aria-hidden='true'
+          >
             <IconCheck size='sm' />
           </span>
         ) : null}
       </div>
       <div className='rdk-attachment__text'>
         <span className='rdk-attachment__name'>{name}</span>
-        <span className='rdk-attachment__meta'>
-          {meta ?? STATE_LABEL[state]}
-        </span>
+        <span className='rdk-attachment__meta'>{meta ?? STATE_LABEL[state]}</span>
       </div>
       {onRemove || onCancel ? (
         <button

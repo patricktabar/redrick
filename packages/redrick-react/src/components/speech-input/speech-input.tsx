@@ -31,12 +31,29 @@ const BARS = 5;
  * on the screen from the code that needs it.
  */
 export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function SpeechInput(
-  { isRecording = false, onStart, onStop, level = 0, label = 'Dictate', hint, status, size = 'md', className, ...props },
+  {
+    isRecording = false,
+    onStart,
+    onStop,
+    level = 0,
+    label = 'Dictate',
+    hint,
+    status,
+    size = 'md',
+    className,
+    ...props
+  },
   ref,
 ) {
   const clamped = Math.max(0, Math.min(1, level));
   return (
-    <div ref={ref} className={cx('rdk-speech', className)} data-recording={isRecording ? '' : undefined} data-size={size} {...props}>
+    <div
+      ref={ref}
+      className={cx('rdk-speech', className)}
+      data-recording={isRecording ? '' : undefined}
+      data-size={size}
+      {...props}
+    >
       <button
         type='button'
         className='rdk-speech__button'
@@ -44,11 +61,17 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
         aria-label={isRecording ? 'Stop recording' : label}
         onClick={isRecording ? onStop : onStart}
       >
-        <span className='rdk-speech__mic' aria-hidden='true' />
+        <span
+          className='rdk-speech__mic'
+          aria-hidden='true'
+        />
       </button>
       <div className='rdk-speech__body'>
         {isRecording ? (
-          <span className='rdk-speech__meter' aria-hidden='true'>
+          <span
+            className='rdk-speech__meter'
+            aria-hidden='true'
+          >
             {Array.from({ length: BARS }, (_, index) => {
               const threshold = (index + 1) / (BARS + 1);
               return (

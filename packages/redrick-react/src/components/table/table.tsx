@@ -28,7 +28,9 @@ const Root = forwardRef<HTMLTableElement, TableProps>(function TableRoot({ class
     <div className='rdk-table__scroll'>
       <RACTable
         ref={ref}
-        className={(renderProps) => cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)}
+        className={(renderProps) =>
+          cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)
+        }
         {...props}
       />
     </div>

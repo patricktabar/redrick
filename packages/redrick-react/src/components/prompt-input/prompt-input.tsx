@@ -1,4 +1,12 @@
-import { forwardRef, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../lib/cx.ts';
 import './prompt-input.css';
 
@@ -142,8 +150,17 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
         <div className='rdk-prompt__actions'>
           {children}
           {isBusy && onStop ? (
-            <button type='button' className='rdk-prompt__button' data-variant='stop' onClick={onStop} aria-label={labels?.stop ?? 'Stop generating'}>
-              <span className='rdk-prompt__square' aria-hidden='true' />
+            <button
+              type='button'
+              className='rdk-prompt__button'
+              data-variant='stop'
+              onClick={onStop}
+              aria-label={labels?.stop ?? 'Stop generating'}
+            >
+              <span
+                className='rdk-prompt__square'
+                aria-hidden='true'
+              />
             </button>
           ) : (
             <button
@@ -152,8 +169,20 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
               disabled={(!value.trim() && !allowsEmptySubmit) || disabled}
               aria-label={labels?.send ?? 'Send message'}
             >
-              <svg viewBox='0 0 16 16' width='14' height='14' aria-hidden='true'>
-                <path d='M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
+              <svg
+                viewBox='0 0 16 16'
+                width='14'
+                height='14'
+                aria-hidden='true'
+              >
+                <path
+                  d='M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5'
+                  fill='none'
+                  stroke='currentColor'
+                  strokeWidth='1.8'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
               </svg>
             </button>
           )}

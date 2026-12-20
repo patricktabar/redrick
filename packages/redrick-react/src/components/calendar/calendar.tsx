@@ -69,9 +69,7 @@ const NavButton = forwardRef<HTMLButtonElement, ButtonProps & { direction: 'prev
         }
         {...props}
       >
-        <span aria-hidden='true'>
-          {direction === 'previous' ? <IconChevronLeft /> : <IconChevronRight />}
-        </span>
+        <span aria-hidden='true'>{direction === 'previous' ? <IconChevronLeft /> : <IconChevronRight />}</span>
       </RACButton>
     );
   },

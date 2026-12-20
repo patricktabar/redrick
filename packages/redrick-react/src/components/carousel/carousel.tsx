@@ -1,13 +1,6 @@
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type HTMLAttributes,
-  type ReactNode,
-} from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronLeft, IconChevronRight } from '../../lib/icons.tsx';
 import './carousel.css';
 
@@ -72,6 +65,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-carousel')}
       className={cx('rdk-carousel', className)}
       role='region'
       aria-roledescription='carousel'
@@ -81,13 +75,13 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
     >
       <div
         ref={trackRef}
-        className='rdk-carousel__track'
+        {...part('rdk-carousel__track')}
         tabIndex={-1}
       >
         {slides.map((slide, index) => (
           <div
             key={index}
-            className='rdk-carousel__slide'
+            {...part('rdk-carousel__slide')}
             role='group'
             aria-roledescription='slide'
             aria-label={`${index + 1} of ${slides.length}`}
@@ -101,7 +95,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
         <>
           <button
             type='button'
-            className='rdk-carousel__arrow rdk-carousel__arrow--prev'
+            {...part('rdk-carousel__arrow', 'rdk-carousel__arrow--prev')}
             aria-label={labels?.previous ?? 'Previous slide'}
             disabled={active <= 0}
             onClick={() => goTo(Math.max(active - 1, 0))}
@@ -110,7 +104,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
           </button>
           <button
             type='button'
-            className='rdk-carousel__arrow rdk-carousel__arrow--next'
+            {...part('rdk-carousel__arrow', 'rdk-carousel__arrow--next')}
             aria-label={labels?.next ?? 'Next slide'}
             disabled={active >= Math.max(count - 1, 0)}
             onClick={() => goTo(Math.min(active + 1, Math.max(count - 1, 0)))}
@@ -121,12 +115,12 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
       ) : null}
 
       {indicators ? (
-        <div className='rdk-carousel__dots'>
+        <div {...part('rdk-carousel__dots')}>
           {slides.map((_, index) => (
             <button
               key={index}
               type='button'
-              className='rdk-carousel__dot'
+              {...part('rdk-carousel__dot')}
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === active}
               onClick={() => goTo(index)}

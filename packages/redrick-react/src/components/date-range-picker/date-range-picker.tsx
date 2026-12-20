@@ -29,21 +29,20 @@ import '../date-picker/date-picker.css';
 import './date-range-picker.css';
 import { IconCalendar } from '../../lib/icons.tsx';
 
-const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue> & { size?: ControlSize }>(function DateRangePickerRoot(
-  { className, size = 'md', ...props },
-  ref,
-) {
-  return (
-    <RACDateRangePicker
-      ref={ref}
-      data-size={size}
-      className={(renderProps) =>
-        cx('rdk-datepicker', 'rdk-daterange', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    />
-  );
-});
+const Root = forwardRef<HTMLDivElement, DateRangePickerProps<DateValue> & { size?: ControlSize }>(
+  function DateRangePickerRoot({ className, size = 'md', ...props }, ref) {
+    return (
+      <RACDateRangePicker
+        ref={ref}
+        data-size={size}
+        className={(renderProps) =>
+          cx('rdk-datepicker', 'rdk-daterange', typeof className === 'function' ? className(renderProps) : className)
+        }
+        {...props}
+      />
+    );
+  },
+);
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateRangePickerLabel({ className, ...props }, ref) {
   return (
@@ -135,7 +134,7 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DateRange
       }
       {...props}
     >
-<IconCalendar />
+      <IconCalendar />
     </RACButton>
   );
 });

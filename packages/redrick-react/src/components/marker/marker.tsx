@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './marker.css';
 
 export interface MarkerProps extends HTMLAttributes<HTMLDivElement> {
@@ -21,14 +22,36 @@ export interface MarkerProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function Marker({ children, variant = 'separator', icon, action, className, ...props }: MarkerProps) {
   return (
-    <div className={cx('rdk-marker', className)} data-variant={variant} {...props}>
-      {variant === 'separator' ? <span className='rdk-marker__rule' aria-hidden='true' /> : null}
-      <span className='rdk-marker__content'>
-        {icon ? <span className='rdk-marker__icon' aria-hidden='true'>{icon}</span> : null}
-        <span className='rdk-marker__label'>{children}</span>
-        {action ? <span className='rdk-marker__action'>{action}</span> : null}
+    <div
+      data-rdk-part={markedName('rdk-marker')}
+      className={cx('rdk-marker', className)}
+      data-variant={variant}
+      {...props}
+    >
+      {variant === 'separator' ? (
+        <span
+          {...part('rdk-marker__rule')}
+          aria-hidden='true'
+        />
+      ) : null}
+      <span {...part('rdk-marker__content')}>
+        {icon ? (
+          <span
+            {...part('rdk-marker__icon')}
+            aria-hidden='true'
+          >
+            {icon}
+          </span>
+        ) : null}
+        <span {...part('rdk-marker__label')}>{children}</span>
+        {action ? <span {...part('rdk-marker__action')}>{action}</span> : null}
       </span>
-      {variant === 'separator' ? <span className='rdk-marker__rule' aria-hidden='true' /> : null}
+      {variant === 'separator' ? (
+        <span
+          {...part('rdk-marker__rule')}
+          aria-hidden='true'
+        />
+      ) : null}
     </div>
   );
 }

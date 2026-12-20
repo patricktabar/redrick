@@ -35,7 +35,12 @@ export function Artifact({ title, description, actions, children, fill, classNam
     >
       <header className='rdk-artifact__header'>
         <div className='rdk-artifact__heading'>
-          <h3 className='rdk-artifact__title' id={titleId}>{title}</h3>
+          <h3
+            className='rdk-artifact__title'
+            id={titleId}
+          >
+            {title}
+          </h3>
           {description ? <p className='rdk-artifact__description'>{description}</p> : null}
         </div>
         {actions ? <div className='rdk-artifact__actions'>{actions}</div> : null}

@@ -61,14 +61,31 @@ export function Agent({
 }: AgentProps) {
   const titleId = useId();
   return (
-    <section className={cx('rdk-agent', className)} role='region' aria-labelledby={titleId} {...props}>
+    <section
+      className={cx('rdk-agent', className)}
+      role='region'
+      aria-labelledby={titleId}
+      {...props}
+    >
       <header className='rdk-agent__header'>
         <div className='rdk-agent__heading'>
-          <h3 className='rdk-agent__name' id={titleId}>{name}</h3>
+          <h3
+            className='rdk-agent__name'
+            id={titleId}
+          >
+            {name}
+          </h3>
           {description ? <p className='rdk-agent__description'>{description}</p> : null}
         </div>
         <div className='rdk-agent__trailing'>
-          {model ? <Badge tone='accent' emphasis='outline'>{model}</Badge> : null}
+          {model ? (
+            <Badge
+              tone='accent'
+              emphasis='outline'
+            >
+              {model}
+            </Badge>
+          ) : null}
           {trailing}
         </div>
       </header>
@@ -85,13 +102,22 @@ export function Agent({
           <h4 className='rdk-agent__label'>{labels?.tools ?? 'Tools'}</h4>
           <Disclosure.Group className='rdk-agent__tools'>
             {tools.map((tool) => (
-              <Disclosure.Root key={tool.id} id={tool.id}>
+              <Disclosure.Root
+                key={tool.id}
+                id={tool.id}
+              >
                 <Disclosure.Heading>
                   <Disclosure.Trigger>{tool.name}</Disclosure.Trigger>
                 </Disclosure.Heading>
                 <Disclosure.Panel>
                   {tool.description ? <p className='rdk-agent__tool-description'>{tool.description}</p> : null}
-                  {tool.schema ? <CodeBlock language='json' code={tool.schema} copyable={false} /> : null}
+                  {tool.schema ? (
+                    <CodeBlock
+                      language='json'
+                      code={tool.schema}
+                      copyable={false}
+                    />
+                  ) : null}
                 </Disclosure.Panel>
               </Disclosure.Root>
             ))}
@@ -102,7 +128,11 @@ export function Agent({
       {output ? (
         <section className='rdk-agent__section'>
           <h4 className='rdk-agent__label'>{labels?.schema ?? 'Output schema'}</h4>
-          <CodeBlock language={(output.language as 'ts') ?? 'ts'} code={output.schema} copyable={false} />
+          <CodeBlock
+            language={(output.language as 'ts') ?? 'ts'}
+            code={output.schema}
+            copyable={false}
+          />
         </section>
       ) : null}
     </section>

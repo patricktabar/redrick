@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconX } from '../../lib/icons.tsx';
 import './floating-panel.css';
 
@@ -114,6 +115,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
         if (typeof ref === 'function') ref(node);
         else if (ref) ref.current = node;
       }}
+      data-rdk-part={markedName('rdk-floating-panel')}
       className={cx('rdk-floating-panel', className, surface === 'glass' && 'rdk-surface-glass')}
       role='dialog'
       aria-label={typeof title === 'string' ? title : undefined}
@@ -121,18 +123,18 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       style={{ insetInlineEnd: position.x, insetBlockEnd: position.y }}
     >
       <div
-        className='rdk-floating-panel__header'
+        {...part('rdk-floating-panel__header')}
         tabIndex={0}
         onPointerDown={startDrag}
         onKeyDown={onKeyDown}
         aria-label={labels?.move ?? 'Move panel'}
         role='group'
       >
-        <span className='rdk-floating-panel__title'>{title}</span>
+        <span {...part('rdk-floating-panel__title')}>{title}</span>
         {closable ? (
           <button
             type='button'
-            className='rdk-floating-panel__close'
+            {...part('rdk-floating-panel__close')}
             aria-label={labels?.close ?? 'Close'}
             onClick={onClose}
           >
@@ -140,7 +142,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
           </button>
         ) : null}
       </div>
-      <div className='rdk-floating-panel__body'>{children}</div>
+      <div {...part('rdk-floating-panel__body')}>{children}</div>
     </div>
   );
 });

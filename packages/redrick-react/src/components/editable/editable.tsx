@@ -15,6 +15,7 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './editable.css';
 
@@ -220,6 +221,7 @@ const EditableRoot = forwardRef<HTMLDivElement, EditableProps>(function Editable
     >
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-editable')}
         className={cx('rdk-editable', className)}
         data-editing={isEditing ? '' : undefined}
         data-disabled={isDisabled ? '' : undefined}
@@ -244,6 +246,7 @@ const EditableLabel = forwardRef<HTMLLabelElement, { className?: string; childre
       ref={ref}
       htmlFor={editable?.fieldId}
       id={editable ? `${editable.fieldId}-label` : undefined}
+      data-rdk-part={markedName('rdk-editable__label')}
       className={cx('rdk-editable__label', className)}
       {...props}
     >
@@ -252,194 +255,206 @@ const EditableLabel = forwardRef<HTMLLabelElement, { className?: string; childre
   );
 });
 
-const EditablePreview = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
-  function EditablePreview({ className, children, ...props }, ref) {
-    const editable = useEditable();
-    if (!editable) return null;
-    const { isEditing, isDisabled, isReadOnly, value, placeholder, activationMode } = editable;
-    const shown = value === '' ? (placeholder.preview ?? 'Empty') : value;
+const EditablePreview = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditablePreview(
+  { className, children, ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable) return null;
+  const { isEditing, isDisabled, isReadOnly, value, placeholder, activationMode } = editable;
+  const shown = value === '' ? (placeholder.preview ?? 'Empty') : value;
 
-    const activate = () => {
-      if (activationMode === 'none') return;
-      editable.edit();
-    };
+  const activate = () => {
+    if (activationMode === 'none') return;
+    editable.edit();
+  };
 
-    return (
-      <button
-        {...props}
-        ref={(node: HTMLButtonElement | null) => {
-          editable.registerPreview(node);
-          if (typeof ref === 'function') (ref as (value: HTMLButtonElement | null) => void)(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
-        }}
-        type='button'
-        id={editable.previewId}
-        tabIndex={isEditing ? -1 : undefined}
-        disabled={isDisabled}
-        aria-readonly={isReadOnly || undefined}
-        className={cx('rdk-editable__preview', className)}
-        data-placeholder={value === '' ? '' : undefined}
-        onClick={activationMode === 'click' ? activate : undefined}
-        onDoubleClick={activationMode === 'dblclick' ? activate : undefined}
-        onKeyDown={(event) => {
-          if (activationMode === 'click' && (event.key === 'Enter' || event.key === ' ')) {
-            event.preventDefault();
-            activate();
-          }
-        }}
-        onFocus={() => {
-          if (activationMode === 'focus') activate();
-        }}
-      >
-        {children ?? shown}
-      </button>
-    );
-  },
-);
+  return (
+    <button
+      {...props}
+      ref={(node: HTMLButtonElement | null) => {
+        editable.registerPreview(node);
+        if (typeof ref === 'function') (ref as (value: HTMLButtonElement | null) => void)(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+      }}
+      type='button'
+      id={editable.previewId}
+      tabIndex={isEditing ? -1 : undefined}
+      disabled={isDisabled}
+      aria-readonly={isReadOnly || undefined}
+      data-rdk-part={markedName('rdk-editable__preview')}
+      className={cx('rdk-editable__preview', className)}
+      data-placeholder={value === '' ? '' : undefined}
+      onClick={activationMode === 'click' ? activate : undefined}
+      onDoubleClick={activationMode === 'dblclick' ? activate : undefined}
+      onKeyDown={(event) => {
+        if (activationMode === 'click' && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          activate();
+        }
+      }}
+      onFocus={() => {
+        if (activationMode === 'focus') activate();
+      }}
+    >
+      {children ?? shown}
+    </button>
+  );
+});
 
 type EditableInputProps = InputHTMLAttributes<HTMLInputElement> & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-const EditableInput = forwardRef<HTMLInputElement | HTMLTextAreaElement, EditableInputProps>(
-  function EditableInput({ className, ...props }, ref) {
-    const editable = useEditable();
-    if (!editable) return null;
-    const { isEditing, isDisabled, multiline, draft, setDraft, error, maxLength } = editable;
+const EditableInput = forwardRef<HTMLInputElement | HTMLTextAreaElement, EditableInputProps>(function EditableInput(
+  { className, ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable) return null;
+  const { isEditing, isDisabled, multiline, draft, setDraft, error, maxLength } = editable;
 
-    const onKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        editable.cancel();
-        return;
-      }
-      const submitsOnEnter = editable.submitMode === 'enter' || editable.submitMode === 'both';
-      const isEnter = event.key === 'Enter';
-      /* In a textarea Enter belongs to the text; the commit is the chord every editor uses for it. */
-      const isChord = isEnter && (event.metaKey || event.ctrlKey);
-      if (isEnter && (multiline ? !isChord : submitsOnEnter)) {
-        event.preventDefault();
-        editable.commit();
-      }
-    };
-
-    const shared = {
-      id: editable.fieldId,
-      value: draft,
-      maxLength,
-      disabled: isDisabled,
-      'aria-invalid': error ? true : undefined,
-      'aria-errormessage': error ? `${editable.fieldId}-error` : undefined,
-      'aria-label': undefined,
-      className: cx('rdk-editable__input', className),
-      onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
-      onKeyDown,
-      onBlur: () => {
-        /* Blur commits only when the value is valid; a refused value keeps the editor open rather than
-         * dropping what was typed. */
-        if (editable.submitMode === 'blur' || editable.submitMode === 'both') editable.commit();
-      },
-      hidden: !isEditing,
-    } as const;
-
-    if (multiline) {
-      return (
-        <textarea
-          {...props}
-          {...shared}
-          ref={(node: HTMLTextAreaElement | null) => {
-            editable.registerInput(node);
-            if (typeof ref === 'function') (ref as (value: HTMLTextAreaElement | null) => void)(node);
-            else if (ref) (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;
-          }}
-          rows={2}
-        />
-      );
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      editable.cancel();
+      return;
     }
+    const submitsOnEnter = editable.submitMode === 'enter' || editable.submitMode === 'both';
+    const isEnter = event.key === 'Enter';
+    /* In a textarea Enter belongs to the text; the commit is the chord every editor uses for it. */
+    const isChord = isEnter && (event.metaKey || event.ctrlKey);
+    if (isEnter && (multiline ? !isChord : submitsOnEnter)) {
+      event.preventDefault();
+      editable.commit();
+    }
+  };
+
+  const shared = {
+    id: editable.fieldId,
+    value: draft,
+    maxLength,
+    disabled: isDisabled,
+    'aria-invalid': error ? true : undefined,
+    'aria-errormessage': error ? `${editable.fieldId}-error` : undefined,
+    'aria-label': undefined,
+    'data-rdk-part': markedName('rdk-editable__input'),
+    className: cx('rdk-editable__input', className),
+    onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
+    onKeyDown,
+    onBlur: () => {
+      /* Blur commits only when the value is valid; a refused value keeps the editor open rather than
+       * dropping what was typed. */
+      if (editable.submitMode === 'blur' || editable.submitMode === 'both') editable.commit();
+    },
+    hidden: !isEditing,
+  } as const;
+
+  if (multiline) {
     return (
-      <input
+      <textarea
         {...props}
         {...shared}
-        type='text'
-        ref={(node: HTMLInputElement | null) => {
+        ref={(node: HTMLTextAreaElement | null) => {
           editable.registerInput(node);
-          if (typeof ref === 'function') (ref as (value: HTMLInputElement | null) => void)(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+          if (typeof ref === 'function') (ref as (value: HTMLTextAreaElement | null) => void)(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;
         }}
+        rows={2}
       />
     );
-  },
-);
+  }
+  return (
+    <input
+      {...props}
+      {...shared}
+      type='text'
+      ref={(node: HTMLInputElement | null) => {
+        editable.registerInput(node);
+        if (typeof ref === 'function') (ref as (value: HTMLInputElement | null) => void)(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      }}
+    />
+  );
+});
 
-const EditableControls = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
-  function EditableControls({ className, children, ...props }, ref) {
-    const editable = useEditable();
-    if (!editable?.isEditing) return null;
-    return (
-      <div
-        ref={ref}
-        className={cx('rdk-editable__controls', className)}
-        {...props}
-      >
-        {children}
-      </div>
-    );
-  },
-);
+const EditableControls = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function EditableControls(
+  { className, children, ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable?.isEditing) return null;
+  return (
+    <div
+      ref={ref}
+      data-rdk-part={markedName('rdk-editable__controls')}
+      className={cx('rdk-editable__controls', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+});
 
-const EditableSubmit = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
-  function EditableSubmit({ className, children = 'Save', ...props }, ref) {
-    const editable = useEditable();
-    if (!editable) return null;
-    return (
-      <button
-        ref={ref}
-        type='button'
-        className={cx('rdk-editable__control', 'rdk-editable__control--submit', className)}
-        onClick={editable.commit}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  },
-);
+const EditableSubmit = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditableSubmit(
+  { className, children = 'Save', ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable) return null;
+  return (
+    <button
+      ref={ref}
+      type='button'
+      data-rdk-part={markedName('rdk-editable__control')}
+      className={cx('rdk-editable__control', 'rdk-editable__control--submit', className)}
+      onClick={editable.commit}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+});
 
-const EditableCancel = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
-  function EditableCancel({ className, children = 'Cancel', ...props }, ref) {
-    const editable = useEditable();
-    if (!editable) return null;
-    return (
-      <button
-        ref={ref}
-        type='button'
-        className={cx('rdk-editable__control', 'rdk-editable__control--cancel', className)}
-        onClick={editable.cancel}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  },
-);
+const EditableCancel = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditableCancel(
+  { className, children = 'Cancel', ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable) return null;
+  return (
+    <button
+      ref={ref}
+      type='button'
+      data-rdk-part={markedName('rdk-editable__control')}
+      className={cx('rdk-editable__control', 'rdk-editable__control--cancel', className)}
+      onClick={editable.cancel}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+});
 
 /** The way in when `activationMode='none'`: the caller decides where the pencil lives. */
-const EditableTrigger = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
-  function EditableTrigger({ className, children = 'Edit', ...props }, ref) {
-    const editable = useEditable();
-    if (!editable || editable.isEditing) return null;
-    return (
-      <button
-        ref={ref}
-        type='button'
-        className={cx('rdk-editable__control', 'rdk-editable__control--edit', className)}
-        disabled={editable.isDisabled}
-        onClick={editable.edit}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  },
-);
+const EditableTrigger = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditableTrigger(
+  { className, children = 'Edit', ...props },
+  ref,
+) {
+  const editable = useEditable();
+  if (!editable || editable.isEditing) return null;
+  return (
+    <button
+      ref={ref}
+      type='button'
+      data-rdk-part={markedName('rdk-editable__control')}
+      className={cx('rdk-editable__control', 'rdk-editable__control--edit', className)}
+      disabled={editable.isDisabled}
+      onClick={editable.edit}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+});
 
 export const Editable = Object.assign(EditableRoot, {
   Label: EditableLabel,

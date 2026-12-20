@@ -69,13 +69,36 @@ function relative(date: Date, locale: string): string {
  * The message is the heading because it is what the reader scans for; the hash is a fact beside it, and the
  * copy button takes the full forty characters even though seven are shown.
  */
-export function Commit({ message, hash, author, date, files = [], locale = 'en-US', className, ...props }: CommitProps) {
+export function Commit({
+  message,
+  hash,
+  author,
+  date,
+  files = [],
+  locale = 'en-US',
+  className,
+  ...props
+}: CommitProps) {
   const short = hash.slice(0, SHORT);
   return (
-    <article className={cx('rdk-commit', className)} {...props}>
+    <article
+      className={cx('rdk-commit', className)}
+      {...props}
+    >
       <header className='rdk-commit__header'>
-        <span className='rdk-commit__author' aria-hidden='true'>
-          {author.src ? <img className='rdk-commit__avatar' src={author.src} alt='' /> : (author.initials ?? author.name.slice(0, 2).toUpperCase())}
+        <span
+          className='rdk-commit__author'
+          aria-hidden='true'
+        >
+          {author.src ? (
+            <img
+              className='rdk-commit__avatar'
+              src={author.src}
+              alt=''
+            />
+          ) : (
+            (author.initials ?? author.name.slice(0, 2).toUpperCase())
+          )}
         </span>
         <div className='rdk-commit__heading'>
           <h4 className='rdk-commit__message'>{message}</h4>
@@ -93,13 +116,25 @@ export function Commit({ message, hash, author, date, files = [], locale = 'en-U
             ) : null}
           </p>
         </div>
-        <ClipboardButton iconOnly value={hash} label={`Copy commit hash ${short}`} />
+        <ClipboardButton
+          iconOnly
+          value={hash}
+          label={`Copy commit hash ${short}`}
+        />
       </header>
       {files.length ? (
         <ul className='rdk-commit__files'>
           {files.map((file) => (
-            <li key={file.path} className='rdk-commit__file'>
-              <Badge size='2xs' tone={STATUS_TONE[file.status]}>{STATUS_LABEL[file.status]}</Badge>
+            <li
+              key={file.path}
+              className='rdk-commit__file'
+            >
+              <Badge
+                size='2xs'
+                tone={STATUS_TONE[file.status]}
+              >
+                {STATUS_LABEL[file.status]}
+              </Badge>
               <span className='rdk-commit__path'>{file.path}</span>
               <span className='rdk-commit__counts'>
                 {file.additions ? <span className='rdk-commit__add'>+{file.additions}</span> : null}
