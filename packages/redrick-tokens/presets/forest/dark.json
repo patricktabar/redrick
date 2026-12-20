@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#87c5be",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#66b891",
+        "$description": "The same hue lifted for dark (8.48:1)."
       }
     }
   },
