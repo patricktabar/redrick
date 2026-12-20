@@ -1,6 +1,7 @@
 import { Link as RACLink, type LinkProps as RACLinkProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { BUTTON_EMPHASES, BUTTON_TONES, type Tone } from '../button/button.tsx';
 import './link.css';
 
@@ -29,6 +30,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       data-emphasis={emphasis}
       data-tone={tone}
       data-size={size}
+      data-rdk-part={markedName('rdk-link')}
       className={(renderProps) =>
         cx(
           'rdk-link',
@@ -41,7 +43,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     >
       {startIcon ? (
         <span
-          className='rdk-link__icon'
+          {...part('rdk-link__icon')}
           aria-hidden='true'
         >
           {startIcon}
@@ -50,7 +52,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       {children}
       {endIcon ? (
         <span
-          className='rdk-link__icon'
+          {...part('rdk-link__icon')}
           aria-hidden='true'
         >
           {endIcon}

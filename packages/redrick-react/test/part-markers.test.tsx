@@ -3,23 +3,38 @@ import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
 import { Bubble } from '../src/components/bubble/index.ts';
 import { Button } from '../src/components/button/index.ts';
+import { Avatar } from '../src/components/avatar/index.ts';
+import { Badge } from '../src/components/badge/index.ts';
 import { Card } from '../src/components/card/index.ts';
 import { Checkbox } from '../src/components/checkbox/index.ts';
 import { CodeEditor } from '../src/components/code-editor/index.ts';
 import { ComboBox } from '../src/components/combo-box/index.ts';
+import { CloseButton } from '../src/components/close-button/index.ts';
 import { DatePicker } from '../src/components/date-picker/index.ts';
 import { Dialog } from '../src/components/dialog/index.ts';
 import { Grid } from '../src/components/grid/index.ts';
+import { DateField } from '../src/components/date-field/index.ts';
+import { Link } from '../src/components/link/index.ts';
 import { Keyboard } from '../src/components/keyboard/index.ts';
 import { Menu } from '../src/components/menu/index.ts';
+import { NumberField } from '../src/components/number-field/index.ts';
 import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
 import { Popover } from '../src/components/popover/index.ts';
 import { Radio, RadioGroup } from '../src/components/radio/index.ts';
+import { ScrollField } from '../src/components/scroll-field/index.ts';
+import { Skeleton } from '../src/components/skeleton/index.ts';
+import { Slider } from '../src/components/slider/index.ts';
+import { Spinner } from '../src/components/spinner/index.ts';
 import { ScrollArea } from '../src/components/scroll-area/index.ts';
 import { SearchField } from '../src/components/search-field/index.ts';
 import { Select } from '../src/components/select/index.ts';
 import { Separator } from '../src/components/separator/index.ts';
 import { ToggleButton } from '../src/components/toggle-button/index.ts';
+import { Switch } from '../src/components/switch/index.ts';
+import { TextArea } from '../src/components/text-area/index.ts';
+import { TextField } from '../src/components/text-field/index.ts';
+import { TimeField } from '../src/components/time-field/index.ts';
+import { TokenField } from '../src/components/token-field/index.ts';
 import { Tooltip } from '../src/components/tooltip/index.ts';
 import { part } from '../src/lib/part.ts';
 
@@ -213,6 +228,100 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         <Button emphasis='outline'>Hover me</Button>
         <Tooltip.Root>The order is locked.</Tooltip.Root>
       </Tooltip.Trigger>
+    ),
+  },
+  {
+    family: 'text-field',
+    render: () => (
+      <TextField.Root>
+        <TextField.Label>Name</TextField.Label>
+        <TextField.Group>
+          <TextField.Control />
+          <TextField.Clear />
+        </TextField.Group>
+        <TextField.Description>As it appears on the order.</TextField.Description>
+      </TextField.Root>
+    ),
+  },
+  {
+    family: 'text-area',
+    render: () => (
+      <TextArea.Root>
+        <TextArea.Label>Notes</TextArea.Label>
+        <TextArea.Control />
+      </TextArea.Root>
+    ),
+  },
+  {
+    family: 'number-field',
+    render: () => (
+      <NumberField.Root defaultValue={1}>
+        <NumberField.Label>Quantity</NumberField.Label>
+        <NumberField.Group>
+          <NumberField.Input />
+          <NumberField.Increment />
+          <NumberField.Decrement />
+        </NumberField.Group>
+      </NumberField.Root>
+    ),
+  },
+  {
+    family: 'date-field',
+    render: () => (
+      <DateField.Root>
+        <DateField.Label>Ship date</DateField.Label>
+        <DateField.Group>
+          <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
+        </DateField.Group>
+      </DateField.Root>
+    ),
+  },
+  {
+    family: 'time-field',
+    render: () => (
+      <TimeField.Root>
+        <TimeField.Label>Cut-off</TimeField.Label>
+        <TimeField.Group>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
+        </TimeField.Group>
+      </TimeField.Root>
+    ),
+  },
+  { family: 'scroll-field', render: () => <ScrollField label='Seats' /> },
+  {
+    family: 'token-field',
+    render: () => (
+      <TokenField.Root>
+        <TokenField.Label>Tags</TokenField.Label>
+        <TokenField.Input>{() => <span />}</TokenField.Input>
+      </TokenField.Root>
+    ),
+  },
+  { family: 'switch', render: () => <Switch>Dark mode</Switch> },
+  {
+    family: 'slider',
+    render: () => (
+      <Slider.Root defaultValue={50}>
+        <Slider.Label>Volume</Slider.Label>
+        <Slider.Track>
+          <Slider.Fill />
+          <Slider.Thumb />
+        </Slider.Track>
+        <Slider.Output />
+      </Slider.Root>
+    ),
+  },
+  { family: 'link', render: () => <Link href='/docs'>Read the docs</Link> },
+  { family: 'close-button', render: () => <CloseButton /> },
+  { family: 'spinner', render: () => <Spinner /> },
+  { family: 'skeleton', render: () => <Skeleton /> },
+  { family: 'badge', render: () => <Badge>New</Badge> },
+  {
+    family: 'avatar',
+    render: () => (
+      <Avatar.Root>
+        <Avatar.Fallback>AL</Avatar.Fallback>
+      </Avatar.Root>
     ),
   },
   { family: 'separator', render: () => <Separator /> },

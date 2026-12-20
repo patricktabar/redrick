@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './avatar.css';
 
 type ImageState = 'loading' | 'loaded' | 'error';
@@ -74,13 +75,14 @@ const Root = forwardRef<HTMLSpanElement, AvatarRootProps>(function AvatarRoot(
         data-variant={variant}
         data-state={state}
         data-has-presence={presence ? 'true' : undefined}
+        data-rdk-part={markedName('rdk-avatar')}
         className={cx('rdk-avatar', className)}
         {...props}
       >
         {children}
         {presence ? (
           <span
-            className='rdk-avatar__presence'
+            {...part('rdk-avatar__presence')}
             data-presence={presence}
             role='img'
             aria-label={PRESENCE_LABEL[presence]}
@@ -108,6 +110,7 @@ const Image = forwardRef<HTMLImageElement, AvatarImageProps>(function AvatarImag
       src={src}
       alt={alt}
       hidden={state !== 'loaded'}
+      data-rdk-part={markedName('rdk-avatar__image')}
       className={cx('rdk-avatar__image', className)}
       onLoad={(event) => {
         setState('loaded');
@@ -132,6 +135,7 @@ const Fallback = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(fu
     <span
       ref={ref}
       aria-hidden='true'
+      data-rdk-part={markedName('rdk-avatar__fallback')}
       className={cx('rdk-avatar__fallback', className)}
       {...props}
     >
@@ -153,6 +157,7 @@ const Group = forwardRef<HTMLSpanElement, AvatarGroupProps>(function AvatarGroup
     <span
       ref={ref}
       role='group'
+      data-rdk-part={markedName('rdk-avatar-group')}
       className={cx('rdk-avatar-group', className)}
       {...props}
     >

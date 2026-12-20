@@ -1,6 +1,7 @@
 import { Switch as RACSwitch, type SwitchProps as RACSwitchProps } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './switch.css';
 
@@ -17,18 +18,19 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
     <RACSwitch
       ref={ref}
       data-size={size}
+      data-rdk-part={markedName('rdk-switch')}
       className={(renderProps) =>
         cx('rdk-switch', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     >
       <span
-        className='rdk-switch__track'
+        {...part('rdk-switch__track')}
         aria-hidden='true'
       >
-        <span className='rdk-switch__thumb' />
+        <span {...part('rdk-switch__thumb')} />
       </span>
-      {children ? <span className='rdk-switch__label'>{children}</span> : null}
+      {children ? <span {...part('rdk-switch__label')}>{children}</span> : null}
     </RACSwitch>
   );
 });
