@@ -18,18 +18,42 @@
     gap: 1px;
   }
 
+  /*
+   * A row with two slots, not a block that happens to hold text. Two children used to flow inline with nothing between
+   * them — a name and a prompt read as "PATRICKAGGIUNGI UN INDIRIZZO" — because the block had padding and type but no
+   * layout. `Menu.SectionLabel` is the label slot; anything beside it is a detail and lands on the right, without the
+   * tracking that belongs to the label.
+   */
   .rdk-menu__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rdk-space-150);
     padding: var(--rdk-space-150) var(--rdk-space-200) var(--rdk-space-50);
-    /*
-     * The section label is a heading for the items under it, not a caption for them: the accent separates
-     * "Publish to" from the three destinations it names, and it is the one place in a menu where colour is
-     * doing structural work. `*-text` is the accent step that clears AA on a surface.
-     */
     color: var(--rdk-tone-accent-text);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: var(--rdk-font-weight-label-sm);
+  }
+
+  /*
+   * The section label is a heading for the items under it, not a caption for them: the accent separates "Publish to"
+   * from the three destinations it names, and it is the one place in a menu where colour is doing structural work.
+   * `*-text` is the accent step that clears AA on a surface. A bare string still inherits the header's colour and size,
+   * so the old markup keeps reading as a label.
+   */
+  .rdk-menu__section-label {
+    color: inherit;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+
+  /* The trailing slot: a count or a status reads as data, so it drops the label's tracking and case. */
+  .rdk-menu__section-detail {
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+    letter-spacing: 0;
   }
 
   /*
