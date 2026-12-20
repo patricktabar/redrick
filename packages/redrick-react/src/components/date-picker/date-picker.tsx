@@ -21,6 +21,7 @@ import type { DateValue } from '@internationalized/date';
 import { createContext, forwardRef, useContext, useState } from 'react';
 import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import '../date-field/date-field.css';
@@ -40,14 +41,17 @@ export interface DatePreset {
   value: DateValue;
 }
 
-const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
-  size?: ControlSize;
-  /**
-   * Shortcuts that make sense for this field — "Today", "End of quarter". They are not a calendar
-   * replacement: a preset is the answer to a question the user has already answered before.
-   */
-  presets?: DatePreset[];
-}>(function DatePickerRoot(
+const Root = forwardRef<
+  HTMLDivElement,
+  DatePickerProps<DateValue> & {
+    size?: ControlSize;
+    /**
+     * Shortcuts that make sense for this field — "Today", "End of quarter". They are not a calendar
+     * replacement: a preset is the answer to a question the user has already answered before.
+     */
+    presets?: DatePreset[];
+  }
+>(function DatePickerRoot(
   { className, size = 'md', presets, value, defaultValue, onChange, isOpen, onOpenChange, ...props },
   ref,
 ) {
@@ -72,6 +76,7 @@ const Root = forwardRef<HTMLDivElement, DatePickerProps<DateValue> & {
         isOpen={isOpen ?? open}
         onOpenChange={onOpenChange ?? setOpen}
         data-has-presets={presets?.length ? 'true' : undefined}
+        data-rdk-part={markedName('rdk-datepicker')}
         className={(renderProps) =>
           cx('rdk-datepicker', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -85,6 +90,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function DatePickerLabel(
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-date__label')}
       className={cx('rdk-date__label', className)}
       {...props}
     />
@@ -95,6 +101,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function DatePickerGroup({ 
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx(
           'rdk-date__group',
@@ -111,6 +118,7 @@ const Input = forwardRef<HTMLDivElement, DateInputProps>(function DatePickerInpu
   return (
     <RACDateInput
       ref={ref}
+      data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx(
           'rdk-date__input',
@@ -127,6 +135,7 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function DatePicker
   return (
     <RACDateSegment
       ref={ref}
+      data-rdk-part={markedName('rdk-date__segment')}
       className={(renderProps) =>
         cx('rdk-date__segment', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -139,12 +148,13 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DatePicke
   return (
     <RACButton
       ref={ref}
+      data-rdk-part={markedName('rdk-datepicker__button')}
       className={(renderProps) =>
         cx('rdk-datepicker__button', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     >
-<IconCalendar />
+      <IconCalendar />
     </RACButton>
   );
 });
@@ -154,6 +164,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function DatePickerPopo
     <RPopover.Root
       ref={ref}
       offset={4}
+      data-rdk-part={markedName('rdk-datepicker__popover')}
       className={(renderProps) =>
         cx('rdk-datepicker__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -167,6 +178,7 @@ const Description = forwardRef<HTMLElement, TextProps>(function DatePickerDescri
     <RACText
       ref={ref}
       slot='description'
+      data-rdk-part={markedName('rdk-date__hint')}
       className={cx('rdk-date__hint', className)}
       {...props}
     />
@@ -177,6 +189,7 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DatePickerErr
   return (
     <RACFieldError
       ref={ref}
+      data-rdk-part={markedName('rdk-date__error')}
       className={(renderProps) =>
         cx('rdk-date__error', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -199,13 +212,14 @@ const Presets = forwardRef<HTMLDivElement, { presets?: DatePreset[]; className?:
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-datepicker__presets')}
       className={cx('rdk-datepicker__presets', className)}
     >
       {list.map((preset) => (
         <button
           key={preset.label}
           type='button'
-          className='rdk-datepicker__preset'
+          {...part('rdk-datepicker__preset')}
           onClick={() => {
             ctx?.setDate(preset.value);
             ctx?.close();
@@ -218,4 +232,15 @@ const Presets = forwardRef<HTMLDivElement, { presets?: DatePreset[]; className?:
   );
 });
 
-export const DatePicker = { Root, Label, Group, Input, Segment, Button: ButtonSlot, Popover, Presets, Description, Error };
+export const DatePicker = {
+  Root,
+  Label,
+  Group,
+  Input,
+  Segment,
+  Button: ButtonSlot,
+  Popover,
+  Presets,
+  Description,
+  Error,
+};

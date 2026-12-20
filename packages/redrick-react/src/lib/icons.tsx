@@ -49,7 +49,7 @@ import {
   User,
   type LucideProps,
 } from 'lucide-react';
-import { cx } from './cx.ts';
+import { part } from './part.ts';
 
 export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -69,10 +69,10 @@ const makeIcon =
     return (
       <Component
         ref={ref}
+        {...part('rdk-icon', className)}
         data-size={size}
         aria-hidden='true'
         focusable='false'
-        className={cx('rdk-icon', className)}
         {...props}
       />
     );

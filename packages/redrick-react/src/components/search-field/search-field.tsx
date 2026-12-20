@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './search-field.css';
 import { IconSearch, IconX } from '../../lib/icons.tsx';
@@ -35,28 +36,29 @@ export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function
       ref={ref}
       aria-label={label}
       data-size={size}
+      data-rdk-part={markedName('rdk-search')}
       className={({ isEmpty }) => cx('rdk-search', isEmpty && 'rdk-search--empty')}
       {...props}
     >
       {({ state, isEmpty }) => (
         <>
           <span
-            className='rdk-search__icon'
+            {...part('rdk-search__icon')}
             aria-hidden='true'
           >
-<IconSearch />
+            <IconSearch />
           </span>
           <RACInput
-            className='rdk-search__input'
+            {...part('rdk-search__input')}
             placeholder={placeholder}
           />
           {!isEmpty ? (
             <RACButton
-              className='rdk-search__clear'
+              {...part('rdk-search__clear')}
               aria-label={labels?.clear ?? 'Clear search'}
               onPress={() => state.setValue('')}
             >
-<IconX />
+              <IconX />
             </RACButton>
           ) : null}
         </>

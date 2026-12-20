@@ -17,6 +17,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
@@ -54,6 +55,7 @@ const Root = forwardRef<HTMLDivElement, RedrickComboBoxProps>(function ComboBoxR
   return (
     <RACComboBox
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox')}
       className={(renderProps) => {
         const resolved = typeof className === 'function' ? className(renderProps) : className;
         return cx('rdk-combobox', resolved);
@@ -78,6 +80,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ 
   return (
     <RACLabel
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__label')}
       className={cx('rdk-combobox__label', className)}
       {...props}
     />
@@ -98,6 +101,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ cl
   return (
     <RACGroup
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__group')}
       className={(renderProps) =>
         cx('rdk-combobox__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -120,6 +124,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ 
   return (
     <RACInput
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__input')}
       className={(renderProps) =>
         cx('rdk-combobox__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -132,12 +137,13 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
   return (
     <RACButton
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__toggle')}
       className={(renderProps) =>
         cx('rdk-combobox__toggle', typeof className === 'function' ? className(renderProps) : className)
       }
       {...props}
     >
-<IconChevronDown />
+      <IconChevronDown />
     </RACButton>
   );
 });
@@ -160,6 +166,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ComboBoxPopove
       ref={ref}
       offset={4}
       data-rdk-sheen='true'
+      data-rdk-part={markedName('rdk-combobox__popover')}
       className={(renderProps) =>
         cx('rdk-combobox__popover', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -177,6 +184,7 @@ const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function ComboBoxL
   return (
     <RACListBox
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__list')}
       className={(renderProps) =>
         cx('rdk-combobox__list', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -189,6 +197,7 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function ComboBoxItem(
   return (
     <RACListBoxItem
       ref={ref}
+      data-rdk-part={markedName('rdk-combobox__item')}
       className={(renderProps) =>
         cx('rdk-combobox__item', typeof className === 'function' ? className(renderProps) : className)
       }

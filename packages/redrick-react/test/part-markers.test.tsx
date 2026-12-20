@@ -6,11 +6,15 @@ import { Button } from '../src/components/button/index.ts';
 import { Card } from '../src/components/card/index.ts';
 import { Checkbox } from '../src/components/checkbox/index.ts';
 import { CodeEditor } from '../src/components/code-editor/index.ts';
+import { ComboBox } from '../src/components/combo-box/index.ts';
+import { DatePicker } from '../src/components/date-picker/index.ts';
 import { Grid } from '../src/components/grid/index.ts';
 import { Keyboard } from '../src/components/keyboard/index.ts';
 import { Pattern, PATTERN_VARIANTS } from '../src/components/pattern/index.ts';
 import { Radio, RadioGroup } from '../src/components/radio/index.ts';
 import { ScrollArea } from '../src/components/scroll-area/index.ts';
+import { SearchField } from '../src/components/search-field/index.ts';
+import { Select } from '../src/components/select/index.ts';
 import { Separator } from '../src/components/separator/index.ts';
 import { ToggleButton } from '../src/components/toggle-button/index.ts';
 import { part } from '../src/lib/part.ts';
@@ -105,6 +109,52 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
   },
   { family: 'keyboard', render: () => <Keyboard>⌘K</Keyboard> },
   { family: 'pattern', render: () => <Pattern variant={PATTERN_VARIANTS[0]} /> },
+  {
+    family: 'select',
+    render: () => (
+      <Select.Root>
+        <Select.Label>Plan</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='solo'>Solo</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    ),
+  },
+  {
+    family: 'combo-box',
+    render: () => (
+      <ComboBox.Root>
+        <ComboBox.Label>City</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input placeholder='Start typing' />
+          <ComboBox.Toggle />
+        </ComboBox.Group>
+        <ComboBox.Popover>
+          <ComboBox.List>
+            <ComboBox.Item id='a'>Amsterdam</ComboBox.Item>
+          </ComboBox.List>
+        </ComboBox.Popover>
+      </ComboBox.Root>
+    ),
+  },
+  { family: 'search-field', render: () => <SearchField aria-label='Search' /> },
+  {
+    family: 'date-picker',
+    render: () => (
+      <DatePicker.Root>
+        <DatePicker.Label>Due date</DatePicker.Label>
+        <DatePicker.Group>
+          <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
+          <DatePicker.Button aria-label='Open calendar' />
+        </DatePicker.Group>
+      </DatePicker.Root>
+    ),
+  },
   { family: 'separator', render: () => <Separator /> },
 ];
 
