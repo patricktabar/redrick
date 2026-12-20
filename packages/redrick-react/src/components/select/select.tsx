@@ -13,7 +13,7 @@ import {
   type PopoverProps,
   type SelectProps,
 } from 'react-aria-components';
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
@@ -195,7 +195,7 @@ const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function SelectLis
   );
 });
 
-const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem({ className, ...props }, ref) {
+const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem({ className, children, ...props }, ref) {
   return (
     <RACListBoxItem
       ref={ref}
@@ -203,6 +203,35 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem({ 
       className={(renderProps) =>
         cx('rdk-select__item', typeof className === 'function' ? className(renderProps) : className)
       }
+      {...props}
+    >
+      {/*
+       * Two slots, not a pseudo-element: the label and any detail share the flexible one, the tick owns the fixed one. A
+       * `::after` tick could not be ordered against a consumer's count, and a count painted on the left of the label reads
+       * as part of the label.
+       */}
+      {/* RAC types the item's children as node-or-function; a function belongs to the list, not the row. */}
+      <span {...part('rdk-select__item-content')}>{children as ReactNode}</span>
+      <span
+        {...part('rdk-select__item-tick')}
+        aria-hidden='true'
+      >
+        ✓
+      </span>
+    </RACListBoxItem>
+  );
+});
+
+/** A right-aligned detail on an option — a facet count, a size, a shortcut. Rendered before the tick. */
+const ItemDetail = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(function SelectItemDetail(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <span
+      ref={ref}
+      {...part('rdk-select__item-detail')}
+      className={cx('rdk-select__item-detail', className)}
       {...props}
     />
   );
@@ -222,7 +251,17 @@ const SectionSeparator = forwardRef<HTMLDivElement, { className?: string }>(func
   );
 });
 
-export const Select = { Root, Label, Trigger, Value, Popover, List, Item, Separator: SectionSeparator };
+export const Select = {
+  Root,
+  Label,
+  Trigger,
+  Value,
+  Popover,
+  List,
+  Item,
+  ItemDetail,
+  Separator: SectionSeparator,
+};
 export type { SelectProps };
 export type { MultiSelectItem };
 export type { RedrickSelectProps as SelectRootProps };

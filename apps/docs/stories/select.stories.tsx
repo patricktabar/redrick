@@ -157,3 +157,36 @@ export const Multiple: Story = {
   render: () => <MultipleFrameworks />,
 };
 
+/**
+ * The trailing edge with a count in it: `Select.ItemDetail` sits at the row's right edge, muted and in tabular numerals so
+ * a column of counts lines up. In the `MultiSelect` family the tick shares that slot and follows the detail — the family
+ * renders it in every variant and shows it on selection, so a consumer's markup does not change when a filter grows from
+ * single to multiple.
+ */
+export const FacetCounts: Story = {
+  render: () => (
+    <Select.Root aria-label='Categoria'>
+      <Select.Trigger>
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Popover>
+        <Select.List>
+          {[
+            ['cantiere', 'Cantiere', 17],
+            ['fornitori', 'Fornitori', 4],
+            ['clienti', 'Clienti', 26],
+            ['collaboratori', 'Collaboratori', 2],
+          ].map(([id, label, count]) => (
+            <Select.Item
+              key={String(id)}
+              id={String(id)}
+            >
+              {label}
+              <Select.ItemDetail>{count}</Select.ItemDetail>
+            </Select.Item>
+          ))}
+        </Select.List>
+      </Select.Popover>
+    </Select.Root>
+  ),
+};

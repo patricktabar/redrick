@@ -113,6 +113,12 @@ const preview = {
      * cannot be reached that way — one that renders a local helper — says it outright with `source.code`.
      */
     docs: {
+      /*
+       * The code panel is the canvas-level twin of the source block: the same snippet, in a panel beside the story, so a
+       * reviewer reading a component sees the JSX without leaving the canvas. It reuses the source configuration below —
+       * `authoredSource` is what makes it the code a consumer types rather than Storybook's extraction of the story.
+       */
+      codePanel: true,
       canvas: { sourceState: 'shown' },
       source: { language: 'tsx', transform: authoredSource },
     },

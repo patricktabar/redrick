@@ -28,9 +28,9 @@
   },
   "redrick-react": {
     "js": 150016,
-    "css": 110592,
+    "css": 111616,
     "assets": 94720,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips",
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips. css 108k -> 109k for the Select trailing slot: the content and tick elements, the detail rule and the tabular numerals",
     "exclude": [
       "dist/devtools/"
     ]

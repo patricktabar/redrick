@@ -40,11 +40,43 @@
     color: var(--rdk-color-fg-default);
   }
 
-  .rdk-select__list--multiple .rdk-select__item[data-selected]::after {
-    content: '✓';
-    margin-inline-start: auto;
+  /*
+   * The tick is a real element, not a `::after`, because it shares its slot with `Select.ItemDetail`: a count and a tick
+   * painted by different mechanisms cannot be ordered, and a pseudo-element cannot be pushed out of the way. The element is
+   * rendered in every variant and hidden until selected, so a consumer's markup keeps the same shape whether the list is
+   * single or multiple.
+   */
+  .rdk-select__item-content {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .rdk-select__item-tick {
+    display: none;
+    margin-inline-start: var(--rdk-space-150);
     color: var(--rdk-color-accent-11);
   }
+
+  .rdk-select__list--multiple .rdk-select__item[data-selected] .rdk-select__item-tick {
+    display: inline;
+  }
+
+  /*
+   * A detail before the tick: the count takes the free space, the tick follows it at the family's small gap. Tabular
+   * numerals are not decoration — a column of (4), (17), (26) with proportional digits reads as ragged, and scanning is the
+   * whole point of the number.
+   */
+  .rdk-select__item-detail {
+    margin-inline-start: auto;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-label-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+
 
   .rdk-select__label {
     font-size: var(--rdk-font-size-label-md);
@@ -119,7 +151,9 @@
   .rdk-select__item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    /* One trailing edge, owned by whatever sits in it: the tick, a detail, or both. `space-between` spread three children
+     * evenly, which put a count in the middle of the row. */
+    justify-content: flex-start;
     gap: var(--rdk-space-200);
     padding: var(--rdk-space-150) var(--rdk-space-200);
     border-radius: var(--rdk-radius-inset-surface);
