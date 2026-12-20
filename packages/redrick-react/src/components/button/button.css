@@ -187,9 +187,14 @@
     display: inline-flex;
     flex: none;
     align-items: center;
+    justify-content: center;
+    /* An inline SVG sits on the text baseline, inside a line box whose descender is empty space: the icon is then drawn
+     * above the centre it should occupy. This slot carries no text, so it has no line box. */
+    line-height: 0;
   }
 
   .rdk-button__icon > svg {
+    display: block;
     inline-size: var(--rdk-icon-size-md);
     block-size: var(--rdk-icon-size-md);
     stroke-width: 1.75;

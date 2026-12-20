@@ -139,7 +139,7 @@ Shortcuts are hints, not bindings: keep the real handler on the page's keydown l
     emphasis='ghost'
     aria-label='Row actions'
   >
-    ⋯
+    <IconMore />
   </Button>
   <Menu.Popover>
     <Menu.Root>

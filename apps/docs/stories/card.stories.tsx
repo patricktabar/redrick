@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Card, CARD_DENSITIES, CARD_MEDIA_POSITIONS, CARD_ORIENTATIONS, CARD_TONES } from '@patricktabar/redrick-react/card';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
+import { IconMore } from '@patricktabar/redrick-react/icons';
 
 const meta = {
   title: 'Content/Card',
@@ -201,7 +202,7 @@ export const Interactive: Story = {
               isIconOnly
               aria-label='More actions'
             >
-              ⋯
+              <IconMore />
             </Button>
           }
         />
