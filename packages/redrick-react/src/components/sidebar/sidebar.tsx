@@ -19,6 +19,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronRight, IconMenu, IconSidebar, IconX } from '../../lib/icons.tsx';
 import { useAppShellContext } from '../app-shell/app-shell.tsx';
 import { Sheet } from '../sheet/sheet.tsx';
@@ -167,7 +168,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
       <SidebarContext.Provider value={{ collapsed: false, labels: resolvedLabels, setCollapsed, bodyId }}>
         <Sheet.Trigger>
           <RACButton
-            className='rdk-sidebar__trigger'
+            {...part('rdk-sidebar__trigger')}
             aria-label={resolvedLabels.open}
           >
             <IconMenu />
@@ -176,7 +177,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
             side='left'
             isDismissable
           >
-            <Sheet.Panel className='rdk-sidebar__sheet'>
+            <Sheet.Panel {...part('rdk-sidebar__sheet')}>
               {({ close }) => (
                 <>
                   <Sheet.Header>
@@ -191,12 +192,13 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
                   <nav
                     ref={ref}
                     aria-label={label}
+                    data-rdk-part={markedName('rdk-sidebar')}
                     className={cx('rdk-sidebar', 'rdk-sidebar--sheet', className)}
                     data-tone={tone}
                     {...props}
                   >
-                    <div className='rdk-sidebar__body'>{children}</div>
-                    {footer ? <div className='rdk-sidebar__footer-static'>{footer}</div> : null}
+                    <div {...part('rdk-sidebar__body')}>{children}</div>
+                    {footer ? <div {...part('rdk-sidebar__footer-static')}>{footer}</div> : null}
                   </nav>
                 </>
               )}
@@ -216,13 +218,14 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
           else if (ref) ref.current = node;
         }}
         aria-label={label}
+        data-rdk-part={markedName('rdk-sidebar')}
         className={cx('rdk-sidebar', className)}
         data-collapsed={isCollapsed ? 'true' : undefined}
         data-tone={tone}
         {...props}
       >
         <div
-          className='rdk-sidebar__body'
+          {...part('rdk-sidebar__body')}
           id={bodyId}
           onPointerOver={(event) => showTip(event.target)}
           onPointerOut={(event) => {
@@ -238,7 +241,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
         </div>
         <Footer>{footer}</Footer>
         <div
-          className='rdk-sidebar__tooltip'
+          {...part('rdk-sidebar__tooltip')}
           role='tooltip'
           aria-hidden='true'
           data-visible={visibleTip ? 'true' : undefined}
@@ -264,19 +267,20 @@ const Section = forwardRef<HTMLElement, SidebarSectionProps>(function SidebarSec
   return (
     <section
       ref={ref}
+      data-rdk-part={markedName('rdk-sidebar__section')}
       className={cx('rdk-sidebar__section', className)}
       aria-labelledby={id}
       {...props}
     >
       <h2
-        className='rdk-sidebar__section-label'
+        {...part('rdk-sidebar__section-label')}
         id={id}
       >
         {label}
       </h2>
       <ul
         role='list'
-        className='rdk-sidebar__list'
+        {...part('rdk-sidebar__list')}
       >
         {children}
       </ul>
@@ -300,18 +304,19 @@ const Item = forwardRef<HTMLAnchorElement, SidebarItemProps>(function SidebarIte
   ref,
 ) {
   return (
-    <li className='rdk-sidebar__row'>
+    <li {...part('rdk-sidebar__row')}>
       <RACLink
         ref={ref}
+        data-rdk-part={markedName('rdk-sidebar__item')}
         className={(renderProps) =>
           cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps) : className)
         }
         aria-current={isCurrent ? 'page' : undefined}
         {...props}
       >
-        {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
-        <span className='rdk-sidebar__label'>{label}</span>
-        {trailing ? <span className='rdk-sidebar__trailing'> {trailing}</span> : null}
+        {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
+        <span {...part('rdk-sidebar__label')}>{label}</span>
+        {trailing ? <span {...part('rdk-sidebar__trailing')}> {trailing}</span> : null}
       </RACLink>
     </li>
   );
@@ -340,32 +345,33 @@ const Group = forwardRef<HTMLLIElement, SidebarGroupProps>(function SidebarGroup
     return (
       <li
         ref={ref}
+        data-rdk-part={markedName('rdk-sidebar__row')}
         className={cx('rdk-sidebar__row', 'rdk-sidebar__group', className)}
       >
         <RACDialogTrigger>
           <RACButton
-            className='rdk-sidebar__item'
+            {...part('rdk-sidebar__item')}
             aria-label={label}
           >
-            {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
-            <span className='rdk-sidebar__label'>{label}</span>
-            <IconChevronRight className='rdk-sidebar__group-chevron' />
+            {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
+            <span {...part('rdk-sidebar__label')}>{label}</span>
+            <IconChevronRight {...part('rdk-sidebar__group-chevron')} />
           </RACButton>
           <RACPopover
-            className='rdk-sidebar__flyout'
+            {...part('rdk-sidebar__flyout')}
             placement='right'
             offset={8}
           >
-            <RACDialog className='rdk-sidebar__flyout-panel'>
+            <RACDialog {...part('rdk-sidebar__flyout-panel')}>
               <RACHeading
                 slot='title'
-                className='rdk-sidebar__flyout-title'
+                {...part('rdk-sidebar__flyout-title')}
               >
                 {label}
               </RACHeading>
               <ul
                 role='list'
-                className='rdk-sidebar__list'
+                {...part('rdk-sidebar__list')}
               >
                 {children}
               </ul>
@@ -379,20 +385,21 @@ const Group = forwardRef<HTMLLIElement, SidebarGroupProps>(function SidebarGroup
   return (
     <li
       ref={ref}
+      data-rdk-part={markedName('rdk-sidebar__row')}
       className={cx('rdk-sidebar__row', className)}
     >
       <div
-        className='rdk-sidebar__group'
+        {...part('rdk-sidebar__group')}
         role='group'
         aria-label={label}
       >
-        <div className='rdk-sidebar__group-label'>
-          {icon ? <span className='rdk-sidebar__icon'>{icon}</span> : null}
+        <div {...part('rdk-sidebar__group-label')}>
+          {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
           <span>{label}</span>
         </div>
         <ul
           role='list'
-          className='rdk-sidebar__list'
+          {...part('rdk-sidebar__list')}
         >
           {children}
         </ul>
@@ -417,20 +424,21 @@ const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFo
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-sidebar__footer')}
       className={cx('rdk-sidebar__footer', className)}
       {...props}
     >
       {children}
       <RACButton
-        className='rdk-sidebar__item rdk-sidebar__toggle'
+        {...part('rdk-sidebar__toggle', 'rdk-sidebar__item')}
         aria-expanded={!collapsed}
         aria-controls={bodyId}
         onPress={() => setCollapsed(!collapsed)}
       >
-        <span className='rdk-sidebar__icon'>
+        <span {...part('rdk-sidebar__icon')}>
           <IconSidebar />
         </span>
-        <span className='rdk-sidebar__label'>{collapsed ? labels.expand : labels.collapse}</span>
+        <span {...part('rdk-sidebar__label')}>{collapsed ? labels.expand : labels.collapse}</span>
       </RACButton>
     </div>
   );

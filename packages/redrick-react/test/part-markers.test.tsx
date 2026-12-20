@@ -56,6 +56,8 @@ import { ScrollField } from '../src/components/scroll-field/index.ts';
 import { Rating } from '../src/components/rating/index.ts';
 import { SegmentedControl } from '../src/components/segmented-control/index.ts';
 import { Skeleton } from '../src/components/skeleton/index.ts';
+import { Sidebar } from '../src/components/sidebar/index.ts';
+import { TransferList } from '../src/components/transfer-list/index.ts';
 import { Status } from '../src/components/status/index.ts';
 import { Stepper } from '../src/components/stepper/index.ts';
 import { Tabs } from '../src/components/tabs/index.ts';
@@ -1006,6 +1008,48 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         </DateRangePicker.Group>
         <DateRangePicker.Description>Two nights.</DateRangePicker.Description>
       </DateRangePicker.Root>
+    ),
+  },
+  {
+    family: 'sidebar',
+    render: () => (
+      <Sidebar.Root aria-label='Main'>
+        <Sidebar.Section label='Orders'>
+          <Sidebar.Item
+            href='/orders'
+            label='All orders'
+          />
+          <Sidebar.Group label='Reports'>
+            <Sidebar.Item
+              href='/orders/daily'
+              label='Daily'
+            />
+          </Sidebar.Group>
+        </Sidebar.Section>
+        <Sidebar.Footer>v0.20.1</Sidebar.Footer>
+      </Sidebar.Root>
+    ),
+  },
+  {
+    family: 'transfer-list',
+    render: () => (
+      <TransferList
+        items={[
+          { id: 'a', label: 'Amsterdam', description: 'North' },
+          { id: 'b', label: 'Berlin' },
+        ]}
+        defaultTargetKeys={['a', 'b']}
+      >
+        <TransferList.Panel
+          side='source'
+          title='Available'
+        />
+        <TransferList.Rail />
+        <TransferList.Panel
+          side='target'
+          title='Chosen'
+        />
+      </TransferList>
     ),
   },
   { family: 'separator', render: () => <Separator /> },

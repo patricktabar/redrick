@@ -1,6 +1,7 @@
 import { createContext, forwardRef, useCallback, useContext, useId, useMemo, useState, type ReactNode } from 'react';
 import { ListBox as RACListBox, ListBoxItem as RACListBoxItem, type Key } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import { IconChevronLeft, IconChevronRight } from '../../lib/icons.tsx';
 import './transfer-list.css';
 
@@ -180,6 +181,7 @@ const Root = forwardRef<HTMLDivElement, TransferListProps>(function TransferRoot
       <div
         ref={ref}
         id={baseId}
+        data-rdk-part={markedName('rdk-transfer')}
         className={cx('rdk-transfer', className)}
         {...props}
       >
@@ -216,13 +218,14 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
     return (
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-transfer__panel')}
         className={cx('rdk-transfer__panel', className)}
         data-side={side}
       >
-        <div className='rdk-transfer__top'>
-          <div className='rdk-transfer__head'>
-            <span className='rdk-transfer__title'>{title}</span>
-            <span className='rdk-transfer__count'>{keys.length}</span>
+        <div {...part('rdk-transfer__top')}>
+          <div {...part('rdk-transfer__head')}>
+            <span {...part('rdk-transfer__title')}>{title}</span>
+            <span {...part('rdk-transfer__count')}>{keys.length}</span>
           </div>
           <PanelSearch side={side} />
         </div>
@@ -234,10 +237,10 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
           selectionBehavior='toggle'
           selectedKeys={state.selected}
           onSelectionChange={(next) => transfer.setSelected(side, [...next])}
-          className='rdk-transfer__list'
+          {...part('rdk-transfer__list')}
           style={maxHeight ? { maxHeight } : undefined}
           renderEmptyState={() => (
-            <p className='rdk-transfer__empty'>
+            <p {...part('rdk-transfer__empty')}>
               {side === 'source' ? transfer.labels.emptySource : transfer.labels.emptyTarget}
             </p>
           )}
@@ -247,16 +250,16 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
               key={item.id}
               id={item.id}
               textValue={item.label}
-              className='rdk-transfer__item'
+              {...part('rdk-transfer__item')}
             >
               <span
-                className='rdk-transfer__dot'
+                {...part('rdk-transfer__dot')}
                 aria-hidden='true'
               />
-              <span className='rdk-transfer__label'>{item.label}</span>
-              {item.description ? <span className='rdk-transfer__description'>{item.description}</span> : null}
+              <span {...part('rdk-transfer__label')}>{item.label}</span>
+              {item.description ? <span {...part('rdk-transfer__description')}>{item.description}</span> : null}
               <span
-                className='rdk-transfer__tick'
+                {...part('rdk-transfer__tick')}
                 aria-hidden='true'
               >
                 ✓
@@ -264,14 +267,14 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
             </RACListBoxItem>
           ))}
         </RACListBox>
-        <div className='rdk-transfer__foot'>
+        <div {...part('rdk-transfer__foot')}>
           <span id={`${listId}-count`}>
             {visible.length === keys.length ? `${keys.length} ` : `${visible.length} of ${keys.length} `}
             {side === 'source' ? 'available' : 'chosen'}
           </span>
           <button
             type='button'
-            className='rdk-transfer__select-all'
+            {...part('rdk-transfer__select-all')}
             onClick={() => transfer.selectAll(side)}
             disabled={keys.length === 0}
           >
@@ -288,17 +291,17 @@ function PanelSearch({ side }: { side: TransferSide }) {
   const searchRef = useId();
 
   return (
-    <div className='rdk-transfer__search'>
+    <div {...part('rdk-transfer__search')}>
       <label
         htmlFor={searchRef}
-        className='rdk-transfer__search-label'
+        {...part('rdk-transfer__search-label')}
       >
         {transfer.labels.search}
       </label>
       <input
         id={searchRef}
         type='search'
-        className='rdk-transfer__search-input'
+        {...part('rdk-transfer__search-input')}
         placeholder={transfer.labels.search}
         aria-label={transfer.labels.search}
         value={transfer.panel[side].query}
@@ -321,13 +324,14 @@ const Rail = forwardRef<HTMLDivElement, { className?: string; toTargetLabel?: st
     return (
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-transfer__rail')}
         className={cx('rdk-transfer__rail', className)}
         role='group'
         aria-label={transfer.labels.rail}
       >
         <button
           type='button'
-          className='rdk-transfer__segment'
+          {...part('rdk-transfer__segment')}
           disabled={toTarget === 0}
           aria-label={`${toTargetLabel ?? transfer.labels.moveToTarget}${toTarget ? ` (${toTarget} selected)` : ''}`}
           onClick={transfer.moveToTarget}
@@ -336,7 +340,7 @@ const Rail = forwardRef<HTMLDivElement, { className?: string; toTargetLabel?: st
         </button>
         <button
           type='button'
-          className='rdk-transfer__segment'
+          {...part('rdk-transfer__segment')}
           disabled={toSource === 0}
           aria-label={`${toSourceLabel ?? transfer.labels.moveToSource}${toSource ? ` (${toSource} selected)` : ''}`}
           onClick={transfer.moveToSource}
