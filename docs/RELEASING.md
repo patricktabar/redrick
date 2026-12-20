@@ -31,6 +31,21 @@ git diff --stat     # every package bumped, changelogs read correctly
 pnpm check          # the full gate, on the bumped tree
 ```
 
+### A fix without a changeset publishes nothing
+
+`release:version` consumes pending changesets; if `main` carries none, it bumps nothing. The release workflow then finds
+every package already on the registry, skips the publish, keeps the existing tag, and **exits green** — a run that looks
+like a release and shipped nothing. 0.22.0 was dispatched exactly that way; the tag stayed on 0.21.0 and the only trace was
+one log line, `every package was already published — this run changed nothing`.
+
+So the work has to carry its note: any pull request touching `packages/<package>/src/` must add a `.changeset/*.md`, and
+`tools/changeset-guard.mjs` fails the check job when it does not. The exemption is the `no-changeset` label plus a sentence
+in the pull request body explaining why — a click with no sentence is an exemption nobody can read six months later. Tests
+(`packages/<package>/test/`) and docs are outside the published surface and need no note.
+
+Before dispatching, `pnpm release:status` must show at least one pending changeset. If it shows none, the version to publish
+has already been published and the run would be another no-op.
+
 ## 3. Verify the artefact
 
 ```bash

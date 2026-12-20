@@ -35,6 +35,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The guardrails below diff against the base branch, which a shallow clone cannot answer.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         # no `version:` — the action reads the packageManager pin from package.json
@@ -46,6 +49,22 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # Two guardrails that used to be invisible until a release. What a consumer installs must carry no advisory, and a
+      # change to published source must bring a changeset: 0.22.0 was dispatched with none pending, so the release
+      # published nothing and exited green. Both are cheap, and both print what they matched either way.
+      - name: Published surface has no advisories
+        run: node tools/audit-surface.mjs
+
+      - name: Changeset for published source
+        if: github.event_name == 'pull_request'
+        env:
+          MERGE_BASE: origin/${{ github.base_ref }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+          node tools/changeset-guard.mjs
 
       # Turbo's own cache, keyed on the lockfile and the turbo config. Without it every run rebuilds every
       # package, which is most of the bill: eleven packages, each built after its dependencies, on every push.
