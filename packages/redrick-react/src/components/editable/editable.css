@@ -41,7 +41,8 @@
   /* The affordance is a wash, not a border: a border would move the text when it appears. */
   .rdk-editable__preview:hover {
     background: color-mix(in oklch, var(--rdk-color-accent-9) 7%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--rdk-color-accent-9) 7%, transparent);
+    /* Half strength: the field is already bordered, so the cue only has to say "active". */
+    box-shadow: var(--rdk-elevation-ring-cue-soft);
   }
 
   /*

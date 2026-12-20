@@ -81,7 +81,8 @@
   .rdk-stepper__step[data-status='current'] .rdk-stepper__marker {
     border-color: var(--rdk-color-accent-9);
     color: var(--rdk-color-accent-11);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent);
+    /* The cue ring, named: the same 3px it always was, now with a clearance it states. */
+    box-shadow: var(--rdk-elevation-ring-cue);
   }
 
   .rdk-stepper__step[data-status='error'] .rdk-stepper__marker {
