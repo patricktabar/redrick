@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#7e6533",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#736c01",
+        "$description": "Owner-chosen gold at L .52 — the same hue as ACA43B, darkened until the label clears 4.5:1 (5.05)."
       }
     }
   },
