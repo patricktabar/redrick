@@ -12,6 +12,7 @@ import {
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName } from '../../lib/part.ts';
 import '../tree/tree.css';
 import './navigation-tree.css';
 
@@ -22,6 +23,7 @@ const Root = forwardRef<HTMLDivElement, NavigationTreeProps<object>>(function Na
   return (
     <RACNavigationTree
       ref={ref}
+      data-rdk-part={markedName('rdk-tree')}
       className={(renderProps) =>
         cx('rdk-tree', 'rdk-nav-tree', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -37,6 +39,7 @@ const Item = forwardRef<HTMLDivElement, NavigationTreeItemProps<object>>(functio
   return (
     <RACNavigationTreeItem
       ref={ref}
+      data-rdk-part={markedName('rdk-tree__item')}
       className={(renderProps) =>
         cx('rdk-tree__item', 'rdk-nav-tree__item', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -51,6 +54,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
       <RACNavigationTreeItemContent>
         <div
           ref={ref}
+          data-rdk-part={markedName('rdk-tree__content')}
           className={cx('rdk-tree__content', className)}
         >
           {children}
@@ -63,6 +67,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
 /** NavigationTreeSection takes no ref in RAC 1.22. */
 const Section = ({ className, ...props }: NavigationTreeSectionProps<object>) => (
   <RACNavigationTreeSection
+    data-rdk-part={markedName('rdk-nav-tree__section')}
     className={cx('rdk-nav-tree__section', className)}
     {...props}
   />
@@ -73,6 +78,7 @@ const SectionHeader = forwardRef<HTMLElement, { className?: string; children?: R
     return (
       <RACHeader
         ref={ref}
+        data-rdk-part={markedName('rdk-tree__section-header')}
         className={cx('rdk-tree__section-header', className)}
         {...props}
       />
@@ -92,6 +98,7 @@ const ExpandButton = forwardRef<HTMLButtonElement, ButtonProps>(function Navigat
     <RACButton
       ref={ref}
       slot='chevron'
+      data-rdk-part={markedName('rdk-navigation-tree__chevron')}
       className={(renderProps) =>
         cx('rdk-navigation-tree__chevron', typeof className === 'function' ? className(renderProps) : className)
       }
