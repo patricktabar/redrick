@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#32b480",
-        "$description": "Owner-chosen green. Measured 2.46:1 on the canvas at the eyebrow size (under the 4.5 text floor), 26 degrees from the success ramp, and 16 degrees from this family's own accent — the closest to the accent of any support colour so far."
+        "$value": "#00704a",
+        "$description": "Owner-chosen green at L .48 — same hue as 32B480, darkened to clear the floor (5.73:1)."
       }
     }
   },

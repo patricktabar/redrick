@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#496b93",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#56b6a4",
+        "$description": "Owner-chosen mint. Measured 2.26:1 on the canvas at the eyebrow size (the lowest of the set), 44 degrees from the success ramp and 34 from this family's own blue accent. A passing step of the same hue is #007465 (5.30:1)."
       }
     }
   },
