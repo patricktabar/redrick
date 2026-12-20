@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { markedName, part } from '../../lib/part.ts';
 import './schedule.css';
 
 /**
@@ -388,6 +389,7 @@ export const Schedule = forwardRef<HTMLDivElement, ScheduleProps>(function Sched
     <ScheduleContext.Provider value={schedule}>
       <div
         ref={ref}
+        data-rdk-part={markedName('rdk-schedule')}
         className={cx('rdk-schedule', className)}
         data-view={schedule.view}
         {...props}
@@ -411,6 +413,7 @@ export const ScheduleHeader = forwardRef<HTMLDivElement, ScheduleHeaderProps>(fu
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__header')}
       className={cx('rdk-schedule__header', className)}
       {...props}
     >
@@ -433,6 +436,7 @@ export const ScheduleTitle = forwardRef<HTMLHeadingElement, ScheduleTitleProps>(
   return (
     <Tag
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__title')}
       className={cx('rdk-schedule__title', className)}
       aria-live='polite'
       {...props}
@@ -456,6 +460,7 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__nav')}
       className={cx('rdk-schedule__nav', className)}
       role='group'
       {...props}
@@ -464,7 +469,7 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
         <>
           <button
             type='button'
-            className='rdk-schedule__step'
+            {...part('rdk-schedule__step')}
             aria-label={api.labels.previous}
             onClick={api.goPrevious}
           >
@@ -472,14 +477,14 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
           </button>
           <button
             type='button'
-            className='rdk-schedule__today'
+            {...part('rdk-schedule__today')}
             onClick={api.goToday}
           >
             {api.labels.today}
           </button>
           <button
             type='button'
-            className='rdk-schedule__step'
+            {...part('rdk-schedule__step')}
             aria-label={api.labels.next}
             onClick={api.goNext}
           >
@@ -498,7 +503,7 @@ function Chevron({ slots }: { slots: -1 | 1 }) {
     <svg
       viewBox='0 0 16 16'
       aria-hidden='true'
-      className='rdk-schedule__chevron'
+      {...part('rdk-schedule__chevron')}
       data-slots={slots}
     >
       <path
@@ -528,6 +533,7 @@ export const ScheduleViewSwitcher = forwardRef<HTMLDivElement, ScheduleViewSwitc
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__switch')}
       className={cx('rdk-schedule__switch', className)}
       role='tablist'
       aria-label={api.title}
@@ -544,7 +550,7 @@ export const ScheduleViewSwitcher = forwardRef<HTMLDivElement, ScheduleViewSwitc
           key={view}
           type='button'
           role='tab'
-          className='rdk-schedule__switch-tab'
+          {...part('rdk-schedule__switch-tab')}
           aria-selected={api.view === view}
           tabIndex={api.view === view ? 0 : -1}
           onClick={() => api.setView(view)}
@@ -576,22 +582,23 @@ export const ScheduleMonthGrid = forwardRef<HTMLDivElement, ScheduleMonthGridPro
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__month')}
       className={cx('rdk-schedule__month', className)}
       {...props}
     >
       <div
-        className='rdk-schedule__weekdays'
+        {...part('rdk-schedule__weekdays')}
         aria-hidden='true'
       >
         {weekdays.map((label) => (
           <span key={label}>{label}</span>
         ))}
       </div>
-      <div className='rdk-schedule__weeks'>
+      <div {...part('rdk-schedule__weeks')}>
         {api.weeks.map((week) => (
           <div
             key={week[0]?.toISOString() ?? 'week'}
-            className='rdk-schedule__week'
+            {...part('rdk-schedule__week')}
             role='row'
           >
             {week.map((day) => {
@@ -600,7 +607,7 @@ export const ScheduleMonthGrid = forwardRef<HTMLDivElement, ScheduleMonthGridPro
                 return (
                   <div
                     key={day.toISOString()}
-                    className='rdk-schedule__day'
+                    {...part('rdk-schedule__day')}
                     role='gridcell'
                   >
                     {renderDay(day, dayEvents)}
@@ -632,14 +639,14 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
   const hidden = events.length - shown.length;
   return (
     <div
-      className='rdk-schedule__day'
+      {...part('rdk-schedule__day')}
       role='gridcell'
       data-outside={outside ? '' : undefined}
       data-today={api.isToday(day) ? '' : undefined}
       aria-label={new Intl.DateTimeFormat(api.locale, { dateStyle: 'full' }).format(day)}
     >
-      <span className='rdk-schedule__day-number'>{day.getDate()}</span>
-      <div className='rdk-schedule__chips'>
+      <span {...part('rdk-schedule__day-number')}>{day.getDate()}</span>
+      <div {...part('rdk-schedule__chips')}>
         {shown.map((event) => {
           const time = new Intl.DateTimeFormat(api.locale, {
             hour: '2-digit',
@@ -648,36 +655,36 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
           return (
             <span
               key={event.id}
-              className='rdk-schedule__chip'
+              {...part('rdk-schedule__chip')}
               data-tone={event.tone ?? 'neutral'}
               title={`${event.title} · ${time}`}
               tabIndex={0}
             >
               <span
-                className='rdk-schedule__chip-dot'
+                {...part('rdk-schedule__chip-dot')}
                 aria-hidden='true'
               />
-              <span className='rdk-schedule__chip-time'>{time}</span>
-              <span className='rdk-schedule__chip-label'>{event.title}</span>
+              <span {...part('rdk-schedule__chip-time')}>{time}</span>
+              <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
             </span>
           );
         })}
         {hidden > 0 ? (
-          <span className='rdk-schedule__more'>{api.labels.more.replace('{n}', String(hidden))}</span>
+          <span {...part('rdk-schedule__more')}>{api.labels.more.replace('{n}', String(hidden))}</span>
         ) : null}
       </div>
       <div
-        className='rdk-schedule__dots'
+        {...part('rdk-schedule__dots')}
         aria-hidden='true'
       >
         {events.slice(0, 3).map((event) => (
           <span
             key={event.id}
-            className='rdk-schedule__dot'
+            {...part('rdk-schedule__dot')}
             data-tone={event.tone ?? 'neutral'}
           />
         ))}
-        {events.length > 3 ? <span className='rdk-schedule__dot-more'>+{events.length - 3}</span> : null}
+        {events.length > 3 ? <span {...part('rdk-schedule__dot-more')}>+{events.length - 3}</span> : null}
       </div>
     </div>
   );
@@ -694,12 +701,13 @@ export const ScheduleWeekGrid = forwardRef<HTMLDivElement, ScheduleWeekGridProps
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__week-grid')}
       className={cx('rdk-schedule__week-grid', className)}
       style={{ '--rdk-schedule-hour-height': `${api.hourHeight}px` } as React.CSSProperties}
       {...props}
     >
       <div
-        className='rdk-schedule__hours'
+        {...part('rdk-schedule__hours')}
         aria-hidden='true'
       >
         {hours.map((hour) => (
@@ -709,7 +717,7 @@ export const ScheduleWeekGrid = forwardRef<HTMLDivElement, ScheduleWeekGridProps
       {api.days.map((day, dayIndex) => (
         <div
           key={day.toISOString()}
-          className='rdk-schedule__col'
+          {...part('rdk-schedule__col')}
           data-today={api.isToday(day) ? '' : undefined}
           data-weekend={day.getDay() === 0 || day.getDay() === 6 ? '' : undefined}
         >
@@ -735,7 +743,7 @@ export function ScheduleEventBlock({ event, api }: { event: PositionedEvent; api
   const time = new Intl.DateTimeFormat(api.locale, { hour: '2-digit', minute: '2-digit' }).format(event.start);
   return (
     <div
-      className='rdk-schedule__event'
+      {...part('rdk-schedule__event')}
       data-tone={event.tone ?? 'neutral'}
       data-lane={event.lane}
       data-short={event.height < 45 ? '' : undefined}
@@ -745,8 +753,8 @@ export function ScheduleEventBlock({ event, api }: { event: PositionedEvent; api
       tabIndex={0}
       title={`${event.title} · ${time}`}
     >
-      <p className='rdk-schedule__event-title'>{event.title}</p>
-      <p className='rdk-schedule__event-meta'>
+      <p {...part('rdk-schedule__event-title')}>{event.title}</p>
+      <p {...part('rdk-schedule__event-meta')}>
         {time}
         {event.meta ? ` · ${event.meta}` : null}
       </p>
@@ -759,7 +767,7 @@ function ScheduleNowLine({ api }: { api: ScheduleApi }) {
   if (minutes < api.dayStart || minutes > api.dayEnd) return null;
   return (
     <div
-      className='rdk-schedule__now'
+      {...part('rdk-schedule__now')}
       style={{ top: (minutes - api.dayStart) * api.hourHeight }}
       aria-hidden='true'
     />
@@ -776,30 +784,31 @@ export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowPro
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__allday')}
       className={cx('rdk-schedule__allday', className)}
       {...props}
     >
-      <span className='rdk-schedule__allday-label'>{api.labels.allDay}</span>
+      <span {...part('rdk-schedule__allday-label')}>{api.labels.allDay}</span>
       {api.days.map((day, dayIndex) => (
         <div
           key={day.toISOString()}
-          className='rdk-schedule__allday-cell'
+          {...part('rdk-schedule__allday-cell')}
         >
           {api.allDay
             .filter((event) => event.dayIndex === dayIndex)
             .map((event) => (
               <span
                 key={event.id}
-                className='rdk-schedule__chip rdk-schedule__chip--allday'
+                {...part('rdk-schedule__chip', 'rdk-schedule__chip--allday')}
                 data-tone={event.tone ?? 'neutral'}
                 title={event.title}
                 tabIndex={0}
               >
                 <span
-                  className='rdk-schedule__chip-dot'
+                  {...part('rdk-schedule__chip-dot')}
                   aria-hidden='true'
                 />
-                <span className='rdk-schedule__chip-label'>{event.title}</span>
+                <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
               </span>
             ))}
         </div>
@@ -823,6 +832,7 @@ export const ScheduleViews = forwardRef<HTMLDivElement, ScheduleViewsProps>(func
   return (
     <div
       ref={ref}
+      data-rdk-part={markedName('rdk-schedule__views')}
       className={cx('rdk-schedule__views', className)}
       style={{ '--rdk-schedule-columns': api.days.length } as React.CSSProperties}
       {...props}
@@ -846,14 +856,14 @@ function ScheduleWeekHeader() {
   const api = useScheduleApi('WeekHeader');
   return (
     <div
-      className='rdk-schedule__cols-head'
+      {...part('rdk-schedule__cols-head')}
       aria-hidden='true'
     >
-      <span className='rdk-schedule__cols-gutter' />
+      <span {...part('rdk-schedule__cols-gutter')} />
       {api.days.map((day) => (
         <span
           key={day.toISOString()}
-          className='rdk-schedule__col-head'
+          {...part('rdk-schedule__col-head')}
           data-today={api.isToday(day) ? '' : undefined}
         >
           <b>{new Intl.DateTimeFormat(api.locale, { weekday: 'short' }).format(day)}</b>
