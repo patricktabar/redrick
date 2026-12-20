@@ -26,14 +26,33 @@ tempting, the chart is answering two questions.
 - Series take `--rdk-chart-1…8` in fixed order; order is meaning, so do not reorder series between
   charts in one screen.
 - The ramp is categorical, not semantic: red in slot 4 does not mean "bad".
-- It follows the theme: the eight series rotate off the family's accent hue, so a warm theme draws
-  terracotta and ochre where the default draws indigo. Do not hard-code a series colour — a chart that
-  ignores the theme is the one thing on the page that does.
+- **The eight shipped values are theme-invariant.** They are byte-identical in every preset and both schemes — measured, not
+  assumed: this guide used to say the series rotate off the family's accent, and for a *generated* theme they do, but the
+  fourteen shipped presets carry the same eight hexes. If a chart must follow the palette, generate the theme rather than
+  expecting the presets to rotate.
 - For intensity (heat maps, cohort grids) use the sequential ramp `--rdk-chart-sequential-1…5` via
   `sequential` on `BarChart` (or `sequentialColor(sequentialStep(i, n))` yourself), and keep the
   direction of "more" consistent across the page.
 - Never colour a series to match a status token (`--rdk-color-fg-danger`); the two palettes coexist
   and would be read as the same signal.
+
+### Small marks: 3:1 is guidance here, not a gate
+
+WCAG's non-text floor targets graphical objects **needed to understand** the content. A chart carries axes, a legend and
+values, so hue is redundant rather than load-bearing — which is why this ramp is not held to 3:1 the way a control border is.
+
+The numbers, so the trade is visible: of the 56 three-colour subsets of the eight, **only four clear 3:1 against the canvas
+and the raised surface in both schemes**. The most separated subset — series 1, 5 and 8 — holds a minimum ΔE of 34 between
+its hues and fails at **2.48:1**. The best subset inside those four — 2, 3, 5 — manages 3.26:1 with a minimum ΔE of 16.9.
+
+In other words: separation and contrast compete, and separation is what a categorical scale is for. So:
+
+- Keep the ramp as it is, and **encode the series redundantly** — a legend, direct labels, or a shape per series — rather
+  than expecting colour to carry a small mark on its own. An 8px dot is where the floor bites, and where the fix is a label.
+- If a consumer has a hard conformance requirement for tiny marks, use the 2, 3, 5 subset; it is the best contrast that
+  survives hue separation.
+- Do not "fix" this by making the ramp per-scheme. That was considered and rejected: it repaints every chart in every preset
+  to satisfy a floor that the content is already meeting another way.
 
 ## Axes, labels and numbers
 
