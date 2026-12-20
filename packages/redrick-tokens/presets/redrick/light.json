@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#885f39",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#c35f3b",
+        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Chosen by the owner for this family (terracotta, C35F3B in light) rather than resolved from the accent; the dark step is the same hue lifted to clear the floor."
       }
     }
   },
