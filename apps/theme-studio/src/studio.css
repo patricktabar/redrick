@@ -12,9 +12,15 @@ body {
    *
    * `body` was already 100% and did not scroll, but `html` did: something inside (the open inspector, a panel
    * with its own floor) grew the root's scroll area, and the browser drew that as a bar just inside the frame's
-   * edge. Two bars, one screen, and the outer one belonged to nothing the reader could name.
+   * edge. Two bars, one screen, and the outer one belonged to nothing the reader can name.
    */
   overflow: hidden;
+  /*
+   * React Aria portals a select's popover and a menu to `body`, which is outside `.studio` and therefore
+   * outside its font — the options rendered in the browser's default Times. The chrome's face belongs on the
+   * document, not only on the app shell, so portalled surfaces inherit it too.
+   */
+  font-family: var(--rdk-font-family-body-md);
 }
 
 body {
@@ -433,6 +439,15 @@ body {
   color: var(--rdk-color-fg-subtle);
   font-size: var(--rdk-font-size-label-sm);
   line-height: 1.45;
+}
+
+/*
+ * A face's name set in the face it names. The label is the specimen, not a word about it: two options that
+ * read «Inter» and «Geist» in the same typeface are indistinguishable, which is why every family select
+ * renders its options this way.
+ */
+.ins__face {
+  font-synthesis: none;
 }
 
 /* ── audit ───────────────────────────────────────────────────────────────────────────────────── */

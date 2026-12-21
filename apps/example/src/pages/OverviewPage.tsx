@@ -1,5 +1,7 @@
 import { BarChart, LineChart } from '@patricktabar/redrick-react-charts';
 import { Button } from '@patricktabar/redrick-react/button';
+import { IconUserPlus } from '@patricktabar/redrick-react/domain-icons';
+import { IconAlert, IconDanger, IconInfo, IconSuccess } from '@patricktabar/redrick-react/icons';
 import { Meter } from '@patricktabar/redrick-react/meter';
 import { ProgressBar } from '@patricktabar/redrick-react/progress-bar';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
@@ -45,7 +47,31 @@ export function OverviewPage() {
         tags={
           <TagGroup.Root aria-label='Project health'>
             <TagGroup.List>
-              <TagGroup.Tag tone='success'>Healthy</TagGroup.Tag>
+              {/* One tag per sentiment the theme emits, so the status ramp is visible in place. */}
+              <TagGroup.Tag
+                tone='success'
+                icon={<IconSuccess size='md' />}
+              >
+                Healthy
+              </TagGroup.Tag>
+              <TagGroup.Tag
+                tone='warning'
+                icon={<IconAlert size='md' />}
+              >
+                Attention
+              </TagGroup.Tag>
+              <TagGroup.Tag
+                tone='danger'
+                icon={<IconDanger size='md' />}
+              >
+                Overdue
+              </TagGroup.Tag>
+              <TagGroup.Tag
+                tone='info'
+                icon={<IconInfo size='md' />}
+              >
+                Notice
+              </TagGroup.Tag>
               <TagGroup.Tag tone='neutral'>Team plan</TagGroup.Tag>
             </TagGroup.List>
           </TagGroup.Root>
@@ -53,6 +79,7 @@ export function OverviewPage() {
         actions={
           <Button
             emphasis='outline'
+            startIcon={<IconUserPlus size='sm' />}
             onPress={() => queue.add({ title: 'Invite link copied', tone: 'success' })}
           >
             Invite

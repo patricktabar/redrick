@@ -1,5 +1,38 @@
 import { z } from 'zod';
 
+/**
+ * The role ids the token build ships a family for — read from `semantic.json`'s `fontFamily` group,
+ * not invented here: a key that is not one of these is a typo, and a typo must fail the parse rather
+ * than be dropped, or a theme would render with the default face and nobody would know why.
+ *
+ * `overline` is a real role but has no family token of its own (`typography.css` binds it to
+ * `--rdk-font-family-label-sm`), so it is accepted here and deliberately not emitted — see `emit.ts`.
+ */
+export const TYPE_ROLE_IDS = [
+  'display-lg',
+  'display-md',
+  'display-sm',
+  'headline-lg',
+  'headline-md',
+  'headline-sm',
+  'title-lg',
+  'title-md',
+  'title-sm',
+  'body-lg',
+  'body-md',
+  'body-sm',
+  'label-lg',
+  'label-md',
+  'label-sm',
+  'overline',
+  'code',
+] as const;
+
+export type TypeRoleId = (typeof TYPE_ROLE_IDS)[number];
+
+/** A CSS stack, not a single family: `'Newsreader', Georgia, serif` is the shape a theme carries. */
+const stackSchema = z.string().trim().min(1);
+
 export const facetsSchema = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'lowercase kebab-case only'),
   name: z.string().min(1),
@@ -48,11 +81,23 @@ export const facetsSchema = z.object({
   radiusScale: z.number().min(0).max(2).default(1),
   fontScale: z.number().min(0.8).max(1.4).default(1),
   typography: z
-    .object({ sans: z.string().min(1), serif: z.string().min(1), mono: z.string().min(1) })
+    .object({
+      sans: z.string().min(1),
+      serif: z.string().min(1),
+      mono: z.string().min(1),
+      /**
+       * Per-role family overrides. A role that names nothing keeps the three slots above as its
+       * default, so every theme written before this field existed renders byte-identically.
+       * `z.partialRecord` over an enum rejects an unknown key — `display-lgg` is a schema error, not a
+       * silently ignored entry — while leaving every real role optional.
+       */
+      roles: z.partialRecord(z.enum(TYPE_ROLE_IDS), stackSchema).default({}),
+    })
     .default({
       sans: '"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
       serif: '"Source Serif 4", Georgia, "Times New Roman", serif',
       mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      roles: {},
     }),
 });
 

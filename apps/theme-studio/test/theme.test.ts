@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { buildTheme, FONT_CHOICES, initialState, ownTint, PRESETS, TYPE_PAIRINGS, toFacets } from '../src/theme.ts';
+import {
+  bindGroup,
+  buildTheme,
+  FONT_CHOICES,
+  groupFamily,
+  initialState,
+  ownTint,
+  PRESETS,
+  ROLE_FACE_CHOICES,
+  ROLE_GROUPS,
+  TYPE_PAIRINGS,
+  toFacets,
+} from '../src/theme.ts';
 
 describe('theme studio', () => {
   it('builds a theme from the initial state', () => {
@@ -95,5 +107,59 @@ describe('theme studio', () => {
     expect(
       toFacets({ ...initialState, sans: 'Instrument Sans' }).typography?.sans?.startsWith('"Instrument Sans",'),
     ).toBe(true);
+  });
+
+  /*
+   * The per-role control: one decision per group, carried into the facets, and the emitted stylesheet really
+   * binds two different families to two roles. This is the studio side of the generator test.
+   */
+  it('binds a group to a face and carries it into the facets', () => {
+    const body = ROLE_GROUPS.find((group) => group.id === 'body')!;
+    const serif = ROLE_FACE_CHOICES.body.find((face) => face.label === 'Newsreader')!;
+    const roles = bindGroup(initialState.roles, body, serif.stack);
+
+    expect(roles).toEqual({
+      'body-lg': serif.stack,
+      'body-md': serif.stack,
+      'body-sm': serif.stack,
+    });
+    expect(groupFamily(roles, body)).toBe(serif.stack);
+    expect(toFacets({ ...initialState, roles }).typography?.roles).toEqual(roles);
+
+    // Clearing returns every role in the group to its slot, and the facets stop naming them.
+    const cleared = bindGroup(roles, body, undefined);
+    expect(cleared).toEqual({});
+    expect(toFacets({ ...initialState, roles: cleared }).typography?.roles).toBeUndefined();
+
+    // A theme that names no roles carries no `roles` key: the three slots are the default.
+    expect(toFacets(initialState).typography?.roles).toBeUndefined();
+  });
+
+  it('sets two different families in one theme', () => {
+    const display = bindGroup(
+      initialState.roles,
+      ROLE_GROUPS.find((group) => group.id === 'display')!,
+      ROLE_FACE_CHOICES.display.find((face) => face.label === 'Newsreader')!.stack,
+    );
+    const roles = bindGroup(display, ROLE_GROUPS.find((group) => group.id === 'body')!, ROLE_FACE_CHOICES.body.find((face) => face.label === 'Literata')!.stack);
+    const theme = buildTheme({ ...initialState, roles });
+
+    expect(theme.preview).toContain('--rdk-font-family-display-lg: "Newsreader", Georgia');
+    expect(theme.preview).toContain('--rdk-font-family-body-md: "Literata", Georgia');
+    expect(theme.preview).toContain('--rdk-font-family-title-md: "Inter",');
+  });
+
+  it('offers the shipped faces per group, and keeps code on mono', () => {
+    for (const group of ROLE_GROUPS) {
+      const stacks = ROLE_FACE_CHOICES[group.id].map((face) => face.stack);
+      expect(stacks.length).toBeGreaterThan(2);
+      for (const stack of stacks) expect(stack.trim().length).toBeGreaterThan(3);
+      expect(new Set(stacks).size).toBe(stacks.length);
+    }
+    // A display group can take a serif or a grotesque; a code role is identifiers, not prose.
+    expect(ROLE_FACE_CHOICES.display.map((face) => face.label)).toEqual(
+      expect.arrayContaining(['Source Serif 4', 'Inter', 'System UI', 'Helvetica']),
+    );
+    expect(ROLE_FACE_CHOICES.code.map((face) => face.label)).toEqual(['JetBrains Mono', 'Geist Mono', 'IBM Plex Mono']);
   });
 });

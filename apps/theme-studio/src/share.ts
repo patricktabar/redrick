@@ -1,4 +1,5 @@
 import { initialState, type StudioState } from './theme.ts';
+import { TYPE_ROLE_IDS } from '@patricktabar/redrick-themes';
 
 /**
  * A theme in a URL.
@@ -33,6 +34,8 @@ export function encodeState(state: StudioState, base = 'http://localhost/'): str
   for (const field of ALL) {
     if (state[field] !== initialState[field]) compact[field] = state[field];
   }
+  // Per-role families are a record, so identity comparison cannot see them: compare their keys.
+  if (Object.keys(state.roles).length > 0) compact.roles = state.roles;
   return `${base.replace(/#.*$/, '')}${SHARE_PREFIX}${toBase64Url(JSON.stringify(compact))}`;
 }
 
@@ -74,6 +77,19 @@ export function decodeState(hash: string): StudioState | null {
       // A grayscale family's accent pointer: an integer ramp step, never a seed.
       if (typeof value !== 'number' || !Number.isInteger(value) || value < 8 || value > 12) return null;
       next.accentAlias = value;
+      continue;
+    }
+    if (field === 'roles') {
+      // A record of role id → stack, validated against the ids the token build ships: a link from a newer
+      // studio may name a role this build does not have, and that entry is dropped rather than failing.
+      if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+      const roles: StudioState['roles'] = {};
+      for (const [role, stack] of Object.entries(value as Record<string, unknown>)) {
+        if (!(TYPE_ROLE_IDS as readonly string[]).includes(role)) continue;
+        if (typeof stack !== 'string' || stack.trim() === '') return null;
+        roles[role as keyof StudioState['roles']] = stack;
+      }
+      next.roles = roles;
       continue;
     }
     if ((SCALES as readonly string[]).includes(field)) {
