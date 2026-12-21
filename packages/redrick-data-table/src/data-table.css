@@ -386,40 +386,54 @@
   }
 
   /*
-   * The creation slot. One band under the rows, inside the frame: a dashed rule and a full-width
-   * button at rest, the caller's form in the same place while editing. It takes the frame's bottom
-   * corners because it is the last surface in it, with or without the virtualizer.
+   * The creation slot, in the ruled treatment: a ruled box floating just inside the frame, the accent
+   * wash, and the trigger centred with its `+`. The dashed border on all four sides is deliberate and
+   * is the only dashed rule in the family — it is the «this row is not real yet» signal, so a future
+   * pass must not turn it into a hairline or drop the side rules: a single rule on the top edge, a
+   * muted label and `text-align: start` are exactly what made this band read as a table footer.
+   *
+   * It sits 4px in from the frame so the box has four sides to read as one, and takes the control
+   * radius rather than the frame's: it is a control-sized target, not the last surface of the table.
    */
   .rdk-data-table__add-row {
-    border-block-start: 1px dashed var(--rdk-color-border-default);
-    border-end-start-radius: var(--rdk-data-table-radius);
-    border-end-end-radius: var(--rdk-data-table-radius);
-    background: var(--rdk-color-bg-surface);
+    margin: var(--rdk-space-100);
+    border: 1px dashed var(--rdk-tone-accent-border);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-tone-accent-subtle);
   }
 
   .rdk-data-table__add-row-trigger {
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: var(--rdk-space-100);
     inline-size: 100%;
     min-block-size: var(--rdk-data-table-row-height);
     padding-inline: var(--rdk-data-table-cell-x);
     border: 0;
-    border-end-start-radius: var(--rdk-data-table-radius);
-    border-end-end-radius: var(--rdk-data-table-radius);
+    border-radius: var(--rdk-radius-inset);
     background: none;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-accent);
     font-family: var(--rdk-font-family-body-md);
     font-size: var(--rdk-font-size-body-md);
-    text-align: start;
+    text-align: center;
     cursor: pointer;
     transition:
       background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
       color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
+  /* The glyph leads the label and is one line tall: a `+` that sets the line box pushes the row past
+   * the filled rows it is measured against. */
+  .rdk-data-table__add-row-plus {
+    flex: none;
+    font-weight: var(--rdk-font-weight-medium);
+    line-height: 1;
+  }
+
   .rdk-data-table__add-row-trigger:hover {
-    background: var(--rdk-color-bg-hover);
-    color: var(--rdk-color-fg-default);
+    background: var(--rdk-tone-accent-subtle-hover);
+    color: var(--rdk-color-fg-accent);
   }
 
   .rdk-data-table__add-row-trigger:focus-visible {
@@ -452,10 +466,14 @@
     font-size: var(--rdk-font-size-body-sm);
   }
 
-  /* Editing is a committed state, not a hover: the dashed suggestion becomes the form's solid rule. */
+  /*
+   * Editing is a committed state, not a hover: the dashed suggestion becomes a real surface — solid
+   * on all four sides, on the plain canvas — because the caller's editor is now a row that exists.
+   */
   .rdk-data-table__add-row[data-state='editing'] {
-    border-block-start-style: solid;
-    border-block-start-color: var(--rdk-color-border-subtle);
+    border-style: solid;
+    border-color: var(--rdk-color-border-subtle);
+    background: var(--rdk-color-bg-surface);
   }
 
   .rdk-data-table__add-row-form {

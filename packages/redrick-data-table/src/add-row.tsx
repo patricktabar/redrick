@@ -133,6 +133,13 @@ export function AddRow({ label, renderEditor, onConfirm, error }: DataTableAddRo
           className='rdk-data-table__add-row-trigger'
           onClick={() => setOpen(true)}
         >
+          {/* Decorative: the label already names the action, so the glyph is not part of it. */}
+          <span
+            className='rdk-data-table__add-row-plus'
+            aria-hidden='true'
+          >
+            +
+          </span>
           {label}
         </button>
       )}
