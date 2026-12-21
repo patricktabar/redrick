@@ -25,6 +25,13 @@ title in the caller's locale, and the navigation. The parts render that answer a
 The consumer owns the event model. A `ScheduleEvent` is `{ id, title, start, end, allDay?, tone?, meta? }` —
 no calendar library types, no `CalendarDate` in the middle of your database rows.
 
+## All-day events are whole days, and the end is exclusive
+
+`allDay: true` means the event occupies days, not hours: week and day views send it to the all-day lane, and the
+month grid renders it as a chip with no time. Set `start` to the day's midnight and `end` to the **next** day's
+midnight — the end is exclusive, so a one-day event is `start: D 00:00, end: D+1 00:00`. `end = start` is a
+zero-length entry, and a deadline that ends at 23:59 shows up on the wrong day when the view crosses a timezone.
+
 ## The scale is declared once
 
 ```ts

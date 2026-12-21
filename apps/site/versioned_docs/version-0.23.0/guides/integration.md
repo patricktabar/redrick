@@ -24,8 +24,24 @@ Cascade layers decide most of this, but the unlayered rules — density and `pre
 on order, so keep it fixed:
 
 ```ts
+// 1. faces first: a @font-face declared after the tokens still wins, but a family fallback that
+//    resolves before the face loads paints the wrong metrics for one frame
+import '@patricktabar/redrick-fonts/figtree.css';
+import '@patricktabar/redrick-fonts/geist-mono.css';
 
+// 2. the scale, then the colours: tokens.css carries type, space, radii and the defaults
+import '@patricktabar/redrick-tokens/tokens.css';
+//    one theme file when the product has one look, themes/index.css when it offers a switcher
+import '@patricktabar/redrick-tokens/themes/ember-light.css';
+
+// 3. the families you install
+import '@patricktabar/redrick-react/styles.css';
+import '@patricktabar/redrick-react-charts/styles.css';
+import '@patricktabar/redrick-data-table/styles.css';
 ```
+
+`styles.css` is the single bundle; every family also ships its own sheet at
+`@patricktabar/redrick-react/<family>/styles.css` if you would rather pay only for what renders.
 
 `themes/index.css` imports all twenty-six variants in one line if you offer a switcher; importing one theme
 file is what a product without a switcher should do.
@@ -116,3 +132,5 @@ The same `'use client'` rule does not apply (Remix has no RSC), but the first-pa
 | Charts ignore the theme | the charts stylesheet is missing, or the chart tokens were overridden by hand |
 | "You're importing a component that needs `useState`" | a family imported from a server component: move it behind `'use client'` |
 | Fonts are the browser default | the `redrick-fonts` stylesheets are not imported before `tokens.css` |
+| Your stylesheet removes a DS state — a focus ring, a border, a hover | unlayered CSS beats every cascade layer, whatever the specificity: see *Before you report a bug* in **DOM contract** |
+| A part is the wrong width, or its line stops short | the parent shrink-wraps it — a `flex`/`justify-between` row, not the family: same section |
