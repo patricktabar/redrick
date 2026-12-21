@@ -5,6 +5,7 @@ import {
   Heading as RACHeading,
   Link as RACLink,
   Popover as RACPopover,
+  type ButtonProps,
   type LinkProps,
 } from 'react-aria-components';
 import {
@@ -17,6 +18,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
@@ -94,6 +96,8 @@ export interface SidebarRootProps extends Omit<HTMLAttributes<HTMLElement>, 'onC
   narrow?: boolean;
   /** Content for the bottom block, above the collapse toggle. */
   footer?: ReactNode;
+  /** Whether the footer renders the family's collapse toggle. Default `true`; see `SidebarFooterProps`. */
+  showCollapseToggle?: boolean;
   children: ReactNode;
 }
 
@@ -116,6 +120,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
     labels,
     narrow,
     footer,
+  showCollapseToggle,
     children,
     ...props
   },
@@ -239,7 +244,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
         >
           {children}
         </div>
-        <Footer>{footer}</Footer>
+        <Footer showCollapseToggle={showCollapseToggle}>{footer}</Footer>
         <div
           {...part('rdk-sidebar__tooltip')}
           role='tooltip'
@@ -288,36 +293,63 @@ const Section = forwardRef<HTMLElement, SidebarSectionProps>(function SidebarSec
   );
 });
 
-export interface SidebarItemProps extends LinkProps {
+export interface SidebarItemProps extends Omit<LinkProps, 'href'> {
   /** The glyph that survives the collapse. */
   icon?: ReactNode;
   /** The destination's name. Visually hidden in rail mode; always the accessible name. */
   label: ReactNode;
-  /** Marks the current page. Sets `aria-current='page'` and the accent surface. */
+  /** Marks the current page. Sets `aria-current='page'` and the accent surface. Ignored by an acting row. */
   isCurrent?: boolean;
   /** A count, a badge — anything that belongs to the row but is not its name. */
   trailing?: ReactNode;
+  /**
+   * Where the row goes. Omit it and the row *acts* instead of navigating: same box, same tokens, same marker, but rendered
+   * as a button. «Notifiche» and «Proponi una modifica» open a panel, and before this they had no row in the family — the
+   * alternatives were a lookalike `Button`, which is the fork this migration keeps deleting, or an anchor that lies about
+   * being a link.
+   */
+  href?: LinkProps['href'];
 }
 
-const Item = forwardRef<HTMLAnchorElement, SidebarItemProps>(function SidebarItem(
-  { className, icon, label, isCurrent = false, trailing, ...props },
+const Item = forwardRef<HTMLAnchorElement | HTMLButtonElement, SidebarItemProps>(function SidebarItem(
+  { className, icon, label, isCurrent = false, trailing, href, ...props },
   ref,
 ) {
+  const content = (
+    <>
+      {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
+      <span {...part('rdk-sidebar__label')}>{label}</span>
+      {trailing ? <span {...part('rdk-sidebar__trailing')}> {trailing}</span> : null}
+    </>
+  );
+
   return (
     <li {...part('rdk-sidebar__row')}>
-      <RACLink
-        ref={ref}
-        data-rdk-part={markedName('rdk-sidebar__item')}
-        className={(renderProps) =>
-          cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps) : className)
-        }
-        aria-current={isCurrent ? 'page' : undefined}
-        {...props}
-      >
-        {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
-        <span {...part('rdk-sidebar__label')}>{label}</span>
-        {trailing ? <span {...part('rdk-sidebar__trailing')}> {trailing}</span> : null}
-      </RACLink>
+      {href === undefined ? (
+        <RACButton
+          ref={ref as Ref<HTMLButtonElement>}
+          data-rdk-part={markedName('rdk-sidebar__item')}
+          className={(renderProps) =>
+            cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps as never) : className)
+          }
+          {...(props as Omit<ButtonProps, 'className' | 'children'>)}
+        >
+          {content}
+        </RACButton>
+      ) : (
+        <RACLink
+          ref={ref as Ref<HTMLAnchorElement>}
+          data-rdk-part={markedName('rdk-sidebar__item')}
+          className={(renderProps) =>
+            cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps) : className)
+          }
+          href={href}
+          aria-current={isCurrent ? 'page' : undefined}
+          {...props}
+        >
+          {content}
+        </RACLink>
+      )}
     </li>
   );
 });
@@ -410,14 +442,20 @@ const Group = forwardRef<HTMLLIElement, SidebarGroupProps>(function SidebarGroup
 
 export interface SidebarFooterProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
+  /**
+   * Whether the family renders its own collapse toggle. Default `true`. A consumer whose collapse control lives in the top
+   * bar sets this `false` and keeps the footer's layout and pinning — the alternative was composing a lookalike footer div.
+   * If nobody renders one, the rail can be collapsed and never expanded, so `Root` also refuses `collapsed` without it.
+   */
+  showCollapseToggle?: boolean;
 }
 
 /**
- * The bottom block. `Root` always appends the collapse toggle after whatever is put here, so the
- * control keeps its position whether the rail is expanded or not.
+ * The bottom block. `Root` appends the collapse toggle after whatever is put here, so the control keeps its position whether
+ * the rail is expanded or not — unless `showCollapseToggle` is false, in which case the block is yours alone.
  */
 const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFooter(
-  { className, children, ...props },
+  { className, children, showCollapseToggle = true, ...props },
   ref,
 ) {
   const { collapsed, labels, setCollapsed, bodyId } = useSidebarContext();
@@ -429,17 +467,19 @@ const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFo
       {...props}
     >
       {children}
-      <RACButton
-        {...part('rdk-sidebar__toggle', 'rdk-sidebar__item')}
-        aria-expanded={!collapsed}
-        aria-controls={bodyId}
-        onPress={() => setCollapsed(!collapsed)}
-      >
-        <span {...part('rdk-sidebar__icon')}>
-          <IconSidebar />
-        </span>
-        <span {...part('rdk-sidebar__label')}>{collapsed ? labels.expand : labels.collapse}</span>
-      </RACButton>
+      {showCollapseToggle ? (
+        <RACButton
+          {...part('rdk-sidebar__toggle', 'rdk-sidebar__item')}
+          aria-expanded={!collapsed}
+          aria-controls={bodyId}
+          onPress={() => setCollapsed(!collapsed)}
+        >
+          <span {...part('rdk-sidebar__icon')}>
+            <IconSidebar />
+          </span>
+          <span {...part('rdk-sidebar__label')}>{collapsed ? labels.expand : labels.collapse}</span>
+        </RACButton>
+      ) : null}
     </div>
   );
 });

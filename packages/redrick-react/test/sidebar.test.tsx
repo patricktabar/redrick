@@ -118,6 +118,39 @@ describe('Sidebar', () => {
     expect(panel).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Deploys' })).toBeInTheDocument();
   });
+
+  it('lets a row act instead of navigate, in the same box', async () => {
+    const onPress = vi.fn();
+    render(
+      <Sidebar.Root>
+        <Sidebar.Section label='Workspace'>
+          <Sidebar.Item
+            label='Notifiche'
+            icon={<span />}
+            onPress={onPress}
+          />
+        </Sidebar.Section>
+      </Sidebar.Root>,
+    );
+
+    // No href means no lie: the row is a button, and it carries the same marker as a link row.
+    const row = screen.getByRole('button', { name: 'Notifiche' });
+    expect(row.getAttribute('data-rdk-part')).toBe('sidebar__item');
+    expect(screen.queryByRole('link', { name: 'Notifiche' })).not.toBeInTheDocument();
+    // An acting row is not a destination, so it never claims to be the current page.
+    expect(row).not.toHaveAttribute('aria-current');
+
+    await userEvent.click(row);
+    expect(onPress).toHaveBeenCalled();
+  });
+
+  it('drops its own collapse toggle when the consumer owns that control', () => {
+    render(nav({ showCollapseToggle: false }));
+    expect(screen.queryByRole('button', { name: 'Collapse navigation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Expand navigation' })).not.toBeInTheDocument();
+    // The footer is still there — the consumer keeps its layout and pinning, only the toggle is gone.
+    expect(document.querySelector('.rdk-sidebar__footer')).toBeTruthy();
+  });
 });
 
 describe('the chrome speaks the product language', () => {

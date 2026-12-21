@@ -27,10 +27,10 @@
     "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 22.0k -> 23.0k on the release that made the colour rule read shape and context (comment stripping, the colour-context test, manifest and rgb() handling) and split the single charts page into five, which the catalogue carries"
   },
   "redrick-react": {
-    "js": 150016,
+    "js": 150528,
     "css": 112640,
-    "assets": 94720,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips. css 108k -> 109k for the Select trailing slot: the content and tick elements, the detail rule and the tabular numerals. css 109k -> 110k for the overline role: one rule that replaced the same four declarations in three components",
+    "assets": 95232,
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips. css 108k -> 109k for the Select trailing slot: the content and tick elements, the detail rule and the tabular numerals. css 109k -> 110k for the overline role: one rule that replaced the same four declarations in three components. js 146.5k -> 147k and assets 92.5k -> 93k for the sidebar's acting row and optional toggle: the button branch, the two extra props and their docs",
     "exclude": [
       "dist/devtools/"
     ]
