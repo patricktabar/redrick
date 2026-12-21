@@ -27,6 +27,10 @@
       "types": "./dist/lib/icons.d.ts",
       "import": "./dist/lib/icons.js"
     },
+    "./domain-icons": {
+      "types": "./dist/lib/domain-icons.d.ts",
+      "import": "./dist/lib/domain-icons.js"
+    },
     "./theme": {
       "types": "./dist/lib/theme.d.ts",
       "import": "./dist/lib/theme.js"

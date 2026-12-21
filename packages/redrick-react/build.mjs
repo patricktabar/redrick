@@ -55,6 +55,9 @@ pkg.exports = {
   './registry': { types: './dist/registry.d.ts', import: './dist/registry.js' },
   './styles.css': './dist/styles.css',
   './icons': { types: './dist/lib/icons.d.ts', import: './dist/lib/icons.js' },
+  /* The domain set is its own module on purpose: `icons` stays the 47 control glyphs, and a consumer that names a firm or a
+   * price book can tree-shake twelve paths without the chrome. */
+  './domain-icons': { types: './dist/lib/domain-icons.d.ts', import: './dist/lib/domain-icons.js' },
   './theme': { types: './dist/lib/theme.d.ts', import: './dist/lib/theme.js' },
   /* Not a component family, so it cannot come from the directory scan: the console watermark is a tool an app
    * imports on purpose, and it must not be pulled in by the barrel. */
