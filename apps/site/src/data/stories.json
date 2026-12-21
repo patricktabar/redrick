@@ -1388,6 +1388,10 @@
       {
         "name": "Add Row",
         "id": "collections-datatable--add-row"
+      },
+      {
+        "name": "AddRow, beside a filled row",
+        "id": "collections-datatable--add-row-beside-a-filled-row-story"
       }
     ]
   },
