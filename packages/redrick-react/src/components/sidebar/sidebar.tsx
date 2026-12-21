@@ -38,6 +38,14 @@ import './sidebar.css';
  */
 export type SidebarTone = 'sunken' | 'raised' | 'plain' | 'glass';
 
+/**
+ * The ink of a section heading. A group heading is a role, not a decoration: `label` is the same
+ * support colour the page eyebrow is set in (`--rdk-color-fg-label`), so a rail and the page under it
+ * read as one system. `subtle` is the old grey and stays reachable for a consumer that wants the
+ * heading to recede; `accent` for one that reads the group as the place the accent belongs.
+ */
+export type SidebarSectionLabelTone = 'label' | 'accent' | 'subtle';
+
 export interface SidebarLabels {
   /** Icon button that opens the sheet, when the shell is narrow. */
   open?: string;
@@ -59,6 +67,7 @@ const DEFAULT_LABELS: Required<SidebarLabels> = {
 interface SidebarContextValue {
   collapsed: boolean;
   labels: Required<SidebarLabels>;
+  sectionLabelTone: SidebarSectionLabelTone;
   setCollapsed: (next: boolean) => void;
   bodyId: string;
 }
@@ -79,6 +88,15 @@ export interface SidebarRootProps extends Omit<HTMLAttributes<HTMLElement>, 'onC
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Defaults follow the scheme: `sunken` in light, `raised` in dark, chosen in CSS. */
   tone?: SidebarTone;
+  /**
+   * The ink of every `Sidebar.Section` heading. Default `label` — the support colour the page eyebrow
+   * uses (`--rdk-color-fg-label`), because a group heading is the same kind of thing as an eyebrow.
+   *
+   * This is a tone of *text*, and deliberately not the `tone` prop above, which chooses the rail's
+   * surface. `accent` is legitimate for a product that reads the group as the accent's territory;
+   * `subtle` is the grey this label used to be, kept for anyone who wants the heading to recede.
+   */
+  sectionLabelTone?: SidebarSectionLabelTone;
   /** Accessible name of the navigation landmark. */
   label?: string;
   /**
@@ -116,6 +134,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
     defaultCollapsed = false,
     onCollapsedChange,
     tone,
+    sectionLabelTone = 'label',
     label = 'Primary',
     labels,
     narrow,
@@ -129,7 +148,6 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   const appShell = useAppShellContext();
   const isNarrow = narrow ?? appShell.narrow;
   const bodyId = useId();
-  const navRef = useRef<HTMLElement | null>(null);
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
   const isControlled = collapsed !== undefined;
   const isCollapsed = isControlled ? collapsed : internalCollapsed;
@@ -147,15 +165,21 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   const showTip = (target: EventTarget | null) => {
     if (!isCollapsed) return;
     const item = (target as HTMLElement | null)?.closest('.rdk-sidebar__item');
-    const nav = navRef.current;
-    if (!(item instanceof HTMLElement) || !nav) return;
+    if (!(item instanceof HTMLElement)) return;
     if (tipItem.current === item) return;
     const text = item.querySelector('.rdk-sidebar__label')?.textContent?.trim();
     if (!text) return;
+    /*
+     * Measured against the rail, not against the row's list: the chip is positioned inside the rail
+     * (`position: relative` on `.rdk-sidebar`), and a row may live in the body or in the footer. The
+     * block is read off the row itself, so neither is privileged and there is no second ref to keep.
+     */
+    const rail = item.closest('.rdk-sidebar');
+    if (!(rail instanceof HTMLElement)) return;
     const itemBox = item.getBoundingClientRect();
-    const navBox = nav.getBoundingClientRect();
+    const railBox = rail.getBoundingClientRect();
     tipItem.current = item;
-    setTip({ label: text, y: itemBox.top - navBox.top + itemBox.height / 2 });
+    setTip({ label: text, y: itemBox.top - railBox.top + itemBox.height / 2 });
   };
 
   const hideTip = () => {
@@ -170,7 +194,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   if (isNarrow) {
     /* The sheet is always expanded: a rail has no width to collapse into, and the panel is temporary. */
     return (
-      <SidebarContext.Provider value={{ collapsed: false, labels: resolvedLabels, setCollapsed, bodyId }}>
+      <SidebarContext.Provider value={{ collapsed: false, labels: resolvedLabels, sectionLabelTone, setCollapsed, bodyId }}>
         <Sheet.Trigger>
           <RACButton
             {...part('rdk-sidebar__trigger')}
@@ -215,32 +239,28 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
   }
 
   return (
-    <SidebarContext.Provider value={{ collapsed: isCollapsed, labels: resolvedLabels, setCollapsed, bodyId }}>
+    <SidebarContext.Provider value={{ collapsed: isCollapsed, labels: resolvedLabels, sectionLabelTone, setCollapsed, bodyId }}>
       <nav
-        ref={(node) => {
-          navRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={ref}
         aria-label={label}
         data-rdk-part={markedName('rdk-sidebar')}
         className={cx('rdk-sidebar', className)}
         data-collapsed={isCollapsed ? 'true' : undefined}
         data-tone={tone}
         {...props}
+        onPointerOver={(event) => showTip(event.target)}
+        onPointerOut={(event) => {
+          if (tipItem.current && !tipItem.current.contains(event.relatedTarget as Node | null)) hideTip();
+        }}
+        onPointerLeave={hideTip}
+        onFocus={(event) => showTip(event.target)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hideTip();
+        }}
       >
         <div
           {...part('rdk-sidebar__body')}
           id={bodyId}
-          onPointerOver={(event) => showTip(event.target)}
-          onPointerOut={(event) => {
-            if (tipItem.current && !tipItem.current.contains(event.relatedTarget as Node | null)) hideTip();
-          }}
-          onPointerLeave={hideTip}
-          onFocus={(event) => showTip(event.target)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hideTip();
-          }}
         >
           {children}
         </div>
@@ -269,6 +289,7 @@ const Section = forwardRef<HTMLElement, SidebarSectionProps>(function SidebarSec
   ref,
 ) {
   const id = useId();
+  const { sectionLabelTone } = useSidebarContext();
   return (
     <section
       ref={ref}
@@ -280,6 +301,7 @@ const Section = forwardRef<HTMLElement, SidebarSectionProps>(function SidebarSec
       <h2
         {...part('rdk-sidebar__section-label')}
         id={id}
+        data-section-label-tone={sectionLabelTone}
       >
         {label}
       </h2>

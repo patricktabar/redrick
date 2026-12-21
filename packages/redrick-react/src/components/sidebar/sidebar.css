@@ -90,16 +90,31 @@
     margin-block-start: var(--rdk-space-400);
   }
 
+  /*
+   * The section heading takes the label role — the support ink the page eyebrow uses — because a group
+   * heading is a statement about the group, not a destination or a state. `sectionLabelTone` on `Root`
+   * moves it to `accent`, or to `subtle` for the grey it used to be. At label-sm on the rail's own
+   * surface (sunken in light, the flipped raised surface in dark): 4.45:1 light, 6.54:1 dark.
+   */
   .rdk-sidebar__section-label {
     margin: 0;
     padding: var(--rdk-space-100) var(--rdk-space-300) var(--rdk-space-200);
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-fg-label);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: var(--rdk-font-weight-label-sm);
     letter-spacing: var(--rdk-letter-spacing-label-sm);
     line-height: var(--rdk-line-height-label-sm);
     text-transform: uppercase;
+  }
+
+  .rdk-sidebar__section-label[data-section-label-tone='accent'] {
+    color: var(--rdk-color-fg-accent);
+  }
+
+  /* The escape hatch: the grey this label used to be, for a heading that should recede. */
+  .rdk-sidebar__section-label[data-section-label-tone='subtle'] {
+    color: var(--rdk-color-fg-subtle);
   }
 
   .rdk-sidebar__list {

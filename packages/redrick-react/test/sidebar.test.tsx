@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Sidebar } from '../src/components/sidebar/sidebar.tsx';
@@ -150,6 +150,109 @@ describe('Sidebar', () => {
     expect(screen.queryByRole('button', { name: 'Expand navigation' })).not.toBeInTheDocument();
     // The footer is still there — the consumer keeps its layout and pinning, only the toggle is gone.
     expect(document.querySelector('.rdk-sidebar__footer')).toBeTruthy();
+  });
+});
+
+describe('the rail chip reads the row it is over', () => {
+  const rail = () =>
+    render(
+      <Sidebar.Root
+        defaultCollapsed
+        footer={
+          <>
+            <Sidebar.Item
+              label='Notifiche'
+              icon={<span />}
+            />
+            <Sidebar.Item
+              href='/proponi'
+              label='Proponi una modifica'
+              icon={<span />}
+            />
+          </>
+        }
+      >
+        <Sidebar.Section label='Workspace'>
+          <Sidebar.Item
+            href='/deploys'
+            icon={<span />}
+            label='Deploys'
+          />
+        </Sidebar.Section>
+      </Sidebar.Root>,
+    );
+
+  const chipIn = (container: HTMLElement) => {
+    const chip = container.querySelector('[role=tooltip]');
+    if (!chip) throw new Error('the rail has no chip');
+    return chip;
+  };
+
+  it('gives a footer row the same chip text as a nav row', () => {
+    const { container } = rail();
+    const chip = chipIn(container);
+
+    // The nav row is the control: this half already worked before the footer was covered.
+    fireEvent.pointerOver(screen.getByRole('link', { name: 'Deploys' }));
+    expect(chip.textContent).toBe('Deploys');
+
+    fireEvent.pointerOut(screen.getByRole('link', { name: 'Deploys' }), { relatedTarget: document.body });
+    expect(chip.textContent).toBe('');
+
+    fireEvent.pointerOver(screen.getByRole('button', { name: 'Notifiche' }));
+    expect(chip.textContent).toBe('Notifiche');
+    expect(chip).toHaveAttribute('data-visible', 'true');
+  });
+
+  it('gives a footer link the same chip on focus, not only on hover', () => {
+    const { container } = rail();
+    const chip = chipIn(container);
+
+    fireEvent.focusIn(screen.getByRole('link', { name: 'Proponi una modifica' }));
+    expect(chip.textContent).toBe('Proponi una modifica');
+    expect(chip).toHaveAttribute('data-visible', 'true');
+  });
+
+  it("does not leave the nav row's chip behind when the pointer lands on a footer row", () => {
+    const { container } = rail();
+    const chip = chipIn(container);
+    const navRow = screen.getByRole('link', { name: 'Deploys' });
+
+    fireEvent.pointerOver(navRow);
+    // Pointer-out of the nav row carries the row it is going to: whatever happens next, the chip
+    // may not keep reading "Deploys".
+    fireEvent.pointerOut(navRow, { relatedTarget: screen.getByRole('button', { name: 'Notifiche' }) });
+    fireEvent.pointerOver(screen.getByRole('button', { name: 'Notifiche' }));
+
+    expect(chip.textContent).not.toBe('Deploys');
+    expect(chip.textContent).toBe('Notifiche');
+  });
+});
+
+describe('the section label is a role with a lever', () => {
+  const sectionLabel = (tone?: 'label' | 'accent' | 'subtle') => {
+    const { container } = render(
+      <Sidebar.Root sectionLabelTone={tone}>
+        <Sidebar.Section label='Workspace'>
+          <Sidebar.Item
+            href='/deploys'
+            label='Deploys'
+          />
+        </Sidebar.Section>
+      </Sidebar.Root>,
+    );
+    const label = container.querySelector('.rdk-sidebar__section-label');
+    if (!label) throw new Error('the section has no label');
+    return label;
+  };
+
+  it('defaults to the label role, the ink the page eyebrow uses', () => {
+    expect(sectionLabel()).toHaveAttribute('data-section-label-tone', 'label');
+  });
+
+  it('takes a tone from the consumer', () => {
+    expect(sectionLabel('accent')).toHaveAttribute('data-section-label-tone', 'accent');
+    expect(sectionLabel('subtle')).toHaveAttribute('data-section-label-tone', 'subtle');
   });
 });
 
