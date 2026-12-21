@@ -81,7 +81,14 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(function PageHead
       {...(props as HTMLAttributes<HTMLElement>)}
     >
       {breadcrumbs ? <div {...part('rdk-page__breadcrumbs')}>{breadcrumbs}</div> : null}
-      {eyebrow ? <span {...part('rdk-page__eyebrow')}>{eyebrow}</span> : null}
+      {eyebrow ? (
+        <span
+          {...part('rdk-page__eyebrow')}
+          data-role='overline'
+        >
+          {eyebrow}
+        </span>
+      ) : null}
       <div {...part('rdk-page__title-row')}>
         <div {...part('rdk-page__titles')}>
           <h1 {...part('rdk-page__title')}>{title}</h1>

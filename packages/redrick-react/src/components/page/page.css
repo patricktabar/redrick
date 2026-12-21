@@ -40,12 +40,8 @@
    * the quiet second voice that belongs to the palette without competing with the accent or borrowing a semantic tone.
    */
   .rdk-page__eyebrow {
+    /* The type comes from the overline role; this only decides what colour a page label is. */
     color: var(--rdk-color-fg-label);
-    font-family: var(--rdk-font-family-sans);
-    font-size: var(--rdk-font-size-label-sm);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .rdk-page__title-row {

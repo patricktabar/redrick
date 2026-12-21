@@ -33,6 +33,18 @@ describe('Page.Header eyebrow', () => {
     if (rule) expect(rule).toContain('--rdk-color-fg-label');
   });
 
+  it('takes the overline role, so the caps and tracking are not retyped here', () => {
+    const { container } = render(
+      <Page.Root>
+        <Page.Header
+          eyebrow='Configurazioni'
+          title='Impostazioni'
+        />
+      </Page.Root>,
+    );
+    expect(container.querySelector('[data-rdk-part="page__eyebrow"]')?.getAttribute('data-role')).toBe('overline');
+  });
+
   it('leaves the title as the only h1', () => {
     const { container } = render(
       <Page.Root>

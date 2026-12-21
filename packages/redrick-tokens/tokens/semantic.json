@@ -964,6 +964,11 @@
     }
   },
   "letterSpacing": {
+    "overline": {
+      "$type": "dimension",
+      "$value": "0.08em",
+      "$description": "Tracking for the overline role. Wider than label-sm's 0.046em because the caps have no lowercase to carry the eye between them: at 11px the letters read as separate marks and the line needs air. It is the one role where the tracking is part of the identity, not a refinement of the family's spacing."
+    },
     "display-lg": {
       "$type": "dimension",
       "$value": "-0.004em"

@@ -28,9 +28,9 @@
   },
   "redrick-react": {
     "js": 150016,
-    "css": 111616,
+    "css": 112640,
     "assets": 94720,
-    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives \u2014 the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips. css 108k -> 109k for the Select trailing slot: the content and tick elements, the detail rule and the tabular numerals",
+    "note": "devtools is opt-in and excluded; the rest is API surface a consumer really receives — the vocabularies exported for Storybook argTypes, the multiple-mode pickers, Editable, TransferList, Stepper, Grid, AppShell/Sidebar, Pagination, SpeedDial, the pattern textures, the 47 base icons and the effects layer. js 141.6k -> 143k and assets 91.5k -> 92.5k on the release that added data-rdk-part: the part() helper, the devtools pair, the DOM-contract page and 792 marker sites across 105 families. js 146.0k -> 146.5k and css 107.4k -> 108k for three consumer-surfaced defects: the grouped field's second focus ring, the autofill cover (inset shadow plus its reduced-motion-guarded transition), and the nullable time on month chips. css 108k -> 109k for the Select trailing slot: the content and tick elements, the detail rule and the tabular numerals. css 109k -> 110k for the overline role: one rule that replaced the same four declarations in three components",
     "exclude": [
       "dist/devtools/"
     ]
@@ -47,8 +47,8 @@
   },
   "redrick-tokens": {
     "js": 4096,
-    "css": 234496,
+    "css": 236544,
     "assets": 49152,
-    "note": "css 224k -> 229k and assets 44k -> 48k for the support colour: every one of the fourteen themes now carries --rdk-color-support-10 and the fg.label alias, and DESIGN.md documents the role. Fourteen variants x two declarations is the whole of the growth; shortening the preset description clawed back 0.4k"
+    "note": "css 224k -> 229k and assets 44k -> 48k for the support colour: every one of the fourteen themes now carries --rdk-color-support-10 and the fg.label alias, and DESIGN.md documents the role. Fourteen variants x two declarations is the whole of the growth; shortening the preset description clawed back 0.4k. css 229k -> 231k for --rdk-letter-spacing-overline: one value plus its description, carried into every theme file"
   }
 }
