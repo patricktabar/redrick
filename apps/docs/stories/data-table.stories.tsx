@@ -523,3 +523,54 @@ function AddRowDemo() {
 export const AddRow: Story = {
   render: () => <AddRowDemo />,
 };
+
+/**
+ * The slot beside a single filled row, which is the comparison the treatment is judged on. The filled
+ * row is a 40px line of data; the slot under it is a dashed box in the accent wash, 4px inside the
+ * frame, centred behind a leading `+` — the family's only dashed rule, and the reason «Aggiungi riga»
+ * reads as a target rather than as the table's last line.
+ */
+function AddRowBesideAFilledRow() {
+  return (
+    <div style={{ maxInlineSize: '52rem' }}>
+      <DataTable
+        label='One deployment, with a row being created under it'
+        data={rows.slice(0, 1)}
+        columns={columns}
+        rowHeaderColumn='name'
+        getRowId={(row: Deployment) => row.id}
+        addRow={{
+          label: 'New deployment',
+          onConfirm: () => {},
+          renderEditor: ({ cancel }) => (
+            <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--rdk-space-100)' }}>
+              <TextField.Root>
+                <TextField.Label>Name</TextField.Label>
+                <TextField.Control placeholder='apollo · production' />
+              </TextField.Root>
+              <Button
+                type='submit'
+                size='sm'
+              >
+                Create
+              </Button>
+              <Button
+                type='button'
+                size='sm'
+                emphasis='outline'
+                onPress={cancel}
+              >
+                Cancel
+              </Button>
+            </div>
+          ),
+        }}
+      />
+    </div>
+  );
+}
+
+export const AddRowBesideAFilledRowStory: Story = {
+  name: 'AddRow, beside a filled row',
+  render: () => <AddRowBesideAFilledRow />,
+};
