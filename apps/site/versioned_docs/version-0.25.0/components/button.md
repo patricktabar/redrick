@@ -47,6 +47,14 @@ block, surface has a border, outline has only a border, ghost is text. That is w
 it at every size; `shape='circle'` keeps the same box with a full radius. An icon-only button needs
 `aria-label` — its child is decorative, and a button with no accessible name is announced as "button".
 
+The child goes into the **icon slot**, not the label box: the label carries the control's line-height, and an inline SVG
+sits on that line's baseline, so an icon routed through the label is drawn about 2px above the centre of a 28px square — the
+"the icon looks off" bug. The slot has no line box (`line-height: 0`) and the SVG is `display: block`, so the ink is
+centred by geometry rather than by the font.
+
+Pass an icon from `@patricktabar/redrick-react/icons`, not a character. A glyph's ink box is not its layout box — `⋯`
+measures 0.9px below the centre of the same square, whatever the container does.
+
 <Canvas name="IconOnly" family="button" />
 
 ## Pending

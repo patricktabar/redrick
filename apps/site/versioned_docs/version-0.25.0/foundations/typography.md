@@ -41,6 +41,11 @@ Individually exported lookups (`inter-latin-wght.woff2` and friends) exist for b
 
 Georgia stays in the stack as the machine fallback: it costs nothing and covers the case where no
 stylesheet is imported.
+
+Each role then reads one of those three slots:
+
+| Token | Stack |
+| --- | --- |
 | `--rdk-font-family-display-lg` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-md` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-sm` | `var(--rdk-font-family-serif)` |
@@ -64,6 +69,42 @@ stylesheet is imported.
 | `--rdk-font-family-title` | `var(--rdk-font-family-title-lg)` |
 | `--rdk-font-family-metric` | `var(--rdk-font-family-title-lg)` |
 
+### A theme may bind any role to its own face
+
+Those three slots are the **default**, not a ceiling. A theme's `typography` accepts a `roles` map — a role id
+from the table above, and the stack that role should take:
+
+```json
+{
+  "typography": {
+    "sans": "'Inter', ui-sans-serif, system-ui, sans-serif",
+    "serif": "'Source Serif 4', Georgia, serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace",
+    "roles": {
+      "display-lg": "'Newsreader', Georgia, serif",
+      "body-md": "'Literata', Georgia, serif"
+    }
+  }
+}
+```
+
+`generateTheme` emits `--rdk-font-family-display-lg` and `--rdk-font-family-body-md` with those stacks, and
+leaves every other role on its slot. That is the point: **display and body are different reading tasks** — a
+masthead at 4rem is scanned for shape, a paragraph at 1rem is read line by line — so a theme can set a display
+serif with a strong contrast and a body serif built to survive a long measure, and they need not be the same
+face.
+
+What stays true:
+
+- **A role that says nothing changes nothing.** With no `roles` entry the emitted stylesheet is byte-identical
+  to one generated before this field existed, so every theme written until now renders the same.
+- **A typo is an error.** Keys are the role ids above (`display-lgg` is rejected), because a silently ignored
+  entry would render the default face and look like the theme did not apply.
+- **`overline` has no family token of its own** — it inherits `label-sm`'s family and differs by case and
+  tracking, so a `roles.overline` entry is accepted but emits nothing.
+- **Aliases follow.** `body-sm`, `body`, `control`, `label`, `title`, `display` and `metric` are aliases of
+  another role; overriding `body-md` moves `body-sm` with it.
+
 ## Role scale
 
 | Role | Size | Line height | Weight |
@@ -81,6 +122,7 @@ stylesheet is imported.
 | `label-lg` | `var(--rdk-font-size-md)` | `1.429` | `var(--rdk-font-weight-medium)` |
 | `label-md` | `var(--rdk-font-size-xs)` | `1.333` | `var(--rdk-font-weight-medium)` |
 | `label-sm` | `var(--rdk-font-size-2xs)` | `1.455` | `var(--rdk-font-weight-medium)` |
+| `overline` | `var(--rdk-font-size-label-sm)` | `var(--rdk-line-height-label-sm)` | `var(--rdk-font-weight-label-sm)` |
 | `code` | `var(--rdk-font-size-md)` | `1.5` | `var(--rdk-font-weight-regular)` |
 | `title-lg` | `var(--rdk-font-size-headline-sm)` | `var(--rdk-line-height-headline-sm)` | `var(--rdk-font-weight-headline-sm)` |
 | `body-sm` | `var(--rdk-font-size-body-md)` | `var(--rdk-line-height-body-md)` | `var(--rdk-font-weight-body-md)` |
@@ -88,6 +130,21 @@ stylesheet is imported.
 | `body` | `var(--rdk-font-size-body-lg)` | `var(--rdk-line-height-body-lg)` | `var(--rdk-font-weight-body-lg)` |
 | `display` | `var(--rdk-font-size-display-sm)` | `var(--rdk-line-height-display-sm)` | `var(--rdk-font-weight-display-sm)` |
 | `title` | `var(--rdk-font-size-title-lg)` | `var(--rdk-line-height-title-lg)` | `var(--rdk-font-weight-title-lg)` |
+
+## The overline
+
+`overline` is the one role that is a *label for what follows*, not a sentence: the line above a page title, a card's eyebrow,
+a section name in a rail. It shares `label-sm`'s family, size and weight, and adds the two things that make caps read at
+11px — `text-transform: uppercase` and `letter-spacing: var(--rdk-letter-spacing-overline)` at `0.08em`, nearly twice
+`label-sm`'s `0.046em`, because caps have no lowercase to carry the eye between letters.
+
+Why a role and not a class on `label-sm`: `text-transform` is a transformation, not a value, so no token can carry it. That
+is the whole reason it exists in CSS — and putting it on the role is what stops the seven places that want an overline from
+each inventing its own weight and tracking. `Page.Header` and `Card.Header` both use it; before, they disagreed (500 vs 600,
+`0.04em` vs `0.08em`).
+
+It is a label, not a headline: it never wraps to a second line by design, never carries the `h1`, and takes
+`--rdk-color-fg-label` when it belongs to a palette and `--rdk-color-fg-muted` when it is describing a card.
 
 ## Raw steps
 

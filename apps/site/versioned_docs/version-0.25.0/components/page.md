@@ -25,6 +25,17 @@ It decides the **measure** (1200px by default, `wide` 1600px, `full` none), the 
 heading in the system allowed to be that loud: everything under it is a section, and a section is `title-*`
 in sans.
 
+## The eyebrow names the page, the trail names the path
+
+`eyebrow` renders a label above the title — the section, the record type, the workspace. It is deliberately not a
+breadcrumb: a page can carry both, and they answer different questions ("where am I in the app" versus "what is this").
+It is uppercase, tracked `0.08em`, and it takes `--rdk-color-fg-label`, the family's **support colour**: a quieter second
+voice computed from the palette's own accent, never a semantic tone. A family whose accent is a neutral (graphite) takes a
+step of its own ramp instead.
+
+The eyebrow never becomes the `h1` and never repeats it: if the label and the title say the same word, the label is
+decoration.
+
 ## Rules
 
 - **One `h1` per page.** The header owns it; a section heading that needs to look like a title is a `Heading`

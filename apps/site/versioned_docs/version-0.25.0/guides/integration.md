@@ -24,8 +24,24 @@ Cascade layers decide most of this, but the unlayered rules — density and `pre
 on order, so keep it fixed:
 
 ```ts
+// 1. faces first: a @font-face declared after the tokens still wins, but a family fallback that
+//    resolves before the face loads paints the wrong metrics for one frame
+import '@patricktabar/redrick-fonts/figtree.css';
+import '@patricktabar/redrick-fonts/geist-mono.css';
 
+// 2. the scale, then the colours: tokens.css carries type, space, radii and the defaults
+import '@patricktabar/redrick-tokens/tokens.css';
+//    one theme file when the product has one look, themes/index.css when it offers a switcher
+import '@patricktabar/redrick-tokens/themes/ember-light.css';
+
+// 3. the families you install
+import '@patricktabar/redrick-react/styles.css';
+import '@patricktabar/redrick-react-charts/styles.css';
+import '@patricktabar/redrick-data-table/styles.css';
 ```
+
+`styles.css` is the single bundle; every family also ships its own sheet at
+`@patricktabar/redrick-react/<family>/styles.css` if you would rather pay only for what renders.
 
 `themes/index.css` imports all twenty-six variants in one line if you offer a switcher; importing one theme
 file is what a product without a switcher should do.
@@ -116,3 +132,41 @@ The same `'use client'` rule does not apply (Remix has no RSC), but the first-pa
 | Charts ignore the theme | the charts stylesheet is missing, or the chart tokens were overridden by hand |
 | "You're importing a component that needs `useState`" | a family imported from a server component: move it behind `'use client'` |
 | Fonts are the browser default | the `redrick-fonts` stylesheets are not imported before `tokens.css` |
+| Your stylesheet removes a DS state — a focus ring, a border, a hover | unlayered CSS beats every cascade layer, whatever the specificity: see *Before you report a bug* in **DOM contract** |
+| A part is the wrong width, or its line stops short | the parent shrink-wraps it — a `flex`/`justify-between` row, not the family: same section |
+
+## A global focus outline, and a compound control
+
+An app usually carries one global `:focus-visible` outline so that native markup — an `<a>`, a stray `<input>` — is never
+focusable and invisible. Redrick cannot ask you to drop it, and you cannot exclude Redrick by class name: `:not(.rdk-*)` is
+forbidden here, and a `:not()` listing our classes breaks on the first rename.
+
+The system marks the parts instead. Every part that takes part in a focus ring carries `data-rdk-focus`:
+
+- `data-rdk-focus="container"` — the part draws the ring on behalf of everything inside it: a field group, a combobox group,
+  the tags-input frame, the pin frame, the token-field shell.
+- `data-rdk-focus="control"` — the part owns a ring of its own: every single control we ship (a button, a link, a checkbox,
+  a radio, a switch, a slider, a tab, a menu item, a tree or list-box option, a segmented option, a row that takes focus, a
+  date, number, time or search field with no group), and the inner part of a compound control (the field control, the
+  combobox input and toggle, the tags entry, the pin input).
+
+So the exclusion is one selector, and it never mentions a class:
+
+```css
+:where(:focus-visible):not([data-rdk-focus]) {
+  outline: 2px solid var(--rdk-color-focus-ring);
+  outline-offset: 2px;
+}
+```
+
+When both parts of a compound are focused — which is what happens on every click, since the browser matches the inner input
+tightly and the wrapper is what the user sees — **the container wins**. The rule ships with the library
+(`redrick-react/styles.css` imports `styles/focus-ownership.css`), so a control inside a container stops painting its own
+outline; you do not need to know which element the family focused, and you should not write a second rule for it.
+
+Every part now carries the marker, single controls included — a button, a link, a checkbox, a switch, a slider, a tab, a
+menu item, a segmented option, a bare date or search field — so `:where(:focus-visible):not([data-rdk-focus])` is the
+complete answer: it outlines exactly the app's own markup, there is no Redrick-scoped selector left to write, and no family
+list to keep in step. A new family is held to it by `focus-marker-coverage.test.ts`, which derives the list from the
+stylesheets rather than trusting this page.
+
