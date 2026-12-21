@@ -29,9 +29,17 @@ const events: ScheduleEvent[] = [
   { id: 'i', title: 'Rilievo in cantiere', start: at(16, 17), end: at(16, 17, 30), tone: 'info' },
 ];
 
-function Surface({ view = 'month' as const, weekDays }: { view?: 'day' | 'week' | 'month'; weekDays?: number }) {
+function Surface({
+  view = 'month' as const,
+  weekDays,
+  events: source = events,
+}: {
+  view?: 'day' | 'week' | 'month';
+  weekDays?: number;
+  events?: ScheduleEvent[];
+}) {
   const schedule = useSchedule({
-    events,
+    events: source,
     defaultView: view,
     defaultAnchor: anchor,
     now,
@@ -193,5 +201,97 @@ describe('Schedule', () => {
     expect(container.querySelectorAll('.rdk-schedule__event[data-selected]')).toHaveLength(1);
     fireEvent.click(block!);
     expect(container.querySelectorAll('.rdk-schedule__event[data-selected]')).toHaveLength(0);
+  });
+});
+
+/**
+ * `meta` is drawn by the block and omitted by a chip on purpose: a month cell holds two or three single-line
+ * chips, so a second line would cost the cell a chip. The chip carries the value in its native `title` instead.
+ * These fixtures keep one event of each shape — timed with meta, timed without, all-day with — on one month.
+ */
+const metaEvents: ScheduleEvent[] = [
+  {
+    id: 'm1',
+    title: 'Sopralluogo Querceta',
+    start: at(7, 9),
+    end: at(7, 10, 30),
+    tone: 'info',
+    meta: 'via Aurelia 18',
+  },
+  { id: 'm2', title: 'Fattura 042/2026', start: at(7, 9), end: at(7, 10, 45), tone: 'info' },
+  {
+    id: 'm3',
+    title: 'DURC in scadenza',
+    start: at(11, 0),
+    end: at(12, 0),
+    allDay: true,
+    tone: 'warning',
+    meta: 'scade il 15/12',
+  },
+];
+
+const chipFor = (container: HTMLElement, text: string) =>
+  [...container.querySelectorAll('.rdk-schedule__chip')].find((node) => node.textContent?.includes(text));
+
+describe('Schedule chips and meta', () => {
+  it('keeps meta out of a timed month chip and puts it in the tooltip', () => {
+    const { container } = render(<Surface events={metaEvents} />);
+    const chip = chipFor(container, 'Sopralluogo');
+    expect(chip).toBeTruthy();
+    // The line is the dot, the time and the title — the label itself never carries the meta.
+    expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('Sopralluogo Querceta');
+    expect(chip?.textContent).not.toContain('via Aurelia 18');
+    expect(chip?.querySelector('.rdk-schedule__event-meta')).toBeNull();
+    // Dot, time, label: three children, the same three the chip had before the tooltip. No second line.
+    expect(chip?.children).toHaveLength(3);
+    // …and the value is one hover away: title, the time the chip draws, then the meta.
+    expect(chip?.getAttribute('title')).toBe('Sopralluogo Querceta · 09:00 · via Aurelia 18');
+  });
+
+  it('gives a month all-day chip the title and the meta, and no second line', () => {
+    const { container } = render(<Surface events={metaEvents} />);
+    const chip = chipFor(container, 'DURC');
+    expect(chip).toBeTruthy();
+    expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('DURC in scadenza');
+    expect(chip?.textContent).not.toContain('scade il 15/12');
+    expect(chip?.querySelector('.rdk-schedule__chip-time')).toBeNull();
+    // Dot and label, and nothing else: the meta did not become a third child.
+    expect(chip?.children).toHaveLength(2);
+    // No time on an all-day chip, so the tooltip is exactly `title · meta`.
+    expect(chip?.getAttribute('title')).toBe('DURC in scadenza · scade il 15/12');
+  });
+
+  it('gives an all-day row chip the title and the meta in its tooltip', () => {
+    const { container } = render(<Surface view='week' events={metaEvents} />);
+    const chip = chipFor(container, 'DURC');
+    expect(chip?.className).toContain('rdk-schedule__chip--allday');
+    expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('DURC in scadenza');
+    expect(chip?.getAttribute('title')).toBe('DURC in scadenza · scade il 15/12');
+  });
+
+  it('tooltips the title alone on a chip whose event has no meta, with no dangling separator', () => {
+    const { container } = render(<Surface events={metaEvents} />);
+    const chip = chipFor(container, 'Fattura');
+    expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('Fattura 042/2026');
+    expect(chip?.getAttribute('title')).toBe('Fattura 042/2026 · 09:00');
+  });
+
+  it('drops a non-text meta from the tooltip instead of announcing an object', () => {
+    // `meta` is a ReactNode; a native tooltip can only carry text, so an element stays with the block.
+    const elementMeta: ScheduleEvent[] = [
+      { id: 'x', title: 'Rilievo in cantiere', start: at(7, 9), end: at(7, 10), meta: <span>Forte dei Marmi</span> },
+    ];
+    const { container } = render(<Surface events={elementMeta} />);
+    const chip = chipFor(container, 'Rilievo');
+    expect(chip?.getAttribute('title')).toBe('Rilievo in cantiere · 09:00');
+    expect(chip?.getAttribute('title')).not.toContain('object');
+  });
+
+  it('still draws meta as the block second line, which is why the type keeps it', () => {
+    const { container } = render(<Surface view='week' events={metaEvents} />);
+    const block = [...container.querySelectorAll('.rdk-schedule__event')].find((node) =>
+      node.textContent?.includes('Sopralluogo'),
+    );
+    expect(block?.querySelector('.rdk-schedule__event-meta')?.textContent).toBe('09:00 · via Aurelia 18');
   });
 });

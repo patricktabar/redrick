@@ -39,6 +39,8 @@ const events: ScheduleEvent[] = [
     tone: 'info',
     meta: 'via Aurelia 18',
   },
+  // The 8th carries both shapes in one month cell: `Preventivo Rossi` has a `meta`, `Fattura 042/2026` does not,
+  // and the two chips read the same height. The meta is in the tooltip — the block on the week view draws it.
   {
     id: 'preventivo',
     title: 'Preventivo Rossi',
@@ -63,7 +65,14 @@ const events: ScheduleEvent[] = [
     tone: 'info',
     meta: 'Forte dei Marmi',
   },
-  { id: 'formazione', title: 'Formazione sicurezza', start: at(12, 0), end: at(13, 0), allDay: true },
+  {
+    id: 'formazione',
+    title: 'Formazione sicurezza',
+    start: at(12, 0),
+    end: at(13, 0),
+    allDay: true,
+    meta: 'sede di Viareggio',
+  },
   { id: 'saldo', title: 'Saldo acconto', start: at(15, 15), end: at(15, 15, 30), tone: 'danger' },
   { id: 'ordine', title: 'Ordine materiali', start: at(16, 9), end: at(16, 9, 45) },
   { id: 'firma', title: 'Firma contratto', start: at(16, 12), end: at(16, 13), tone: 'success' },
@@ -106,6 +115,11 @@ function Surface({ view, hourHeight }: { view?: 'day' | 'week' | 'month'; hourHe
   );
 }
 
+/**
+ * The month. The 8th carries `Preventivo Rossi` (with `meta`) beside `Fattura 042/2026` (without) in one cell:
+ * both chips are one line and the same height, because a chip never draws `meta` — hover either one and the
+ * tooltip carries `title · meta`. `Formazione sicurezza`, all-day on the 12th, does the same.
+ */
 export const Playground: Story = {
   render: () => <Surface />,
 };
