@@ -41,9 +41,18 @@ export const Playground: Story = {
 export const Edges: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
-      <Pagination.Root page={1} pageCount={20} />
-      <Pagination.Root page={20} pageCount={20} />
-      <Pagination.Root page={1} pageCount={1} />
+      <Pagination.Root
+        page={1}
+        pageCount={20}
+      />
+      <Pagination.Root
+        page={20}
+        pageCount={20}
+      />
+      <Pagination.Root
+        page={1}
+        pageCount={1}
+      />
     </div>
   ),
 };
@@ -81,4 +90,30 @@ export const Compact: Story = {
       compact
     />
   ),
+};
+
+/**
+ * A keyset list: the core sent a next cursor and no total, so there is no page to number. Two steps and
+ * the size selector stay; the numbers, the range line and the goto field are gone rather than faked.
+ */
+export const Keyset: Story = {
+  render: () => {
+    const [pageSize, setPageSize] = useState(20);
+    return (
+      <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
+        <Pagination.Root
+          mode='keyset'
+          hasNext
+          hasPrev
+          pageSize={pageSize}
+          onPageSizeChange={setPageSize}
+          onNext={() => {}}
+          onPrev={() => {}}
+        />
+        <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)' }}>
+          No page count was invented: the cursor moves the list, and the size selector is the only tool.
+        </p>
+      </div>
+    );
+  },
 };

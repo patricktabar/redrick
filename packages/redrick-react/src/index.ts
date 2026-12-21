@@ -63,8 +63,10 @@ export {
   Pagination,
   paginationRange,
   type PaginationEntry,
-  type PaginationProps,
+  type PaginationKeysetProps,
   type PaginationLabels,
+  type PaginationPagedProps,
+  type PaginationProps,
 } from './components/pagination/index.ts';
 export { Skeleton, type SkeletonProps } from './components/skeleton/index.ts';
 export { Keyboard, type RedrickKeyboardProps } from './components/keyboard/index.ts';

@@ -29,7 +29,21 @@ export interface PaginationLabels {
   range: (from: number, to: number, total: number) => string;
 }
 
-export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'children'> {
+interface PaginationSharedProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'children'> {
+  /** Rows per page. Needed for the range line and the size selector. */
+  pageSize?: number;
+  /** Uncontrolled starting page size. Defaults to 10. */
+  defaultPageSize?: number;
+  /** Sizes offered by the selector. The selector only renders when `onPageSizeChange` is passed. */
+  pageSizeOptions?: number[];
+  onPageSizeChange?: (pageSize: number) => void;
+  size?: PaginationSize;
+  labels?: Partial<PaginationLabels>;
+  className?: string;
+}
+
+export interface PaginationPagedProps extends PaginationSharedProps {
+  mode?: 'paged';
   /** Controlled current page, 1-based. Omit for `defaultPage` behaviour. */
   page?: number;
   /** Uncontrolled starting page. Defaults to 1. */
@@ -42,13 +56,6 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
    * When the whole set fits, every page is shown and this changes nothing.
    */
   siblingCount?: number;
-  /** Rows per page. Needed for the range line and the size selector. */
-  pageSize?: number;
-  /** Uncontrolled starting page size. Defaults to 10. */
-  defaultPageSize?: number;
-  /** Sizes offered by the selector. The selector only renders when `onPageSizeChange` is passed. */
-  pageSizeOptions?: number[];
-  onPageSizeChange?: (pageSize: number) => void;
   /** Total rows. With it, the range line ("Showing 21–40 of 312") is stated once, beside the control. */
   total?: number;
   /** Render numbers as anchors when the caller can build the URL for a page. */
@@ -57,10 +64,32 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
   compact?: boolean;
   /** Hide the goto field. It is on by default: the complete form. */
   showGoto?: boolean;
-  size?: PaginationSize;
-  labels?: Partial<PaginationLabels>;
-  className?: string;
+  hasNext?: never;
+  hasPrev?: never;
+  onNext?: never;
+  onPrev?: never;
 }
+
+export interface PaginationKeysetProps extends PaginationSharedProps {
+  mode: 'keyset';
+  /** Whether the core returned a next cursor. */
+  hasNext: boolean;
+  hasPrev: boolean;
+  onNext: () => void;
+  onPrev: () => void;
+  pageCount?: never;
+  page?: never;
+  defaultPage?: never;
+  onPageChange?: never;
+  siblingCount?: never;
+  total?: never;
+  hrefForPage?: never;
+  compact?: never;
+  showGoto?: never;
+}
+
+/** `Pagination.Root` props, discriminated by `mode`; the keyset arm takes no `pageCount`. */
+export type PaginationProps = PaginationPagedProps | PaginationKeysetProps;
 
 const DEFAULT_LABELS: PaginationLabels = {
   previous: 'Previous page',
@@ -263,6 +292,7 @@ const Next = forwardRef<HTMLElement, PaginationStepProps>(function PaginationNex
 
 const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   {
+    mode = 'paged',
     page,
     defaultPage = 1,
     pageCount,
@@ -279,17 +309,22 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     size = 'md',
     labels,
     className,
+    hasNext,
+    hasPrev,
+    onNext,
+    onPrev,
     ...props
   },
   ref,
 ) {
-  const count = Math.max(1, Math.floor(pageCount) || 1);
+  const isKeyset = mode === 'keyset';
+  const count = isKeyset ? 1 : Math.max(1, Math.floor(pageCount ?? 1) || 1);
   const [internalPage, setInternalPage] = useState(defaultPage);
   const [internalPageSize, setInternalPageSize] = useState(defaultPageSize);
   const [gotoEpoch, setGotoEpoch] = useState(0);
 
   const controlledPage = page !== undefined;
-  const current = clamp(Math.floor(controlledPage ? page : internalPage), 1, count);
+  const current = clamp(Math.floor(controlledPage ? (page as number) : internalPage), 1, count);
   const resolvedSize = Math.max(1, pageSize ?? internalPageSize);
   const copy: PaginationLabels = { ...DEFAULT_LABELS, ...labels };
 
@@ -326,6 +361,36 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const from = showRange ? (current - 1) * resolvedSize + 1 : 0;
   const to = showRange ? Math.min(current * resolvedSize, total as number) : 0;
 
+  const sizeSelector = onPageSizeChange ? (
+    <Select.Root
+      aria-label={copy.pageSize}
+      {...part('rdk-pagination__size')}
+      selectedKey={String(resolvedSize)}
+      onSelectionChange={(key: Key | Set<Key> | null) => {
+        if (key === null || key instanceof Set) return;
+        changePageSize(Number(key));
+      }}
+      size={size}
+    >
+      <Select.Label {...part('rdk-pagination__tool-label')}>{copy.pageSize}</Select.Label>
+      <Select.Trigger {...part('rdk-pagination__select')}>
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Popover>
+        <Select.List>
+          {pageSizeOptions.map((option) => (
+            <Select.Item
+              key={option}
+              id={String(option)}
+            >
+              {option}
+            </Select.Item>
+          ))}
+        </Select.List>
+      </Select.Popover>
+    </Select.Root>
+  ) : null;
+
   return (
     <nav
       ref={ref}
@@ -335,69 +400,92 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
       className={cx('rdk-pagination', className)}
       data-size={size}
     >
-      {compact ? <span {...part('rdk-pagination__summary')}>{copy.pageOf(current, count)}</span> : null}
+      {!isKeyset && compact ? <span {...part('rdk-pagination__summary')}>{copy.pageOf(current, count)}</span> : null}
 
       <ol {...part('rdk-pagination__pages')}>
-        {count > 1 ? (
-          <li>
-            <Previous
-              label={current > 1 ? `${copy.previous}, ${current - 1}` : copy.previous}
-              isDisabled={current <= 1}
-              href={hrefFor(current - 1)}
-              size={size}
-              onSelect={() => goTo(current - 1)}
-            />
-          </li>
-        ) : null}
+        {isKeyset ? (
+          <>
+            <li>
+              <Previous
+                label={copy.previous}
+                isDisabled={!hasPrev}
+                size={size}
+                onSelect={onPrev}
+              />
+            </li>
+            <li>
+              <Next
+                label={copy.next}
+                isDisabled={!hasNext}
+                size={size}
+                onSelect={onNext}
+              />
+            </li>
+          </>
+        ) : (
+          <>
+            {count > 1 ? (
+              <li>
+                <Previous
+                  label={current > 1 ? `${copy.previous}, ${current - 1}` : copy.previous}
+                  isDisabled={current <= 1}
+                  href={hrefFor(current - 1)}
+                  size={size}
+                  onSelect={() => goTo(current - 1)}
+                />
+              </li>
+            ) : null}
 
-        {count > 1 && !compact
-          ? entries.map((entry) =>
-              typeof entry === 'number' ? (
-                <li key={entry}>
-                  <Item
-                    page={entry}
-                    isCurrent={entry === current}
-                    href={hrefFor(entry)}
-                    size={size}
-                    onSelect={goTo}
-                  />
-                </li>
-              ) : (
-                <li key={entry}>
-                  <Ellipsis />
-                </li>
-              ),
-            )
-          : null}
+            {count > 1 && !compact
+              ? entries.map((entry) =>
+                  typeof entry === 'number' ? (
+                    <li key={entry}>
+                      <Item
+                        page={entry}
+                        isCurrent={entry === current}
+                        href={hrefFor(entry)}
+                        size={size}
+                        onSelect={goTo}
+                      />
+                    </li>
+                  ) : (
+                    <li key={entry}>
+                      <Ellipsis />
+                    </li>
+                  ),
+                )
+              : null}
 
-        {count === 1 ? (
-          <li>
-            <Item
-              page={1}
-              isCurrent
-              href={hrefFor(1)}
-              size={size}
-              onSelect={goTo}
-            />
-          </li>
-        ) : null}
+            {count === 1 ? (
+              <li>
+                <Item
+                  page={1}
+                  isCurrent
+                  href={hrefFor(1)}
+                  size={size}
+                  onSelect={goTo}
+                />
+              </li>
+            ) : null}
 
-        {count > 1 ? (
-          <li>
-            <Next
-              label={current < count ? `${copy.next}, ${current + 1}` : copy.next}
-              isDisabled={current >= count}
-              href={hrefFor(current + 1)}
-              size={size}
-              onSelect={() => goTo(current + 1)}
-            />
-          </li>
-        ) : null}
+            {count > 1 ? (
+              <li>
+                <Next
+                  label={current < count ? `${copy.next}, ${current + 1}` : copy.next}
+                  isDisabled={current >= count}
+                  href={hrefFor(current + 1)}
+                  size={size}
+                  onSelect={() => goTo(current + 1)}
+                />
+              </li>
+            ) : null}
+          </>
+        )}
       </ol>
 
-      {count > 1 ? (
+      {(isKeyset ? onPageSizeChange : count > 1) ? (
         <div {...part('rdk-pagination__tools')}>
-          {showRange ? (
+          {!isKeyset && showRange ? (
             <p
               {...part('rdk-pagination__range')}
               aria-live='polite'
@@ -406,37 +494,9 @@ const Root = forwardRef<HTMLElement, PaginationProps>(function Pagination(
             </p>
           ) : null}
 
-          {onPageSizeChange ? (
-            <Select.Root
-              aria-label={copy.pageSize}
-              {...part('rdk-pagination__size')}
-              selectedKey={String(resolvedSize)}
-              onSelectionChange={(key: Key | Set<Key> | null) => {
-                if (key === null || key instanceof Set) return;
-                changePageSize(Number(key));
-              }}
-              size={size}
-            >
-              <Select.Label {...part('rdk-pagination__tool-label')}>{copy.pageSize}</Select.Label>
-              <Select.Trigger {...part('rdk-pagination__select')}>
-                <Select.Value />
-              </Select.Trigger>
-              <Select.Popover>
-                <Select.List>
-                  {pageSizeOptions.map((option) => (
-                    <Select.Item
-                      key={option}
-                      id={String(option)}
-                    >
-                      {option}
-                    </Select.Item>
-                  ))}
-                </Select.List>
-              </Select.Popover>
-            </Select.Root>
-          ) : null}
+          {sizeSelector}
 
-          {showGoto ? (
+          {!isKeyset && showGoto ? (
             <div
               key={`${current}-${gotoEpoch}`}
               {...part('rdk-pagination__go')}
