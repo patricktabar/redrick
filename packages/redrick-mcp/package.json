@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-mcp",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Model Context Protocol server exposing Redrick tokens, families and theme generation.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {

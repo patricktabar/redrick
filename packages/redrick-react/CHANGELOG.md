@@ -1,5 +1,99 @@
 # @patricktabar/redrick-react
 
+## 0.23.0
+
+### Minor Changes
+
+- 15a9eeb: `@patricktabar/redrick-react/domain-icons`: twelve glyphs for the things a business has.
+  
+  A second module beside `icons`, so the chrome set stays 47 and a consumer can tree-shake the twelve: `IconBuilding`,
+  `IconBriefcase`, `IconBook`, `IconChat`, `IconShield`, `IconQuote`, `IconInvoice`, `IconReceipt`, `IconDelivery`,
+  `IconCertificate`, `IconUserPlus`, `IconOrderCheck`. The settings menu, the document families and the two actions that needed
+  a name now have one glyph each.
+  
+  The contract, written down and tested rather than left to the next author: **24-unit box, 2px stroke, round caps and joins, no
+  fill** — Lucide's geometry, because these sit in a row with the 47 and a 16-grid/1.5px glyph reads heavier at 16px than every
+  control in the library. The 16px rule is an optical check, not another grid. Interior joins never turn tighter than 2 units.
+  `currentColor` only: colour belongs to the label and the state, not the glyph.
+  
+  Two collisions ruled, and enforced by test where a name can carry it: **permissions is a shield, never a lock** (a lock is a
+  state), and **import is `IconUpload`** (download stays files leaving).
+  
+  `content/docs/foundations/iconography.md` carries the contract, the twelve, the rulings and what is deliberately absent;
+  `Foundations/Domain icons` renders all twelve at 16/20/24 in both schemes beside six chrome icons as the weight reference.
+- 8a18626: `Menu.SectionLabel` and `Menu.SectionDetail`, and a section header that lays out as a row.
+  
+  Two children in one header used to flow inline with nothing between them — an account name and a recovery prompt read as
+  `PATRICKAGGIUNGI UN INDIRIZZO` — because the block had padding and type but no layout. The header is now a flex row with a
+  gap and `space-between`, and the two slots name themselves: the label keeps the accent, the size and the tracking, the detail
+  drops the tracking and case and uses tabular numerals.
+  
+  A bare string as the only child still reads as a label, so existing markup keeps working; the parts are what makes a second
+  child a detail rather than more label.
+- 7c84276: The `overline` type role, and the two eyebrows that disagreed about it.
+  
+  `overline` is a label for what follows: the line above a page title, a card's eyebrow. It is `label-sm`'s family, size and
+  weight, with `text-transform: uppercase` and `letter-spacing: var(--rdk-letter-spacing-overline)` — a new token at `0.08em`,
+  almost twice `label-sm`'s `0.046em`, because caps have no lowercase to carry the eye between letters.
+  
+  It exists because `text-transform` is a transformation, not a value: no design token can carry it, so the role has to live in
+  CSS. That is also what stops each place that wants an overline from inventing its own numbers — `Page.Header` used weight 600
+  and `0.08em`, `Card.Header` used 500 and `0.04em`. Both now use the role.
+  
+  `Text` accepts `role='overline'`; `TEXT_ROLES` includes it. Visible change: a card's eyebrow is now heavier and more tracked
+  than it was — the two headers agree, which is the point.
+- 6c53749: `Select.ItemDetail`, and one trailing edge for an option.
+  
+  The multi-select tick moves from `::after` to a real element in a slot the family owns, so a consumer's detail and the tick
+  can be ordered: detail first, tick after it. `Select.ItemDetail` is the detail — muted, `label-sm`, tabular numerals so a
+  column of counts lines up.
+  
+  The tick is rendered in every variant and hidden until selected, so a filter that grows from single-select to multiple keeps
+  the same markup instead of moving its children around.
+- bde30c7: A sidebar row can act, and the collapse toggle can be handed over.
+  
+  - **`Sidebar.Item` without `href` renders a button.** Same box, tokens, radius and `data-rdk-part` as a link row; no
+    `aria-current`, because an acting row is not a destination. «Notifiche» and «Proponi una modifica» open a panel, and the
+    only ways to do that before were a lookalike `Button` or an anchor that lies about being a link.
+  - **`showCollapseToggle` on `Root` or `Footer`** (default `true`). An app whose collapse control lives in the top bar sets it
+    `false` and keeps the footer's layout and pinning instead of composing a replacement div.
+  - **`RowStates` story**: current, current-plus-focus, hover (as a specimen) and an acting row, side by side in both schemes —
+    the three treatments are accent-adjacent and prose could not settle them. Docs carry the same table.
+  
+  Hover is shown by setting the attribute the stylesheet keys on, because a rendered story cannot hold a pointer; everything
+  else is the real component.
+- 4c192fc: A support colour per family, and the eyebrow that uses it.
+  
+  Every preset now carries `color.support.10` — a quieter second voice resolved from its own accent (+40° on the warm side
+  at the eyebrow's lightness, nudged clear of the semantic ramps), and a step of its own ramp where the accent is a neutral.
+  `--rdk-color-fg-label` aliases it, so a label belongs to the family it is printed in instead of borrowing the accent or a
+  semantic tone.
+  
+  `Page.Header` gains an `eyebrow` slot, and `.rdk-page__eyebrow` is the overline style: sans, `label-sm`, `0.08em`
+  tracking, uppercase. `Avatar` and the tone roles are untouched.
+
+### Patch Changes
+
+- 2547c83: An icon-only button centres its icon.
+  
+  `isIconOnly` routed its child through the label box, which carries the control's `line-height`. An inline SVG sits on that
+  line's baseline, so the icon was drawn about 2px above the centre of the square (measured at 28px: `-2.08px`, and the
+  character `⋯` was 0.9px low for the same reason — its ink box is not its layout box). The child now goes into the icon slot,
+  which has no line box and centres the SVG by geometry: measured offset `0`.
+  
+  No API change. A `Button` with children and a label is untouched; only the `isIconOnly` branch differs, and it still needs
+  `aria-label`.
+- f014f4f: Three defects a consumer surfaced, each fixed where it was reported rather than in the app that hit it.
+  
+  `TextField`: a focused control inside a `Field.Group` painted its own 1px `box-shadow` ring on top of the group's rounded one, so one control showed two rings — the family's focus language saying two things. The group rule clears the control's `border` and `outline` but now also its `box-shadow`, and the `[data-focus-visible]` variant is restated beside it so the suppression reads as deliberate if the rules are ever reordered.
+  
+  `Schedule`: the month grid rendered `allDay` events as timed chips at `00:00`, while week and day views sent the same event to the all-day lane — one event, two readings depending on the view. The time is now computed only for timed events and the `title` attribute follows. `schedule.md` gains the half prose can prevent: an all-day event's `end` is **exclusive** (`start: D 00:00`, `end: D+1 00:00`), and `end = start` is a zero-length entry.
+  
+  `TextField`: autofilled controls wear their own background again. Chrome ignores `background` for autofilled fields, so the cover is a 1000px inset shadow filled with the control's own colour, with the `:focus` and `[data-focus-visible]` variants listed so the ring survives autofill — and Firefox's instant-transition half offered only under `prefers-reduced-motion: no-preference`.
+- Updated dependencies [7c84276]
+- Updated dependencies [4c192fc]
+  - @patricktabar/redrick-tokens@0.23.0
+
 ## 0.22.0
 
 ### Patch Changes

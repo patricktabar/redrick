@@ -93,6 +93,20 @@
       }
     ]
   },
+  "iconography": {
+    "title": "Foundations/Domain icons",
+    "docs": null,
+    "stories": [
+      {
+        "name": "Sheet",
+        "id": "foundations-domain-icons--sheet"
+      },
+      {
+        "name": "Collisions",
+        "id": "foundations-domain-icons--collisions"
+      }
+    ]
+  },
   "icons": {
     "title": "Foundations/Icons",
     "docs": null,

@@ -1,5 +1,13 @@
 # @patricktabar/redrick-themes
 
+## 0.23.0
+
+### Patch Changes
+
+- Updated dependencies [7c84276]
+- Updated dependencies [4c192fc]
+  - @patricktabar/redrick-tokens@0.23.0
+
 ## 0.22.0
 
 ### Patch Changes
