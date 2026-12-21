@@ -121,7 +121,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         ) : null}
         {/* The label is its own box so it can be the part that truncates: a text node in a flex container is an
             anonymous item with no style of its own, so `text-overflow` never reaches it. */}
-        <span {...part('rdk-button__label')}>{children}</span>
+        {isIconOnly ? (
+          /*
+           * An icon-only button puts its icon in the icon slot, not the label box. The label box carries the control's
+           * line-height, and an inline SVG sits on that line's baseline — 2px above the centre the square is drawn
+           * around, which is visible at 28px and is what "the icon looks off" was. A span is used rather than `startIcon`
+           * so the icon is still `children`, and `aria-label` keeps naming the button.
+           */
+          <span {...part('rdk-button__icon')}>{children}</span>
+        ) : (
+          <>
+            <span {...part('rdk-button__label')}>{children}</span>
+          </>
+        )}
         {endIcon ? (
           <span
             {...part('rdk-button__icon')}

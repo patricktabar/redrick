@@ -151,7 +151,7 @@ does not break. The parts are what makes the second child a *detail* rather than
     emphasis='ghost'
     aria-label='Row actions'
   >
-    ⋯
+    <IconMore />
   </Button>
   <Menu.Popover>
     <Menu.Root>
