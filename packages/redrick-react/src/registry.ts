@@ -541,6 +541,15 @@ const shipped: Record<string, string[]> = {
   'date-picker': ['--rdk-datepicker__group'],
   'range-calendar': ['--rdk-calendar-cell'],
   'date-range-picker': ['--rdk-datepicker__group'],
+  // The scale is written from `useSchedule({ hourHeight })`; the rest are the grid's knobs and the
+  // per-tone override each event block reads.
+  schedule: [
+    '--rdk-schedule-hour-height',
+    '--rdk-schedule-columns',
+    '--rdk-schedule-gutter',
+    '--rdk-schedule-tone-surface',
+    '--rdk-schedule-tone-ink',
+  ],
   'file-trigger': ['--rdk-dropzone', '--rdk-dropzone__label', '--rdk-file-input'],
   'token-field': ['--rdk-token-field__input', '--rdk-token-field__token'],
   'color-picker': ['--rdk-color__swatch', '--rdk-color__area', '--rdk-color__thumb'],
