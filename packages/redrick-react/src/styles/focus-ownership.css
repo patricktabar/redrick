@@ -1,0 +1,17 @@
+@layer rdk.components {
+  /*
+   * One ring per compound control.
+   *
+   * A part that draws the ring for everything inside it marks itself `data-rdk-focus="container"`; a part that owns a ring
+   * of its own marks itself `data-rdk-focus="control"`. The marker is a contract, not decoration: an app that keeps a global
+   * `:focus-visible` outline can exclude Redrick with `:not([data-rdk-focus])` instead of naming `.rdk-*` classes inside a
+   * `:not()` — which the system forbids, and which would break on the next rename anyway.
+   *
+   * This rule states which one wins, so a consumer never has to know the internals: inside a container, the control draws
+   * nothing. Two rings on one field read as an error, and the container's ring is the accessible one — it is the box the
+   * label, the tokens and the helper text all belong to.
+   */
+  [data-rdk-focus='container'] [data-rdk-focus='control']:focus-visible {
+    outline: none;
+  }
+}

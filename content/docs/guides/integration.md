@@ -134,3 +134,34 @@ The same `'use client'` rule does not apply (Remix has no RSC), but the first-pa
 | Fonts are the browser default | the `redrick-fonts` stylesheets are not imported before `tokens.css` |
 | Your stylesheet removes a DS state — a focus ring, a border, a hover | unlayered CSS beats every cascade layer, whatever the specificity: see *Before you report a bug* in **DOM contract** |
 | A part is the wrong width, or its line stops short | the parent shrink-wraps it — a `flex`/`justify-between` row, not the family: same section |
+
+## A global focus outline, and a compound control
+
+An app usually carries one global `:focus-visible` outline so that native markup — an `<a>`, a stray `<input>` — is never
+focusable and invisible. Redrick cannot ask you to drop it, and you cannot exclude Redrick by class name: `:not(.rdk-*)` is
+forbidden here, and a `:not()` listing our classes breaks on the first rename.
+
+The system marks the parts instead. Every part that takes part in a focus ring carries `data-rdk-focus`:
+
+- `data-rdk-focus="container"` — the part draws the ring on behalf of everything inside it: a field group, a combobox group,
+  the tags-input frame, the pin frame, the token-field shell.
+- `data-rdk-focus="control"` — the part owns a ring of its own and sits inside one of those containers: the field control, the
+  combobox input and toggle, the tags entry, the pin input.
+
+So the exclusion is one selector, and it never mentions a class:
+
+```css
+:where(:focus-visible):not([data-rdk-focus]) {
+  outline: 2px solid var(--rdk-color-focus-ring);
+  outline-offset: 2px;
+}
+```
+
+When both parts of a compound are focused — which is what happens on every click, since the browser matches the inner input
+tightly and the wrapper is what the user sees — **the container wins**. The rule ships with the library
+(`redrick-react/styles.css` imports `styles/focus-ownership.css`), so a control inside a container stops painting its own
+outline; you do not need to know which element the family focused, and you should not write a second rule for it.
+
+A single control (a button, a link, a plain text field with no group) carries exactly one ring already; the marker exists
+where a ring is drawn *for* something else, which is where the second ring comes from.
+

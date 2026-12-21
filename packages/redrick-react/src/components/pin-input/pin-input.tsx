@@ -122,6 +122,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       ) : null}
       <div
         {...part('rdk-pin__frame')}
+        data-rdk-focus='container'
         onMouseDown={() => innerRef.current?.focus()}
       >
         <input
@@ -133,6 +134,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
           id={inputId}
           name={name}
           {...part('rdk-pin__input')}
+          data-rdk-focus='control'
           value={current}
           onChange={handleChange}
           onPaste={handlePaste}
