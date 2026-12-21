@@ -270,7 +270,9 @@ export const ROLE_FACE_CHOICES: Record<RoleGroup['id'], RoleFace[]> = {
   headline: [...SERIF_FACES, ...SANS_FACES, ...STACK_ONLY],
   title: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
   body: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
-  label: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
+  // A label is chrome, not prose: it names a control or a section in the smallest size the system ships, so it stays in
+  // the sans — the owner's rule. A serif label at 11px is a paragraph pretending to be a sign.
+  label: [...SANS_FACES, ...STACK_ONLY],
   code: MONO_FACES,
 };
 
