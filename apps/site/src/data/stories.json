@@ -2203,6 +2203,10 @@
       {
         "name": "Collapsed",
         "id": "layout-sidebar--collapsed"
+      },
+      {
+        "name": "Row States",
+        "id": "layout-sidebar--row-states"
       }
     ]
   },
