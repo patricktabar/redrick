@@ -39,6 +39,12 @@ export const facetsSchema = z.object({
    * status-band anchor, not a ramp of its own.
    */
   accentAlias: z.number().int().min(8).max(12).optional(),
+  /**
+   * The label/support colour. Absent means "derive it from the accent" — the rule every preset follows — and a value
+   * means the person chose it, which the studio offers because a family's second voice is a design decision, not a
+   * consequence. It is audited like any other ink: 4.5:1 on the canvas, or the theme is not emitted.
+   */
+  support: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   radiusScale: z.number().min(0).max(2).default(1),
   fontScale: z.number().min(0.8).max(1.4).default(1),
   typography: z

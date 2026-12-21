@@ -11,6 +11,8 @@ const theme = (overrides: Record<string, string> = {}) => {
     'color.bg.surface': '#ffffff',
     'color.accent.bg': '#4f46e5',
     'color.accent.fg': '#ffffff',
+    // The label role is text at 4.5:1, the same floor as muted: a fixture without it would throw.
+    'color.fg.label': '#7f6433',
     'color.border.default': '#858589',
     'color.focus.ring': '#5a5ce4',
     'tone.info.solid': '#2674c0',

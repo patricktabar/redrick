@@ -298,8 +298,9 @@ export function ThemeStudio() {
 
   const applyPreset = (patch: Partial<StudioState>) =>
     // A preset that does not carry a pointer clears the current one, or graphite's alias would follow
-    // the next family the person picks.
-    dispatch({ type: 'set', value: { ...state, accentAlias: undefined, ...patch } });
+    // the next family the person picks. A chosen support colour is cleared for the same reason: it was
+    // a statement about the family it was picked for, not about the palette it is now.
+    dispatch({ type: 'set', value: { ...state, accentAlias: undefined, support: undefined, ...patch } });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -537,6 +538,21 @@ export function ThemeStudio() {
               role={state.accentAlias ? `alias of neutral.${state.accentAlias} — the text ink` : 'primary actions, focus'}
               value={state.accent}
               onChange={set('accent')}
+            />
+            {/*
+              * The label role sits under the accent because that is what it is derived from: the accent's hue rotated
+              * 40° on the warm side. Showing the derived value — and letting it be overridden — is the only way to see
+              * the second voice on a theme nobody has shipped yet; the contrast panel below audits it at 4.5:1.
+              */}
+            <Colour
+              label='Support'
+              role={
+                state.support === undefined
+                  ? `derived from the accent — currently ${theme.tokens['color.support.10'] ?? '—'}`
+                  : 'chosen — group headings and eyebrows'
+              }
+              value={state.support ?? theme.tokens['color.support.10'] ?? state.accent}
+              onChange={set('support')}
             />
           </Group>
 
