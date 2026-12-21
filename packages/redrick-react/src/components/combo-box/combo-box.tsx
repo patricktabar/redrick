@@ -102,6 +102,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ cl
     <RACGroup
       ref={ref}
       data-rdk-part={markedName('rdk-combobox__group')}
+      data-rdk-focus='container'
       className={(renderProps) =>
         cx('rdk-combobox__group', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -125,6 +126,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function ComboBoxInput({ 
     <RACInput
       ref={ref}
       data-rdk-part={markedName('rdk-combobox__input')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-combobox__input', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -138,6 +140,7 @@ const Toggle = forwardRef<HTMLButtonElement, ButtonProps>(function ComboBoxToggl
     <RACButton
       ref={ref}
       data-rdk-part={markedName('rdk-combobox__toggle')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-combobox__toggle', typeof className === 'function' ? className(renderProps) : className)
       }

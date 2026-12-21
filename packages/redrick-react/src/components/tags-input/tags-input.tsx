@@ -172,6 +172,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
       ) : null}
       <div
         {...part('rdk-tags-input__frame')}
+        data-rdk-focus='container'
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) inputRef.current?.focus();
         }}
@@ -204,6 +205,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           id={inputId}
           name={name}
           {...part('rdk-tags-input__entry')}
+          data-rdk-focus='control'
           value={draft}
           onChange={handleChange}
           onKeyDown={handleKeyDown}

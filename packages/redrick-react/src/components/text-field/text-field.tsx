@@ -116,6 +116,7 @@ const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactN
       ref={ref}
       data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-field__group')}
+      data-rdk-focus='container'
       className={cx('rdk-field__group', className)}
       {...props}
     >
@@ -182,6 +183,7 @@ const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput
       /* React Aria puts the input's type on the root; announcing the wait belongs on the control. */
       aria-busy={pending || undefined}
       data-rdk-part={markedName('rdk-field__control')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-field__control', typeof className === 'function' ? className(renderProps) : className)
       }
