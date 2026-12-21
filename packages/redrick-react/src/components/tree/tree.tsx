@@ -268,6 +268,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
         <div
           ref={ref}
           data-rdk-part={markedName('rdk-tree__content')}
+          data-rdk-focus='control'
           className={cx('rdk-tree__content', className)}
         >
           {content}

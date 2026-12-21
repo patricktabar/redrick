@@ -69,6 +69,7 @@ const NavButton = forwardRef<HTMLButtonElement, ButtonProps & { direction: 'prev
         ref={ref}
         slot={direction}
         data-rdk-part={markedName('rdk-calendar__nav')}
+        data-rdk-focus='control'
         className={(renderProps) =>
           cx('rdk-calendar__nav', typeof className === 'function' ? className(renderProps) : className)
         }
@@ -124,6 +125,7 @@ const Cell = forwardRef<HTMLTableCellElement, CalendarCellProps>(function Calend
     <RACCalendarCell
       ref={ref}
       data-rdk-part={markedName('rdk-calendar__cell')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-calendar__cell', typeof className === 'function' ? className(renderProps) : className)
       }

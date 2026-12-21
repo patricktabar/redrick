@@ -36,6 +36,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
       data-tone={tone}
       data-size={size}
       data-rdk-part={markedName('rdk-toggle')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx(
           'rdk-button',

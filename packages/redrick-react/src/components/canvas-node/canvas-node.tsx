@@ -97,6 +97,7 @@ const Root = forwardRef<HTMLDivElement, CanvasNodeRootProps>(function CanvasNode
     <div
       ref={ref}
       data-rdk-part={markedName('rdk-canvas-node')}
+      data-rdk-focus='control'
       className={cx('rdk-canvas-node', className)}
       data-tone={resolvedTone}
       data-position={position}

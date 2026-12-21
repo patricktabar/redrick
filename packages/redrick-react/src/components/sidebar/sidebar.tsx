@@ -139,7 +139,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
     labels,
     narrow,
     footer,
-  showCollapseToggle,
+    showCollapseToggle,
     children,
     ...props
   },
@@ -198,6 +198,7 @@ const Root = forwardRef<HTMLElement, SidebarRootProps>(function SidebarRoot(
         <Sheet.Trigger>
           <RACButton
             {...part('rdk-sidebar__trigger')}
+            data-rdk-focus='control'
             aria-label={resolvedLabels.open}
           >
             <IconMenu />
@@ -351,6 +352,7 @@ const Item = forwardRef<HTMLAnchorElement | HTMLButtonElement, SidebarItemProps>
         <RACButton
           ref={ref as Ref<HTMLButtonElement>}
           data-rdk-part={markedName('rdk-sidebar__item')}
+          data-rdk-focus='control'
           className={(renderProps) =>
             cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps as never) : className)
           }
@@ -362,6 +364,7 @@ const Item = forwardRef<HTMLAnchorElement | HTMLButtonElement, SidebarItemProps>
         <RACLink
           ref={ref as Ref<HTMLAnchorElement>}
           data-rdk-part={markedName('rdk-sidebar__item')}
+          data-rdk-focus='control'
           className={(renderProps) =>
             cx('rdk-sidebar__item', typeof className === 'function' ? className(renderProps) : className)
           }
@@ -405,6 +408,7 @@ const Group = forwardRef<HTMLLIElement, SidebarGroupProps>(function SidebarGroup
         <RACDialogTrigger>
           <RACButton
             {...part('rdk-sidebar__item')}
+            data-rdk-focus='control'
             aria-label={label}
           >
             {icon ? <span {...part('rdk-sidebar__icon')}>{icon}</span> : null}
@@ -492,6 +496,7 @@ const Footer = forwardRef<HTMLDivElement, SidebarFooterProps>(function SidebarFo
       {showCollapseToggle ? (
         <RACButton
           {...part('rdk-sidebar__toggle', 'rdk-sidebar__item')}
+          data-rdk-focus='control'
           aria-expanded={!collapsed}
           aria-controls={bodyId}
           onPress={() => setCollapsed(!collapsed)}

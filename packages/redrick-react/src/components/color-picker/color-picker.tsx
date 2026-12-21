@@ -126,6 +126,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerT
         onPress?.(event);
       }}
       data-rdk-part={markedName('rdk-color__trigger')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-color__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -185,6 +186,7 @@ const Thumb = forwardRef<HTMLDivElement, ColorThumbProps>(function ColorPickerTh
     <RACColorThumb
       ref={ref}
       data-rdk-part={markedName('rdk-color__thumb')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-color__thumb', typeof className === 'function' ? className(renderProps) : className)
       }

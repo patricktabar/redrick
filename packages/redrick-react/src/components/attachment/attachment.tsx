@@ -96,6 +96,7 @@ export function Attachment({
         <button
           type='button'
           {...part('rdk-attachment__action')}
+          data-rdk-focus='control'
           aria-label={busy ? `Cancel uploading ${name}` : `Remove ${name}`}
           onClick={busy ? onCancel : onRemove}
         >

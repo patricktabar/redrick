@@ -137,6 +137,7 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DateRange
     <RACButton
       ref={ref}
       data-rdk-part={markedName('rdk-datepicker__button')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-datepicker__button', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -194,6 +195,7 @@ const Presets = forwardRef<HTMLDivElement, { className?: string; presets: DatePr
               key={preset.id}
               type='button'
               {...part('rdk-daterange__preset')}
+              data-rdk-focus='control'
               aria-pressed={active}
               onClick={() => {
                 state.setValue({ start: preset.start, end: preset.end });

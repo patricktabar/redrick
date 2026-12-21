@@ -31,6 +31,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       data-tone={tone}
       data-size={size}
       data-rdk-part={markedName('rdk-link')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx(
           'rdk-link',

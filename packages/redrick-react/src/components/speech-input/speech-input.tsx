@@ -59,6 +59,7 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
       <button
         type='button'
         {...part('rdk-speech__button')}
+        data-rdk-focus='control'
         aria-pressed={isRecording}
         aria-label={isRecording ? 'Stop recording' : label}
         onClick={isRecording ? onStop : onStart}

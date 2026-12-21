@@ -62,6 +62,7 @@ const Panel = forwardRef<HTMLDivElement, DialogProps>(function PopoverPanel({ cl
     <RACDialog
       ref={ref}
       data-rdk-part={markedName('rdk-popover__panel')}
+      data-rdk-focus='control'
       className={cx('rdk-popover__panel', className)}
       {...props}
     />

@@ -71,6 +71,7 @@ const Thumb = forwardRef<HTMLDivElement, SliderThumbProps>(function SliderThumbI
     <RACThumb
       ref={ref}
       data-rdk-part={markedName('rdk-slider__thumb')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-slider__thumb', typeof className === 'function' ? className(renderProps) : className)
       }

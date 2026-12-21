@@ -77,6 +77,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       {dismissible ? (
         <RACButton
           {...part('rdk-banner__dismiss')}
+          data-rdk-focus='control'
           aria-label={labels?.dismiss ?? 'Dismiss'}
           onPress={onDismiss}
         >

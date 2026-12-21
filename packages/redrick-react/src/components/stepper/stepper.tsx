@@ -88,6 +88,7 @@ const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
       {href && status !== 'upcoming' ? (
         <a
           {...part('rdk-stepper__link')}
+          data-rdk-focus='control'
           href={href}
         >
           {content}

@@ -81,6 +81,7 @@ const ClipboardButton = forwardRef<HTMLButtonElement, ClipboardButtonProps>(func
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-clipboard')}
+      data-rdk-focus='control'
       className={cx('rdk-clipboard', className)}
       data-copied={copied || undefined}
       aria-label={iconOnly ? (copied ? copiedLabel : label) : undefined}

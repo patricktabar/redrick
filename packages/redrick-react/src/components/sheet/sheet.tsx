@@ -101,6 +101,7 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function SheetClose({ c
       ref={ref}
       slot='close'
       data-rdk-part={markedName('rdk-sheet__close')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-sheet__close', typeof className === 'function' ? className(renderProps) : className)
       }

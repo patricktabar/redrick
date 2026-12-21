@@ -496,6 +496,7 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
           <button
             type='button'
             {...part('rdk-schedule__step')}
+            data-rdk-focus='control'
             aria-label={api.labels.previous}
             onClick={api.goPrevious}
           >
@@ -504,6 +505,7 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
           <button
             type='button'
             {...part('rdk-schedule__today')}
+            data-rdk-focus='control'
             onClick={api.goToday}
           >
             {api.labels.today}
@@ -511,6 +513,7 @@ export const ScheduleNav = forwardRef<HTMLDivElement, ScheduleNavProps>(function
           <button
             type='button'
             {...part('rdk-schedule__step')}
+            data-rdk-focus='control'
             aria-label={api.labels.next}
             onClick={api.goNext}
           >
@@ -577,6 +580,7 @@ export const ScheduleViewSwitcher = forwardRef<HTMLDivElement, ScheduleViewSwitc
           type='button'
           role='tab'
           {...part('rdk-schedule__switch-tab')}
+          data-rdk-focus='control'
           aria-selected={api.view === view}
           tabIndex={api.view === view ? 0 : -1}
           onClick={() => api.setView(view)}
@@ -686,6 +690,7 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
             <span
               key={event.id}
               {...part('rdk-schedule__chip')}
+              data-rdk-focus='control'
               data-tone={event.tone ?? 'neutral'}
               // One line, deliberately: the chip draws the dot, the time and the title. `meta` is the block's
               // second line — here it would cost the cell one of its two chips — so it rides in the tooltip.
@@ -776,6 +781,7 @@ export function ScheduleEventBlock({ event, api }: { event: PositionedEvent; api
   return (
     <div
       {...part('rdk-schedule__event')}
+      data-rdk-focus='control'
       data-tone={event.tone ?? 'neutral'}
       data-lane={event.lane}
       data-short={event.height < 45 ? '' : undefined}
@@ -832,6 +838,7 @@ export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowPro
               <span
                 key={event.id}
                 {...part('rdk-schedule__chip', 'rdk-schedule__chip--allday')}
+                data-rdk-focus='control'
                 data-tone={event.tone ?? 'neutral'}
                 title={chipTitle(event, null)}
                 tabIndex={0}

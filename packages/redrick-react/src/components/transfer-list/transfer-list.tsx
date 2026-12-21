@@ -275,6 +275,7 @@ const Panel = forwardRef<HTMLDivElement, { side: TransferSide; title: string; cl
           <button
             type='button'
             {...part('rdk-transfer__select-all')}
+            data-rdk-focus='control'
             onClick={() => transfer.selectAll(side)}
             disabled={keys.length === 0}
           >
@@ -302,6 +303,7 @@ function PanelSearch({ side }: { side: TransferSide }) {
         id={searchRef}
         type='search'
         {...part('rdk-transfer__search-input')}
+        data-rdk-focus='control'
         placeholder={transfer.labels.search}
         aria-label={transfer.labels.search}
         value={transfer.panel[side].query}
@@ -332,6 +334,7 @@ const Rail = forwardRef<HTMLDivElement, { className?: string; toTargetLabel?: st
         <button
           type='button'
           {...part('rdk-transfer__segment')}
+          data-rdk-focus='control'
           disabled={toTarget === 0}
           aria-label={`${toTargetLabel ?? transfer.labels.moveToTarget}${toTarget ? ` (${toTarget} selected)` : ''}`}
           onClick={transfer.moveToTarget}
@@ -341,6 +344,7 @@ const Rail = forwardRef<HTMLDivElement, { className?: string; toTargetLabel?: st
         <button
           type='button'
           {...part('rdk-transfer__segment')}
+          data-rdk-focus='control'
           disabled={toSource === 0}
           aria-label={`${toSourceLabel ?? transfer.labels.moveToSource}${toSource ? ` (${toSource} selected)` : ''}`}
           onClick={transfer.moveToSource}

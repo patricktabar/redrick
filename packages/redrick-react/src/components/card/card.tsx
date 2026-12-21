@@ -127,6 +127,7 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(function Card(
     >
       <a
         {...part('rdk-card__anchor')}
+        data-rdk-focus='control'
         href={href}
         aria-label={label}
       />

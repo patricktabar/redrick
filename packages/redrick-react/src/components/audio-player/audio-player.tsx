@@ -117,6 +117,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
       <button
         type='button'
         {...part('rdk-audio__play')}
+        data-rdk-focus='control'
         onClick={toggle}
         aria-label={playing ? 'Pause' : 'Play'}
       >

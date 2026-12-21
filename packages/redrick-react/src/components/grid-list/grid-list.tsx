@@ -34,6 +34,7 @@ const Item = forwardRef<HTMLDivElement, GridListItemProps<object>>(function Grid
       ref={ref}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       data-rdk-part={markedName('rdk-grid-list__item')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-grid-list__item', typeof className === 'function' ? className(renderProps) : className)
       }

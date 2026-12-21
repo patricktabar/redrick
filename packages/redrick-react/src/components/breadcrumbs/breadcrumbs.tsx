@@ -91,6 +91,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function BreadcrumbsLink({
     <RACLink
       ref={ref}
       data-rdk-part={markedName('rdk-breadcrumbs__link')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-breadcrumbs__link', typeof className === 'function' ? className(renderProps) : className)
       }

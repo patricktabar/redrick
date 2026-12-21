@@ -32,6 +32,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
       ref={ref}
       data-size={size}
       data-rdk-part={markedName('rdk-checkbox')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-checkbox', typeof className === 'function' ? className(renderProps) : className)
       }

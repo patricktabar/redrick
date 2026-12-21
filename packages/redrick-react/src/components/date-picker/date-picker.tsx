@@ -149,6 +149,7 @@ const ButtonSlot = forwardRef<HTMLButtonElement, ButtonProps>(function DatePicke
     <RACButton
       ref={ref}
       data-rdk-part={markedName('rdk-datepicker__button')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-datepicker__button', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -220,6 +221,7 @@ const Presets = forwardRef<HTMLDivElement, { presets?: DatePreset[]; className?:
           key={preset.label}
           type='button'
           {...part('rdk-datepicker__preset')}
+          data-rdk-focus='control'
           onClick={() => {
             ctx?.setDate(preset.value);
             ctx?.close();

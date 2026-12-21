@@ -176,6 +176,7 @@ const Tab = forwardRef<HTMLDivElement, TabProps>(function TabsTab({ className, .
     <RACTab
       ref={ref}
       data-rdk-part={markedName('rdk-tabs__tab')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-tabs__tab', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -189,6 +190,7 @@ const Panel = forwardRef<HTMLDivElement, TabPanelProps>(function TabsPanel({ cla
     <RACTabPanel
       ref={ref}
       data-rdk-part={markedName('rdk-tabs__panel')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-tabs__panel', typeof className === 'function' ? className(renderProps) : className)
       }
