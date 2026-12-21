@@ -9,6 +9,12 @@
     max-inline-size: calc(1200px * var(--rdk-scale-space));
     margin-inline: auto;
     padding: var(--rdk-space-500, var(--rdk-space-400)) var(--rdk-space-400) var(--rdk-space-600);
+    /*
+     * The page is the container the header measures itself against: a shell that narrows the content (a rail, a split
+     * view) is the real constraint, not the viewport. Without this, a 390px page inside a 900px window keeps trying to put
+     * two buttons beside a three-line title.
+     */
+    container-type: inline-size;
   }
 
   .rdk-page[data-width='wide'] {
@@ -49,6 +55,23 @@
     align-items: start;
     justify-content: space-between;
     gap: var(--rdk-space-300);
+  }
+
+  /*
+   * Under 34rem the row becomes a column: the title keeps its line, the actions sit under it and wrap. Beside a three-line
+   * title there is no room for two buttons — measured at 390px, the buttons took the title's line and the title ran under
+   * them, which reads as a broken page rather than a dense one.
+   */
+  @container (max-width: 34rem) {
+    .rdk-page__title-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--rdk-space-200);
+    }
+
+    .rdk-page__actions {
+      justify-content: flex-start;
+    }
   }
 
   .rdk-page__titles {
