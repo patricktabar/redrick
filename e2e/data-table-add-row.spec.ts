@@ -37,7 +37,9 @@ test.describe('DataTable addRow', () => {
 
     const slot = page.locator('.rdk-data-table__add-row');
     await expect(slot).toHaveAttribute('data-state', 'rest');
-    await expect(page.locator('.rdk-data-table__add-row-trigger')).toHaveText('New deployment');
+    // The trigger carries a leading `+` since #339 — it is part of the ruled treatment, and the accessible name stays the
+    // label because the plus is `aria-hidden`. This pins the visible text without freezing the glyph choice.
+    await expect(page.locator('.rdk-data-table__add-row-trigger')).toHaveText(/^\+?New deployment$/);
 
     expect(await tabToTrigger(page)).toBe(true);
     await page.keyboard.press('Enter');
