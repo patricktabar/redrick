@@ -23,8 +23,8 @@
   "redrick-mcp": {
     "js": 23552,
     "css": 0,
-    "assets": 220160,
-    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 22.0k -> 23.0k on the release that made the colour rule read shape and context (comment stripping, the colour-context test, manifest and rgb() handling) and split the single charts page into five, which the catalogue carries. assets 214.1k -> 215k for the sections the 0.23.0 fixes added — the schedule chip rule, the focused-outline contract, the keyset pagination guide — which the catalogue embeds"
+    "assets": 222208,
+    "note": "assets are the documentation the server ships: the guides and family pages it answers get_guide and search_docs from, 199.7k of the 214.1k allowance. js 22.0k -> 23.0k on the release that made the colour rule read shape and context (comment stripping, the colour-context test, manifest and rgb() handling) and split the single charts page into five, which the catalogue carries. assets 214.1k -> 215k for the sections the 0.23.0 fixes added — the schedule chip rule, the focused-outline contract, the keyset pagination guide — which the catalogue embeds. assets 215k -> 217k for the type-roles and label-on-the-rail sections, plus the focus-marker sweep's paragraph, all of which the catalogue carries"
   },
   "redrick-react": {
     "js": 154624,
