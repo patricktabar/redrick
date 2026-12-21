@@ -36,7 +36,12 @@ export interface ScheduleEvent {
   /** Drawn in the all-day row instead of the time grid. */
   allDay?: boolean;
   tone?: ScheduleTone;
-  /** A second line inside the block — a place, a client. */
+  /**
+   * A second line inside the block — a place, a client.
+   *
+   * A month or all-day chip is one line and draws `title` alone; it carries this value in its native `title`
+   * attribute instead, so the string is reachable on hover without costing the cell a chip.
+   */
   meta?: ReactNode;
 }
 
@@ -94,6 +99,27 @@ const startOfWeek = (date: Date, weekStartsOn: number) => {
 };
 
 const minutesOfDay = (date: Date) => date.getHours() * 60 + date.getMinutes();
+
+/**
+ * A native tooltip can only carry text, and `meta` is a `ReactNode`: a string or a number reaches the chip, an
+ * element stays with the block that can draw it. Without this guard an element meta would tooltip as
+ * `[object Object]`.
+ */
+function metaText(meta: ReactNode): string | null {
+  if (typeof meta === 'string') return meta.trim() || null;
+  if (typeof meta === 'number') return String(meta);
+  return null;
+}
+
+/**
+ * What a chip says in its `title` attribute. A month cell has room for two or three single-line chips, so the
+ * chip draws `title` and never `meta` — the block owns the second line. The value is not thrown away: it rides
+ * in the tooltip, after the time the chip already draws. `title` is always present, so an event without a time
+ * and without meta still tooltips its own name.
+ */
+function chipTitle(event: ScheduleEvent, time: string | null): string {
+  return [event.title, time, metaText(event.meta)].filter((part) => part !== null && part !== '').join(' · ');
+}
 
 /**
  * One deterministic rule for a slot two blocks share:
@@ -661,7 +687,9 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
               key={event.id}
               {...part('rdk-schedule__chip')}
               data-tone={event.tone ?? 'neutral'}
-              title={time ? `${event.title} · ${time}` : event.title}
+              // One line, deliberately: the chip draws the dot, the time and the title. `meta` is the block's
+              // second line — here it would cost the cell one of its two chips — so it rides in the tooltip.
+              title={chipTitle(event, time)}
               tabIndex={0}
             >
               <span
@@ -805,7 +833,7 @@ export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowPro
                 key={event.id}
                 {...part('rdk-schedule__chip', 'rdk-schedule__chip--allday')}
                 data-tone={event.tone ?? 'neutral'}
-                title={event.title}
+                title={chipTitle(event, null)}
                 tabIndex={0}
               >
                 <span
