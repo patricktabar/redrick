@@ -23,6 +23,9 @@ const PAIRS: Array<{ label: string; fg: string; bg: string; required: number }> 
   // measured instead of documented.
   { label: 'tertiary text on canvas (large)', fg: 'color.fg.subtle', bg: 'color.bg.canvas', required: 3 },
   { label: 'accent solid label', fg: 'color.accent.fg', bg: 'color.accent.bg', required: 4.5 },
+  // The label role is text even when it is a label, and it is the one ink a person can pick by hand in the studio — so
+  // it is audited like any other, not left to the panel that happens to show a ratio.
+  { label: 'label on canvas', fg: 'color.fg.label', bg: 'color.bg.canvas', required: 4.5 },
   { label: 'info solid label', fg: 'tone.info.on-solid', bg: 'tone.info.solid', required: 4.5 },
   { label: 'control border on canvas', fg: 'color.border.default', bg: 'color.bg.canvas', required: 3 },
   { label: 'focus ring on canvas', fg: 'color.focus.ring', bg: 'color.bg.canvas', required: 3 },

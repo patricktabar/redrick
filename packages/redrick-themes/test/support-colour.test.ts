@@ -62,3 +62,25 @@ describe('a generated theme carries the label role', () => {
     }
   });
 });
+
+describe('a chosen support colour', () => {
+  it('is emitted instead of the derived one, on both aliases', () => {
+    const theme = generateTheme({ ...light, support: '#7f6433' });
+    expect(theme.tokens['color.support.10']).toBe('#7f6433');
+    expect(theme.tokens['color.fg.label']).toBe('#7f6433');
+  });
+
+  it('is reported by the audit when it fails 4.5:1, so a picked colour cannot ship silently', () => {
+    // #f5c542 on the light canvas is a yellow nobody can read; the generated theme's audit must say so.
+    const theme = generateTheme({ ...light, support: '#f5c542' });
+    const label = theme.audit.pairs.find((pair) => pair.label === 'label on canvas');
+    expect(label).toBeTruthy();
+    expect(label?.pass).toBe(false);
+  });
+
+  it('leaves the derived value untouched when absent', () => {
+    const derived = generateTheme(light).tokens['color.support.10'];
+    const explicit = generateTheme({ ...light, support: undefined }).tokens['color.support.10'];
+    expect(explicit).toBe(derived);
+  });
+});
