@@ -1,13 +1,34 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Pagination, paginationRange } from '../src/components/pagination/pagination.tsx';
+import {
+  Pagination,
+  paginationRange,
+  type PaginationKeysetProps,
+  type PaginationProps,
+} from '../src/components/pagination/pagination.tsx';
 import { expectConformant } from './conformance.tsx';
 
 const pageButtons = () =>
   screen
     .getAllByRole('button', { name: /^Page \d+$/ })
     .map((button) => button.getAttribute('aria-label')?.replace('Page ', ''));
+
+const renderKeyset = (props: Partial<PaginationKeysetProps> = {}) => {
+  const onNext = vi.fn();
+  const onPrev = vi.fn();
+  const utils = render(
+    <Pagination.Root
+      mode='keyset'
+      hasNext
+      hasPrev
+      onNext={onNext}
+      onPrev={onPrev}
+      {...props}
+    />,
+  );
+  return { onNext, onPrev, ...utils };
+};
 
 describe('paginationRange', () => {
   it('draws a single page when there is one', () => {
@@ -222,5 +243,83 @@ describe('Pagination', () => {
     expect(screen.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
     await userEvent.click(screen.getByRole('button', { name: 'Page 4' }));
     expect(screen.getByRole('button', { name: 'Page 4' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('still draws the number list in paged mode: three pages, three items', () => {
+    render(<Pagination.Root pageCount={3} />);
+    expect(pageButtons()).toEqual(['1', '2', '3']);
+    expect(document.querySelectorAll('[data-rdk-part="pagination__item"]')).toHaveLength(3);
+  });
+});
+
+describe('Pagination in keyset mode', () => {
+  it('draws both steps and no page numbers', () => {
+    renderKeyset();
+
+    expect(screen.queryAllByRole('button', { name: /^Page \d+$/ })).toHaveLength(0);
+    expect(document.querySelectorAll('[data-rdk-part="pagination__item"]')).toHaveLength(0);
+
+    const pages = document.querySelector('[data-rdk-part="pagination__pages"]');
+    expect(pages).not.toBeNull();
+    expect(pages?.querySelectorAll('li')).toHaveLength(2);
+    expect(pages?.querySelectorAll('[data-rdk-part="pagination__item"]')).toHaveLength(0);
+
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeEnabled();
+  });
+
+  it('names the steps without a page number', () => {
+    renderKeyset();
+    expect(screen.getByRole('button', { name: 'Previous page' })).toHaveAttribute('aria-label', 'Previous page');
+    expect(screen.getByRole('button', { name: 'Next page' })).toHaveAttribute('aria-label', 'Next page');
+    expect(screen.getByRole('navigation').textContent).not.toMatch(/Page \d+/);
+  });
+
+  it('states no range, no summary and no goto field', () => {
+    renderKeyset({ pageSize: 20 });
+
+    expect(document.querySelector('[data-rdk-part="pagination__range"]')).toBeNull();
+    expect(screen.queryByText(/^Showing /)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Go to page')).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation').textContent).not.toMatch(/Showing|Page \d+ of \d+/);
+  });
+
+  it('offers the size selector only when the caller can act on it', () => {
+    const { unmount } = renderKeyset({ pageSize: 20, onPageSizeChange: () => {} });
+    expect(document.querySelector('[data-rdk-part="pagination__size"]')).not.toBeNull();
+    expect(screen.getByRole('button', { name: /Rows per page/ })).toBeInTheDocument();
+    unmount();
+
+    renderKeyset({ pageSize: 20 });
+    expect(document.querySelector('[data-rdk-part="pagination__size"]')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Rows per page/ })).not.toBeInTheDocument();
+  });
+
+  it('calls onNext and onPrev', async () => {
+    const { onNext, onPrev } = renderKeyset();
+    await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(onPrev).toHaveBeenCalledTimes(1);
+  });
+
+  it('disables a step the cursor cannot take', () => {
+    renderKeyset({ hasNext: false, hasPrev: false });
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
+  it('rejects pageCount on the keyset arm at the type level', () => {
+    const accepts = (props: PaginationProps) => props;
+    // @ts-expect-error — a keyset list has no page count to give.
+    const invalid = accepts({
+      mode: 'keyset',
+      pageCount: 12,
+      hasNext: true,
+      hasPrev: true,
+      onNext: () => {},
+      onPrev: () => {},
+    });
+    expect(invalid.mode).toBe('keyset');
   });
 });
