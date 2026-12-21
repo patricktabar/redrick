@@ -17,7 +17,7 @@ import {
   type PopoverProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
@@ -291,12 +291,44 @@ const Separator = forwardRef<HTMLDivElement, { className?: string }>(function Me
   );
 });
 
+/** The label slot of a section header. A bare string still reads as a label; this makes it explicit. */
+const SectionLabel = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(function MenuSectionLabel(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <span
+      ref={ref}
+      {...part('rdk-menu__section-label')}
+      className={cx('rdk-menu__section-label', className)}
+      {...props}
+    />
+  );
+});
+
+/** The trailing slot of a section header — a count, a status. Quiet, and without the label's tracking. */
+const SectionDetail = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(function MenuSectionDetail(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <span
+      ref={ref}
+      {...part('rdk-menu__section-detail')}
+      className={cx('rdk-menu__section-detail', className)}
+      {...props}
+    />
+  );
+});
+
 export const Menu = {
   Trigger,
   Root,
   Popover,
   Section,
   SectionHeader,
+  SectionLabel,
+  SectionDetail,
   Item,
   ItemDescription,
   Loading,

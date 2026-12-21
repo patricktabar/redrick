@@ -20,6 +20,33 @@ const renderMenu = (onAction?: (k: string) => void) =>
   );
 
 describe('Menu', () => {
+  it('gives a section header two slots, so a label and a count cannot concatenate', async () => {
+    render(
+      <Menu.Trigger>
+        <Button>Actions</Button>
+        <Menu.Popover>
+          <Menu.Root>
+            <Menu.Section>
+              <Menu.SectionHeader>
+                <Menu.SectionLabel>Account</Menu.SectionLabel>
+                <Menu.SectionDetail>3</Menu.SectionDetail>
+              </Menu.SectionHeader>
+              <Menu.Item id='one'>Rename</Menu.Item>
+            </Menu.Section>
+          </Menu.Root>
+        </Menu.Popover>
+      </Menu.Trigger>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+
+    const header = document.body.querySelector('.rdk-menu__section-header');
+    const parts = [...(header?.querySelectorAll('[data-rdk-part]') ?? [])].map((node) =>
+      node.getAttribute('data-rdk-part'),
+    );
+    // Two named slots in document order: the label first, the detail after it. The block used to hold both as one string.
+    expect(parts).toEqual(['menu__section-label', 'menu__section-detail']);
+  });
+
   it('is closed until the trigger is pressed', () => {
     renderMenu();
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();

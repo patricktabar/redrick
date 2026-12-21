@@ -828,6 +828,10 @@
       {
         "name": "Multiple",
         "id": "forms-select--multiple"
+      },
+      {
+        "name": "Facet Counts",
+        "id": "forms-select--facet-counts"
       }
     ]
   },
