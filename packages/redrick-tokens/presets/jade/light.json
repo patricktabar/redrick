@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#27757d",
-        "$description": "The palette's quiet second voice, for a label that is neither the accent nor a semantic tone. Computed per family from its own accent (+40 deg, warm side) at the eyebrow's lightness; a neutral family takes a step of its own ramp."
+        "$value": "#217078",
+        "$description": "Darkened for the rail: the label sits on bg-sunken, a step darker than the canvas, where this value measured 4.66:1 — 4.5 is the floor for text, and a group heading is text. Canvas 5.74:1."
       }
     }
   },

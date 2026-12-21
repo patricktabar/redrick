@@ -307,7 +307,7 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#736c01",
+        "$value": "#706800",
         "$description": "Owner-chosen gold at L .52 — the same hue as ACA43B, darkened until the label clears 4.5:1 (5.05)."
       }
     }

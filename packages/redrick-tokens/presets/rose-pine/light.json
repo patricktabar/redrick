@@ -307,7 +307,7 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#974ab1",
+        "$value": "#9245ac",
         "$description": "Owner-chosen violet. 4.96:1 on the canvas, 47 degrees clear of the nearest semantic ramp (info) — and it separates from the family's rose accent instead of echoing it."
       }
     }

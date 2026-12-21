@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#a45133",
-        "$description": "Owner-chosen terracotta at L .53 — the same hue as C35F3B, darkened until the label clears 4.5:1 (4.96)."
+        "$value": "#a14f31",
+        "$description": "Darkened for the rail: at the canvas lightness four of the five light presets sat between 3.95 and 4.48 on bg-sunken, and that is where a group heading lives. Measured 4.60 on the rail and 5.71 on the canvas."
       }
     }
   },
