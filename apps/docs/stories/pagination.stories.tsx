@@ -96,24 +96,27 @@ export const Compact: Story = {
  * A keyset list: the core sent a next cursor and no total, so there is no page to number. Two steps and
  * the size selector stay; the numbers, the range line and the goto field are gone rather than faked.
  */
+function KeysetExample() {
+  const [pageSize, setPageSize] = useState(20);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
+      <Pagination.Root
+        mode='keyset'
+        hasNext
+        hasPrev
+        pageSize={pageSize}
+        onPageSizeChange={setPageSize}
+        onNext={() => {}}
+        onPrev={() => {}}
+      />
+      <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)' }}>
+        No page count was invented: the cursor moves the list, and the size selector is the only tool.
+      </p>
+    </div>
+  );
+}
+
 export const Keyset: Story = {
-  render: () => {
-    const [pageSize, setPageSize] = useState(20);
-    return (
-      <div style={{ display: 'grid', gap: 'var(--rdk-space-400)' }}>
-        <Pagination.Root
-          mode='keyset'
-          hasNext
-          hasPrev
-          pageSize={pageSize}
-          onPageSizeChange={setPageSize}
-          onNext={() => {}}
-          onPrev={() => {}}
-        />
-        <p style={{ margin: 0, color: 'var(--rdk-color-fg-muted)' }}>
-          No page count was invented: the cursor moves the list, and the size selector is the only tool.
-        </p>
-      </div>
-    );
-  },
+  // A story's `render` is not a component: a hook belongs in one, or eslint's rules-of-hooks rejects the file.
+  render: () => <KeysetExample />,
 };
