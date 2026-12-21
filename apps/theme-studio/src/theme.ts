@@ -17,6 +17,11 @@ export interface StudioState {
   neutralChroma: number;
   /** The neutral step the accent aliases for a grayscale family; absent means a ramp of its own. */
   accentAlias?: number;
+  /**
+   * The label colour, when it was chosen instead of derived. Absent is the normal case: the family derives its second
+   * voice from the accent's hue, and the studio shows that derivation before anyone overrides it.
+   */
+  support?: string;
   sans: string;
   serif: string;
   mono: string;
@@ -169,6 +174,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   fontScale: state.fontScale,
   neutralChroma: state.neutralChroma,
   ...(state.accentAlias === undefined ? {} : { accentAlias: state.accentAlias }),
+  ...(state.support === undefined ? {} : { support: state.support }),
   typography: {
     sans: stackFor(state.sans, 'sans'),
     serif: stackFor(state.serif, 'serif'),

@@ -157,6 +157,7 @@ export function PagePreview({ loading = false }: { loading?: boolean }) {
             </Breadcrumbs.Root>
           }
           title='Apollo'
+          eyebrow='Operations'
           description='Deployment health for the console, with the approvals and the audit trail that go with it.'
           metadata={
             <TagGroup.Root aria-label='Project health'>

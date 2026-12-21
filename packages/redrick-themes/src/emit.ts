@@ -44,6 +44,11 @@ export interface GeneratedTheme {
   css: string;
 }
 
+/**
+ * The label colour: the one somebody chose, or the accent's second voice. A chosen value still goes through the audit
+ * below, so an override that fails 4.5:1 is reported like any other ink rather than silently shipped.
+ */
+
 /** Resolves facets into concrete colours, then audits them. */
 export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const facets = facetsSchema.parse(input);
@@ -159,7 +164,7 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
    * than the theme's neutral, so a generated theme matches the presets it is meant to resemble, and it is emitted as a
    * real token plus the semantic alias the components read.
    */
-  const support = supportFor(
+  const support = facets.support ?? supportFor(
     facets.palette.accent,
     scheme,
     [facets.palette.danger ?? DEFAULT_SEEDS.danger, facets.palette.success ?? DEFAULT_SEEDS.success,
