@@ -81,6 +81,7 @@ stylesheet is imported.
 | `label-lg` | `var(--rdk-font-size-md)` | `1.429` | `var(--rdk-font-weight-medium)` |
 | `label-md` | `var(--rdk-font-size-xs)` | `1.333` | `var(--rdk-font-weight-medium)` |
 | `label-sm` | `var(--rdk-font-size-2xs)` | `1.455` | `var(--rdk-font-weight-medium)` |
+| `overline` | `var(--rdk-font-size-label-sm)` | `var(--rdk-line-height-label-sm)` | `var(--rdk-font-weight-label-sm)` |
 | `code` | `var(--rdk-font-size-md)` | `1.5` | `var(--rdk-font-weight-regular)` |
 | `title-lg` | `var(--rdk-font-size-headline-sm)` | `var(--rdk-line-height-headline-sm)` | `var(--rdk-font-weight-headline-sm)` |
 | `body-sm` | `var(--rdk-font-size-body-md)` | `var(--rdk-line-height-body-md)` | `var(--rdk-font-weight-body-md)` |
@@ -88,6 +89,21 @@ stylesheet is imported.
 | `body` | `var(--rdk-font-size-body-lg)` | `var(--rdk-line-height-body-lg)` | `var(--rdk-font-weight-body-lg)` |
 | `display` | `var(--rdk-font-size-display-sm)` | `var(--rdk-line-height-display-sm)` | `var(--rdk-font-weight-display-sm)` |
 | `title` | `var(--rdk-font-size-title-lg)` | `var(--rdk-line-height-title-lg)` | `var(--rdk-font-weight-title-lg)` |
+
+## The overline
+
+`overline` is the one role that is a *label for what follows*, not a sentence: the line above a page title, a card's eyebrow,
+a section name in a rail. It shares `label-sm`'s family, size and weight, and adds the two things that make caps read at
+11px — `text-transform: uppercase` and `letter-spacing: var(--rdk-letter-spacing-overline)` at `0.08em`, nearly twice
+`label-sm`'s `0.046em`, because caps have no lowercase to carry the eye between letters.
+
+Why a role and not a class on `label-sm`: `text-transform` is a transformation, not a value, so no token can carry it. That
+is the whole reason it exists in CSS — and putting it on the role is what stops the seven places that want an overline from
+each inventing its own weight and tracking. `Page.Header` and `Card.Header` both use it; before, they disagreed (500 vs 600,
+`0.04em` vs `0.08em`).
+
+It is a label, not a headline: it never wraps to a second line by design, never carries the `h1`, and takes
+`--rdk-color-fg-label` when it belongs to a palette and `--rdk-color-fg-muted` when it is describing a card.
 
 ## Raw steps
 

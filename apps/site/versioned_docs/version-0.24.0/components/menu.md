@@ -111,6 +111,18 @@ Shortcuts are hints, not bindings: keep the real handler on the page's keydown l
 
 <Canvas name="Sections" family="menu" />
 
+### A section header has two slots
+
+`Menu.SectionHeader` lays out as a row with a gap: `Menu.SectionLabel` on the left, and anything beside it on the right.
+That is the fix for the header that read `PATRICKAGGIUNGI UN INDIRIZZO` — two children, a name and a prompt, flowing inline
+with nothing between them because the block had padding and type but no layout.
+
+`Menu.SectionDetail` is the trailing slot for data — a count, a status. It drops the label's uppercase and tracking, because
+a number set in tracked caps reads as another word in the heading, and uses tabular numerals so a column of them lines up.
+
+A bare string as the header's only child still reads as a label: the colour and size stay on the header, so existing markup
+does not break. The parts are what makes the second child a *detail* rather than more label.
+
 ## Submenus
 
 <Canvas name="Submenu" family="menu" />
@@ -139,7 +151,7 @@ Shortcuts are hints, not bindings: keep the real handler on the page's keydown l
     emphasis='ghost'
     aria-label='Row actions'
   >
-    ⋯
+    <IconMore />
   </Button>
   <Menu.Popover>
     <Menu.Root>

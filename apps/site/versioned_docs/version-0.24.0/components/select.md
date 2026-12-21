@@ -141,6 +141,26 @@ The 180px these replaced was a form-field floor applied to every trigger, includ
 - **Empty state.** A list with no items renders as an empty popover.
 - **Virtualisation.** Long lists render every item.
 
+## The trailing edge is one slot
+
+An option's right edge belongs to the family, not to whoever appends a `<span>`: the multi-select tick and any detail share
+it. `Select.ItemDetail` is that detail — a facet count, a size, a keyboard shortcut — muted, in `label-sm`, with **tabular
+numerals** so a column of `4`, `17`, `26` lines up instead of reading ragged.
+
+The tick is a real element in the same slot, not an `::after`, and it is rendered in **every** variant and hidden until
+selected. That is what makes a consumer's markup position-stable: a filter that starts single-select and later grows to
+multiple keeps the same children, and a detail never jumps from the left of the label to the right of the row.
+
+```tsx
+<Select.Item id='cantiere'>
+  Cantiere
+  <Select.ItemDetail>17</Select.ItemDetail>
+</Select.Item>
+```
+
+The row is `Toolbar` + `SearchField` + `Select` + `Select` — there is no `filter` family and none is needed; what the recipe
+was missing was this slot.
+
 ## Related
 
 Components/ComboBox · Components/Radio · Components/Menu

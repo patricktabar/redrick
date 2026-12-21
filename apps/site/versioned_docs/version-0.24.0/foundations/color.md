@@ -119,3 +119,19 @@ Rules:
 - A component never names a ramp step. If a component needs a new colour, add a semantic alias first.
 - Text on a `*-solid` fill uses the matching `*-on-solid` token; the pairs are contrast-checked by the theme generator.
 - Dark mode re-points the ramps inside `[data-rdk-theme='redrick-dark']` and every semantic alias follows through `var()`.
+
+## Support: the second voice
+
+`--rdk-color-fg-label` is the label colour — an eyebrow above a title, a section name, a rail's group label. It is not the
+accent (which is structural: buttons, links, the selected row) and it is not a semantic tone (which states a condition).
+It is a quieter relative of the family's own accent, so a label belongs to the palette it is printed in.
+
+Each preset resolves `--rdk-color-support-10` from its accent — the hue rotated 40° on the warm side, at the eyebrow's
+lightness — and `--rdk-color-fg-label` aliases it. That is what makes ochre the right label for ember's orange and teal the
+right one for jade's green. A family whose accent is a neutral (graphite) takes a step of its own ramp instead: a grey has no
+hue to rotate, and inventing one would put the only colour in a greyscale theme.
+
+Measured per family, every value clears 4.5:1 on its canvas. Three sit close to a semantic ramp — redrick 2°, ember 9°,
+slate 9° — and that is deliberate: the label is small, it is never the only signal, and the alternative was a colour that
+did not belong to the family. When a surface needs to say *something is wrong*, it uses the tone, not the label.
+
