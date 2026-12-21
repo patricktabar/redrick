@@ -1,5 +1,39 @@
 # @patricktabar/redrick-react
 
+## 0.24.0
+
+### Minor Changes
+
+- 57e7075: `data-rdk-focus`: a marker that lets an app exclude Redrick from a global `:focus-visible` outline without naming a class.
+  
+  Every part that takes part in a focus ring now carries the attribute. `data-rdk-focus="container"` is the part that draws the
+  ring for everything inside it — the field group, the combobox group, the tags-input frame, the pin frame, the token-field
+  shell. `data-rdk-focus="control"` is a part that owns a ring and sits inside one of those: the field control, the combobox
+  input and toggle, the tags entry, the pin input.
+  
+  An app that keeps a global outline can now write `:not([data-rdk-focus])` instead of `:not(.rdk-…)` — which the system
+  forbids, and which would break on the first rename. The winner is stated in the shipped stylesheet: inside a container the
+  control paints nothing, because two rings on one field read as an error and the container's ring is the one the label and the
+  helper text belong to. The rule ships in `styles/focus-ownership.css`, imported by `redrick-react/styles.css`.
+  
+  `guides/integration.md` carries the selector and the reasoning; `test/focus-marker.test.tsx` asserts the markers on five
+  families and that the shipped stylesheet still states the winner.
+- 17cb928: `Pagination.Root` props are now a discriminated union on `mode`. `mode='paged'` — the default — keeps the
+  current shape and its DOM, classes, part markers and aria attributes unchanged. `mode='keyset'` takes
+  `hasNext`, `hasPrev`, `onNext` and `onPrev`, does not accept `pageCount`, and renders the two steps and
+  the size selector with no page numbers, no range line and no goto field, so a cursor endpoint never has
+  to invent a total. TypeScript rejects `mode='keyset'` together with `pageCount`.
+
+### Patch Changes
+
+- f8aad1a: Schedule: a month chip and an all-day chip omit `meta` deliberately. The event block keeps the second line
+  (`title · meta`); a chip is one line — dot, time when there is one, title — because a month cell has room for
+  two or three single-line chips and a second line would cost it one. The value now rides in the chip's native
+  `title` attribute instead: `title · meta` on an all-day chip, `title · time · meta` on a timed month chip. No
+  layout change and no new DOM node; an event without `meta` renders exactly as before. Documented in
+  `content/docs/components/schedule.md`.
+- @patricktabar/redrick-tokens@0.24.0
+
 ## 0.23.0
 
 ### Minor Changes
