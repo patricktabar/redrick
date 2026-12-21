@@ -20,6 +20,7 @@ export const TEXT_ROLES = [
   'label-lg',
   'label-md',
   'label-sm',
+  'overline',
   'code',
 ] as const;
 export type TextRole = (typeof TEXT_ROLES)[number];

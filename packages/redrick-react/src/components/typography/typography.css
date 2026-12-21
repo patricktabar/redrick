@@ -119,6 +119,24 @@
     letter-spacing: var(--rdk-letter-spacing-label-sm);
   }
 
+  /*
+   * The overline: a line of caps above a title that names what the thing below it is. It shares `label-sm`'s family, size
+   * and weight, and differs in two things that are not spacing choices: the case is forced, and the tracking is wide enough
+   * to hold caps apart. Both are on the role rather than on each of the seven places that want one, which is why this is a
+   * new role and not `label-sm` plus a class.
+   *
+   * `text-transform` is the one property here a token cannot carry — design tokens describe values, and this is a
+   * transformation — so it lives in the stylesheet and is the reason the role exists in CSS at all.
+   */
+  [data-role='overline'] {
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+    letter-spacing: var(--rdk-letter-spacing-overline, 0.08em);
+    text-transform: uppercase;
+  }
+
   [data-role='code'] {
     font-family: var(--rdk-font-family-code);
     font-size: var(--rdk-font-size-code);

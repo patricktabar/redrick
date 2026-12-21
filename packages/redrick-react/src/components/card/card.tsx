@@ -164,7 +164,14 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(function CardHead
       {...part('rdk-card__header', className)}
       {...props}
     >
-      {eyebrow ? <span {...part('rdk-card__eyebrow')}>{eyebrow}</span> : null}
+      {eyebrow ? (
+        <span
+          {...part('rdk-card__eyebrow')}
+          data-role='overline'
+        >
+          {eyebrow}
+        </span>
+      ) : null}
       {title || actions ? (
         <div {...part('rdk-card__title-row')}>
           {title ? <span {...part('rdk-card__title')}>{title}</span> : null}

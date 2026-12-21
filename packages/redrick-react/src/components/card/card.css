@@ -272,12 +272,8 @@
   }
 
   .rdk-card__eyebrow {
+    /* The type comes from the overline role; the card only decides what colour a label is on its own surface. */
     color: var(--rdk-color-fg-muted);
-    font-family: var(--rdk-font-family-label-sm);
-    font-size: var(--rdk-font-size-label-sm);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .rdk-card__title-row {
