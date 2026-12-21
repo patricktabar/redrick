@@ -307,8 +307,8 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#cf3b1d",
-        "$description": "Owner-chosen vermillion at L .57 with its chroma kept (.19) — 4.55:1. Same heat as D74022, four points darker instead of desaturated."
+        "$value": "#c22d0c",
+        "$description": "Darkened for the rail: the label sits on bg-sunken, a step darker than the canvas, where this value measured 4.61:1 — 4.5 is the floor for text, and a group heading is text. Canvas 5.72:1."
       }
     }
   },

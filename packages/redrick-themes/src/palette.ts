@@ -44,7 +44,10 @@ export function supportFor(accentHex: string, scheme: Scheme, seedHues: number[]
     if (nearest >= 8) break;
     hue = (hue + 4) % 360;
   }
-  return seedAtHue(hue, scheme === 'light' ? 0.52 : 0.78, scheme === 'light' ? 0.075 : 0.065);
+  // 0.50, not 0.52: the label is worn on the rail — a sunken surface one step darker than the canvas — and at 0.52 four
+  // of the five light presets landed between 3.95 and 4.48 there. Half a step buys 4.73–5.03 across the set, and the
+  // canvas gets a little more than it had.
+  return seedAtHue(hue, scheme === 'light' ? 0.5 : 0.78, scheme === 'light' ? 0.075 : 0.065);
 }
 
 /** A hex for a hue at a fixed lightness and chroma — the seed a tone ramp is synthesised from. */

@@ -307,7 +307,7 @@
     "support": {
       "10": {
         "$type": "color",
-        "$value": "#bc2bc6",
+        "$value": "#b018ba",
         "$description": "Owner-chosen magenta at L .58 with its chroma kept (.241) — 4.53:1, the vividness of D145DB rather than a dimmed version of it."
       }
     }
