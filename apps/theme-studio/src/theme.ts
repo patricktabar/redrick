@@ -1,4 +1,9 @@
-import { emitThemePair, generateTheme, type ThemeFacetsInput } from '@patricktabar/redrick-themes';
+import {
+  emitThemePair,
+  generateTheme,
+  type ThemeFacetsInput,
+  type TypeRoleId,
+} from '@patricktabar/redrick-themes';
 import manifest from '@patricktabar/redrick-tokens/presets.json';
 import tokenList from '@patricktabar/redrick-tokens/tokens.json' with { type: 'json' };
 
@@ -25,6 +30,12 @@ export interface StudioState {
   sans: string;
   serif: string;
   mono: string;
+  /**
+   * Per-role family overrides, keyed by the token build's own role ids. Empty is the normal case: the
+   * three slots above then carry every role. A family preset clears it, because a preset is a statement
+   * about the whole type system and a stale per-role pin would outlive it silently.
+   */
+  roles: Partial<Record<TypeRoleId, string>>;
 }
 
 interface ManifestFamily {
@@ -78,6 +89,7 @@ export const initialState: StudioState = {
   sans: 'Inter',
   serif: 'Source Serif 4',
   mono: 'JetBrains Mono',
+  roles: {},
 };
 
 /**
@@ -151,7 +163,7 @@ const cssFamily = (family: string): string => {
  * fallback tail the package promises (`"Helvetica Neue", Arial, "Noto Sans"`, `Consolas`, …); the
  * hand-written stacks this replaces dropped half of it, so picking a face also changed what it fell back to.
  */
-const stackFor = (family: string, role: FamilyRole): string => {
+export const stackFor = (family: string, role: FamilyRole): string => {
   const base = BASE_STACK[role];
   const comma = base.indexOf(',');
   return comma === -1 ? cssFamily(family) : `${cssFamily(family)}${base.slice(comma)}`;
@@ -179,8 +191,106 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
     sans: stackFor(state.sans, 'sans'),
     serif: stackFor(state.serif, 'serif'),
     mono: stackFor(state.mono, 'mono'),
+    ...(Object.keys(state.roles).length === 0 ? {} : { roles: state.roles }),
   },
 });
+
+/**
+ * The role families the picker offers, one row per group of roles that share a job. `overline` is absent:
+ * it has no family token of its own and inherits `label-sm`, which is what the docs say.
+ */
+export interface RoleGroup {
+  id: 'display' | 'headline' | 'title' | 'body' | 'label' | 'code';
+  label: string;
+  /** The token family the group reads today, which also picks the fallback tail of a chosen face. */
+  base: FamilyRole;
+  roles: TypeRoleId[];
+}
+
+export const ROLE_GROUPS: RoleGroup[] = [
+  { id: 'display', label: 'Display', base: 'serif', roles: ['display-lg', 'display-md', 'display-sm'] },
+  { id: 'headline', label: 'Headline', base: 'serif', roles: ['headline-lg', 'headline-md', 'headline-sm'] },
+  { id: 'title', label: 'Title', base: 'sans', roles: ['title-lg', 'title-md', 'title-sm'] },
+  { id: 'body', label: 'Body', base: 'sans', roles: ['body-lg', 'body-md', 'body-sm'] },
+  { id: 'label', label: 'Label', base: 'sans', roles: ['label-lg', 'label-md', 'label-sm'] },
+  { id: 'code', label: 'Code', base: 'mono', roles: ['code'] },
+];
+
+/**
+ * Two stacks the owner named that are not a shipped file: the machine's own UI face and Helvetica. They
+ * are offered wherever a face can be picked (except code), because a display line in a grotesque is a
+ * legitimate answer — it is what a closed three-slot system could not express.
+ */
+const STACK_ONLY: { id: string; label: string; stack: string }[] = [
+  {
+    id: 'system-ui',
+    label: 'System UI',
+    stack: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  },
+  {
+    id: 'helvetica',
+    label: 'Helvetica',
+    stack: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+  },
+];
+
+export interface RoleFace {
+  id: string;
+  label: string;
+  stack: string;
+}
+
+/**
+ * Every face the studio can bind to a role. `stackFor` keeps each one's own the fallback tail (`Georgia` for a
+ * serif, `ui-sans-serif` for a sans), so pinning a role changes the face and not what it falls back to.
+ */
+const SANS_FACES: RoleFace[] = ['Inter', 'Geist', 'Instrument Sans', 'Figtree'].map((family) => ({
+  id: family,
+  label: family,
+  stack: stackFor(family, 'sans'),
+}));
+
+const SERIF_FACES: RoleFace[] = ['Source Serif 4', 'Newsreader', 'Spectral', 'Literata', 'Crimson Pro'].map(
+  (family) => ({ id: family, label: family, stack: stackFor(family, 'serif') }),
+);
+
+const MONO_FACES: RoleFace[] = ['JetBrains Mono', 'Geist Mono', 'IBM Plex Mono'].map((family) => ({
+  id: family,
+  label: family,
+  stack: stackFor(family, 'mono'),
+}));
+
+/**
+ * The faces a group may take. Every text group offers both the sans and the serif set — a serif body for
+ * documentation prose is the case this whole feature exists for, and a sans-only body picker would leave the
+ * studio unable to preview a theme the generator accepts. Code stays mono: identifiers are not prose.
+ */
+export const ROLE_FACE_CHOICES: Record<RoleGroup['id'], RoleFace[]> = {
+  display: [...SERIF_FACES, ...SANS_FACES, ...STACK_ONLY],
+  headline: [...SERIF_FACES, ...SANS_FACES, ...STACK_ONLY],
+  title: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
+  body: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
+  label: [...SANS_FACES, ...SERIF_FACES, ...STACK_ONLY],
+  code: MONO_FACES,
+};
+
+/** The stack a group is currently bound to, or `undefined` while it follows its slot (or if its roles disagree). */
+export function groupFamily(roles: StudioState['roles'], group: RoleGroup): string | undefined {
+  const stacks = group.roles.map((role) => roles[role]);
+  const first = stacks[0];
+  if (first === undefined || stacks.some((stack) => stack !== first)) return undefined;
+  return first;
+}
+
+/** One decision for the whole group: every role in it takes the stack, or all of them return to the slot. */
+export function bindGroup(roles: StudioState['roles'], group: RoleGroup, stack: string | undefined): StudioState['roles'] {
+  const next = { ...roles };
+  for (const role of group.roles) {
+    if (stack === undefined) delete next[role];
+    else next[role] = stack;
+  }
+  return next;
+}
 
 /** Families the studio can switch between without downloading anything: shipped, then local stacks. */
 export const FONT_CHOICES = {

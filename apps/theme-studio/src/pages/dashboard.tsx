@@ -3,6 +3,8 @@ import { Avatar } from '@patricktabar/redrick-react/avatar';
 import { Banner } from '@patricktabar/redrick-react/banner';
 import { Badge } from '@patricktabar/redrick-react/badge';
 import { Button } from '@patricktabar/redrick-react/button';
+import { IconAlert, IconDanger, IconInfo, IconSuccess, IconUpload } from '@patricktabar/redrick-react/icons';
+import { IconUserPlus } from '@patricktabar/redrick-react/domain-icons';
 import { LineChart } from '@patricktabar/redrick-react-charts';
 import { MetricsCard } from '@patricktabar/redrick-react/metrics-card';
 import { Page } from '@patricktabar/redrick-react/page';
@@ -157,8 +159,34 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
               className='block__status'
             >
               <TagGroup.List>
-                <TagGroup.Tag tone='success'>Healthy</TagGroup.Tag>
-                <TagGroup.Tag tone='warning'>1 warning</TagGroup.Tag>
+                {/* One tag per sentiment the palette emits: the status ramp is judged here, in place,
+                    not only on a swatch row. `Plan: Team` is a fact, not a sentiment, so it stays neutral.
+                    The glyph is the tag's own leading `icon` slot — `Badge` has no start slot, only a
+                    suffix — and the label still carries the meaning, so colour and icon are never alone. */}
+                <TagGroup.Tag
+                  tone='success'
+                  icon={<IconSuccess size='md' />}
+                >
+                  Healthy
+                </TagGroup.Tag>
+                <TagGroup.Tag
+                  tone='warning'
+                  icon={<IconAlert size='md' />}
+                >
+                  Attention
+                </TagGroup.Tag>
+                <TagGroup.Tag
+                  tone='danger'
+                  icon={<IconDanger size='md' />}
+                >
+                  Overdue
+                </TagGroup.Tag>
+                <TagGroup.Tag
+                  tone='info'
+                  icon={<IconInfo size='md' />}
+                >
+                  Notice
+                </TagGroup.Tag>
                 <TagGroup.Tag tone='neutral'>Plan: Team</TagGroup.Tag>
               </TagGroup.List>
             </TagGroup.Root>
@@ -173,9 +201,15 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
             mock-up: these are the same families a consumer composes.
           </p>
           <div className='block__actions'>
-            <Button emphasis='outline'>Invite</Button>
+            <Button
+              emphasis='outline'
+              startIcon={<IconUserPlus size='sm' />}
+            >
+              Invite
+            </Button>
             <Button
               isPending={loading}
+              startIcon={<IconUpload size='sm' />}
               onPress={() =>
                 studioToasts.add({ title: 'Deploy queued', description: 'apl-9c1e4 · main', tone: 'success' })
               }

@@ -222,17 +222,53 @@ function familyRoleOf(tokenName: string): FamilyRole | null {
   return 'sans';
 }
 
+/**
+ * Roles the token build declares as an alias of another role rather than of a slot —
+ * `fontFamily.body-sm: {fontFamily.body-md}` and friends in `tokens/semantic.json`. So a theme that
+ * overrides `body-md` moves `body-sm` (and `body`, which aliases `body-lg`) with it; the emitted map is
+ * resolved, so the link cannot be recovered from the token values and is stated here instead.
+ */
+const ROLE_ALIAS: Record<string, string> = {
+  'body-sm': 'body-md',
+  control: 'label-lg',
+  label: 'label-md',
+  body: 'body-lg',
+  title: 'title-lg',
+  display: 'display-sm',
+  metric: 'title-lg',
+};
+
 function familyDeclarations(facets: ThemeFacets): string[] {
   const chosen: Record<FamilyRole, string> = {
     sans: facets.typography.sans,
     serif: facets.typography.serif,
     mono: facets.typography.mono,
   };
+  const roles = facets.typography.roles;
+
+  /*
+   * A role that names its own stack wins over its slot. The overrides are read by role id, the same ids
+   * the schema validates, so this cannot drift from the token names. A token that only aliases another
+   * role follows it, recursively: `--rdk-font-family-display` is `display-sm` under a second name, and
+   * `body` is `body-lg`, so overriding one of a group has to carry the aliases with it.
+   */
+  const stackOf = (tokenName: string, depth = 0): string | null => {
+    const key = tokenName.slice(FAMILY_PREFIX.length);
+    const override = roles[key as keyof typeof roles];
+    if (typeof override === 'string' && override.trim().length > 0) return override;
+    const target = ROLE_ALIAS[key];
+    if (target && depth < 4) return stackOf(`${FAMILY_PREFIX}${target}`, depth + 1);
+    const role = familyRoleOf(tokenName);
+    return role ? chosen[role] : null;
+  };
 
   return BUILT.flatMap((token) => {
     if (typeof token.value !== 'string') return [];
-    const role = familyRoleOf(token.name);
-    return role ? [`  ${token.name}: ${chosen[role]};`] : [];
+    // Only real family tokens are restated: `overline` is a role with no family token of its own
+    // (typography.css binds it to `label-sm`), so an override on it has nothing to declare.
+    if (familyRoleOf(token.name) === null) return [];
+    const stack = stackOf(token.name);
+    return stack ? [`  ${token.name}: ${stack};`] : [];
   });
 }
 

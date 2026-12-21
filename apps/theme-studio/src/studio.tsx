@@ -6,15 +6,20 @@ import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control'
 import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { I18nProvider } from 'react-aria-components';
+import { I18nProvider, type Key } from 'react-aria-components';
 import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
 import {
+  bindGroup,
   buildTheme,
   FONT_CHOICES,
+  groupFamily,
   initialState,
   ownTint,
   PRESETS,
+  ROLE_FACE_CHOICES,
+  ROLE_GROUPS,
+  stackFor,
   TYPE_PAIRINGS,
   type StudioState,
 } from './theme.ts';
@@ -298,9 +303,13 @@ export function ThemeStudio() {
 
   const applyPreset = (patch: Partial<StudioState>) =>
     // A preset that does not carry a pointer clears the current one, or graphite's alias would follow
-    // the next family the person picks. A chosen support colour is cleared for the same reason: it was
-    // a statement about the family it was picked for, not about the palette it is now.
-    dispatch({ type: 'set', value: { ...state, accentAlias: undefined, support: undefined, ...patch } });
+    // the next family the person picks. A chosen support colour and a per-role family are cleared for the
+    // same reason: they were statements about the family they were picked for, not about the palette or
+    // the type system the person has just chosen.
+    dispatch({
+      type: 'set',
+      value: { ...state, accentAlias: undefined, support: undefined, roles: {}, ...patch },
+    });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -657,8 +666,15 @@ export function ThemeStudio() {
                       <Select.Item
                         key={family}
                         id={family}
+                        textValue={family}
                       >
-                        {family}
+                        {/* The option is the face, not a word about it: two identical labels cannot be compared. */}
+                        <span
+                          className='ins__face'
+                          style={{ fontFamily: stackFor(family, role) }}
+                        >
+                          {family}
+                        </span>
                       </Select.Item>
                     ))}
                   </Select.List>
@@ -668,6 +684,94 @@ export function ThemeStudio() {
             <p className='ins__hint'>
               Named families ship with the package. The system entries use whatever the machine has, which
               is the point of having them.
+            </p>
+          </Group>
+
+          <Group
+            title='Families per role'
+            description='A role may carry its own stack. Display and body are different reading tasks — a masthead and a paragraph can want two different serifs — and a role that says nothing keeps the three slots above.'
+            aside={
+              <Button
+                emphasis='ghost'
+                size='sm'
+                isDisabled={Object.keys(state.roles).length === 0}
+                startIcon={<RotateCcw size={13} />}
+                onPress={() => set('roles')({})}
+              >
+                Clear
+              </Button>
+            }
+          >
+            {ROLE_GROUPS.map((group) => {
+              const bound = groupFamily(state.roles, group);
+              const choices = ROLE_FACE_CHOICES[group.id];
+              const match = bound === undefined ? undefined : choices.find((choice) => choice.stack === bound);
+              const selectedKey = bound === undefined ? 'default' : (match?.id ?? 'custom');
+              return (
+                <Select.Root
+                  key={group.id}
+                  selectedKey={selectedKey}
+                  onSelectionChange={(key: Key | null) => {
+                    if (key === null) return;
+                    const id = String(key);
+                    if (id === 'default') set('roles')(bindGroup(state.roles, group, undefined));
+                    else {
+                      const choice = choices.find((candidate) => candidate.id === id);
+                      if (choice) set('roles')(bindGroup(state.roles, group, choice.stack));
+                    }
+                  }}
+                  size='sm'
+                >
+                  <Select.Label className='ins__select-label'>
+                    {group.label} · {group.roles.join(', ')}
+                  </Select.Label>
+                  <Select.Trigger>
+                    <Select.Value />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <Select.List>
+                      <Select.Item
+                        id='default'
+                        textValue='Theme default'
+                      >
+                        <span
+                          className='ins__face'
+                          style={{ fontFamily: stackFor(state[group.base], group.base) }}
+                        >
+                          Theme default
+                        </span>
+                      </Select.Item>
+                      {choices.map((choice) => (
+                        <Select.Item
+                          key={choice.id}
+                          id={choice.id}
+                          textValue={choice.label}
+                        >
+                          <span
+                            className='ins__face'
+                            style={{ fontFamily: choice.stack }}
+                          >
+                            {choice.label}
+                          </span>
+                        </Select.Item>
+                      ))}
+                      {selectedKey === 'custom' ? (
+                        <Select.Item
+                          id='custom'
+                          textValue='Custom stack'
+                          isDisabled
+                        >
+                          <span className='ins__face'>Custom stack</span>
+                        </Select.Item>
+                      ) : null}
+                    </Select.List>
+                  </Select.Popover>
+                </Select.Root>
+              );
+            })}
+            <p className='ins__hint'>
+              One choice covers the whole group: the three display sizes take the same face, as they did when
+              they shared a slot. Overline has no family of its own and follows label.
             </p>
           </Group>
 
@@ -687,7 +791,11 @@ export function ThemeStudio() {
                       applyPreset({ sans: pairing.sans, serif: pairing.serif, mono: pairing.mono })
                     }
                   >
-                    <span className='ins__pairing-label'>{pairing.label}</span>
+                    <span className='ins__pairing-label'>
+                      <span style={{ fontFamily: stackFor(pairing.sans, 'sans') }}>{pairing.sans}</span>
+                      {' · '}
+                      <span style={{ fontFamily: stackFor(pairing.serif, 'serif') }}>{pairing.serif}</span>
+                    </span>
                     <span className='ins__pairing-note'>{pairing.note}</span>
                   </button>
                 );

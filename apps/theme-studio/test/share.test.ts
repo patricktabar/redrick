@@ -43,6 +43,16 @@ describe('a theme in a URL', () => {
     expect(decodeState('#s=' + btoa('{"neutralChroma":1.4}').replace(/=+$/, ''))).toBeNull();
   });
 
+  it('carries per-role family overrides, and drops a role this build does not have', () => {
+    const roles = { 'display-lg': '"Newsreader", Georgia, serif', 'body-md': '"Literata", Georgia, serif' };
+    const url = encodeState({ ...initialState, roles });
+    expect(decodeState(url)?.roles).toEqual(roles);
+    // A default theme carries no `roles` key at all: the record is only compared by its keys.
+    expect(encodeState({ ...initialState })).not.toContain('roles');
+    const unknown = '#s=' + btoa(JSON.stringify({ roles: { 'display-lgg': 'serif', 'body-md': 'serif' } })).replace(/=+$/, '');
+    expect(decodeState(unknown)?.roles).toEqual({ 'body-md': 'serif' });
+  });
+
   it('rejects a scale that cannot be rendered', () => {
     expect(decodeState('#s=' + btoa('{"scale":-1}').replace(/=+$/, ''))).toBeNull();
     expect(decodeState('#s=' + btoa('{"scheme":"purple"}').replace(/=+$/, ''))).toBeNull();
