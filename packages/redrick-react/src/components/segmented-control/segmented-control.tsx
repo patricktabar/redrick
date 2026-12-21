@@ -81,6 +81,7 @@ const Item = forwardRef<HTMLButtonElement, SegmentedControlItemProps>(function S
       ref={ref}
       {...props}
       data-rdk-part={markedName('rdk-segmented__item')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-segmented__item', typeof className === 'function' ? className(renderProps) : className)
       }

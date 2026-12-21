@@ -98,6 +98,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
       /* A filled header takes the same sheen as every other filled surface in the system. */
       data-rdk-sheen={variant === 'filled' ? 'true' : undefined}
       data-rdk-part={markedName('rdk-disclosure__trigger')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-disclosure__trigger', typeof className === 'function' ? className(renderProps) : className)
       }

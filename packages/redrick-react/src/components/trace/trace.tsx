@@ -86,7 +86,12 @@ export function TraceItem({ title, status, icon, children, defaultOpen, meta, cl
         data-status={status}
         {...props}
       >
-        <span {...part('rdk-trace__line')}>{line}</span>
+        <span
+          {...part('rdk-trace__line')}
+          data-rdk-focus='control'
+        >
+          {line}
+        </span>
       </li>
     );
   }
@@ -102,7 +107,10 @@ export function TraceItem({ title, status, icon, children, defaultOpen, meta, cl
         {...part('rdk-trace__details')}
         open={defaultOpen}
       >
-        <summary {...part('rdk-trace__line')}>
+        <summary
+          {...part('rdk-trace__line')}
+          data-rdk-focus='control'
+        >
           {line}
           <IconChevronRight
             size='sm'

@@ -124,6 +124,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
     >
       <div
         {...part('rdk-floating-panel__header')}
+        data-rdk-focus='control'
         tabIndex={0}
         onPointerDown={startDrag}
         onKeyDown={onKeyDown}
@@ -135,6 +136,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
           <button
             type='button'
             {...part('rdk-floating-panel__close')}
+            data-rdk-focus='control'
             aria-label={labels?.close ?? 'Close'}
             onClick={onClose}
           >

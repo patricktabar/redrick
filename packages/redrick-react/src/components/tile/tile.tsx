@@ -48,6 +48,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   return (
     <a
       {...part('rdk-tile__anchor')}
+      data-rdk-focus='control'
       href={href}
     >
       {content}

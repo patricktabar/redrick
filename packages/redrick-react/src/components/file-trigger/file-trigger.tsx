@@ -93,11 +93,13 @@ export const FileInput = forwardRef<HTMLInputElement, RedrickFileInputProps>(fun
         }}
         type='file'
         {...part('rdk-file-input__field')}
+        data-rdk-focus='control'
         aria-label={label}
         onChange={(event) => accept(event.target.files)}
       />
       <span
         {...part('rdk-file-input__area', 'rdk-dropzone')}
+        data-rdk-focus='control'
         data-dragging={dragging ? '' : undefined}
         onDragOver={(event) => {
           event.preventDefault();
@@ -117,6 +119,7 @@ const DropZoneRoot = forwardRef<HTMLDivElement, DropZoneProps>(function DropZone
     <RACDropZone
       ref={ref}
       data-rdk-part={markedName('rdk-dropzone')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-dropzone', typeof className === 'function' ? className(renderProps) : className)
       }

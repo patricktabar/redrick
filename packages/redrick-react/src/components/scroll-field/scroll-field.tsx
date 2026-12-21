@@ -118,6 +118,7 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
       <span {...part('rdk-scroll-field__label', isLabelHidden && 'rdk-scroll-field__sr')}>{label}</span>
       <div
         {...part('rdk-scroll-field__frame')}
+        data-rdk-focus='control'
         role='spinbutton'
         tabIndex={isDisabled ? -1 : 0}
         aria-valuemin={min}

@@ -96,6 +96,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
           <button
             type='button'
             {...part('rdk-carousel__arrow', 'rdk-carousel__arrow--prev')}
+            data-rdk-focus='control'
             aria-label={labels?.previous ?? 'Previous slide'}
             disabled={active <= 0}
             onClick={() => goTo(Math.max(active - 1, 0))}
@@ -105,6 +106,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
           <button
             type='button'
             {...part('rdk-carousel__arrow', 'rdk-carousel__arrow--next')}
+            data-rdk-focus='control'
             aria-label={labels?.next ?? 'Next slide'}
             disabled={active >= Math.max(count - 1, 0)}
             onClick={() => goTo(Math.min(active + 1, Math.max(count - 1, 0)))}
@@ -121,6 +123,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
               key={index}
               type='button'
               {...part('rdk-carousel__dot')}
+              data-rdk-focus='control'
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === active}
               onClick={() => goTo(index)}

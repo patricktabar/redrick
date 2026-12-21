@@ -83,6 +83,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
               // No `--on` class: the filled state is `data-filled`, which the stylesheet reads. A modifier
               // nothing styles is a class a consumer will find in the DOM and try to override.
               {...part('rdk-rating__star')}
+              data-rdk-focus='control'
               data-filled={fill > 0 || undefined}
               data-half={(fill > 0 && fill < 1) || undefined}
             >

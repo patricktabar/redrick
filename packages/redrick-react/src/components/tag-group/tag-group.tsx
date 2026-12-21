@@ -171,6 +171,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
       data-has-avatar={avatar ? 'true' : undefined}
       textValue={resolvedTextValue}
       data-rdk-part={markedName('rdk-tag')}
+      data-rdk-focus='control'
       className={(renderProps) => cx('rdk-tag', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >
@@ -201,6 +202,7 @@ const Tag = forwardRef<HTMLDivElement, RedrickTagProps>(function TagGroupTag(
               // aloud, and a screen reader announcing "Remove" inside an Italian table is a bug.
               label={resolveRemoveLabel(removeLabel, resolvedTextValue)}
               {...part('rdk-tag__remove')}
+              data-rdk-focus='control'
             />
           ) : null}
         </>

@@ -274,6 +274,7 @@ export function Toast({
                   <button
                     type='button'
                     {...part('rdk-toast__action')}
+                    data-rdk-focus='control'
                     onClick={() => {
                       toast.content.action?.onAction();
                       queue.close(toast.key);
@@ -294,6 +295,7 @@ export function Toast({
                     size='md'
                     label='Dismiss'
                     {...part('rdk-toast__close')}
+                    data-rdk-focus='control'
                   />
                 )}
               </RACToast>
@@ -306,6 +308,7 @@ export function Toast({
         <button
           type='button'
           {...part('rdk-toast__fold')}
+          data-rdk-focus='control'
           onClick={() => setExpanded(true)}
         >
           +{hiddenCount} more

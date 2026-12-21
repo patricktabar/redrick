@@ -283,6 +283,7 @@ const EditablePreview = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLB
       disabled={isDisabled}
       aria-readonly={isReadOnly || undefined}
       data-rdk-part={markedName('rdk-editable__preview')}
+      data-rdk-focus='control'
       className={cx('rdk-editable__preview', className)}
       data-placeholder={value === '' ? '' : undefined}
       onClick={activationMode === 'click' ? activate : undefined}
@@ -405,6 +406,7 @@ const EditableSubmit = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBu
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-editable__control')}
+      data-rdk-focus='control'
       className={cx('rdk-editable__control', 'rdk-editable__control--submit', className)}
       onClick={editable.commit}
       {...props}
@@ -425,6 +427,7 @@ const EditableCancel = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBu
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-editable__control')}
+      data-rdk-focus='control'
       className={cx('rdk-editable__control', 'rdk-editable__control--cancel', className)}
       onClick={editable.cancel}
       {...props}
@@ -446,6 +449,7 @@ const EditableTrigger = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLB
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-editable__control')}
+      data-rdk-focus='control'
       className={cx('rdk-editable__control', 'rdk-editable__control--edit', className)}
       disabled={editable.isDisabled}
       onClick={editable.edit}

@@ -89,6 +89,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
             : undefined
       }
       data-rdk-part={markedName('rdk-button')}
+      data-rdk-focus='control'
       data-tone={tone}
       data-size={size}
       data-icon-only={isIconOnly ? 'true' : undefined}

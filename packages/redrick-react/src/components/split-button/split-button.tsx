@@ -61,6 +61,7 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
     >
       <Button
         {...part('rdk-split-button__primary', 'rdk-button')}
+        data-rdk-focus='control'
         emphasis={emphasis}
         size={size}
         isDisabled={isDisabled}
@@ -71,6 +72,7 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
       <Menu.Trigger>
         <Menu.Button
           {...part('rdk-split-button__toggle')}
+          data-rdk-focus='control'
           aria-label={menuLabel}
           isDisabled={isDisabled}
         >

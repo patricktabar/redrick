@@ -123,6 +123,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
     <RACButton
       ref={ref}
       data-rdk-part={markedName('rdk-theme-toggle')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-theme-toggle', typeof className === 'function' ? className(renderProps) : className)
       }

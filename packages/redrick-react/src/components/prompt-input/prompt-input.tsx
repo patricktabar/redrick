@@ -155,6 +155,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
             <button
               type='button'
               {...part('rdk-prompt__button')}
+              data-rdk-focus='control'
               data-variant='stop'
               onClick={onStop}
               aria-label={labels?.stop ?? 'Stop generating'}
@@ -168,6 +169,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
             <button
               type='submit'
               {...part('rdk-prompt__button')}
+              data-rdk-focus='control'
               disabled={(!value.trim() && !allowsEmptySubmit) || disabled}
               aria-label={labels?.send ?? 'Send message'}
             >

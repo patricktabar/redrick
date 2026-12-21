@@ -30,6 +30,7 @@ export const Radio = forwardRef<HTMLLabelElement, RadioProps>(function Radio(
       ref={ref}
       data-size={resolved}
       data-rdk-part={markedName('rdk-radio')}
+      data-rdk-focus='control'
       className={(renderProps) => cx('rdk-radio', typeof className === 'function' ? className(renderProps) : className)}
       {...props}
     >

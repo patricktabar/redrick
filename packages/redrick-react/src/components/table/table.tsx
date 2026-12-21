@@ -113,6 +113,7 @@ const Row = forwardRef<HTMLTableRowElement, RowProps<object>>(function TableRow(
     <RACRow
       ref={ref}
       data-rdk-part={markedName('rdk-table__row')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-table__row', typeof className === 'function' ? className(renderProps) : className)
       }

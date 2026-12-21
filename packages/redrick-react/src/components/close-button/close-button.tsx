@@ -29,6 +29,7 @@ export const CloseButton = forwardRef<HTMLButtonElement, CloseButtonProps>(funct
       data-size={size}
       data-variant={variant}
       data-rdk-part={markedName('rdk-close-button')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-close-button', typeof className === 'function' ? className(renderProps) : className)
       }

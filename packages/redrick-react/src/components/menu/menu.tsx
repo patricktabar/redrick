@@ -63,6 +63,7 @@ const Loading = forwardRef<HTMLDivElement, { label?: string; className?: string 
       isDisabled
       textValue={label}
       data-rdk-part={markedName('rdk-menu__item')}
+      data-rdk-focus='control'
       className={cx('rdk-menu__item', 'rdk-menu__loading', className)}
     >
       <Spinner
@@ -206,6 +207,7 @@ const Item = forwardRef<
       data-icon-side={iconSide}
       data-indicator-side={indicatorSide}
       data-rdk-part={markedName('rdk-menu__item')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-menu__item', typeof className === 'function' ? className(renderProps) : className)
       }

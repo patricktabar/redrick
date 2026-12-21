@@ -79,6 +79,7 @@ const Panel = forwardRef<
       data-rdk-sheen={glass ? undefined : 'true'}
       data-close={showClose ? 'true' : 'false'}
       data-rdk-part={markedName('rdk-dialog__panel')}
+      data-rdk-focus='control'
       className={cx('rdk-dialog__panel', className)}
       {...props}
     >
@@ -90,6 +91,7 @@ const Panel = forwardRef<
             <CloseButton
               slot='close'
               {...part('rdk-dialog__close')}
+              data-rdk-focus='control'
             />
           ) : null}
         </>
@@ -143,6 +145,7 @@ const Close = forwardRef<HTMLButtonElement, ButtonProps>(function DialogClose({ 
       ref={ref}
       slot='close'
       data-rdk-part={markedName('rdk-dialog__close-action')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         // Not `__close`: that class means the corner X and is positioned as such. This is a footer action.
         cx('rdk-dialog__close-action', typeof className === 'function' ? className(renderProps) : className)

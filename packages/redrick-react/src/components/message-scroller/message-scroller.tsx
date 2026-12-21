@@ -110,6 +110,7 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
         <div
           ref={viewportRef}
           {...part('rdk-scroller__viewport')}
+          data-rdk-focus='control'
           role='region'
           aria-label={label}
           tabIndex={0}
@@ -127,6 +128,7 @@ const Root = forwardRef<HTMLDivElement, MessageScrollerProps>(function MessageSc
           <button
             type='button'
             {...part('rdk-scroller__jump')}
+            data-rdk-focus='control'
             onClick={jumpToEnd}
           >
             {labels?.jump ?? 'Jump to latest'}

@@ -30,6 +30,7 @@ export const ContextualHelp = forwardRef<HTMLDivElement, ContextualHelpProps>(fu
     <DialogTrigger>
       <RACButton
         data-rdk-part={markedName('rdk-contextual-help__trigger')}
+        data-rdk-focus='control'
         className={cx('rdk-contextual-help__trigger', className)}
         aria-label={label}
       >

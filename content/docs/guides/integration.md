@@ -145,8 +145,10 @@ The system marks the parts instead. Every part that takes part in a focus ring c
 
 - `data-rdk-focus="container"` — the part draws the ring on behalf of everything inside it: a field group, a combobox group,
   the tags-input frame, the pin frame, the token-field shell.
-- `data-rdk-focus="control"` — the part owns a ring of its own and sits inside one of those containers: the field control, the
-  combobox input and toggle, the tags entry, the pin input.
+- `data-rdk-focus="control"` — the part owns a ring of its own: every single control we ship (a button, a link, a checkbox,
+  a radio, a switch, a slider, a tab, a menu item, a tree or list-box option, a segmented option, a row that takes focus, a
+  date, number, time or search field with no group), and the inner part of a compound control (the field control, the
+  combobox input and toggle, the tags entry, the pin input).
 
 So the exclusion is one selector, and it never mentions a class:
 
@@ -162,6 +164,9 @@ tightly and the wrapper is what the user sees — **the container wins**. The ru
 (`redrick-react/styles.css` imports `styles/focus-ownership.css`), so a control inside a container stops painting its own
 outline; you do not need to know which element the family focused, and you should not write a second rule for it.
 
-A single control (a button, a link, a plain text field with no group) carries exactly one ring already; the marker exists
-where a ring is drawn *for* something else, which is where the second ring comes from.
+Every part now carries the marker, single controls included — a button, a link, a checkbox, a switch, a slider, a tab, a
+menu item, a segmented option, a bare date or search field — so `:where(:focus-visible):not([data-rdk-focus])` is the
+complete answer: it outlines exactly the app's own markup, there is no Redrick-scoped selector left to write, and no family
+list to keep in step. A new family is held to it by `focus-marker-coverage.test.ts`, which derives the list from the
+stylesheets rather than trusting this page.
 

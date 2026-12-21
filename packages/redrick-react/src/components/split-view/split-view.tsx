@@ -107,6 +107,7 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
       <div {...part('rdk-split-view__pane')}>{children[0]}</div>
       <div
         {...part('rdk-split-view__handle')}
+        data-rdk-focus='control'
         role='separator'
         tabIndex={0}
         aria-label={label}

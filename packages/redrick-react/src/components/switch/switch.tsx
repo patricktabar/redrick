@@ -19,6 +19,7 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
       ref={ref}
       data-size={size}
       data-rdk-part={markedName('rdk-switch')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-switch', typeof className === 'function' ? className(renderProps) : className)
       }

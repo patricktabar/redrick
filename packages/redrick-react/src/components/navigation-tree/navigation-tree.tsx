@@ -55,6 +55,7 @@ const ItemContent = forwardRef<HTMLDivElement, { className?: string; children?: 
         <div
           ref={ref}
           data-rdk-part={markedName('rdk-tree__content')}
+          data-rdk-focus='control'
           className={cx('rdk-tree__content', className)}
         >
           {children}
@@ -99,6 +100,7 @@ const ExpandButton = forwardRef<HTMLButtonElement, ButtonProps>(function Navigat
       ref={ref}
       slot='chevron'
       data-rdk-part={markedName('rdk-navigation-tree__chevron')}
+      data-rdk-focus='control'
       className={(renderProps) =>
         cx('rdk-navigation-tree__chevron', typeof className === 'function' ? className(renderProps) : className)
       }
