@@ -41,9 +41,10 @@
     "assets": 6144
   },
   "redrick-themes": {
-    "js": 10240,
+    "js": 11264,
     "css": 0,
-    "assets": 8192
+    "assets": 8192,
+    "note": "js 10.0k -> 11.0k for per-role families: schema.js +614 B (the 17-role enum and the partial record), emit.js +599 B (the role map and the per-role declarations), measured 10,879 gzip. Every theme without `roles` emits byte-identical CSS, which the PR compares against the previous dist."
   },
   "redrick-tokens": {
     "js": 4096,
