@@ -1524,6 +1524,10 @@
       {
         "name": "Compact",
         "id": "collections-pagination--compact"
+      },
+      {
+        "name": "Keyset",
+        "id": "collections-pagination--keyset"
       }
     ]
   },
