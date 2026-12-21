@@ -1,5 +1,50 @@
 # @patricktabar/redrick-themes
 
+## 0.25.0
+
+### Minor Changes
+
+- e53d58e: A generated theme can choose its label colour: `support` in the facets.
+  
+  Absent, nothing changes — the theme keeps deriving `color.support.10` from the accent (the hue rotated 40° on the warm side),
+  which is the rule every preset follows. Present, that hex becomes both `color.support.10` and `color.fg.label`, and it is
+  audited like every other ink: `label on canvas` is now one of the pairs `generateTheme` reports, at 4.5:1, so a colour
+  somebody picked by hand cannot ship under an "all pass" header it did not earn.
+  
+  The Theme Studio takes it where it belongs: a **Support** control under Accent, showing the derived value before anyone
+  overrides it, cleared along with the alias when a family preset is applied. Its demo page header now carries an eyebrow, so
+  the label role is visible on the theme you are building rather than only in the contrast panel.
+- fbf55e6: The type system is no longer closed: a theme may bind any role to its own family.
+  
+  `typography.roles` in the facets is a partial record of role id → CSS stack — `display-lg`, `headline-*`,
+  `title-*`, `body-*`, `label-*`, `code`. A role that names a stack gets `--rdk-font-family-<role>` emitted with it;
+  a role that says nothing keeps the three slots (`sans`, `serif`, `mono`) as its default, so **every theme written
+  before this field existed renders byte-identically**. Keys are the role ids the token build ships, and a typo is a
+  schema error rather than an ignored entry.
+  
+  Why: display and body are different reading tasks. A masthead at 4rem is scanned for shape, a paragraph at 1rem is
+  read line by line, so a theme can set a display serif and a body serif that need not be the same face — which the
+  three slots could not express. Aliases follow: overriding `body-md` moves `body-sm` with it, as it did in the token
+  graph. `overline` has no family token of its own (it inherits `label-sm`), so an entry for it is accepted and emits
+  nothing.
+  
+  The Theme Studio gains a **Families per role** control — one row per group (display, headline, title, body, label,
+  code), first option «theme default» — and every family select now renders each option in the typeface it names.
+
+### Patch Changes
+
+- a095948: The label role clears 4.5:1 on the rail, in every preset.
+  
+  `color.fg.label` was tuned against the canvas and then worn on `bg.sunken` — the surface a group heading actually sits on — where eight of the fourteen light presets measured between **3.95 and 4.48**: redrick 4.45, ember 4.48, jade 4.34, slate 3.95, atelier 4.39, plum 3.95, rose-pine 4.31, violet 3.96.
+  
+  Each of those now sits at 4.60–4.66 on the rail, and the canvas gets *more* than it had (5.71–5.74). Nothing else about the colour moved: the hue and chroma are untouched, only the lightness comes down half a step, which is why the eyes read it as the same terracotta rather than a new colour.
+  
+  For themes generated on the fly — the Studio, the MCP server, a consumer's own — the support seed moves from L .52 to L .50 in the light scheme, which buys 4.73–5.03 across the set on the same surface.
+  
+  `packages/redrick-tokens/test/label-on-the-rail.test.ts` guards it: every preset, both surfaces, 4.5:1, read from the tokens rather than from a rendered page.
+- Updated dependencies [a095948]
+  - @patricktabar/redrick-tokens@0.25.0
+
 ## 0.24.0
 
 ### Patch Changes

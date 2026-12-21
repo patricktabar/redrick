@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/redrick-formats",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Intl, wrapped: numbers, currency, dates, bytes, durations — one set of defaults, no dependency.",
   "author": "Patrick Tabarelli <patrick.tabarelli@gmail.com> (https://github.com/patricktabar)",
   "repository": {

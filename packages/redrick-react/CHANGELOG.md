@@ -1,5 +1,70 @@
 # @patricktabar/redrick-react
 
+## 0.25.0
+
+### Minor Changes
+
+- bb1edb9: `data-rdk-focus` on every part that draws a ring, and a test that keeps the list honest.
+  
+  #327 marked the five compound controls. This extends the marker to every part that draws or suppresses a focus ring, so
+  `:where(:focus-visible):not([data-rdk-focus])` is the complete consumer rule: an app's global outline then paints exactly
+  its own markup, with no Redrick-scoped selector and no family list to keep in step.
+  
+  `data-rdk-focus="control"` now sits on every single control we ship — button, link, checkbox, radio, switch, slider, tab,
+  menu item, tree item, segmented option, a table row that takes focus, a select/date/number/time/search field with no group
+  — as well as on the inner part of a compound control, which is where #327 started. `data-rdk-focus="container"` is
+  unchanged: the five wrappers that draw one ring for their children.
+  
+  The list is derived, not remembered. `test/focus-marker-coverage.test.ts` reads every `src/components/*/*.css`, keeps the
+  selectors that paint an `outline` other than `none` on `:focus-visible` (or React Aria's `[data-focus-visible]`), takes the
+  class on the element the pseudo sits on, and asserts the same element carries `data-rdk-focus` in the sibling `.tsx`. A new
+  family that writes a ring and forgets the marker fails by name.
+  
+  `guides/integration.md` states that the one selector is now the whole answer; `test/focus-marker.test.tsx` gains the
+  single-control case (a button and a link). Cost: +728 B gzipped js on `redrick-react` (153,266 → 153,994), which puts the
+  package 394 B over its 153,600 B budget — that number is left for review (see the PR).
+- 1c6608f: sidebar: the section heading is the label role, and the rail's chip covers the footer
+  
+  **The section label is ochre by default.** A `Sidebar.Section` heading is now painted in
+  `--rdk-color-fg-label`, the support ink the page eyebrow has used since `#297`, instead of
+  `--rdk-color-fg-subtle`. This is a visible change for every product that says nothing: the rail's group
+  headings turn from grey to the family's support colour, and they now agree with the eyebrow above them.
+  That is why this is a `minor` and not a patch.
+  
+  `Sidebar.Root` gains `sectionLabelTone?: 'label' | 'accent' | 'subtle'` (default `'label'`), applied as
+  `data-section-label-tone` on the heading. `subtle` restores the old grey for anyone who wants the heading
+  to recede; `accent` is there for a product that reads the group as the accent's territory. It is
+  deliberately not the existing `tone`, which chooses the rail's *surface*.
+  
+  Measured at `label-sm` on the rail's own surface, which is sunken in light and the scheme-flipped raised
+  surface in dark — not the canvas: 4.45:1 light (`#a45133` on `#e9e6e6`), 6.54:1 dark (`#e1957a` on
+  `#252323`).
+  
+  **The collapsed rail's chip now covers `footer` rows.** The hover/focus handlers lived on the body
+  element, so a row in `footer` — a sibling of the body — never reached them and the chip stayed empty.
+  The handlers are now on the rail itself, and the offset is measured against the rail (the chip's own
+  containing block) for any row, read off the row with `closest`, so a footer row and a nav row produce the
+  same chip with the same text. Nothing changes for the nav.
+
+### Patch Changes
+
+- b91ad31: `schedule` is now a family the catalogue can describe. The registry row shipped in 0.23.0 with no
+  variables and the status `planned`, so `get_family` reported a shipped family as unstyled and
+  variable-free, and `list_families { status: 'tested' }` left it out. It now carries the variables its
+  stylesheet reads — `--rdk-schedule-hour-height` (the scale `useSchedule({ hourHeight })` writes),
+  `--rdk-schedule-columns`, `--rdk-schedule-gutter`, and the `--rdk-schedule-tone-surface` /
+  `--rdk-schedule-tone-ink` pair each event block overrides by tone — reports `tested`, and keeps
+  `Components/Schedule` as its docs page.
+  
+  The MCP gains `test/families.test.ts`. It reads the resolved `@patricktabar/redrick-react`'s
+  `dist/components/` directory and fails, naming them, on any family `list_families` does not know, on any
+  catalogued row the package no longer ships, and on any row without its `./<family>` and
+  `./<family>/styles.css` exports. `redrick-mcp/dist` cannot be grepped for family names — the server
+  imports the registry rather than inlining it — which is why the gap this guards was invisible to a
+  bundle search.
+- Updated dependencies [a095948]
+  - @patricktabar/redrick-tokens@0.25.0
+
 ## 0.24.0
 
 ### Minor Changes
