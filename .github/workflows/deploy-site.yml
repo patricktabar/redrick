@@ -64,7 +64,13 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "documenting ${VERSION} at ${RELEASED_SHA:0:9}"
 
-      # Storybook first: the card art is a photograph of it, so a build that fails here would otherwise be photographed as
+      # The package dists first. Storybook imports `@patricktabar/redrick-react/action-button` and friends, which resolve to
+      # each package's `dist` — on a laptop they exist from the last build, and on a fresh runner they do not. The first run of
+      # this workflow died here: `Can't resolve '@patricktabar/redrick-react'`.
+      - name: Build the packages
+        run: pnpm build
+
+      # Storybook second: the card art is a photograph of it, so a build that fails here would otherwise be photographed as
       # whatever was left in the directory.
       - name: Build Storybook
         run: pnpm docs:build
