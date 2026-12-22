@@ -11,7 +11,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The twelve, with the surface each one comes from — the same list as the ticket, so the sheet is the audit. */
+/** The eighteen, with the surface each one comes from — the same list as the tickets, so the sheet is the audit. */
 const CONCEPTS: Array<[keyof typeof DOMAIN_ICONS, string]> = [
   ['building', 'the firm · settings'],
   ['briefcase', 'professionals · settings'],
@@ -25,6 +25,12 @@ const CONCEPTS: Array<[keyof typeof DOMAIN_ICONS, string]> = [
   ['certificate', 'certificate · documents'],
   ['user-plus', 'invite a person · action'],
   ['order-check', 'generate an order · action'],
+  ['hard-hat', 'building site · rail'],
+  ['wallet', 'cash flow · rail'],
+  ['users', 'contacts (a collection) · rail'],
+  ['files', 'documents (a pile) · rail'],
+  ['user-cog', 'collaborators · rail'],
+  ['clipboard-list', 'checklist · rail'],
 ];
 
 /** The chrome the domain set has to sit beside without looking drawn by someone else. */

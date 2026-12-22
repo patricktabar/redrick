@@ -9,8 +9,8 @@ import { DOMAIN_ICONS } from '../src/lib/domain-icons.tsx';
 describe('the domain icon set', () => {
   const entries = Object.entries(DOMAIN_ICONS);
 
-  it('is exactly the twelve concepts', () => {
-    expect(entries).toHaveLength(12);
+  it('is exactly the eighteen concepts', () => {
+    expect(entries).toHaveLength(18);
   });
 
   it.each(entries)('%s is drawn on the contract geometry', (_name, Icon) => {
