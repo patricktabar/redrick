@@ -8,11 +8,19 @@ The rail. It collapses to 60px instead of disappearing, because a navigation tha
 
 <Canvas name="Playground" family="sidebar" />
 
+## The section heading
+
+`Sidebar.Section`'s heading is set in the **label** role — `--rdk-color-fg-label`, the support ink the page eyebrow uses — because a group heading is a statement about the group, not a destination and not a state. A rail with grey headings under a page with an ochre eyebrow reads as two systems that happen to share a font, and no app can close that gap from outside: the class is a `.rdk-*` internal.
+
+It is a role with a lever rather than a fixed colour: `sectionLabelTone` on `Sidebar.Root` takes `'label' | 'accent' | 'subtle'`. `accent` is legitimate for a product that reads the group as the accent's territory, and `subtle` is the grey this heading used to be. Measured at `label-sm` against the rail's own surface — sunken in light, the scheme-flipped raised surface in dark, not the canvas — the default is 4.45:1 in light and 6.54:1 in dark; the eyebrow's own 5.13:1 sits on the lighter canvas, which is why the rail is the stricter place to measure the same ink.
+
 ## Labels are hidden, not removed
 
 In the rail the label is clipped with the same technique as a visually-hidden utility: still in the accessibility tree, still the item's accessible name. Removing it would remove the name with it, and an icon is not a name.
 
 The tooltip that shows the label on hover is **one** element moved between rows. One `<Tooltip>` per row turns moving the pointer down the rail into a fireworks show, and it is also more nodes than the rail has rows.
+
+The chip covers the **footer** too. A row put in `footer` is the same row as one in a section — an acting row, a link, the collapse toggle — and it gets the same chip, read from the row and placed against the rail rather than against the list, so the bottom of the rail keeps the names its icons lost.
 
 <Canvas name="Collapsed" family="sidebar" />
 
