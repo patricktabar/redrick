@@ -1,5 +1,29 @@
 # @patricktabar/redrick-react
 
+## 0.25.1
+
+### Patch Changes
+
+- d36b76b: Guards the page header's container query in `@supports`, and the support-floor test no longer reads comments.
+  
+  An ignored container query is the worst outcome available: an engine that drops the query keeps the desktop row on a 390px
+  page, which is exactly the bug the rule exists to fix. Wrapping it in `@supports (container-type: inline-size)` makes the
+  degradation explicit — below the floor the header is what it always was — and satisfies `test/support-floor.test.ts`.
+  
+  That guard was also matching its own prose: it stripped `@supports` blocks before scanning, so a comment that named the
+  at-rule was cut mid-sentence and left `@container` behind. It now removes comments first.
+- bfc2f2c: `Page.Header` stacks its actions under the title below 34rem.
+  
+  At 390px the row kept the buttons beside the title, and a three-line title with two buttons beside it means the buttons take
+  the title's line and the title runs underneath them. The page is now the container the header measures itself against
+  (`container-type: inline-size` on `Page`), so a shell that narrows the content narrows the header with it — the viewport was
+  never the right proxy. Under 34rem the title row becomes a column and the actions wrap under the title; above it nothing
+  changed.
+  
+  Guarded by `e2e/page-header-narrow.spec.ts`: 390px stacks (actions' top at or below the title's bottom) and 900px keeps them
+  side by side, measured geometrically rather than by reading the stylesheet.
+- @patricktabar/redrick-tokens@0.25.1
+
 ## 0.25.0
 
 ### Minor Changes
