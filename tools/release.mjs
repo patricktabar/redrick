@@ -98,7 +98,12 @@ function status() {
 function version() {
   const pending = changesets();
   if (dirty()) fail('working tree is dirty: commit or stash before versioning, so the bump is the only change in the diff');
-  if (branch() !== 'main') fail(`on ${branch()}, not main`);
+  /*
+   * Versioning is the one commit that used to be pushed straight to main. It now goes through a pull request like everything
+   * else, so `release/*` is as valid a place to bump as main — the branch is what the PR is opened from, and merging is still
+   * the maintainer's act.
+   */
+  if (branch() !== 'main' && !branch().startsWith('release/')) fail(`on ${branch()}, not main or release/*`);
   if (pending.length === 0) fail('no changesets to consume');
 
   console.log(`consuming ${pending.length} changesets…`);

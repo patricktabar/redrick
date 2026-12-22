@@ -1,5 +1,11 @@
 # @patricktabar/redrick-themes
 
+## 0.26.0
+
+### Patch Changes
+
+- @patricktabar/redrick-tokens@0.26.0
+
 ## 0.25.1
 
 ### Patch Changes

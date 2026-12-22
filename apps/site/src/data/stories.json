@@ -206,6 +206,10 @@
       {
         "name": "Pill Group",
         "id": "actions-actionbutton--pill-group"
+      },
+      {
+        "name": "Card",
+        "id": "actions-actionbutton--card"
       }
     ]
   },
@@ -306,6 +310,10 @@
       {
         "name": "The Rule",
         "id": "actions-speeddial--the-rule"
+      },
+      {
+        "name": "Card",
+        "id": "actions-speeddial--card"
       }
     ]
   },
@@ -1086,6 +1094,10 @@
       {
         "name": "Real Content",
         "id": "pickers-calendar--real-content"
+      },
+      {
+        "name": "Card",
+        "id": "pickers-calendar--card"
       }
     ]
   },
@@ -1392,6 +1404,10 @@
       {
         "name": "AddRow, beside a filled row",
         "id": "collections-datatable--add-row-beside-a-filled-row-story"
+      },
+      {
+        "name": "Card",
+        "id": "collections-datatable--card"
       }
     ]
   },
@@ -1532,6 +1548,10 @@
       {
         "name": "Keyset",
         "id": "collections-pagination--keyset"
+      },
+      {
+        "name": "Card",
+        "id": "collections-pagination--card"
       }
     ]
   },
@@ -2445,6 +2465,10 @@
       {
         "name": "Real Content",
         "id": "content-card--real-content"
+      },
+      {
+        "name": "Mini",
+        "id": "content-card--mini"
       }
     ]
   },
@@ -3371,6 +3395,10 @@
       {
         "name": "Single",
         "id": "charts-areachart--single"
+      },
+      {
+        "name": "Card",
+        "id": "charts-areachart--card"
       }
     ]
   },
@@ -3393,6 +3421,10 @@
       {
         "name": "With Reference",
         "id": "charts-barchart--with-reference"
+      },
+      {
+        "name": "Card",
+        "id": "charts-barchart--card"
       }
     ]
   },
@@ -3443,6 +3475,10 @@
       {
         "name": "Dashboard Card",
         "id": "charts-linechart--dashboard-card"
+      },
+      {
+        "name": "Card",
+        "id": "charts-linechart--card"
       }
     ]
   },
@@ -3453,6 +3489,10 @@
       {
         "name": "Scatter",
         "id": "charts-scatterchart--scatter"
+      },
+      {
+        "name": "Card",
+        "id": "charts-scatterchart--card"
       }
     ]
   },
