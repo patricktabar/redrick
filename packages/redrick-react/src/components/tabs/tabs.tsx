@@ -94,6 +94,42 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList(
     return () => observer.disconnect();
   }, [moreLabel, children]);
 
+  /*
+   * A tab can be selected by an arrow key while it is scrolled out of sight: the underline then follows it past the edge
+   * of the list and the reader loses the tab and the marker together. Selecting or focusing a tab brings it into view,
+   * and the indicator re-measures on the scroll, so the two never separate.
+   */
+  const reveal = (node: HTMLElement | null) => {
+    const list = listRef.current;
+    if (!node || !list) return;
+    const listRect = list.getBoundingClientRect();
+    const itemRect = node.getBoundingClientRect();
+    if (getComputedStyle(list).flexDirection === 'column') {
+      if (itemRect.top < listRect.top) list.scrollTop -= listRect.top - itemRect.top;
+      else if (itemRect.bottom > listRect.bottom) list.scrollTop += itemRect.bottom - listRect.bottom;
+      return;
+    }
+    if (itemRect.left < listRect.left) list.scrollLeft -= listRect.left - itemRect.left;
+    else if (itemRect.right > listRect.right) list.scrollLeft += itemRect.right - listRect.right;
+  };
+
+  useEffect(() => {
+    reveal(listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]') ?? null);
+  }, [state?.selectedKey]);
+
+  // Manual activation moves focus without selecting; the focused tab has to be visible either way. React Aria's
+  // TabListProps does not declare a focus handler, so the listener is attached to the element itself.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const onFocusIn = (event: FocusEvent) => {
+      const tab = (event.target as HTMLElement | null)?.closest<HTMLElement>('[role="tab"]');
+      if (tab) reveal(tab);
+    };
+    list.addEventListener('focusin', onFocusIn);
+    return () => list.removeEventListener('focusin', onFocusIn);
+  }, []);
+
   // A render-prop collection has no elements to read labels from; the menu only supports plain tabs.
   const tabs = (typeof children === 'function' ? [] : Children.toArray(children).filter(isValidElement)) as Array<{
     props: { id?: string; children?: ReactNode };

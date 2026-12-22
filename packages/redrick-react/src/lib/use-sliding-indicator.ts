@@ -46,11 +46,30 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
     const indicator = indicatorRef.current;
     if (!container || !list || !indicator) return;
 
+    /*
+     * A scrolling list moves its items without moving the indicator, so the indicator's frame of reference decides the
+     * arithmetic: an indicator inside the scroller travels with the content and needs the scroll added back, one in a
+     * non-scrolling bar is already in the bar's coordinates and must not have it added. The offset parent answers that
+     * without a prop.
+     */
+    const scrollsWithContent = indicator.offsetParent === list;
+
     const measure = () => {
       const active = list.querySelector<HTMLElement>(activeSelector);
       if (!active) return;
       const containerRect = container.getBoundingClientRect();
       const activeRect = active.getBoundingClientRect();
+      const listRect = list.getBoundingClientRect();
+      /*
+       * A scrolled-away tab has no marker to point at. Drawn anyway, the underline becomes a stray line at the edge of a
+       * clipped box, which reads as a rendering fault rather than as "your tab is off to the right".
+       */
+      const visible =
+        activeRect.right > listRect.left &&
+        activeRect.left < listRect.right &&
+        activeRect.bottom > listRect.top &&
+        activeRect.top < listRect.bottom;
+      indicator.style.opacity = visible ? '1' : '0';
       const axis =
         orientation === 'auto'
           ? getComputedStyle(list).flexDirection === 'column'
@@ -60,7 +79,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
       indicator.dataset.orientation = axis;
 
       if (axis === 'vertical') {
-        const offset = activeRect.top - containerRect.top + list.scrollTop;
+        const offset = activeRect.top - containerRect.top + (scrollsWithContent ? list.scrollTop : 0);
         indicator.style.transform =
           strategy === 'scale'
             ? `translateY(${offset}px) scaleY(${activeRect.height / containerRect.height})`
@@ -74,7 +93,7 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
        * components' CSS), and RTL is already expressed by where the browser laid the items out — mirroring the
        * offset as well was a double negation that put the thumb on the opposite item.
        */
-      const offset = activeRect.left - containerRect.left + list.scrollLeft;
+      const offset = activeRect.left - containerRect.left + (scrollsWithContent ? list.scrollLeft : 0);
       indicator.style.transform =
         strategy === 'scale'
           ? `translateX(${offset}px) scaleX(${activeRect.width / containerRect.width})`
@@ -89,9 +108,12 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLSpanElement>({
     const observer = new ResizeObserver(measure);
     observer.observe(list);
     observer.observe(indicator.parentElement ?? container);
+    // Scrolling is not a resize: without this the underline stays where the tab used to be.
+    list.addEventListener('scroll', measure, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      list.removeEventListener('scroll', measure);
     };
   }, [containerRef, listRef, activeSelector, dependency, orientation, _direction, strategy]);
 
