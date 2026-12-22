@@ -3,7 +3,7 @@ import { part } from './part.ts';
 import type { IconSize, RdkIconProps } from './icons.tsx';
 
 /**
- * The domain set: the twelve glyphs that name a *thing this business has* — a firm, a price book, a quote — rather than a
+ * The domain set: the glyphs that name a *thing this business has* — a firm, a price book, a quote — rather than a
  * piece of chrome. It is deliberately a second module, so `@patricktabar/redrick-react/icons` stays the 47 control glyphs and
  * a consumer can tree-shake the set they do not use.
  *
@@ -166,7 +166,76 @@ export const IconOrderCheck = makeDomainIcon(
   </>,
 );
 
+/**
+ * A building site: the work, where `IconBuilding` is the firm. The consumer's rail draws it for «Cantieri», and their note beside
+ * the lucide import says the helmet says *site* better than a quote or a briefcase does.
+ */
+export const IconHardHat = makeDomainIcon(
+  'hard-hat',
+  <>
+    <path d='M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5' />
+    <path d='M14 6a6 6 0 0 1 6 6v3' />
+    <path d='M4 15v-3a6 6 0 0 1 6-6' />
+    <rect x='2' y='15' width='20' height='4' rx='1' />
+  </>,
+);
+
+/** Cash flow: money that arrives and leaves, not an invoice (which is a document) and not a receipt (which is a proof). */
+export const IconWallet = makeDomainIcon(
+  'wallet',
+  <>
+    <path d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1' />
+    <path d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4' />
+  </>,
+);
+
+/**
+ * A list of people — contacts. The plural is the glyph and the distinction is the point: `IconUser` is a *subject* («assegnato
+ * a», one person), this is a *collection* («contatti»). A consumer asked for both, in one rail.
+ */
+export const IconUsers = makeDomainIcon(
+  'users',
+  <>
+    <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
+    <path d='M16 3.128a4 4 0 0 1 0 7.744' />
+    <path d='M22 21v-2a4 4 0 0 0-3-3.87' />
+    <circle cx='9' cy='7' r='4' />
+  </>,
+);
+
+/** A pile of documents — an archive or a section, where `IconFile` is one document. Same distinction as the people. */
+export const IconFiles = makeDomainIcon(
+  'files',
+  <>
+    <path d='M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8' />
+    <path d='M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z' />
+    <path d='M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1' />
+  </>,
+);
+
+/** A collaborator and what they may do: the person with the settings, not a person and not a gear. */
+export const IconUserCog = makeDomainIcon(
+  'user-cog',
+  <>
+    <path d='M10 15H6a4 4 0 0 0-4 4v2' />
+    <circle cx='9' cy='7' r='4' />
+    <circle cx='18' cy='15' r='3' />
+    <path d='M18 11.3v-1.2M21.2 13.2l1-.6M21.2 16.9l1 .5M18 18.7v1.2M14.8 16.9l-1 .5M14.8 13.1l-1-.6' />
+  </>,
+);
+
+/** A checklist: work planned and to be ticked, where the shipped `order-check` is an order generated and confirmed. */
+export const IconClipboardList = makeDomainIcon(
+  'clipboard-list',
+  <>
+    <rect x='8' y='2' width='8' height='4' rx='1' />
+    <path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2' />
+    <path d='M9 11h6M9 16h6' />
+  </>,
+);
+
 /** Every domain glyph, for the catalogue, the coverage gate and the specimen story. */
+
 export const DOMAIN_ICONS = {
   building: IconBuilding,
   briefcase: IconBriefcase,
@@ -180,6 +249,12 @@ export const DOMAIN_ICONS = {
   certificate: IconCertificate,
   'user-plus': IconUserPlus,
   'order-check': IconOrderCheck,
+  'hard-hat': IconHardHat,
+  wallet: IconWallet,
+  users: IconUsers,
+  files: IconFiles,
+  'user-cog': IconUserCog,
+  'clipboard-list': IconClipboardList,
 } as const;
 
 export type DomainIconName = keyof typeof DOMAIN_ICONS;
