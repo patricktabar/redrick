@@ -58,9 +58,15 @@
     gap: 1px;
   }
 
+  /*
+   * A group label takes the label role — `fg-label`, the support ink the page eyebrow and the rail's section label use. It used
+   * to be `fg-muted` here, in the menu, in the tree and in the grid list, which made one role four colours on one page: a search
+   * dialog with grouped results put this header beside a page eyebrow and the two disagreed. `label-role.test.ts` enumerates the
+   * selectors so a seventh surface fails instead of choosing a fifth colour.
+   */
   .rdk-listbox__section-header {
     padding: var(--rdk-space-150) var(--rdk-space-200) var(--rdk-space-50);
-    color: var(--rdk-color-fg-muted);
+    color: var(--rdk-color-fg-label);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: var(--rdk-font-weight-label-sm);
     text-transform: uppercase;
