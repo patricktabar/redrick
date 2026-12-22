@@ -139,6 +139,23 @@ function writeCategories(siteRoot) {
     : [];
   writeFileSync(join(dataDir, 'thumbs.json'), `${JSON.stringify(thumbs, null, 2)}\n`);
   console.log(`[site] ${thumbs.length} families have a thumbnail`);
+
+  /**
+   * The card art: the component itself, drawn in white on the card field and captured by `pnpm site:cards`. Separate from
+   * the thumbnails because it is a different picture of the same family — the card prefers it, and a build without it falls
+   * back to the monogram rather than pointing at a file nobody generated.
+   */
+  const cardsDir = join(siteRoot, 'static', 'cards');
+  if (!existsSync(cardsDir) || readdirSync(cardsDir).length === 0) {
+    console.warn('[site] no card art. The gallery will render monograms. Run: pnpm site:cards');
+  }
+  const cards = existsSync(cardsDir)
+    ? readdirSync(cardsDir)
+        .filter((file) => file.endsWith('.png'))
+        .map((file) => file.replace(/\.png$/, ''))
+    : [];
+  writeFileSync(join(dataDir, 'cards.json'), `${JSON.stringify(cards, null, 2)}\n`);
+  console.log(`[site] ${cards.length} families have card art`);
 }
 
 
