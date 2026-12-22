@@ -27,3 +27,149 @@ body {
   margin: 0 !important;
   inline-size: 100% !important;
 }
+
+/*
+ * The site's component-card field, used only when a capture asks for it (`?cardTile=1`).
+ *
+ * The tile is the B2 field — accent-9 into accent-11, a dot pattern that fades below 70%, and the wash rising from the
+ * bottom — and the components inside it are the real ones with their tokens re-declared in white. No plate, no second
+ * stylesheet: `--rdk-color-*` and `--rdk-tone-*` are the contract, so the white treatment is a scope of variables.
+ */
+.site-card-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* A stage, not the card: big enough that a chart's plot is never clipped by the frame. The card scales it to fit. */
+  inline-size: 420px;
+  block-size: 262px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(152deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-11) 82%);
+  isolation: isolate;
+}
+
+.site-card-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 26%) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  background-position: 6px 6px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+
+.site-card-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--rdk-color-accent-11) 78%, var(--rdk-color-neutral-2)) 0%,
+    color-mix(in oklch, var(--rdk-color-accent-11) 30%, transparent) 46%,
+    transparent 78%
+  );
+}
+
+.site-card-scope {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 22px 26px;
+  overflow: hidden;
+  --rdk-color-fg-default: #fff;
+  --rdk-color-fg-muted: rgb(255 255 255 / 74%);
+  --rdk-color-fg-subtle: rgb(255 255 255 / 52%);
+  --rdk-color-fg-label: rgb(255 255 255 / 82%);
+  --rdk-color-border-default: rgb(255 255 255 / 46%);
+  --rdk-color-border-subtle: rgb(255 255 255 / 26%);
+  --rdk-color-bg-surface: transparent;
+  /* The chart frame paints the canvas: on a field, the field is the canvas. */
+  --rdk-color-bg-canvas: transparent;
+  --rdk-color-bg-raised: transparent;
+  --rdk-color-bg-field: rgb(255 255 255 / 12%);
+  --rdk-color-bg-sunken: rgb(255 255 255 / 8%);
+  --rdk-color-accent-9: #fff;
+  --rdk-color-accent-10: #fff;
+  --rdk-color-accent-11: rgb(255 255 255 / 78%);
+  --rdk-color-fg-on-accent: #7c1d18;
+  --rdk-color-fg-danger: #fff;
+  --rdk-color-focus-ring: #fff;
+
+  --rdk-tone-accent-solid: #fff;
+  --rdk-tone-accent-solid-hover: #fff;
+  --rdk-tone-accent-subtle: rgb(255 255 255 / 18%);
+  --rdk-tone-accent-subtle-hover: rgb(255 255 255 / 24%);
+  --rdk-tone-accent-border: rgb(255 255 255 / 52%);
+  --rdk-tone-accent-border-quiet: rgb(255 255 255 / 32%);
+  --rdk-tone-accent-text: #fff;
+  --rdk-tone-accent-on-subtle: #fff;
+  --rdk-tone-accent-on-solid: #7c1d18;
+
+  --rdk-tone-neutral-solid: rgb(255 255 255 / 18%);
+  --rdk-tone-neutral-solid-hover: rgb(255 255 255 / 24%);
+  --rdk-tone-neutral-subtle: rgb(255 255 255 / 14%);
+  --rdk-tone-neutral-subtle-hover: rgb(255 255 255 / 20%);
+  --rdk-tone-neutral-border: rgb(255 255 255 / 40%);
+  --rdk-tone-neutral-border-quiet: rgb(255 255 255 / 26%);
+  --rdk-tone-neutral-text: #fff;
+  --rdk-tone-neutral-on-subtle: #fff;
+  --rdk-tone-neutral-on-solid: #7c1d18;
+
+  --rdk-tone-danger-solid: rgb(255 255 255 / 22%);
+  --rdk-tone-danger-solid-hover: rgb(255 255 255 / 28%);
+  --rdk-tone-danger-subtle: rgb(255 255 255 / 16%);
+  --rdk-tone-danger-subtle-hover: rgb(255 255 255 / 22%);
+  --rdk-tone-danger-border: rgb(255 255 255 / 55%);
+  --rdk-tone-danger-border-quiet: rgb(255 255 255 / 34%);
+  --rdk-tone-danger-text: #fff;
+  --rdk-tone-danger-on-subtle: #fff;
+  --rdk-tone-danger-on-solid: #7c1d18;
+
+  /*
+   * Charts do not use the semantic palette: they reach for their own tokens, and a series in accent-9 on a field that is
+   * accent-9 is a line drawn in the colour of the paper. Here they become a single white scale.
+   */
+  --rdk-chart-axis: rgb(255 255 255 / 58%);
+  --rdk-chart-grid: rgb(255 255 255 / 24%);
+  --rdk-chart-label: rgb(255 255 255 / 80%);
+  --rdk-chart-track: rgb(255 255 255 / 18%);
+  /* The charts read `--rdk-chart-1..8`, not a `categorical` prefix — the name matters, the old one did nothing. */
+  --rdk-chart-1: #fff;
+  --rdk-chart-2: rgb(255 255 255 / 76%);
+  --rdk-chart-3: rgb(255 255 255 / 56%);
+  --rdk-chart-4: rgb(255 255 255 / 40%);
+  --rdk-chart-5: rgb(255 255 255 / 28%);
+  --rdk-chart-6: rgb(255 255 255 / 20%);
+  --rdk-chart-7: rgb(255 255 255 / 14%);
+  --rdk-chart-8: rgb(255 255 255 / 10%);
+  --rdk-chart-sequential-1: rgb(255 255 255 / 96%);
+  --rdk-chart-sequential-2: rgb(255 255 255 / 78%);
+  --rdk-chart-sequential-3: rgb(255 255 255 / 60%);
+  --rdk-chart-sequential-4: rgb(255 255 255 / 44%);
+  --rdk-chart-sequential-5: rgb(255 255 255 / 30%);
+}
+
+/* Two components paint with tokens that are surfaces elsewhere: on a field they take the field's own red. */
+.site-card-scope .rdk-switch__thumb { background: #fff; }
+.site-card-scope .rdk-switch[data-selected] .rdk-switch__thumb { background: #7c1d18; }
+.site-card-scope .rdk-switch__track { border-color: rgb(255 255 255 / 55%); }
+.site-card-scope .rdk-switch[data-selected] .rdk-switch__track { background: #fff; }
+.site-card-scope .rdk-badge[data-emphasis='solid'] { --rdk-badge-fg: #7c1d18; }
+
+/*
+ * A Playground is a page: a title, a subtitle, a block of copy. The frame is given the stage's own width so a chart lays
+ * itself out at card size instead of at the browser's, and the capture then scales the whole composition to fit.
+ */
+.site-card-scale {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  transform-origin: center center;
+  transform: scale(var(--site-card-fit, 1));
+}
+

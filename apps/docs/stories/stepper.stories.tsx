@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Stepper, announceStep } from '@patricktabar/redrick-react/stepper';
+import { IconCheck, IconFile, IconUser } from '@patricktabar/redrick-react/icons';
+import { IconInvoice } from '@patricktabar/redrick-react/domain-icons';
 // `themes/index.css` ships nine families and ember is not one of them, so the comparison loads its two variants itself
 // rather than silently rendering in whatever theme the toolbar happens to hold.
 import '@patricktabar/redrick-tokens/themes/ember-light.css';
@@ -9,7 +11,10 @@ const meta = {
   title: 'Navigation/Stepper',
   component: Stepper,
   args: { orientation: 'horizontal' },
-  argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
+  argTypes: {
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    size: { control: 'inline-radio', options: ['sm', 'md'] },
+  },
 } satisfies Meta<typeof Stepper>;
 
 export default meta;
@@ -225,4 +230,55 @@ export const RingClearance: Story = {
       </div>
     );
   },
+};
+
+/**
+ * Two sizes, and the difference is what the marker can hold.
+ *
+ * `sm` is a dot: no number, no glyph — the fill and the border carry the state. Use it where the labels live elsewhere or
+ * where four 28px circles would crowd the row.
+ *
+ * `md` is the default and holds a number, a tick, or whatever `marker` is given. The circle is 28px, which is the
+ * smallest that reads at `label-md` without the digit touching the border.
+ */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 40, maxInlineSize: 760 }}>
+      <div style={{ display: 'grid', gap: 10 }}>
+        <span style={{ font: '600 11px/1 var(--rdk-font-family-label-sm)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--rdk-color-fg-label)' }}>
+          sm — a dot, no inside
+        </span>
+        <Stepper size='sm' label='Checkout progress'>
+          <Stepper.Step status='complete' title='Account' />
+          <Stepper.Step status='complete' title='Payment' />
+          <Stepper.Step status='current' title='Review' />
+          <Stepper.Step status='upcoming' title='Done' />
+        </Stepper>
+      </div>
+
+      <div style={{ display: 'grid', gap: 10 }}>
+        <span style={{ font: '600 11px/1 var(--rdk-font-family-label-sm)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--rdk-color-fg-label)' }}>
+          md — room for an icon
+        </span>
+        <Stepper label='Checkout progress with icons'>
+          <Stepper.Step status='complete' title='Account' description='Email and password' marker={<IconUser />} />
+          <Stepper.Step status='complete' title='Payment' description='Card, or invoice' marker={<IconInvoice />} />
+          <Stepper.Step status='current' title='Review' description='One last look' marker={<IconFile />} />
+          <Stepper.Step status='upcoming' title='Done' description='Receipt by email' marker={<IconCheck />} />
+        </Stepper>
+      </div>
+
+      <div style={{ display: 'grid', gap: 10 }}>
+        <span style={{ font: '600 11px/1 var(--rdk-font-family-label-sm)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--rdk-color-fg-label)' }}>
+          md — numbers, and an error
+        </span>
+        <Stepper label='Checkout progress with numbers'>
+          <Stepper.Step index={1} status='complete' title='Account' description='Email and password' />
+          <Stepper.Step index={2} status='error' title='Payment' description='Card declined' />
+          <Stepper.Step index={3} status='upcoming' title='Review' />
+          <Stepper.Step index={4} status='upcoming' title='Done' />
+        </Stepper>
+      </div>
+    </div>
+  ),
 };

@@ -1942,6 +1942,10 @@
       {
         "name": "Ring Clearance",
         "id": "navigation-stepper--ring-clearance"
+      },
+      {
+        "name": "Sizes",
+        "id": "navigation-stepper--sizes"
       }
     ]
   },

@@ -89,3 +89,16 @@ export const WithReference: Story = {
     xKey: 'month',
   },
 };
+
+/**
+ * The site's card: the plot alone — no title, no description, a height that fits a card. The gallery photographs this
+ * story rather than the Playground, because a Playground at card size is a page shrunk to illegibility.
+ */
+export const Card: Story = {
+  args: {
+    data: monthly,
+    series,
+    xKey: 'month',
+    height: 150,
+  },
+};

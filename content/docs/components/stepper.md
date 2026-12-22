@@ -50,6 +50,34 @@ measurements printed on them, and the 12px marker beside the 6px bar so the size
 `error` is the fourth status: `--rdk-color-fg-danger`, and a `!` rather than a number. It exists in the vocabulary
 and no product uses it yet; when one does, the glyph carries the meaning and the colour confirms it.
 
+## Two sizes, and what the marker can hold
+
+`size='md'` is the default: a 28px circle that holds a number, a tick, or whatever `marker` is given — an icon from
+`icons` or `domain-icons`, a two-letter state, a short word. 28px is the smallest circle where `label-md` sits with air
+around it; the previous 12px marker put an 11px digit against the border, which is what "too cramped" looked like.
+
+`size='sm'` is a 10px dot with nothing inside. The state is the fill and the border, and nothing else: use it where the
+labels live elsewhere, or where four full circles would crowd the row.
+
+```tsx
+<Stepper size='sm'>
+  <Stepper.Step status='complete' title='Account' />
+  <Stepper.Step status='current' title='Review' />
+</Stepper>
+```
+
+`marker` is ignored at `sm` — a dot has no inside — and `complete`/`error` keep their own glyph at `md` unless you pass
+one, because the state has to win over decoration.
+
+## The line joins the indicators
+
+The connector is not the leftover width of a row: it runs on the marker's own centre line, from the marker's edge to the
+next step's marker, whatever the label under it is worth. That is why the horizontal layout puts the title **under** the
+indicator rather than beside it — a line at marker height cannot pass a title that sits on the same line.
+
+Vertically the line runs down the gutter from one marker's bottom edge to the next marker's top edge, including the gap
+between steps, so consecutive segments meet instead of leaving a break.
+
 ## Links only where going back is allowed
 
 `href` turns a step into an anchor. Forward steps and the current one stay text: a link to a step that will
