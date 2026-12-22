@@ -17,6 +17,12 @@
     display: flex;
     align-items: stretch;
     gap: var(--rdk-space-200);
+    /*
+     * The indicator lives here, so scrolling the list away from the selected tab would drag the underline past the edge
+     * and paint it over the page. `clip` bounds it to the bar without creating a scroll container — the list keeps its
+     * own scrolling, and the indicator's -1px still reaches the divider below.
+     */
+    overflow-x: clip;
   }
 
   .rdk-tabs__bar[data-compact='true'] {
