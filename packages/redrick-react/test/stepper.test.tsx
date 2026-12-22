@@ -97,4 +97,49 @@ describe('Stepper', () => {
   it('builds the sentence a screen reader needs, so the caller owns the live region', () => {
     expect(announceStep(2, 4, 'Payment')).toBe('Step 2 of 4: Payment');
   });
+
+  it('draws a dot instead of a glyph at size sm, and keeps the glyph at md', () => {
+    const { container, rerender } = render(
+      <Stepper size='sm'>
+        <Stepper.Step index={1} status='current' title='Account' />
+      </Stepper>,
+    );
+    const dot = container.querySelector('.rdk-stepper__marker')!;
+    expect(dot.textContent).toBe('');
+    expect(container.querySelector('.rdk-stepper')!.getAttribute('data-size')).toBe('sm');
+
+    rerender(
+      <Stepper>
+        <Stepper.Step index={1} status='current' title='Account' />
+      </Stepper>,
+    );
+    expect(container.querySelector('.rdk-stepper__marker')!.textContent).toBe('1');
+  });
+
+  it('lets a marker carry an icon, and keeps the state glyph when it does not', () => {
+    const { container, rerender } = render(
+      <Stepper>
+        <Stepper.Step status='complete' title='Account' marker={<span data-testid='icon'>i</span>} />
+      </Stepper>,
+    );
+    expect(container.querySelector('.rdk-stepper__marker [data-testid="icon"]')).not.toBeNull();
+    expect(container.querySelector('.rdk-stepper__marker')!.textContent).toBe('i');
+
+    rerender(
+      <Stepper>
+        <Stepper.Step status='complete' title='Account' />
+      </Stepper>,
+    );
+    // The state still wins when nobody says otherwise: a complete step is a tick.
+    expect(container.querySelector('.rdk-stepper__marker')!.textContent).toBe('✓');
+  });
+
+  it('ignores a marker at size sm — a dot has no inside', () => {
+    const { container } = render(
+      <Stepper size='sm'>
+        <Stepper.Step status='complete' title='Account' marker={<span data-testid='icon'>i</span>} />
+      </Stepper>,
+    );
+    expect(container.querySelector('.rdk-stepper__marker')!.textContent).toBe('');
+  });
 });

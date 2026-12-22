@@ -1,16 +1,26 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import './stepper.css';
 
 export const STEPPER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
 export const STEPPER_STATUS = ['complete', 'current', 'upcoming', 'error'] as const;
+export const STEPPER_SIZES = ['sm', 'md'] as const;
 
 export type StepperOrientation = (typeof STEPPER_ORIENTATIONS)[number];
 export type StepStatus = (typeof STEPPER_STATUS)[number];
+export type StepperSize = (typeof STEPPER_SIZES)[number];
+
+/** `sm` is a marker with no room for anything inside it; `md` holds a number, a tick or an icon. */
+const StepperSizeContext = createContext<StepperSize>('md');
 
 export interface StepperProps extends Omit<HTMLAttributes<HTMLOListElement>, 'children'> {
   orientation?: StepperOrientation;
+  /**
+   * `md` (default) draws a marker with room for a number, a tick or an icon. `sm` draws a dot: no content, only fill and
+   * border — for a progress ribbon where the labels are elsewhere, or for a row of four where the numbers would be 11px.
+   */
+  size?: StepperSize;
   /** What the list is called. "Progress" by default; a product with two of them needs to tell them apart. */
   label?: string;
   children?: ReactNode;
@@ -29,6 +39,11 @@ export interface StepProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children
   href?: string;
   /** The index the step shows, when the numbering is not 1..n (a skipped step, a repeated branch). */
   index?: number;
+  /**
+   * What sits inside the marker instead of the number: an icon, a short word, a state glyph. Ignored at `size='sm'`, where
+   * the marker has no inside. `complete` and `error` keep their own glyph unless this is passed — the state has to win.
+   */
+  marker?: ReactNode;
 }
 
 /**
@@ -38,7 +53,7 @@ export interface StepProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children
  * a stepper read in greyscale still has to work.
  */
 const StepperRoot = forwardRef<HTMLOListElement, StepperProps>(function Stepper(
-  { className, orientation = 'horizontal', label = 'Progress', children, ...props },
+  { className, orientation = 'horizontal', size = 'md', label = 'Progress', children, ...props },
   ref,
 ) {
   return (
@@ -48,18 +63,20 @@ const StepperRoot = forwardRef<HTMLOListElement, StepperProps>(function Stepper(
       data-rdk-part={markedName('rdk-stepper')}
       className={cx('rdk-stepper', className)}
       data-orientation={orientation}
+      data-size={size}
       {...props}
     >
-      {children}
+      <StepperSizeContext.Provider value={size}>{children}</StepperSizeContext.Provider>
     </ol>
   );
 });
 
 const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
-  { className, status, title, description, href, index, ...props },
+  { className, status, title, description, href, index, marker, ...props },
   ref,
 ) {
-  const glyph = status === 'complete' ? '✓' : status === 'error' ? '!' : index;
+  const size = useContext(StepperSizeContext);
+  const glyph = marker ?? (status === 'complete' ? '✓' : status === 'error' ? '!' : index);
 
   const content = (
     <>
@@ -67,7 +84,8 @@ const Step = forwardRef<HTMLLIElement, StepProps>(function Step(
         {...part('rdk-stepper__marker')}
         aria-hidden='true'
       >
-        {glyph}
+        {/* A dot has no inside: at `sm` the state is the fill, and a glyph in an 8px circle is a smudge. */}
+        {size === 'sm' ? null : glyph}
       </span>
       <span {...part('rdk-stepper__body')}>
         <span {...part('rdk-stepper__title')}>{title}</span>
