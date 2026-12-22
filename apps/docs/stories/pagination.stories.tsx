@@ -120,3 +120,13 @@ export const Keyset: Story = {
   // A story's `render` is not a component: a hook belongs in one, or eslint's rules-of-hooks rejects the file.
   render: () => <KeysetExample />,
 };
+
+/** The site's card: the component alone, sized for the card stage — no page, no notes, nothing to crop. */
+export const Card: Story = {
+  render: () => (
+    <Pagination.Root
+      page={3}
+      pageCount={12}
+    />
+  ),
+};
