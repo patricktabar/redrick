@@ -41,6 +41,11 @@ Individually exported lookups (`inter-latin-wght.woff2` and friends) exist for b
 
 Georgia stays in the stack as the machine fallback: it costs nothing and covers the case where no
 stylesheet is imported.
+
+Each role then reads one of those three slots:
+
+| Token | Stack |
+| --- | --- |
 | `--rdk-font-family-display-lg` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-md` | `var(--rdk-font-family-serif)` |
 | `--rdk-font-family-display-sm` | `var(--rdk-font-family-serif)` |
@@ -63,6 +68,42 @@ stylesheet is imported.
 | `--rdk-font-family-display` | `var(--rdk-font-family-display-sm)` |
 | `--rdk-font-family-title` | `var(--rdk-font-family-title-lg)` |
 | `--rdk-font-family-metric` | `var(--rdk-font-family-title-lg)` |
+
+### A theme may bind any role to its own face
+
+Those three slots are the **default**, not a ceiling. A theme's `typography` accepts a `roles` map — a role id
+from the table above, and the stack that role should take:
+
+```json
+{
+  "typography": {
+    "sans": "'Inter', ui-sans-serif, system-ui, sans-serif",
+    "serif": "'Source Serif 4', Georgia, serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace",
+    "roles": {
+      "display-lg": "'Newsreader', Georgia, serif",
+      "body-md": "'Literata', Georgia, serif"
+    }
+  }
+}
+```
+
+`generateTheme` emits `--rdk-font-family-display-lg` and `--rdk-font-family-body-md` with those stacks, and
+leaves every other role on its slot. That is the point: **display and body are different reading tasks** — a
+masthead at 4rem is scanned for shape, a paragraph at 1rem is read line by line — so a theme can set a display
+serif with a strong contrast and a body serif built to survive a long measure, and they need not be the same
+face.
+
+What stays true:
+
+- **A role that says nothing changes nothing.** With no `roles` entry the emitted stylesheet is byte-identical
+  to one generated before this field existed, so every theme written until now renders the same.
+- **A typo is an error.** Keys are the role ids above (`display-lgg` is rejected), because a silently ignored
+  entry would render the default face and look like the theme did not apply.
+- **`overline` has no family token of its own** — it inherits `label-sm`'s family and differs by case and
+  tracking, so a `roles.overline` entry is accepted but emits nothing.
+- **Aliases follow.** `body-sm`, `body`, `control`, `label`, `title`, `display` and `metric` are aliases of
+  another role; overriding `body-md` moves `body-sm` with it.
 
 ## Role scale
 
