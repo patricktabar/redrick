@@ -12,7 +12,7 @@
  */
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, readdir, rm } from 'node:fs/promises';
 import { readFileSync, existsSync } from 'node:fs';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,13 +84,15 @@ for (const family of families) {
 /** `node tools/card-art.mjs tabs line-chart` captures only those families — the loop, when iterating on one card. */
 const only = new Set(process.argv.slice(2));
 
-await mkdir(target, { recursive: true });
+await clearTarget();
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 600 }, deviceScaleFactor: 2 });
 
 let captured = 0;
 const failures = [];
+/** Families with no ink to capture — a rule, a shimmer. Not failures, but worth saying out loud. */
+const skipped = [];
 for (const [id, storyId] of byFamily) {
   if (only.size && !only.has(id)) continue;
   try {
@@ -217,7 +219,13 @@ for (const [id, storyId] of byFamily) {
     await page.screenshot({ path: join(target, `${id}.png`), clip, omitBackground: true });
     captured += 1;
   } catch (error) {
-    failures.push(`${id}: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}`);
+    const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
+    /*
+     * A component with nothing to photograph is not a failure: `separator` is a 1px rule and `skeleton` is a shimmer with no
+     * box of its own, so there is no ink to find and no frame to crop. Reported, and the run still exits clean.
+     */
+    if (message === 'no measurable content') skipped.push(id);
+    else failures.push(`${id}: ${message}`);
   }
 }
 
@@ -227,6 +235,17 @@ await writeFile(
   join(root, 'apps', 'site', 'src', 'data', 'cards.json'),
   `${JSON.stringify(written, null, 2)}\n`,
 );
+
+/**
+ * The directory is emptied before a full run. Without this, a family that stops being photographable keeps yesterday's PNG and
+ * the site reports `123 families have card art` while only 121 were captured — the stale file is indistinguishable from a fresh
+ * one, which is the whole argument for not editing generated things.
+ */
+async function clearTarget() {
+  await mkdir(target, { recursive: true });
+  const files = await readdir(target);
+  await Promise.all(files.filter((file) => file.endsWith('.png')).map((file) => rm(join(target, file))));
+}
 
 async function readdirIds() {
   const { readdir } = await import('node:fs/promises');
@@ -238,6 +257,7 @@ await browser.close();
 server.close();
 
 console.log(`[cards] captured ${captured} of ${byFamily.size} families into apps/site/static/cards`);
+if (skipped.length) console.log(`[cards] ${skipped.length} skipped, nothing to photograph: ${skipped.join(', ')}`);
 if (failures.length) {
   console.error(`[cards] ${failures.length} failed:`);
   for (const failure of failures) console.error(`  · ${failure}`);
