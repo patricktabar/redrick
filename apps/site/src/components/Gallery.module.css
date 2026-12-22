@@ -93,43 +93,63 @@
 
 /* The capture sits on a plate, at a fixed ratio, so 105 cards line up whatever each component's height is. */
 .thumb {
+  /*
+   * The card's field: the B2 gradient — accent into accent, a dot pattern that fades below 70%, and the wash rising from
+   * the bottom. The art sits on top in `contain`, so a wide composition arrives whole and centred instead of cropped.
+   */
+  position: relative;
   display: grid;
   place-items: center;
-  position: relative;
   aspect-ratio: 16 / 9;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(26, 21, 18, 0.07) 1px, transparent 0) 0 0 / 14px 14px,
-    var(--site-bar);
-  border-bottom: 1px solid var(--site-line);
   overflow: hidden;
+  border-bottom: 1px solid var(--site-line);
+  background: linear-gradient(152deg, var(--site-accent-2) 0%, var(--site-accent) 82%);
+  isolation: isolate;
+}
+
+.thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 26%) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  background-position: 6px 6px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--site-accent) 78%, #1a0806) 0%,
+    color-mix(in oklch, var(--site-accent) 30%, transparent) 46%,
+    transparent 78%
+  );
 }
 
 .thumb img {
-  /*
-   * `contain` against a definite box. Percentages do not resolve inside a grid item whose height comes from
-   * `aspect-ratio`, so `height: 100%` fell back to auto, the image grew past its tile and `overflow: hidden`
-   * cropped it — a complete floating button arriving with its bottom missing. `inset` gives the box a size
-   * the browser cannot argue with.
-   */
-  position: absolute;
-  inset: 14px;
-  width: calc(100% - 28px);
-  height: calc(100% - 28px);
+  position: relative;
+  z-index: 2;
+  max-inline-size: calc(100% - 44px);
+  max-block-size: calc(100% - 34px);
   object-fit: contain;
 }
-
 .thumbEmpty {
-  /* A family with no capture: a quiet plate with its initials, not a hole where a picture should be. */
-  background:
-    radial-gradient(circle at 1px 1px, rgba(26, 21, 18, 0.07) 1px, transparent 0) 0 0 / 14px 14px,
-    var(--site-bar);
+  /* A family with no capture: the same field, with its initials in white — not a hole where a picture should be. */
+  background: linear-gradient(152deg, var(--site-accent-2) 0%, var(--site-accent) 82%);
 }
 
 .monogram {
+  position: relative;
+  z-index: 2;
   font-family: var(--site-serif);
   font-size: 22px;
-  color: var(--site-ink-3);
-  opacity: 0.55;
+  color: #fff;
+  opacity: 0.8;
   letter-spacing: 0.04em;
 }
 

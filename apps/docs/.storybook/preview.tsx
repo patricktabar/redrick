@@ -91,13 +91,32 @@ const preview = {
         document.body.style.background = 'var(--rdk-color-bg-canvas)';
         document.body.style.color = 'var(--rdk-color-fg-default)';
       }
-      return (
+      /*
+       * `?cardTile=1` renders the story on the site's component-card field: the B2 gradient, the dot pattern, and the
+       * components re-declared in white. It is a capture mode, not a story mode — the site's card art is photographed
+       * here, so the drawing and the component can never drift apart.
+       */
+      const onCard =
+        typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cardTile') === '1';
+
+      const story = (
         <RealCopyProvider lang={lang}>
           {/* The language is not only the strings: a date and a currency format with it. */}
           <I18nProvider locale={lang === 'it' ? 'it-IT' : 'en-US'}>
             <Story />
           </I18nProvider>
         </RealCopyProvider>
+      );
+
+      if (!onCard) return story;
+
+      return (
+        <div className='site-card-tile'>
+          <div className='site-card-scope'>
+            {/* The capture measures this box and scales it to fit: a card shows the whole component, never a crop. */}
+            <div className='site-card-scale'>{story}</div>
+          </div>
+        </div>
       );
     }) as Decorator,
   ],

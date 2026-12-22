@@ -2,7 +2,7 @@ import Link from '@docusaurus/Link';
 import styles from './Gallery.module.css';
 import { registry } from '@patricktabar/redrick-react/registry';
 import categories from '../data/categories.json';
-import thumbIds from '../data/thumbs.json';
+import cardIds from '../data/cards.json';
 import documented from '../data/documented.json';
 import familyIndex from '../data/families.json';
 
@@ -47,7 +47,7 @@ interface Family {
 }
 
 const documentedIds = new Set(documented as string[]);
-const hasThumb = new Set(thumbIds as string[]);
+const hasCard = new Set(cardIds as string[]);
 const sectionOf = categories as Record<string, string>;
 
 /**
@@ -152,9 +152,10 @@ export default function Components({ section }: { section?: string } = {}) {
                     className={styles.card}
                     {...(documentedIds.has(family.id) ? { to: `/docs/components/${family.id}` } : {})}
                   >
-                    {hasThumb.has(family.id) ? (
+                    {hasCard.has(family.id) ? (
                       <span className={styles.thumb}>
-                        <img src={`/redrick/thumbs/${family.id}.png`} alt='' loading='lazy' />
+                        {/* The component itself, drawn in white on the field and captured whole — `contain`, never a crop. */}
+                        <img src={`/redrick/cards/${family.id}.png`} alt='' loading='lazy' />
                       </span>
                     ) : (
                       // No capture, no empty plate: the card says what the family is made of and nothing more.

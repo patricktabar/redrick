@@ -66,7 +66,8 @@
     "site:dev": "pnpm --filter @patricktabar/redrick-site dev",
     "site:build": "pnpm --filter @patricktabar/redrick-site build",
     "site:deploy": "node tools/deploy-site.mjs",
-    "site:thumbs": "node tools/thumbs.mjs"
+    "site:thumbs": "node tools/thumbs.mjs",
+    "site:cards": "node tools/card-art.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
