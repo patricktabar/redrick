@@ -76,10 +76,8 @@ for (const family of families) {
    * A family's `Card` story, when it has one, is the composition made for a card; otherwise the Playground. That is how a
    * chart stops being a page shrunk to illegibility — the card gets the plot, and the page keeps its own story.
    */
-  const story =
-    candidates.find((c) => String(c.name).toLowerCase() === 'card') ??
-    candidates.find((c) => String(c.name).toLowerCase() === 'playground') ??
-    candidates[0];
+  const named = (wanted) => candidates.find((c) => String(c.name).toLowerCase() === wanted);
+  const story = named('card') ?? named('specimen') ?? named('mini') ?? named('playground') ?? candidates[0];
   if (story) byFamily.set(family.id, story.id);
 }
 
