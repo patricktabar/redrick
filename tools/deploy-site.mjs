@@ -79,6 +79,10 @@ run(
 console.log(`[deploy] authored by ${authorName} <${authorEmail}>`);
 // The remote, not this checkout: the first version pushed into the local repository and reported success
 // while `origin` had no such branch at all — a publish that verified nothing.
+/** The commit Pages will build from, printed so a later step can ask "is *that* live" instead of "something is live". */
+const pushed = execSync('git rev-parse HEAD', { cwd: work }).toString().trim();
+console.log(`[deploy] gh-pages commit ${pushed}`);
+
 const remote = execSync('git remote get-url origin', { cwd: root }).toString().trim();
 run(`git push -q --force "${remote}" HEAD:gh-pages`, { cwd: work });
 run(`rm -rf "${work}"`);

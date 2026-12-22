@@ -1,0 +1,101 @@
+# The site goes out with the release, and only after both can be verified.
+#
+# Publishing nine packages and publishing the docs were two acts on two clocks: the release workflow published, then a person
+# ran three commands on their own machine — build the Storybook, photograph the cards, build the site — and pushed. 0.25.1 was
+# released and the live site stayed a version behind until somebody noticed, because "pushed to gh-pages" is a statement about
+# a remote and not about what a reader sees.
+#
+# So this runs *after* the release, on the commit the release published:
+#
+#   1. preflight  — nine packages at this version on the registry, `versions.json` agreeing, Storybook built and listing the
+#                   families, a decodable PNG for every documented family, the built page carrying the version. Any of them
+#                   failing stops before `gh-pages` moves, so a broken build never becomes a live one.
+#   2. deploy     — the same `tools/deploy-site.mjs` a person runs, with the token in place of their credentials.
+#   3. verify     — Pages says it *built that commit*, and the served HTML carries the version. Not "the push succeeded".
+#
+# Triggered by `workflow_run`, not by `release: published`: the GitHub Release is created with GITHUB_TOKEN, and GitHub does not
+# start workflows from events caused by that token. A `release` trigger here would never fire, silently.
+name: Deploy site
+
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the gh-pages branch
+  pages: read # ask Pages whether the build for our commit finished
+  actions: read
+
+jobs:
+  deploy:
+    # A failed release has nothing to deploy. A manual run is taken at its word.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # The release this site documents: the commit the release workflow published from, not whatever `main` is now.
+      RELEASED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASED_SHA }}
+          fetch-depth: 0 # the deploy compares against the gh-pages branch
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Which version this site documents
+        id: version
+        run: |
+          VERSION=$(node -p "require('./packages/redrick-react/package.json').version")
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "documenting ${VERSION} at ${RELEASED_SHA:0:9}"
+
+      # Storybook first: the card art is a photograph of it, so a build that fails here would otherwise be photographed as
+      # whatever was left in the directory.
+      - name: Build Storybook
+        run: pnpm docs:build
+
+      - name: Chromium for the card art
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Card art
+        run: pnpm site:cards
+
+      - name: Build the site
+        run: pnpm site:build
+
+      # Everything that must be true before the branch moves. Nothing has been pushed yet.
+      - name: Preflight
+        run: node tools/site-preflight.mjs --version "${{ steps.version.outputs.version }}" --wait 30
+
+      - name: Deploy
+        id: deploy
+        run: |
+          # The deploy pushes to the remote `origin` names. In a workflow that is an https URL with no credentials in it, so
+          # the token goes in as a URL rewrite rather than in the URL — it does not appear in the command line or the log.
+          git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+          pnpm site:deploy
+          echo "sha=$(git ls-remote origin refs/heads/gh-pages | cut -f1)" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: The site is live at this version
+        run: |
+          node tools/verify-pages.mjs --version "${{ steps.version.outputs.version }}" \
+            --sha "${{ steps.deploy.outputs.sha }}" --timeout 480
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

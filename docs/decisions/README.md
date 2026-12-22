@@ -16,5 +16,7 @@ choice, and what it costs.
 | [0009](0009-surface-ladder.md)                             | Background roles exist and resolve per scheme — refined by 0011       |
 | [0010](0010-tones-on-tinted-surfaces.md)                   | Text on a tinted surface takes its own step                           |
 | [0011](0011-five-surface-roles.md)                         | Five surface roles, spaced and tinted by the accent                    |
+| [0012](0012-base-icon-set.md)                              | The base icon set is drawn, not borrowed                              |
+| [0013](0013-site-deploys-after-the-release.md)             | The site deploys itself after the release, once it can be verified     |
 
 An ADR is superseded, not edited: add a new record that names the old one.
