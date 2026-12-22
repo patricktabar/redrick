@@ -56,6 +56,7 @@ export const Single: Story = {
  */
 export const Card: Story = {
   args: {
+    title: 'Cumulative revenue',
     data: monthly,
     series,
     xKey: 'month',

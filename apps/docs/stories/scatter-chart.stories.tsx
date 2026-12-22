@@ -42,6 +42,7 @@ export const Scatter: Story = {
  */
 export const Card: Story = {
   args: {
+    title: 'Duration vs size',
     data: durations,
     series: [{ key: 'seconds', label: 'Seconds' }],
     xKey: 'mb',

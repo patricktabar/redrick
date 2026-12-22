@@ -66,6 +66,7 @@ export const DashboardCard: Story = {
  */
 export const Card: Story = {
   args: {
+    title: 'Revenue vs costs',
     data: monthly,
     series,
     xKey: 'month',
