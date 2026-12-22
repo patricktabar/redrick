@@ -120,64 +120,102 @@ for (const [id, storyId] of byFamily) {
      * inside the field, so the card can change size without a re-capture and the arithmetic lives in one place.
      */
     /*
-     * Whole, centred, never cropped: measure what the story actually draws, scale it down until it fits the stage, then
-     * photograph the stage on a transparent background. The card's field and its `contain` do the rest, so the art can be
-     * re-fitted by CSS without a re-capture.
+     * Whole, centred, never cropped.
+     *
+     * Measure what the story draws, scale it to fit the stage, then measure *again*: the first box is in pre-scale
+     * coordinates, and clipping with it cut the families whose content is wider than the stage — the table lost a column,
+     * the card lost its bottom edge. The second measurement is what is actually on screen.
      */
-    const fitted = await page.evaluate(() => {
-      const scope = document.querySelector('.site-card-scope');
-      const frame = document.querySelector('.site-card-scale');
-      if (!scope || !frame) return false;
+    const measure = () =>
+      page.evaluate(() => {
+        const frame = document.querySelector('.site-card-scale');
+        if (!frame) return null;
+        const rects = [];
+        const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (!node.textContent || !node.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) rects.push(r);
+        }
+        frame
+          .querySelectorAll(
+            'svg, canvas, img, input, textarea, select, button, [role="slider"], [role="switch"], [role="checkbox"], [role="radio"]',
+          )
+          .forEach((element) => {
+            const rect = element.getBoundingClientRect();
+            if (rect.width > 1 && rect.height > 1) rects.push(rect);
+          });
+        const boxes = rects.length
+          ? rects
+          : [...frame.children].map((child) => child.getBoundingClientRect()).filter((r) => r.width > 1 && r.height > 1);
+        if (!boxes.length) return null;
+        const left = Math.min(...boxes.map((r) => r.left));
+        const top = Math.min(...boxes.map((r) => r.top));
+        return {
+          left,
+          top,
+          width: Math.max(...boxes.map((r) => r.right)) - left,
+          height: Math.max(...boxes.map((r) => r.bottom)) - top,
+        };
+      });
 
-      const rects = [];
-      const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (!node.textContent || !node.textContent.trim()) continue;
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) rects.push(r);
-      }
-      frame
-        .querySelectorAll('svg, canvas, img, input, textarea, select, button, [role="slider"], [role="switch"], [role="checkbox"], [role="radio"]')
-        .forEach((element) => {
-          const rect = element.getBoundingClientRect();
-          if (rect.width > 1 && rect.height > 1) rects.push(rect);
-        });
-      const boxes = rects.length
-        ? rects
-        : [...frame.children].map((child) => child.getBoundingClientRect()).filter((r) => r.width > 1 && r.height > 1);
-      if (!boxes.length) return false;
+    const natural = await measure();
+    if (!natural) throw new Error('no measurable content');
 
-      const left = Math.min(...boxes.map((r) => r.left));
-      const top = Math.min(...boxes.map((r) => r.top));
-      const width = Math.max(...boxes.map((r) => r.right)) - left;
-      const height = Math.max(...boxes.map((r) => r.bottom)) - top;
+    const applyScale = (scale) =>
+      page.evaluate((value) => {
+        const frame = document.querySelector('.site-card-scale');
+        if (!frame) return;
+        frame.style.transformOrigin = 'center center';
+        frame.style.transform = `scale(${value})`;
+      }, scale);
 
-      const bounds = scope.getBoundingClientRect();
-      const pad = 6;
-      const fit = Math.min(1, (bounds.width - pad * 2) / width, (bounds.height - pad * 2) / height);
-      frame.style.transformOrigin = 'center center';
-      frame.style.transform = `scale(${fit})`;
-      return { fit, box: { left, top, width, height } };
-    });
-    if (!fitted) throw new Error('no measurable content');
+    const stageBox = () =>
+      page.evaluate(() => {
+        const rect = document.querySelector('.site-card-scope').getBoundingClientRect();
+        return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+      });
 
     /*
-     * Cropped to the component, not to the stage: the picture is the drawing, and the card's `contain` decides how big
-     * it lands. A tight crop also keeps a small control from arriving as a speck in a field of transparent pixels.
+     * Fit, then verify — repeatedly. A single pass computed from the natural size is not enough: a table wider than the
+     * frame keeps its own layout width after the transform and still runs past the stage, which is how a column went
+     * missing. Each pass measures what is actually drawn and shrinks again if any edge is outside.
      */
-    await page.waitForTimeout(160);
-    const stage = await page.evaluate(() => {
-      const rect = document.querySelector('.site-card-scope').getBoundingClientRect();
-      return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
-    });
-    const clip = {
-      x: Math.max(stage.left, fitted.box.left),
-      y: Math.max(stage.top, fitted.box.top),
-      width: Math.min(stage.right, fitted.box.left + fitted.box.width) - Math.max(stage.left, fitted.box.left),
-      height: Math.min(stage.bottom, fitted.box.top + fitted.box.height) - Math.max(stage.top, fitted.box.top),
-    };
+    const stage = await stageBox();
+    const room = 30;
+    let scale = Math.min(1, (stage.right - stage.left - room * 2) / natural.width, (stage.bottom - stage.top - room * 2) / natural.height);
+    let box = natural;
+    for (let pass = 0; pass < 5; pass += 1) {
+      await applyScale(scale);
+      await page.waitForTimeout(140);
+      box = (await measure()) ?? natural;
+      const overflows =
+        box.left < stage.left ||
+        box.top < stage.top ||
+        box.left + box.width > stage.right ||
+        box.top + box.height > stage.bottom;
+      if (!overflows) break;
+      const next = Math.min((stage.right - stage.left - room) / box.width, (stage.bottom - stage.top - room) / box.height, 0.96);
+      scale = scale * Math.max(0.5, next);
+    }
+    await page.waitForTimeout(120);
+
+    /*
+     * Air, not a butt cut: the crop carries a margin around the ink, so a drawing whose strokes end at the edge of its own
+     * picture does not read as cropped. Symmetric, so the component stays optically centred.
+     */
+    const margin = 24;
+    const left = Math.max(stage.left, box.left - margin);
+    const top = Math.max(stage.top, box.top - margin);
+    const right = Math.min(stage.right, box.left + box.width + margin);
+    const bottom = Math.min(stage.bottom, box.top + box.height + margin);
+    let clip = { x: left, y: top, width: right - left, height: bottom - top };
+    if (!(clip.width > 1 && clip.height > 1)) {
+      clip = { x: stage.left + 8, y: stage.top + 8, width: stage.right - stage.left - 16, height: stage.bottom - stage.top - 16 };
+    }
+
     await page.screenshot({ path: join(target, `${id}.png`), clip, omitBackground: true });
     captured += 1;
   } catch (error) {
