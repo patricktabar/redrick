@@ -41,9 +41,9 @@ const files = PACKAGES.flatMap((name) => {
   }
 });
 
-/** Removes `@supports` blocks, brace-matched, so a guarded use does not trip the guard. */
+/** Removes comments, then `@supports` blocks (brace-matched), so prose that names an at-rule is not mistaken for one. */
 const withoutSupports = (css: string): string => {
-  let out = css;
+  let out = css.replace(/\/\*[\s\S]*?\*\//g, '');
   for (;;) {
     const start = out.indexOf('@supports');
     if (start === -1) return out;
