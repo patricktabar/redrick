@@ -161,3 +161,8 @@ export const PillGroup: Story = {
     </ActionButtonGroup>
   ),
 };
+
+/** The site's card: the component alone, sized for the card stage — no page, no notes, nothing to crop. */
+export const Card: Story = {
+  render: () => <ActionButton label='Search' icon={<IconSearch />} />,
+};

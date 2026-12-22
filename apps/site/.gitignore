@@ -7,5 +7,6 @@ build/
 static/studio/
 static/studio-app/
 static/thumbs/
+static/cards/
 static/storybook/
 .content/

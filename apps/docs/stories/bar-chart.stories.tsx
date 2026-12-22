@@ -96,6 +96,7 @@ export const WithReference: Story = {
  */
 export const Card: Story = {
   args: {
+    title: 'Monthly revenue',
     data: monthly,
     series,
     xKey: 'month',

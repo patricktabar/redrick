@@ -118,3 +118,8 @@ export const TheRule: Story = {
     </div>
   ),
 };
+
+/** The site's card: the component alone, sized for the card stage — no page, no notes, nothing to crop. */
+export const Card: Story = {
+  args: { label: 'Item actions', actions },
+};

@@ -75,3 +75,8 @@ function CalendarRealContent() {
 }
 
 export const RealContent: Story = { render: () => <CalendarRealContent /> };
+
+/** The site's card: the component alone, sized for the card stage — no page, no notes, nothing to crop. */
+export const Card: Story = {
+  render: () => <Full defaultValue={parseDate('2026-05-12')} />,
+};

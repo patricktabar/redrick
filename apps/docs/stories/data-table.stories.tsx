@@ -574,3 +574,12 @@ export const AddRowBesideAFilledRowStory: Story = {
   name: 'AddRow, beside a filled row',
   render: () => <AddRowBesideAFilledRow />,
 };
+
+/** The site's card: the component alone, sized for the card stage — no page, no notes, nothing to crop. */
+export const Card: Story = {
+  render: () => (
+    <div style={{ inlineSize: 360 }}>
+      <DataTable {...base} data={rows.slice(0, 3)} />
+    </div>
+  ),
+};

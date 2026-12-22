@@ -361,3 +361,22 @@ export const RealContent: Story = {
     </div>
   ),
 };
+
+/**
+ * The site's card art: the component alone, sized for the card stage. Named `Mini` because `Card` is the component itself —
+ * the capture looks for `Card`, `Specimen` or `Mini`, in that order.
+ */
+export const Mini: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: 280 }}>
+      <Card>
+        <Card.Header
+          eyebrow='Deployments'
+          title='Production'
+          actions={<Badge tone='success'>Healthy</Badge>}
+          description='Three regions, one config.'
+        />
+      </Card>
+    </div>
+  ),
+};
