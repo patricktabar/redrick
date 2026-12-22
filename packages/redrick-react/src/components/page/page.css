@@ -61,16 +61,22 @@
    * Under 34rem the row becomes a column: the title keeps its line, the actions sit under it and wrap. Beside a three-line
    * title there is no room for two buttons — measured at 390px, the buttons took the title's line and the title ran under
    * them, which reads as a broken page rather than a dense one.
+   *
+   * Guarded because an ignored container query is the worst outcome available: an engine that drops the query keeps the
+   * desktop row on a 390px page, which is exactly the bug. Below the floor the header degrades to what it always was, and
+   * `test/support-floor.test.ts` fails any `@container` that is not inside `@supports`.
    */
-  @container (max-width: 34rem) {
-    .rdk-page__title-row {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--rdk-space-200);
-    }
+  @supports (container-type: inline-size) {
+    @container (max-width: 34rem) {
+      .rdk-page__title-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--rdk-space-200);
+      }
 
-    .rdk-page__actions {
-      justify-content: flex-start;
+      .rdk-page__actions {
+        justify-content: flex-start;
+      }
     }
   }
 
