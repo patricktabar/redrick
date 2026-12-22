@@ -30,19 +30,22 @@
     justify-content: space-between;
     gap: var(--rdk-space-150);
     padding: var(--rdk-space-150) var(--rdk-space-200) var(--rdk-space-50);
-    color: var(--rdk-tone-accent-text);
+    color: var(--rdk-color-fg-label);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: var(--rdk-font-weight-label-sm);
   }
 
   /*
-   * The section label is a heading for the items under it, not a caption for them: the accent separates "Publish to"
-   * from the three destinations it names, and it is the one place in a menu where colour is doing structural work.
-   * `*-text` is the accent step that clears AA on a surface. A bare string still inherits the header's colour and size,
-   * so the old markup keeps reading as a label.
+   * The section label takes the label role, like the page eyebrow, the rail and a list box's section header. It used to be the
+   * accent, on the argument that colour was doing structural work separating "Publish to" from the three destinations it names —
+   * an argument made before a label colour existed. Inside a menu the accent already means *selected / interactive*, so a header
+   * wearing it claimed a state it does not have; the accent argument loses.
+   *
+   * The slot declares its colour rather than inheriting it: the header is now the same colour, and `label-role.test.ts` reads
+   * the declaration in each selector, so an `inherit` here would be a hole in the rule it enforces.
    */
   .rdk-menu__section-label {
-    color: inherit;
+    color: var(--rdk-color-fg-label);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
