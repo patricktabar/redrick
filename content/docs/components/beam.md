@@ -1,3 +1,7 @@
+---
+title: Beam
+---
+
 # Beam
 
 The edge of a node diagram: the line, and a light that travels it. Lives in

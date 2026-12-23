@@ -1,5 +1,5 @@
 ---
-title: data-tables
+title: Data tables
 ---
 
 # Data tables

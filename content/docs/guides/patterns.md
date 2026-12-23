@@ -1,5 +1,5 @@
 ---
-title: patterns
+title: Composition patterns
 ---
 
 # Composition patterns
