@@ -1,5 +1,39 @@
 # @patricktabar/redrick-react
 
+## 0.27.0
+
+### Minor Changes
+
+- b9e33af: Six domain glyphs a consumer had already drawn from another set: `IconHardHat` (a building site — the work, where `IconBuilding`
+  is the firm), `IconWallet` (cash flow), `IconUsers` (a collection of people), `IconFiles` (a pile of documents), `IconUserCog`
+  (a collaborator and what they may do) and `IconClipboardList` (work planned, against `IconOrderCheck`'s order confirmed).
+  
+  The pairs are the point, not an accident: the singular is a *subject* and the plural is a *collection*. `IconUser` is one person
+  («assegnato a»), `IconUsers` is the list («contatti»); `IconFile` is one document, `IconFiles` is the pile («documenti»). The
+  consumer had reached for both distinctions in one rail, drawing from the DS and from lucide at once — the two sets in one
+  navigation failure that shrinks only when these exist.
+  
+  All six join `DOMAIN_ICONS`, the coverage gate and the specimen sheet, on the same 24-unit box and 2px stroke as the twelve that
+  were there. Two drawings were settled by rendering them at 16px rather than by argument: `IconUserCog`'s gear has six teeth (four
+  read as a sparkle, eight pool into a blob) and `IconClipboardList` has two lines and no bullet dots (at 16 the dots and the lines
+  merge into a texture).
+
+### Patch Changes
+
+- bbaba7a: A group label is one role with one colour. The list box, tree, grid list and menu section headers took `fg-muted` — and the menu
+  took the accent — while the page eyebrow and the rail's section label took `fg-label`, so a search dialog that puts a grouped
+  result list on a page with an eyebrow showed the same role in two colours, and a consumer could not fix it without overriding DS
+  parts. All six take `--rdk-color-fg-label`.
+  
+  The menu section header is the one that needed the ruling: it used the accent on the argument that colour was doing structural
+  work separating «Publish to» from the destinations it names. That argument predates a label colour, and inside a menu the accent
+  already means *selected / interactive* — a header wearing it claims a state it does not have.
+  
+  `label-role.test.ts` enumerates the selectors out of the stylesheets instead of naming them, so a seventh surface fails the test
+  rather than choosing a fourth colour. `.rdk-card__eyebrow` and the sidebar's `sectionLabelTone` variants are recorded as adjacent
+  roles and left alone.
+- @patricktabar/redrick-tokens@0.27.0
+
 ## 0.26.0
 
 ### Minor Changes
