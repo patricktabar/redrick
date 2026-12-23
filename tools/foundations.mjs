@@ -16,8 +16,52 @@ const css = readFileSync(join(root, 'packages/redrick-tokens/dist/tokens.css'), 
 const outDir = join(root, 'apps/docs/stories/guides');
 mkdirSync(outDir, { recursive: true });
 
-const decls = [...css.matchAll(/(--rdk-[a-z0-9-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]);
+/**
+ * `tokens.css` declares every token twice: once in `@layer rdk.tokens` — a palette for a build with no theme at all — and
+ * again in `@layer rdk.theme.default`, which is what a reader of the docs actually gets. Reading the file flat, as this
+ * script used to, listed both under one table with no caption, so `--rdk-color-accent-9` appeared twice with two different
+ * values, and the first copy's swatch painted the *second* copy's colour because both swatches are `var()` and only one
+ * declaration wins. The table contradicted itself, and it was the price of a placeholder nobody can see.
+ *
+ * So: parse by layer, let the cascade decide, and document the value that resolves. A token that only one layer declares
+ * (density, the font scale) is untouched.
+ */
+const LAYER_ORDER = ['rdk.tokens', 'rdk.theme.default'];
+
+const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+
+const layerBlocks = (sheet) => {
+  const src = stripComments(sheet);
+  const blocks = [];
+  const open = /@layer\s+([\w.-]+)\s*\{/g;
+  let match;
+  while ((match = open.exec(src)) !== null) {
+    const start = open.lastIndex;
+    let depth = 1;
+    let i = start;
+    while (i < src.length && depth > 0) {
+      if (src[i] === '{') depth += 1;
+      else if (src[i] === '}') depth -= 1;
+      i += 1;
+    }
+    blocks.push({ layer: match[1], body: src.slice(start, i - 1) });
+    open.lastIndex = i;
+  }
+  return blocks;
+};
+
+const rank = (layer) => (LAYER_ORDER.includes(layer) ? LAYER_ORDER.indexOf(layer) : -1);
+
+const resolved = new Map();
+for (const { layer, body } of layerBlocks(css).sort((a, b) => rank(a.layer) - rank(b.layer))) {
+  for (const [, name, value] of body.matchAll(/(--rdk-[a-z0-9-]+)\s*:\s*([^;}]+);/g)) {
+    resolved.set(name, { name, value: value.trim(), layer });
+  }
+}
+
+const decls = [...resolved.values()].map(({ name, value }) => [name, value]);
 const vars = new Map(decls);
+
 
 const family = (prefix) =>
   decls.filter(([name]) => name.replace('--rdk-', '').startsWith(prefix)).map(([n, v]) => ({ name: n, value: v }));
@@ -69,6 +113,11 @@ const pages = {};
 | Component variable | \`--rdk-button-bg\` | consumers overriding one component |
 
 ## Ramps
+
+These are the values the **default theme** resolves to — what you get from \`import '@patricktabar/redrick-react/styles.css'\`.
+The ramps are also declared once more in the primitives layer, for a build that imports tokens without a theme at all; that
+palette is a placeholder and is not what this page documents, because documenting a colour nobody sees is how a table ends up
+contradicting its own swatches.
 
 ${rampTables.join('\n')}
 ## Semantic colours

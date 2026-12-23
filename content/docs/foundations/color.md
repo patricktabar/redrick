@@ -11,7 +11,18 @@ Every colour in Redrick is a 12-step ramp in OKLCH, exposed through semantic ali
 | Tier | Example | Who uses it |
 | --- | --- | --- |
 | Primitive ramp | `--rdk-color-neutral-5` | theme authors, the token build |
-| Semantic alias | `--rdk-color-bg-raised` | `var(--rdk-color-neutral-1)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-bg-raised)'}} /> |
+| Semantic alias | `--rdk-color-bg-raised` | component CSS |
+| Component variable | `--rdk-button-bg` | consumers overriding one component |
+
+## Semantic colours
+
+Each alias points at a ramp step — the light theme's values below, since dark re-points the ramps and every alias
+follows through `var()`. A component never names a step itself: it asks for a role, and a family that changes its accent
+moves all of them at once.
+
+| Token | Points at | Sample |
+| --- | --- | --- |
+| `--rdk-color-bg-raised` | `var(--rdk-color-neutral-1)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-bg-raised)'}} /> |
 | `--rdk-color-bg-surface` | `var(--rdk-color-neutral-2)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-bg-surface)'}} /> |
 | `--rdk-color-bg-canvas` | `var(--rdk-color-neutral-3)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-bg-canvas)'}} /> |
 | `--rdk-color-bg-field` | `var(--rdk-color-neutral-3)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-bg-field)'}} /> |
@@ -30,7 +41,7 @@ Every colour in Redrick is a 12-step ramp in OKLCH, exposed through semantic ali
 | `--rdk-color-border-subtle` | `var(--rdk-color-neutral-5)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-border-subtle)'}} /> |
 | `--rdk-color-border-default` | `var(--rdk-color-neutral-8)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-border-default)'}} /> |
 | `--rdk-color-border-strong` | `var(--rdk-color-neutral-9)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-border-strong)'}} /> |
-| `--rdk-color-focus-ring` | `var(--rdk-color-accent-8)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-focus-ring)'}} /> |
+| `--rdk-color-focus-ring` | `var(--rdk-color-accent-9)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-focus-ring)'}} /> |
 | `--rdk-color-overlay` | `color-mix(in oklab, var(--rdk-color-neutral-12) 40%, transparent)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-color-overlay)'}} /> |
 
 ## Tones
@@ -58,24 +69,27 @@ would compete with the accent for "primary".
 
 Categorical series read chart.1–8 in order; a sequence (heatmap, ordered buckets) uses the accent ramp.
 
+The values below are the default theme's. A family derives its own categorical set — those are literals, not aliases
+of `categorical-*`, so a theme that moves its accent moves the series with it.
+
 | Token | Value | Sample |
 | --- | --- | --- |
 | `--rdk-chart-categorical-1` | `#4f46e5` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-1)'}} /> |
-| `--rdk-chart-categorical-2` | `#0ea5e9` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-2)'}} /> |
+| `--rdk-chart-categorical-2` | `#0284c7` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-2)'}} /> |
 | `--rdk-chart-categorical-3` | `#059669` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-3)'}} /> |
 | `--rdk-chart-categorical-4` | `#d97706` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-4)'}} /> |
 | `--rdk-chart-categorical-5` | `#e11d48` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-5)'}} /> |
 | `--rdk-chart-categorical-6` | `#7c3aed` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-6)'}} /> |
 | `--rdk-chart-categorical-7` | `#0891b2` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-7)'}} /> |
 | `--rdk-chart-categorical-8` | `#65a30d` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-categorical-8)'}} /> |
-| `--rdk-chart-1` | `var(--rdk-chart-categorical-1)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-1)'}} /> |
-| `--rdk-chart-2` | `var(--rdk-chart-categorical-2)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-2)'}} /> |
-| `--rdk-chart-3` | `var(--rdk-chart-categorical-3)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-3)'}} /> |
-| `--rdk-chart-4` | `var(--rdk-chart-categorical-4)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-4)'}} /> |
-| `--rdk-chart-5` | `var(--rdk-chart-categorical-5)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-5)'}} /> |
-| `--rdk-chart-6` | `var(--rdk-chart-categorical-6)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-6)'}} /> |
-| `--rdk-chart-7` | `var(--rdk-chart-categorical-7)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-7)'}} /> |
-| `--rdk-chart-8` | `var(--rdk-chart-categorical-8)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-8)'}} /> |
+| `--rdk-chart-1` | `#be4143` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-1)'}} /> |
+| `--rdk-chart-2` | `#a45f00` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-2)'}} /> |
+| `--rdk-chart-3` | `#7f7400` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-3)'}} /> |
+| `--rdk-chart-4` | `#00866c` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-4)'}} /> |
+| `--rdk-chart-5` | `#007f99` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-5)'}} /> |
+| `--rdk-chart-6` | `#4a69cf` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-6)'}} /> |
+| `--rdk-chart-7` | `#9250b3` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-7)'}} /> |
+| `--rdk-chart-8` | `#b5417a` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-8)'}} /> |
 | `--rdk-chart-sequential-1` | `var(--rdk-color-accent-3)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-sequential-1)'}} /> |
 | `--rdk-chart-sequential-2` | `var(--rdk-color-accent-5)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-sequential-2)'}} /> |
 | `--rdk-chart-sequential-3` | `var(--rdk-color-accent-7)` | <span style={{display:'inline-block',inlineSize:20,blockSize:20,borderRadius:4,verticalAlign:'middle',border:'1px solid var(--rdk-color-border-default)',background:'var(--rdk-chart-sequential-3)'}} /> |

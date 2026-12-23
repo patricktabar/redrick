@@ -26,7 +26,7 @@ One 4px-based space scale and one radius scale, both multiplied by density varia
 | `--rdk-space-control-height-lg` | `calc(40px * var(--rdk-scale-space))` |
 | `--rdk-space-control-x` | `var(--rdk-space-300)` |
 | `--rdk-space-control-y` | `var(--rdk-space-200)` |
-| `--rdk-space-field-gap` | `var(--rdk-space-150)` |
+| `--rdk-space-field-gap` | `var(--rdk-space-200)` |
 | `--rdk-space-section` | `var(--rdk-space-600)` |
 | `--rdk-space-control-height` | `var(--rdk-space-800)` |
 
