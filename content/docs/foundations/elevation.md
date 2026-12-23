@@ -14,7 +14,7 @@ Three elevation levels, five durations and three easings. Motion is a state chan
 | `--rdk-elevation-overlay` | `var(--rdk-shadow-overlay)` | popovers, dialogs, toasts |
 | `--rdk-elevation-inset-ring` | `var(--rdk-shadow-inset-ring)` | inner ring on inputs |
 | `--rdk-elevation-ring-cue-width` | `3px` | the clearance the cue ring needs — equals its own width |
-| `--rdk-elevation-ring-cue` | `0 0 0 var(--rdk-elevation-ring-cue-width)` + 14% accent-9 | the "current" state, outside the box |
+| `--rdk-elevation-ring-cue` | `0 0 0 var(--rdk-elevation-ring-cue-width) color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent)` + 14% accent-9 | the "current" state, outside the box |
 | `--rdk-elevation-ring-cue-soft` | same, 7% accent-9 | an already-bordered element that only needs "active" |
 
 ## Background levels
@@ -62,7 +62,7 @@ shadow. Hover and active step one further (`bg-hover`, `bg-active`) without chan
 | Token | Value |
 | --- | --- |
 | `--rdk-glass-blur` | `var(--rdk-blur-surface)` |
-| `--rdk-blur-surface` | `0px` |
+| `--rdk-blur-surface` | `var(--rdk-blur-md)` |
 
 ## Sheen
 
