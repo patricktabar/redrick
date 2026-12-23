@@ -6,6 +6,19 @@ body {
   line-height: var(--rdk-line-height-body);
 }
 
+/*
+ * Generated token tables put a full declaration in a `code` cell, and a declaration is a single
+ * unbreakable run: Storybook's docs table lets the code keep its intrinsic width, so the Definition
+ * column takes the page and squeezes Use into a stack of single words (issue #365). The value is the
+ * documentation, so it cannot be truncated — let it wrap instead. `anywhere` is what breaks a long
+ * `var(--token)` or `cubic-bezier(...)` run; `normal` restores wrapping after Storybook's `nowrap`.
+ * Scoped to docs tables so a code sample on a page still scrolls rather than re-flowing.
+ */
+.sbdocs table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 
 /*
  * The docs frame is one colour, edge to edge. Storybook's docs container puts a white ground and its own
