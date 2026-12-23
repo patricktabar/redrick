@@ -23,6 +23,7 @@ import {
   TYPE_PAIRINGS,
   type StudioState,
 } from './theme.ts';
+import { byTokenOrder } from './token-order';
 import { DashboardPage } from './pages/dashboard.tsx';
 import { SettingsPage } from './pages/settings.tsx';
 import { IconsTab } from './icons-tab.tsx';
@@ -180,7 +181,7 @@ function Scale({
 }
 
 function Tokens({ tokens }: { tokens: Record<string, string> }) {
-  const entries = Object.entries(tokens).sort(([a], [b]) => a.localeCompare(b));
+  const entries = Object.entries(tokens).sort(byTokenOrder);
   return (
     <div className='tokens'>
       <table className='tokens__table'>
