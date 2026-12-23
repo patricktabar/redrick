@@ -1,0 +1,291 @@
+{
+  "docs": [
+    "index",
+    "mcp",
+    "components/index",
+    "charts",
+    {
+      "type": "category",
+      "label": "GUIDES",
+      "className": "sidebar-group sidebar-group--guides",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "guides/accessibility",
+        "guides/mcp",
+        "guides/ai-chat",
+        "guides/canvas",
+        "guides/charts",
+        "guides/composition",
+        "guides/data",
+        "guides/data-tables",
+        "guides/density",
+        "guides/feedback",
+        "guides/formats",
+        "guides/forms",
+        "guides/integration",
+        "guides/i18n",
+        "guides/layout",
+        "guides/loading",
+        "guides/motion",
+        "guides/navigation",
+        "guides/packages",
+        "guides/parity",
+        "guides/patterns",
+        "guides/presets",
+        "guides/rtl",
+        "guides/shape-and-surface",
+        "guides/support",
+        "guides/theming"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "FOUNDATIONS",
+      "className": "sidebar-group sidebar-group--foundations",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "foundations/color",
+        "foundations/dom",
+        "foundations/elevation",
+        "foundations/iconography",
+        "foundations/spacing",
+        "foundations/typography",
+        "foundations/z-index"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "PATTERNS",
+      "className": "sidebar-group sidebar-group--patterns",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "patterns/context",
+        "patterns/stack-trace"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "ACTIONS",
+      "className": "sidebar-group sidebar-group--actions",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/action-button",
+        "components/button",
+        "components/clipboard",
+        "components/close-button",
+        "components/speed-dial",
+        "components/split-button",
+        "components/toggle-button",
+        "components/toolbar"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "FORMS",
+      "className": "sidebar-group sidebar-group--forms",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/checkbox",
+        "components/combo-box",
+        "components/editable",
+        "components/file-trigger",
+        "components/form",
+        "components/number-field",
+        "components/pin-input",
+        "components/radio",
+        "components/rating",
+        "components/scroll-field",
+        "components/search-field",
+        "components/segmented-control",
+        "components/select",
+        "components/slider",
+        "components/switch",
+        "components/tags-input",
+        "components/text-area",
+        "components/text-field",
+        "components/theme-toggle",
+        "components/token-field"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "PICKERS",
+      "className": "sidebar-group sidebar-group--pickers",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/calendar",
+        "components/color-picker",
+        "components/date-field",
+        "components/date-picker",
+        "components/date-range-picker",
+        "components/range-calendar",
+        "components/schedule",
+        "components/time-field"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "COLLECTIONS",
+      "className": "sidebar-group sidebar-group--collections",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/carousel",
+        "components/data-table",
+        "components/grid-list",
+        "components/list-box",
+        "components/masonry",
+        "components/menu",
+        "components/navigation-tree",
+        "components/pagination",
+        "components/table",
+        "components/tag-group",
+        "components/transfer-list",
+        "components/tree"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "OVERLAYS",
+      "className": "sidebar-group sidebar-group--overlays",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/contextual-help",
+        "components/dialog",
+        "components/floating-panel",
+        "components/popover",
+        "components/sheet",
+        "components/tooltip"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "FEEDBACK & STATUS",
+      "className": "sidebar-group sidebar-group--feedback-status",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/badge",
+        "components/banner",
+        "components/info-state",
+        "components/meter",
+        "components/progress-bar",
+        "components/skeleton",
+        "components/spinner",
+        "components/status",
+        "components/timer",
+        "components/toast"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "NAVIGATION",
+      "className": "sidebar-group sidebar-group--navigation",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/breadcrumbs",
+        "components/disclosure",
+        "components/link",
+        "components/split-view",
+        "components/stepper",
+        "components/tabs"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "LAYOUT",
+      "className": "sidebar-group sidebar-group--layout",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/app-shell",
+        "components/canvas-node",
+        "components/grid",
+        "components/marquee",
+        "components/page",
+        "components/pattern",
+        "components/scroll-area",
+        "components/separator",
+        "components/sidebar",
+        "components/tile",
+        "components/timeline"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "CONTENT",
+      "className": "sidebar-group sidebar-group--content",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/attachment",
+        "components/avatar",
+        "components/card",
+        "components/code-block",
+        "components/code-editor",
+        "components/comment",
+        "components/credit-card",
+        "components/description-list",
+        "components/keyboard",
+        "components/marker",
+        "components/message",
+        "components/persona",
+        "components/qr-code",
+        "components/typography"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "MEDIA",
+      "className": "sidebar-group sidebar-group--media",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/audio-player",
+        "components/bubble",
+        "components/message-scroller",
+        "components/video-player"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "DATA & AI",
+      "className": "sidebar-group sidebar-group--data-ai",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/agent",
+        "components/artifact",
+        "components/commit",
+        "components/metrics-card",
+        "components/prompt-input",
+        "components/speech-input",
+        "components/trace"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "CHARTS",
+      "className": "sidebar-group sidebar-group--charts",
+      "collapsible": true,
+      "collapsed": true,
+      "items": [
+        "components/activity-ring",
+        "components/area-chart",
+        "components/bar-chart",
+        "components/beam",
+        "components/chart-parts",
+        "components/line-chart",
+        "components/scatter-chart"
+      ]
+    }
+  ]
+}
