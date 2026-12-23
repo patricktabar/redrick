@@ -62,7 +62,7 @@
     "size": "node tools/size-budget.mjs",
     "theme:pairs": "node tools/theme-pairs.mjs",
     "content:split": "node tools/split-mdx.mjs",
-    "content:check": "node tools/split-mdx.mjs --check && node tools/fix-storybook-links.mjs --check && node tools/docs-values.mjs",
+    "content:check": "node tools/split-mdx.mjs --check && node tools/fix-storybook-links.mjs --check && node tools/docs-values.mjs && node tools/docs-titles.mjs",
     "site:dev": "pnpm --filter @patricktabar/redrick-site dev",
     "site:build": "pnpm --filter @patricktabar/redrick-site build",
     "site:deploy": "node tools/deploy-site.mjs",
