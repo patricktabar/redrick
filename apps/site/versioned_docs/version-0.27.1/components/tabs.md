@@ -173,3 +173,14 @@ Two decisions behind it:
 ## Related
 
 Components/Disclosure · Components/Link · guides/navigation
+
+## Overflowing: the selected tab comes into view
+
+A tab row that does not fit scrolls, and a `Menu` trigger appears for jumping. Selecting a tab that is out of sight — an
+arrow key past the edge, a keyboard user on a phone-sized window — scrolls it into the visible run, so the tab and its
+underline never sit past the edge. Manual scrolling keeps the underline on the selected tab as it moves, and hides it once
+the tab is entirely out of view: a marker for something nobody can see is a stray line, not a signal.
+
+The indicator is a sibling of the scrolling list, measured in the bar's coordinates, so the bar clips its inline axis. That
+is also why the scroll offset is *not* added to the measurement — an element outside the scroller already moves with it.
+
