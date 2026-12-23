@@ -1,5 +1,14 @@
 # @patricktabar/redrick-data-table
 
+## 0.27.0
+
+### Patch Changes
+
+- Updated dependencies [b9e33af]
+- Updated dependencies [bbaba7a]
+  - @patricktabar/redrick-react@0.27.0
+  - @patricktabar/redrick-tokens@0.27.0
+
 ## 0.26.0
 
 ### Patch Changes
