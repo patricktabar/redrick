@@ -41,7 +41,7 @@ test('selecting a tab outside the visible area scrolls it in and keeps the under
   expect(after.scrollLeft).toBeGreaterThan(0);
   // The selected tab is inside the list, and the underline sits exactly on it.
   expect(after.active.left).toBeGreaterThanOrEqual(after.list.left - 1);
-  expect(after.active.right).toBeLessThanOrEqual(after.list.right + 1);
+  expect(Math.round(after.active.right)).toBeLessThanOrEqual(Math.round(after.list.right) + 1);
   expect(Math.abs(after.indicator.left - after.active.left)).toBeLessThanOrEqual(1);
   expect(Math.abs(after.indicator.right - after.active.right)).toBeLessThanOrEqual(1);
   expect(after.opacity).toBe(1);
@@ -74,5 +74,11 @@ test('a manual scroll keeps the underline on the selected tab, and hides it when
   expect(back.opacity).toBe(1);
   expect(Math.abs(back.indicator.left - back.active.left)).toBeLessThanOrEqual(1);
   expect(back.indicator.left).toBeGreaterThanOrEqual(back.list.left - 1);
-  expect(back.indicator.right).toBeLessThanOrEqual(back.list.right + 1);
+  /*
+   * Rounded before comparing, because the endpoint is fractional and the scroll is not: `scrollLeft = scrollWidth` clamps to
+   * a whole pixel, so the last tab can sit a fraction past the list's edge — 0.012px on one run, which read as an overflow
+   * of 1.012 against an allowance of 1 and failed a PR that never touched tabs. Whole pixels are the resolution the claim is
+   * about; the defect this guards against puts the underline a scroll-length away, not a hundredth of a pixel.
+   */
+  expect(Math.round(back.indicator.right)).toBeLessThanOrEqual(Math.round(back.list.right) + 1);
 });
