@@ -62,9 +62,17 @@
     background: none;
   }
 
+  /*
+   * One ring, one meaning: the group paints it, so the input inside must not. The group rule above
+   * clears the input's border and outline but not its box-shadow — the second ring reported on the
+   * composed DatePicker. The focus variants are listed so the suppression survives a reorder.
+   */
+  .rdk-date__group .rdk-date__input,
   .rdk-date__group .rdk-date__input[data-focus-within],
   .rdk-date__group .rdk-date__input:focus-within {
+    border-color: transparent;
     outline: none;
+    box-shadow: none;
   }
 
   .rdk-date__group[data-invalid],
