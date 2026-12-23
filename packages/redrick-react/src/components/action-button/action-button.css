@@ -7,6 +7,9 @@
        is a hit area that lies. */
     block-size: var(--rdk-action-size);
     padding-inline: 0;
+    /* The icon is centred by the button's shared icon slot (`line-height: 0`, block SVG), which is what
+       `isIconOnly` selects. No alignment rules belong here: the defect in #366 was the icon living in the
+       label box, not a missing offset. */
   }
 
   .rdk-action-button[data-size='xs'].rdk-button {

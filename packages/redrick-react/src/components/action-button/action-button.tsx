@@ -90,6 +90,13 @@ export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(fun
       emphasis={emphasis}
       size={size}
       aria-label={label}
+      /*
+       * The square is icon-only and says so, so the button routes the icon into its icon slot instead of its label
+       * box. The label box carries the control's line-height and an inline SVG sits on that baseline, which draws the
+       * glyph 4.7–6.9px above the centre of the square (#366). The slot has `line-height: 0` and a block SVG for
+       * exactly this case. `extended` is the pill, which has real text and its icon in the leading slot.
+       */
+      isIconOnly={!extended}
       // The pill moves the icon into the button's leading slot and the text into its label. The square keeps
       // the icon as the only child, which is the markup this component has always rendered.
       startIcon={extended ? icon : undefined}
