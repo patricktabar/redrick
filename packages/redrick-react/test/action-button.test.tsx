@@ -99,6 +99,40 @@ describe('ActionButton', () => {
     expect(screen.getByRole('button', { name: 'New message' })).not.toHaveTextContent('New message');
   });
 
+  /**
+   * The icon goes through the button's icon slot, never the label box (#366). The label box carries the control's
+   * line-height, and an inline SVG on that baseline is drawn above the centre of the square — the visual defect.
+   * jsdom has no layout, so this pins the routing; the pixel measurement (gap above equals gap below, ≤1px, at every
+   * size) belongs to the pull request, like the icon-only Button's own test.
+   */
+  it('puts its icon in the icon slot, not the label box', () => {
+    render(
+      <ActionButton
+        label='More actions'
+        icon={<IconMore />}
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'More actions' });
+    expect(button.querySelector('.rdk-button__label')).toBeNull();
+    const slot = button.querySelector('.rdk-button__icon');
+    expect(slot?.querySelector('svg')).toBeTruthy();
+    expect(button.getAttribute('data-icon-only')).toBe('true');
+  });
+
+  /* The pill has real text, so it keeps the label box and carries its icon in the leading slot. */
+  it('keeps a label box when extended', () => {
+    render(
+      <ActionButton
+        label='New message'
+        icon={<IconMore />}
+        extended
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'New message' });
+    expect(button.querySelector('.rdk-button__label')?.textContent).toBe('New message');
+    expect(button.querySelectorAll('.rdk-button__icon')).toHaveLength(1);
+  });
+
   it('presses like the button it is', async () => {
     const onPress = vi.fn();
     render(
