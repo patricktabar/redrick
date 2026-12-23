@@ -1,5 +1,28 @@
 # @patricktabar/redrick-react
 
+## 0.27.1
+
+### Patch Changes
+
+- 611b5fd: The ActionButton centres its icon. The square rendered its icon inside the button's label box, which carries the control's
+  line-height, and an inline SVG in a line box sits on the text baseline — leaving the descender space empty below the glyph. The
+  icon therefore painted 4.7px high at `xs` and 6.9px at `xl` (measured as the gap above minus the gap below, at device pixel
+  ratio 3), which reads as a button whose glyph has slipped.
+  
+  It now asks the button for its icon slot (`isIconOnly`), which has `line-height: 0` and a block SVG, and the gap is equal at
+  every size: 4/4 at `xs`, 6/6 at `sm`, 8/8 at `md`, 12/12 at `lg`, 16/16 at `xl`. No CSS offset was added and nothing about the
+  square's box changed — the icon was in the wrong slot, not in the wrong place.
+  
+  The `extended` pill is untouched: it has real text, so it keeps the icon in the leading slot.
+- 7dce9bf: A composed DatePicker paints one focus ring, on the field container.
+  
+  The group's `:focus-within` rule set the border colour and a 1px box-shadow, and the input inside it kept
+  its own `:focus-within` box-shadow from `date-field.css` — the suppression rule beside it cleared only
+  `outline`, so a focused picker drew a 1px square ring inside the group's rounded one. The group now clears
+  the input's box-shadow and border colour too, the same shape `text-field.css` already used. A standalone
+  DateField (no group around it) is its own control and keeps its ring.
+- @patricktabar/redrick-tokens@0.27.1
+
 ## 0.27.0
 
 ### Minor Changes
