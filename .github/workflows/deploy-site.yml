@@ -38,14 +38,15 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      # The release this site documents: the commit the release workflow published from, not whatever `main` is now.
-      RELEASED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
 
     steps:
+      # The tip of `main`, not the commit the release workflow started on. The release publishes the packages and then writes a
+      # `docs: snapshot <version>` commit that updates `versions.json` — so the commit the release *ran* on still leads with the
+      # previous version, and building it put the site a release behind. That is exactly what happened to 0.27.0: the preflight
+      # refused with `versions.json leads with 0.26.0` and the page not mentioning 0.27.0, which is the check working.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.RELEASED_SHA }}
+          ref: main
           fetch-depth: 0 # the deploy compares against the gh-pages branch
 
       - uses: pnpm/action-setup@v4
@@ -62,7 +63,18 @@ jobs:
         run: |
           VERSION=$(node -p "require('./packages/redrick-react/package.json').version")
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "documenting ${VERSION} at ${RELEASED_SHA:0:9}"
+          echo "documenting ${VERSION} at $(git rev-parse --short HEAD)"
+
+          # Fail before eight minutes of building rather than at the preflight: if `versions.json` does not lead with what the
+          # packages say, the snapshot the release writes has not landed and there is nothing worth building.
+          node -e "
+            const versions = require('./apps/site/versions.json');
+            const version = require('./packages/redrick-react/package.json').version;
+            if (versions[0] !== version) {
+              console.error(\`::error::versions.json leads with \${versions[0]}, packages are \${version} — the release snapshot has not landed\`);
+              process.exit(1);
+            }
+          "
 
       # The package dists first. Storybook imports `@patricktabar/redrick-react/action-button` and friends, which resolve to
       # each package's `dist` — on a laptop they exist from the last build, and on a fresh runner they do not. The first run of

@@ -19,7 +19,13 @@ card captures — a runner doing all that is slower and duplicative when one mac
 
 ## Decision
 
-`deploy-site.yml` runs when the release workflow completes successfully, on the commit the release published.
+`deploy-site.yml` runs when the release workflow completes successfully, on the tip of `main`.
+
+That last word is the amendment, dated the first real release that used this: it began by building the commit the release
+*ran* on, which is not the commit that documents the new version — the release writes a `docs: snapshot <version>` commit
+afterwards, so 0.27.0's deploy built a tree whose `versions.json` still led with 0.26.0 and the preflight refused it, correctly.
+The tip is right because it contains the snapshot, and the preflight is what keeps "the tip" from meaning "anything": the site
+must document a version that all nine packages on the registry agree with.
 
 It builds the same way a person does — Storybook, then the card art, then the site — and then runs `tools/site-preflight.mjs`,
 which must pass before `gh-pages` moves:
