@@ -45,6 +45,18 @@ const SEEDS = [
   ['info', '#356f9e'],
 ] as const;
 
+const DEPLOYMENTS: Array<[string, string, string, 'success' | 'warning' | 'danger']> = [
+  ['main', '1m 12s', 'Ready', 'success'],
+  ['feat/radius', '48s', 'Building', 'warning'],
+  ['chore/docs', '2m 04s', 'Failed', 'danger'],
+];
+
+const ACTIVITY: Array<[string, string, string, string, string]> = [
+  ['https://i.pravatar.cc/96?img=12', 'Sophie', 'pushed to', 'main', '2m'],
+  ['https://i.pravatar.cc/96?img=32', 'Marcus', 'opened', 'feat/radius', '14m'],
+  ['https://i.pravatar.cc/96?img=44', 'Aiko', 'reverted', 'main', '1h'],
+];
+
 const PEOPLE = [
   ['https://i.pravatar.cc/96?img=12', 'Sophie Johnson', 'sophie@redrick.dev', true],
   ['https://i.pravatar.cc/96?img=32', 'Marcus Reed', 'marcus@redrick.dev', false],
@@ -239,11 +251,7 @@ function Shell() {
                 <Card.Header eyebrow='Last 30 days' title='Deployments' />
                 <Card.Body>
                   <div style={{ display: 'grid', gap: 6 }}>
-                    {[
-                      ['main', '1m 12s', 'Ready', 'success'],
-                      ['feat/radius', '48s', 'Building', 'warning'],
-                      ['chore/docs', '2m 04s', 'Failed', 'danger'],
-                    ].map(([branch, took, state, tone]) => (
+                    {DEPLOYMENTS.map(([branch, took, state, tone]) => (
                       <div
                         key={branch}
                         style={{
@@ -257,7 +265,7 @@ function Shell() {
                       >
                         <code style={{ fontFamily: 'var(--rdk-font-family-mono)', fontSize: 11 }}>{branch}</code>
                         <span style={{ fontFamily: 'var(--rdk-font-family-mono)', fontSize: 10.5, color: 'var(--rdk-color-fg-muted)' }}>{took}</span>
-                        <Badge tone={tone as 'success' | 'warning' | 'danger'} size='xs'>{state}</Badge>
+                        <Badge tone={tone} size='xs'>{state}</Badge>
                       </div>
                     ))}
                   </div>
@@ -277,11 +285,7 @@ function Shell() {
                 <Card.Header eyebrow='Live' title='Recent activity' />
                 <Card.Body>
                   <div style={{ display: 'grid', gap: 9 }}>
-                    {[
-                      ['https://i.pravatar.cc/96?img=12', 'Sophie', 'pushed to', 'main', '2m'],
-                      ['https://i.pravatar.cc/96?img=32', 'Marcus', 'opened', 'feat/radius', '14m'],
-                      ['https://i.pravatar.cc/96?img=44', 'Aiko', 'reverted', 'main', '1h'],
-                    ].map(([src, who, verb, branch, when]) => (
+                    {ACTIVITY.map(([src, who, verb, branch, when]) => (
                       <div key={branch + who} style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto', alignItems: 'center', gap: 9 }}>
                         <Avatar.Root size='xs'>
                           <Avatar.Image src={src} alt='' />
