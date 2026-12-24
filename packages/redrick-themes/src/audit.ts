@@ -2,8 +2,19 @@ import { wcagContrast } from 'culori';
 
 export interface ContrastPair {
   label: string;
+  /** Token **path** the foreground was read from (`color.focus.ring`). Not a colour. */
   fg: string;
+  /** Token **path** the background was read from (`color.bg.canvas`). Not a colour. */
   bg: string;
+  /**
+   * The two colours themselves, resolved when the audit ran.
+   *
+   * `fg` and `bg` are paths, so a consumer that paints them (`style={{ background: pair.bg }}`) gets an
+   * invalid declaration, a transparent swatch and no error — a contrast swatch that renders as nothing
+   * reads as "pale", not "broken", and can survive several rounds of review. Any renderer uses these.
+   */
+  fgValue: string;
+  bgValue: string;
   ratio: number;
   required: number;
   /**
@@ -45,7 +56,17 @@ export function auditTheme(read: (path: string) => string | undefined): AuditRes
     if (!fgValue) throw new Error(`missing token in theme: ${fg}`);
     if (!bgValue) throw new Error(`missing token in theme: ${bg}`);
     const ratio = wcagContrast(fgValue, bgValue);
-    return { label, fg, bg, ratio, required, margin: ratio - required, pass: ratio >= required };
+    return {
+      label,
+      fg,
+      bg,
+      fgValue,
+      bgValue,
+      ratio,
+      required,
+      margin: ratio - required,
+      pass: ratio >= required,
+    };
   });
   const failures = pairs.filter((pair) => !pair.pass);
   return { ok: failures.length === 0, pairs, failures };
