@@ -65,7 +65,11 @@ export default function Home() {
           <div className={styles.heroText}>
             <p className={styles.eyebrow}>agentic first · React 19 · 105 families</p>
             <h1 className={styles.h1}>
-              The design system your agent can <span className={styles.grad}>read</span>.
+              <span className={styles.brand}>
+                <span className={styles.brandRed}>Red</span>
+                <span className={styles.brandDark}>rick</span>.
+              </span>{' '}
+              A design system your agent can <span className={styles.grad}>read</span>.
             </h1>
             <p className={styles.lede}>
               Not just components: <b>a catalogue you can ask</b>. The MCP server and the{' '}

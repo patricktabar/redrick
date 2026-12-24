@@ -76,8 +76,29 @@
   line-height: 1.01;
   letter-spacing: -0.035em;
   margin: 0 0 24px;
-  max-width: 13ch;
+  max-width: 15ch;
   color: var(--site-ink);
+}
+
+/*
+ * The wordmark inside the sentence, not above it. Inter 600 with the two tones the Storybook sidebar
+ * uses (the site "takes its palette from the manager rather than choosing again" — this is that rule
+ * applied to the split of the name), at 0.86em so its x-height sits with the serif's.
+ */
+.brand {
+  font-family: var(--rdk-font-family-sans);
+  font-weight: 600;
+  font-size: 0.86em;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.brandRed {
+  color: var(--site-accent);
+}
+
+.brandDark {
+  color: #7f1620;
 }
 
 .grad {
