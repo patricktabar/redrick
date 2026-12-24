@@ -111,7 +111,8 @@
 }
 
 .sh-seeds { display: grid; gap: 6px; }
-.sh-seed { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 8px; }
+.sh-seed { display: grid; grid-template-columns: 14px 58px minmax(0, 1fr); align-items: center; gap: 8px; }
+.sh-seed-name { font-size: 11.5px; color: var(--rdk-color-fg-muted); }
 .sh-seed i {
   inline-size: 14px;
   block-size: 14px;
@@ -121,8 +122,8 @@
 
 .sh-control { margin-block-start: 10px; }
 
-.sh-stage { display: grid; gap: 14px; min-inline-size: 0; }
-.sh-ramp { padding: 12px 14px 10px; border-radius: var(--rdk-radius-lg); }
+.sh-stage { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; min-inline-size: 0; }
+.sh-ramp { align-self: start; padding: 12px 14px 10px; border-radius: var(--rdk-radius-lg); }
 .sh-ramp-head { display: flex; align-items: baseline; justify-content: space-between; margin-block-end: 8px; }
 .sh-ramp-head b { font-size: 12px; }
 .sh-ramp-head span { font-family: var(--rdk-font-family-mono); font-size: 9.5px; color: var(--rdk-color-fg-muted); }
