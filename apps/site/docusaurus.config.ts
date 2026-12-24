@@ -112,6 +112,13 @@ const config: Config = {
           title: 'For agents',
           items: [
             { label: 'MCP server', to: '/docs/mcp' },
+            {
+              /*
+               * The badge is a link with an image, which the footer's item types cannot express: `html`
+               * is the only slot that takes markup, and Docusaurus renders it as-is.
+               */
+              html: '<a class="footer__link-item" href="https://m8ven.ai/mcp/patricktabar/redrick?s=docs" rel="noopener"><img src="https://m8ven.ai/badge/mcp/patricktabar/redrick" alt="M8ven Score" height="20" width="245" loading="lazy"></a>',
+            },
             { label: 'npm: redrick-mcp', href: 'https://www.npmjs.com/package/@patricktabar/redrick-mcp' },
             { label: 'npm: redrick-agents', href: 'https://www.npmjs.com/package/@patricktabar/redrick-agents' },
           ],
