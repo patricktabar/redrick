@@ -189,14 +189,22 @@ export function resolveStep(step: StepRef, scheme: Scheme): number {
 }
 
 /**
- * How a token's step is *read*, not a job: the band strip groups steps by what they are for, and these
- * are the words it can print on a chip. Several tokens share one job on purpose — step 1 is the top of
- * the surface ladder and also every solid tone's label, and that is one fact, not three.
+ * The job vocabulary, **in priority order** — the order is the decision, not a detail.
+ *
+ * A chip carries one label and often several jobs, so something has to choose. Left to declaration order
+ * the label was whatever token happened to sit first in `STEP`: move `color.fg.subtle` below
+ * `tone.{tone}.solid` and neutral-9's label silently flipped from `ink-tertiary` to `solid`, with nothing
+ * going red because the pinned row counts jobs, not names.
+ *
+ * The order runs the way the ramp was designed: surfaces, then fills, then ink, then the roles that
+ * borrow a step for a purpose of their own (a border, a focus ring, a tooltip, a chart axis). A role that
+ * is *about the step* beats a role that merely *uses* it — which is why accent-8 paints `border` and not
+ * `focus`: the focus ring borrows the border step, it does not define it.
  */
 export const RAMP_JOBS = [
+  'canvas',
   'raised',
   'surface',
-  'canvas',
   'sunken',
   'field',
   'hover',
@@ -204,13 +212,13 @@ export const RAMP_JOBS = [
   'subtle',
   'subtle-hover',
   'border-subtle',
-  'border',
-  'ink-tertiary',
-  'ink',
   'ink-strong',
+  'ink',
+  'ink-tertiary',
+  'on-solid',
   'solid',
   'solid-hover',
-  'on-solid',
+  'border',
   'focus',
   'tooltip',
   'chart',
@@ -218,6 +226,8 @@ export const RAMP_JOBS = [
 ] as const;
 
 export type RampJob = (typeof RAMP_JOBS)[number];
+
+const PRIORITY = new Map<string, number>(RAMP_JOBS.map((job, index) => [job, index]));
 
 export interface BandChip {
   step: number;
@@ -323,17 +333,23 @@ export function bandMap(
    */
   const grayscale = family.accentAlias !== undefined;
   for (const chip of chips) {
+    chip.jobs.sort((a, b) => (PRIORITY.get(a) ?? 99) - (PRIORITY.get(b) ?? 99));
     chip.job = chip.jobs[0] ?? 'unassigned';
     chip.collapsed = tone === 'accent' && grayscale && chip.step >= 8;
   }
   return chips;
 }
 
-/** The steps no token points at in either ramp, for the docs and the `unassigned` chip's tooltip. */
-export function unassignedSteps(scheme: Scheme): number[] {
-  return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(
-    (step) =>
-      bandMap('neutral', scheme)[step - 1]?.job === 'unassigned' &&
-      bandMap('accent', scheme)[step - 1]?.job === 'unassigned',
-  );
+/**
+ * The steps one ramp leaves empty in a scheme.
+ *
+ * It takes a tone because the answer differs per ramp — the accent has four holes to the neutral's two
+ * — and because the only consumer is a chip's own tooltip, which is never asking about the other ramp.
+ * The earlier signature answered "unassigned on both ramps" while its name promised "unassigned", which
+ * told anyone reading the accent strip that 1, 2 and 12 were spoken for.
+ */
+export function unassignedSteps(tone: Tone, scheme: Scheme): number[] {
+  return bandMap(tone, scheme)
+    .filter((chip) => chip.job === 'unassigned')
+    .map((chip) => chip.step);
 }

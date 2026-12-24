@@ -195,9 +195,11 @@ describe('bandMap', () => {
     expect(holes('accent', 'light')).toEqual([1, 2, 6, 12]);
     expect(holes('accent', 'dark')).toEqual([1, 2, 6, 12]);
 
-    // `unassignedSteps` answers the narrower question: which steps neither ramp claims.
-    expect(unassignedSteps('light')).toEqual([6]);
-    expect(unassignedSteps('dark')).toEqual([]);
+    // `unassignedSteps` answers per ramp, because the two ramps disagree.
+    expect(unassignedSteps('neutral', 'light')).toEqual([6, 7]);
+    expect(unassignedSteps('accent', 'light')).toEqual([1, 2, 6, 12]);
+    expect(unassignedSteps('neutral', 'dark')).toEqual([7]);
+    expect(unassignedSteps('accent', 'dark')).toEqual([1, 2, 6, 12]);
     expect(bandMap('neutral', 'dark')[5]!.jobs).toContain('tooltip');
   });
 
@@ -214,6 +216,20 @@ describe('bandMap', () => {
       bandMap(tone, 'light').map((chip) => chip.jobs.length).join('·');
     expect(counts('neutral')).toBe('3·1·3·4·2·0·0·2·3·1·2·2');
     expect(counts('accent')).toBe('0·0·2·1·1·0·1·2·2·1·2·0');
+  });
+
+  it('pins the painted labels, so priority is a decision and not declaration order', () => {
+    const labels = (tone: 'neutral' | 'accent', scheme: Scheme) =>
+      bandMap(tone, scheme).map((chip) => chip.job).join(' ');
+    expect(labels('neutral', 'light')).toBe(
+      'raised surface canvas sunken active unassigned unassigned border ink solid-hover ink ink-strong',
+    );
+    expect(labels('neutral', 'dark')).toBe(
+      'sunken canvas surface raised active tooltip unassigned border ink solid-hover ink ink-strong',
+    );
+    expect(labels('accent', 'light')).toBe(
+      'unassigned unassigned subtle subtle-hover chart unassigned chart border solid solid-hover ink unassigned',
+    );
   });
 
   it('collapses the grayscale accent into one block from step 8', () => {
