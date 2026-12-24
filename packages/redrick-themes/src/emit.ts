@@ -2,29 +2,18 @@ import tokensJson from '@patricktabar/redrick-tokens/tokens.json' with { type: '
 import { auditTheme, type AuditResult } from './audit.ts';
 import {
   aliasAccentRamp,
-  ensureContrast,
+  resolveContrast,
   hueOf,
   supportFor,
   monochromeCategorical,
   SURFACE_LADDER,
   synthesizeCategorical,
   synthesizeScale,
+  type ContrastSettle,
   type Scheme,
 } from './palette.ts';
 import { facetsSchema, type ThemeFacets, type ThemeFacetsInput } from './schema.ts';
-
-const TONES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as const;
-type Tone = (typeof TONES)[number];
-
-/** Steps that back each tone role, per the 12-step contract. */
-const ROLE_STEP = {
-  subtle: 3,
-  'subtle-hover': 4,
-  border: 8,
-  solid: 9,
-  'solid-hover': 10,
-  text: 11,
-} as const;
+import { rampOf, resolveStep, ROLE_STEP, stepFor, SUPPORT_SEED_STEP, TONES, type RampRef, type StepRef, type Tone } from './steps.ts';
 
 const DEFAULT_SEEDS: Record<Exclude<Tone, 'neutral' | 'accent'>, string> = {
   danger: '#e5484d',
@@ -34,6 +23,23 @@ const DEFAULT_SEEDS: Record<Exclude<Tone, 'neutral' | 'accent'>, string> = {
   info: '#1c7ed6',
 };
 
+/**
+ * One place the generator bent, recorded so the studio can show it: the step a token was read from, the
+ * value that step produced, and how the ink got from one to the other.
+ */
+export interface Nudge {
+  token: string;
+  /** The ramp chip the token was read from — `{tone}` already substituted. */
+  source: { tone: Tone; step: number };
+  before: string;
+  after: string;
+  /** Signed OKLCH lightness moved. 0 when the step already cleared its target. */
+  deltaL: number;
+  /** Whole nudges (each is 0.02 L). 0 unless `settled === 'nudged'`. */
+  steps: number;
+  settled: ContrastSettle;
+}
+
 export interface GeneratedTheme {
   facets: ThemeFacets;
   /** The primitive tokens this theme resolved, kept so a pair emitter can rebuild the same declarations. */
@@ -41,6 +47,12 @@ export interface GeneratedTheme {
   /** flat token map: `color.neutral.1` → `#fcfcfc` */
   tokens: Record<string, string>;
   audit: AuditResult;
+  /**
+   * Every contrast-guarded token, in emission order, whether or not it moved. `settled` is the field to
+   * read: a theme can pass the audit with nothing nudged at all, and that is a different fact from
+   * passing because the generator bent sixteen inks into place.
+   */
+  nudges: Nudge[];
   css: string;
 }
 
@@ -92,38 +104,68 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   const canvas = at('neutral', SURFACE_LADDER[scheme].canvas);
 
   /*
+   * Every ramp-backed token is read through `t`, which takes its step from `STEP` and records how the ink
+   * got from the step's own colour to the one that ships. The table is the contract: after this there is
+   * no step number left in this file to drift away from it.
+   */
+  const nudges = new Map<string, Nudge>();
+  const t = (token: string): string => {
+    const { entry, tone } = stepFor(token);
+    const valueOf = (ref: { ramp: RampRef; step: StepRef }): string => {
+      const ramp = ref.ramp === '{tone}' ? tone : ref.ramp;
+      if (!ramp) throw new Error(`${token}: a templated entry needs its tone`);
+      return at(ramp, resolveStep(ref.step, scheme));
+    };
+
+    const before = valueOf(entry);
+    if (entry.transform === 'mix') return `color-mix(in oklab, ${before} ${entry.mix ?? 40}%, transparent)`;
+    if (entry.transform === 'raw' || !entry.against) return before;
+
+    const resolved = resolveContrast(before, valueOf(entry.against), entry.target ?? 4.5);
+    nudges.set(token, {
+      token,
+      source: { tone: rampOf(entry, tone), step: resolveStep(entry.step, scheme) },
+      before,
+      after: resolved.value,
+      deltaL: resolved.deltaL,
+      steps: resolved.steps,
+      settled: resolved.settled,
+    });
+    return resolved.value;
+  };
+
+  /*
    * The surface ladder is the one the token build ships: light puts the page at step 2 and cards at 1,
    * dark puts the page at 1 and lifts cards to 2. A generated theme that put both on step 1 looked
    * flat next to the presets it is supposed to match.
    */
-  const ladder = SURFACE_LADDER[scheme];
   const semantics: Record<string, string> = {
-    'color.bg.canvas': canvas,
-    'color.bg.surface': at('neutral', ladder.surface),
-    'color.bg.hover': at('neutral', 4),
-    'color.bg.active': at('neutral', 5),
-    'color.fg.default': ensureContrast(at('neutral', 12), canvas, 7),
-    'color.fg.muted': ensureContrast(at('neutral', 11), canvas, 4.5),
+    'color.bg.canvas': t('color.bg.canvas'),
+    'color.bg.surface': t('color.bg.surface'),
+    'color.bg.hover': t('color.bg.hover'),
+    'color.bg.active': t('color.bg.active'),
+    'color.fg.default': t('color.fg.default'),
+    'color.fg.muted': t('color.fg.muted'),
     // The tertiary step is for large secondary text (24px, or 18.66px bold): at that size AA asks 3:1,
     // and a step that only clears 4.5 would sit on top of `muted` and read as the same grey.
-    'color.fg.subtle': ensureContrast(at('neutral', 9), canvas, 3),
-    'color.fg.accent': ensureContrast(at('accent', 11), canvas, 4.5),
-    'color.fg.danger': ensureContrast(at('danger', 11), canvas, 4.5),
-    'color.border.subtle': at('neutral', 5),
+    'color.fg.subtle': t('color.fg.subtle'),
+    'color.fg.accent': t('color.fg.accent'),
+    'color.fg.danger': t('color.fg.danger'),
+    'color.border.subtle': t('color.border.subtle'),
     // WCAG 1.4.11: a control boundary needs 3:1, so the generator nudges the step until it holds.
-    'color.border.default': ensureContrast(at('neutral', 8), canvas, 3),
-    'color.border.strong': ensureContrast(at('neutral', 9), canvas, 4.5),
-    'color.accent.bg': at('accent', 9),
-    'color.accent.bg-hover': at('accent', 10),
-    'color.accent.fg': ensureContrast(at('neutral', 1), at('accent', 9), 4.5),
-    'color.focus.ring': ensureContrast(at('accent', 8), canvas, 3),
+    'color.border.default': t('color.border.default'),
+    'color.border.strong': t('color.border.strong'),
+    'color.accent.bg': t('color.accent.bg'),
+    'color.accent.bg-hover': t('color.accent.bg-hover'),
+    'color.accent.fg': t('color.accent.fg'),
+    'color.focus.ring': t('color.focus.ring'),
   };
 
   for (const tone of TONES) {
-    for (const [role, step] of Object.entries(ROLE_STEP)) {
-      semantics[`tone.${tone}.${role}`] = at(tone, step);
+    for (const role of Object.keys(ROLE_STEP)) {
+      semantics[`tone.${tone}.${role}`] = t(`tone.${tone}.${role}`);
     }
-    semantics[`tone.${tone}.on-solid`] = ensureContrast(at('neutral', 1), at(tone, 9), 4.5);
+    semantics[`tone.${tone}.on-solid`] = t(`tone.${tone}.on-solid`);
   }
 
   /*
@@ -132,12 +174,13 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
    * of them has to be restated with the theme's own ramp, or a table header stays #e9e9eb in dark.
    * Same reasoning as the scale tokens below; the ladder matches the one the token build ships.
    */
-  for (const [role, step] of Object.entries(SURFACE_LADDER[scheme])) {
-    semantics[`color.bg.${role}`] = at('neutral', step);
+  for (const role of Object.keys(SURFACE_LADDER[scheme])) {
+    semantics[`color.bg.${role}`] = t(`color.bg.${role}`);
   }
-  semantics['color.tooltip.bg'] = scheme === 'dark' ? at('neutral', 6) : at('neutral', 12);
-  semantics['color.tooltip.fg'] = scheme === 'dark' ? at('neutral', 12) : at('neutral', 1);
-  semantics['color.overlay'] = `color-mix(in oklab, ${at('neutral', 12)} 40%, transparent)`;
+  semantics['color.tooltip.bg'] = t('color.tooltip.bg');
+  semantics['color.tooltip.fg'] = t('color.tooltip.fg');
+  semantics['color.overlay'] = t('color.overlay');
+
 
   /*
    * Charts are the one palette a theme cannot inherit: `--rdk-chart-*` points at primitives on
@@ -152,11 +195,11 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
   categorical.forEach((hex, index) => {
     semantics[`chart.${index + 1}`] = hex;
   });
-  semantics['chart.grid'] = at('neutral', 4);
-  semantics['chart.axis'] = at('neutral', 8);
-  semantics['chart.label'] = at('neutral', 11);
-  ([3, 5, 7, 9, 11] as const).forEach((step, index) => {
-    semantics[`chart.sequential-${index + 1}`] = at('accent', step);
+  semantics['chart.grid'] = t('chart.grid');
+  semantics['chart.axis'] = t('chart.axis');
+  semantics['chart.label'] = t('chart.label');
+  ([1, 2, 3, 4, 5] as const).forEach((index) => {
+    semantics[`chart.sequential-${index}`] = t(`chart.sequential-${index}`);
   });
 
   /*
@@ -169,21 +212,28 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     scheme,
     [facets.palette.danger ?? DEFAULT_SEEDS.danger, facets.palette.success ?? DEFAULT_SEEDS.success,
      facets.palette.warning ?? DEFAULT_SEEDS.warning, facets.palette.info ?? DEFAULT_SEEDS.info].map(hueOf),
-    facets.accentAlias === undefined ? undefined : at('neutral', 10),
+    facets.accentAlias === undefined ? undefined : at('neutral', resolveStep(SUPPORT_SEED_STEP, scheme)),
   );
   semantics['color.support.10'] = support;
   semantics['color.fg.label'] = support;
 
   // The same trap one level up: ink on a solid tone and the tone's own text colour.
-  semantics['color.fg.on-accent'] = ensureContrast(at('neutral', 1), at('accent', 9), 4.5);
+  semantics['color.fg.on-accent'] = t('color.fg.on-accent');
   for (const tone of ['danger', 'success', 'warning', 'info'] as const) {
-    semantics[`color.fg.${tone}`] = ensureContrast(at(tone, 11), canvas, 4.5);
+    semantics[`color.fg.${tone}`] = t(`color.fg.${tone}`);
   }
 
   const merged = { ...tokens, ...semantics };
   const audit = auditTheme((path) => merged[path]);
 
-  return { facets, primitives: tokens, tokens: merged, audit, css: toCss(facets, merged, tokens) };
+  return {
+    facets,
+    primitives: tokens,
+    tokens: merged,
+    audit,
+    nudges: [...nudges.values()],
+    css: toCss(facets, merged, tokens),
+  };
 }
 
 interface BuiltToken {

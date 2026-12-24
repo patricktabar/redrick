@@ -6,6 +6,12 @@ export interface ContrastPair {
   bg: string;
   ratio: number;
   required: number;
+  /**
+   * `ratio - required`: how much room the theme has before this pair fails. The audit cannot go red by
+   * construction — every ink is nudged until it clears — so the margin is the only thing that varies
+   * across shipped families, and the only number that tells you a theme is standing on its floor.
+   */
+  margin: number;
   pass: boolean;
 }
 
@@ -39,7 +45,7 @@ export function auditTheme(read: (path: string) => string | undefined): AuditRes
     if (!fgValue) throw new Error(`missing token in theme: ${fg}`);
     if (!bgValue) throw new Error(`missing token in theme: ${bg}`);
     const ratio = wcagContrast(fgValue, bgValue);
-    return { label, fg, bg, ratio, required, pass: ratio >= required };
+    return { label, fg, bg, ratio, required, margin: ratio - required, pass: ratio >= required };
   });
   const failures = pairs.filter((pair) => !pair.pass);
   return { ok: failures.length === 0, pairs, failures };

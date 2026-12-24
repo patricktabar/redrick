@@ -159,10 +159,40 @@ export function synthesizeCategorical(accent: string, scheme: Scheme, canvas: st
   });
 }
 
-/** Nudges a foreground until it clears `target` contrast against `bg`. Deterministic, ≤40 steps. */
-export function ensureContrast(fg: string, bg: string, target = 4.5): string {
+/** How a foreground reached its target. `stalled` is the generator giving up: no legal value exists. */
+export type ContrastSettle = 'as-seeded' | 'nudged' | 'collapsed' | 'stalled';
+
+export interface ContrastResolution {
+  value: string;
+  /** Signed OKLCH lightness the value moved by. 0 when the seed already cleared its target. */
+  deltaL: number;
+  /**
+   * The delta in whole nudges — every iteration is exactly 0.02 L, so an integer is the honest unit and
+   * a float reads as noise. 0 for `collapsed` and `stalled`: those are not "a big nudge", and a caller
+   * that renders the number without reading `settled` must not be able to mistake one for the other.
+   */
+  steps: number;
+  settled: ContrastSettle;
+}
+
+/**
+ * Nudges a foreground until it clears `target` contrast against `bg`, and reports how it got there.
+ * Deterministic, ≤40 steps.
+ *
+ * The four exits are not decoration. `#000`/`#fff` is a collapse — the hue is gone, the ramp step no
+ * longer exists — and `stalled` means not even an extreme cleared the target, which for a 7:1 target
+ * leaves the theme with no legal body ink at all.
+ */
+export function resolveContrast(fg: string, bg: string, target = 4.5): ContrastResolution {
+  const startL = oklch(fg)?.l ?? 0;
+  const settle = (value: string, settled: ContrastSettle): ContrastResolution => {
+    const deltaL = (oklch(value)?.l ?? startL) - startL;
+    const steps = settled === 'nudged' ? Math.round(Math.abs(deltaL) / 0.02) : 0;
+    return { value, deltaL, steps, settled };
+  };
+
   let current = fg;
-  if (wcagContrast(current, bg) >= target) return current;
+  if (wcagContrast(current, bg) >= target) return settle(current, 'as-seeded');
   const darker = wcagContrast('#000000', bg) >= wcagContrast('#ffffff', bg);
   for (let i = 0; i < 40; i++) {
     const color = oklch(current);
@@ -171,12 +201,16 @@ export function ensureContrast(fg: string, bg: string, target = 4.5): string {
     const hex = formatHex(clampChroma({ ...color, l }, 'oklch'));
     if (!hex || hex === current) break;
     current = hex;
-    if (wcagContrast(current, bg) >= target) return current;
+    if (wcagContrast(current, bg) >= target) return settle(current, 'nudged');
   }
   // A hue-preserving nudge can stall on saturated backgrounds: fall back to the pure extremes.
-  if (wcagContrast('#000000', bg) >= target) return '#000000';
-  if (wcagContrast('#ffffff', bg) >= target) return '#ffffff';
-  return current;
+  if (wcagContrast('#000000', bg) >= target) return settle('#000000', 'collapsed');
+  if (wcagContrast('#ffffff', bg) >= target) return settle('#ffffff', 'collapsed');
+  return settle(current, 'stalled');
+}
+
+export function ensureContrast(fg: string, bg: string, target = 4.5): string {
+  return resolveContrast(fg, bg, target).value;
 }
 
 export function contrastRatio(a: string, b: string): number {

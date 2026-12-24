@@ -1,0 +1,331 @@
+import { SURFACE_LADDER, type Scheme } from './palette.ts';
+
+/**
+ * The step table: which ramp step backs which token, and how.
+ *
+ * This is the single source of the 12-step contract. `emit.ts` reads its numbers from here instead of
+ * naming a step inline, so the contract cannot be described one way in the generator and another way in
+ * the studio's ramp strip — there is a test (`steps.test.ts`) that fails if a semantic token in the
+ * generated output has no entry here.
+ *
+ * Two things make a flat `token → step` map wrong, and both are in the shipped families:
+ *
+ * - The tooltip pair is scheme-dependent: `neutral-6` is a raised panel in dark and `neutral-12` is an
+ *   inverted surface in light. So a step may be a `{light, dark}` pair.
+ * - `color.g.bg.*` do not name a step at all; they name a *role* on `SURFACE_LADDER`, which is itself
+ *   per-scheme. So a step may be a ladder role.
+ */
+
+export const TONES = ['neutral', 'accent', 'danger', 'success', 'warning', 'info'] as const;
+export type Tone = (typeof TONES)[number];
+
+/** The four-level surface ladder, as roles rather than steps. */
+export type SurfaceRole = keyof (typeof SURFACE_LADDER)['light'];
+
+export type StepRef =
+  | { kind: 'step'; step: number }
+  | { kind: 'scheme'; light: number; dark: number }
+  | { kind: 'ladder'; role: SurfaceRole };
+
+/** A ramp: a concrete tone, or the tone the token is expanded over (`tone.{tone}.text`). */
+export type RampRef = Tone | '{tone}';
+
+export interface StepEntry {
+  ramp: RampRef;
+  step: StepRef;
+  /**
+   * `raw` copies the step. `contrast` nudges it until it clears `target` against `against`. `mix`
+   * embeds the step in a `color-mix()` string — still ramp-backed, just not a colour of its own.
+   */
+  transform: 'raw' | 'contrast' | 'mix';
+  against?: { ramp: RampRef; step: StepRef };
+  target?: number;
+  /** For `mix`: the percentage the step keeps in the `color-mix()` string. */
+  mix?: number;
+}
+
+export const fixed = (step: number): StepRef => ({ kind: 'step', step });
+export const perScheme = (light: number, dark: number): StepRef => ({ kind: 'scheme', light, dark });
+export const onLadder = (role: SurfaceRole): StepRef => ({ kind: 'ladder', role });
+
+const raw = (ramp: RampRef, step: StepRef): StepEntry => ({ ramp, step, transform: 'raw' });
+
+const ink = (
+  ramp: RampRef,
+  step: StepRef,
+  against: { ramp: RampRef; step: StepRef },
+  target: number,
+): StepEntry => ({ ramp, step, transform: 'contrast', against, target });
+
+/**
+ * Roles a tone ramp backs, per the 12-step contract. Moved here from `emit.ts` so the band map and the
+ * emitter read the same six numbers.
+ */
+export const ROLE_STEP = {
+  subtle: 3,
+  'subtle-hover': 4,
+  border: 8,
+  solid: 9,
+  'solid-hover': 10,
+  text: 11,
+} as const;
+
+const CANVAS = onLadder('canvas');
+const ACCENT_SOLID: { ramp: RampRef; step: StepRef } = { ramp: 'accent', step: fixed(9) };
+
+/**
+ * Every token the emitter derives from a ramp step. Keys carrying `{tone}` are expanded over each tone
+ * by `stepFor`, so `tone.default.text` and `color.fg.danger` both resolve without 42 hand-written rows.
+ */
+export const STEP: Record<string, StepEntry> = {
+  // Surfaces. `raised`/`surface`/`canvas`/`sunken`/`field` are ladder roles, not steps: the ladder is
+  // per-scheme, and `field` deliberately coincides with `canvas` in both.
+  'color.bg.canvas': raw('neutral', CANVAS),
+  'color.bg.surface': raw('neutral', onLadder('surface')),
+  'color.bg.raised': raw('neutral', onLadder('raised')),
+  'color.bg.sunken': raw('neutral', onLadder('sunken')),
+  'color.bg.field': raw('neutral', onLadder('field')),
+  'color.bg.hover': raw('neutral', fixed(4)),
+  'color.bg.active': raw('neutral', fixed(5)),
+
+  // Ink. The targets are the contract: 7:1 body, 4.5:1 secondary, 3:1 large tertiary.
+  'color.fg.default': ink('neutral', fixed(12), { ramp: 'neutral', step: CANVAS }, 7),
+  'color.fg.muted': ink('neutral', fixed(11), { ramp: 'neutral', step: CANVAS }, 4.5),
+  'color.fg.subtle': ink('neutral', fixed(9), { ramp: 'neutral', step: CANVAS }, 3),
+  'color.fg.accent': ink('accent', fixed(11), { ramp: 'neutral', step: CANVAS }, 4.5),
+  'color.fg.{tone}': ink('{tone}', fixed(11), { ramp: 'neutral', step: CANVAS }, 4.5),
+
+  // Borders. `default` is the control boundary (3:1, WCAG 1.4.11); `strong` is drawn as text and audited
+  // at 4.5 — it is the one bent token the nine audited pairs do not see.
+  'color.border.subtle': raw('neutral', fixed(5)),
+  'color.border.default': ink('neutral', fixed(8), { ramp: 'neutral', step: CANVAS }, 3),
+  'color.border.strong': ink('neutral', fixed(9), { ramp: 'neutral', step: CANVAS }, 4.5),
+
+  // The accent as a fill, and the ink that sits on it.
+  'color.accent.bg': raw('accent', fixed(9)),
+  'color.accent.bg-hover': raw('accent', fixed(10)),
+  'color.accent.fg': ink('neutral', fixed(1), ACCENT_SOLID, 4.5),
+  'color.fg.on-accent': ink('neutral', fixed(1), ACCENT_SOLID, 4.5),
+  'color.focus.ring': ink('accent', fixed(8), { ramp: 'neutral', step: CANVAS }, 3),
+
+  // The inverted pair. One ramp step each, but which one depends on the scheme.
+  'color.tooltip.bg': raw('neutral', perScheme(12, 6)),
+  'color.tooltip.fg': raw('neutral', perScheme(1, 12)),
+  'color.overlay': { ramp: 'neutral', step: fixed(12), transform: 'mix', mix: 40 },
+
+  // Tone roles and their label.
+  'tone.{tone}.subtle': raw('{tone}', fixed(ROLE_STEP.subtle)),
+  'tone.{tone}.subtle-hover': raw('{tone}', fixed(ROLE_STEP['subtle-hover'])),
+  'tone.{tone}.border': raw('{tone}', fixed(ROLE_STEP.border)),
+  'tone.{tone}.solid': raw('{tone}', fixed(ROLE_STEP.solid)),
+  'tone.{tone}.solid-hover': raw('{tone}', fixed(ROLE_STEP['solid-hover'])),
+  'tone.{tone}.text': raw('{tone}', fixed(ROLE_STEP.text)),
+  'tone.{tone}.on-solid': ink('neutral', fixed(1), { ramp: '{tone}', step: fixed(9) }, 4.5),
+
+  // Chart chrome. The categorical series is not here: it is synthesised off the accent hue.
+  'chart.grid': raw('neutral', fixed(4)),
+  'chart.axis': raw('neutral', fixed(8)),
+  'chart.label': raw('neutral', fixed(11)),
+  'chart.sequential-1': raw('accent', fixed(3)),
+  'chart.sequential-2': raw('accent', fixed(5)),
+  'chart.sequential-3': raw('accent', fixed(7)),
+  'chart.sequential-4': raw('accent', fixed(9)),
+  'chart.sequential-5': raw('accent', fixed(11)),
+};
+
+/**
+ * The seed a grayscale family hands `supportFor` instead of a hue: the tenth step of the neutral ramp,
+ * used as a *colour*, not as the backing of a token. Declared here so it is not the one step number left
+ * loose in the emitter.
+ */
+export const SUPPORT_SEED_STEP = fixed(10);
+
+/**
+ * Tokens the step table cannot describe, each for a reason that is not "we did not get around to it".
+ * The invariant test accepts these by name and nothing else.
+ */
+export const NOT_RAMP_BACKED: Record<string, string> = {
+  'chart.categorical': 'synthesised off the accent hue (or the neutral ladder, grayscale) to hold 3:1',
+  'color.support.10': 'the label colour: a hue rotated off the accent, not a step',
+  'color.fg.label': 'aliases color.support.10 — a step only in a grayscale family',
+};
+
+const TEMPLATES = (): Array<[string, StepEntry]> =>
+  Object.entries(STEP).filter(([key]) => key.includes('{tone}'));
+
+/** Splits a token against a `{tone}` template key, returning the concrete tone or null. */
+export function toneOfTemplate(key: string, token: string): Tone | null {
+  const at = key.indexOf('{tone}');
+  const prefix = key.slice(0, at);
+  const suffix = key.slice(at + 6);
+  if (!token.startsWith(prefix) || !token.endsWith(suffix)) return null;
+  const tone = token.slice(prefix.length, token.length - suffix.length);
+  return (TONES as readonly string[]).includes(tone) ? (tone as Tone) : null;
+}
+
+/** Expands `{tone}` in a template key and returns the entry plus the concrete tone it resolved to. */
+export function stepFor(token: string): { entry: StepEntry; tone: Tone | null } {
+  const direct = STEP[token];
+  if (direct) return { entry: direct, tone: null };
+  for (const [key, entry] of TEMPLATES()) {
+    const tone = toneOfTemplate(key, token);
+    if (tone) return { entry, tone };
+  }
+  throw new Error(`no step table entry for ${token}`);
+}
+
+/** The concrete ramp a token reads from, once `{tone}` has been substituted. */
+export function rampOf(entry: StepEntry, tone: Tone | null): Tone {
+  if (entry.ramp !== '{tone}') return entry.ramp;
+  if (!tone) throw new Error('a templated entry needs its tone');
+  return tone;
+}
+
+/** The concrete step, once the scheme and the surface ladder have been applied. */
+export function resolveStep(step: StepRef, scheme: Scheme): number {
+  if (step.kind === 'step') return step.step;
+  if (step.kind === 'scheme') return step[scheme];
+  return SURFACE_LADDER[scheme][step.role];
+}
+
+/**
+ * How a token's step is *read*, not a job: the band strip groups steps by what they are for, and these
+ * are the words it can print on a chip. Several tokens share one job on purpose — step 1 is the top of
+ * the surface ladder and also every solid tone's label, and that is one fact, not three.
+ */
+export const RAMP_JOBS = [
+  'raised',
+  'surface',
+  'canvas',
+  'sunken',
+  'field',
+  'hover',
+  'active',
+  'border-subtle',
+  'border',
+  'ink-tertiary',
+  'ink',
+  'ink-strong',
+  'solid',
+  'solid-hover',
+  'on-solid',
+  'focus',
+  'tooltip',
+  'chart',
+  'unassigned',
+] as const;
+
+export type RampJob = (typeof RAMP_JOBS)[number];
+
+export interface BandChip {
+  step: number;
+  /** The job to paint. Always defined: `unassigned` is a fact about our contract, not a missing value. */
+  job: RampJob;
+  /** Primary first. More than one means the step carries more than one job — a collision, not an error. */
+  jobs: RampJob[];
+  /** Grayscale accent only: steps 8–12 are one ink, so the strip paints one block instead of five. */
+  collapsed: boolean;
+}
+
+const JOB_OF: Record<string, RampJob> = {
+  'color.bg.raised': 'raised',
+  'color.bg.surface': 'surface',
+  'color.bg.canvas': 'canvas',
+  'color.bg.sunken': 'sunken',
+  'color.bg.field': 'field',
+  'color.bg.hover': 'hover',
+  'color.bg.active': 'active',
+  'color.border.subtle': 'border-subtle',
+  'color.border.default': 'border',
+  'tone.{tone}.border': 'border',
+  'color.border.strong': 'ink',
+  'tone.{tone}.subtle': 'ink-tertiary',
+  'color.fg.subtle': 'ink-tertiary',
+  'color.fg.muted': 'ink',
+  'color.fg.accent': 'ink',
+  'color.fg.{tone}': 'ink',
+  'color.fg.default': 'ink-strong',
+  'tone.{tone}.text': 'ink',
+  'color.accent.bg': 'solid',
+  'tone.{tone}.solid': 'solid',
+  'color.accent.bg-hover': 'solid-hover',
+  'tone.{tone}.solid-hover': 'solid-hover',
+  'color.accent.fg': 'on-solid',
+  'color.fg.on-accent': 'on-solid',
+  'tone.{tone}.on-solid': 'on-solid',
+  'color.focus.ring': 'focus',
+  'color.tooltip.bg': 'tooltip',
+  'color.tooltip.fg': 'tooltip',
+  'chart.grid': 'chart',
+  'chart.axis': 'chart',
+  'chart.label': 'chart',
+  'chart.sequential-1': 'chart',
+  'chart.sequential-2': 'chart',
+  'chart.sequential-3': 'chart',
+  'chart.sequential-4': 'chart',
+  'chart.sequential-5': 'chart',
+};
+
+/** The job each token wears on the strip, or `null` for a token that is not painted. */
+export function jobOf(token: string): RampJob | null {
+  const direct = JOB_OF[token];
+  if (direct) return direct;
+  for (const key of Object.keys(JOB_OF)) {
+    if (key.includes('{tone}') && toneOfTemplate(key, token)) return JOB_OF[key] ?? null;
+  }
+  return null;
+}
+
+/**
+ * The band strip's model: 12 chips, in step order, always length 12.
+ *
+ * Derived, never painted. A static band graphic — the shape Radix uses — assumes every ramp carries the
+ * same job at the same step. Ours does not: `neutral-9` is tertiary ink while `accent-9` is the solid
+ * button fill, the surface ladder runs the other way in dark, and two ladder roles share a step. So the
+ * strip is a projection of `STEP` + `SURFACE_LADDER` for one ramp in one scheme, and a step no token
+ * points at renders as `unassigned` — which is a true statement about the contract.
+ */
+export function bandMap(
+  tone: Tone,
+  scheme: Scheme,
+  family: { accentAlias?: number | undefined } = {},
+): BandChip[] {
+  const chips: BandChip[] = Array.from({ length: 12 }, (_, index) => ({
+    step: index + 1,
+    job: 'unassigned',
+    jobs: [],
+    collapsed: false,
+  }));
+
+  for (const [token, entry] of Object.entries(STEP)) {
+    // Only entries that read this ramp in this tone are painted on it. `{tone}` entries exist once per
+    // tone, so they belong on every ramp.
+    if (entry.ramp !== tone && entry.ramp !== '{tone}') continue;
+    const job = jobOf(token);
+    if (!job) continue;
+    const step = resolveStep(entry.step, scheme);
+    const chip = chips[step - 1];
+    if (!chip) continue;
+    if (!chip.jobs.includes(job)) chip.jobs.push(job);
+  }
+
+  /*
+   * A grayscale family has no second ramp: `aliasAccentRamp` returns `neutral[n]` for steps 8–12, so the
+   * accent's solid/ink region is one colour. Painting five chips there would read as a rendering bug.
+   */
+  const grayscale = family.accentAlias !== undefined;
+  for (const chip of chips) {
+    chip.job = chip.jobs[0] ?? 'unassigned';
+    chip.collapsed = tone === 'accent' && grayscale && chip.step >= 8;
+  }
+  return chips;
+}
+
+/** The steps no token points at in either ramp, for the docs and the `unassigned` chip's tooltip. */
+export function unassignedSteps(scheme: Scheme): number[] {
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(
+    (step) =>
+      bandMap('neutral', scheme)[step - 1]?.job === 'unassigned' &&
+      bandMap('accent', scheme)[step - 1]?.job === 'unassigned',
+  );
+}
