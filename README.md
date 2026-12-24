@@ -1,9 +1,15 @@
 # Redrick
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/patricktabar-redrick-nuq4tf?v=8f7d12ea1144aa43aa85fbb17bcff3de)](https://m8ven.ai/mcp/patricktabar-redrick-nuq4tf?s=readme)
+
+![Redrick. A design system your agent can read](docs/assets/readme-hero.png)
+
 A generalist, token-driven design system for React — built on React Aria, plain CSS and CSS custom properties.
 
-> **Status: early.** Tokens, the theme engine and all 47 component families are built and tested, and the
-> docs, theme studio, example app and MCP server run. Nothing is published to npm yet.
+> **Status: 0.x, published.** Tokens, the theme engine and all 105 component families are built and tested;
+> the docs, theme studio, example app and MCP server run. Nine packages are on npm — `pnpm add
+> @patricktabar/redrick-react` is enough to start — and the surface is still moving: a minor can change how
+> something looks or add an export, a patch is a fix.
 
 ## What makes it generalist
 
@@ -23,9 +29,9 @@ A generalist, token-driven design system for React — built on React Aria, plai
 | `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built       |
 | `@patricktabar/redrick-fonts`        | Inter, Source Serif 4, JetBrains Mono (self-hosted, OFL)      | built       |
 | `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built       |
-| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 94 families |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 105 families |
 | `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | built       |
-| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 14 tools    |
+| `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 20 tools    |
 | `apps/docs`                          | Storybook 10 on Rsbuild                                       | running     |
 | `apps/theme-studio`                  | Theme studio (authoring + validation)                         | running     |
 | `apps/example`                       | Consumer console: table, form, dialog, both schemes           | running     |

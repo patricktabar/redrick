@@ -4,8 +4,15 @@
  */
 import type { ReactNode } from 'react';
 import { ART } from '@patricktabar/redrick-react/devtools';
+import { registry } from '@patricktabar/redrick-react/registry';
 // The pattern is a family with its own stylesheet; `styles.css` is the barrel and does not include it.
 import '@patricktabar/redrick-react/pattern/styles.css';
+
+/*
+ * The family count is read, not typed. It said 97 here — and 96 in the sentence below it, and 94 in the
+ * README — while the registry in the published package holds 105.
+ */
+const FAMILIES = registry.length;
 
 const INK = 'var(--rdk-color-fg-default)';
 const MEASURE = {
@@ -39,7 +46,7 @@ export function Hero() {
           color: ACCENT,
         }}
       >
-        Design system · React 19 · 97 families
+        {`Design system · React 19 · ${FAMILIES} families`}
       </p>
       <h1
         style={{
@@ -136,7 +143,7 @@ export function Packages() {
     ['redrick-themes', 'Twenty-six palettes built on 12-step OKLCH ramps.'],
     ['redrick-fonts', 'The serif/sans/mono trio, self-hosted as @font-face.'],
     ['redrick-formats', 'Intl wrapped once: numbers, currency, dates, bytes, durations.'],
-    ['redrick-react', 'Ninety-seven families — React Aria behaviour, plain CSS surface.'],
+    ['redrick-react', `${FAMILIES} families — React Aria behaviour, plain CSS surface.`],
     ['redrick-data-table', 'TanStack for the model, React Aria for the semantics.'],
     ['redrick-react-charts', 'Recharts wrappers coloured only through chart tokens.'],
     ['redrick-agents', 'AGENTS.md and DESIGN.md, for the tools that write code here.'],
@@ -295,7 +302,7 @@ export function OctopusImage({ invert = false }: { invert?: boolean }) {
 /** The numbers a stranger wants before reading anything. */
 export function Facts() {
   const facts = [
-    ['97', 'component families'],
+    [String(FAMILIES), 'component families'],
     ['26', 'themes in OKLCH'],
     ['9', 'packages, one version'],
     ['0', 'className required'],
@@ -392,7 +399,12 @@ export function HeroGraphic({ kind }: { kind: 'ascii' | 'image' }) {
 
 // ─── the quiet hero: the mark as a field, the title slim, a gradient on the promise ────────────────
 
-const GRADIENT = `linear-gradient(96deg, ${ACCENT} 0%, #c2410c 46%, #7c2d12 100%)`;
+/*
+ * The gradient the Pages hero paints on `read`, verbatim: 84deg from the brand red through two warmer
+ * steps to the amber. It used to be this file's own (96deg, accent → #c2410c → #7c2d12), which read as
+ * rust; the claim and its emphasis are one sentence, so they are one gradient.
+ */
+const GRADIENT = `linear-gradient(84deg, #b3232d 0%, #cf3f39 38%, #e0533f 66%, #d8a05a 96%)`;
 
 function GradientWord({ children }: { children: ReactNode }) {
   return (
@@ -459,7 +471,7 @@ export function HeroField({ kind, opacity }: { kind: 'ascii' | 'image'; opacity:
             color: ACCENT,
           }}
         >
-          Design system · React 19 · 97 families
+          {`Design system · React 19 · ${FAMILIES} families`}
         </p>
         <h1
           style={{
@@ -475,7 +487,7 @@ export function HeroField({ kind, opacity }: { kind: 'ascii' | 'image'; opacity:
           A design system that <GradientWord>ships its decisions</GradientWord>.
         </h1>
         <p style={{ margin: 0, maxInlineSize: '52ch', fontSize: 16.5, lineHeight: 1.6, color: MUTED }}>
-          Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-six families whose behaviour
+          Tokens compiled once, twenty-six themes derived in OKLCH, and {FAMILIES} families whose behaviour
           is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -587,7 +599,7 @@ export function HeroFinal({ artTone = '#d9ccc3', artSize = 9 }: { artTone?: stri
             color: ACCENT,
           }}
         >
-          React 19 · 97 families · 26 themes
+          {`React 19 · ${FAMILIES} families · 26 themes`}
         </p>
         <h1
           style={{
@@ -611,7 +623,7 @@ export function HeroFinal({ artTone = '#d9ccc3', artSize = 9 }: { artTone?: stri
             color: MUTED,
           }}
         >
-          Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-six families whose behaviour
+          Tokens compiled once, twenty-six themes derived in OKLCH, and {FAMILIES} families whose behaviour
           is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBlockStart: 'var(--rdk-space-200)' }}>
@@ -656,7 +668,7 @@ export function Tag({ children, tone }: { children: ReactNode; tone: string }) {
 
 export function MetricsTagged() {
   const facts = [
-    { value: '97', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
+    { value: String(FAMILIES), label: 'component families', tag: 'React Aria', tone: '#b3232d' },
     { value: '26', label: 'themes in OKLCH', tag: '12-step ramps', tone: '#a16207' },
     { value: '9', label: 'packages, one version', tag: 'lockstep', tone: '#0f766e' },
     { value: '0', label: 'className required', tag: 'tokens only', tone: '#6d28d9' },
@@ -761,7 +773,7 @@ export function HeroBand() {
               color: ACCENT,
             }}
           >
-            React 19 · 97 families · 26 themes
+            {`React 19 · ${FAMILIES} families · 26 themes`}
           </p>
           <h1
             style={{
@@ -787,13 +799,15 @@ export function HeroBand() {
                 lineHeight: 'inherit',
               }}
             >
-              <span style={{ color: ACCENT, fontSize: 'inherit' }}>Red</span>
+              {/* The manager's own pair, not the accent token: the lockup is two fixed reds, and the home
+                  page was the one place painting a third (#c33a3f) for the same four letters. */}
+              <span style={{ color: '#b3232d', fontSize: 'inherit' }}>Red</span>
               <span style={{ color: '#7f1620', fontSize: 'inherit' }}>rick</span>
             </span>
-            . A design system that ships its decisions.
+            . A design system your agent can <GradientWord>read</GradientWord>.
           </h1>
           <p style={{ margin: 0, maxInlineSize: '52ch', fontSize: 16.5, lineHeight: 1.6, color: MUTED }}>
-            Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-six families whose
+            Tokens compiled once, twenty-six themes derived in OKLCH, and {FAMILIES} families whose
             behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBlockStart: 'var(--rdk-space-200)' }}>
@@ -812,7 +826,7 @@ export function HeroBand() {
 
 export function MetricsBand() {
   const facts = [
-    { value: '97', label: 'component families', tag: 'React Aria', tone: '#b3232d' },
+    { value: String(FAMILIES), label: 'component families', tag: 'React Aria', tone: '#b3232d' },
     { value: '26', label: 'themes in OKLCH', tag: '12-step ramps', tone: '#a16207' },
     { value: '9', label: 'packages, one version', tag: 'lockstep', tone: '#0f766e' },
     { value: '0', label: 'className required', tag: 'tokens only', tone: '#6d28d9' },
@@ -886,7 +900,7 @@ export function PackagesBand() {
     ['themes', 'redrick-themes', 'Twenty-six palettes built on 12-step OKLCH ramps.'],
     ['fonts', 'redrick-fonts', 'The serif/sans/mono trio, self-hosted as @font-face.'],
     ['formats', 'redrick-formats', 'Intl wrapped once: numbers, currency, dates, bytes, durations.'],
-    ['react', 'redrick-react', 'Ninety-seven families — React Aria behaviour, plain CSS surface.'],
+    ['react', 'redrick-react', `${FAMILIES} families — React Aria behaviour, plain CSS surface.`],
     ['data-table', 'redrick-data-table', 'TanStack for the model, React Aria for the semantics.'],
     ['charts', 'redrick-react-charts', 'Recharts wrappers coloured only through chart tokens.'],
     ['agents', 'redrick-agents', 'AGENTS.md and DESIGN.md, for the tools that write code here.'],
