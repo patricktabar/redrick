@@ -201,6 +201,8 @@ export const RAMP_JOBS = [
   'field',
   'hover',
   'active',
+  'subtle',
+  'subtle-hover',
   'border-subtle',
   'border',
   'ink-tertiary',
@@ -239,7 +241,13 @@ const JOB_OF: Record<string, RampJob> = {
   'color.border.default': 'border',
   'tone.{tone}.border': 'border',
   'color.border.strong': 'ink',
-  'tone.{tone}.subtle': 'ink-tertiary',
+  /*
+   * A tone's `subtle` and `subtle-hover` are chip *fills*, not ink: they are the tint a status chip sits
+   * on. `color.fg.subtle` is the tertiary text at step 9 and is a different job with a different floor,
+   * which is exactly why they must not share the name `ink-tertiary` on the strip.
+   */
+  'tone.{tone}.subtle': 'subtle',
+  'tone.{tone}.subtle-hover': 'subtle-hover',
   'color.fg.subtle': 'ink-tertiary',
   'color.fg.muted': 'ink',
   'color.fg.accent': 'ink',

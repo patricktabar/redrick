@@ -192,8 +192,8 @@ describe('bandMap', () => {
 
     expect(holes('neutral', 'light')).toEqual([6, 7]);
     expect(holes('neutral', 'dark')).toEqual([7]);
-    expect(holes('accent', 'light')).toEqual([1, 2, 4, 6, 12]);
-    expect(holes('accent', 'dark')).toEqual([1, 2, 4, 6, 12]);
+    expect(holes('accent', 'light')).toEqual([1, 2, 6, 12]);
+    expect(holes('accent', 'dark')).toEqual([1, 2, 6, 12]);
 
     // `unassignedSteps` answers the narrower question: which steps neither ramp claims.
     expect(unassignedSteps('light')).toEqual([6]);
@@ -204,6 +204,16 @@ describe('bandMap', () => {
   it('gives neutral-9 and accent-9 different jobs, which is why a static band would lie', () => {
     expect(bandMap('neutral', 'light')[8]!.jobs).toContain('ink-tertiary');
     expect(bandMap('accent', 'light')[8]!.jobs).toContain('solid');
+  });
+
+  it('keeps the counts row honest enough to argue with', () => {
+    // Pinned because it is the thing a prototype table gets compared against: two ramps, twelve chips,
+    // and a shape no five-band graphic can produce. A tone's six roles count once each, not once per
+    // tone — otherwise every chip reads "6 jobs" and the badge becomes a census of the token file.
+    const counts = (tone: 'neutral' | 'accent') =>
+      bandMap(tone, 'light').map((chip) => chip.jobs.length).join('·');
+    expect(counts('neutral')).toBe('3·1·3·4·2·0·0·2·3·1·2·2');
+    expect(counts('accent')).toBe('0·0·2·1·1·0·1·2·2·1·2·0');
   });
 
   it('collapses the grayscale accent into one block from step 8', () => {
