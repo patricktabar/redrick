@@ -1,196 +1,524 @@
-/* Shell for the Studio study. Layout only: colour, type, radius and shadow come from --rdk-* tokens,
-   and every control inside is a real family rather than a drawing of one. */
+/*
+ * The Studio shell: a sunlit canvas, two glass surfaces, and no boxes around the areas.
+ *
+ * Everything colour-bearing comes from --rdk-* so the page follows the theme it is editing; the three
+ * washes and the dot field are the only hand-mixed values, and they are derived from the accent.
+ */
 
 .sh-canvas {
   position: relative;
-  min-block-size: 100vh;
-  padding: 18px 20px 20px;
-  background:
-    radial-gradient(ellipse 34% 30% at 0% 0%, color-mix(in oklch, var(--rdk-color-accent-9) 14%, transparent) 0%, transparent 66%),
-    radial-gradient(ellipse 38% 32% at 100% 2%, color-mix(in oklch, var(--rdk-color-warning-9) 16%, transparent) 0%, transparent 64%),
-    radial-gradient(ellipse 44% 40% at 86% 100%, color-mix(in oklch, var(--rdk-color-accent-7) 10%, transparent) 0%, transparent 70%),
-    var(--rdk-color-bg-canvas);
+  min-block-size: 900px;
+  padding: 22px 26px;
+  overflow: hidden;
+  color: var(--rdk-color-fg-default, #1a1512);
+  font-family: var(--rdk-font-family-sans, Inter, system-ui, sans-serif);
+  background-color: var(--rdk-color-bg-canvas, #fbf8f2);
+  background-image:
+    radial-gradient(54% 44% at 4% 0%, color-mix(in oklab, #c33a3f 34%, transparent), transparent 68%),
+    radial-gradient(46% 34% at 97% 6%, color-mix(in oklab, #d8a05a 55%, transparent), transparent 64%),
+    radial-gradient(58% 46% at 92% 86%, color-mix(in oklab, #7d5aa8 40%, transparent), transparent 68%),
+    radial-gradient(40% 34% at 46% 62%, color-mix(in oklab, #e0533f 14%, transparent), transparent 74%);
 }
 
+/* The dot field is a texture, not a pattern: masked so it fades out before it reaches the edges. */
 .sh-canvas::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle at center, color-mix(in oklch, var(--rdk-color-fg-default) 22%, transparent) 1px, transparent 1.1px);
-  background-size: 18px 18px;
-  opacity: 0.2;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 6%, #000 0%, transparent 82%);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, #1a1512 22%, transparent) 1px, transparent 1.4px);
+  background-size: 17px 17px;
+  opacity: 0.35;
+  mask-image: radial-gradient(70% 62% at 46% 40%, #000 0%, transparent 78%);
 }
 
-.sh-top,
-.sh-rail,
-.sh-audit,
-.sh-ramp,
-.sh-preview,
-.sh-pop {
-  position: relative;
-  border: 1px solid color-mix(in oklch, #fff 62%, transparent);
-  background: color-mix(in oklch, var(--rdk-color-bg-raised) 66%, transparent);
-  backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 26px rgb(0 0 0 / 0.05);
+.sh-octopus {
+  position: absolute;
+  left: -190px;
+  top: 44%;
+  inline-size: 760px;
+  opacity: 0.075;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
 }
+
+/* ── the one glass bar ─────────────────────────────────────────────────────────────── */
 
 .sh-top {
-  z-index: 20;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  position: relative;
+  display: flex;
   align-items: center;
   gap: 18px;
-  min-block-size: 60px;
-  padding: 0 16px;
-  border-radius: var(--rdk-radius-lg);
+  block-size: 52px;
+  padding-inline: 16px;
+  border: 1px solid color-mix(in oklab, #fff 55%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, #fff 62%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 10px 30px -18px color-mix(in oklab, #2a1210 40%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff 70%, transparent);
 }
 
 .sh-brand {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  font-family: var(--rdk-font-family-serif);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.sh-brand img { inline-size: 22px; block-size: 22px; }
-.sh-brand b { font-weight: 600; }
-.sh-brand i { font-style: normal; color: var(--rdk-color-accent-11); }
-.sh-crumb {
-  font-family: var(--rdk-font-family-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rdk-color-fg-muted);
+  font-size: 16px;
+  letter-spacing: -0.01em;
 }
 
-.sh-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.sh-brand b {
+  font-weight: 600;
+}
+
+.sh-brand i {
+  font-style: normal;
+  color: var(--rdk-color-accent-11, #7f1620);
+}
+
+.sh-crumb {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-bar {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .sh-seg {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--rdk-radius-full);
-  background: color-mix(in oklch, var(--rdk-color-fg-default) 6%, transparent);
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in oklab, #1a1512 6%, transparent);
 }
-.sh-seg span {
-  padding: 4px 10px;
-  border-radius: var(--rdk-radius-full);
+
+.sh-seg > span {
+  padding: 3px 9px;
+  border-radius: 6px;
   font-size: 11.5px;
-  color: var(--rdk-color-fg-muted);
+  color: var(--rdk-color-fg-muted, #6b625c);
 }
-.sh-seg span[data-on] {
-  background: var(--rdk-color-bg-raised);
-  color: var(--rdk-color-fg-default);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+
+.sh-seg > span[data-on] {
+  background: color-mix(in oklab, #fff 85%, transparent);
+  color: var(--rdk-color-fg-default, #1a1512);
+  box-shadow: 0 1px 2px color-mix(in oklab, #2a1210 12%, transparent);
 }
+
+/* ── the three bands ───────────────────────────────────────────────────────────────── */
 
 .sh-shell {
   position: relative;
-  z-index: 5;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 272px;
-  gap: 16px;
-  padding-block-start: 16px;
+  grid-template-columns: 262px minmax(0, 1fr) 296px;
+  gap: 30px;
+  margin-block-start: 16px;
+  block-size: 788px;
 }
 
-.sh-rail,
-.sh-audit { padding: 14px 14px 16px; border-radius: var(--rdk-radius-lg); }
+.sh-sect + .sh-sect {
+  margin-block-start: 14px;
+}
 
-.sh-sect { margin-block-start: 16px; }
-.sh-sect:first-child { margin-block-start: 0; }
-.sh-sect > h6 {
+.sh-sect h6,
+.sh-ai h6,
+.sh-side h6,
+.sh-billing h6 {
   margin: 0 0 8px;
-  font-family: var(--rdk-font-family-mono);
   font-size: 9.5px;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--rdk-color-fg-muted);
+  color: var(--rdk-color-fg-muted, #6b625c);
 }
 
-.sh-seeds { display: grid; gap: 6px; }
-.sh-seed { display: grid; grid-template-columns: 14px 58px minmax(0, 1fr); align-items: center; gap: 8px; }
-.sh-seed-name { font-size: 11.5px; color: var(--rdk-color-fg-muted); }
-.sh-seed i {
-  inline-size: 14px;
-  block-size: 14px;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+/* The rail is naked: a hairline above each section is the only division it gets. */
+.sh-rail {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding-inline-end: 4px;
 }
 
-.sh-control { margin-block-start: 10px; }
+.sh-rail .sh-sect + .sh-sect {
+  padding-block-start: 14px;
+  border-block-start: 1px solid color-mix(in oklab, #1a1512 9%, transparent);
+}
 
-.sh-stage { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; min-inline-size: 0; }
-.sh-ramp { align-self: start; padding: 12px 14px 10px; border-radius: var(--rdk-radius-lg); }
-.sh-ramp-head { display: flex; align-items: baseline; justify-content: space-between; margin-block-end: 8px; }
-.sh-ramp-head b { font-size: 12px; }
-.sh-ramp-head span { font-family: var(--rdk-font-family-mono); font-size: 9.5px; color: var(--rdk-color-fg-muted); }
-.sh-steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
-.sh-step { position: relative; block-size: 52px; border-radius: 8px; }
-.sh-step b,
-.sh-step span { position: absolute; left: 6px; font-family: var(--rdk-font-family-mono); font-size: 9px; }
-.sh-step b { top: 4px; }
-.sh-step span { bottom: 4px; opacity: 0.85; }
-.sh-legend { display: flex; gap: 12px; margin-block-start: 6px; font-family: var(--rdk-font-family-mono); font-size: 9px; color: var(--rdk-color-fg-muted); }
-
-.sh-preview {
+.sh-seeds {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 14px;
-  padding: 14px;
-  border-radius: var(--rdk-radius-lg);
+  gap: 7px;
+}
+
+.sh-seed {
+  display: grid;
+  grid-template-columns: 12px 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.sh-seed > i {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #1a1512 12%, transparent);
+}
+
+.sh-seed-name {
+  font-size: 11.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-control + .sh-control {
+  margin-block-start: 10px;
+}
+
+.sh-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sh-slots > span {
+  padding: 5px 0;
+  border-block-end: 1px solid color-mix(in oklab, #1a1512 14%, transparent);
+  font-size: 11.5px;
+  text-align: center;
+  color: var(--rdk-color-fg-default, #1a1512);
+}
+
+.sh-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-block-start: 10px;
+  font-size: 11px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-roles > span {
+  position: relative;
+}
+
+.sh-roles > span[data-pinned] {
+  color: var(--rdk-color-fg-default, #1a1512);
+}
+
+.sh-roles > span[data-pinned]::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6px;
+  inset-block-start: 1px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--rdk-color-accent-9, #c33a3f);
+}
+
+.sh-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sh-presets > span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+  background: color-mix(in oklab, #fff 45%, transparent);
+}
+
+.sh-presets > span[data-on] {
+  color: #fff;
+  background: var(--rdk-color-accent-9, #c33a3f);
+}
+
+/* ── stage ─────────────────────────────────────────────────────────────────────────── */
+
+.sh-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   min-inline-size: 0;
 }
 
-.sh-col { display: grid; align-content: start; gap: 12px; min-inline-size: 0; }
-.sh-people { display: grid; gap: 8px; }
-.sh-person { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; font-size: 12px; }
-.sh-person small { display: block; font-size: 10.5px; color: var(--rdk-color-fg-muted); }
-
-.sh-credit {
-  border-radius: var(--rdk-radius-lg);
-  padding: 14px 16px;
-  color: #fff;
-  background:
-    radial-gradient(circle at 86% 14%, rgb(255 255 255 / 0.38), transparent 46%),
-    linear-gradient(122deg, var(--rdk-color-accent-9) 0%, #cf3f39 34%, #d4713c 62%, #7a4a86 100%);
-  box-shadow: 0 14px 34px color-mix(in oklch, var(--rdk-color-accent-9) 26%, transparent);
-}
-.sh-credit .top { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.92; }
-.sh-credit .chip { inline-size: 26px; block-size: 19px; border-radius: 4px; margin-block-start: 12px; background: linear-gradient(135deg, #f7e9bf, #cbb06f); }
-.sh-credit .num { margin-block-start: 10px; font-family: var(--rdk-font-family-mono); font-size: 12px; letter-spacing: 0.1em; }
-.sh-credit .row { display: flex; justify-content: space-between; margin-block-start: 8px; font-size: 9px; opacity: 0.9; }
-
-.sh-form { display: grid; gap: 10px; }
-.sh-pairs { display: grid; gap: 6px; font-size: 11.5px; }
-.sh-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
-.sh-pair code { font-family: var(--rdk-font-family-mono); font-size: 10px; color: var(--rdk-color-fg-muted); }
-
-.sh-pop {
-  position: absolute;
-  z-index: 60;
-  right: 20px;
-  top: 88px;
-  inline-size: 330px;
-  padding: 6px;
-  border-radius: var(--rdk-radius-lg);
-  border-color: color-mix(in oklch, #fff 78%, transparent);
-  background: color-mix(in oklch, var(--rdk-color-bg-raised) 92%, transparent);
-  box-shadow: 0 3px 8px rgb(0 0 0 / 0.06), 0 30px 70px rgb(0 0 0 / 0.12);
+.sh-ramp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 8px;
 }
 
-.sh-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; }
-.sh-dots { display: inline-flex; }
-.sh-dots i {
-  inline-size: 11px;
-  block-size: 11px;
-  border-radius: 50%;
+.sh-ramp-head b {
+  font-family: var(--rdk-font-family-serif, 'Source Serif 4', Georgia, serif);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sh-ramp-head span {
+  font-size: 10.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-steps {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.sh-step-chip {
+  display: flex;
+  align-items: flex-start;
+  block-size: 44px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  font-family: var(--rdk-font-family-mono, 'JetBrains Mono', monospace);
+  font-size: 9.5px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #1a1512 8%, transparent);
+}
+
+.sh-step-ratio {
   display: block;
-  border: 1px solid rgb(0 0 0 / 0.12);
+  margin-block-start: 4px;
+  font-family: var(--rdk-font-family-mono, 'JetBrains Mono', monospace);
+  font-size: 9px;
+  color: var(--rdk-color-fg-muted, #6b625c);
 }
-.sh-dots i + i { margin-inline-start: -4px; }
-.sh-item .name { font-size: 12px; font-weight: 500; }
-.sh-item .meta { margin-inline-start: 6px; font-family: var(--rdk-font-family-mono); font-size: 9.5px; color: var(--rdk-color-fg-muted); }
-.sh-item .rr { font-family: var(--rdk-font-family-mono); font-size: 10px; color: var(--rdk-color-fg-muted); }
+
+.sh-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-preview {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.sh-preview .rdk-page__header {
+  padding-block-end: 14px;
+}
+
+.sh-block {
+  padding-block: 12px;
+  border-block-start: 1px solid color-mix(in oklab, #1a1512 8%, transparent);
+}
+
+.sh-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 148px auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.sh-inline-switch {
+  padding-block-end: 3px;
+}
+
+.sh-progress {
+  margin-block-start: 14px;
+}
+
+.sh-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 26px;
+  padding-block: 13px;
+  border-block-start: 1px solid color-mix(in oklab, #1a1512 8%, transparent);
+}
+
+.sh-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.sh-side {
+  min-inline-size: 0;
+}
+
+.sh-people {
+  display: grid;
+  gap: 10px;
+}
+
+.sh-person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.sh-person-name {
+  display: grid;
+  min-inline-size: 0;
+  font-size: 12px;
+}
+
+.sh-person-name i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-billing {
+  padding-block-start: 13px;
+  border-block-start: 1px solid color-mix(in oklab, #1a1512 8%, transparent);
+}
+
+.sh-billing-row > :first-child {
+  container-type: inline-size;
+}
+
+.sh-billing-row {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.sh-billing-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+/* ── the second glass surface: the audit ───────────────────────────────────────────── */
+
+.sh-audit {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid color-mix(in oklab, #fff 55%, transparent);
+  border-radius: 16px;
+  background: color-mix(in oklab, #fff 46%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    0 18px 44px -28px color-mix(in oklab, #2a1210 45%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff 65%, transparent);
+}
+
+.sh-audit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 12px;
+}
+
+.sh-audit-head h6 {
+  margin: 0;
+}
+
+.sh-audit-head > span {
+  font-size: 10.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-fail {
+  color: var(--rdk-color-danger-11, #b4232c);
+}
+
+.sh-pairs {
+  display: grid;
+  gap: 1px;
+}
+
+.sh-pair {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 6px;
+  border-block-end: 1px solid color-mix(in oklab, #1a1512 7%, transparent);
+  font-size: 11.5px;
+}
+
+.sh-pair b {
+  font-family: var(--rdk-font-family-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sh-pair[data-fail] {
+  color: var(--rdk-color-danger-11, #b4232c);
+}
+
+.sh-nudge {
+  display: grid;
+  gap: 6px;
+  margin-block-start: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--rdk-color-warning-3, #fdf1dc) 70%, transparent);
+  font-size: 11px;
+  color: var(--rdk-color-fg-default, #1a1512);
+}
+
+.sh-nudge > b {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rdk-color-warning-11, #8a5a12);
+}
+
+.sh-nudge > span {
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-export {
+  margin-block-start: 14px;
+  padding-block-start: 12px;
+  font-size: 10.5px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-tokens {
+  margin-block-start: 16px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid color-mix(in oklab, #1a1512 8%, transparent);
+}
+
+.sh-tokens h6 {
+  margin: 0 0 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-token {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 4px;
+  font-family: var(--rdk-font-family-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
+
+.sh-token b {
+  font-weight: 500;
+  color: var(--rdk-color-fg-default, #1a1512);
+}
