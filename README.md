@@ -1,5 +1,7 @@
 # Redrick
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/patricktabar-redrick-nuq4tf?v=8f7d12ea1144aa43aa85fbb17bcff3de)](https://m8ven.ai/mcp/patricktabar-redrick-nuq4tf?s=readme)
+
 A generalist, token-driven design system for React — built on React Aria, plain CSS and CSS custom properties.
 
 > **Status: early.** Tokens, the theme engine and all 47 component families are built and tested, and the
