@@ -40,7 +40,9 @@
     display: grid;
     gap: var(--rdk-space-300);
     inline-size: calc(248px * var(--rdk-scale-space));
-    padding: var(--rdk-space-300);
+    /* Half the usual inset: at 12px the panel's 12px corner and the area's corner sat 12px apart and
+       read as two different curves. 6 + 6 is concentric with the panel's radius. */
+    padding: calc(var(--rdk-space-300) / 2);
   }
 
   .rdk-color__group {
@@ -57,12 +59,18 @@
     forced-color-adjust: none;
   }
 
+  /*
+   * Square, and with the panel's own corner language scaled down: the panel is a 12px radius inset by 12px
+   * of padding, so a 12px radius on the area put two different curves 12px apart. One step tighter reads
+   * as concentric; the inset ring follows the radius because a box-shadow does, and a white corner of the
+   * gradient would otherwise dissolve into the surface.
+   */
   .rdk-color__area {
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 2 / 1;
-    border-radius: var(--rdk-radius-surface);
-    /* a white corner of the gradient would otherwise dissolve into the panel's own surface */
+    aspect-ratio: 1 / 1;
+    /* Concentric, not merely small: panel radius minus the panel's own inset. */
+    border-radius: calc(var(--rdk-radius-surface) - var(--rdk-space-300) / 2);
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-border-strong) 60%, transparent);
   }
 
@@ -91,15 +99,120 @@
     inline-size: 100%;
   }
 
+  /* React Aria anchors the thumb at the track's top edge and translates it by half, so a 16px thumb on
+     a 16px track sat 8px above the bar. Centring it is the difference between a handle and an ornament. */
+  .rdk-color__track .rdk-color__thumb {
+    top: 50%;
+  }
+
   .rdk-color__track {
+    position: relative;
     block-size: calc(16px * var(--rdk-scale-space));
     border-radius: var(--rdk-radius-pill);
   }
 
+  /* An alpha track over a flat surface is a lie: the checkerboard is what makes the channel legible. */
+  .rdk-color__slider--alpha .rdk-color__track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(45deg, var(--rdk-color-border-default) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--rdk-color-border-default) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--rdk-color-border-default) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--rdk-color-border-default) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+
   .rdk-color__field {
+    display: grid;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-color__field-row {
     display: flex;
-    align-items: center;
-    gap: var(--rdk-space-200);
+    align-items: stretch;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-color__field-row > .rdk-color__input {
+    flex: 1 1 auto;
+  }
+
+  /* Input + select share one row: the format belongs beside the string whose syntax it describes. */
+  .rdk-color__format-select {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+  }
+
+  .rdk-color__format-select::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--rdk-space-150);
+    inline-size: 0;
+    block-size: 0;
+    border-inline: 3px solid transparent;
+    border-block-start: 4px solid var(--rdk-color-fg-muted);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .rdk-color__format-select-input {
+    appearance: none;
+    padding: var(--rdk-space-100) calc(var(--rdk-space-400) + var(--rdk-space-25)) var(--rdk-space-100)
+      var(--rdk-space-150);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .rdk-color__format-select-input[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* The switch, when it is the chosen control: full width, equal cells, one row above the field. */
+  .rdk-color__formats {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 1px;
+    padding: 2px;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-bg-sunken);
+  }
+
+  .rdk-color__format {
+    padding: var(--rdk-space-25) var(--rdk-space-150);
+    border: 0;
+    border-radius: calc(var(--rdk-radius-sm) - 2px);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .rdk-color__format[data-active] {
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    box-shadow: 0 0 0 1px var(--rdk-color-border-default);
+  }
+
+  .rdk-color__format[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
   }
 
   /* It was the only fixed-width element in the column, so the bottom edge was ragged by construction. */
@@ -112,11 +225,33 @@
     background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-default);
     font-family: var(--rdk-font-family-mono);
-    font-size: var(--rdk-font-size-body-sm);
+    /* No text-transform: the field writes rgb(), hsl() and oklch() too, and uppercasing a function
+       name is not a style, it is a different string to parse. 11px because the longest thing the
+       field writes — oklch(0.551 0.152 23.0) — has to fit beside the format select. */
+    font-size: calc(11px * var(--rdk-scale-font));
+  }
+
+  .rdk-color__input[data-invalid] {
+    border-color: var(--rdk-color-danger-8);
+  }
+
+  /* Two rows, not two columns: an oklch() string and a verdict do not fit in 224px on one line. */
+  .rdk-color__readouts {
+    display: grid;
+    gap: calc(var(--rdk-space-100) * 0.5);
+  }
+
+  .rdk-color__group-label {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: var(--rdk-color-fg-subtle);
   }
 
   .rdk-color__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--rdk-font-family-mono);
     font-size: var(--rdk-font-size-label-sm);
     color: var(--rdk-color-fg-muted);
@@ -141,16 +276,65 @@
     color: var(--rdk-color-danger-11);
   }
 
-  .rdk-color__swatches {
+  .rdk-color__swatches-group {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--rdk-space-150) var(--rdk-space-100);
+    gap: var(--rdk-space-150);
+  }
+
+  /* One ramp per row: five steps across, seven steps across would be 11px labels. */
+  .rdk-color__ramp {
+    display: grid;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-color__eyebrow {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* fg-label, not fg-subtle: a group label has its own role in the ladder. */
+    color: var(--rdk-color-fg-label);
+  }
+
+  .rdk-color__ramp-label {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  /* A strip, not a grid: eight steps in five columns left a second row of three and read as an accident.
+     Equal cells fill the row whatever the ramp's length. */
+  .rdk-color__swatches {
+    display: flex;
+    gap: calc(var(--rdk-space-100) * 0.75);
+  }
+
+  /* The one line a generic picker cannot print: this value is a token, or it is not. */
+  .rdk-color__match {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    color: var(--rdk-color-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-color__match[data-match='free'] {
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-color__more {
+    color: var(--rdk-color-fg-subtle);
   }
 
   .rdk-color__swatch-item {
     display: grid;
-    gap: var(--rdk-space-100);
-    padding: var(--rdk-space-100);
+    flex: 1 1 0;
+    min-inline-size: 0;
+    gap: calc(var(--rdk-space-100) * 0.5);
+    padding: calc(var(--rdk-space-100) * 0.5);
     border-radius: var(--rdk-radius-sm);
     outline: none;
     cursor: pointer;
@@ -158,7 +342,11 @@
 
   .rdk-color__swatch-item .rdk-color__swatch {
     inline-size: 100%;
-    block-size: calc(24px * var(--rdk-scale-space));
+    block-size: calc(22px * var(--rdk-scale-space));
+  }
+
+  .rdk-color__swatch-label {
+    text-align: center;
   }
 
   .rdk-color__swatch-label {
@@ -179,17 +367,22 @@
     color: var(--rdk-color-fg-default);
   }
 
-  /* The check is the second, non-chromatic signal: a ring alone is still only a colour. */
+  /*
+   * The check is the second, non-chromatic signal: a ring alone is still only a colour. Drawn with two
+   * borders rather than the ✓ glyph, which at 22px reads as a slash.
+   */
   .rdk-color__swatch-item[data-selected] .rdk-color__swatch::after {
-    content: '✓';
+    content: '';
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: calc(11px * var(--rdk-scale-space));
-    line-height: 1;
-    color: #fff;
-    mix-blend-mode: difference;
+    inset-block-start: 46%;
+    inset-inline-start: 50%;
+    inline-size: calc(5px * var(--rdk-scale-space));
+    block-size: calc(9px * var(--rdk-scale-space));
+    border-inline-end: 2px solid #fff;
+    border-block-end: 2px solid #fff;
+    translate: -50% -50%;
+    rotate: 42deg;
+    filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.7));
   }
 
   .rdk-color__swatch-item[data-focus-visible] {
