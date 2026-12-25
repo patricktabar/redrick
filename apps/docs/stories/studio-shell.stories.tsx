@@ -158,28 +158,62 @@ function Shell() {
 
       <div className='sh-shell'>
         <aside className='sh-rail'>
-          <div className='sh-sect'>
-            <h6>Palette</h6>
-            <div className='sh-seeds'>
-              {SEEDS.map(([name, hex]) => (
-                <div className='sh-seed' key={name}>
-                  <i style={{ background: hex }} />
-                  <span className='sh-seed-name'>{name}</span>
-                  <TextField.Root size='sm' defaultValue={hex} aria-label={name}>
-                    <TextField.Control />
-                  </TextField.Root>
+          <Tabs.Root defaultSelectedKey='color' size='sm'>
+            <Tabs.List aria-label='Control group'>
+              <Tabs.Tab id='color'>Color</Tabs.Tab>
+              <Tabs.Tab id='shape'>Shape</Tabs.Tab>
+              <Tabs.Tab id='type'>Type</Tabs.Tab>
+            </Tabs.List>
+
+            <Tabs.Panels>
+              <Tabs.Panel id='color'>
+                <div className='sh-seeds'>
+                  {SEEDS.map(([name, hex]) => (
+                    <div className='sh-seed' key={name}>
+                      <i style={{ background: hex }} />
+                      <span className='sh-seed-name'>{name}</span>
+                      <TextField.Root size='sm' defaultValue={hex} aria-label={name}>
+                        <TextField.Control />
+                      </TextField.Root>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+                <Knob label='Tint %' value={35} min={0} max={100} step={1} unit='percent' />
+                <Knob label='Accent alias · step' value={0} min={0} max={12} step={1} unit='none' />
+              </Tabs.Panel>
 
-          <div className='sh-sect'>
-            <h6>Shape &amp; density</h6>
-            <Knob label='Tint %' value={35} min={0} max={100} step={1} unit='percent' />
-            <Knob label='Radius · px' value={8} min={0} max={24} step={1} unit='px' />
-            <Knob label='Density · %' value={100} min={80} max={120} step={1} unit='percent' />
-          </div>
+              <Tabs.Panel id='shape'>
+                <Knob label='Radius · px' value={8} min={0} max={24} step={1} unit='px' />
+                <Knob label='Density · %' value={100} min={80} max={120} step={1} unit='percent' />
+                <Knob label='Type scale · %' value={100} min={90} max={115} step={1} unit='percent' />
+              </Tabs.Panel>
 
+              <Tabs.Panel id='type'>
+                <div className='sh-slots'>
+                  <span>Figtree</span>
+                  <span>Source Serif</span>
+                  <span>JetBrains</span>
+                </div>
+                <h6 className='sh-sect-sub'>Role pins</h6>
+                <div className='sh-roles'>
+                  {['Display', 'Headline', 'Title', 'Body', 'Label', 'Code'].map((role, index) => (
+                    <span key={role} data-pinned={index === 1 || undefined}>
+                      {role}
+                    </span>
+                  ))}
+                </div>
+              </Tabs.Panel>
+            </Tabs.Panels>
+          </Tabs.Root>
+
+          <p className='sh-tabnote'>
+            <span>
+              accent <b>#c33a3f</b> · tint <b>35</b>
+            </span>
+            <span>
+              radius <b>8</b> · <b>Figtree</b> / Source Serif
+            </span>
+          </p>
         </aside>
 
         <main className='sh-stage'>
@@ -190,11 +224,9 @@ function Shell() {
             </div>
             <div className='sh-steps'>
               {STEPS.map(([bg, ink, n, ratio]) => (
-                <div className='sh-step' key={n}>
-                  <div className='sh-step-chip' style={{ background: bg, color: ink }}>
-                    {n}
-                  </div>
-                  <span className='sh-step-ratio'>{ratio}</span>
+                <div className='sh-step-chip' key={n} style={{ background: bg, color: ink }}>
+                  <b>{n}</b>
+                  <span>{ratio}</span>
                 </div>
               ))}
             </div>
@@ -340,24 +372,7 @@ function Shell() {
           </section>
         </main>
 
-        <aside className='sh-reader'>
-          <div className='sh-type'>
-            <h6>Type</h6>
-            <div className='sh-slots'>
-              <span>Figtree</span>
-              <span>Source Serif 4</span>
-              <span>JetBrains Mono</span>
-            </div>
-            <div className='sh-roles'>
-              {['Display', 'Headline', 'Title', 'Body', 'Label', 'Code'].map((role, index) => (
-                <span key={role} data-pinned={index === 1 || undefined}>
-                  {role}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className='sh-audit'>
+        <aside className='sh-audit'>
           <div className='sh-audit-head'>
             <h6>Contrast</h6>
             <span>
@@ -384,7 +399,6 @@ function Shell() {
 
           <div className='sh-export'>
             <span>Export is held until the audit passes · 412 tokens emitted</span>
-          </div>
           </div>
         </aside>
       </div>
