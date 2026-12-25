@@ -278,13 +278,22 @@
 
   .rdk-color__swatches-group {
     display: grid;
-    gap: var(--rdk-space-200);
+    gap: var(--rdk-space-150);
   }
 
   /* One ramp per row: five steps across, seven steps across would be 11px labels. */
   .rdk-color__ramp {
     display: grid;
     gap: var(--rdk-space-100);
+  }
+
+  .rdk-color__eyebrow {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* fg-label, not fg-subtle: a group label has its own role in the ladder. */
+    color: var(--rdk-color-fg-label);
   }
 
   .rdk-color__ramp-label {

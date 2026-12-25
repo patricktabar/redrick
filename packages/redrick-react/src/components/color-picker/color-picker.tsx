@@ -295,6 +295,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
     }
   });
   const ramps = swatches ? [...new Set(swatches.map((swatch) => swatch.ramp ?? ''))] : [];
+  const namedRamps = ramps.filter(Boolean);
 
   return (
     <RPopover.Root
@@ -330,6 +331,14 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
       ) : null}
       {swatches?.length ? (
         <div className='rdk-color__swatches-group' data-rdk-part={markedName('rdk-color__swatches-group')}>
+          {/* An eyebrow, because a strip of squares with numbers on it does not say what it is. One named
+              ramp names itself; two named ramps name themselves and an eyebrow above them would only
+              repeat the word twice. Unnamed swatches fall back to the caller's label. */}
+          {namedRamps.length <= 1 && ramps.length <= 1 ? (
+            <span className='rdk-color__eyebrow' data-rdk-part={markedName('rdk-color__eyebrow')}>
+              {namedRamps[0] ?? overlay?.swatchesLabel}
+            </span>
+          ) : null}
           {ramps.map((ramp) => (
             <div
               key={ramp || 'free'}
@@ -338,7 +347,9 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
               data-ramp={ramp || undefined}
             >
               {/* One ramp does not need naming: the field above it already says which colour this is. */}
-              {ramp && ramps.length > 1 ? <span className='rdk-color__ramp-label'>{ramp}</span> : null}
+              {ramp && ramps.length > 1 ? (
+                <span className='rdk-color__ramp-label'>{ramp}</span>
+              ) : null}
               <RACColorSwatchPicker
                 aria-label={ramp ? `${overlay?.swatchesLabel}: ${ramp}` : overlay?.swatchesLabel}
                 value={overlay?.color}

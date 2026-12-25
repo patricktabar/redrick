@@ -35,6 +35,9 @@ when the field already writes OKLCH.
 the input; one entry renders nothing. The format is a view of the value, so the colour never changes when
 you switch — only the syntax does.
 
+The swatch block carries an **eyebrow**: the ramp's name when there is one ramp, the caller's
+`swatchesLabel` when the swatches are unnamed, and nothing when two named ramps already name themselves.
+
 **`maxSwatches`** caps what the panel may show, because a twelve-step ramp plus a neutral ladder turns a
 popover into a colour chart. What it hides is counted on the match line (`· +12`) rather than silently cut.
 
