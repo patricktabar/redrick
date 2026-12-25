@@ -95,6 +95,7 @@ interface Overlay {
   alpha: boolean;
   alphaLabel: string;
   formatLabel: string;
+  formatControl: 'select' | 'switch';
   color: Color;
   setColor: (color: Color) => void;
 }
@@ -114,6 +115,7 @@ const Root = ({
   alpha = false,
   alphaLabel = 'Alpha',
   formatLabel = 'Format',
+  formatControl = 'select',
   defaultValue,
   value,
   onChange,
@@ -135,8 +137,13 @@ const Root = ({
   alpha?: boolean;
   /** The alpha track's name, for a product that does not speak English. */
   alphaLabel?: string;
-  /** The format switch's name, same reason. */
+  /** The format control's name, same reason. */
   formatLabel?: string;
+  /**
+   * How the user picks a format. `select` keeps the field on one row and hides the four options behind
+   * one click; `switch` spends a row to show all four at once. Both write the same value.
+   */
+  formatControl?: 'select' | 'switch';
 }) => {
   const [isOpen, setOpen] = useState(false);
   const available = useMemo(() => (formats?.length ? formats : [format]), [formats, format]);
@@ -174,6 +181,7 @@ const Root = ({
       alpha,
       alphaLabel,
       formatLabel,
+      formatControl,
       color,
       setColor,
     }),
@@ -191,6 +199,7 @@ const Root = ({
       alpha,
       alphaLabel,
       formatLabel,
+      formatControl,
       color,
       setColor,
     ],
@@ -457,17 +466,15 @@ const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
   const overlay = useContext(OverlayContext);
   const formats = overlay?.formats ?? [];
   const format = overlay?.format ?? 'hex';
+  const control = overlay?.formatControl ?? 'select';
+  const label = (option: ColorFormat): string => (option === 'oklch' ? 'OKLCH' : option.toUpperCase());
 
-  return (
-    <div
-      ref={ref}
-      data-rdk-part={markedName('rdk-color__field')}
-      className={cx('rdk-color__field', className)}
-      {...props}
-    >
-      {/* The switch lives in the field because the field is where the format is: no separate part to
-          forget, and no way to show a format control that writes something else. */}
-      {formats.length > 1 ? (
+  // Both controls live in the field, because the field is where the format is: no separate part to
+  // forget, and no way to show a format control that writes something else. The consumer picks which
+  // one, because they are different bargains — one row of space against one click of discovery.
+  const chooser = formats.length > 1 && (
+    <>
+      {control === 'switch' ? (
         <div
           role='group'
           aria-label={overlay?.formatLabel}
@@ -488,12 +495,51 @@ const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
                 overlay?.setFormat(option);
               }}
             >
-              {option === 'oklch' ? 'OKLCH' : option.toUpperCase()}
+              {label(option)}
             </button>
           ))}
         </div>
       ) : null}
-      {children}
+    </>
+  );
+
+  const select = formats.length > 1 && control === 'select' && (
+    <span className='rdk-color__format-select'>
+      <select
+        aria-label={overlay?.formatLabel}
+        value={format}
+        data-rdk-part={markedName('rdk-color__format-select-input')}
+        data-rdk-focus='control'
+        className='rdk-color__format-select-input'
+        onChange={(event) => overlay?.setFormat(event.target.value as ColorFormat)}
+      >
+        {formats.map((option) => (
+          <option
+            key={option}
+            value={option}
+          >
+            {label(option)}
+          </option>
+        ))}
+      </select>
+    </span>
+  );
+
+  return (
+    <div
+      ref={ref}
+      data-rdk-part={markedName('rdk-color__field')}
+      className={cx('rdk-color__field', className)}
+      {...props}
+    >
+      {chooser}
+      <div
+        className='rdk-color__field-row'
+        data-rdk-part={markedName('rdk-color__field-row')}
+      >
+        {children}
+        {select}
+      </div>
     </div>
   );
 });
@@ -840,7 +886,7 @@ const Value = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerValu
   const text = !rgb
     ? '—'
     : overlay?.format === 'oklch'
-      ? `#${(current ?? toColor('#000000')).toString('hex').replace('#', '')}`
+      ? `#${(current ?? toColor('#000000')).toString('hex').replace('#', '').toLowerCase()}`
       : (() => {
           const { l, c, h } = toOklch(rgb);
           return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;

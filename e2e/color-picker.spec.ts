@@ -78,10 +78,13 @@ test.describe('ColorPicker', () => {
     await expect(solid).toHaveAttribute('data-selected', 'true');
     // The check glyph is the non-chromatic signal: in a grayscale family, selection and focus are the
     // same hex, so a ring alone would not tell them apart.
-    const check = await solid.locator('.rdk-color__swatch').evaluate((node) =>
-      getComputedStyle(node, '::after').content,
-    );
-    expect(check).toContain('✓');
+    // The mark is drawn (two borders at 42deg), not typed: at 22px the ✓ glyph read as a slash.
+    const mark = await solid.locator('.rdk-color__swatch').evaluate((node) => {
+      const style = getComputedStyle(node, '::after');
+      return { width: Number.parseFloat(style.width), stroke: style.borderInlineEndWidth };
+    });
+    expect(mark.width).toBeGreaterThan(2);
+    expect(Number.parseFloat(mark.stroke)).toBeGreaterThan(0);
 
     const thumb = await popover.locator('.rdk-color__thumb').first().evaluate((node) => {
       const style = getComputedStyle(node);
@@ -161,9 +164,10 @@ test.describe('ColorPicker', () => {
     const popover = page.locator('.rdk-color__popover');
     await expect(popover.locator('.rdk-color__input')).toHaveValue(/^#[0-9a-f]{6}$/);
 
-    await popover.locator('.rdk-color__format', { hasText: 'RGB' }).click();
+    const select = popover.locator('.rdk-color__format-select-input');
+    await select.selectOption('rgb');
     await expect(popover.locator('.rdk-color__input')).toHaveValue(/^rgb\(/);
-    await popover.locator('.rdk-color__format', { hasText: 'OKLCH' }).click();
+    await select.selectOption('oklch');
     await expect(popover.locator('.rdk-color__input')).toHaveValue(/^oklch\(/);
 
     // React Aria anchors a thumb at the track's top edge; a handle that floats 8px above the bar is a
@@ -191,5 +195,26 @@ test.describe('ColorPicker', () => {
     const popover = page.locator('.rdk-color__popover');
     await expect(popover.locator('.rdk-color__swatch-item')).toHaveCount(6);
     await expect(popover.locator('.rdk-color__match')).toContainText('+12');
+  });
+
+  test('the switch is the same control in a row', async ({ page }) => {
+    await page.goto('/iframe.html?id=pickers-colorpicker--formats-switch&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+
+    const popover = page.locator('.rdk-color__popover');
+    await expect(popover.locator('.rdk-color__format')).toHaveCount(4);
+    await expect(popover.locator('.rdk-color__format-select')).toHaveCount(0);
+
+    await popover.locator('.rdk-color__format', { hasText: 'HSL' }).click();
+    await expect(popover.locator('.rdk-color__input')).toHaveValue(/^hsl\(/);
+    await expect(popover.locator('.rdk-color__format[data-active]')).toHaveText('HSL');
+
+    // Full width: the four cells span the field, they are not a chip that floats left.
+    const widths = await popover.locator('.rdk-color__formats').evaluate((node) => {
+      const row = node.getBoundingClientRect();
+      const cells = [...node.querySelectorAll('.rdk-color__format')].map((cell) => cell.getBoundingClientRect());
+      return { row: row.width, covered: cells.reduce((sum, cell) => sum + cell.width, 0) / row.width };
+    });
+    expect(widths.covered).toBeGreaterThan(0.85);
   });
 });

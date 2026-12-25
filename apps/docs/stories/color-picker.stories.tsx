@@ -52,6 +52,7 @@ function Shell({
   children,
   format,
   formats,
+  formatControl,
   alpha,
   swatches,
   maxSwatches,
@@ -61,6 +62,7 @@ function Shell({
   children?: ReactNode;
   format?: 'hex' | 'rgb' | 'hsl' | 'oklch';
   formats?: Array<'hex' | 'rgb' | 'hsl' | 'oklch'>;
+  formatControl?: 'select' | 'switch';
   alpha?: boolean;
   swatches?: TokenSwatch[];
   maxSwatches?: number;
@@ -73,6 +75,7 @@ function Shell({
         defaultValue={parseColor(defaultValue)}
         format={format}
         formats={formats}
+        formatControl={formatControl}
         alpha={alpha}
         swatches={swatches}
         maxSwatches={maxSwatches}
@@ -147,6 +150,19 @@ export const FreeValue: Story = {
 /** Two ramps, grouped, with the neutral ladder underneath the accent one. */
 export const TwoRamps: Story = {
   render: () => <Shell defaultValue={ACCENT_9} swatches={[...ACCENT, ...NEUTRAL]} label='Accent' />,
+};
+
+/** The other arrangement: the switch spends a row to show all four formats at once. */
+export const FormatsSwitch: Story = {
+  render: () => (
+    <Shell
+      defaultValue={ACCENT_9}
+      formats={['hex', 'rgb', 'hsl', 'oklch']}
+      formatControl='switch'
+      swatches={ACCENT}
+      label='Accent'
+    />
+  ),
 };
 
 /** The cap: ten steps offered, six shown, the rest counted instead of pretending they fit. */
