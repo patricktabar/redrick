@@ -1,3 +1,7 @@
+---
+title: Iconography
+---
+
 # Iconography
 
 Redrick ships two sets, and the difference between them is the point.

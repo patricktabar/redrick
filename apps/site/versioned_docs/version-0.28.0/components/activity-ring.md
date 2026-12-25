@@ -1,3 +1,7 @@
+---
+title: ActivityRing
+---
+
 # ActivityRing
 
 A ring that closes against a goal, or splits into shares. Lives in `@patricktabar/redrick-react-charts`,
