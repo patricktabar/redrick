@@ -23,6 +23,14 @@ export interface ChartProps extends Omit<ChartFrameProps, 'children'> {
   stacked?: boolean;
   showGrid?: boolean;
   /**
+   * Recharts draws every series in by default — the line's `stroke-dasharray` is animated from zero,
+   * a bar grows from the baseline. Off unless asked for, for three reasons: the plot is unreadable
+   * while it draws (a screenshot two seconds after mount can catch two dots at the left edge), the
+   * animation is Recharts' inline JS so `prefers-reduced-motion` does not reach it, and a chart that
+   * draws itself makes every visual baseline a race.
+   */
+  animate?: boolean;
+  /**
    * Escape hatch: any Recharts child (`ReferenceLine`, `ReferenceArea`, `Brush`, `Legend`,
    * `Customized`…) is rendered inside the plot after the series. The wrappers style what they own
    * and get out of the way of what they do not.
@@ -109,7 +117,7 @@ function ChartScaffold({
   );
 }
 
-export function LineChart({ data, series, xKey, showGrid, children, ...frame }: Omit<ChartProps, 'stacked'>) {
+export function LineChart({ data, series, xKey, showGrid, animate = false, children, ...frame }: Omit<ChartProps, 'stacked'>) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   return (
@@ -144,6 +152,7 @@ export function LineChart({ data, series, xKey, showGrid, children, ...frame }: 
               strokeWidth={2}
               dot={false}
               activeDot={{ r: 3 }}
+              isAnimationActive={animate}
             />
           ))}
           {children}
@@ -160,6 +169,7 @@ export function BarChart({
   stacked = false,
   showGrid,
   sequential = false,
+  animate = false,
   children,
   ...frame
 }: ChartProps & { sequential?: boolean }) {
@@ -223,6 +233,7 @@ export function BarChart({
               stackId={stacked ? 'stack' : undefined}
               fill={sequential ? undefined : `url(#${uid}-${s.key})`}
               radius={2}
+              isAnimationActive={animate}
             >
               {sequential
                 ? data.map((_, point) => (
@@ -241,7 +252,7 @@ export function BarChart({
   );
 }
 
-export function AreaChart({ data, series, xKey, stacked = false, showGrid, children, ...frame }: ChartProps) {
+export function AreaChart({ data, series, xKey, stacked = false, showGrid, animate = false, children, ...frame }: ChartProps) {
   const rtl = useRtl();
   const layout = axisLayout(rtl);
   /*
@@ -309,6 +320,7 @@ export function AreaChart({ data, series, xKey, stacked = false, showGrid, child
               fill={`url(#${chartId}-${index})`}
               fillOpacity={1}
               strokeWidth={2}
+              isAnimationActive={animate}
             />
           ))}
           {children}
