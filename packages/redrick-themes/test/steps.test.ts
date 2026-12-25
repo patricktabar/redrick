@@ -12,7 +12,6 @@ import {
   TONES,
   unassignedRuns,
   unassignedSteps,
-  type Tone,
 } from '../src/steps.ts';
 import type { Scheme } from '../src/palette.ts';
 
