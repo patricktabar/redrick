@@ -242,21 +242,33 @@ describe('bandMap', () => {
 
   it('gives a grayscale accent the neutral ramp it actually aliases', () => {
     // `aliasAccentRamp` returns `neutral[step]` for 1–7 and `neutral[alias]` for 8–12, so the accent
-    // strip in graphite *is* the neutral strip. Painting its own sparse roles there showed holes at 1
-    // and 2 where the neutral ramp plainly has `raised` and `surface`, and left the collapsed 8–12 block
-    // with an empty last fifth — a strip describing a ramp that does not exist.
+    // strip in graphite *is* the neutral strip — same jobs, same holes, one block at the end.
     const graphite = { accentAlias: 12 };
     const accent = bandMap('accent', 'light', graphite);
-    const neutral = bandMap('neutral', 'light');
+    const neutral = bandMap('neutral', 'light', graphite);
 
-    for (let step = 1; step <= 7; step += 1) {
-      expect(accent[step - 1]!.jobs).toEqual(neutral[step - 1]!.jobs);
-    }
-    for (let step = 8; step <= 12; step += 1) {
-      expect(accent[step - 1]!.jobs).toEqual(neutral[11]!.jobs);
-    }
+    expect(accent.map((chip) => chip.jobs)).toEqual(neutral.map((chip) => chip.jobs));
+    expect(accent.slice(7).every((chip) => chip.collapsed)).toBe(true);
     expect(accent[11]!.job).not.toBe('unassigned');
-    expect(unassignedRuns('accent', 'light', graphite)).toEqual([{ from: 6, to: 7 }]);
+    // The alias also *fills* a hole: accent-7 is `chart.sequential-3`, which resolves to neutral-7, so
+    // graphite has one hole in light and none in dark where a chromatic family has two and one.
+    expect(unassignedRuns('accent', 'light', graphite)).toEqual([{ from: 6, to: 6 }]);
+    expect(unassignedRuns('neutral', 'dark', graphite)).toEqual([]);
+    expect(unassignedRuns('neutral', 'light')).toEqual([{ from: 6, to: 7 }]);
+  });
+
+  it('moves the focus ring onto the neutral ramp when the accent aliases it', () => {
+    // In graphite the accent's 8–12 is the ink, so `color.focus.ring` (accent-8) resolves to neutral-12
+    // and `--rdk-focus-ring` is the ink colour. Painting only the accent strip said the family has no
+    // focus ring at all; the ring did not vanish, it moved.
+    const graphite = { accentAlias: 12 };
+    expect(bandMap('accent', 'light')[7]!.jobs).toContain('focus');
+    expect(bandMap('neutral', 'light')[11]!.jobs).not.toContain('focus');
+    expect(bandMap('neutral', 'light', graphite)[11]!.jobs).toContain('focus');
+    // One step now does what five did: the solid, the hover, the border, the ink and the ring.
+    expect(bandMap('neutral', 'light', graphite)[11]!.jobs).toEqual(
+      expect.arrayContaining(['focus', 'border', 'solid', 'solid-hover', 'ink', 'chart']),
+    );
   });
 
   it('reports holes as runs, because adjacent holes are one gap', () => {

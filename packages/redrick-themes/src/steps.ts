@@ -235,7 +235,14 @@ export interface BandChip {
   job: RampJob;
   /** Primary first. More than one means the step carries more than one job — a collision, not an error. */
   jobs: RampJob[];
-  /** Grayscale accent only: steps 8–12 are one ink, so the strip paints one block instead of five. */
+  /**
+   * Grayscale accent only: steps 8–12 are one ink, so the strip paints one block instead of five.
+   *
+   * The block is a **run**, like a hole: one cell, one caption. The caption is the job at the alias step
+   * — the block reads `ink-strong` in graphite, not `solid`, because there the accent's 8–12 is not a
+   * fill, it *is* the ink. Five identical captions under one shape is the mistake this flag exists to
+   * prevent; `unassignedRuns` merges the holes the same way, for the same reason.
+   */
   collapsed: boolean;
 }
 
@@ -308,33 +315,35 @@ export function bandMap(
   scheme: Scheme,
   family: { accentAlias?: number | undefined } = {},
 ): BandChip[] {
-  const chips = paintRamp(tone, scheme);
+  const alias = family.accentAlias;
 
   /*
    * A grayscale family has no second ramp: `aliasAccentRamp` returns `neutral[step]` for 1–7 and
-   * `neutral[alias]` for 8–12, so the accent strip is the neutral strip under another name. Painting the
-   * accent's own sparse roles there would show holes at 1 and 2 where the neutral ramp plainly has
-   * `raised` and `surface` — a strip describing a ramp that does not exist. The collapse follows from
-   * the alias: 8–12 are one colour, so one block.
+   * `neutral[alias]` for 8–12, so the accent strip is the neutral strip under another name — jobs
+   * included. Painting the accent's own sparse roles there would show holes at 1 and 2 where the neutral
+   * ramp plainly has `raised` and `surface`, and leave the collapsed 8–12 block with an empty last fifth:
+   * a hole inside the block.
    */
-  const alias = family.accentAlias;
-  if (tone === 'accent' && alias !== undefined) {
-    const neutral = paintRamp('neutral', scheme);
-    for (const chip of chips) {
-      const source = chip.step <= 7 ? neutral[chip.step - 1] : neutral[alias - 1];
-      chip.jobs = [...(source?.jobs ?? [])];
-      chip.collapsed = chip.step >= 8;
-    }
-  }
+  const chips =
+    tone === 'accent' && alias !== undefined
+      ? paintRamp('neutral', scheme, alias)
+      : paintRamp(tone, scheme, alias);
 
   for (const chip of chips) {
+    if (tone === 'accent' && alias !== undefined) chip.collapsed = chip.step >= 8;
     chip.jobs.sort((a, b) => (PRIORITY.get(a) ?? 99) - (PRIORITY.get(b) ?? 99));
     chip.job = chip.jobs[0] ?? 'unassigned';
   }
   return chips;
 }
 
-function paintRamp(tone: Tone, scheme: Scheme): BandChip[] {
+/**
+ * Paints one ramp. With an `alias`, the accent ramp is not its own: every token that reads it resolves to
+ * a neutral step, so those jobs land on the neutral strip — which is where the focus ring actually is in
+ * graphite (`--rdk-focus-ring` is the ink). Skipping that made the strip say a grayscale family has no
+ * focus ring at all, when the truth is that the ring moved to the last neutral step.
+ */
+function paintRamp(tone: Tone, scheme: Scheme, alias?: number): BandChip[] {
   const chips: BandChip[] = Array.from({ length: 12 }, (_, index) => ({
     step: index + 1,
     job: 'unassigned',
@@ -342,16 +351,36 @@ function paintRamp(tone: Tone, scheme: Scheme): BandChip[] {
     collapsed: false,
   }));
 
-  for (const [token, entry] of Object.entries(STEP)) {
-    // Only entries that read this ramp in this tone are painted on it. `{tone}` entries exist once per
-    // tone, so they belong on every ramp.
-    if (entry.ramp !== tone && entry.ramp !== '{tone}') continue;
-    const job = jobOf(token);
+  for (const [key, entry] of Object.entries(STEP)) {
+    const job = jobOf(key);
     if (!job) continue;
-    const step = resolveStep(entry.step, scheme);
-    const chip = chips[step - 1];
-    if (!chip) continue;
-    if (!chip.jobs.includes(job)) chip.jobs.push(job);
+
+    /*
+     * A `{tone}` template is one entry per tone, and the steps coincide for every tone — which is why
+     * painting the template key once, as if it belonged to the ramp being painted, stays invisible until
+     * an alias sends one tone's roles somewhere else entirely. Expand, then resolve.
+     */
+    for (const expanded of key.includes('{tone}') ? TONES : [null]) {
+      const token = expanded ? key.replace('{tone}', expanded) : key;
+      const { tone: entryTone } = stepFor(token);
+      const ramp: Tone = entry.ramp === '{tone}' ? (entryTone ?? tone) : entry.ramp;
+      const own = resolveStep(entry.step, scheme);
+
+      let step: number;
+      if (alias !== undefined && ramp === 'accent') {
+        // The alias is what the accent ramp resolves to, so its steps are neutral steps — and only the
+        // neutral strip shows them.
+        if (tone !== 'neutral') continue;
+        step = own <= 7 ? own : alias;
+      } else {
+        if (ramp !== tone) continue;
+        step = own;
+      }
+
+      const chip = chips[step - 1];
+      if (!chip) continue;
+      if (!chip.jobs.includes(job)) chip.jobs.push(job);
+    }
   }
   return chips;
 }
