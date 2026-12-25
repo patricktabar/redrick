@@ -1,5 +1,69 @@
 # @patricktabar/redrick-themes
 
+## 0.28.0
+
+### Minor Changes
+
+- 55c9cd4: color-picker: a selection token, one mark, and a panel that states its own width
+  
+  `ColorPicker` gets the redesign #377 asked for, and the token it needed had no home before now.
+  
+  **The token.** `--rdk-color-selection` aliases `color.fg.default` in DTCG, in the token build and in
+  `emit.ts`, so a scoped theme does not inherit the root's value. It is not `neutral-12`: the generator is
+  allowed to nudge `fg.default` for contrast, and a ring one increment away from the ink beside it is a
+  mistake waiting for a diff.
+  
+  **One mark.** Cursors and the selected preset now share a ring plus an inner hairline, and the preset
+  carries a check — a shape the focus ring does not have, because in graphite `focus.ring` and `fg.default`
+  are the same hex and colour alone would not tell them apart. Focus keeps `--rdk-color-focus-ring`.
+  
+  **The panel.** A stated 248px width with a 2:1 area and an inset ring, so the same component is not a
+  letterbox in one container and a portrait slab in another; the hex field stretches instead of being the
+  only fixed-width element; three groups (colour, numbers, presets) instead of four equally spaced
+  siblings; the dead `orientation` declaration is gone.
+  
+  **Two readouts, computed here.** `ColorPicker.Value` prints OKLCH (read-only: the field is the editable
+  one) and `ColorPicker.Contrast` prints the ratio against the canvas with its WCAG verdict, from fifteen
+  lines of relative luminance — no colour library.
+  
+  **Presets as a prop.** `presets?: { value, label }[]` on `ColorPicker.Root`, rendered by the popover
+  with their step and job, and bound to the picker's colour so a preset is a real choice. Alpha is out of
+  scope by decision: the ramps are opaque and a picker that emits alpha would produce a value the theme
+  cannot store.
+- 9864d72: The 12-step contract is now a value you can read, and a theme reports how it bent.
+  
+  `generateTheme` used to describe the step contract in twenty-seven `at(tone, step)` literals that nothing
+  outside the emitter could see. `STEP` is that table, exported, and the emitter now reads its numbers from
+  it — so the ramp a consumer paints and the ramp the generator resolves cannot disagree.
+  
+  New exports:
+  
+  - `bandMap(tone, scheme, family)` — twelve `BandChip`s for one ramp: the job each step backs, every job
+    where a step carries several, the holes no token claims, and the block a grayscale family collapses
+    into. `unassignedRuns` gives the holes as spans (`6–7` is one gap, not two), `unassignedSteps` flattens
+    them, `jobOf` names a single token's job.
+  - `STEP`, `ROLE_STEP`, `RAMP_JOBS`, `stepFor`, `rampOf`, `resolveStep`, `NOT_RAMP_BACKED` — the table and
+    the two functions that resolve a token through it, with the exemptions declared rather than implied.
+  - `resolveContrast(fg, bg, target)` — `ensureContrast`'s result, plus `deltaL`, `steps` and `settled`
+    (`as-seeded` / `nudged` / `collapsed` / `stalled`). `ensureContrast` keeps its signature.
+  - `SURFACE_LADDER`, `TONES`, and the types `BandChip`, `StepRun`, `RampJob`, `StepRef`, `StepEntry`,
+    `SurfaceRole`, `Tone`, `Nudge`, `ContrastResolution`, `ContrastSettle`.
+  
+  Changed, additively:
+  
+  - `GeneratedTheme.nudges` — every contrast-guarded token with how far it moved, probes that did not move
+    included: "AA with nothing bent" and "AA because sixteen inks were bent into place" are different facts.
+  - `ContrastPair.fgValue` / `.bgValue` — the two colours, resolved. `fg` and `bg` stay the token paths, so a
+    renderer that paints them gets a transparent swatch and no error.
+  - `ContrastPair.margin` — `ratio - required`, the number that actually varies across the shipped families.
+  
+  No behaviour change: all 28 variants emit byte-identical `tokens` and `css` before and after.
+
+### Patch Changes
+
+- Updated dependencies [55c9cd4]
+  - @patricktabar/redrick-tokens@0.28.0
+
 ## 0.27.1
 
 ### Patch Changes
