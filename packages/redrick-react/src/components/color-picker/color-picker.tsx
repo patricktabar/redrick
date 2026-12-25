@@ -120,8 +120,11 @@ const Root = ({
   value,
   onChange,
   ...props
-}: ColorPickerProps & {
+}: Omit<ColorPickerProps, 'value' | 'defaultValue'> & {
   className?: string;
+  /** A `Color` or any string `parseColor` understands, so a consumer holding hex does not parse it here. */
+  value?: Color | string;
+  defaultValue?: Color | string;
   swatches?: TokenSwatch[];
   swatchesLabel?: string;
   /** How many swatches the panel may show. Beyond it, the rest are counted on one muted line. */
