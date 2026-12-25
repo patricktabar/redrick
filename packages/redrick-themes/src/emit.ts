@@ -161,6 +161,14 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     'color.focus.ring': t('color.focus.ring'),
   };
 
+  /*
+   * Selection is the ink, not a step. The generator is allowed to move `fg.default` for contrast (7:1 on
+   * the canvas), so the mark on a chosen cursor has to follow that resolved value — aliasing neutral-12
+   * would leave the ring one increment away from the text beside it, and none of today's variants would
+   * show the divergence until a diff.
+   */
+  semantics['color.selection'] = semantics['color.fg.default'] as string;
+
   for (const tone of TONES) {
     for (const role of Object.keys(ROLE_STEP)) {
       semantics[`tone.${tone}.${role}`] = t(`tone.${tone}.${role}`);

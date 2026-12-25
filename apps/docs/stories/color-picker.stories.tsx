@@ -1,5 +1,6 @@
 import { parseColor } from 'react-aria-components';
 import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
+import { bandMap, generateTheme } from '@patricktabar/redrick-themes';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -7,46 +8,77 @@ const meta = { title: 'Pickers/ColorPicker' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/*
+ * The presets are the accent ramp of a real family, with the job each step does, derived from the step
+ * table rather than typed here: `bandMap` owns which step is "borders" and which is "solid", and the
+ * generator owns the hex. A square alone says nothing; "9 · solid" is the sentence that makes it a choice.
+ */
+const theme = generateTheme({
+  id: 'docs',
+  name: 'Docs',
+  scheme: 'light',
+  palette: {
+    neutral: '#fbf7f4',
+    accent: '#c33a3f',
+    danger: '#b4232c',
+    success: '#2f7a52',
+    warning: '#c98a24',
+    info: '#356f9e',
+  },
+  scale: 1,
+  radiusScale: 1,
+  fontScale: 1,
+});
+
+const ACCENT_PRESETS = bandMap('accent', 'light')
+  /* A step no token points at is `unassigned`: true, and useless as a preset label. */
+  .filter((chip) => chip.job !== 'unassigned')
+  .map((chip) => ({
+    value: theme.tokens[`color.accent.${chip.step}`] ?? '#000000',
+    label: `${chip.step} · ${chip.job}`,
+  }));
+
 export const Playground: Story = {
   render: () => (
     <div style={{ maxWidth: 260 }}>
-      <ColorPicker.Root defaultValue={parseColor('#4f46e5')}>
+      <ColorPicker.Root
+        defaultValue={parseColor('#c33a3f')}
+        presets={ACCENT_PRESETS}
+      >
         <ColorPicker.Label>Accent</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
-          <span>#4F46E5</span>
+          <span>#C33A3F</span>
         </ColorPicker.Trigger>
         <ColorPicker.Popover>
-          <ColorPicker.Area
-            colorSpace='hsb'
-            xChannel='saturation'
-            yChannel='brightness'
-          >
-            <ColorPicker.Thumb />
-          </ColorPicker.Area>
-          <ColorPicker.Slider
-            colorSpace='hsb'
-            channel='hue'
-            aria-label='Hue'
-          >
-            <ColorPicker.SliderTrack>
-              <ColorPicker.Thumb />
-            </ColorPicker.SliderTrack>
-          </ColorPicker.Slider>
-          <ColorPicker.Field>
-            <ColorPicker.FieldInput />
-          </ColorPicker.Field>
-          <ColorPicker.SwatchPicker aria-label='Presets'>
-            <ColorPicker.SwatchPickerItem color='#4f46e5'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-            <ColorPicker.SwatchPickerItem color='#0ea5e9'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-            <ColorPicker.SwatchPickerItem color='#ef4444'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-          </ColorPicker.SwatchPicker>
+              <ColorPicker.Group>
+                <ColorPicker.Area
+                  colorSpace='hsb'
+                  xChannel='saturation'
+                  yChannel='brightness'
+                >
+                  <ColorPicker.Thumb />
+                </ColorPicker.Area>
+                <ColorPicker.Slider
+                  colorSpace='hsb'
+                  channel='hue'
+                  aria-label='Hue'
+                >
+                  <ColorPicker.SliderTrack>
+                    <ColorPicker.Thumb />
+                  </ColorPicker.SliderTrack>
+                </ColorPicker.Slider>
+              </ColorPicker.Group>
+
+              <ColorPicker.Group>
+                <ColorPicker.Field>
+                  <ColorPicker.FieldInput />
+                </ColorPicker.Field>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <ColorPicker.Value />
+                  <ColorPicker.Contrast />
+                </div>
+              </ColorPicker.Group>
         </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>
@@ -56,22 +88,22 @@ export const Playground: Story = {
 export const SwatchesOnly: Story = {
   render: () => (
     <div style={{ maxWidth: 260 }}>
-      <ColorPicker.Root defaultValue={parseColor('#0ea5e9')}>
+      <ColorPicker.Root
+        defaultValue={parseColor('#0ea5e9')}
+        presets={ACCENT_PRESETS}
+      >
         <ColorPicker.Label>Status colour</ColorPicker.Label>
-        <ColorPicker.SwatchPicker aria-label='Status colours'>
-          <ColorPicker.SwatchPickerItem color='#0ea5e9'>
-            <ColorPicker.Swatch />
-          </ColorPicker.SwatchPickerItem>
-          <ColorPicker.SwatchPickerItem color='#22c55e'>
-            <ColorPicker.Swatch />
-          </ColorPicker.SwatchPickerItem>
-          <ColorPicker.SwatchPickerItem color='#eab308'>
-            <ColorPicker.Swatch />
-          </ColorPicker.SwatchPickerItem>
-          <ColorPicker.SwatchPickerItem color='#ef4444'>
-            <ColorPicker.Swatch />
-          </ColorPicker.SwatchPickerItem>
-        </ColorPicker.SwatchPicker>
+        <ColorPicker.Trigger>
+          <ColorPicker.Swatch />
+          <span>#0EA5E9</span>
+        </ColorPicker.Trigger>
+        <ColorPicker.Popover>
+          <ColorPicker.Group>
+            <ColorPicker.Field>
+              <ColorPicker.FieldInput />
+            </ColorPicker.Field>
+          </ColorPicker.Group>
+        </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>
   ),
@@ -82,45 +114,44 @@ function ColorPickerRealContent() {
   const copy = useRealCopy();
   return (
     <div style={{ maxWidth: 260 }}>
-      <ColorPicker.Root defaultValue={parseColor('#b4232f')}>
+      <ColorPicker.Root
+        defaultValue={parseColor('#b4232f')}
+        presets={ACCENT_PRESETS}
+      >
         <ColorPicker.Label>{copy.colors.label}</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
           <span>#B4232F</span>
         </ColorPicker.Trigger>
-        {/* The trigger had no popover: clicking it did nothing, and the example read as a broken component
-          * rather than as an incomplete one. */}
         <ColorPicker.Popover>
-          <ColorPicker.Area
-            colorSpace='hsb'
-            xChannel='saturation'
-            yChannel='brightness'
-          >
-            <ColorPicker.Thumb />
-          </ColorPicker.Area>
-          <ColorPicker.Slider
-            colorSpace='hsb'
-            channel='hue'
-            aria-label='Hue'
-          >
-            <ColorPicker.SliderTrack>
-              <ColorPicker.Thumb />
-            </ColorPicker.SliderTrack>
-          </ColorPicker.Slider>
-          <ColorPicker.Field>
-            <ColorPicker.FieldInput />
-          </ColorPicker.Field>
-          <ColorPicker.SwatchPicker aria-label='Presets'>
-            <ColorPicker.SwatchPickerItem color='#b4232f'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-            <ColorPicker.SwatchPickerItem color='#d97706'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-            <ColorPicker.SwatchPickerItem color='#0ea5e9'>
-              <ColorPicker.Swatch />
-            </ColorPicker.SwatchPickerItem>
-          </ColorPicker.SwatchPicker>
+              <ColorPicker.Group>
+                <ColorPicker.Area
+                  colorSpace='hsb'
+                  xChannel='saturation'
+                  yChannel='brightness'
+                >
+                  <ColorPicker.Thumb />
+                </ColorPicker.Area>
+                <ColorPicker.Slider
+                  colorSpace='hsb'
+                  channel='hue'
+                  aria-label='Hue'
+                >
+                  <ColorPicker.SliderTrack>
+                    <ColorPicker.Thumb />
+                  </ColorPicker.SliderTrack>
+                </ColorPicker.Slider>
+              </ColorPicker.Group>
+
+              <ColorPicker.Group>
+                <ColorPicker.Field>
+                  <ColorPicker.FieldInput />
+                </ColorPicker.Field>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <ColorPicker.Value />
+                  <ColorPicker.Contrast />
+                </div>
+              </ColorPicker.Group>
         </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>

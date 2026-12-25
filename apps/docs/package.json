@@ -15,6 +15,7 @@
     "@patricktabar/redrick-react": "workspace:*",
     "@patricktabar/redrick-react-charts": "workspace:^",
     "@patricktabar/redrick-theme-studio": "workspace:^",
+    "@patricktabar/redrick-themes": "workspace:*",
     "@patricktabar/redrick-tokens": "workspace:*",
     "@tanstack/react-table": "^9.3.1",
     "react": "19.3.1",

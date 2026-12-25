@@ -246,6 +246,9 @@ importers:
       '@patricktabar/redrick-theme-studio':
         specifier: workspace:^
         version: link:../theme-studio
+      '@patricktabar/redrick-themes':
+        specifier: workspace:*
+        version: link:../../packages/redrick-themes
       '@patricktabar/redrick-tokens':
         specifier: workspace:*
         version: link:../../packages/redrick-tokens
