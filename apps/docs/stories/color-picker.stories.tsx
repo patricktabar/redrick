@@ -112,8 +112,52 @@ function Shell({
   );
 }
 
+const PLAYGROUND_SOURCE = `const swatches: TokenSwatch[] = bandMap('accent', 'light')
+  .filter((chip) => chip.job !== 'unassigned')
+  .map((chip) => ({
+    value: tokens[\`color.accent.\${chip.step}\`],
+    token: \`color.accent.\${chip.step}\`,
+    ramp: 'accent',
+    step: chip.step,
+  }));
+
+<ColorPicker.Root
+  defaultValue='#ba4546'
+  formats={['hex', 'rgb', 'hsl', 'oklch']}
+  swatches={swatches}
+  maxSwatches={6}
+>
+  <ColorPicker.Label>Accent</ColorPicker.Label>
+  <ColorPicker.Trigger>
+    <ColorPicker.Swatch />
+    <span>#ba4546</span>
+  </ColorPicker.Trigger>
+  <ColorPicker.Popover>
+    <ColorPicker.Group>
+      <ColorPicker.Area colorSpace='hsb' xChannel='saturation' yChannel='brightness'>
+        <ColorPicker.Thumb />
+      </ColorPicker.Area>
+      <ColorPicker.Slider colorSpace='hsb' channel='hue' aria-label='Hue'>
+        <ColorPicker.SliderTrack>
+          <ColorPicker.Thumb />
+        </ColorPicker.SliderTrack>
+      </ColorPicker.Slider>
+    </ColorPicker.Group>
+    <ColorPicker.Group>
+      <ColorPicker.Field>
+        <ColorPicker.FieldInput />
+      </ColorPicker.Field>
+      <ColorPicker.Readouts>
+        <ColorPicker.Value />
+        <ColorPicker.Contrast />
+      </ColorPicker.Readouts>
+    </ColorPicker.Group>
+  </ColorPicker.Popover>
+</ColorPicker.Root>`;
+
 /** Hex, one accent ramp: the case where the colour is a token and the picker can say which. */
 export const Playground: Story = {
+  parameters: { docs: { source: { code: PLAYGROUND_SOURCE, language: 'tsx' } } },
   render: () => (
     <Shell
       defaultValue={ACCENT_9}
