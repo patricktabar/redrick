@@ -62,8 +62,9 @@ test.describe('ColorPicker', () => {
     await expect(popover.locator('.rdk-color__group')).toHaveCount(2);
     await expect(popover.locator('.rdk-color__swatches')).toHaveCount(1);
 
+    // Square: the area was 2:1 and grew or shrank with whatever width the container gave it.
     const area = await popover.locator('.rdk-color__area').boundingBox();
-    expect(Math.abs((area?.width ?? 0) / (area?.height ?? 1) - 2)).toBeLessThan(0.02);
+    expect(Math.abs((area?.width ?? 0) / (area?.height ?? 1) - 1)).toBeLessThan(0.02);
   });
 
   test('selection is a shape the focus ring does not have, and it follows the colour', async ({ page }) => {
@@ -151,5 +152,44 @@ test.describe('ColorPicker', () => {
     await expect(page.locator('.rdk-color__popover .rdk-color__match')).toHaveText(
       'not a token — free value',
     );
+  });
+
+  test('the format switch rewrites the field, and the handle sits on its bar', async ({ page }) => {
+    await page.goto('/iframe.html?id=pickers-colorpicker--playground&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+
+    const popover = page.locator('.rdk-color__popover');
+    await expect(popover.locator('.rdk-color__input')).toHaveValue(/^#[0-9a-f]{6}$/);
+
+    await popover.locator('.rdk-color__format', { hasText: 'RGB' }).click();
+    await expect(popover.locator('.rdk-color__input')).toHaveValue(/^rgb\(/);
+    await popover.locator('.rdk-color__format', { hasText: 'OKLCH' }).click();
+    await expect(popover.locator('.rdk-color__input')).toHaveValue(/^oklch\(/);
+
+    // React Aria anchors a thumb at the track's top edge; a handle that floats 8px above the bar is a
+    // defect you only see, so it is measured here.
+    const offset = await popover.locator('.rdk-color__slider').first().evaluate((slider) => {
+      const track = slider.querySelector('.rdk-color__track')!.getBoundingClientRect();
+      const thumb = slider.querySelector('.rdk-color__thumb')!.getBoundingClientRect();
+      return Math.abs(thumb.top + thumb.height / 2 - (track.top + track.height / 2));
+    });
+    expect(offset).toBeLessThan(1);
+
+    // Square, with a corner one step tighter than the panel's: not 2:1 inside a 12px radius.
+    const area = await popover.locator('.rdk-color__area').evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return { ratio: box.width / box.height, radius: Number.parseFloat(getComputedStyle(node).borderRadius) };
+    });
+    expect(area.ratio).toBeCloseTo(1, 1);
+    expect(area.radius).toBeLessThan(8);
+  });
+
+  test('the swatch cap counts what it hides', async ({ page }) => {
+    await page.goto('/iframe.html?id=pickers-colorpicker--swatch-cap&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+
+    const popover = page.locator('.rdk-color__popover');
+    await expect(popover.locator('.rdk-color__swatch-item')).toHaveCount(6);
+    await expect(popover.locator('.rdk-color__match')).toContainText('+12');
   });
 });

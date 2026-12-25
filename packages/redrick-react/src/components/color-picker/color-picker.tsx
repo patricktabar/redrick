@@ -88,9 +88,13 @@ interface Overlay {
   inputId: string;
   swatches?: TokenSwatch[];
   swatchesLabel: string;
+  maxSwatches?: number;
   format: ColorFormat;
+  formats: ColorFormat[];
+  setFormat: (format: ColorFormat) => void;
   alpha: boolean;
   alphaLabel: string;
+  formatLabel: string;
   color: Color;
   setColor: (color: Color) => void;
 }
@@ -104,9 +108,12 @@ const Root = ({
   children,
   swatches,
   swatchesLabel = 'Swatches',
+  maxSwatches,
   format = 'hex',
+  formats,
   alpha = false,
   alphaLabel = 'Alpha',
+  formatLabel = 'Format',
   defaultValue,
   value,
   onChange,
@@ -115,14 +122,25 @@ const Root = ({
   className?: string;
   swatches?: TokenSwatch[];
   swatchesLabel?: string;
-  /** How the field writes the colour. What it *reads* is every format in `parseColorInput`. */
+  /** How many swatches the panel may show. Beyond it, the rest are counted on one muted line. */
+  maxSwatches?: number;
+  /** How the field writes the colour, and the format it starts in. */
   format?: ColorFormat;
+  /**
+   * The formats the user may switch between. One entry (the default) renders no switch; two or more
+   * put a row above the field. The colour is the same object either way — the format is a view.
+   */
+  formats?: ColorFormat[];
   /** Turns on the alpha channel: the field writes `/ a`, the popover grows an alpha track. */
   alpha?: boolean;
   /** The alpha track's name, for a product that does not speak English. */
   alphaLabel?: string;
+  /** The format switch's name, same reason. */
+  formatLabel?: string;
 }) => {
   const [isOpen, setOpen] = useState(false);
+  const available = useMemo(() => (formats?.length ? formats : [format]), [formats, format]);
+  const [activeFormat, setFormat] = useState<ColorFormat>(format);
   const [inner, setInner] = useState<Color>(() => toColor(value ?? defaultValue ?? '#000000'));
   const color = value === undefined ? inner : toColor(value);
   const setColor = useCallback(
@@ -149,9 +167,13 @@ const Root = ({
       inputId,
       swatches,
       swatchesLabel,
-      format,
+      maxSwatches,
+      format: available.includes(activeFormat) ? activeFormat : (available[0] ?? format),
+      formats: available,
+      setFormat,
       alpha,
       alphaLabel,
+      formatLabel,
       color,
       setColor,
     }),
@@ -160,11 +182,15 @@ const Root = ({
       registerTrigger,
       triggerId,
       inputId,
+      available,
+      activeFormat,
       swatches,
       swatchesLabel,
+      maxSwatches,
       format,
       alpha,
       alphaLabel,
+      formatLabel,
       color,
       setColor,
     ],
@@ -243,7 +269,10 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
   // React Aria's own DialogTrigger names the overlay by the trigger; keep that fallback so the
   // dialog role the popover takes on is not unnamed, and leave an explicit label alone.
   const name = labelledBy ?? (props['aria-label'] ? undefined : overlay?.triggerId);
-  const swatches = overlay?.swatches;
+  const all = overlay?.swatches;
+  // A cap, because a ramp with twelve steps plus a neutral ladder turns a popover into a colour chart.
+  const swatches = all?.slice(0, overlay?.maxSwatches ?? all.length);
+  const hidden = (all?.length ?? 0) - (swatches?.length ?? 0);
   const current = overlay?.color.toString('hex').toLowerCase() ?? '';
 
   // One line under the swatches: the token this value *is*, or the plain truth that it is none.
@@ -324,6 +353,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
             data-match={matched ? 'token' : 'free'}
           >
             {matched ? (matched.token ?? matched.label ?? 'token') : 'not a token — free value'}
+            {hidden > 0 ? <span className='rdk-color__more'> · +{hidden}</span> : null}
           </p>
         </div>
       ) : null}
@@ -421,16 +451,50 @@ const SliderTrack = forwardRef<HTMLDivElement, SliderTrackProps>(function ColorP
  * format the caller chose.
  */
 const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function ColorPickerField(
-  { className, ...props },
+  { className, children, ...props },
   ref,
 ) {
+  const overlay = useContext(OverlayContext);
+  const formats = overlay?.formats ?? [];
+  const format = overlay?.format ?? 'hex';
+
   return (
     <div
       ref={ref}
       data-rdk-part={markedName('rdk-color__field')}
       className={cx('rdk-color__field', className)}
       {...props}
-    />
+    >
+      {/* The switch lives in the field because the field is where the format is: no separate part to
+          forget, and no way to show a format control that writes something else. */}
+      {formats.length > 1 ? (
+        <div
+          role='group'
+          aria-label={overlay?.formatLabel}
+          data-rdk-part={markedName('rdk-color__formats')}
+          className='rdk-color__formats'
+        >
+          {formats.map((option) => (
+            <button
+              key={option}
+              type='button'
+              aria-pressed={option === format}
+              data-rdk-part={markedName('rdk-color__format')}
+              data-rdk-focus='control'
+              data-active={option === format ? 'true' : undefined}
+              className='rdk-color__format'
+              onClick={(event) => {
+                event.preventDefault();
+                overlay?.setFormat(option);
+              }}
+            >
+              {option === 'oklch' ? 'OKLCH' : option.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {children}
+    </div>
   );
 });
 

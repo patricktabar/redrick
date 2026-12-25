@@ -51,15 +51,19 @@ const NEUTRAL = ramp('neutral');
 function Shell({
   children,
   format,
+  formats,
   alpha,
   swatches,
+  maxSwatches,
   defaultValue,
   label,
 }: {
   children?: ReactNode;
   format?: 'hex' | 'rgb' | 'hsl' | 'oklch';
+  formats?: Array<'hex' | 'rgb' | 'hsl' | 'oklch'>;
   alpha?: boolean;
   swatches?: TokenSwatch[];
+  maxSwatches?: number;
   defaultValue: string;
   label: string;
 }) {
@@ -68,8 +72,10 @@ function Shell({
       <ColorPicker.Root
         defaultValue={parseColor(defaultValue)}
         format={format}
+        formats={formats}
         alpha={alpha}
         swatches={swatches}
+        maxSwatches={maxSwatches}
       >
         <ColorPicker.Label>{label}</ColorPicker.Label>
         <ColorPicker.Trigger>
@@ -105,7 +111,14 @@ function Shell({
 
 /** Hex, one accent ramp: the case where the colour is a token and the picker can say which. */
 export const Playground: Story = {
-  render: () => <Shell defaultValue={ACCENT_9} swatches={ACCENT} label='Accent' />,
+  render: () => (
+    <Shell
+      defaultValue={ACCENT_9}
+      formats={['hex', 'rgb', 'hsl', 'oklch']}
+      swatches={ACCENT}
+      label='Accent'
+    />
+  ),
 };
 
 /** `format='rgb'` with alpha on: the field writes `rgb(… / a)`, the popover grows an alpha track. */
@@ -134,6 +147,13 @@ export const FreeValue: Story = {
 /** Two ramps, grouped, with the neutral ladder underneath the accent one. */
 export const TwoRamps: Story = {
   render: () => <Shell defaultValue={ACCENT_9} swatches={[...ACCENT, ...NEUTRAL]} label='Accent' />,
+};
+
+/** The cap: ten steps offered, six shown, the rest counted instead of pretending they fit. */
+export const SwatchCap: Story = {
+  render: () => (
+    <Shell defaultValue={ACCENT_9} swatches={[...ACCENT, ...NEUTRAL]} maxSwatches={6} label='Accent' />
+  ),
 };
 
 export const SwatchesOnly: Story = {

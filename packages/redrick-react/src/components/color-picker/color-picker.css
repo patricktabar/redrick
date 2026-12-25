@@ -57,12 +57,17 @@
     forced-color-adjust: none;
   }
 
+  /*
+   * Square, and with the panel's own corner language scaled down: the panel is a 12px radius inset by 12px
+   * of padding, so a 12px radius on the area put two different curves 12px apart. One step tighter reads
+   * as concentric; the inset ring follows the radius because a box-shadow does, and a white corner of the
+   * gradient would otherwise dissolve into the surface.
+   */
   .rdk-color__area {
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 2 / 1;
-    border-radius: var(--rdk-radius-surface);
-    /* a white corner of the gradient would otherwise dissolve into the panel's own surface */
+    aspect-ratio: 1 / 1;
+    border-radius: var(--rdk-radius-sm);
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-border-strong) 60%, transparent);
   }
 
@@ -91,6 +96,12 @@
     inline-size: 100%;
   }
 
+  /* React Aria anchors the thumb at the track's top edge and translates it by half, so a 16px thumb on
+     a 16px track sat 8px above the bar. Centring it is the difference between a handle and an ornament. */
+  .rdk-color__track .rdk-color__thumb {
+    top: 50%;
+  }
+
   .rdk-color__track {
     position: relative;
     block-size: calc(16px * var(--rdk-scale-space));
@@ -114,9 +125,41 @@
   }
 
   .rdk-color__field {
-    display: flex;
-    align-items: center;
-    gap: var(--rdk-space-200);
+    display: grid;
+    gap: var(--rdk-space-100);
+  }
+
+  /* The format switch: same row height as the field, one step quieter, and only when there is a choice. */
+  .rdk-color__formats {
+    display: inline-flex;
+    justify-self: start;
+    gap: 1px;
+    padding: 2px;
+    border-radius: var(--rdk-radius-sm);
+    background: var(--rdk-color-bg-sunken);
+  }
+
+  .rdk-color__format {
+    padding: var(--rdk-space-25) var(--rdk-space-150);
+    border: 0;
+    border-radius: calc(var(--rdk-radius-sm) - 2px);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .rdk-color__format[data-active] {
+    background: var(--rdk-color-bg-surface);
+    color: var(--rdk-color-fg-default);
+    box-shadow: 0 0 0 1px var(--rdk-color-border-default);
+  }
+
+  .rdk-color__format[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
   }
 
   /* It was the only fixed-width element in the column, so the bottom edge was ragged by construction. */
@@ -198,10 +241,11 @@
     color: var(--rdk-color-fg-subtle);
   }
 
+  /* A strip, not a grid: eight steps in five columns left a second row of three and read as an accident.
+     Equal cells fill the row whatever the ramp's length. */
   .rdk-color__swatches {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--rdk-space-100);
+    display: flex;
+    gap: calc(var(--rdk-space-100) * 0.75);
   }
 
   /* The one line a generic picker cannot print: this value is a token, or it is not. */
@@ -218,10 +262,16 @@
     color: var(--rdk-color-fg-subtle);
   }
 
+  .rdk-color__more {
+    color: var(--rdk-color-fg-subtle);
+  }
+
   .rdk-color__swatch-item {
     display: grid;
-    gap: var(--rdk-space-100);
-    padding: var(--rdk-space-100);
+    flex: 1 1 0;
+    min-inline-size: 0;
+    gap: calc(var(--rdk-space-100) * 0.5);
+    padding: calc(var(--rdk-space-100) * 0.5);
     border-radius: var(--rdk-radius-sm);
     outline: none;
     cursor: pointer;

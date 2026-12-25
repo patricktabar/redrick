@@ -31,5 +31,16 @@ when its hex matches one, because what you see is the composite.
 verdict do not fit side by side in a 248px panel. `Value` complements the field — OKLCH normally, the hex
 when the field already writes OKLCH.
 
-`alphaLabel` and `swatchesLabel` are props for the same reason every other string is: a product that
+**Switching is in the field, not next to it.** `formats={['hex','rgb','hsl','oklch']}` puts a switch above
+the input; one entry renders nothing. The format is a view of the value, so the colour never changes when
+you switch — only the syntax does.
+
+**`maxSwatches`** caps what the panel may show, because a twelve-step ramp plus a neutral ladder turns a
+popover into a colour chart. What it hides is counted on the match line (`· +12`) rather than silently cut.
+
+The area is square now, with the corner one step tighter than the panel's: a 12px radius inside a 12px
+inset put two different curves 12px apart. The hue handle is centred on its track — React Aria anchors it
+at the top edge, so it floated 8px above the bar until the CSS said `top: 50%`.
+
+`alphaLabel`, `formatLabel` and `swatchesLabel` are props for the same reason every other string is: a product that
 does not speak English should not inherit ours.
