@@ -188,7 +188,10 @@
 }
 
 .sh-slots > span {
-  padding: 5px 0;
+  overflow: hidden;
+  padding: 5px 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   border-block-end: 1px solid color-mix(in oklab, #1a1512 14%, transparent);
   font-size: 11.5px;
   text-align: center;
@@ -220,25 +223,6 @@
   inline-size: 4px;
   block-size: 4px;
   border-radius: 50%;
-  background: var(--rdk-color-accent-9, #c33a3f);
-}
-
-.sh-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.sh-presets > span {
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  color: var(--rdk-color-fg-muted, #6b625c);
-  background: color-mix(in oklab, #fff 45%, transparent);
-}
-
-.sh-presets > span[data-on] {
-  color: #fff;
   background: var(--rdk-color-accent-9, #c33a3f);
 }
 
@@ -401,9 +385,26 @@
   color: var(--rdk-color-fg-muted, #6b625c);
 }
 
-/* ── the second glass surface: the audit ───────────────────────────────────────────── */
+/* ── the reading side: typography at the top, contrast under it ────────────────────── */
+
+.sh-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-block-size: 0;
+}
+
+.sh-type h6 {
+  margin: 0 0 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rdk-color-fg-muted, #6b625c);
+}
 
 .sh-audit {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-block-size: 0;
@@ -492,33 +493,4 @@
   color: var(--rdk-color-fg-muted, #6b625c);
 }
 
-.sh-tokens {
-  margin-block-start: 16px;
-  padding-block-start: 14px;
-  border-block-start: 1px solid color-mix(in oklab, #1a1512 8%, transparent);
-}
 
-.sh-tokens h6 {
-  margin: 0 0 8px;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--rdk-color-fg-muted, #6b625c);
-}
-
-.sh-token {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding-block: 4px;
-  font-family: var(--rdk-font-family-mono, 'JetBrains Mono', monospace);
-  font-size: 10px;
-  color: var(--rdk-color-fg-muted, #6b625c);
-}
-
-.sh-token b {
-  font-weight: 500;
-  color: var(--rdk-color-fg-default, #1a1512);
-}

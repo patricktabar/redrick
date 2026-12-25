@@ -180,41 +180,6 @@ function Shell() {
             <Knob label='Density · %' value={100} min={80} max={120} step={1} unit='percent' />
           </div>
 
-          <div className='sh-sect'>
-            <h6>Type</h6>
-            <div className='sh-slots'>
-              <span>sans</span>
-              <span>serif</span>
-              <span>mono</span>
-            </div>
-            <div className='sh-roles'>
-              {['Display', 'Headline', 'Title', 'Body', 'Label', 'Code'].map((role, index) => (
-                <span key={role} data-pinned={index === 1 || undefined}>
-                  {role}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className='sh-sect'>
-            <h6>Presets</h6>
-            <div className='sh-presets'>
-              <span data-on>Redrick</span>
-              <span>Atelier</span>
-              <span>Kanagawa</span>
-              <span>Rosé Pine</span>
-              <span>Forest</span>
-              <span>Ember</span>
-              <span>Ocean</span>
-              <span>Plum</span>
-              <span>Slate</span>
-              <span>Sand</span>
-              <span>Crimson</span>
-              <span>Jade</span>
-              <span>Violet</span>
-              <span>Graphite</span>
-            </div>
-          </div>
         </aside>
 
         <main className='sh-stage'>
@@ -375,7 +340,24 @@ function Shell() {
           </section>
         </main>
 
-        <aside className='sh-audit'>
+        <aside className='sh-reader'>
+          <div className='sh-type'>
+            <h6>Type</h6>
+            <div className='sh-slots'>
+              <span>Figtree</span>
+              <span>Source Serif 4</span>
+              <span>JetBrains Mono</span>
+            </div>
+            <div className='sh-roles'>
+              {['Display', 'Headline', 'Title', 'Body', 'Label', 'Code'].map((role, index) => (
+                <span key={role} data-pinned={index === 1 || undefined}>
+                  {role}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className='sh-audit'>
           <div className='sh-audit-head'>
             <h6>Contrast</h6>
             <span>
@@ -400,25 +382,9 @@ function Shell() {
             </Button>
           </div>
 
-          <div className='sh-tokens'>
-            <h6>Tokens · 6 of 412</h6>
-            {[
-              ['--rdk-color-accent-9', '#c33a3f'],
-              ['--rdk-color-accent-11', '#8e3334'],
-              ['--rdk-color-bg-canvas', '#fbf8f2'],
-              ['--rdk-color-bg-raised', '#ffffff'],
-              ['--rdk-color-border-subtle', '#e7ded5'],
-              ['--rdk-color-warning-9', '#c98a24'],
-            ].map(([name, value]) => (
-              <div className='sh-token' key={name}>
-                <span>{name}</span>
-                <b>{value}</b>
-              </div>
-            ))}
-          </div>
-
           <div className='sh-export'>
-            <span>Export is held until the audit passes.</span>
+            <span>Export is held until the audit passes · 412 tokens emitted</span>
+          </div>
           </div>
         </aside>
       </div>
