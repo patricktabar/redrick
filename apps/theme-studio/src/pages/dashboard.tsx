@@ -13,6 +13,8 @@ import { Status, type StatusTone } from '@patricktabar/redrick-react/status';
 import { TagGroup } from '@patricktabar/redrick-react/tag-group';
 import { TimelineList } from '@patricktabar/redrick-react/timeline';
 import { Text } from '@patricktabar/redrick-react/typography';
+import { ColorPicker, type TokenSwatch } from '@patricktabar/redrick-react/color-picker';
+import { bandMap } from '@patricktabar/redrick-themes';
 import { studioToasts } from '../toasts.ts';
 
 /*
@@ -133,7 +135,32 @@ function DashboardSkeleton() {
  * you are here, and the state of the cycle that produced them. Every family on it is one the system
  * ships — no mock markup standing in for a component.
  */
-export function DashboardPage({ loading = false }: { loading?: boolean }) {
+/**
+ * The accent ramp, as the picker's swatches: the same `bandMap` the generator uses, so the label under a
+ * step is the job the step does rather than a number typed twice.
+ */
+function accentSwatches(tokens: Record<string, string>): TokenSwatch[] {
+  return bandMap('accent', 'light')
+    .filter((chip) => chip.job !== 'unassigned')
+    .map((chip) => ({
+      value: tokens[`color.accent.${chip.step}`] ?? '#000000',
+      token: `color.accent.${chip.step}`,
+      ramp: 'accent',
+      step: chip.step,
+    }));
+}
+
+export function DashboardPage({
+  loading = false,
+  accent,
+  tokens,
+  onAccent,
+}: {
+  loading?: boolean;
+  accent?: string;
+  tokens?: Record<string, string>;
+  onAccent?: (value: string) => void;
+}) {
   return (
     <div className='preview'>
       <Page.Root>
@@ -362,6 +389,107 @@ export function DashboardPage({ loading = false }: { loading?: boolean }) {
               </Text>
             </div>
           </section>
+
+          {/*
+            * The seed, in the page rather than only in the rail: a colour is judged on the thing it
+            * paints, and here the ramp under it is the generated one — change the seed and the twelve
+            * steps redraw as you watch.
+            */}
+          {accent && tokens && onAccent ? (
+            <section className='preview-panel accent-card'>
+              <header className='preview-panel-head'>
+                <Text
+                  size='title-sm'
+                  as='strong'
+                >
+                  Accento
+                </Text>
+                <Badge
+                  tone='accent'
+                  size='2xs'
+                >
+                  seed
+                </Badge>
+              </header>
+
+              <div className='accent-card__row'>
+              <ColorPicker.Root
+                value={accent}
+                onChange={(next) => onAccent(next.toString('hex').toLowerCase())}
+                swatches={accentSwatches(tokens)}
+                maxSwatches={11}
+                swatchesLabel='Accent'
+              >
+                <ColorPicker.Trigger>
+                  <ColorPicker.Swatch />
+                  <span>{accent.toUpperCase()}</span>
+                </ColorPicker.Trigger>
+                <ColorPicker.Popover>
+                  <ColorPicker.Group>
+                    <ColorPicker.Area
+                      colorSpace='hsb'
+                      xChannel='saturation'
+                      yChannel='brightness'
+                    >
+                      <ColorPicker.Thumb />
+                    </ColorPicker.Area>
+                    <ColorPicker.Slider
+                      colorSpace='hsb'
+                      channel='hue'
+                      aria-label='Hue'
+                    >
+                      <ColorPicker.SliderTrack>
+                        <ColorPicker.Thumb />
+                      </ColorPicker.SliderTrack>
+                    </ColorPicker.Slider>
+                  </ColorPicker.Group>
+                  <ColorPicker.Group>
+                    <ColorPicker.Field>
+                      <ColorPicker.FieldInput />
+                    </ColorPicker.Field>
+                    <ColorPicker.Readouts>
+                      <ColorPicker.Value />
+                      <ColorPicker.Contrast />
+                    </ColorPicker.Readouts>
+                  </ColorPicker.Group>
+                </ColorPicker.Popover>
+              </ColorPicker.Root>
+
+                {/* The seed on the things it paints: a swatch is a claim, a button is the evidence. */}
+                <div className='accent-card__sample'>
+                  <Button size='sm'>New deploy</Button>
+                  <Button
+                    size='sm'
+                    emphasis='soft'
+                  >
+                    Preview
+                  </Button>
+                  <Badge tone='accent'>accent</Badge>
+                </div>
+              </div>
+
+              <Text
+                size='body-sm'
+                tone='muted'
+                className='accent-card__hint'
+              >
+                Il seed non è uno step: da qui il generatore deriva i dodici.
+              </Text>
+
+              <div
+                className='accent-ramp'
+                aria-hidden='true'
+              >
+                {Array.from({ length: 12 }, (_, index) => index + 1).map((step) => (
+                  <span
+                    key={step}
+                    className='accent-ramp__chip'
+                    style={{ background: tokens[`color.accent.${step}`] ?? 'transparent' }}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <div className='preview-split'>
             <section className='preview-panel'>

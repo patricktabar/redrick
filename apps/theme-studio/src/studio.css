@@ -1658,12 +1658,108 @@ body {
   padding-inline-start: 30px;
 }
 
+/* The picker's trigger takes the whole row: a seed is one control, and its value is the label. */
+.ins__colour-field .rdk-color {
+  inline-size: 100%;
+}
+
+.ins__colour-field .rdk-color__trigger {
+  inline-size: 100%;
+  justify-content: flex-start;
+  font-size: var(--rdk-font-size-label-sm);
+  text-transform: uppercase;
+}
+
 /* The chevron is the state: it points down when the panel is closed and turns when it opens, so the
  * button says what it will do rather than only what it opens. */
+/* The accent card: the trigger on its own line, the twelve generated steps under it as the argument. */
+.accent-card {
+  display: grid;
+  gap: var(--rdk-space-200);
+}
+
+.accent-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rdk-space-200);
+}
+
+.accent-card__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdk-space-150);
+}
+
+.accent-card .rdk-color__trigger {
+  inline-size: fit-content;
+  font-size: var(--rdk-font-size-label-sm);
+  text-transform: uppercase;
+}
+
+.accent-card__hint {
+  margin-block-start: calc(var(--rdk-space-200) * -1);
+}
+
+.accent-ramp {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.accent-ramp__chip {
+  block-size: var(--rdk-space-600);
+  border-radius: var(--rdk-radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-fg-default) 8%, transparent);
+}
+
 .rail__chevron {
   transition: rotate var(--rdk-motion-duration) var(--rdk-motion-ease);
 }
 
-.rail__more[aria-expanded='true'] .rail__chevron {
+.rail__more[aria-expanded='true'] /* The accent card: the trigger on its own line, the twelve generated steps under it as the argument. */
+.accent-card {
+  display: grid;
+  gap: var(--rdk-space-200);
+}
+
+.accent-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rdk-space-200);
+}
+
+.accent-card__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdk-space-150);
+}
+
+.accent-card .rdk-color__trigger {
+  inline-size: fit-content;
+  font-size: var(--rdk-font-size-label-sm);
+  text-transform: uppercase;
+}
+
+.accent-card__hint {
+  margin-block-start: calc(var(--rdk-space-200) * -1);
+}
+
+.accent-ramp {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.accent-ramp__chip {
+  block-size: var(--rdk-space-600);
+  border-radius: var(--rdk-radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-fg-default) 8%, transparent);
+}
+
+.rail__chevron {
   rotate: 180deg;
 }
