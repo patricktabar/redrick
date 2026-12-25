@@ -830,7 +830,7 @@ export function ThemeStudio() {
                   <span
                     className='audit__pair'
                     aria-hidden='true'
-                    style={{ background: pair.bg, color: pair.fg }}
+                    style={{ background: pair.bgValue, color: pair.fgValue }}
                   >
                     Aa
                   </span>

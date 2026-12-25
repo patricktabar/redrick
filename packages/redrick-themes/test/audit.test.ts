@@ -1,3 +1,4 @@
+import { parse, wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 import { auditTheme } from '../src/audit.ts';
 
@@ -50,5 +51,19 @@ describe('auditTheme', () => {
 
   it('throws on a missing token', () => {
     expect(() => auditTheme((path) => (path === 'color.bg.canvas' ? undefined : '#000'))).toThrow(/missing token/);
+  });
+
+  it('carries the resolved colours, not only the paths', () => {
+    // A pair whose consumer paints `pair.bg` gets a transparent swatch and no error: `color.bg.canvas`
+    // is a valid custom-property path and an invalid colour. The swatch that never painted for four
+    // renders was this, read as "pale".
+    const result = auditTheme(theme());
+    for (const pair of result.pairs) {
+      expect(parse(pair.fgValue)).not.toBeUndefined();
+      expect(parse(pair.bgValue)).not.toBeUndefined();
+      expect(pair.fgValue).not.toBe(pair.fg);
+      expect(pair.bgValue).not.toBe(pair.bg);
+      expect(wcagContrast(pair.fgValue, pair.bgValue)).toBeCloseTo(pair.ratio, 10);
+    }
   });
 });
