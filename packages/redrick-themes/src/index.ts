@@ -27,6 +27,7 @@ export {
   rampOf,
   resolveStep,
   stepFor,
+  unassignedRuns,
   unassignedSteps,
   NOT_RAMP_BACKED,
   RAMP_JOBS,
@@ -38,6 +39,7 @@ export {
   type RampRef,
   type StepEntry,
   type StepRef,
+  type StepRun,
   type SurfaceRole,
   type Tone,
 } from './steps.ts';

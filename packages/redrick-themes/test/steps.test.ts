@@ -10,6 +10,7 @@ import {
   STEP,
   stepFor,
   TONES,
+  unassignedRuns,
   unassignedSteps,
   type Tone,
 } from '../src/steps.ts';
@@ -237,6 +238,36 @@ describe('bandMap', () => {
     expect(accent.slice(0, 7).every((chip) => !chip.collapsed)).toBe(true);
     expect(accent.slice(7).every((chip) => chip.collapsed)).toBe(true);
     expect(bandMap('accent', 'light').every((chip) => !chip.collapsed)).toBe(true);
+  });
+
+  it('gives a grayscale accent the neutral ramp it actually aliases', () => {
+    // `aliasAccentRamp` returns `neutral[step]` for 1–7 and `neutral[alias]` for 8–12, so the accent
+    // strip in graphite *is* the neutral strip. Painting its own sparse roles there showed holes at 1
+    // and 2 where the neutral ramp plainly has `raised` and `surface`, and left the collapsed 8–12 block
+    // with an empty last fifth — a strip describing a ramp that does not exist.
+    const graphite = { accentAlias: 12 };
+    const accent = bandMap('accent', 'light', graphite);
+    const neutral = bandMap('neutral', 'light');
+
+    for (let step = 1; step <= 7; step += 1) {
+      expect(accent[step - 1]!.jobs).toEqual(neutral[step - 1]!.jobs);
+    }
+    for (let step = 8; step <= 12; step += 1) {
+      expect(accent[step - 1]!.jobs).toEqual(neutral[11]!.jobs);
+    }
+    expect(accent[11]!.job).not.toBe('unassigned');
+    expect(unassignedRuns('accent', 'light', graphite)).toEqual([{ from: 6, to: 7 }]);
+  });
+
+  it('reports holes as runs, because adjacent holes are one gap', () => {
+    expect(unassignedRuns('neutral', 'light')).toEqual([{ from: 6, to: 7 }]);
+    expect(unassignedRuns('neutral', 'dark')).toEqual([{ from: 7, to: 7 }]);
+    // A leading edge, an interior break and a trailing edge — three gaps of three different kinds.
+    expect(unassignedRuns('accent', 'light')).toEqual([
+      { from: 1, to: 2 },
+      { from: 6, to: 6 },
+      { from: 12, to: 12 },
+    ]);
   });
 
   it('paints the tooltip step only where a scheme uses it', () => {

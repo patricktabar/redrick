@@ -308,6 +308,33 @@ export function bandMap(
   scheme: Scheme,
   family: { accentAlias?: number | undefined } = {},
 ): BandChip[] {
+  const chips = paintRamp(tone, scheme);
+
+  /*
+   * A grayscale family has no second ramp: `aliasAccentRamp` returns `neutral[step]` for 1–7 and
+   * `neutral[alias]` for 8–12, so the accent strip is the neutral strip under another name. Painting the
+   * accent's own sparse roles there would show holes at 1 and 2 where the neutral ramp plainly has
+   * `raised` and `surface` — a strip describing a ramp that does not exist. The collapse follows from
+   * the alias: 8–12 are one colour, so one block.
+   */
+  const alias = family.accentAlias;
+  if (tone === 'accent' && alias !== undefined) {
+    const neutral = paintRamp('neutral', scheme);
+    for (const chip of chips) {
+      const source = chip.step <= 7 ? neutral[chip.step - 1] : neutral[alias - 1];
+      chip.jobs = [...(source?.jobs ?? [])];
+      chip.collapsed = chip.step >= 8;
+    }
+  }
+
+  for (const chip of chips) {
+    chip.jobs.sort((a, b) => (PRIORITY.get(a) ?? 99) - (PRIORITY.get(b) ?? 99));
+    chip.job = chip.jobs[0] ?? 'unassigned';
+  }
+  return chips;
+}
+
+function paintRamp(tone: Tone, scheme: Scheme): BandChip[] {
   const chips: BandChip[] = Array.from({ length: 12 }, (_, index) => ({
     step: index + 1,
     job: 'unassigned',
@@ -326,30 +353,54 @@ export function bandMap(
     if (!chip) continue;
     if (!chip.jobs.includes(job)) chip.jobs.push(job);
   }
-
-  /*
-   * A grayscale family has no second ramp: `aliasAccentRamp` returns `neutral[n]` for steps 8–12, so the
-   * accent's solid/ink region is one colour. Painting five chips there would read as a rendering bug.
-   */
-  const grayscale = family.accentAlias !== undefined;
-  for (const chip of chips) {
-    chip.jobs.sort((a, b) => (PRIORITY.get(a) ?? 99) - (PRIORITY.get(b) ?? 99));
-    chip.job = chip.jobs[0] ?? 'unassigned';
-    chip.collapsed = tone === 'accent' && grayscale && chip.step >= 8;
-  }
   return chips;
 }
 
+/** A stretch of consecutive steps no token claims — what a continuous strip draws as one gap. */
+export interface StepRun {
+  from: number;
+  to: number;
+}
+
 /**
- * The steps one ramp leaves empty in a scheme.
+ * The empty stretches of one ramp, as runs.
+ *
+ * A continuous strip cannot use a flat list: neutral/light leaves 6 *and* 7 empty, and two adjacent
+ * holes are one gap in a colour band, not two. The accent leaves 1–2, 6 and 12 in a chromatic family —
+ * three gaps of three different kinds (a leading edge, an interior break, a trailing edge), which is why
+ * the run is reported as a span rather than a count.
+ *
+ * A grayscale family inherits the neutral ramp's runs, because its accent *is* the neutral ramp.
+ */
+export function unassignedRuns(
+  tone: Tone,
+  scheme: Scheme,
+  family: { accentAlias?: number | undefined } = {},
+): StepRun[] {
+  const runs: StepRun[] = [];
+  for (const chip of bandMap(tone, scheme, family)) {
+    if (chip.job !== 'unassigned') continue;
+    const last = runs.at(-1);
+    if (last && last.to === chip.step - 1) last.to = chip.step;
+    else runs.push({ from: chip.step, to: chip.step });
+  }
+  return runs;
+}
+
+/**
+ * The steps one ramp leaves empty in a scheme, flattened.
  *
  * It takes a tone because the answer differs per ramp — the accent has four holes to the neutral's two
- * — and because the only consumer is a chip's own tooltip, which is never asking about the other ramp.
- * The earlier signature answered "unassigned on both ramps" while its name promised "unassigned", which
+ * — and because the only consumer is the strip itself, which is never asking about the other ramp. The
+ * earlier signature answered "unassigned on both ramps" while its name promised "unassigned", which
  * told anyone reading the accent strip that 1, 2 and 12 were spoken for.
  */
-export function unassignedSteps(tone: Tone, scheme: Scheme): number[] {
-  return bandMap(tone, scheme)
-    .filter((chip) => chip.job === 'unassigned')
-    .map((chip) => chip.step);
+export function unassignedSteps(
+  tone: Tone,
+  scheme: Scheme,
+  family: { accentAlias?: number | undefined } = {},
+): number[] {
+  return unassignedRuns(tone, scheme, family).flatMap((run) =>
+    Array.from({ length: run.to - run.from + 1 }, (_, index) => run.from + index),
+  );
 }
