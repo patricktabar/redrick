@@ -5,7 +5,7 @@ import { Button } from '@patricktabar/redrick-react/button';
 import { SegmentedControl } from '@patricktabar/redrick-react/segmented-control';
 import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
-import { TextField } from '@patricktabar/redrick-react/text-field';
+import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import { I18nProvider, type Key } from 'react-aria-components';
 import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
@@ -108,33 +108,51 @@ function Colour({
         <span className='ins__colour-label'>{label}</span>
         <span className='ins__colour-role'>{role}</span>
       </div>
-      {/* The swatch sits inside the field, not beside it: one control, one border, the same shape the
-        * ColorPicker trigger uses — so a seed and a picked colour look like the same kind of thing. */}
+      {/*
+        The seed is a colour someone has to name, so it gets the real picker rather than a native
+        `<input type="color">`: the same panel a consumer sees, with the field, the readouts and the
+        format control. What the generator moves is the twelve derived steps — never this value.
+      */}
       <div className='ins__colour-field'>
-        <label className='ins__swatch-wrap'>
-          <span
-            className='ins__swatch'
-            style={{ background: valid ? value : 'transparent' }}
-            aria-hidden='true'
-          />
-          <input
-            type='color'
-            className='ins__swatch-input'
-            value={valid ? value : '#000000'}
-            onChange={(event) => onChange(event.target.value)}
-            aria-label={`${label} colour`}
-          />
-        </label>
-        <TextField.Root
-          value={value}
-          onChange={onChange}
-          isInvalid={!valid}
-          size='sm'
-          aria-label={`${label} hex`}
+        <ColorPicker.Root
+          value={valid ? value : '#000000'}
+          onChange={(next) => onChange(next.toString('hex').toLowerCase())}
+          aria-label={`${label} colour`}
         >
-          <TextField.Control />
-          {valid ? null : <TextField.Error>Six-digit hex</TextField.Error>}
-        </TextField.Root>
+          <ColorPicker.Trigger>
+            <ColorPicker.Swatch />
+            <span>{valid ? value.toUpperCase() : 'Invalid'}</span>
+          </ColorPicker.Trigger>
+          <ColorPicker.Popover>
+            <ColorPicker.Group>
+              <ColorPicker.Area
+                colorSpace='hsb'
+                xChannel='saturation'
+                yChannel='brightness'
+              >
+                <ColorPicker.Thumb />
+              </ColorPicker.Area>
+              <ColorPicker.Slider
+                colorSpace='hsb'
+                channel='hue'
+                aria-label='Hue'
+              >
+                <ColorPicker.SliderTrack>
+                  <ColorPicker.Thumb />
+                </ColorPicker.SliderTrack>
+              </ColorPicker.Slider>
+            </ColorPicker.Group>
+            <ColorPicker.Group>
+              <ColorPicker.Field>
+                <ColorPicker.FieldInput />
+              </ColorPicker.Field>
+              <ColorPicker.Readouts>
+                <ColorPicker.Value />
+                <ColorPicker.Contrast />
+              </ColorPicker.Readouts>
+            </ColorPicker.Group>
+          </ColorPicker.Popover>
+        </ColorPicker.Root>
       </div>
     </div>
   );

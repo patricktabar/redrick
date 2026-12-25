@@ -1658,6 +1658,18 @@ body {
   padding-inline-start: 30px;
 }
 
+/* The picker's trigger takes the whole row: a seed is one control, and its value is the label. */
+.ins__colour-field .rdk-color {
+  inline-size: 100%;
+}
+
+.ins__colour-field .rdk-color__trigger {
+  inline-size: 100%;
+  justify-content: flex-start;
+  font-size: var(--rdk-font-size-label-sm);
+  text-transform: uppercase;
+}
+
 /* The chevron is the state: it points down when the panel is closed and turns when it opens, so the
  * button says what it will do rather than only what it opens. */
 .rail__chevron {
