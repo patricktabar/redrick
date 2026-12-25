@@ -112,6 +112,11 @@
         "$value": "{color.neutral.1}"
       }
     },
+    "selection": {
+      "$type": "color",
+      "$value": "{color.fg.default}",
+      "$description": "The mark on the thing you have picked: a cursor on a canvas, a hue track, a chosen swatch. It aliases the ink rather than a ramp step, because the generator nudges fg.default for contrast and a selection ring one increment away from the text it sits beside reads as a mistake. Distinct from focus.ring on purpose: focus is where the keyboard is, selection is what is chosen, and a control can have both at once."
+    },
     "focus": {
       "ring": {
         "$type": "color",

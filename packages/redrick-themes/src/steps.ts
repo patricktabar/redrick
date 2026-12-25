@@ -148,6 +148,8 @@ export const NOT_RAMP_BACKED: Record<string, string> = {
   'chart.categorical': 'synthesised off the accent hue (or the neutral ladder, grayscale) to hold 3:1',
   'color.support.10': 'the label colour: a hue rotated off the accent, not a step',
   'color.fg.label': 'aliases color.support.10 — a step only in a grayscale family',
+  'color.selection':
+    'aliases color.fg.default after its contrast nudge: a selection ring has to equal the ink it sits beside, so it owns no step',
 };
 
 const TEMPLATES = (): Array<[string, StepEntry]> =>

@@ -1,4 +1,5 @@
 @layer rdk.components {
+  /* One column of three groups: the colour, the numbers, the presets. */
   .rdk-color {
     display: grid;
     gap: var(--rdk-space-100);
@@ -31,11 +32,24 @@
     outline-offset: 2px;
   }
 
+  /*
+   * A stated width, not whatever the popover inherits: the area keeps a 2:1 aspect, so the panel was a
+   * letterbox in one container and a portrait slab in another.
+   */
   .rdk-color__popover {
+    display: grid;
+    gap: var(--rdk-space-300);
+    inline-size: calc(248px * var(--rdk-scale-space));
     padding: var(--rdk-space-300);
   }
 
+  .rdk-color__group {
+    display: grid;
+    gap: var(--rdk-space-150);
+  }
+
   .rdk-color__swatch {
+    position: relative;
     inline-size: calc(24px * var(--rdk-scale-space));
     block-size: calc(24px * var(--rdk-scale-space));
     border: 1px solid var(--rdk-color-border-default);
@@ -45,29 +59,36 @@
 
   .rdk-color__area {
     inline-size: 100%;
-    block-size: calc(160px * var(--rdk-scale-space));
+    block-size: auto;
+    aspect-ratio: 2 / 1;
     border-radius: var(--rdk-radius-surface);
+    /* a white corner of the gradient would otherwise dissolve into the panel's own surface */
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-border-strong) 60%, transparent);
   }
 
+  /*
+   * Selection is a shape, not only a colour: a ring in --rdk-color-selection plus an inner hairline.
+   * In graphite selection and focus resolve to the same hex, so colour alone would not tell them apart.
+   */
   .rdk-color__thumb {
     inline-size: calc(16px * var(--rdk-scale-space));
     block-size: calc(16px * var(--rdk-scale-space));
     border: 2px solid var(--rdk-color-bg-surface);
     border-radius: var(--rdk-radius-pill);
     box-shadow:
-      0 0 0 1px var(--rdk-color-border-strong),
+      0 0 0 1px var(--rdk-color-selection),
+      inset 0 0 0 1px color-mix(in oklab, var(--rdk-color-selection) 45%, transparent),
       var(--rdk-elevation-surface);
     forced-color-adjust: none;
   }
 
   .rdk-color__thumb[data-focus-visible] {
     outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   .rdk-color__slider {
     inline-size: 100%;
-    orientation: horizontal;
   }
 
   .rdk-color__track {
@@ -78,11 +99,13 @@
   .rdk-color__field {
     display: flex;
     align-items: center;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-200);
   }
 
+  /* It was the only fixed-width element in the column, so the bottom edge was ragged by construction. */
   .rdk-color__input {
-    inline-size: calc(96px * var(--rdk-scale-space));
+    inline-size: 100%;
+    min-inline-size: 0;
     padding: var(--rdk-space-100) var(--rdk-space-200);
     border: 1px solid var(--rdk-color-border-default);
     border-radius: var(--rdk-radius-sm);
@@ -93,18 +116,83 @@
     text-transform: uppercase;
   }
 
+  .rdk-color__value {
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-label-sm);
+    color: var(--rdk-color-fg-muted);
+    white-space: nowrap;
+  }
+
+  .rdk-color__contrast {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-mono);
+    font-size: var(--rdk-font-size-label-sm);
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-color__contrast > b {
+    font-weight: 500;
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-color__contrast[data-verdict='fail'] > b {
+    color: var(--rdk-color-danger-11);
+  }
+
   .rdk-color__swatches {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--rdk-space-150);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rdk-space-150) var(--rdk-space-100);
   }
 
   .rdk-color__swatch-item {
+    display: grid;
+    gap: var(--rdk-space-100);
+    padding: var(--rdk-space-100);
     border-radius: var(--rdk-radius-sm);
     outline: none;
+    cursor: pointer;
+  }
+
+  .rdk-color__swatch-item .rdk-color__swatch {
+    inline-size: 100%;
+    block-size: calc(24px * var(--rdk-scale-space));
+  }
+
+  .rdk-color__swatch-label {
+    overflow: hidden;
+    font-family: var(--rdk-font-family-mono);
+    /* 10px, not the label-sm token: the strip has to hold "10 · solid-hover" in a 109px column */
+    font-size: calc(10px * var(--rdk-scale-font));
+    color: var(--rdk-color-fg-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rdk-color__swatch-item[data-selected] {
+    box-shadow: 0 0 0 1px var(--rdk-color-selection);
+  }
+
+  .rdk-color__swatch-item[data-selected] .rdk-color__swatch-label {
+    color: var(--rdk-color-fg-default);
+  }
+
+  /* The check is the second, non-chromatic signal: a ring alone is still only a colour. */
+  .rdk-color__swatch-item[data-selected] .rdk-color__swatch::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: calc(11px * var(--rdk-scale-space));
+    line-height: 1;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  .rdk-color__swatch-item[data-focus-visible] {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 2px;
   }
