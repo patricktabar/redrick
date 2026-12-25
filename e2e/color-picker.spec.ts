@@ -71,7 +71,7 @@ test.describe('ColorPicker', () => {
     await page.locator('.rdk-color__trigger').click();
 
     const popover = page.locator('.rdk-color__popover');
-    const solid = popover.locator('.rdk-color__swatch-item', { hasText: '9 · solid' });
+    const solid = popover.locator('.rdk-color__swatch-item[aria-label="color.accent.9"]');
     await solid.click();
 
     await expect(solid).toHaveAttribute('data-selected', 'true');
@@ -109,5 +109,47 @@ test.describe('ColorPicker', () => {
     // #C33A3F on #FBF8F2 is 4.55:1: AA for body text, and the readout has to say so.
     expect(Number.parseFloat(ratio ?? '0')).toBeGreaterThan(4.5);
     await expect(popover.locator('.rdk-color__contrast')).toContainText('AA');
+  });
+
+  test('the field writes the format it is told to, and reads every format it can', async ({ page }) => {
+    await page.goto('/iframe.html?id=pickers-colorpicker--with-alpha&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+
+    const popover = page.locator('.rdk-color__popover');
+    const field = popover.locator('.rdk-color__input');
+    // format='rgb' + alpha: the channel is written, not implied.
+    await expect(field).toHaveValue('rgb(186 69 70 / 0.55)');
+    await expect(popover.locator('.rdk-color__slider--alpha')).toHaveCount(1);
+    // 0.55 over the canvas is not the ink's own ratio: the readout says it composited.
+    await expect(popover.locator('.rdk-color__contrast')).toHaveAttribute('data-composited', 'true');
+
+    // Typing oklch() is parsed even though the field writes rgb(): one parser, four formats.
+    await field.fill('oklch(0.7 0.1 250)');
+    await expect(field).toHaveAttribute('data-format', 'rgb');
+    const value = await popover.locator('.rdk-color__value').textContent();
+    expect(value).toMatch(/^oklch\(0\.70\d 0\.09\d 2[45]\d\.\d\)$/);
+
+    // A colour that matches no swatch is not a token, and the panel says so.
+    await expect(popover.locator('.rdk-color__match')).toHaveAttribute('data-match', 'free');
+
+    // Garbage is refused, and the colour does not move on it.
+    await field.fill('not a colour');
+    await expect(field).toHaveAttribute('data-invalid', 'true');
+    expect(await popover.locator('.rdk-color__value').textContent()).toMatch(/^oklch\(0\.7/);
+  });
+
+  test('the swatches answer what the value is', async ({ page }) => {
+    await page.goto('/iframe.html?id=pickers-colorpicker--two-ramps&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+
+    const popover = page.locator('.rdk-color__popover');
+    await expect(popover.locator('.rdk-color__ramp')).toHaveCount(2);
+    await expect(popover.locator('.rdk-color__match')).toHaveText('color.accent.9');
+
+    await page.goto('/iframe.html?id=pickers-colorpicker--free-value&viewMode=story');
+    await page.locator('.rdk-color__trigger').click();
+    await expect(page.locator('.rdk-color__popover .rdk-color__match')).toHaveText(
+      'not a token — free value',
+    );
   });
 });

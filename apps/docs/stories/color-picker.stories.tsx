@@ -1,7 +1,8 @@
 import { parseColor } from 'react-aria-components';
-import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
+import { ColorPicker, type TokenSwatch } from '@patricktabar/redrick-react/color-picker';
 import { bandMap, generateTheme } from '@patricktabar/redrick-themes';
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ReactNode } from 'react';
 import { useRealCopy } from './real-copy.tsx';
 
 const meta = { title: 'Pickers/ColorPicker' } satisfies Meta;
@@ -9,9 +10,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /*
- * The presets are the accent ramp of a real family, with the job each step does, derived from the step
- * table rather than typed here: `bandMap` owns which step is "borders" and which is "solid", and the
- * generator owns the hex. A square alone says nothing; "9 · solid" is the sentence that makes it a choice.
+ * The swatches are the ramp of a real family, with the job each step does, derived from the step table
+ * rather than typed here: `bandMap` owns which step is "borders" and which is "solid", and the generator
+ * owns the hex. A square alone says nothing; the token id is what lets the picker answer "what is this?"
  */
 const theme = generateTheme({
   id: 'docs',
@@ -30,68 +31,115 @@ const theme = generateTheme({
   fontScale: 1,
 });
 
-const ACCENT_PRESETS = bandMap('accent', 'light')
-  /* A step no token points at is `unassigned`: true, and useless as a preset label. */
-  .filter((chip) => chip.job !== 'unassigned')
-  .map((chip) => ({
-    value: theme.tokens[`color.accent.${chip.step}`] ?? '#000000',
-    label: `${chip.step} · ${chip.job}`,
-  }));
+const ramp = (name: 'accent' | 'neutral'): TokenSwatch[] =>
+  bandMap(name, 'light')
+    /* A step no token points at is `unassigned: true`, and useless as a swatch label. */
+    .filter((chip) => chip.job !== 'unassigned')
+    .map((chip) => ({
+      value: theme.tokens[`color.${name}.${chip.step}`] ?? '#000000',
+      token: `color.${name}.${chip.step}`,
+      ramp: name,
+      step: chip.step,
+      label: name === 'accent' ? `${chip.step}` : `${chip.step}`,
+    }));
 
-export const Playground: Story = {
-  render: () => (
+const ACCENT = ramp('accent');
+const ACCENT_9 = theme.tokens['color.accent.9'] ?? '#c33a3f';
+const SUCCESS_7 = theme.tokens['color.success.7'] ?? '#2f7a52';
+const NEUTRAL = ramp('neutral');
+
+function Shell({
+  children,
+  format,
+  alpha,
+  swatches,
+  defaultValue,
+  label,
+}: {
+  children?: ReactNode;
+  format?: 'hex' | 'rgb' | 'hsl' | 'oklch';
+  alpha?: boolean;
+  swatches?: TokenSwatch[];
+  defaultValue: string;
+  label: string;
+}) {
+  return (
     <div style={{ maxWidth: 260 }}>
       <ColorPicker.Root
-        defaultValue={parseColor('#c33a3f')}
-        presets={ACCENT_PRESETS}
+        defaultValue={parseColor(defaultValue)}
+        format={format}
+        alpha={alpha}
+        swatches={swatches}
       >
-        <ColorPicker.Label>Accent</ColorPicker.Label>
+        <ColorPicker.Label>{label}</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
-          <span>#C33A3F</span>
+          <span>{defaultValue}</span>
         </ColorPicker.Trigger>
         <ColorPicker.Popover>
-              <ColorPicker.Group>
-                <ColorPicker.Area
-                  colorSpace='hsb'
-                  xChannel='saturation'
-                  yChannel='brightness'
-                >
-                  <ColorPicker.Thumb />
-                </ColorPicker.Area>
-                <ColorPicker.Slider
-                  colorSpace='hsb'
-                  channel='hue'
-                  aria-label='Hue'
-                >
-                  <ColorPicker.SliderTrack>
-                    <ColorPicker.Thumb />
-                  </ColorPicker.SliderTrack>
-                </ColorPicker.Slider>
-              </ColorPicker.Group>
-
-              <ColorPicker.Group>
-                <ColorPicker.Field>
-                  <ColorPicker.FieldInput />
-                </ColorPicker.Field>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <ColorPicker.Value />
-                  <ColorPicker.Contrast />
-                </div>
-              </ColorPicker.Group>
+          <ColorPicker.Group>
+            <ColorPicker.Area colorSpace='hsb' xChannel='saturation' yChannel='brightness'>
+              <ColorPicker.Thumb />
+            </ColorPicker.Area>
+            <ColorPicker.Slider colorSpace='hsb' channel='hue' aria-label='Hue'>
+              <ColorPicker.SliderTrack>
+                <ColorPicker.Thumb />
+              </ColorPicker.SliderTrack>
+            </ColorPicker.Slider>
+          </ColorPicker.Group>
+          <ColorPicker.Group>
+            <ColorPicker.Field>
+              <ColorPicker.FieldInput />
+            </ColorPicker.Field>
+            <ColorPicker.Readouts>
+              <ColorPicker.Value />
+              <ColorPicker.Contrast />
+            </ColorPicker.Readouts>
+          </ColorPicker.Group>
+          {children}
         </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>
+  );
+}
+
+/** Hex, one accent ramp: the case where the colour is a token and the picker can say which. */
+export const Playground: Story = {
+  render: () => <Shell defaultValue={ACCENT_9} swatches={ACCENT} label='Accent' />,
+};
+
+/** `format='rgb'` with alpha on: the field writes `rgb(… / a)`, the popover grows an alpha track. */
+export const WithAlpha: Story = {
+  render: () => (
+    <Shell
+      defaultValue='rgba(186, 69, 70, 0.55)'
+      format='rgb'
+      alpha
+      swatches={ACCENT.slice(0, 5)}
+      label='Overlay'
+    />
   ),
+};
+
+/** `format='oklch'`: the field writes the space the palette is built in, and reads it back. */
+export const Oklch: Story = {
+  render: () => <Shell defaultValue={SUCCESS_7} format='oklch' label='Success' />,
+};
+
+/** The state no generic picker has: the value is not a token, and the panel says so. */
+export const FreeValue: Story = {
+  render: () => <Shell defaultValue='#1f6feb' swatches={ACCENT} label='Brand colour' />,
+};
+
+/** Two ramps, grouped, with the neutral ladder underneath the accent one. */
+export const TwoRamps: Story = {
+  render: () => <Shell defaultValue={ACCENT_9} swatches={[...ACCENT, ...NEUTRAL]} label='Accent' />,
 };
 
 export const SwatchesOnly: Story = {
   render: () => (
     <div style={{ maxWidth: 260 }}>
-      <ColorPicker.Root
-        defaultValue={parseColor('#0ea5e9')}
-        presets={ACCENT_PRESETS}
-      >
+      <ColorPicker.Root defaultValue={parseColor('#0ea5e9')} swatches={ACCENT}>
         <ColorPicker.Label>Status colour</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
@@ -114,44 +162,33 @@ function ColorPickerRealContent() {
   const copy = useRealCopy();
   return (
     <div style={{ maxWidth: 260 }}>
-      <ColorPicker.Root
-        defaultValue={parseColor('#b4232f')}
-        presets={ACCENT_PRESETS}
-      >
+      <ColorPicker.Root defaultValue={parseColor('#b4232f')} swatches={ACCENT}>
         <ColorPicker.Label>{copy.colors.label}</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
           <span>#B4232F</span>
         </ColorPicker.Trigger>
         <ColorPicker.Popover>
-              <ColorPicker.Group>
-                <ColorPicker.Area
-                  colorSpace='hsb'
-                  xChannel='saturation'
-                  yChannel='brightness'
-                >
-                  <ColorPicker.Thumb />
-                </ColorPicker.Area>
-                <ColorPicker.Slider
-                  colorSpace='hsb'
-                  channel='hue'
-                  aria-label='Hue'
-                >
-                  <ColorPicker.SliderTrack>
-                    <ColorPicker.Thumb />
-                  </ColorPicker.SliderTrack>
-                </ColorPicker.Slider>
-              </ColorPicker.Group>
+          <ColorPicker.Group>
+            <ColorPicker.Area colorSpace='hsb' xChannel='saturation' yChannel='brightness'>
+              <ColorPicker.Thumb />
+            </ColorPicker.Area>
+            <ColorPicker.Slider colorSpace='hsb' channel='hue' aria-label='Hue'>
+              <ColorPicker.SliderTrack>
+                <ColorPicker.Thumb />
+              </ColorPicker.SliderTrack>
+            </ColorPicker.Slider>
+          </ColorPicker.Group>
 
-              <ColorPicker.Group>
-                <ColorPicker.Field>
-                  <ColorPicker.FieldInput />
-                </ColorPicker.Field>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <ColorPicker.Value />
-                  <ColorPicker.Contrast />
-                </div>
-              </ColorPicker.Group>
+          <ColorPicker.Group>
+            <ColorPicker.Field>
+              <ColorPicker.FieldInput />
+            </ColorPicker.Field>
+            <ColorPicker.Readouts>
+              <ColorPicker.Value />
+              <ColorPicker.Contrast />
+            </ColorPicker.Readouts>
+          </ColorPicker.Group>
         </ColorPicker.Popover>
       </ColorPicker.Root>
     </div>

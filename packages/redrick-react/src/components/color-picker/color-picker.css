@@ -92,8 +92,25 @@
   }
 
   .rdk-color__track {
+    position: relative;
     block-size: calc(16px * var(--rdk-scale-space));
     border-radius: var(--rdk-radius-pill);
+  }
+
+  /* An alpha track over a flat surface is a lie: the checkerboard is what makes the channel legible. */
+  .rdk-color__slider--alpha .rdk-color__track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(45deg, var(--rdk-color-border-default) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--rdk-color-border-default) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--rdk-color-border-default) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--rdk-color-border-default) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
   }
 
   .rdk-color__field {
@@ -112,11 +129,32 @@
     background: var(--rdk-color-bg-surface);
     color: var(--rdk-color-fg-default);
     font-family: var(--rdk-font-family-mono);
+    /* No text-transform: the field now writes rgb(), hsl() and oklch() too, and uppercasing a
+       function name is not a style, it is a different string to parse. */
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-color__input[data-invalid] {
+    border-color: var(--rdk-color-danger-8);
+  }
+
+  /* Two rows, not two columns: an oklch() string and a verdict do not fit in 224px on one line. */
+  .rdk-color__readouts {
+    display: grid;
+    gap: calc(var(--rdk-space-100) * 0.5);
+  }
+
+  .rdk-color__group-label {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: var(--rdk-color-fg-subtle);
   }
 
   .rdk-color__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--rdk-font-family-mono);
     font-size: var(--rdk-font-size-label-sm);
     color: var(--rdk-color-fg-muted);
@@ -141,10 +179,43 @@
     color: var(--rdk-color-danger-11);
   }
 
+  .rdk-color__swatches-group {
+    display: grid;
+    gap: var(--rdk-space-200);
+  }
+
+  /* One ramp per row: five steps across, seven steps across would be 11px labels. */
+  .rdk-color__ramp {
+    display: grid;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-color__ramp-label {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rdk-color-fg-subtle);
+  }
+
   .rdk-color__swatches {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--rdk-space-150) var(--rdk-space-100);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--rdk-space-100);
+  }
+
+  /* The one line a generic picker cannot print: this value is a token, or it is not. */
+  .rdk-color__match {
+    font-family: var(--rdk-font-family-mono);
+    font-size: calc(10px * var(--rdk-scale-font));
+    color: var(--rdk-color-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-color__match[data-match='free'] {
+    color: var(--rdk-color-fg-subtle);
   }
 
   .rdk-color__swatch-item {
@@ -158,7 +229,11 @@
 
   .rdk-color__swatch-item .rdk-color__swatch {
     inline-size: 100%;
-    block-size: calc(24px * var(--rdk-scale-space));
+    block-size: calc(22px * var(--rdk-scale-space));
+  }
+
+  .rdk-color__swatch-label {
+    text-align: center;
   }
 
   .rdk-color__swatch-label {
@@ -189,7 +264,8 @@
     font-size: calc(11px * var(--rdk-scale-space));
     line-height: 1;
     color: #fff;
-    mix-blend-mode: difference;
+    /* A halo instead of difference blending: on a mid red the blend gave a grey tick. */
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.55);
   }
 
   .rdk-color__swatch-item[data-focus-visible] {

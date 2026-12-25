@@ -1,19 +1,16 @@
 import {
   Button as RACButton,
   ColorArea as RACColorArea,
-  ColorField as RACColorField,
   ColorPicker as RACColorPicker,
   ColorSlider as RACColorSlider,
   ColorSwatch as RACColorSwatch,
   ColorSwatchPicker as RACColorSwatchPicker,
   ColorSwatchPickerItem as RACColorSwatchPickerItem,
   ColorThumb as RACColorThumb,
-  Input as RACInput,
   Label as RACLabel,
   SliderTrack as RACSliderTrack,
   type ButtonProps,
   type ColorAreaProps,
-  type ColorFieldProps,
   type ColorPickerProps,
   type ColorSliderProps,
   type ColorSwatchPickerItemProps,
@@ -36,6 +33,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
   type RefObject,
@@ -59,10 +57,25 @@ import './color-picker.css';
  * A `DialogTrigger` around the whole picker would have bound every pressable inside the
  * popover — the preset swatches included — to the trigger's onPress.
  */
-export interface ColorPreset {
+export type ColorFormat = 'hex' | 'rgb' | 'hsl' | 'oklch';
+
+/**
+ * A swatch the caller hands us, carrying the identity of the token it came from.
+ *
+ * The colour alone is enough to paint a square; the token is what lets the picker say *which* token
+ * the current value is, group nine steps under the ramp they belong to, and — the part no generic
+ * colour picker can do — tell the user when their choice is not a token at all.
+ */
+export interface TokenSwatch {
   /** Any CSS colour the field accepts: hex is the one the generator emits. */
   value: string;
-  /** The step and the job — "9 · solid". A square alone says nothing. */
+  /** `color.accent.9`. Optional: a swatch can be a plain colour with a label. */
+  token?: string;
+  /** `accent`. Swatches sharing a ramp are grouped under it, in insertion order. */
+  ramp?: string;
+  /** 9, for ordering and for the label when none is given. */
+  step?: number;
+  /** Overrides the label derived from step and token. */
   label?: string;
 }
 
@@ -72,8 +85,12 @@ interface Overlay {
   triggerRef: RefObject<HTMLButtonElement | null>;
   registerTrigger: (node: HTMLButtonElement | null) => void;
   triggerId: string;
-  presets?: ColorPreset[];
-  presetsLabel: string;
+  inputId: string;
+  swatches?: TokenSwatch[];
+  swatchesLabel: string;
+  format: ColorFormat;
+  alpha: boolean;
+  alphaLabel: string;
   color: Color;
   setColor: (color: Color) => void;
 }
@@ -85,13 +102,26 @@ const OverlayContext = createContext<Overlay | null>(null);
 const Root = ({
   className,
   children,
-  presets,
-  presetsLabel = 'Presets',
+  swatches,
+  swatchesLabel = 'Swatches',
+  format = 'hex',
+  alpha = false,
+  alphaLabel = 'Alpha',
   defaultValue,
   value,
   onChange,
   ...props
-}: ColorPickerProps & { className?: string; presets?: ColorPreset[]; presetsLabel?: string }) => {
+}: ColorPickerProps & {
+  className?: string;
+  swatches?: TokenSwatch[];
+  swatchesLabel?: string;
+  /** How the field writes the colour. What it *reads* is every format in `parseColorInput`. */
+  format?: ColorFormat;
+  /** Turns on the alpha channel: the field writes `/ a`, the popover grows an alpha track. */
+  alpha?: boolean;
+  /** The alpha track's name, for a product that does not speak English. */
+  alphaLabel?: string;
+}) => {
   const [isOpen, setOpen] = useState(false);
   const [inner, setInner] = useState<Color>(() => toColor(value ?? defaultValue ?? '#000000'));
   const color = value === undefined ? inner : toColor(value);
@@ -105,12 +135,39 @@ const Root = ({
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const triggerId = useId();
+  const inputId = useId();
   const registerTrigger = useCallback((node: HTMLButtonElement | null) => {
     triggerRef.current = node;
   }, []);
   const overlay = useMemo(
-    () => ({ isOpen, setOpen, triggerRef, registerTrigger, triggerId, presets, presetsLabel, color, setColor }),
-    [isOpen, registerTrigger, triggerId, presets, presetsLabel, color, setColor],
+    () => ({
+      isOpen,
+      setOpen,
+      triggerRef,
+      registerTrigger,
+      triggerId,
+      inputId,
+      swatches,
+      swatchesLabel,
+      format,
+      alpha,
+      alphaLabel,
+      color,
+      setColor,
+    }),
+    [
+      isOpen,
+      registerTrigger,
+      triggerId,
+      inputId,
+      swatches,
+      swatchesLabel,
+      format,
+      alpha,
+      alphaLabel,
+      color,
+      setColor,
+    ],
   );
 
   return (
@@ -132,9 +189,11 @@ const Root = ({
 };
 
 const Label = forwardRef<HTMLLabelElement, LabelProps>(function ColorPickerLabel({ className, ...props }, ref) {
+  const overlay = useContext(OverlayContext);
   return (
     <RACLabel
       ref={ref}
+      htmlFor={props.htmlFor ?? overlay?.inputId}
       data-rdk-part={markedName('rdk-color__label')}
       className={cx('rdk-color__label', className)}
       {...props}
@@ -184,7 +243,20 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
   // React Aria's own DialogTrigger names the overlay by the trigger; keep that fallback so the
   // dialog role the popover takes on is not unnamed, and leave an explicit label alone.
   const name = labelledBy ?? (props['aria-label'] ? undefined : overlay?.triggerId);
-  const presets = overlay?.presets;
+  const swatches = overlay?.swatches;
+  const current = overlay?.color.toString('hex').toLowerCase() ?? '';
+
+  // One line under the swatches: the token this value *is*, or the plain truth that it is none.
+  // A translucent colour is not a token even when its hex matches one: what you see is the composite.
+  const opaque = (overlay?.color.getChannelValue('alpha') ?? 1) === 1;
+  const matched = (opaque ? swatches : undefined)?.find((swatch) => {
+    try {
+      return toColor(swatch.value).toString('hex').toLowerCase() === current;
+    } catch {
+      return false;
+    }
+  });
+  const ramps = swatches ? [...new Set(swatches.map((swatch) => swatch.ramp ?? ''))] : [];
 
   return (
     <RPopover.Root
@@ -201,33 +273,80 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
       {...props}
     >
       {children as ReactNode}
-      {presets?.length ? (
-        <RACColorSwatchPicker
-          aria-label={overlay?.presetsLabel}
-          value={overlay?.color}
-          onChange={(next) => {
-            if (next) overlay?.setColor(toColor(next));
-          }}
-          data-rdk-part={markedName('rdk-color__swatches')}
-          className='rdk-color__swatches'
-        >
-          {presets.map((preset) => (
-            <RACColorSwatchPickerItem
-              key={preset.value}
-              color={preset.value}
-              data-rdk-part={markedName('rdk-color__swatch-item')}
-              data-rdk-focus='control'
-              className='rdk-color__swatch-item'
+      {overlay?.alpha ? (
+        <Group>
+          <span className='rdk-color__group-label'>
+            alpha · {Math.round((overlay.color.getChannelValue('alpha')) * 100)}%
+          </span>
+          <Slider
+            channel='alpha'
+            aria-label={overlay.alphaLabel}
+            data-channel='alpha'
+            className='rdk-color__slider--alpha'
+          >
+            <SliderTrack>
+              <Thumb />
+            </SliderTrack>
+          </Slider>
+        </Group>
+      ) : null}
+      {swatches?.length ? (
+        <div className='rdk-color__swatches-group' data-rdk-part={markedName('rdk-color__swatches-group')}>
+          {ramps.map((ramp) => (
+            <div
+              key={ramp || 'free'}
+              className='rdk-color__ramp'
+              data-rdk-part={markedName('rdk-color__ramp')}
+              data-ramp={ramp || undefined}
             >
-              <RACColorSwatch className='rdk-color__swatch' />
-              {preset.label ? <span className='rdk-color__swatch-label'>{preset.label}</span> : null}
-            </RACColorSwatchPickerItem>
+              {/* One ramp does not need naming: the field above it already says which colour this is. */}
+              {ramp && ramps.length > 1 ? <span className='rdk-color__ramp-label'>{ramp}</span> : null}
+              <RACColorSwatchPicker
+                aria-label={ramp ? `${overlay?.swatchesLabel}: ${ramp}` : overlay?.swatchesLabel}
+                value={overlay?.color}
+                onChange={(next) => {
+                  if (next) overlay?.setColor(toColor(next));
+                }}
+                data-rdk-part={markedName('rdk-color__swatches')}
+                className='rdk-color__swatches'
+              >
+                {swatches
+                  .filter((swatch) => (swatch.ramp ?? '') === ramp)
+                  .map((swatch) => (
+                    <SwatchItem key={swatch.token ?? swatch.value} swatch={swatch} />
+                  ))}
+              </RACColorSwatchPicker>
+            </div>
           ))}
-        </RACColorSwatchPicker>
+          <p
+            className='rdk-color__match'
+            data-rdk-part={markedName('rdk-color__match')}
+            data-match={matched ? 'token' : 'free'}
+          >
+            {matched ? (matched.token ?? matched.label ?? 'token') : 'not a token — free value'}
+          </p>
+        </div>
       ) : null}
     </RPopover.Root>
   );
 });
+
+function SwatchItem({ swatch }: { swatch: TokenSwatch }) {
+  const label = swatch.label ?? (swatch.step !== undefined ? `${swatch.step}` : undefined);
+  return (
+    <RACColorSwatchPickerItem
+      color={swatch.value}
+      data-rdk-part={markedName('rdk-color__swatch-item')}
+      data-rdk-focus='control'
+      data-token={swatch.token}
+      className='rdk-color__swatch-item'
+      aria-label={swatch.token ?? swatch.label ?? swatch.value}
+    >
+      <RACColorSwatch className='rdk-color__swatch' />
+      {label ? <span className='rdk-color__swatch-label'>{label}</span> : null}
+    </RACColorSwatchPickerItem>
+  );
+}
 
 const Area = forwardRef<HTMLDivElement, ColorAreaProps>(function ColorPickerArea({ className, ...props }, ref) {
   return (
@@ -292,30 +411,76 @@ const SliderTrack = forwardRef<HTMLDivElement, SliderTrackProps>(function ColorP
   );
 });
 
-const Field = forwardRef<HTMLDivElement, ColorFieldProps>(function ColorPickerField({ className, ...props }, ref) {
+/**
+ * A field that writes one format and reads several.
+ *
+ * React Aria's `ColorField` is hex-only by construction — `channel` switches it to a single channel of
+ * a colour space, not to a format — so a picker that speaks `rgb()`, `hsl()` and `oklch()` cannot use
+ * it. What is kept from it is the shape: a label, an input, an invalid state. What is added is the
+ * parser: whatever the user types is parsed on the way in, and the colour is written back out in the
+ * format the caller chose.
+ */
+const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function ColorPickerField(
+  { className, ...props },
+  ref,
+) {
   return (
-    <RACColorField
+    <div
       ref={ref}
       data-rdk-part={markedName('rdk-color__field')}
-      className={(renderProps) =>
-        cx('rdk-color__field', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={cx('rdk-color__field', className)}
       {...props}
     />
   );
 });
 
-const FieldInput = forwardRef<HTMLInputElement, InputProps>(function ColorPickerFieldInput(
-  { className, ...props },
+const FieldInput = forwardRef<
+  HTMLInputElement,
+  Omit<InputProps, 'className' | 'style'> & { className?: string; style?: CSSProperties }
+>(function ColorPickerFieldInput(
+  { className, onChange, onFocus, onBlur, ...props },
   ref,
 ) {
+  const overlay = useContext(OverlayContext);
+  const color = overlay?.color;
+  const format = overlay?.format ?? 'hex';
+  const alpha = overlay?.alpha ?? false;
+  const written = color ? writeColor(color, format, alpha) : '';
+  // The draft is the user's text while the caret is inside; with no draft the colour is the source of
+  // truth, so dragging the area rewrites the field and blurring throws the draft away.
+  const [draft, setDraft] = useState<string | null>(null);
+  const text = draft ?? written;
+
+  const parsed = parseColorInput(text, alpha);
+  const invalid = text.trim().length > 0 && parsed === null;
+
   return (
-    <RACInput
+    <input
       ref={ref}
+      id={overlay?.inputId}
+      type='text'
+      spellCheck={false}
+      autoComplete='off'
+      aria-invalid={invalid || undefined}
+      value={text}
+      onFocus={(event) => {
+        onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        setDraft(null);
+        onBlur?.(event);
+      }}
+      onChange={(event) => {
+        const next = event.target.value;
+        setDraft(next);
+        const colour = parseColorInput(next, alpha);
+        if (colour) overlay?.setColor(colour);
+        onChange?.(event);
+      }}
       data-rdk-part={markedName('rdk-color__input')}
-      className={(renderProps) =>
-        cx('rdk-color__input', typeof className === 'function' ? className(renderProps) : className)
-      }
+      data-format={format}
+      data-invalid={invalid || undefined}
+      className={cx('rdk-color__input', className)}
       {...props}
     />
   );
@@ -382,6 +547,169 @@ const Group = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
   );
 });
 
+/* ── formats: what the field can read, and how it writes one of them ───────────────── */
+
+const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
+
+/** Oklab to linear sRGB: the inverse of `toOklch`, so `oklch()` is a format we can read. */
+function fromOklch(l: number, c: number, h: number): [number, number, number] {
+  const radians = (h * Math.PI) / 180;
+  const a = c * Math.cos(radians);
+  const b = c * Math.sin(radians);
+  const l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s_ = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const r = 4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_;
+  const g = -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_;
+  const bb = -0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_;
+  const encode = (channel: number): number => {
+    const v = clamp01(channel);
+    const srgb = v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+    return Math.round(clamp01(srgb) * 255);
+  };
+  return [encode(r), encode(g), encode(bb)];
+}
+
+/**
+ * One parser for every format the field accepts. React Aria's `parseColor` covers hex, `rgb()` and
+ * `hsl()`; `oklch()` is converted here to `rgb()` before it is handed over, which keeps the colour
+ * object identical whichever way the value was typed.
+ */
+export function parseColorInput(text: string, alpha = false): Color | null {
+  const value = text.trim().toLowerCase();
+  if (!value) return null;
+
+  const oklch = value.match(/^oklch\(([^)]+)\)$/);
+  if (oklch) {
+    const [channels, alphaPart] = oklch[1]!.split('/');
+    const parts = channels!.trim().split(/\s+/).map((part) => Number.parseFloat(part));
+    if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
+    const [r, g, b] = fromOklch(parts[0]!, parts[1]!, parts[2]!);
+    const a = alphaPart ? Number.parseFloat(alphaPart) : alpha ? 1 : 1;
+    if (!Number.isFinite(a)) return null;
+    try {
+      return parseColorString(alpha || alphaPart ? `rgba(${r}, ${g}, ${b}, ${clamp01(a)})` : `rgb(${r}, ${g}, ${b})`);
+    } catch {
+      return null;
+    }
+  }
+
+  // React Aria's parser reads hex and rgb() only, so hsl() is converted here for the same reason
+  // oklch() is: the colour object must be identical whichever format was typed.
+  const hsl = value.match(/^hsla?\(([^)]+)\)$/);
+  if (hsl) {
+    const [channels, alphaPart] = hsl[1]!.split('/');
+    const parts = channels!.trim().split(/[\s,]+/).filter(Boolean).map(Number.parseFloat);
+    if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
+    const [r, g, b] = fromHsl(parts[0]!, parts[1]!, parts[2]!);
+    const raw = alphaPart ? Number.parseFloat(alphaPart) : (parts[3] ?? 1);
+    if (!Number.isFinite(raw)) return null;
+    try {
+      return parseColorString(`rgba(${r}, ${g}, ${b}, ${clamp01(raw)})`);
+    } catch {
+      return null;
+    }
+  }
+
+  // React Aria reads rgb() only with commas; the field writes the modern space-and-slash form, so it
+  // is normalised here rather than written in a syntax we cannot read back.
+  const rgb = value.match(/^rgba?\(([^)]+)\)$/);
+  if (rgb) {
+    const [channels, alphaPart] = rgb[1]!.split('/');
+    const parts = channels!.trim().split(/[\s,]+/).filter(Boolean).map(Number.parseFloat);
+    if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
+    // `rgba(r, g, b, a)` puts the alpha fourth; `rgb(r g b / a)` puts it after the slash.
+    const raw = alphaPart ? Number.parseFloat(alphaPart) : (parts[3] ?? 1);
+    if (!Number.isFinite(raw)) return null;
+    try {
+      return parseColorString(`rgba(${parts[0]}, ${parts[1]}, ${parts[2]}, ${clamp01(raw)})`);
+    } catch {
+      return null;
+    }
+  }
+
+  if (!/^#([0-9a-f]{3,8})$/.test(value)) return null;
+  try {
+    return parseColorString(value);
+  } catch {
+    return null;
+  }
+}
+
+/** HSL, percentages and degrees, to 0..255. */
+function fromHsl(h: number, s: number, l: number): [number, number, number] {
+  const saturation = clamp01(s / 100);
+  const lightness = clamp01(l / 100);
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const hue = (((h % 360) + 360) % 360) / 60;
+  const x = chroma * (1 - Math.abs((hue % 2) - 1));
+  const [r1, g1, b1] =
+    hue < 1
+      ? [chroma, x, 0]
+      : hue < 2
+        ? [x, chroma, 0]
+        : hue < 3
+          ? [0, chroma, x]
+          : hue < 4
+            ? [0, x, chroma]
+            : hue < 5
+              ? [x, 0, chroma]
+              : [chroma, 0, x];
+  const m = lightness - chroma / 2;
+  return [r1!, g1!, b1!].map((channel) => Math.round(clamp01(channel + m) * 255)) as [
+    number,
+    number,
+    number,
+  ];
+}
+
+/** Takes a 0..1 channel, writes two hex digits. */
+const hex2 = (value: number): string =>
+  Math.round(clamp01(value) * 255).toString(16).padStart(2, '0');
+
+/** The colour in the format the caller asked for, with the alpha channel only when it is enabled. */
+export function writeColor(color: Color, format: ColorFormat, alpha: boolean): string {
+  const [r, g, b] = (['red', 'green', 'blue'] as const).map((channel) =>
+    color.getChannelValue(channel) / 255,
+  ) as [number, number, number];
+  const a = color.getChannelValue('alpha');
+  const withAlpha = alpha && a < 1;
+  const suffix = withAlpha ? ` / ${Number(a.toFixed(2))}` : '';
+
+  switch (format) {
+    case 'rgb':
+      return `rgb(${Math.round(r * 255)} ${Math.round(g * 255)} ${Math.round(b * 255)}${suffix})`;
+    case 'hsl': {
+      const hsl = color.toFormat('hsl');
+      const hue = Math.round(hsl.getChannelValue('hue'));
+      const saturation = Math.round(hsl.getChannelValue('saturation'));
+      const lightness = Math.round(hsl.getChannelValue('lightness'));
+      return `hsl(${hue} ${saturation}% ${lightness}%${suffix})`;
+    }
+    case 'oklch': {
+      const { l, c, h } = toOklch([r * 255, g * 255, b * 255]);
+      return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)}${suffix})`;
+    }
+    default:
+      return `#${hex2(r)}${hex2(g)}${hex2(b)}${withAlpha ? hex2(a) : ''}`;
+  }
+}
+
+/** The row the two readouts sit in: the value shrinks, the verdict does not. */
+const Readouts = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function ColorPickerReadouts(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      data-rdk-part={markedName('rdk-color__readouts')}
+      className={cx('rdk-color__readouts', className)}
+      {...props}
+    />
+  );
+});
+
 /* ── the two readouts: what this colour is, and what it costs on the page ──────────── */
 
 function rgbOf(value: string): [number, number, number] | null {
@@ -441,15 +769,18 @@ const Value = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerValu
   { color, className, ...props },
   ref,
 ) {
-  const fromContext = useContext(OverlayContext)?.color;
-  const current = color ?? fromContext;
+  const overlay = useContext(OverlayContext);
+  const current = color ?? overlay?.color;
   const rgb = current ? rgbOf(current.toString('hex')) : null;
-  const text = rgb
-    ? (() => {
-        const { l, c, h } = toOklch(rgb);
-        return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
-      })()
-    : '—';
+  // The reader says what the field does not: OKLCH normally, the hex when the field already writes OKLCH.
+  const text = !rgb
+    ? '—'
+    : overlay?.format === 'oklch'
+      ? `#${(current ?? toColor('#000000')).toString('hex').replace('#', '')}`
+      : (() => {
+          const { l, c, h } = toOklch(rgb);
+          return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
+        })();
   return (
     <span
       ref={ref}
@@ -490,8 +821,19 @@ const Contrast = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerC
     setCanvas(getComputedStyle(node).getPropertyValue('--rdk-color-bg-canvas').trim());
   }, []);
 
-  const foreground = current ? rgbOf(current.toString('hex')) : null;
+  const raw = current ? rgbOf(current.toString('hex')) : null;
   const background = canvas ? rgbOf(canvas) : null;
+  const alpha = current ? current.getChannelValue('alpha') : 1;
+  // A translucent colour has no ratio of its own: it has the ratio of the colour it becomes on the
+  // canvas. Measuring the raw channels would report a figure nobody can see.
+  const foreground =
+    raw && background && alpha < 1
+      ? (raw.map((channel, index) => channel * alpha + background![index]! * (1 - alpha)) as [
+          number,
+          number,
+          number,
+        ])
+      : raw;
   const ratio = foreground && background ? contrastRatio(foreground, background) : null;
   const verdict = ratio === null ? null : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : 'fails';
 
@@ -500,11 +842,12 @@ const Contrast = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerC
       ref={setRefs}
       data-rdk-part={markedName('rdk-color__contrast')}
       data-verdict={verdict === 'fails' ? 'fail' : verdict ? 'pass' : undefined}
+      data-composited={alpha < 1 ? 'true' : undefined}
       className={cx('rdk-color__contrast', className)}
       {...props}
     >
       <b>{ratio === null ? '—' : `${ratio.toFixed(2)}:1`}</b>
-      <span>{verdict ?? 'on canvas'}</span>
+      <span>{verdict ?? 'on canvas'}{alpha < 1 ? ' · composited' : ''}</span>
     </span>
   );
 });
@@ -526,6 +869,7 @@ export const ColorPicker = {
   SwatchPicker,
   SwatchPickerItem,
   Group,
+  Readouts,
   Value,
   Contrast,
 };
