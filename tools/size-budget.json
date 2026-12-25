@@ -41,10 +41,10 @@
     "assets": 6144
   },
   "redrick-themes": {
-    "js": 11264,
+    "js": 17408,
     "css": 0,
-    "assets": 8192,
-    "note": "js 10.0k -> 11.0k for per-role families: schema.js +614 B (the 17-role enum and the partial record), emit.js +599 B (the role map and the per-role declarations), measured 10,879 gzip. Every theme without `roles` emits byte-identical CSS, which the PR compares against the previous dist."
+    "assets": 12288,
+    "note": "js 10.0k -> 11.0k for per-role families: schema.js +614 B (the 17-role enum and the partial record), emit.js +599 B (the role map and the per-role declarations), measured 10,879 gzip. Every theme without `roles` emits byte-identical CSS, which the PR compares against the previous dist. js 11.0k -> 17.0k and assets 8.0k -> 12.0k for the step table: steps.js is a new 5,407 B file (the STEP/JOB_OF tables, bandMap, paintRamp, unassignedRuns, resolveContrast) and steps.d.ts is 3,420 B of exported types, which land in the assets bucket; emit.js grows by the nudge recorder. Measured 16,700 js and 11,400 assets gzip. 2,930 B of steps.js is its own doc comments — a consumer's minifier drops them, the tarball carries them, so `removeComments` in tsconfig.build.json is the lever if this needs to come back down."
   },
   "redrick-tokens": {
     "js": 4096,
