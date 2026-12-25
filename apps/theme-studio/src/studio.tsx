@@ -980,7 +980,14 @@ export function ThemeStudio() {
               <div className='canvas__inner'>
                 <I18nProvider locale='it-IT'>
                 {tab === 'page' && page === 'console' ? <PagePreview loading={loading} /> : null}
-                {tab === 'page' && page === 'dashboard' ? <DashboardPage loading={loading} /> : null}
+                {tab === 'page' && page === 'dashboard' ? (
+                  <DashboardPage
+                    loading={loading}
+                    accent={state.accent}
+                    tokens={theme.tokens}
+                    onAccent={set('accent')}
+                  />
+                ) : null}
                 {tab === 'page' && page === 'settings' ? <SettingsPage loading={loading} /> : null}
                 {tab === 'components' ? <GalleryTab /> : null}
                 {tab === 'icons' ? <IconsTab /> : null}
