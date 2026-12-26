@@ -1,5 +1,11 @@
 # @patricktabar/redrick-react-charts
 
+## 0.30.0
+
+### Patch Changes
+
+- @patricktabar/redrick-tokens@0.30.0
+
 ## 0.29.0
 
 ### Patch Changes
