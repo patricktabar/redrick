@@ -1,29 +1,14 @@
 #!/usr/bin/env node
 /**
- * Every published `dist/` starts empty.
+ * A build owns its dist. What a previous build left there is not this build's output, and `dist` is
+ * gitignored, so nothing else removes it: 43 theme stylesheets sat in `dist` where 29 were produced,
+ * inflated the size gate by 43k and would have shipped in any local `pnpm pack`.
  *
- * The generators write files and never delete the ones they stop writing, so a family or a theme that is
- * removed leaves its CSS behind: the size budget then measures ghosts, a local `pnpm pack` ships them, and CI —
- * which always starts from a fresh clone — disagrees with the machine you publish from. Tokens carried `carbon`
- * and `vercel` themes for weeks after both families were dropped, which read as a 25k CSS regression that only
- * existed on one laptop.
- *
- * Turbo restores cached `dist/**` outputs after this runs, so a cache hit still gets its files.
+ * Called from each published package's `build` script, before the compiler runs.
  */
-import { readdirSync, rmSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const packages = join(ROOT, 'packages');
-
-let removed = 0;
-for (const entry of readdirSync(packages, { withFileTypes: true })) {
-  if (!entry.isDirectory()) continue;
-  const dist = join(packages, entry.name, 'dist');
-  if (!existsSync(dist)) continue;
-  rmSync(dist, { recursive: true, force: true });
-  removed += 1;
+for (const target of process.argv.slice(2).length ? process.argv.slice(2) : ['dist']) {
+  rmSync(join(process.cwd(), target), { recursive: true, force: true });
 }
-
-console.log(`[clean] removed ${removed} dist director${removed === 1 ? 'y' : 'ies'}`);

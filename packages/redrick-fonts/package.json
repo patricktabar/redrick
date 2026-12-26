@@ -59,7 +59,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node ../../tools/clean-dist.mjs && node build.mjs"
   },
   "license": "MIT",
   "keywords": [
