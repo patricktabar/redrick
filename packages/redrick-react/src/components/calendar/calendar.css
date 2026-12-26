@@ -62,6 +62,10 @@
   }
 
   .rdk-calendar__grid {
+    /* Seven equal columns at any container width. With `auto`, the header cells and the day cells each
+     * sized themselves from their own content, so stretching the calendar pulled the two rows apart. */
+    table-layout: fixed;
+    inline-size: 100%;
     border-collapse: separate;
     border-spacing: 0 2px;
   }
@@ -74,23 +78,21 @@
     text-transform: uppercase;
   }
 
+  /*
+   * One rule, and it stays a table cell. A `display: flex` on a `<td>` takes it out of the table box model,
+   * so its width stops following the column: the day grid kept 36px cells inside columns that had
+   * stretched, the weekday header drifted off the days, and the range — painted by the cells themselves —
+   * broke into separated squares. Centring is `text-align` and `vertical-align`, which a cell understands.
+   */
   .rdk-calendar__cell {
     inline-size: var(--rdk-calendar-cell);
     block-size: var(--rdk-calendar-cell);
     padding: 0;
     text-align: center;
     vertical-align: middle;
-    outline: none;
-  }
-
-  .rdk-calendar__cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: var(--rdk-calendar-cell);
-    block-size: var(--rdk-calendar-cell);
     border-radius: max(0px, calc(var(--rdk-calendar-radius) - var(--rdk-calendar-padding)));
     font-variant-numeric: tabular-nums;
+    outline: none;
     cursor: pointer;
   }
 
