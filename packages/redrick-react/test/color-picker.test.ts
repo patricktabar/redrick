@@ -98,4 +98,21 @@ describe('colour formats', () => {
       expect(parseColorInput(input)).toBeNull();
     }
   });
+
+  /*
+   * The area hands back a colour in whatever space the picker is in. Asking that colour for its 'red'
+   * channel throws `Unsupported color channel: red`, which is what took the story down when the handle was
+   * dragged — the readout runs on every frame of the drag.
+   */
+  it('writes any colour space, not only rgb', () => {
+    const base = parseColorInput('hsl(350 44% 51%)')!;
+    for (const color of [base, base.toFormat('hsb'), parseColorInput('oklch(0.55 0.15 20)')!]) {
+      expect(() => writeColor(color, 'hex', false)).not.toThrow();
+      expect(writeColor(color, 'hex', false)).toMatch(/^#[0-9a-f]{6}$/);
+      expect(writeColor(color, 'rgb', false)).toMatch(/^rgb\(/);
+      expect(writeColor(color, 'hsl', false)).toMatch(/^hsl\(/);
+    }
+    // And it still reads the same colour it was given.
+    expect(writeColor(base, 'hex', false)).toBe(writeColor(base.toFormat('rgb'), 'hex', false));
+  });
 });

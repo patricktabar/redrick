@@ -793,8 +793,14 @@ const hex2 = (value: number): string =>
 
 /** The colour in the format the caller asked for, with the alpha channel only when it is enabled. */
 export function writeColor(color: Color, format: ColorFormat, alpha: boolean): string {
-  const [r, g, b] = (['red', 'green', 'blue'] as const).map((channel) =>
-    color.getChannelValue(channel) / 255,
+  /*
+   * Read RGB from a colour that has been asked for RGB. `getChannelValue('red')` throws
+   * "Unsupported color channel: red" on a colour living in hsl, hsb or oklch — which is exactly what the
+   * area hands back once the picker is not in rgb, and what made dragging the handle crash the story.
+   */
+  const rgb = color.toFormat('rgb');
+  const [r, g, b] = (['red', 'green', 'blue'] as const).map(
+    (channel) => rgb.getChannelValue(channel) / 255,
   ) as [number, number, number];
   const a = color.getChannelValue('alpha');
   const withAlpha = alpha && a < 1;
