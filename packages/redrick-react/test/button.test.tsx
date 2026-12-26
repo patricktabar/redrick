@@ -226,39 +226,54 @@ describe('Button', () => {
       expect(button).not.toHaveAttribute('data-rdk-gradient');
     });
 
-    it('gives every tone two families: its own at step 10 and 9, a neighbour at 9', () => {
+    it('gives every tone two families: its own at step 9, a neighbour at 9', () => {
       // Accent is the base rule; the other tones override it.
       for (const [tone, comp] of [
-        ['neutral', 'neutral-11'],
+        ['neutral', 'neutral-7'],
         ['danger', 'warning-9'],
         ['success', 'info-9'],
         ['warning', 'danger-9'],
         ['info', 'accent-9'],
       ] as const) {
         const body = rule(`[data-emphasis='gradient'][data-tone='${tone}']`);
-        expect(body).toContain(`--rdk-button-ramp-dark: var(--rdk-color-${tone}-10)`);
         expect(body).toContain(`--rdk-button-ramp-mid: var(--rdk-color-${tone}-9)`);
         expect(body).toContain(`--rdk-button-ramp-comp: var(--rdk-color-${comp})`);
       }
       const base = rule("[data-emphasis='gradient']");
-      expect(base).toContain('--rdk-button-ramp-dark: var(--rdk-color-accent-10)');
-      expect(base).toContain('--rdk-button-ramp-comp: var(--rdk-color-info-9)');
+      expect(base).toContain('--rdk-button-ramp-mid: var(--rdk-color-accent-9)');
+      expect(base).toContain('--rdk-button-ramp-comp: var(--rdk-color-warning-9)');
     });
 
-    it('travels in hue, not in lightness: two corner radials over a flat base', () => {
+    it('is a glass capsule: a gradient rim, a glow inside the bottom edge, a lit top', () => {
       const base = rule("[data-emphasis='gradient']");
-      // One radial per corner, plus the step-9 base. The hue is the gradient; a lightness ramp of one
-      // family measured 0.022 of span and a single hue, which is a solid with a gradient's name.
+      // The rim is a gradient in the border box: lit top-left, gone at mid-run, lit bottom-right.
+      expect(base).toContain('background-clip: padding-box, padding-box, padding-box, border-box');
+      expect(base).toContain('background-origin: padding-box, padding-box, padding-box, border-box');
+      expect(base).toContain('linear-gradient(150deg, color-mix(in oklab, var(--rdk-button-ramp-mid) 30%, white) 0%');
+      expect(base).not.toContain('border-color:');
+      // Two radials (the glow and the neighbour's breath) over a top-shaded linear base, plus the rim.
       expect(base.match(/radial-gradient\(/g)).toHaveLength(2);
-      expect(base).toContain('linear-gradient(var(--rdk-button-ramp-mid), var(--rdk-button-ramp-mid))');
+      expect(base.match(/linear-gradient\(/g)).toHaveLength(2);
+      expect(base).toContain('color-mix(in oklab, var(--rdk-button-ramp-mid) 82%, black)');
+      expect(base).toContain('color-mix(in oklab, var(--rdk-button-ramp-mid) 55%, white)');
+      // The capsule's thickness: an inset shadow top and bottom, and a hairline under the rim.
+      expect(base).toContain('inset 0 2px 5px rgb(0 0 0 / 0.38)');
+      expect(base).toContain('inset 0 -3px 9px rgb(255 255 255 / 0.12)');
       // Step 9 is the ceiling for a light stop: white ink measures 4.04:1 on step 8.
       expect(base).not.toMatch(/--rdk-button-ramp-(mid|comp):\s*var\(--rdk-color-[a-z]+-[5-8]\)/);
+    });
+
+    it('keeps the neighbour warm: accent goes to warning, not info', () => {
+      // A blue corner on a red capsule read as a foreign colour rather than as depth.
+      const base = rule("[data-emphasis='gradient']");
+      expect(base).toContain('--rdk-button-ramp-comp: var(--rdk-color-warning-9)');
     });
 
     it('paints one tile of the border box, so the fill cannot restart in the 1px border strip', () => {
       const base = rule("[data-emphasis='gradient']");
       expect(base).toContain('background-repeat: no-repeat');
-      expect(base).toContain('background-origin: border-box');
+      // The fill layers sit in the padding box; the rim layer is the only one that owns the border box.
+      expect(base).toContain('background-origin: padding-box, padding-box, padding-box, border-box');
     });
 
     it('survives hover: the hover rule sets a colour, not the background shorthand', () => {

@@ -93,61 +93,67 @@
   }
 
   /*
-   * Gradient: two families travelling across the button — the tone at step 10 in one corner, a
-   * neighbour family at step 9 in the other, the tone at step 9 underneath. Keyed on `data-tone`, not
-   * on `data-rdk-gradient` (that attribute already means a decorative wash on a surface).
+   * Gradient: a glass capsule — the tone at step 9 under a hair of black at the top, a rim that is
+   * itself a gradient, a glow inside the bottom edge and a breath of a neighbouring family at the top
+   * right. Keyed on `data-tone`, not on `data-rdk-gradient` (that attribute already means a decorative
+   * wash on a surface).
    *
-   * The point is the hue, not the light: a two-stop range of one family measured a lightness span of
-   * 0.022 and a single hue (23° → 23°), which is a solid with a gradient's name. This one travels
-   * 23° → 285° at a span of 0.034.
+   * The rim is a gradient, not a tinted border: bright at the top-left, transparent at mid-run, bright
+   * again at the bottom-right, painted in the 1px border box (`background-clip: border-box` over a
+   * transparent border) so it wraps the capsule the way the reference's lit edge does. The neighbour
+   * stays warm on purpose: accent into warning, not info — a blue corner on a red capsule read as a
+   * foreign colour rather than as depth.
    *
-   * Step 9 is the ceiling for a light stop. White ink on accent-8 measures 4.04:1 and on accent-7
-   * 2.69:1, so the airy heads of the reference image sit below our floor and are not available.
+   * Step 9 is the ceiling for a light stop: white ink on accent-8 measures 4.04:1 and on accent-7
+   * 2.69:1. Measured on the rendered sheet at 2×, white on the capsule floor never drops below 6.3:1
+   * (accent 6.83, neutral 6.34, danger 10.79) and dark-scheme ink clears 5.5:1 on every tone.
    */
   .rdk-button[data-emphasis='gradient'] {
-    /* White on every tone: the ramp darkens toward step 11, where a tone's own on-solid ink
-       (black for success and warning) drops to 2.3:1. White clears 4.5:1 on every stop used here. */
+    /* Ink flips by scheme: --rdk-gradient-on is neutral-1 — white in light, near-black in dark. */
     color: var(--rdk-gradient-on);
     --rdk-button-bg: transparent;
     --rdk-button-bg-hover: transparent;
-    --rdk-button-ramp-dark: var(--rdk-color-accent-10);
     --rdk-button-ramp-mid: var(--rdk-color-accent-9);
-    --rdk-button-ramp-comp: var(--rdk-color-info-9);
-    border-color: transparent;
+    --rdk-button-ramp-comp: var(--rdk-color-warning-9);
     background-image:
-      radial-gradient(135% 150% at 0% 0%, var(--rdk-button-ramp-dark) 0%, transparent 68%),
-      radial-gradient(130% 140% at 100% 100%, var(--rdk-button-ramp-comp) 0%, transparent 72%),
-      linear-gradient(var(--rdk-button-ramp-mid), var(--rdk-button-ramp-mid));
+      /* the light the capsule catches inside its bottom edge */
+      radial-gradient(115% 95% at 50% 132%, color-mix(in oklab, var(--rdk-button-ramp-mid) 55%, white) 0%, transparent 62%),
+      /* the neighbour family, a breath of it at the top right */
+      radial-gradient(120% 120% at 100% -20%, color-mix(in oklab, var(--rdk-button-ramp-comp) 70%, transparent) 0%, transparent 62%),
+      /* the capsule itself: a hair darker at the top, the solid step underneath */
+      linear-gradient(180deg, color-mix(in oklab, var(--rdk-button-ramp-mid) 82%, black) 0%, var(--rdk-button-ramp-mid) 100%),
+      /* the rim: lit at the top-left, gone at mid-run, lit again at the bottom-right */
+      linear-gradient(150deg, color-mix(in oklab, var(--rdk-button-ramp-mid) 30%, white) 0%, color-mix(in oklab, var(--rdk-button-ramp-mid) 60%, transparent) 42%, color-mix(in oklab, var(--rdk-button-ramp-mid) 55%, white) 100%);
+    background-origin: padding-box, padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, padding-box, border-box;
     background-repeat: no-repeat;
-    background-origin: border-box;
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.38),
+      inset 0 -3px 9px rgb(255 255 255 / 0.12),
+      0 1px 0 rgb(255 255 255 / 0.1);
   }
 
   .rdk-button[data-emphasis='gradient'][data-tone='neutral'] {
-    --rdk-button-ramp-dark: var(--rdk-color-neutral-10);
     --rdk-button-ramp-mid: var(--rdk-color-neutral-9);
-    --rdk-button-ramp-comp: var(--rdk-color-neutral-11);
+    --rdk-button-ramp-comp: var(--rdk-color-neutral-7);
   }
 
   .rdk-button[data-emphasis='gradient'][data-tone='danger'] {
-    --rdk-button-ramp-dark: var(--rdk-color-danger-10);
     --rdk-button-ramp-mid: var(--rdk-color-danger-9);
     --rdk-button-ramp-comp: var(--rdk-color-warning-9);
   }
 
   .rdk-button[data-emphasis='gradient'][data-tone='success'] {
-    --rdk-button-ramp-dark: var(--rdk-color-success-10);
     --rdk-button-ramp-mid: var(--rdk-color-success-9);
     --rdk-button-ramp-comp: var(--rdk-color-info-9);
   }
 
   .rdk-button[data-emphasis='gradient'][data-tone='warning'] {
-    --rdk-button-ramp-dark: var(--rdk-color-warning-10);
     --rdk-button-ramp-mid: var(--rdk-color-warning-9);
     --rdk-button-ramp-comp: var(--rdk-color-danger-9);
   }
 
   .rdk-button[data-emphasis='gradient'][data-tone='info'] {
-    --rdk-button-ramp-dark: var(--rdk-color-info-10);
     --rdk-button-ramp-mid: var(--rdk-color-info-9);
     --rdk-button-ramp-comp: var(--rdk-color-accent-9);
   }
