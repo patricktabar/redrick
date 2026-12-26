@@ -964,6 +964,12 @@ export function ThemeStudio() {
               className='canvas'
               data-viewport={viewport}
               /*
+               * The gallery is a specimen sheet, not a page: it sits on the theme's lightest neutral
+               * instead of its canvas. The canvas carries the family's tint, and a tinted sheet under
+               * tinted components is one hue judging another. The page previews keep the canvas.
+               */
+              data-sheet={tab === 'components' ? 'neutral' : undefined}
+              /*
                * The density scale is published unlayered on purpose (see density.css), so a themed rule
                * inside @layer rdk.theme.variant loses to it. An inline style on the scope is the one
                * thing that outranks an unlayered rule without a specificity fight — and it is what makes
