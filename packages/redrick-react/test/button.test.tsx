@@ -226,17 +226,33 @@ describe('Button', () => {
       expect(button).not.toHaveAttribute('data-rdk-gradient');
     });
 
-    it('gives every tone its own pair of ramp steps, neutral included', () => {
-      // Accent is the base rule; the other four override it.
-      for (const tone of ['neutral', 'danger', 'success', 'warning']) {
+    it('gives every tone two families: its own at step 10 and 9, a neighbour at 9', () => {
+      // Accent is the base rule; the other tones override it.
+      for (const [tone, comp] of [
+        ['neutral', 'neutral-11'],
+        ['danger', 'warning-9'],
+        ['success', 'info-9'],
+        ['warning', 'danger-9'],
+        ['info', 'accent-9'],
+      ] as const) {
         const body = rule(`[data-emphasis='gradient'][data-tone='${tone}']`);
-        expect(body).toContain(`--rdk-color-${tone}-10`);
-        expect(body).toContain(`--rdk-color-${tone}-11`);
+        expect(body).toContain(`--rdk-button-ramp-dark: var(--rdk-color-${tone}-10)`);
+        expect(body).toContain(`--rdk-button-ramp-mid: var(--rdk-color-${tone}-9)`);
+        expect(body).toContain(`--rdk-button-ramp-comp: var(--rdk-color-${comp})`);
       }
-      // The base rule is the accent pair, so an unknown tone cannot borrow another component's tokens.
       const base = rule("[data-emphasis='gradient']");
-      expect(base).toContain('var(--rdk-color-accent-10)');
-      expect(base).toContain('var(--rdk-color-accent-11)');
+      expect(base).toContain('--rdk-button-ramp-dark: var(--rdk-color-accent-10)');
+      expect(base).toContain('--rdk-button-ramp-comp: var(--rdk-color-info-9)');
+    });
+
+    it('travels in hue, not in lightness: two corner radials over a flat base', () => {
+      const base = rule("[data-emphasis='gradient']");
+      // One radial per corner, plus the step-9 base. The hue is the gradient; a lightness ramp of one
+      // family measured 0.022 of span and a single hue, which is a solid with a gradient's name.
+      expect(base.match(/radial-gradient\(/g)).toHaveLength(2);
+      expect(base).toContain('linear-gradient(var(--rdk-button-ramp-mid), var(--rdk-button-ramp-mid))');
+      // Step 9 is the ceiling for a light stop: white ink measures 4.04:1 on step 8.
+      expect(base).not.toMatch(/--rdk-button-ramp-(mid|comp):\s*var\(--rdk-color-[a-z]+-[5-8]\)/);
     });
 
     it('paints one tile of the border box, so the fill cannot restart in the 1px border strip', () => {
@@ -250,6 +266,39 @@ describe('Button', () => {
       const hover = rule('.rdk-button[data-hovered]');
       expect(hover).toContain('background-color:');
       expect(hover).not.toMatch(/background:\s/);
+    });
+  });
+
+  /*
+   * A soft button used to darken by laying neutral ink over its fill: 5% of `--rdk-color-fg-default`
+   * carried 29% of the chroma the hue has at that lightness (0.0225 against 0.0787 on accent), so a
+   * soft accent read grey rather than deep.
+   */
+  describe('the soft fill', () => {
+    const rule = (selector: string) => {
+      const start = stylesheet.indexOf(selector);
+      expect(start).toBeGreaterThan(-1);
+      return stylesheet.slice(start, stylesheet.indexOf('}', start));
+    };
+
+    it('darkens through its own ramp, two steps above the fill', () => {
+      const base = rule("[data-emphasis='soft']");
+      expect(base).toContain('--rdk-button-ramp-top: var(--rdk-color-accent-5)');
+      expect(base).toContain('linear-gradient(180deg, var(--rdk-button-ramp-top), var(--rdk-t-subtle))');
+      // `--rdk-t-subtle` is step 3, so 5 → 3 is two steps in the same hue, in every tone.
+      for (const tone of ['neutral', 'danger', 'success', 'warning', 'info']) {
+        expect(rule(`[data-emphasis='soft'][data-tone='${tone}']`)).toContain(
+          `--rdk-button-ramp-top: var(--rdk-color-${tone}-5)`,
+        );
+      }
+    });
+
+    it('no longer takes the neutral sheen, which is what greyed it', () => {
+      render(<Button emphasis='soft'>Quiet</Button>);
+      expect(screen.getByRole('button', { name: 'Quiet' })).not.toHaveAttribute('data-rdk-sheen');
+      // Solid still carries the material.
+      render(<Button emphasis='solid'>Loud</Button>);
+      expect(screen.getByRole('button', { name: 'Loud' })).toHaveAttribute('data-rdk-sheen', 'accent');
     });
   });
 });
