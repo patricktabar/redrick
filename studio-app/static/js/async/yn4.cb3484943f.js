@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["yn4"],{My(a,e,t){t.r(e);var d=t("T");let h={name:"door-closed",size:24,node:[["path",{d:"M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16",key:"4uynto"}],["path",{d:"M2 21h20",key:"1nyx9w"}],["path",{d:"M9 12h.01",key:"157uk2"}]]};h.node;let o=(0,d.A)(h);t.d(e,{},{__iconData:h,default:o})}}]);

@@ -1,0 +1,2 @@
+@layer rdk.components{.rdk-masonry{display:block}.rdk-masonry__item{break-inside:avoid;margin-block-end:var(--rdk-masonry-gap,var(--rdk-space-300));display:block}.rdk-masonry__item:last-child{margin-block-end:0}}
+/*# sourceMappingURL=masonry-stories.aec295ee2b.css.map*/

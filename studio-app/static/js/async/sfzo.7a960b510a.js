@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["sfzo"],{KZ(a,e,t){t.r(e);var i=t("T");let o={name:"navigation-2",size:24,node:[["polygon",{points:"12 2 19 21 12 17 5 21 12 2",key:"x8c0qg"}]]};o.node;let n=(0,i.A)(o);t.d(e,{},{__iconData:o,default:n})}}]);

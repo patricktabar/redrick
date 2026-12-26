@@ -1,0 +1,2 @@
+@layer rdk.components{.rdk-qr-code{justify-items:center;gap:var(--rdk-space-100);display:inline-grid}.rdk-qr-code__canvas{border-radius:var(--rdk-radius-sm);display:block;overflow:hidden}.rdk-qr-code__caption{max-inline-size:24ch;color:var(--rdk-color-fg-muted);font-family:var(--rdk-font-family-label-sm);font-size:var(--rdk-font-size-label-sm);text-align:center}}
+/*# sourceMappingURL=qr-code-mdx.ed11994ffd.css.map*/
