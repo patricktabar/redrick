@@ -47,10 +47,6 @@ writeFileSync(
 await new StyleDictionary(jsonConfig({ source: ['tokens/**/*.json'], destination: 'tokens.json' })).buildAllPlatforms();
 
 // 4. one self-contained file per theme variant
-const defaults = new Map();
-for (const family of manifest.families) {
-  for (const [scheme, id] of Object.entries(family.defaults)) defaults.set(`${family.id}:${scheme}`, id);
-}
 
 /**
  * The surface ladder is per scheme, because a ramp ascends away from the page in both: light puts the
@@ -89,19 +85,18 @@ for (const variant of manifest.variants) {
    * variant leaves native controls, scrollbars and `light-dark()` on the light scheme — the one part
    * of "dark" the ramp cannot paint.
    */
+  /*
+   * One selector, one block. A second block used to repeat every declaration under
+   * `[data-rdk-palette][data-rdk-scheme]` — the same bytes twice, because a family's default variant
+   * *is* its own light and dark. Nothing ever documented that attribute pair and nothing used it: the
+   * only thing guarding it was a test asserting the two blocks were equal. A theme is named by
+   * `data-rdk-theme`; a consumer that wants family+scheme maps the pair onto the id the manifest already
+   * publishes.
+   */
   const declarations = [`color-scheme: ${variant.scheme}`];
   const blocks = [
     { selector: `[data-rdk-theme="${variant.id}"]`, layer: 'rdk.theme.variant', declarations },
   ];
-  for (const [key, id] of defaults) {
-    if (id !== variant.id) continue;
-    const [family, scheme] = key.split(':');
-    blocks.push({
-      selector: `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`,
-      layer: 'rdk.theme.family',
-      declarations,
-    });
-  }
   const themeTokens = mergeTokens(baseTokens, readJson(`./presets/${variant.file}`));
   const ladder = surfaceLadder(variant.scheme);
   themeTokens.color.bg = {
