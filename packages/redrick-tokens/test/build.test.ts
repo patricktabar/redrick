@@ -39,11 +39,13 @@ describe('token build', () => {
     }
   });
 
-  it('emits the dark theme with both selectors', () => {
+  it('emits the dark theme under its own selector, and only that', () => {
     const dark = readFileSync(new URL('../dist/themes/redrick-dark.css', import.meta.url), 'utf8');
     expect(dark).toContain('[data-rdk-theme="redrick-dark"]');
-    expect(dark).toContain('[data-rdk-palette="redrick"][data-rdk-scheme="dark"]');
     expect(dark).toContain('@layer rdk.theme.variant');
+    // A theme is named by its id. The palette+scheme pair was an undocumented second contract, and it
+    // cost every stylesheet a byte-identical copy of itself.
+    expect(dark).not.toContain('[data-rdk-palette=');
   });
 
   it('writes the machine-readable artifact', () => {
@@ -221,15 +223,7 @@ describe('theme self-containment', () => {
     assertSelfContained(id, declarationsOf(source, `[data-rdk-theme="${id}"]`), rootNames, scheme);
   });
 
-  it('gives the palette-scheme selector the same declarations', () => {
-    const family = 'graphite';
-    for (const scheme of ['light', 'dark'] as const) {
-      const source = readFileSync(new URL(`${family}-${scheme}.css`, themesDir), 'utf8');
-      const themed = declarationsOf(source, `[data-rdk-theme="${family}-${scheme}"]`);
-      const palette = declarationsOf(source, `[data-rdk-palette="${family}"][data-rdk-scheme="${scheme}"]`);
-      expect(palette).toEqual(themed);
-    }
-  });
+
 
   it('would fail on the defect the ticket reported', () => {
     // The guard only matters if it bites: a block that keeps the ramps and drops the semantic
