@@ -310,7 +310,7 @@ describe('the table itself', () => {
 
   it('covers every tone through the template rather than 42 hand-written rows', () => {
     for (const tone of TONES) {
-      for (const role of ['subtle', 'subtle-hover', 'border', 'solid', 'solid-hover', 'text', 'on-solid']) {
+      for (const role of ['subtle', 'subtle-hover', 'border-quiet', 'border', 'solid', 'solid-hover', 'on-subtle', 'text', 'on-solid']) {
         const { entry, tone: resolved } = stepFor(`tone.${tone}.${role}`);
         expect(resolved ?? tone).toBe(tone);
         expect(entry.step.kind).toBe('step');
