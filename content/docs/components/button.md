@@ -79,15 +79,17 @@ one, and the user cannot tell whether it will come back.
 
 ## Gradient fill
 
-`emphasis='gradient'` is two families travelling across the button: the tone at step 10 in one corner,
-a neighbouring family at step 9 in the other — accent into info, danger into warning, success into
-info, warning into danger, neutral into its own dark end — over the tone at step 9. The gradient is the
-**hue**, not a highlight: a two-stop range of one family measured a lightness span of 0.022 and a single
-hue, which is a solid with a gradient's name.
+`emphasis='gradient'` is a glass capsule: the tone at step 9 under a hair of black at the top, a rim that
+is itself a gradient (bright top-left, gone at mid-run, bright bottom-right, painted in the 1px border box
+with `background-clip: border-box`), a glow inside the bottom edge and a breath of a neighbouring family
+at the top right — accent into warning, danger into warning, success into info, warning into danger, info
+into accent, neutral into a lighter neutral. The neighbour stays warm on purpose: accent into info gave a
+blue corner on a red capsule that read as a foreign colour rather than as depth.
 
-Step 9 is the lightest stop available. White ink on step 8 measures 4.04:1 and on step 7 2.69:1, so a
-palette with airy gradient heads cannot carry white text — which is why our gradients sit a shade
-deeper than the references they come from.
+Ink flips by scheme — white in light, near-black in dark — because `--rdk-gradient-on` is `neutral-1`.
+Step 9 is the lightest stop available: white ink on step 8 measures 4.04:1 and on step 7 2.69:1.
+Measured on the rendered sheet at 2×, white on the capsule floor never drops below 6.3:1 (accent 6.83,
+neutral 6.34, danger 10.79) and dark-scheme ink clears 5.5:1 on every tone.
 
 The button does not use `data-rdk-gradient` to do it. That attribute means a decorative wash on a
 surface (`accent | aurora | mesh | scrim`), and a button carrying `data-rdk-gradient='accent'` matched
