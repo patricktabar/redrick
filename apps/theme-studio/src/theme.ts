@@ -20,6 +20,8 @@ export interface StudioState {
   fontScale: number;
   /** Neutral-ramp chroma multiplier: 1 is the palette's own tint, 0 a true grey. */
   neutralChroma: number;
+  /** How far the text ink leans toward the accent, 0–40: a percentage of `accent.11` mixed into the ink. */
+  inkTint: number;
   /** The neutral step the accent aliases for a grayscale family; absent means a ramp of its own. */
   accentAlias?: number;
   /**
@@ -86,6 +88,7 @@ export const initialState: StudioState = {
   radiusScale: 1,
   fontScale: 1,
   neutralChroma: identityTint,
+  inkTint: 25,
   sans: 'Inter',
   serif: 'Source Serif 4',
   mono: 'JetBrains Mono',
@@ -185,6 +188,7 @@ export const toFacets = (state: StudioState): ThemeFacetsInput => ({
   radiusScale: state.radiusScale,
   fontScale: state.fontScale,
   neutralChroma: state.neutralChroma,
+  inkTint: state.inkTint,
   ...(state.accentAlias === undefined ? {} : { accentAlias: state.accentAlias }),
   ...(state.support === undefined ? {} : { support: state.support }),
   typography: {

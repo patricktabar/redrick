@@ -591,7 +591,7 @@ export function ThemeStudio() {
                 emphasis='ghost'
                 size='sm'
                 startIcon={<RotateCcw size={13} />}
-                onPress={() => applyPreset({ scale: 1, radiusScale: 1, fontScale: 1, neutralChroma: ownTint(state) })}
+                onPress={() => applyPreset({ scale: 1, radiusScale: 1, fontScale: 1, neutralChroma: ownTint(state), inkTint: 25 })}
               >
                 Reset
               </Button>
@@ -605,6 +605,15 @@ export function ThemeStudio() {
               step={0.05}
               resolved={`${Math.round(state.neutralChroma * 100)}% cast`}
               onChange={set('neutralChroma')}
+            />
+            <Scale
+              label='Ink'
+              value={state.inkTint}
+              min={0}
+              max={40}
+              step={5}
+              resolved={state.inkTint === 0 ? 'neutral ink' : `${state.inkTint}% accent`}
+              onChange={set('inkTint')}
             />
             <Scale
               label='Density'

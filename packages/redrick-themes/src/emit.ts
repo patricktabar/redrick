@@ -4,6 +4,7 @@ import {
   aliasAccentRamp,
   resolveContrast,
   hueOf,
+  mixOklch,
   supportFor,
   monochromeCategorical,
   SURFACE_LADDER,
@@ -160,6 +161,26 @@ export function generateTheme(input: ThemeFacetsInput): GeneratedTheme {
     'color.accent.fg': t('color.accent.fg'),
     'color.focus.ring': t('color.focus.ring'),
   };
+
+  /*
+   * Ink tint: the text leans toward the family's accent. 0 is the shipped behaviour and stays byte-identical
+   * (every preset ships 0); the studio opens at 40. The mix is with `accent.11` — the same step the
+   * accent's own text uses — so in dark, where that step is light, the ink warms instead of darkening.
+   * Only the three ink steps move: surfaces and borders keep the neutral ramp, or the page would lose the
+   * structure that makes a border a border.
+   */
+  if (facets.inkTint > 0) {
+    const accentInk = at('accent', 11);
+    for (const [token, floor] of [
+      ['color.fg.default', 7],
+      ['color.fg.muted', 4.5],
+      ['color.fg.subtle', 3],
+    ] as const) {
+      const tinted = mixOklch(semantics[token] as string, accentInk, facets.inkTint / 100);
+      // A tint that lifts the ink off the page still has to clear the floor the untinted ink cleared.
+      semantics[token] = resolveContrast(tinted, canvas, floor).value;
+    }
+  }
 
   /*
    * Selection is the ink, not a step. The generator is allowed to move `fg.default` for contrast (7:1 on

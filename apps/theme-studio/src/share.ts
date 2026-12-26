@@ -9,7 +9,7 @@ import { TYPE_ROLE_IDS } from '@patricktabar/redrick-themes';
  * with it already applied. base64url of JSON, because a hash has to survive being pasted into chat.
  */
 const COLORS = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
-const SCALES = ['scale', 'radiusScale', 'fontScale', 'neutralChroma'] as const;
+const SCALES = ['scale', 'radiusScale', 'fontScale', 'neutralChroma', 'inkTint'] as const;
 const FAMILIES = ['sans', 'serif', 'mono'] as const;
 const ALL = [...COLORS, 'scheme', ...SCALES, 'accentAlias', ...FAMILIES] as const;
 
@@ -94,8 +94,11 @@ export function decodeState(hash: string): StudioState | null {
     }
     if ((SCALES as readonly string[]).includes(field)) {
       if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-      // The neutral-chroma multiplier has a meaningful 0 (a true grey); every other scale must stay > 0.
-      if (field === 'neutralChroma' ? value < 0 || value > 1 : value <= 0) return null;
+      // Two scales have a meaningful 0: the neutral-chroma multiplier (a true grey) and the ink tint
+      // (neutral ink). Every other scale must stay > 0.
+      if (field === 'neutralChroma' && (value < 0 || value > 1)) return null;
+      if (field === 'inkTint' && (value < 0 || value > 40)) return null;
+      if (field !== 'neutralChroma' && field !== 'inkTint' && value <= 0) return null;
       next[field as (typeof SCALES)[number]] = value;
       continue;
     }

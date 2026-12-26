@@ -65,6 +65,16 @@ export const facetsSchema = z.object({
    */
   neutralChroma: z.number().min(0).max(1).default(1),
   /**
+   * How far the text ink leans toward the accent, as a percentage of `accent.11` mixed into
+   * `fg.default`, `fg.muted` and `fg.subtle` in OKLCH. 0 is the shipped behaviour — every artefact emitted
+   * before this field existed is byte-identical — and the studio's default is 25: a page that belongs to
+   * its family instead of sitting in neutral ink. 40 is the slider's ceiling: past it the ink reads as a
+   * colour rather than as ink, and in dark it is already strong at 25. Surfaces and borders do not move; only the ink does.
+   * The mix keeps the ink's own lightness step, so it inverts on its own in dark: `accent.11` is light
+   * there, and the text warms instead of darkening.
+   */
+  inkTint: z.number().min(0).max(40).default(0),
+  /**
    * The step of the **neutral** ramp the accent is pinned to, for a grayscale family. When set, the
    * accent is not a seed at all: `accent.1…7` are the matching neutral steps (the tints a subtle chip
    * and a quiet border sit on) and `accent.8…12` are `neutral.<step>` — so a solid button, a link, a
