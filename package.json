@@ -47,7 +47,7 @@
     "dev:example": "pnpm --filter example dev",
     "doctor": "node tools/doctor.mjs",
     "check:fast": "turbo run typecheck test --continue && node tools/coverage.ts && pnpm lint",
-    "check:pr": "pnpm check:fast && pnpm build && node tools/size-budget.mjs && pnpm docs:build && pnpm test:e2e",
+    "check:pr": "pnpm check:fast && pnpm build && node tools/theme-pairs.mjs && node tools/size-budget.mjs && pnpm docs:build && pnpm test:e2e",
     "release:dry": "pnpm build && node tools/release-check.mjs && node tools/release.mjs verify",
     "test:e2e": "playwright test --grep-invert \"scheme surfaces|@docs-smoke\"",
     "test:docs": "playwright test --grep @docs-smoke",
