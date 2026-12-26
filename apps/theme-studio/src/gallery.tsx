@@ -73,7 +73,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 const QUOTES = [
   { client: 'Querceta building', amount: '€ 9,880.00', state: 'In review' },
   { client: 'Le Magnolie', amount: '€ 12,450.50', state: 'Signed' },
-  { client: 'Villa San Gervaso', amount: '€ 3,204.00', state: 'Scaduto' },
+  { client: 'Villa San Gervaso', amount: '€ 3,204.00', state: 'Expired' },
 ];
 
 const CalendarBody = () => (
@@ -172,8 +172,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
       <Toolbar.Root aria-label='Project actions'>
         <Toolbar.Group>
           <Button emphasis='ghost'>Edit</Button>
-          <Button emphasis='ghost'>Duplica</Button>
-          <Button emphasis='ghost'>Archivia</Button>
+          <Button emphasis='ghost'>Duplicate</Button>
+          <Button emphasis='ghost'>Archive</Button>
         </Toolbar.Group>
       </Toolbar.Root>
     ),
@@ -194,7 +194,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <div className='demo-stack'>
         <TextField.Root defaultValue='Immobiliare Fiorentina S.r.l.'>
-          <TextField.Label>Ragione sociale</TextField.Label>
+          <TextField.Label>Registered name</TextField.Label>
           <TextField.Control />
           <TextField.Description>How it appears on the invoice and the contract.</TextField.Description>
         </TextField.Root>
@@ -202,7 +202,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           defaultValue='061234567'
           isInvalid
         >
-          <TextField.Label>Partita IVA</TextField.Label>
+          <TextField.Label>VAT number</TextField.Label>
           <TextField.Control />
           <TextField.Error>The VAT number needs 11 digits: you entered 9.</TextField.Error>
         </TextField.Root>
@@ -242,7 +242,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         aria-label='Payment method'
         defaultValue='bank'
       >
-        <Radio value='bank'>Bonifico bancario a 30 giorni dalla firma</Radio>
+        <Radio value='bank'>Bank transfer, 30 days from signature</Radio>
         <Radio value='cash'>Direct delivery to site</Radio>
       </RadioGroup>
     ),
@@ -267,9 +267,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         maxValue={1}
         step={0.05}
         formatOptions={{ style: 'percent' }}
-        aria-label='Acconto richiesto'
+        aria-label='Deposit required'
       >
-        <Slider.Label>Acconto richiesto</Slider.Label>
+        <Slider.Label>Deposit required</Slider.Label>
         <Slider.Output />
         <Slider.Track>
           <Slider.Fill />
@@ -306,14 +306,14 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <Select.Root defaultSelectedKey='facade'>
-        <Select.Label>Tipo di intervento</Select.Label>
+        <Select.Label>Type of works</Select.Label>
         <Select.Trigger>
           <Select.Value />
         </Select.Trigger>
         <Select.Popover>
           <Select.List>
-            <Select.Item id='facade'>Ristrutturazione facciata</Select.Item>
-            <Select.Item id='roof'>Impermeabilizzazione lastrico</Select.Item>
+            <Select.Item id='facade'>Facade renovation</Select.Item>
+            <Select.Item id='roof'>Roof waterproofing</Select.Item>
           </Select.List>
         </Select.Popover>
       </Select.Root>
@@ -364,7 +364,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         minValue={1}
         maxValue={200}
       >
-        <NumberField.Label>Unità immobiliari</NumberField.Label>
+        <NumberField.Label>Units</NumberField.Label>
         <NumberField.Group>
           <NumberField.Decrement slot='decrement'>−</NumberField.Decrement>
           <NumberField.Input />
@@ -382,7 +382,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         aria-label='Quote assignees'
         defaultValue={new TokenFieldValue([{ type: 'token', text: 'Marta Bellini' }, { type: 'token', text: 'Gianni Ferretti' }])}
       >
-        <TokenField.Label>Assegnatari</TokenField.Label>
+        <TokenField.Label>Assignees</TokenField.Label>
         <TokenField.Input>
           {(segment) =>
             segment.type === 'token' ? <TokenField.Token>{segment.text}</TokenField.Token> : <span>{segment.text}</span>
@@ -396,7 +396,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'forms',
     demo: (
       <ColorPicker.Root defaultValue={parseColor('#b4232f')}>
-        <ColorPicker.Label>Colore dell’etichetta</ColorPicker.Label>
+        <ColorPicker.Label>Label colour</ColorPicker.Label>
         <ColorPicker.Trigger>
           <ColorPicker.Swatch />
           <span>#B4232F</span>
@@ -488,8 +488,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     demo: (
       <Table.Root aria-label='Quotes this month'>
         <Table.Header>
-          <Table.Column isRowHeader>Committente</Table.Column>
-          <Table.Column>Importo</Table.Column>
+          <Table.Column isRowHeader>Client</Table.Column>
+          <Table.Column>Amount</Table.Column>
           <Table.Column>Status</Table.Column>
         </Table.Header>
         <Table.Body>
@@ -531,7 +531,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         aria-label='Site documents'
         selectionMode='single'
       >
-        {['Site visit', 'Offerta', 'Firma'].map((doc, index) => (
+        {['Site visit', 'Quote', 'Signature'].map((doc, index) => (
           <GridList.Item
             key={doc}
             id={`doc-${index}`}
@@ -550,8 +550,8 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
         <TagGroup.List>
           <TagGroup.Tag tone='accent'>In review</TagGroup.Tag>
           <TagGroup.Tag tone='success'>Signed</TagGroup.Tag>
-          <TagGroup.Tag tone='danger'>Scaduto</TagGroup.Tag>
-          <TagGroup.Tag tone='warning'>Da sollecitare</TagGroup.Tag>
+          <TagGroup.Tag tone='danger'>Expired</TagGroup.Tag>
+          <TagGroup.Tag tone='warning'>To chase</TagGroup.Tag>
         </TagGroup.List>
       </TagGroup.Root>
     ),
@@ -578,7 +578,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'data',
     demo: (
       <ProgressBar
-        label='Lavori completati'
+        label='Works completed'
         value={68}
         showValue
       />
@@ -589,7 +589,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'data',
     demo: (
       <Meter
-        label='Budget impegnato'
+        label='Committed budget'
         value={32400}
         maxValue={48500}
         showValue
@@ -602,9 +602,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'data',
     demo: (
       <div className='demo-stack'>
-        <Text size='title-sm' as='strong'>Lavori eseguiti</Text>
+        <Text size='title-sm' as='strong'>Works completed</Text>
         <Separator />
-        <Text size='body-sm' tone='muted'>Ponteggio montato e facciata sud rasata.</Text>
+        <Text size='body-sm' tone='muted'>Scaffolding up, south facade rendered.</Text>
       </div>
     ),
   },
@@ -615,9 +615,9 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
       <Banner
         tone='warning'
         title='3 quotes awaiting signature'
-        action={<Button emphasis='outline'>Sollecita i clienti</Button>}
+        action={<Button emphasis='outline'>Chase clients</Button>}
       >
-        Il più vecchio è fermo da dodici giorni: Condominio Le Magnolie, € 12,450.50.
+        The oldest has been stuck for twelve days: Condominio Le Magnolie, € 12,450.50.
       </Banner>
     ),
   },
@@ -631,7 +631,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           emphasis='outline'
           onPress={() => studioToasts.add({ title: 'Quote sent', tone: 'success' })}
         >
-          Mostra un toast
+          Show a toast
         </Button>
       </div>
     ),
@@ -673,7 +673,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
                 </Dialog.Description>
                 <Dialog.Footer>
                   <Button emphasis='ghost' onPress={close}>Keep the draft</Button>
-                  <Button tone='danger' onPress={close}>Elimina</Button>
+                  <Button tone='danger' onPress={close}>Delete</Button>
                 </Dialog.Footer>
               </>
             )}
@@ -687,18 +687,18 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'overlays',
     demo: (
       <Sheet.Trigger>
-        <Button emphasis='outline'>Filtri</Button>
+        <Button emphasis='outline'>Filters</Button>
         <Sheet.Overlay isDismissable side='right'>
           <Sheet.Panel>
             {({ close }) => (
               <>
                 <Sheet.Header>
                   <Sheet.Title>Quote filters</Sheet.Title>
-                  <Sheet.Close aria-label='Chiudi' onPress={close}>×</Sheet.Close>
+                  <Sheet.Close aria-label='Close' onPress={close}>×</Sheet.Close>
                 </Sheet.Header>
                 <div className='demo-stack'>
                   <Checkbox defaultSelected>In review only</Checkbox>
-                  <Checkbox>Assegnati a me</Checkbox>
+                  <Checkbox>Assigned to me</Checkbox>
                 </div>
               </>
             )}
@@ -712,13 +712,13 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
     category: 'overlays',
     demo: (
       <Popover.Trigger>
-        <Button emphasis='outline'>Filtri</Button>
+        <Button emphasis='outline'>Filters</Button>
         <Popover.Root>
           <Popover.Panel>
             <Popover.Title>Quote filters</Popover.Title>
             <div className='demo-stack'>
               <Checkbox defaultSelected>In review only</Checkbox>
-              <Checkbox>Assegnati a me</Checkbox>
+              <Checkbox>Assigned to me</Checkbox>
             </div>
           </Popover.Panel>
         </Popover.Root>
@@ -790,11 +790,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
       <Tabs.Root defaultSelectedKey='quote'>
         <Tabs.List aria-label='Quote sections'>
           <Tabs.Tab id='quote'>Quote</Tabs.Tab>
-          <Tabs.Tab id='items'>Voci di spesa</Tabs.Tab>
-          <Tabs.Tab id='history'>Cronologia</Tabs.Tab>
+          <Tabs.Tab id='items'>Line items</Tabs.Tab>
+          <Tabs.Tab id='history'>History</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel id='quote'>Facade renovation, 42 units.</Tabs.Panel>
-        <Tabs.Panel id='items'>Ponteggio, rasatura e tinteggiatura.</Tabs.Panel>
+        <Tabs.Panel id='items'>Scaffolding, rendering and painting.</Tabs.Panel>
         <Tabs.Panel id='history'>Draft created 4 March, sent on the 6th.</Tabs.Panel>
       </Tabs.Root>
     ),
@@ -808,7 +808,7 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
           <Disclosure.Trigger>Site visit details</Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Panel>
-          Il tecnico ha rilevato due pluviali da sostituire e una crepa sulla facciata sud.
+          The surveyor found two downpipes to replace and a crack on the south facade.
         </Disclosure.Panel>
       </Disclosure.Root>
     ),
@@ -820,11 +820,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
       <ThemeToggle
         storageKey='studio.gallery.theme'
         labels={{
-          light: 'Chiaro',
-          dark: 'Scuro',
-          system: 'Sistema',
-          nextLight: 'Passa a chiaro',
-          nextDark: 'Passa a scuro',
+          light: 'Light',
+          dark: 'Dark',
+          system: 'System',
+          nextLight: 'Switch to light',
+          nextDark: 'Switch to dark',
           nextSystem: 'Follow the system',
         }}
       />
@@ -858,7 +858,11 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
 
 const TESTED = new Set(DEMOS.map((entry) => entry.id));
 
-/** The families the registry lists but the system does not test yet: named, never rendered. */
+/**
+ * Families the registry lists without documented variables. They ship — every one has its directory and
+ * its export — this tab simply has no demo card for them. The heading says that instead of calling them
+ * planned: they were never unbuilt.
+ */
 const PLANNED = registry.filter((row) => row.status !== 'tested' && !TESTED.has(row.id));
 
 export function GalleryTab() {
@@ -895,12 +899,12 @@ export function GalleryTab() {
 
       <section className='gallery-group'>
         <header className='gallery-head'>
-          <h3>On the roadmap</h3>
+          <h3>No demo card yet</h3>
           <span className='gallery-count'>{PLANNED.length}</span>
         </header>
         <p className='gallery-note'>
-          Families in the registry that do not declare their variables yet: they appear here by name, they
-          are not imported, and they do not pretend to be tested.
+          Families the registry lists without documented variables. They ship in the package like the rest
+          — every one is exported from its own path — this tab just has no card for them.
         </p>
         <div className='gallery-planned'>
           {PLANNED.map((row) => (
