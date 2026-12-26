@@ -1,5 +1,5 @@
 ---
-title: code-block
+title: CodeBlock
 ---
 
 # CodeBlock

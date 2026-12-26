@@ -1,4 +1,8 @@
-## Data table
+---
+title: DataTable
+---
+
+# DataTable
 
 ## Purpose
 
