@@ -64,9 +64,11 @@ const ink = (
 export const ROLE_STEP = {
   subtle: 3,
   'subtle-hover': 4,
+  'border-quiet': 7,
   border: 8,
   solid: 9,
   'solid-hover': 10,
+  'on-subtle': 10,
   text: 11,
 } as const;
 
@@ -116,7 +118,9 @@ export const STEP: Record<string, StepEntry> = {
   // Tone roles and their label.
   'tone.{tone}.subtle': raw('{tone}', fixed(ROLE_STEP.subtle)),
   'tone.{tone}.subtle-hover': raw('{tone}', fixed(ROLE_STEP['subtle-hover'])),
+  'tone.{tone}.border-quiet': raw('{tone}', fixed(ROLE_STEP['border-quiet'])),
   'tone.{tone}.border': raw('{tone}', fixed(ROLE_STEP.border)),
+  'tone.{tone}.on-subtle': raw('{tone}', fixed(ROLE_STEP['on-subtle'])),
   'tone.{tone}.solid': raw('{tone}', fixed(ROLE_STEP.solid)),
   'tone.{tone}.solid-hover': raw('{tone}', fixed(ROLE_STEP['solid-hover'])),
   'tone.{tone}.text': raw('{tone}', fixed(ROLE_STEP.text)),
