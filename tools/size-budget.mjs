@@ -13,7 +13,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,12 +21,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGETS = join(ROOT, 'tools', 'size-budget.json');
 const SCOPE = '@patricktabar/';
 const update = process.argv.includes('--update');
-
-const walk = (dir) =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    return entry.isDirectory() ? walk(path) : [path];
-  });
 
 const bucketOf = (file) => {
   const ext = extname(file);
