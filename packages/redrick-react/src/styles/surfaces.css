@@ -14,6 +14,15 @@
    * it lightens it, so one rule serves both schemes without a second token.
    */
   [data-rdk-sheen] {
+    /*
+     * One tile, sized to the border box. A background image is sized to the padding box and painted
+     * across the border box, and it repeats by default: on a control with a 1px transparent border
+     * that leaves a one-pixel strip at the bottom and right filled by the next tile's 0% stop, which
+     * reads as a border that does not follow the shape. Measured: the last row of a soft button was
+     * rgb(230,227,226) against a fill of rgb(241,238,237).
+     */
+    background-repeat: no-repeat;
+    background-origin: border-box;
     background-image: linear-gradient(
       180deg,
       color-mix(in oklab, var(--rdk-color-fg-default) 5%, transparent) 0%,
@@ -48,26 +57,12 @@
    * `data-rdk-gradient` fills a surface; `data-rdk-gradient-text` paints type by clipping the same
    * gradient to the glyphs. Both read the same two tokens.
    */
-  [data-rdk-gradient] {
-    --rdk-gradient-from: var(--rdk-gradient-accent-from);
-    --rdk-gradient-to: var(--rdk-gradient-accent-to);
-    background-image: linear-gradient(135deg, var(--rdk-gradient-from), var(--rdk-gradient-to));
-  }
-
-  [data-rdk-gradient='danger'] {
-    --rdk-gradient-from: var(--rdk-gradient-danger-from);
-    --rdk-gradient-to: var(--rdk-gradient-danger-to);
-  }
-
-  [data-rdk-gradient='success'] {
-    --rdk-gradient-from: var(--rdk-gradient-success-from);
-    --rdk-gradient-to: var(--rdk-gradient-success-to);
-  }
-
-  [data-rdk-gradient='warning'] {
-    --rdk-gradient-from: var(--rdk-gradient-warning-from);
-    --rdk-gradient-to: var(--rdk-gradient-warning-to);
-  }
+  /*
+   * `data-rdk-gradient` belongs to the decorative washes in gradients.css (accent | aurora | mesh |
+   * scrim). It used to grow a second meaning here — a two-stop tone gradient — and a button that set
+   * data-rdk-gradient="accent" matched both, picking the wash. The tone gradient lives in the button
+   * that wanted it, keyed on data-tone.
+   */
 
   /* Type keeps its own stops: a gradient headline must clear the same contrast floor as a solid one. */
   [data-rdk-gradient-text] {

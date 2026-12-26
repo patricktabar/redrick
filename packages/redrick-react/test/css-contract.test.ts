@@ -115,6 +115,23 @@ describe('a link icon is sized like every other icon', () => {
   });
 });
 
+describe('a background image on a bordered control does not tile', () => {
+  const surfaces = readFileSync(join(ROOT, 'src/styles/surfaces.css'), 'utf8');
+
+  it('pins the sheen to one tile of the border box', () => {
+    /*
+     * A background image is sized to the padding box, painted across the border box and repeated by
+     * default. On a control with a 1px transparent border that leaves the last pixel row and column
+     * filled by the next tile's 0% stop — measured on a soft button, the bottom row read
+     * rgb(230,227,226) against a fill of rgb(241,238,237), which looks like a border that does not
+     * follow the radius.
+     */
+    const sheen = surfaces.slice(surfaces.indexOf('[data-rdk-sheen]'), surfaces.indexOf('}', surfaces.indexOf('[data-rdk-sheen]')));
+    expect(sheen).toContain('background-repeat: no-repeat');
+    expect(sheen).toContain('background-origin: border-box');
+  });
+});
+
 describe('accent-9 is a fill, accent-11 is the ink', () => {
   /**
    * Step 9 is the solid fill: as text on the canvas it measures 4.45:1, under the 4.5:1 floor — which is exactly

@@ -75,9 +75,13 @@ one, and the user cannot tell whether it will come back.
 
 ## Gradient fill
 
-`emphasis='gradient'` fills the button with two stops of its tone's ramp — accent by default, and any
-tone that has a ramp. The stops are semantic tokens (`--rdk-gradient-<tone>-from/to`), so a theme
-moves the button with it; no component knows a hex.
+`emphasis='gradient'` fills the button with two steps of its tone's ramp — step 10 into step 11, for
+every tone including `neutral`, so a theme that moves the ramp moves the button with it and no
+component knows a hex. A `neutral` gradient is a grey control, not an accent one.
+
+The button does not use `data-rdk-gradient` to do it. That attribute means a decorative wash on a
+surface (`accent | aurora | mesh | scrim`), and a button carrying `data-rdk-gradient='accent'` matched
+both rules at once.
 
 ```tsx
 <Button emphasis='gradient'>Upgrade plan</Button>

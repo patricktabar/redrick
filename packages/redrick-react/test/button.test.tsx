@@ -198,4 +198,58 @@ describe('Button', () => {
     const label = screen.getByRole('button', { name: /Saving/ }).querySelector('.rdk-button__label');
     expect(label?.textContent).toBe('Saving…');
   });
+
+  /*
+   * The gradient fill used to be handed to `data-rdk-gradient`, which on a surface already means a
+   * decorative wash (accent | aurora | mesh | scrim). A tone="accent" button matched the wash rule and
+   * painted a pale accent surface with dark ink; a tone="neutral" button matched nothing and fell
+   * through to the accent stops, so a neutral control came out red.
+   */
+  describe('the gradient fill', () => {
+    const rule = (selector: string) => {
+      const start = stylesheet.indexOf(selector);
+      expect(start).toBeGreaterThan(-1);
+      return stylesheet.slice(start, stylesheet.indexOf('}', start));
+    };
+
+    it('is keyed on data-tone, never on the shared data-rdk-gradient attribute', () => {
+      render(
+        <Button
+          emphasis='gradient'
+          tone='accent'
+        >
+          Upgrade
+        </Button>,
+      );
+      const button = screen.getByRole('button', { name: 'Upgrade' });
+      expect(button).toHaveAttribute('data-tone', 'accent');
+      expect(button).not.toHaveAttribute('data-rdk-gradient');
+    });
+
+    it('gives every tone its own pair of ramp steps, neutral included', () => {
+      // Accent is the base rule; the other four override it.
+      for (const tone of ['neutral', 'danger', 'success', 'warning']) {
+        const body = rule(`[data-emphasis='gradient'][data-tone='${tone}']`);
+        expect(body).toContain(`--rdk-color-${tone}-10`);
+        expect(body).toContain(`--rdk-color-${tone}-11`);
+      }
+      // The base rule is the accent pair, so an unknown tone cannot borrow another component's tokens.
+      const base = rule("[data-emphasis='gradient']");
+      expect(base).toContain('var(--rdk-color-accent-10)');
+      expect(base).toContain('var(--rdk-color-accent-11)');
+    });
+
+    it('paints one tile of the border box, so the fill cannot restart in the 1px border strip', () => {
+      const base = rule("[data-emphasis='gradient']");
+      expect(base).toContain('background-repeat: no-repeat');
+      expect(base).toContain('background-origin: border-box');
+    });
+
+    it('survives hover: the hover rule sets a colour, not the background shorthand', () => {
+      // `background:` would reset background-image and the gradient would vanish under the pointer.
+      const hover = rule('.rdk-button[data-hovered]');
+      expect(hover).toContain('background-color:');
+      expect(hover).not.toMatch(/background:\s/);
+    });
+  });
 });
