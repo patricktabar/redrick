@@ -39,6 +39,10 @@ component invents a colour.
 Remove the colour and the ladder must still read as a hierarchy: solid is a filled block, soft is a tinted
 block, surface has a border, outline has only a border, ghost is text. That is what this next canvas proves.
 
+Soft walks two steps of its own ramp — 5 into 3, where the fill token sits — instead of laying neutral
+ink over the tint. Ink over a pale fill carries a third of the chroma the hue has at that lightness
+(0.0225 against 0.0787 on accent), which is why a soft accent button used to read grey rather than deep.
+
 <!-- canvas: EmphasisMatrixGreyscale -->
 
 ## Icon-only
@@ -75,9 +79,15 @@ one, and the user cannot tell whether it will come back.
 
 ## Gradient fill
 
-`emphasis='gradient'` fills the button with two steps of its tone's ramp — step 10 into step 11, for
-every tone including `neutral`, so a theme that moves the ramp moves the button with it and no
-component knows a hex. A `neutral` gradient is a grey control, not an accent one.
+`emphasis='gradient'` is two families travelling across the button: the tone at step 10 in one corner,
+a neighbouring family at step 9 in the other — accent into info, danger into warning, success into
+info, warning into danger, neutral into its own dark end — over the tone at step 9. The gradient is the
+**hue**, not a highlight: a two-stop range of one family measured a lightness span of 0.022 and a single
+hue, which is a solid with a gradient's name.
+
+Step 9 is the lightest stop available. White ink on step 8 measures 4.04:1 and on step 7 2.69:1, so a
+palette with airy gradient heads cannot carry white text — which is why our gradients sit a shade
+deeper than the references they come from.
 
 The button does not use `data-rdk-gradient` to do it. That attribute means a decorative wash on a
 surface (`accent | aurora | mesh | scrim`), and a button carrying `data-rdk-gradient='accent'` matched

@@ -1,4 +1,6 @@
 import { parseDate } from '@internationalized/date';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -56,5 +58,45 @@ describe('Calendar', () => {
     renderCalendar();
     await userEvent.click(screen.getByRole('button', { name: 'Next month' }));
     expect(document.querySelector('.rdk-calendar__heading')?.textContent).toMatch(/June 2026/i);
+  });
+
+  /*
+   * The grid stretches: day cells used to be flex boxes with a fixed 36px width inside columns that grew,
+   * so the weekday header drifted off the days and the range — painted by the cells — broke into squares.
+   * jsdom has no layout, so the assertion is on the rules that make the layout.
+   */
+  describe('the grid holds its shape at any width', () => {
+    const stylesheet = readFileSync(
+      join(process.cwd(), 'src/components/calendar/calendar.css'),
+      'utf8',
+    );
+    const rule = (selector: string) => {
+      const start = stylesheet.indexOf(selector);
+      expect(start).toBeGreaterThan(-1);
+      return stylesheet.slice(start, stylesheet.indexOf('}', start));
+    };
+
+    it('fixes the table layout, so seven columns stay equal', () => {
+      const grid = rule('.rdk-calendar__grid');
+      expect(grid).toContain('table-layout: fixed');
+      expect(grid).toContain('inline-size: 100%');
+    });
+
+    it('keeps a cell a table cell: no display that leaves the table box model', () => {
+      const cell = rule('.rdk-calendar__cell {');
+      expect(cell).not.toMatch(/display:\s*(flex|grid|inline-flex)/);
+    });
+
+    it('paints the days between the ends as one band', () => {
+      // The band belongs to the range calendar, and it is continuous only because a cell is as wide as its
+      // column: it squares off the middle and rounds the two ends.
+      const range = readFileSync(
+        join(process.cwd(), 'src/components/range-calendar/range-calendar.css'),
+        'utf8',
+      );
+      const band = range.slice(range.indexOf('[data-selected]'), range.indexOf('[data-selection-start],'));
+      expect(band).toContain('border-radius: 0');
+      expect(band).toContain('--rdk-tone-accent-subtle');
+    });
   });
 });

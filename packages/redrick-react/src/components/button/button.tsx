@@ -73,22 +73,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-disabled={softDisabled ? '' : undefined}
       onPress={softDisabled ? undefined : onPress}
       data-emphasis={resolved}
-      // A gradient fill is a surface, not a state: the button takes the tone's ramp 10 -> 11 from
-      // data-tone, so a theme that moves the ramp moves the button with it. It must not set
-      // data-rdk-gradient — that attribute is the decorative wash (accent | aurora | mesh | scrim),
-      // and `accent` used to match both rules.
       // A filled button carries the material; ghost and outline sit on the page and would show a
       // stray gradient through their transparent fill. A saturated tone needs the stronger recipe:
-      // 5% ink is invisible on a mid-luminance accent.
-      data-rdk-sheen={
-        resolved === 'gradient'
-          ? undefined
-          : resolved === 'solid' || resolved === 'soft'
-            ? tone === 'neutral'
-              ? 'true'
-              : 'accent'
-            : undefined
-      }
+      // 5% ink is invisible on a mid-luminance accent. `soft` is left out on purpose — it darkens
+      // through its own ramp now, and the neutral sheen over that would grey the hue again.
+      data-rdk-sheen={resolved === 'solid' ? (tone === 'neutral' ? 'true' : 'accent') : undefined}
       data-rdk-part={markedName('rdk-button')}
       data-rdk-focus='control'
       data-tone={tone}
