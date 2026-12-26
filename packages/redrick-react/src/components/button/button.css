@@ -92,14 +92,49 @@
     margin: auto;
   }
 
-  /* Gradient fill: two ramp stops of the tone, so a theme carries it without a component value. */
+  /*
+   * Gradient fill: the tone's ramp step 10 into step 11, the same pair every other tone uses, keyed on
+   * `data-tone`. It used to borrow `data-rdk-gradient`, which already means a decorative wash on a
+   * surface (accent | aurora | mesh | scrim): a button with tone="accent" then matched the wash rule,
+   * painted a pale accent surface with dark ink instead of a saturated fill with white, and a
+   * tone="neutral" button fell through to the accent stops and came out red.
+   */
   .rdk-button[data-emphasis='gradient'] {
     /* White on every tone: the ramp darkens toward step 11, where a tone's own on-solid ink
        (black for success and warning) drops to 2.3:1. White clears 4.5:1 on all four. */
     color: var(--rdk-gradient-on);
     --rdk-button-bg: transparent;
     --rdk-button-bg-hover: transparent;
+    --rdk-button-gradient-from: var(--rdk-color-accent-10);
+    --rdk-button-gradient-to: var(--rdk-color-accent-11);
     border-color: transparent;
+    background-image: linear-gradient(
+      135deg,
+      var(--rdk-button-gradient-from),
+      var(--rdk-button-gradient-to)
+    );
+    background-repeat: no-repeat;
+    background-origin: border-box;
+  }
+
+  .rdk-button[data-emphasis='gradient'][data-tone='neutral'] {
+    --rdk-button-gradient-from: var(--rdk-color-neutral-10);
+    --rdk-button-gradient-to: var(--rdk-color-neutral-11);
+  }
+
+  .rdk-button[data-emphasis='gradient'][data-tone='danger'] {
+    --rdk-button-gradient-from: var(--rdk-color-danger-10);
+    --rdk-button-gradient-to: var(--rdk-color-danger-11);
+  }
+
+  .rdk-button[data-emphasis='gradient'][data-tone='success'] {
+    --rdk-button-gradient-from: var(--rdk-color-success-10);
+    --rdk-button-gradient-to: var(--rdk-color-success-11);
+  }
+
+  .rdk-button[data-emphasis='gradient'][data-tone='warning'] {
+    --rdk-button-gradient-from: var(--rdk-color-warning-10);
+    --rdk-button-gradient-to: var(--rdk-color-warning-11);
   }
 
   .rdk-button[data-emphasis='gradient'][data-hovered] {
@@ -133,8 +168,12 @@
     --rdk-button-border: transparent;
   }
 
+  /*
+   * The hover fill touches the colour only: `background` here would reset the image underneath it, and
+   * a gradient button would lose its fill the moment the pointer entered.
+   */
   .rdk-button[data-hovered] {
-    background: var(--rdk-button-bg-hover);
+    background-color: var(--rdk-button-bg-hover);
   }
 
   .rdk-button[data-pressed] {
