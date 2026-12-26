@@ -270,6 +270,20 @@ describe('Button', () => {
   });
 
   /*
+   * An outline button's border is the tone's; a grey hover fill under it read as two materials. The hover
+   * is the tone's own tint, the same step the soft fill sits on.
+   */
+  describe('the outline hover', () => {
+    const start = stylesheet.indexOf(".rdk-button[data-emphasis='outline']");
+    const outline = stylesheet.slice(start, stylesheet.indexOf('}', start));
+
+    it('takes the tone tint, not the neutral hover', () => {
+      expect(outline).toContain('--rdk-button-bg-hover: var(--rdk-t-subtle)');
+      expect(outline).not.toContain('--rdk-color-bg-hover');
+    });
+  });
+
+  /*
    * A soft button used to darken by laying neutral ink over its fill: 5% of `--rdk-color-fg-default`
    * carried 29% of the chroma the hue has at that lightness (0.0225 against 0.0787 on accent), so a
    * soft accent read grey rather than deep.
