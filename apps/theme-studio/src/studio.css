@@ -576,6 +576,15 @@ body {
   max-inline-size: 820px;
 }
 
+/*
+ * The specimen sheet: the gallery sits on the theme's lightest neutral instead of its canvas, so the
+ * components' tints are read against a neutral reference rather than against the family's own cast.
+ * neutral-1 is #fffffe in light and #080606 in dark — white in one scheme, black in the other.
+ */
+.canvas[data-sheet='neutral'] {
+  background: var(--rdk-color-neutral-1);
+}
+
 .canvas[data-viewport='mobile'] {
   max-inline-size: 400px;
 }
