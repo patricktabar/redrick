@@ -1,5 +1,72 @@
 # @patricktabar/redrick-react
 
+## 0.30.0
+
+### Minor Changes
+
+- d12d5bd: Button: the soft fill keeps its hue, and the gradient travels between families.
+  
+  `soft` darkened by laying `color-mix(--rdk-color-fg-default 5%, transparent)` over its fill. The
+  foreground ink is neutral, so the tint was greyed rather than deepened: measured on accent, the top band
+  carried C 0.0225 against the 0.0787 the ramp has at that lightness — 29% of the chroma. It now walks two
+  steps of its own ramp (5 into 3, where `--rdk-t-subtle` sits), which keeps the chroma by construction and
+  inverts direction on its own in dark. `soft` no longer takes the sheen at all; `solid` still does.
+  
+  `gradient` was two stops of one family (10 → 11): a lightness span of 0.022 and one hue, which is a solid
+  with a gradient's name. It is now two families travelling across the button — the tone at 10 in one
+  corner, a neighbour at 9 in the other (accent → info, danger → warning, success → info, warning → danger,
+  neutral → its own dark end) over the tone at 9. Measured: hue 23° → 285°, lightness span 0.034, white ink
+  5.19:1 at its worst.
+  
+  Step 9 is the lightest stop available: white ink reads 4.04:1 on step 8 and 2.69:1 on step 7, so a
+  gradient cannot start lighter than the fill without losing the label.
+
+### Patch Changes
+
+- 0985a19: Button: a gradient fill is the tone's own ramp, and the sheen stops tiling into the border.
+  
+  `emphasis='gradient'` keyed its fill on `data-rdk-gradient`, an attribute that on a surface already
+  means a decorative wash (`accent | aurora | mesh | scrim`). Two of the five tone names collided with it:
+  
+  - `tone='accent'` matched the wash rule — a pale accent surface with dark ink instead of a saturated
+    fill with white;
+  - `tone='neutral'` matched nothing and fell through to the accent stops, so a neutral control came out
+    red.
+  
+  The fill now lives in the button, keyed on `data-tone`, as step 10 into step 11 of that tone's ramp —
+  the same pair for neutral, accent, danger, success and warning. `data-rdk-gradient` on a button no
+  longer reaches the wash.
+  
+  Also fixed, same root:
+  
+  - a 1px band on the bottom and right edge of every filled button. A background image is sized to the
+    padding box and repeated, so with a transparent 1px border the next tile's first stop filled the
+    border strip — on a soft accent button the last row measured `rgb(230,227,226)` against a fill of
+    `rgb(241,238,237)`. The sheen and the gradient now paint one tile of the border box.
+  - a gradient button lost its fill on hover: the hover rule set the `background` shorthand, which resets
+    `background-image`. It sets `background-color` now.
+- d12d5bd: Calendar: the grid keeps seven equal columns at any width.
+  
+  A day cell was a flex box with a fixed `inline-size` inside a `table-layout: auto` table. Putting
+  `display: flex` on a `<td>` takes it out of the table box model, so its width stopped following the column:
+  stretching the calendar left 36px cells inside columns that had grown, the weekday header drifted off the
+  days above it, and a date range — painted by the cells themselves — broke into separated squares.
+  
+  The table is `table-layout: fixed` with `inline-size: 100%`, the cell is a cell again and centres with
+  `text-align`/`vertical-align`, and the band survives because neighbouring cells now meet: measured at 560px
+  the five range cells abut at 363..429 | 429..495 | 495..561 | 561..627 | 627..694, and the header centres
+  match the day centres to the pixel at both 300px and 560px.
+- c97de2c: ColorPicker: dragging the handle no longer takes the story down, and the swatch sits against the edge.
+  
+  `writeColor` read `red`/`green`/`blue` from whatever `Color` it was handed. Once the picker is not in the
+  rgb space — hsl, hsb or oklch — React Aria throws `Unsupported color channel: red` on that read, and the
+  readout runs on every frame of a drag, so the first pointer move inside the area or on a slider crashed the
+  render. It now converts with `toFormat('rgb')` first and reads the channels from that.
+  
+  The trigger's start padding is 4px instead of 8px (`padding-inline: 4px 8px`): the swatch is a chip against
+  the box's edge, and the extra step read as a gap between the two.
+- @patricktabar/redrick-tokens@0.30.0
+
 ## 0.29.0
 
 ### Minor Changes
