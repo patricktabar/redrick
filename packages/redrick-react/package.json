@@ -577,7 +577,7 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "build": "node build.mjs"
+    "build": "node ../../tools/clean-dist.mjs && node build.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

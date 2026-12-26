@@ -39,7 +39,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node build-content.mjs && tsc -p tsconfig.build.json",
+    "build": "node ../../tools/clean-dist.mjs && node build-content.mjs && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },

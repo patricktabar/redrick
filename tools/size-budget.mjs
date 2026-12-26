@@ -11,8 +11,9 @@
  *
  * Usage: node tools/size-budget.mjs [--update]
  */
+import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,12 +21,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGETS = join(ROOT, 'tools', 'size-budget.json');
 const SCOPE = '@patricktabar/';
 const update = process.argv.includes('--update');
-
-const walk = (dir) =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    return entry.isDirectory() ? walk(path) : [path];
-  });
 
 const bucketOf = (file) => {
   const ext = extname(file);
@@ -35,17 +30,20 @@ const bucketOf = (file) => {
 };
 
 /**
- * Everything the tarball ships: the `files` list, which is `dist` for most packages, `dist` + `content`
- * for the MCP server and markdown for the agents package. Measuring only `dist` silently undercounts
- * whatever else a package chooses to ship.
+ * What npm would put in the tarball, asked of npm rather than guessed from `files`.
+ *
+ * The old walk over `files` measured whatever sat in `dist`, which is not the same thing: `dist` is
+ * gitignored, no build wiped it, and a stale file left by an older emitter both inflated the reading and
+ * would have shipped (43 theme stylesheets measured where 29 were produced). `npm pack --dry-run --json`
+ * answers with the exact list, and the one file excluded here is `package.json` — machine metadata npm
+ * always adds, whose weight we already pay for in the modules it describes.
  */
-const measureTargets = (pkg, dir) => {
-  const listed = pkg.files?.length ? pkg.files : ['dist'];
-  return listed.flatMap((entry) => {
-    const path = join(dir, entry);
-    if (!existsSync(path)) return [];
-    return statSync(path).isDirectory() ? walk(path) : [path];
-  });
+const packedFiles = (dir) => {
+  const output = execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
+  const [packed] = Object.values(JSON.parse(output));
+  return (packed?.files ?? [])
+    .map((entry) => entry.path.replaceAll('\\', '/'))
+    .filter((path) => path !== 'package.json');
 };
 
 /**
@@ -64,9 +62,13 @@ const excluded = (budget, file) => {
 
 const measure = (pkg, dir, budget) => {
   const totals = { js: 0, css: 0, assets: 0 };
-  for (const file of measureTargets(pkg, dir)) {
+  for (const file of packedFiles(dir)) {
     if (excluded(budget, file)) continue;
-    totals[bucketOf(file)] += gzipSync(readFileSync(file)).length;
+    const path = join(dir, file);
+    if (!existsSync(path)) {
+      throw new Error(`${pkg.name}: npm would pack ${file} but it is not on disk — run a build`);
+    }
+    totals[bucketOf(file)] += gzipSync(readFileSync(path)).length;
   }
   return totals;
 };
