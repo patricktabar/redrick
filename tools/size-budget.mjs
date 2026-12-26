@@ -60,13 +60,13 @@ const excluded = (budget, file) => {
   });
 };
 
-const measure = (pkg, dir, budget) => {
+const measure = (files, dir, budget) => {
   const totals = { js: 0, css: 0, assets: 0 };
-  for (const file of packedFiles(dir)) {
+  for (const file of files) {
     if (excluded(budget, file)) continue;
     const path = join(dir, file);
     if (!existsSync(path)) {
-      throw new Error(`${pkg.name}: npm would pack ${file} but it is not on disk — run a build`);
+      throw new Error(`${file} would be packed but is not on disk — run a build`);
     }
     totals[bucketOf(file)] += gzipSync(readFileSync(path)).length;
   }
@@ -86,20 +86,38 @@ const declared = existsSync(BUDGETS) ? JSON.parse(readFileSync(BUDGETS, 'utf8'))
 const measured = {};
 const rows = [];
 const problems = [];
+const tight = [];
 
-for (const { name, dir, pkg } of packages) {
-  const totals = measure(pkg, dir, declared[name]);
-  measured[name] = totals;
+for (const { name, dir } of packages) {
   const budget = declared[name];
   if (!budget) {
     problems.push(`${name}: no budget — add an entry to tools/size-budget.json (run with --update to start from today)`);
     continue;
   }
+  const files = packedFiles(dir);
+  /*
+   * A smaller dist than the pipeline produces reads as a smaller package. That is how a threshold got set
+   * to 185k for redrick-tokens: `tools/theme-pairs.mjs` writes the fourteen pair stylesheets after the
+   * build, and a dist measured without them is 43k lighter than the one that ships. The sentinels are the
+   * files a complete dist has, and their absence is an error rather than a measurement.
+   */
+  const missing = (budget.require ?? []).filter((path) => !files.includes(path));
+  if (missing.length) {
+    problems.push(
+      `${name}: the tarball has no ${missing.join(', ')} — a dist built without the full pipeline is smaller than the one that ships. Run \`pnpm build && node tools/theme-pairs.mjs\` before measuring`,
+    );
+    continue;
+  }
+  const totals = measure(files, dir, budget);
+  measured[name] = totals;
   for (const bucket of ['js', 'css', 'assets']) {
     const value = totals[bucket];
     const limit = budget[bucket] ?? 0;
     if (value > limit) {
       problems.push(`${name} ${bucket}: ${kb(value)} over the ${kb(limit)} budget (+${kb(value - limit)})`);
+    } else if (limit > 0 && value > limit * 0.95) {
+      // Drift is worth seeing before it fails: a bucket this close is one feature away from a red gate.
+      tight.push(`${name} ${bucket}: ${kb(limit - value)} of headroom`);
     }
   }
   rows.push({
@@ -128,6 +146,15 @@ if (update) {
 if (problems.length) {
   console.error(`\n${problems.length} size problem(s):\n`);
   for (const problem of problems) console.error(`  · ${problem}`);
+  console.error(
+    '\nA threshold is a decision, not a measurement: measure on the pipeline that ships' +
+      ' (`pnpm build && node tools/theme-pairs.mjs`), then raise the number in tools/size-budget.json and' +
+      ' say in its note what bought the bytes.',
+  );
   process.exit(1);
+}
+if (tight.length) {
+  console.log(`\n${tight.length} bucket(s) within 5% of the threshold:\n`);
+  for (const entry of tight) console.log(`  · ${entry}`);
 }
 console.log(`\n${rows.length} packages within budget.`);

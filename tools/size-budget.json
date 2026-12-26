@@ -50,8 +50,14 @@
   },
   "redrick-tokens": {
     "js": 4096,
-    "css": 189440,
+    "css": 230400,
     "assets": 49152,
-    "note": "css 224k -> 229k and assets 44k -> 48k for the support colour: every one of the fourteen themes now carries --rdk-color-support-10 and the fg.label alias, and DESIGN.md documents the role. Fourteen variants x two declarations is the whole of the growth; shortening the preset description clawed back 0.4k. css 229k -> 231k for --rdk-letter-spacing-overline: one value plus its description, carried into every theme file. css 237k -> 185k, measured on a clean build: the 236.2k that turned this budget red came from a dist holding 43 stylesheets, 14 of them `x.css` pair files that no build emits any more. A clean build is 191.8k before #384 and 179.8k after it, so the threshold sits 5k above what the source actually produces \u2014 the duplication #384 removed was worth 10.2k of gzip (0.36k per file, 28 files), and #375's step table the rest"
+    "note": "css 224k -> 229k and assets 44k -> 48k for the support colour: every one of the fourteen themes now carries --rdk-color-support-10 and the fg.label alias, and DESIGN.md documents the role. Fourteen variants x two declarations is the whole of the growth; shortening the preset description clawed back 0.4k. css 229k -> 231k for --rdk-letter-spacing-overline: one value plus its description, carried into every theme file. css 185k -> 225k, and this time measured on the pipeline that ships: `tools/theme-pairs.mjs` writes the fourteen pair stylesheets into dist/themes after the build, and a dist without them is 43k lighter than the tarball \u2014 191.8k instead of the real 224.4k, which is how #385's threshold ended up 39k too low and stopped a release. #385's saving is real and separate: 236.2k -> 224.4k once the family block left the variant files. The `require` list now names files a complete dist has, so a light dist fails as a missing artefact instead of passing as a smaller package",
+    "require": [
+      "dist/tokens.css",
+      "dist/themes/index.css",
+      "dist/themes/redrick-light.css",
+      "dist/themes/redrick.css"
+    ]
   }
 }
