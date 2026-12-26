@@ -57,6 +57,29 @@ export function seedAtHue(hue: number, lightness: number, chroma: number): strin
   return hex;
 }
 
+/**
+ * `b` mixed into `a` in OKLCH along the shorter hue arc — the same arithmetic as CSS `color-mix(in oklch,
+ * …)`, done here because the generator writes hex. A colour with no hue (a true grey) lends none: the
+ * other one's hue is kept.
+ */
+export function mixOklch(a: string, b: string, weight: number): string {
+  const ca = oklch(a);
+  const cb = oklch(b);
+  if (!ca || !cb) return a;
+  const w = Math.min(1, Math.max(0, weight));
+  if (w === 0) return a;
+  const ha = ca.h ?? cb.h ?? 0;
+  const hb = cb.h ?? ha;
+  const delta = ((((hb - ha + 540) % 360) - 180) * w);
+  const mixed = {
+    mode: 'oklch' as const,
+    l: ca.l + (cb.l - ca.l) * w,
+    c: ca.c + (cb.c - ca.c) * w,
+    h: ha + delta,
+  };
+  return formatHex(clampChroma(mixed, 'oklch')) ?? a;
+}
+
 export interface SurfaceTint {
   /** Hue the surfaces lean toward — normally the family's accent. */
   hue: number;
