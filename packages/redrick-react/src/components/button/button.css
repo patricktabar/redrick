@@ -202,7 +202,10 @@
 
   .rdk-button[data-emphasis='outline'] {
     --rdk-button-bg: transparent;
-    --rdk-button-bg-hover: var(--rdk-color-bg-hover);
+    /* The hover fill is the tone's own tint, not the neutral one: the border is `--rdk-t-border`, so a grey
+     * fill under a coloured border read as two materials. `--rdk-t-subtle` is the same step the soft fill
+     * sits on, one tone and no extra token. */
+    --rdk-button-bg-hover: var(--rdk-t-subtle);
     --rdk-button-fg: var(--rdk-color-fg-default);
     --rdk-button-border: var(--rdk-t-border);
   }
