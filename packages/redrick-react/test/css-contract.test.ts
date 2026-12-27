@@ -432,3 +432,34 @@ describe('the schedule keeps its clock above its appointments', () => {
     }
   });
 });
+
+describe('the schedule header reads as two objects', () => {
+  const css = readFileSync(join(ROOT, 'src/components/schedule/schedule.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('joins the nav controls into one group, the way an ActionButton group reads', () => {
+    const nav = blockOf('.rdk-schedule__nav {');
+    expect(nav).toContain('display: inline-flex');
+    expect(nav).toContain('border: 1px solid var(--rdk-color-border-subtle);');
+    expect(nav).toContain('border-radius: var(--rdk-radius-control);');
+    expect(nav).toContain('overflow: hidden');
+    // The buttons inside drop their own box; the seam is the neighbour's leading hairline.
+    const buttons = blockOf('.rdk-schedule__step,\n.rdk-schedule__today {');
+    expect(buttons).toContain('border: 0;');
+    expect(buttons).toContain('border-radius: 0;');
+    expect(css).toContain('border-inline-start: 1px solid var(--rdk-color-border-subtle);');
+    // A ring drawn outside the button would be clipped by the group.
+    expect(css).toContain('outline-offset: -2px;');
+  });
+
+  it('sets the switcher 8px further from the group than the header gap', () => {
+    const header = blockOf('.rdk-schedule__header {');
+    expect(header).toContain('gap: var(--rdk-space-200);');
+    const nav = blockOf('.rdk-schedule__nav {');
+    expect(nav).toContain('margin-inline-end: var(--rdk-space-200);');
+  });
+});
