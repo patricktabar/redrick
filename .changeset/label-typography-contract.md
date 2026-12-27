@@ -8,8 +8,8 @@ Every `__label` rule declaring a `font-size` — 21 across the component sheets,
 line-height, letter-spacing and font-weight from one shared class in `styles/base.css` that the part composes:
 `.rdk-label--md` for the form label (14 rules), `.rdk-label--sm` for a caption on a mark (6), and
 `.rdk-label--lg` for the dropzone label (1). The three properties are declared once per role instead of copied,
-so four hardcoded `font-weight: 500`, one hardcoded `600`, two literal letter-spacings and the missing
-declarations on five labels are gone; every label gets the role's token line box and weight.
+so the hardcoded `font-weight: 500` and `600`, the two literal letter-spacings and the missing declarations on
+five labels are gone; every label gets the role's token line box and weight.
 
 `label-sm` and `label-lg` remain distinct roles, named as exceptions in the test. The test walks the
 stylesheets, enumerates the 21 rules and their roles from `font-size`, and fails on a literal weight, a missing

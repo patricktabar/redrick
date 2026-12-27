@@ -92,9 +92,9 @@
    *
    * The component sheets keep `font-size` because it names the role; the line box, tracking and weight live
    * here once per role and the label parts compose the class beside their own. Copying those three properties
-   * into every sheet is what let four labels hardcode `font-weight: 500`, one hardcode `600`, and five omit
-   * the weight altogether. `label-md` is the form label, `label-sm` a caption on a mark, `label-lg` the
-   * dropzone label; they are different roles, not drift.
+   * into every sheet is what let a label hardcode `font-weight: 500` and another `600`, two hardcode tracking,
+   * and five omit the weight altogether. `label-md` is the form label, `label-sm` a caption on a mark,
+   * `label-lg` the dropzone label; they are different roles, not drift.
    */
   .rdk-label--md {
     line-height: var(--rdk-line-height-label-md);
