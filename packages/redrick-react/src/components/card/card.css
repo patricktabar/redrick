@@ -138,7 +138,10 @@
   }
 
   .rdk-card__body {
-    padding-block: var(--rdk-space-150);
+    /* The header→body step is fixed at 12px: the design system's heading-to-content step, independent of
+     * `--rdk-card-pad` so a wider card widens its edges without loosening the title from its content. */
+    padding-block-start: var(--rdk-space-300);
+    padding-block-end: var(--rdk-space-150);
     align-content: start;
   }
 
@@ -165,11 +168,6 @@
 
   .rdk-card[data-on-media] .rdk-card__body + .rdk-card__footer {
     border-block-start-color: oklch(100% 0 0 / 0.22);
-  }
-
-  /* A body directly under the header does not repeat the header's rhythm. */
-  .rdk-card__header + .rdk-card__body {
-    padding-block-start: var(--rdk-space-100);
   }
 
   .rdk-card__media {
