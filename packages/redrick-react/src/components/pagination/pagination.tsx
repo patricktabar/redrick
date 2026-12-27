@@ -220,7 +220,12 @@ const Previous = forwardRef<HTMLElement, PaginationStepProps>(function Paginatio
     'data-rdk-part': markedName('rdk-pagination__step'),
     className: cx('rdk-pagination__step', className),
   };
-  const content = <IconChevronLeft {...part('rdk-pagination__icon')} />;
+  const content = (
+    <IconChevronLeft
+      size={size}
+      {...part('rdk-pagination__icon')}
+    />
+  );
   if (href && !isDisabled) {
     return (
       <Link
@@ -260,7 +265,12 @@ const Next = forwardRef<HTMLElement, PaginationStepProps>(function PaginationNex
     'data-rdk-part': markedName('rdk-pagination__step'),
     className: cx('rdk-pagination__step', className),
   };
-  const content = <IconChevronRight {...part('rdk-pagination__icon')} />;
+  const content = (
+    <IconChevronRight
+      size={size}
+      {...part('rdk-pagination__icon')}
+    />
+  );
   if (href && !isDisabled) {
     return (
       <Link

@@ -80,7 +80,7 @@ const makeIcon =
 
 export const IconCalendar = makeIcon(CalendarDays);
 export const IconChevronDown = makeIcon(ChevronDown, 'sm');
-export const IconChevronLeft = makeIcon(ChevronLeft);
+export const IconChevronLeft = makeIcon(ChevronLeft, 'sm');
 export const IconChevronRight = makeIcon(ChevronRight, 'sm');
 export const IconMore = makeIcon(MoreHorizontal);
 /**
