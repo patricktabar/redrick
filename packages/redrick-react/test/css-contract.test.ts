@@ -163,6 +163,7 @@ describe('the field stack keeps one vertical rhythm', () => {
     ['components/tags-input/tags-input.css', '.rdk-tags-input'],
     ['components/token-field/token-field.css', '.rdk-token-field'],
     ['components/scroll-field/scroll-field.css', '.rdk-scroll-field'],
+    ['components/search-field/search-field.css', '.rdk-search'],
   ];
 
   it.each(stacks)('%s takes its gap from the field-gap token', (file, selector) => {
@@ -187,6 +188,7 @@ describe('the field stack keeps one vertical rhythm', () => {
     ['components/tags-input/tags-input.css', '.rdk-tags-input__label'],
     ['components/token-field/token-field.css', '.rdk-token-field__label'],
     ['components/scroll-field/scroll-field.css', '.rdk-scroll-field__label'],
+    ['components/search-field/search-field.css', '.rdk-search__label'],
   ];
 
   it.each(labels)('%s names the label-md role', (file, selector) => {
