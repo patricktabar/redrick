@@ -11,6 +11,12 @@
     list-style: none;
   }
 
+  /*
+   * The time, the dot and the title share one line: each column's first line is the same 16px box (label-sm at
+   * 11px and label-md at 12px both land on 16px in the type scale), and the dot is centred in it. Before, each
+   * column carried its own `line-height: normal` and the dot its own 6px offset, so the three centres landed at
+   * 8.6px, 11px and 7.2px from the top of the row.
+   */
   .rdk-timeline__item {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr);
@@ -27,9 +33,9 @@
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    padding-block-start: 2px;
   }
 
   .rdk-timeline[data-time='inline'] .rdk-timeline__time {
@@ -40,7 +46,7 @@
     position: relative;
     inline-size: 10px;
     block-size: 10px;
-    margin-block-start: 6px;
+    margin-block-start: calc((var(--rdk-line-height-label-md) * var(--rdk-font-size-label-md) - 10px) / 2);
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-tone-neutral-solid);
     outline: 3px solid var(--rdk-color-bg-canvas);
@@ -94,6 +100,7 @@
     color: var(--rdk-color-fg-default);
     font-family: var(--rdk-font-family-label-md);
     font-size: var(--rdk-font-size-label-md);
+    line-height: var(--rdk-line-height-label-md);
     font-weight: 500;
   }
 
