@@ -1,0 +1,6 @@
+/**
+ * NavTabs reuses the tabs parts (`rdk-tabs__*`), so its stylesheet is the tabs one — the bar keeps the
+ * family's horizon and spacing, and the active underline is painted by `[aria-current="page"]` in that sheet.
+ * The file exists so `@patricktabar/redrick-react/tabs-nav/styles.css` resolves for consumers.
+ */
+@import '../tabs/tabs.css';

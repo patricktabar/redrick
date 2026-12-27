@@ -281,6 +281,14 @@ const rows: Row[] = [
     { size: true, variant: false, tone: false },
   ],
   [
+    'tabs-nav',
+    'NavTabs',
+    'B',
+    [],
+    ['Root', 'Link'],
+    { size: true, variant: false, tone: false },
+  ],
+  [
     'disclosure',
     'Disclosure',
     'B',
@@ -524,6 +532,7 @@ const shipped: Record<string, string[]> = {
   menu: ['--rdk-menu__item', '--rdk-menu__popover'],
   'combo-box': ['--rdk-combobox__group', '--rdk-combobox__input'],
   tabs: ['--rdk-tabs-indicator'],
+  'tabs-nav': ['--rdk-tabs-indicator'],
   disclosure: ['--rdk-disclosure__trigger', '--rdk-disclosure__panel'],
   toolbar: ['--rdk-toolbar__group', '--rdk-toolbar__separator'],
   breadcrumbs: ['--rdk-breadcrumbs__link'],
