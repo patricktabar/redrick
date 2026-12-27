@@ -10,19 +10,27 @@
     inline-size: min(340px, 100%);
     aspect-ratio: 1.586;
     padding: var(--rdk-space-300);
-    border: 1px solid var(--rdk-color-border-subtle);
+    /*
+     * A hairline of the card's own ink over the edge and a lit top rim: the slab reads as an object with a
+     * thickness, not as a coloured rectangle. Both are mixes of the ink, so they follow the face's contrast.
+     */
+    border: 1px solid color-mix(in oklab, var(--rdk-color-card-ink) 22%, transparent);
     border-radius: var(--rdk-radius-lg);
     background:
       radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--rdk-color-accent-bg) 55%, transparent), transparent 60%),
       var(--rdk-color-card-face);
     color: var(--rdk-color-card-ink);
-    box-shadow: var(--rdk-elevation-overlay);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--rdk-color-card-ink) 28%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--rdk-color-card-ink) 10%, transparent),
+      var(--rdk-elevation-overlay);
   }
 
   .rdk-credit-card__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--rdk-space-200);
   }
 
   .rdk-credit-card__brand {
@@ -32,21 +40,18 @@
     opacity: 0.9;
   }
 
-  /* A chip is a small rounded rectangle with a groove: two radii, no icon. */
-  .rdk-credit-card__chip {
-    inline-size: 30px;
-    block-size: 22px;
-    border-radius: 4px;
-    background: linear-gradient(135deg, #d8c07a, #b39244);
-    position: relative;
+  /* Contactless: three arcs in the card's ink, the mark a reader looks for before tapping. */
+  .rdk-credit-card__contactless {
+    display: inline-flex;
+    inline-size: 20px;
+    block-size: 20px;
+    opacity: 0.8;
   }
 
-  .rdk-credit-card__chip::after {
-    content: '';
-    position: absolute;
-    inset: 4px 10px;
-    border-inline: 1px solid rgb(0 0 0 / 0.25);
-    border-radius: 2px;
+  .rdk-credit-card__contactless svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   /* The number is tabular and tracked out: a card number is read digit by digit. */
@@ -71,6 +76,71 @@
     display: grid;
     gap: 2px;
     min-inline-size: 0;
+  }
+
+  /*
+   * The marks sit at the trailing corner the way the object is laid out: the chip above, the two circles
+   * below. The chip is ~13% of the card's width (44px on the 340px card), the proportion the physical chip
+   * has — the 30px one read as a badge next to the brand.
+   */
+  .rdk-credit-card__marks {
+    display: grid;
+    gap: var(--rdk-space-150);
+    justify-items: end;
+    margin-inline-start: auto;
+  }
+
+  /* A chip is a rounded rectangle with a pad and two grooves: no icon. */
+  .rdk-credit-card__chip {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 34px;
+    border-radius: 6px;
+    background:
+      linear-gradient(180deg, transparent calc(33% - 0.5px), rgb(0 0 0 / 0.22) calc(33% - 0.5px), rgb(0 0 0 / 0.22) calc(33% + 0.5px), transparent calc(33% + 0.5px)),
+      linear-gradient(180deg, transparent calc(66% - 0.5px), rgb(0 0 0 / 0.22) calc(66% - 0.5px), rgb(0 0 0 / 0.22) calc(66% + 0.5px), transparent calc(66% + 0.5px)),
+      linear-gradient(135deg, #e6d29a, #b8964c);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 1px 2px rgb(0 0 0 / 0.18);
+  }
+
+  /* The pad: the contact plate in the middle, over the grooves. */
+  .rdk-credit-card__chip::before {
+    content: '';
+    inline-size: 46%;
+    block-size: 66%;
+    border-radius: 4px;
+    border: 1px solid rgb(0 0 0 / 0.26);
+    background: linear-gradient(180deg, #e9d8a6, #c4a55c);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+
+  /* Two circles, in the card's ink: a network mark that never claims a brand it is not. */
+  .rdk-credit-card__network {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .rdk-credit-card__network::before,
+  .rdk-credit-card__network::after {
+    content: '';
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: var(--rdk-radius-full);
+    background: currentColor;
+  }
+
+  .rdk-credit-card__network::before {
+    opacity: 0.9;
+  }
+
+  .rdk-credit-card__network::after {
+    margin-inline-start: -10px;
+    opacity: 0.5;
   }
 
   .rdk-credit-card__label {
