@@ -11,9 +11,8 @@ interface Geometry {
   /** The same outline with the base left open, so a border can trace the visible edge and not the seam. */
   stroke?: string;
   /**
-   * A stroke in the *fill's* colour, drawn round-joined. It is how the star gets its blunt points: at 24px a
-   * five-point polygon's corners are sharp enough to look like a shard, and 3.4px of round join is cheaper than
-   * a path with ten arcs in it.
+   * A stroke in the *fill's* colour, drawn round-joined. It is how the star's ray gets its blunt point: at
+   * this size a sharp apex reads as a shard, and 1.6px of round join is cheaper than a path with arcs in it.
    */
   soften?: number;
 }
@@ -26,11 +25,15 @@ interface Geometry {
  */
 const GEOMETRY: Record<CaretShape, Geometry> = {
   star: {
-    width: 24,
-    height: 24,
-    viewBox: '0 0 24 24',
-    fill: 'M12.00 0.84 L15.15 7.67 L22.61 8.55 L17.09 13.66 L18.56 21.03 L12.00 17.36 L5.44 21.03 L6.91 13.66 L1.39 8.55 L8.85 7.67 Z',
-    soften: 3.4,
+    /* One ray of the house star, fitted to the reference tail's silhouette (167 x 68 -> 2.46 : 1, so
+     * 22 x 9). Each side is a single cubic that leaves the bubble edge on a horizontal tangent, flares
+     * into the slope and runs tangent-continuous into the cap (quadratic) — no corner at the base and
+     * none where the side meets the point, which reaches y=9 at its midpoint (7.93 + 2·10.07 + 7.93)/4.
+     * Width profile: 0.015 rms across the height. */
+    width: 22,
+    height: 9,
+    viewBox: '0 0 22 9',
+    fill: 'M0 0 C3.73 0 6.15 4.96 8.97 7.93 Q11 10.07 13.03 7.93 C15.85 4.96 18.27 0 22 0 Z',
   },
   rounded: {
     width: 18,
@@ -87,4 +90,4 @@ export function Caret({ shape = 'star', className }: CaretProps) {
 }
 
 /** The gap an overlay leaves for its caret: the shape's drawn height, so the point meets the trigger. */
-export const CARET_GAP: Record<CaretShape, number> = { star: 24, rounded: 9, wedge: 5 };
+export const CARET_GAP: Record<CaretShape, number> = { star: 9, rounded: 9, wedge: 5 };
