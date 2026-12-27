@@ -377,3 +377,24 @@ describe('the badge has room around its label', () => {
     expect(blockOf(".rdk-badge[data-size='2xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
   });
 });
+
+describe('the calendar day sits under its weekday', () => {
+  /*
+   * The cell class lands on React Aria's pressable div inside the <td>, and the <td> is the whole column.
+   * The cell fills the column and the calendar caps its width at seven cells, so a column is one cell wide:
+   * the days line up under the header cell and touch each other, which keeps a range band continuous.
+   */
+  it('fills the column with the cell and caps the calendar at seven cells', () => {
+    const css = readFileSync(join(ROOT, 'src/components/calendar/calendar.css'), 'utf8');
+    const start = css.indexOf('\n  .rdk-calendar__cell {');
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf('}', start));
+    expect(block).toContain('inline-size: 100%;');
+    expect(block).toContain('block-size: var(--rdk-calendar-cell);');
+    expect(block).toContain('display: grid;');
+    expect(block).toContain('place-items: center;');
+    const rootStart = css.indexOf('\n  .rdk-calendar {');
+    const root = css.slice(rootStart, css.indexOf('}', rootStart));
+    expect(root).toContain('max-inline-size: calc(var(--rdk-calendar-cell) * 7 + 2 * var(--rdk-calendar-padding));');
+  });
+});

@@ -82,9 +82,19 @@ describe('Calendar', () => {
       expect(grid).toContain('inline-size: 100%');
     });
 
-    it('keeps a cell a table cell: no display that leaves the table box model', () => {
+    it('fills the column with the cell, and caps the calendar at seven cells', () => {
+      /*
+       * The class lands on React Aria's pressable div inside the <td>, not on the cell: the <td> is the
+       * column. The cell fills it and the calendar caps its own width at seven cells, so a column is one
+       * cell wide — the days sit under the weekday initials and touch, which is what keeps a range band
+       * continuous. The test used to assert "no display that leaves the table box model" on the premise
+       * that the class was on the <td>; it never was.
+       */
       const cell = rule('.rdk-calendar__cell {');
-      expect(cell).not.toMatch(/display:\s*(flex|grid|inline-flex)/);
+      expect(cell).toContain('inline-size: 100%');
+      expect(cell).toContain('block-size: var(--rdk-calendar-cell)');
+      const root = rule('.rdk-calendar {');
+      expect(root).toContain('max-inline-size: calc(var(--rdk-calendar-cell) * 7');
     });
 
     it('paints the days between the ends as one band', () => {
