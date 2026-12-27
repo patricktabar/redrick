@@ -298,3 +298,21 @@ describe('tabs leave no underline line on the enclosed variant', () => {
     expect(rule).toContain('border-block-end: 0');
   });
 });
+
+describe('the timeline row shares one line', () => {
+  const css = readFileSync(join(ROOT, 'src/components/timeline/timeline.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('gives the time, the dot and the title the same 16px line box', () => {
+    expect(blockOf('.rdk-timeline__time {')).toContain('line-height: var(--rdk-line-height-label-sm);');
+    expect(blockOf('.rdk-timeline__time {')).not.toContain('padding-block-start');
+    expect(blockOf('.rdk-timeline__title {')).toContain('line-height: var(--rdk-line-height-label-md);');
+    expect(blockOf('.rdk-timeline__dot {')).toContain(
+      'margin-block-start: calc((var(--rdk-line-height-label-md) * var(--rdk-font-size-label-md) - 10px) / 2);',
+    );
+  });
+});
