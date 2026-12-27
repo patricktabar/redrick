@@ -201,6 +201,35 @@ describe('the field stack keeps one vertical rhythm', () => {
   });
 });
 
+describe('the card header→body step is a fixed 12px', () => {
+  /*
+   * #411. The body's top padding was the 4px/6px rhythm of the inner parts, so a title sat almost on top of
+   * its content — tighter than the 12px a consumer already had. The step is now the block step between a
+   * heading and its content, and it is fixed: `padding='lg'` widens the edges, not the title-to-body gap.
+   */
+  const css = readFileSync(join(ROOT, 'src/components/card/card.css'), 'utf8');
+
+  it('sets the body top padding to the 12px block step, with the bottom unchanged', () => {
+    const start = css.indexOf('\n  .rdk-card__body {');
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf('}', start)).replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(block).toContain('padding-block-start: var(--rdk-space-300)');
+    expect(block).toContain('padding-block-end: var(--rdk-space-150)');
+    expect(block).not.toContain('--rdk-card-pad');
+  });
+
+  it('does not override the step when a body follows a header', () => {
+    expect(css).not.toMatch(/\.rdk-card__header\s*\+\s*\.rdk-card__body\s*\{/);
+  });
+
+  it('keeps the header free of bottom padding that would add to the step', () => {
+    const start = css.indexOf('\n  .rdk-card__header {');
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf('}', start));
+    expect(block).not.toMatch(/padding-block-end|padding-block:/);
+  });
+});
+
 describe('the field message is one typographic role', () => {
   /*
    * The hint and the error under a field are body-sm at the body-sm line height, with no margin — the
