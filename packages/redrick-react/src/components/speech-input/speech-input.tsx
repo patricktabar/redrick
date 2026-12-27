@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { IconMic } from '../../lib/icons.tsx';
 import { markedName, part } from '../../lib/part.ts';
 import './speech-input.css';
 
@@ -67,7 +68,9 @@ export const SpeechInput = forwardRef<HTMLDivElement, SpeechInputProps>(function
         <span
           {...part('rdk-speech__mic')}
           aria-hidden='true'
-        />
+        >
+          <IconMic size={size === 'sm' ? 'sm' : 'md'} />
+        </span>
       </button>
       <div {...part('rdk-speech__body')}>
         {isRecording ? (

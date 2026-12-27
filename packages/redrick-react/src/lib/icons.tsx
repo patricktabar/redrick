@@ -37,6 +37,7 @@ import {
   Lock,
   LogOut,
   Menu,
+  Mic,
   Minus,
   OctagonAlert,
   Package,
@@ -111,6 +112,8 @@ export const IconSidebar = makeIcon(PanelLeft);
 
 /* Actions */
 export const IconMinus = makeIcon(Minus, 'sm');
+/** The microphone: a capsule in a cradle, Lucide's mark — the speech button used to draw its own in CSS. */
+export const IconMic = makeIcon(Mic);
 export const IconEdit = makeIcon(SquarePen);
 export const IconTrash = makeIcon(Trash2);
 export const IconDownload = makeIcon(Download);
