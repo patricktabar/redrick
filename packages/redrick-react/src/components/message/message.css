@@ -14,9 +14,17 @@
     flex-direction: row-reverse;
   }
 
+  /*
+   * The picture hangs on the name's line, not on the top of the turn. The header is one 16px line (label-sm at
+   * 11px × 1.455), so the avatar is shifted by half a line minus half of itself — whatever size it is — and a
+   * message with no header keeps the picture at the top, where the content starts.
+   */
   .rdk-message__avatar {
     flex: none;
-    padding-block-start: 2px;
+  }
+
+  .rdk-message:has(.rdk-message__header) .rdk-message__avatar {
+    translate: 0 calc(var(--rdk-line-height-label-sm) * var(--rdk-font-size-label-sm) / 2 - 50%);
   }
 
   .rdk-message__column {
@@ -28,7 +36,7 @@
 
   .rdk-message__header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--rdk-space-150);
     min-inline-size: 0;
   }
@@ -43,6 +51,7 @@
     color: var(--rdk-color-fg-default);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -53,6 +62,7 @@
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

@@ -377,3 +377,23 @@ describe('the badge has room around its label', () => {
     expect(blockOf(".rdk-badge[data-size='2xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
   });
 });
+
+describe('the message avatar hangs on the name line', () => {
+  const css = readFileSync(join(ROOT, 'src/components/message/message.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('shifts the picture by half a line minus half of itself, only when there is a header', () => {
+    const avatar = blockOf('.rdk-message__avatar {');
+    expect(avatar).not.toContain('padding-block-start');
+    expect(blockOf('.rdk-message:has(.rdk-message__header) .rdk-message__avatar {')).toContain(
+      'translate: 0 calc(var(--rdk-line-height-label-sm) * var(--rdk-font-size-label-sm) / 2 - 50%);',
+    );
+    expect(blockOf('.rdk-message__header {')).toContain('align-items: center;');
+    expect(blockOf('.rdk-message__name {')).toContain('line-height: var(--rdk-line-height-label-sm);');
+    expect(blockOf('.rdk-message__meta {')).toContain('line-height: var(--rdk-line-height-label-sm);');
+  });
+});
