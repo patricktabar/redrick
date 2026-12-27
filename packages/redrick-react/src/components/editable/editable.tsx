@@ -15,6 +15,7 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 import { cx } from '../../lib/cx.ts';
+import { IconCheck, IconX } from '../../lib/icons.tsx';
 import { markedName } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
 import './editable.css';
@@ -395,44 +396,57 @@ const EditableControls = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElemen
   );
 });
 
+/*
+ * Submit and Cancel are square icon buttons, the same size as each other: a check and a cross. A pair of
+ * text buttons ("Save" / "Cancel") sat on different widths and read as two different controls; the icon
+ * pair is compact enough for a table cell and mirrors itself. The words do not disappear — they become
+ * the accessible name, from `children` when it is a string, from `aria-label` when given, otherwise the
+ * default. A non-string child is rendered as the content, for a caller who brings their own glyph.
+ */
 const EditableSubmit = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditableSubmit(
-  { className, children = 'Save', ...props },
+  { className, children, 'aria-label': ariaLabel, ...props },
   ref,
 ) {
   const editable = useEditable();
   if (!editable) return null;
+  const label = ariaLabel ?? (typeof children === 'string' ? children : 'Save');
   return (
     <button
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-editable__control')}
       data-rdk-focus='control'
+      data-action='submit'
+      aria-label={label}
       className={cx('rdk-editable__control', 'rdk-editable__control--submit', className)}
       onClick={editable.commit}
       {...props}
     >
-      {children}
+      {typeof children === 'string' || children === undefined ? <IconCheck aria-hidden='true' /> : children}
     </button>
   );
 });
 
 const EditableCancel = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function EditableCancel(
-  { className, children = 'Cancel', ...props },
+  { className, children, 'aria-label': ariaLabel, ...props },
   ref,
 ) {
   const editable = useEditable();
   if (!editable) return null;
+  const label = ariaLabel ?? (typeof children === 'string' ? children : 'Cancel');
   return (
     <button
       ref={ref}
       type='button'
       data-rdk-part={markedName('rdk-editable__control')}
       data-rdk-focus='control'
+      data-action='cancel'
+      aria-label={label}
       className={cx('rdk-editable__control', 'rdk-editable__control--cancel', className)}
       onClick={editable.cancel}
       {...props}
     >
-      {children}
+      {typeof children === 'string' || children === undefined ? <IconX aria-hidden='true' /> : children}
     </button>
   );
 });
