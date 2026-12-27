@@ -1,7 +1,7 @@
 @layer rdk.components {
   .rdk-tags-input {
     display: grid;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-field-gap);
     font-family: var(--rdk-font-family-body-sm);
 
     --rdk-tags-input-min-height: calc(34px * var(--rdk-scale-space));
@@ -18,7 +18,9 @@
   .rdk-tags-input__label {
     color: var(--rdk-color-fg-default);
     font-size: var(--rdk-font-size-label-md);
-    font-weight: 500;
+    line-height: var(--rdk-line-height-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+    letter-spacing: var(--rdk-letter-spacing-label-md);
   }
 
   /*
