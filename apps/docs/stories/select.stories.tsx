@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 import { Select } from '@patricktabar/redrick-react/select';
+import { Persona } from '@patricktabar/redrick-react/persona';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -155,6 +156,47 @@ function MultipleFrameworks() {
 
 export const Multiple: Story = {
   render: () => <MultipleFrameworks />,
+};
+
+const people = [
+  { id: 'anna', name: 'Anna Rossi', description: 'Product designer · Milan', initials: 'AR' },
+  { id: 'marco', name: 'Marco Bianchi', description: 'Frontend engineer · Turin', initials: 'MB' },
+  { id: 'giulia', name: 'Giulia Conti', description: 'Research lead · Bologna', initials: 'GC' },
+];
+
+/**
+ * Rich options: a `Persona` as the item's content. `textValue` carries the plain name so the trigger
+ * (`Select.Value`) shows "Anna Rossi" instead of the concatenated name and description.
+ */
+export const RichItems: Story = {
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <Select.Root>
+        <Select.Label>Assignee</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            {people.map((person) => (
+              <Select.Item
+                key={person.id}
+                id={person.id}
+                textValue={person.name}
+              >
+                <Persona
+                  name={person.name}
+                  description={person.description}
+                  initials={person.initials}
+                  size='sm'
+                />
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    </div>
+  ),
 };
 
 /**

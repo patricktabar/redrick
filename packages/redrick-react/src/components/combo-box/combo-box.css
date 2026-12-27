@@ -144,12 +144,22 @@
   }
 
   .rdk-combobox__item {
+    /* A row, so the selected tick's `margin-inline-start: auto` can push it to the trailing edge instead of
+     * sitting right after the label. Rich children (a Persona, an avatar, a detail) share the same row. */
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-200);
     padding: var(--rdk-space-150) var(--rdk-space-200);
     /* The nested radius of the surface, not the small one: 12px popover minus its 4px padding is 8. */
     border-radius: var(--rdk-radius-inset-surface);
     font-size: var(--rdk-font-size-body-md);
     cursor: pointer;
     outline: none;
+  }
+
+  .rdk-combobox__item > .rdk-persona {
+    flex: 1 1 auto;
+    min-inline-size: 0;
   }
 
   .rdk-combobox__item[data-focused] {

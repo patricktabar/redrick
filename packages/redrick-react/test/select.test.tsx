@@ -108,3 +108,34 @@ describe('the option trailing edge', () => {
     expect(document.body.querySelector('.rdk-select__list--multiple')).toBeNull();
   });
 });
+
+describe('rich option content', () => {
+  it('uses textValue so the trigger shows the plain name, not the concatenated children', async () => {
+    render(
+      <Select.Root aria-label='Assignee'>
+        <Select.Label>Assignee</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item
+              id='anna'
+              textValue='Anna Rossi'
+            >
+              <div>
+                <span>Anna Rossi</span>
+                <span>Product designer · Milan</span>
+              </div>
+            </Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Assignee/ }));
+    await userEvent.click(await screen.findByRole('option', { name: /Anna Rossi/ }));
+    const trigger = screen.getByRole('button', { name: /Anna Rossi/ });
+    expect(trigger).toHaveTextContent('Anna Rossi');
+    expect(trigger).not.toHaveTextContent('Product designer');
+  });
+});

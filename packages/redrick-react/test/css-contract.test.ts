@@ -316,3 +316,35 @@ describe('the timeline row shares one line', () => {
     );
   });
 });
+
+describe('the multiple variants share the overlay surface and trailing tick', () => {
+  it('gives both multiple popovers the rdk-popover surface class', () => {
+    const multiSelect = readFileSync(join(ROOT, 'src/components/select/multi-select.tsx'), 'utf8');
+    const multiCombo = readFileSync(join(ROOT, 'src/components/combo-box/multi-combo-box.tsx'), 'utf8');
+    expect(multiSelect).toContain("cx('rdk-popover', 'rdk-select__popover'");
+    expect(multiCombo).toContain("cx('rdk-popover', 'rdk-combobox__popover'");
+  });
+
+  it('makes the combobox item a flex row so the selected tick is pushed to the trailing edge', () => {
+    const css = readFileSync(join(ROOT, 'src/components/combo-box/combo-box.css'), 'utf8');
+    const start = css.indexOf('\n  .rdk-combobox__item {');
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf('}', start));
+    expect(block).toContain('display: flex');
+    expect(block).toContain('align-items: center');
+    const tick = css.indexOf('\n  .rdk-combobox__list--multiple .rdk-combobox__item[data-selected]::after {');
+    expect(tick).toBeGreaterThan(-1);
+    expect(css.slice(tick, css.indexOf('}', tick))).toContain('margin-inline-start: auto');
+  });
+
+  it('keeps the select multiple tick in its own trailing slot', () => {
+    const css = readFileSync(join(ROOT, 'src/components/select/select.css'), 'utf8');
+    const item = css.indexOf('\n  .rdk-select__item {');
+    expect(item).toBeGreaterThan(-1);
+    expect(css.slice(item, css.indexOf('}', item))).toContain('display: flex');
+    const tick = css.indexOf('\n  .rdk-select__item-tick {');
+    expect(tick).toBeGreaterThan(-1);
+    expect(css.slice(tick, css.indexOf('}', tick))).toContain('margin-inline-start:');
+    expect(css).toContain('.rdk-select__list--multiple .rdk-select__item[data-selected] .rdk-select__item-tick');
+  });
+});

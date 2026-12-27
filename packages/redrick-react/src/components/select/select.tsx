@@ -12,6 +12,7 @@ import {
   type ListBoxProps,
   type PopoverProps,
   type SelectProps,
+  type SelectValueRenderProps,
 } from 'react-aria-components';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
@@ -133,17 +134,21 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   );
 });
 
-const Value = forwardRef<HTMLSpanElement, { className?: string; children?: ReactNode }>(function SelectValue(
-  { className, ...props },
-  ref,
-) {
+const Value = forwardRef<
+  HTMLSpanElement,
+  { className?: string; children?: ReactNode | ((values: SelectValueRenderProps<object>) => ReactNode) }
+>(function SelectValue({ className, children, ...props }, ref) {
   return (
     <RACSelectValue
       ref={ref}
       data-rdk-part={markedName('rdk-select__value')}
       className={cx('rdk-select__value', className)}
       {...props}
-    />
+    >
+      {children ??
+        (({ selectedText, state }) =>
+          selectedText || (state.selectedItems[0]?.props?.children as ReactNode))}
+    </RACSelectValue>
   );
 });
 
@@ -195,10 +200,18 @@ const List = forwardRef<HTMLDivElement, ListBoxProps<object>>(function SelectLis
   );
 });
 
-const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem({ className, children, ...props }, ref) {
+const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function SelectItem(
+  { className, children, textValue: textValueProp, ...props },
+  ref,
+) {
+  // Plain text items get a textValue from their label; rich items must pass one explicitly so Select.Value and
+  // typeahead show the plain name instead of the concatenated children.
+  const textValue =
+    textValueProp ?? (typeof children === 'string' || typeof children === 'number' ? String(children) : undefined);
   return (
     <RACListBoxItem
       ref={ref}
+      textValue={textValue}
       data-rdk-part={markedName('rdk-select__item')}
       className={(renderProps) =>
         cx('rdk-select__item', typeof className === 'function' ? className(renderProps) : className)
