@@ -1,13 +1,15 @@
 @layer rdk.components {
   .rdk-token-field {
     display: grid;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-field-gap);
     font-family: var(--rdk-font-family-body-md);
   }
 
   .rdk-token-field__label {
     font-size: var(--rdk-font-size-label-md);
+    line-height: var(--rdk-line-height-label-md);
     font-weight: var(--rdk-font-weight-label-md);
+    letter-spacing: var(--rdk-letter-spacing-label-md);
     color: var(--rdk-color-fg-default);
   }
 

@@ -1,13 +1,15 @@
 @layer rdk.components {
   .rdk-date {
     display: grid;
-    gap: var(--rdk-space-100);
+    gap: var(--rdk-space-field-gap);
     font-family: var(--rdk-font-family-body-md);
   }
 
   .rdk-date__label {
     font-size: var(--rdk-font-size-label-md);
+    line-height: var(--rdk-line-height-label-md);
     font-weight: var(--rdk-font-weight-label-md);
+    letter-spacing: var(--rdk-letter-spacing-label-md);
     color: var(--rdk-color-fg-default);
   }
 
@@ -105,13 +107,21 @@
   }
 
   .rdk-date__hint {
+    margin: 0;
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-date[data-invalid] .rdk-date__hint {
+    color: var(--rdk-color-fg-danger);
   }
 
   .rdk-date__error {
-    color: var(--rdk-tone-danger-text);
+    margin: 0;
+    color: var(--rdk-color-fg-danger);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
   }
 }
 
