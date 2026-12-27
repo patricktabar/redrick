@@ -54,6 +54,13 @@ plain Enter has a job.
 `onValidate` returns a message to refuse the value. A refused commit keeps the editor open with the message
 attached: closing would drop what the person typed, which is worse than a field that insists.
 
+## Controls
+
+`Editable.Controls` holds two square icon buttons of the same box: `Editable.Submit` (a check) and
+`Editable.Cancel` (a cross). The words are the accessible name: a string child (`<Editable.Submit>Save</Editable.Submit>`)
+or an `aria-label` names the button, and the defaults are `Save` and `Cancel`. `size` (`sm | md | lg`) scales
+the square from the control ladder — 24, 28, 32px.
+
 ## Rules
 
 - **The preview is the label.** Give the root an `aria-label` when the visible text is the title itself;

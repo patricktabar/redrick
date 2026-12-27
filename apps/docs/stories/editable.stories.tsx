@@ -57,8 +57,8 @@ export const WithControls: Story = {
         <Editable.Preview style={{ fontSize: '1.125rem', fontWeight: 600 }} />
         <Editable.Input style={{ fontSize: '1.125rem', fontWeight: 600 }} />
         <Editable.Controls>
-          <Editable.Submit>Save</Editable.Submit>
-          <Editable.Cancel>Cancel</Editable.Cancel>
+          <Editable.Submit />
+          <Editable.Cancel />
         </Editable.Controls>
       </Editable>
     </div>
@@ -77,8 +77,8 @@ export const Sizes: Story = {
           <Editable.Preview />
           <Editable.Input />
           <Editable.Controls>
-            <Editable.Submit>Save</Editable.Submit>
-            <Editable.Cancel>Cancel</Editable.Cancel>
+            <Editable.Submit />
+            <Editable.Cancel />
           </Editable.Controls>
         </Editable>
       ))}

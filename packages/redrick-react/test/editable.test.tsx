@@ -102,4 +102,49 @@ describe('Editable', () => {
     expect(screen.getByRole('button')).toHaveAttribute('type', 'button');
     expect(screen.queryByRole('textbox')).toBeNull();
   });
+
+  /*
+   * The controls are square icon buttons of the same box: the words become the accessible name, from a
+   * string child or an aria-label, and the default names are Save and Cancel.
+   */
+  it('names the icon controls Save and Cancel, and takes a string child as the name', async () => {
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue='Quarterly review'>
+        <Editable.Preview />
+        <Editable.Input />
+        <Editable.Controls>
+          <Editable.Submit />
+          <Editable.Cancel />
+        </Editable.Controls>
+      </Editable>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Quarterly review' }));
+
+    const submit = screen.getByRole('button', { name: 'Save' });
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    expect(submit).toHaveAttribute('data-action', 'submit');
+    expect(cancel).toHaveAttribute('data-action', 'cancel');
+    // The glyph is the content; the name lives on aria-label.
+    expect(submit.textContent).toBe('');
+    expect(submit.querySelector('svg')).not.toBeNull();
+    expect(cancel.querySelector('svg')).not.toBeNull();
+  });
+
+  it('takes a string child or an aria-label as the name of a control', async () => {
+    const user = userEvent.setup();
+    render(
+      <Editable defaultValue='Quarterly review'>
+        <Editable.Preview />
+        <Editable.Input />
+        <Editable.Controls>
+          <Editable.Submit>Salva</Editable.Submit>
+          <Editable.Cancel aria-label='Annulla' />
+        </Editable.Controls>
+      </Editable>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Quarterly review' }));
+    expect(screen.getByRole('button', { name: 'Salva' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Annulla' })).toBeInTheDocument();
+  });
 });
