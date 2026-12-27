@@ -25,9 +25,13 @@
     box-shadow: 0 0 0 1px var(--rdk-color-accent-border, transparent);
   }
 
+  /*
+   * 3px of padding, not 6: with a 24px line the field is 30px for one line, the same height as the 30px send
+   * button, so the icon and the text share a centre line. At 6px the button bottom-aligned 3px below it.
+   */
   .rdk-prompt__textarea {
     min-inline-size: 0;
-    padding: 6px 0;
+    padding: 3px 0;
     border: 0;
     background: transparent;
     color: var(--rdk-color-fg-default);

@@ -622,6 +622,7 @@ const testedFamilies = new Set<string>([
   'pagination',
   'popover',
   'progress-bar',
+  'prompt-input',
   'radio',
   'range-calendar',
   'schedule',
