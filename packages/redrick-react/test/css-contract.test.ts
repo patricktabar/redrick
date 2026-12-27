@@ -377,3 +377,21 @@ describe('the badge has room around its label', () => {
     expect(blockOf(".rdk-badge[data-size='2xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
   });
 });
+
+describe('the app shell header lines the title up with the trigger', () => {
+  const css = readFileSync(join(ROOT, 'src/components/app-shell/app-shell.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('pins the row to the control height and keeps a heading inside it', () => {
+    const header = blockOf('.rdk-app-shell__header {');
+    expect(header).toContain('min-block-size: calc(var(--rdk-space-control-height) + 2 * var(--rdk-space-300));');
+    expect(header).toContain('align-items: center;');
+    const heading = blockOf('.rdk-app-shell__header :where(h1, h2, h3, h4, h5, h6) {');
+    expect(heading).toContain('margin-block: 0;');
+    expect(heading).toContain('line-height: 1;');
+  });
+});
