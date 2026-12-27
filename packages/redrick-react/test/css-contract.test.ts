@@ -481,3 +481,19 @@ describe('the app shell header lines the title up with the trigger', () => {
     expect(heading).toContain('line-height: 1;');
   });
 });
+
+describe('the scroll area shows its bar on hover only', () => {
+  const css = readFileSync(join(ROOT, 'src/components/scroll-area/scroll-area.css'), 'utf8');
+
+  it('keeps the thumb transparent until the pointer or the keyboard is in the area', () => {
+    expect(css).toContain('scrollbar-color: transparent transparent;');
+    expect(css).toContain(
+      '.rdk-scroll-area__viewport:hover,\n  .rdk-scroll-area__viewport:focus,\n  .rdk-scroll-area__viewport:focus-within {\n    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;',
+    );
+    // Safari's path: the same reveal on the pseudo-element.
+    expect(css).toContain('.rdk-scroll-area__viewport::-webkit-scrollbar-thumb {\n    border: 2px solid transparent;');
+    expect(css).toContain('background-color: transparent;');
+    expect(css).toContain('.rdk-scroll-area__viewport:hover::-webkit-scrollbar-thumb,');
+    expect(css).toContain('.rdk-scroll-area__viewport:focus-within::-webkit-scrollbar-thumb {');
+  });
+});

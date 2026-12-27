@@ -32,9 +32,15 @@ A scroll container whose scrollbar is sized and coloured by tokens instead of th
 
 <!-- canvas: Horizontal -->
 
-## Overlay scrollbars
+## The bar appears on hover
 
-The current version thins the native scrollbar (`scrollbar-width: thin`, 8px on WebKit) and leaves behaviour to the browser. A JS overlay scrollbar is deliberately not a dependency yet: it would need its own performance and a11y story.
+The thumb is transparent until the pointer or the keyboard is in the area — `:hover`, `:focus` and `:focus-within`
+put the tinted colour back. The gutter keeps its width (only the colour changes), so nothing reflows when the bar
+appears. `scrollbar-width: thin` and `scrollbar-color` carry the reveal in Firefox and Chromium; the
+`::-webkit-scrollbar` rules are Safari's path, which has no `scrollbar-color`.
+
+`variant='overlay'` hands the bar to OverlayScrollbars: it sits over the content and fades on leave
+(`autoHide: 'leave'`, 400 ms), for panels and sidebars where a gutter would eat the width.
 
 ## Tokens
 
