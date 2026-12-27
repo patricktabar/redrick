@@ -21,20 +21,20 @@ describe('the star caret', () => {
     expect(d).not.toMatch(/L/);
     expect(d).toMatch(/^M0 0 C/);
     // The base spans the whole width on the bubble edge, so the silhouette leaves it tangentially.
-    expect(d.endsWith('20 0 Z')).toBe(true);
+    expect(d.endsWith('22 0 Z')).toBe(true);
   });
 
   it('has a rounded point: the tip is a quadratic, not an apex', () => {
-    // The quadratic reaches y=10 at its midpoint: (8.71 + 2·11.29 + 8.71) / 4.
-    expect(path()).toContain('Q10 11.29 12.43 8.71');
+    // The quadratic reaches y=9 at its midpoint: (7.31 + 2·10.69 + 7.31) / 4.
+    expect(path()).toContain('Q11 10.69 13.61 7.31');
   });
 
-  it('keeps the reference tail proportion — 20 × 10 is 2 : 1 — and the gap its height needs', () => {
+  it('keeps the reference tail proportion — 22 × 9 is 2.4 : 1 — and the gap its height needs', () => {
     const { container } = render(<Caret shape='star' />);
     const svg = container.querySelector('svg')!;
-    expect(svg.getAttribute('width')).toBe('20');
-    expect(svg.getAttribute('height')).toBe('10');
-    expect(CARET_GAP.star).toBe(10);
+    expect(svg.getAttribute('width')).toBe('22');
+    expect(svg.getAttribute('height')).toBe('9');
+    expect(CARET_GAP.star).toBe(9);
     expect(CARET_SHAPES).toEqual(['star', 'rounded', 'wedge']);
   });
 });
