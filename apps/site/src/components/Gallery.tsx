@@ -44,6 +44,8 @@ interface Family {
   /** From the React registry, when the family ships from it. The charts ship from another package. */
   parts: string[];
   tested: boolean;
+  /** Documented only in the unreleased docs: its page lives at `/docs/next/...`, not in the last release. */
+  nextOnly?: boolean;
 }
 
 const documentedIds = new Set(documented as string[]);
@@ -58,7 +60,9 @@ const sectionOf = categories as Record<string, string>;
  * registry export, so a gallery built from the registry had no charts in it — a section with nothing under it.
  */
 const byId = new Map(registry.map((family) => [family.id, family]));
-const allFamilies: Family[] = (familyIndex as { id: string; name: string; section: string }[]).map((entry) => {
+const allFamilies: Family[] = (
+  familyIndex as { id: string; name: string; section: string; nextOnly?: boolean }[]
+).map((entry) => {
   const known = byId.get(entry.id);
   return {
     id: entry.id,
@@ -66,6 +70,7 @@ const allFamilies: Family[] = (familyIndex as { id: string; name: string; sectio
     section: sectionOf[entry.id] ?? entry.section,
     parts: known?.parts ?? [],
     tested: known?.status === 'tested',
+    nextOnly: entry.nextOnly ?? false,
   };
 });
 
@@ -150,7 +155,9 @@ export default function Components({ section }: { section?: string } = {}) {
                   <Tag
                     key={family.id}
                     className={styles.card}
-                    {...(documentedIds.has(family.id) ? { to: `/docs/components/${family.id}` } : {})}
+                    {...(documentedIds.has(family.id)
+                      ? { to: `${family.nextOnly ? '/docs/next' : '/docs'}/components/${family.id}` }
+                      : {})}
                   >
                     {hasCard.has(family.id) ? (
                       <span className={styles.thumb}>

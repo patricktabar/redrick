@@ -1576,6 +1576,24 @@
       ]
     },
     {
+      "id": "tabs-nav",
+      "name": "NavTabs",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Link"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-tabs-indicator"
+      ]
+    },
+    {
       "id": "tag-group",
       "name": "TagGroup",
       "tier": "C",
