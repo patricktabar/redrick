@@ -107,13 +107,21 @@
   }
 
   .rdk-date__hint {
+    margin: 0;
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-date[data-invalid] .rdk-date__hint {
+    color: var(--rdk-color-fg-danger);
   }
 
   .rdk-date__error {
-    color: var(--rdk-tone-danger-text);
+    margin: 0;
+    color: var(--rdk-color-fg-danger);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
   }
 }
 

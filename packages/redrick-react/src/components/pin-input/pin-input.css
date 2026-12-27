@@ -110,12 +110,18 @@
     margin: 0;
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-pin[data-invalid] .rdk-pin__description {
+    color: var(--rdk-color-fg-danger);
   }
 
   .rdk-pin__error {
     margin: 0;
     color: var(--rdk-color-fg-danger);
     font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
   }
 
   @media (prefers-reduced-motion: reduce) {

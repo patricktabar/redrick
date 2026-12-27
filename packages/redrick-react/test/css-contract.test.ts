@@ -200,3 +200,37 @@ describe('the field stack keeps one vertical rhythm', () => {
     expect(block).toContain('font-weight: var(--rdk-font-weight-label-md)');
   });
 });
+
+describe('the field message is one typographic role', () => {
+  /*
+   * The hint and the error under a field are body-sm at the body-sm line height, with no margin — the
+   * stack's gap already spaces them. Four families had written their own: two skipped the line height and
+   * one coloured the error with a tone token instead of the fg token. An invalid field turns its own
+   * hint to the danger ink, so a consumer does not need a second element to say what went wrong.
+   */
+  const messages: [string, string, string, string][] = [
+    ['components/text-field/text-field.css', '.rdk-field', '.rdk-field__hint', '.rdk-field__error'],
+    ['components/date-field/date-field.css', '.rdk-date', '.rdk-date__hint', '.rdk-date__error'],
+    ['components/pin-input/pin-input.css', '.rdk-pin', '.rdk-pin__description', '.rdk-pin__error'],
+    ['components/tags-input/tags-input.css', '.rdk-tags-input', '.rdk-tags-input__description', '.rdk-tags-input__error'],
+  ];
+
+  it.each(messages)('%s: hint and error share the role', (file, root, hint, error) => {
+    const css = readFileSync(join(ROOT, 'src', file), 'utf8');
+    const blockOf = (selector: string) => {
+      const start = css.indexOf(`\n  ${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      return css.slice(start, css.indexOf('}', start));
+    };
+    for (const selector of [hint, error]) {
+      const block = blockOf(selector);
+      expect(block).toContain('font-size: var(--rdk-font-size-body-sm)');
+      expect(block).toContain('line-height: var(--rdk-line-height-body-sm)');
+      expect(block).toContain('margin: 0');
+    }
+    expect(blockOf(hint)).toContain('color: var(--rdk-color-fg-muted)');
+    expect(blockOf(error)).toContain('color: var(--rdk-color-fg-danger)');
+    // The error variant: the root's data-invalid turns the hint itself.
+    expect(css).toContain(`${root}[data-invalid] ${hint}`);
+  });
+});

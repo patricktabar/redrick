@@ -165,13 +165,24 @@
     box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
   }
 
+  /*
+   * The message under a field — hint or error — is one typographic role in every family: body-sm at the
+   * body-sm line height, no margin, muted ink; the error variant takes the danger ink. An invalid field
+   * turns its own hint, so a consumer does not need a second element to say what went wrong.
+   */
   .rdk-field__hint {
+    margin: 0;
     font-size: var(--rdk-font-size-body-sm);
     line-height: var(--rdk-line-height-body-sm);
     color: var(--rdk-color-fg-muted);
   }
 
+  .rdk-field[data-invalid] .rdk-field__hint {
+    color: var(--rdk-color-fg-danger);
+  }
+
   .rdk-field__error {
+    margin: 0;
     font-size: var(--rdk-font-size-body-sm);
     line-height: var(--rdk-line-height-body-sm);
     color: var(--rdk-color-fg-danger);
