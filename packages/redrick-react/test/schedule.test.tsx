@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
@@ -18,12 +19,19 @@ const now = new Date(2026, 11, 10, 11, 20);
 const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute);
 
 /**
- * What a chip says in its tooltip, read the way a keyboard user gets it: focus the trigger and wait for
- * the tooltip to open. It used to be a native `title` attribute — the browser's own tooltip, square and
- * foreign next to every other surface in the system.
+ * What a chip says in its tooltip, read the way a keyboard reader gets it: tab until the chip has focus and
+ * wait for the tooltip to open. Tab, not `.focus()` or a hover — React Aria opens a tooltip on focus only when
+ * the focus is keyboard visible, and a bare `.focus()` in jsdom left the modality at pointer, so the tooltip
+ * never opened in CI. It used to be a native `title` attribute — the browser's own tooltip, square and foreign
+ * next to every other surface in the system.
  */
 const tooltipTextFor = async (trigger: Element | null | undefined) => {
-  (trigger as HTMLElement).focus();
+  const user = userEvent.setup();
+  const el = trigger as HTMLElement;
+  for (let i = 0; i < 80 && document.activeElement !== el; i += 1) {
+    await user.tab();
+  }
+  expect(document.activeElement).toBe(el);
   const tip = await screen.findByRole('tooltip', undefined, { timeout: 3000 });
   return tip.textContent;
 };
