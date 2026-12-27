@@ -634,6 +634,7 @@ const testedFamilies = new Set<string>([
   'sidebar',
   'skeleton',
   'slider',
+  'speech-input',
   'speed-dial',
   'spinner',
   'stepper',
