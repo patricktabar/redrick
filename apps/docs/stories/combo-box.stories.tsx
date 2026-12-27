@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 import { ComboBox } from '@patricktabar/redrick-react/combo-box';
+import { Persona } from '@patricktabar/redrick-react/persona';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -154,5 +155,90 @@ function MultiplePeople() {
 
 export const Multiple: Story = {
   render: () => <MultiplePeople />,
+};
+
+const people = [
+  { id: 'anna', name: 'Anna Rossi', description: 'Product designer · Milan', initials: 'AR' },
+  { id: 'marco', name: 'Marco Bianchi', description: 'Frontend engineer · Turin', initials: 'MB' },
+  { id: 'giulia', name: 'Giulia Conti', description: 'Research lead · Bologna', initials: 'GC' },
+];
+
+/**
+ * Rich options: a `Persona` as the item's content. `textValue` carries the plain name so picking an option
+ * fills the input with "Anna Rossi" rather than the concatenated name and description.
+ */
+export const RichItems: Story = {
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <ComboBox.Root>
+        <ComboBox.Label>Assignee</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input placeholder='Search people' />
+          <ComboBox.Toggle />
+        </ComboBox.Group>
+        <ComboBox.Popover>
+          <ComboBox.List>
+            {people.map((person) => (
+              <ComboBox.Item
+                key={person.id}
+                id={person.id}
+                textValue={person.name}
+              >
+                <Persona
+                  name={person.name}
+                  description={person.description}
+                  initials={person.initials}
+                  size='sm'
+                />
+              </ComboBox.Item>
+            ))}
+          </ComboBox.List>
+        </ComboBox.Popover>
+      </ComboBox.Root>
+    </div>
+  ),
+};
+
+/**
+ * Rich options in the multiple variant: `items` carries the plain labels that drive filtering, tags and
+ * `textValue`, and `renderItem` paints the `Persona` inside each option.
+ */
+function RichMultiplePeople() {
+  const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['anna']));
+  return (
+    <div style={{ maxWidth: 360 }}>
+      <ComboBox.Root
+        selectionMode='multiple'
+        items={people.map((person) => ({ id: person.id, label: person.name }))}
+        renderItem={(item) => {
+          const person = people.find((entry) => entry.id === item.id);
+          return person ? (
+            <Persona
+              name={person.name}
+              description={person.description}
+              initials={person.initials}
+              size='sm'
+            />
+          ) : (
+            item.label
+          );
+        }}
+        selectedKeys={keys}
+        onSelectionChange={setKeys}
+        placeholder='Search people'
+        removeLabel='Remove'
+      >
+        <ComboBox.Label>Assignees</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input />
+        </ComboBox.Group>
+        <ComboBox.Popover />
+      </ComboBox.Root>
+    </div>
+  );
+}
+
+export const RichMultiple: Story = {
+  render: () => <RichMultiplePeople />,
 };
 

@@ -52,6 +52,25 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 
 <!-- canvas: Disabled -->
 
+## Rich items
+
+An option's children can be rich content — a `Persona` with avatar, name and description, for example. Set
+`textValue` to the plain name so `Select.Value` (and typeahead) shows "Anna Rossi" instead of the concatenated
+text of the children. Use `Persona` `size='sm'` for compact option rows.
+
+```tsx
+<Select.Item id='anna' textValue='Anna Rossi'>
+  <Persona
+    name='Anna Rossi'
+    description='Product designer · Milan'
+    initials='AR'
+    size='sm'
+  />
+</Select.Item>
+```
+
+<!-- canvas: RichItems -->
+
 ## Tokens
 
 | Variable                | Default                   |

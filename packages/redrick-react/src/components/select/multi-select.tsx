@@ -231,7 +231,7 @@ export const MultiPopover = forwardRef<HTMLDivElement, { className?: string; chi
         offset={4}
         data-rdk-sheen='true'
         data-rdk-part={markedName('rdk-select__popover')}
-        className={cx('rdk-select__popover', className)}
+        className={cx('rdk-popover', 'rdk-select__popover', className)}
         {...props}
       >
         {children}

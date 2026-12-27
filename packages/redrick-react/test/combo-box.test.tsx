@@ -51,4 +51,34 @@ describe('ComboBox', () => {
     expect(onSelectionChange).toHaveBeenCalledWith('Amsterdam');
     expect(screen.getByRole('combobox')).toHaveValue('Amsterdam');
   });
+
+  it('fills the input with the plain textValue of a rich option', async () => {
+    render(
+      <ComboBox.Root>
+        <ComboBox.Label>Assignee</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input />
+          <ComboBox.Toggle />
+        </ComboBox.Group>
+        <ComboBox.Popover>
+          <ComboBox.List>
+            <ComboBox.Item
+              id='anna'
+              textValue='Anna Rossi'
+            >
+              <div>
+                <span>Anna Rossi</span>
+                <span>Product designer · Milan</span>
+              </div>
+            </ComboBox.Item>
+          </ComboBox.List>
+        </ComboBox.Popover>
+      </ComboBox.Root>,
+    );
+    const input = screen.getByRole('combobox') as HTMLInputElement;
+    await userEvent.type(input, 'Anna');
+    await userEvent.click(await screen.findByRole('option', { name: /Anna Rossi/ }));
+    expect(input).toHaveValue('Anna Rossi');
+    expect(input.value).not.toContain('Product designer');
+  });
 });

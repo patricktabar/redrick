@@ -45,6 +45,8 @@ interface Ctx {
   setSelectedKeys: (keys: Key[]) => void;
   items: MultiComboBoxItem[];
   filtered: MultiComboBoxItem[];
+  /** Rich option content; the item's `label` still drives filtering, tags and `textValue`. */
+  renderItem?: (item: MultiComboBoxItem) => ReactNode;
   placeholder?: string;
   isDisabled?: boolean;
   removeLabel?: TagRemoveLabel;
@@ -58,6 +60,8 @@ export const useMultiComboBox = () => useContext(MultiComboBoxContext);
 export interface MultiComboBoxRootProps {
   id?: string;
   items: MultiComboBoxItem[];
+  /** Rich option content; the item's `label` still drives filtering, tags and `textValue`. */
+  renderItem?: (item: MultiComboBoxItem) => ReactNode;
   selectedKeys?: Iterable<Key>;
   defaultSelectedKeys?: Iterable<Key>;
   onSelectionChange?: (keys: Set<Key>) => void;
@@ -87,6 +91,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
   {
     id,
     items,
+    renderItem,
     selectedKeys,
     defaultSelectedKeys,
     onSelectionChange,
@@ -164,6 +169,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
         setSelectedKeys,
         items,
         filtered,
+        renderItem,
         labels,
         placeholder,
         isDisabled,
@@ -328,7 +334,7 @@ export const MultiComboBoxPopover = forwardRef<HTMLDivElement, { className?: str
         offset={4}
         data-rdk-sheen='true'
         data-rdk-part={markedName('rdk-combobox__popover')}
-        className={cx('rdk-combobox__popover', className)}
+        className={cx('rdk-popover', 'rdk-combobox__popover', className)}
         {...props}
       >
         {children}
@@ -371,7 +377,7 @@ export const MultiComboBoxList = forwardRef<HTMLDivElement, { className?: string
           textValue={item.label}
           {...part('rdk-combobox__item')}
         >
-          {item.label}
+          {multi.renderItem ? multi.renderItem(item) : item.label}
         </RACListBoxItem>
       ))}
     </RACListBox>

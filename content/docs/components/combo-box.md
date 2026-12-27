@@ -52,6 +52,40 @@ The input text becomes the selected label; `data-selected` marks the option in t
 
 <!-- canvas: Disabled -->
 
+## Rich items
+
+An option's children can be rich content — a `Persona` with avatar, name and description, for example. Set
+`textValue` to the plain name so the selected value in the input (and typeahead) is "Anna Rossi" instead of the
+concatenated text of the children. Use `Persona` `size='sm'` for compact option rows.
+
+```tsx
+<ComboBox.Item id='anna' textValue='Anna Rossi'>
+  <Persona
+    name='Anna Rossi'
+    description='Product designer · Milan'
+    initials='AR'
+    size='sm'
+  />
+</ComboBox.Item>
+```
+
+<!-- canvas: RichItems -->
+
+In the multiple variant the options come from `items`, whose `label` still drives filtering, tags and
+`textValue`; pass `renderItem` to paint rich content for each option.
+
+```tsx
+<ComboBox.Root
+  selectionMode='multiple'
+  items={[{ id: 'anna', label: 'Anna Rossi' }]}
+  renderItem={(item) => <Persona name={item.label} size='sm' />}
+>
+  …
+</ComboBox.Root>
+```
+
+<!-- canvas: RichMultiple -->
+
 ## Tokens
 
 | Variable                 | Default                |

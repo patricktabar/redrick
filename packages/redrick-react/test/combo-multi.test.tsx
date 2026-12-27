@@ -77,4 +77,34 @@ describe('ComboBox multiple', () => {
     expect(screen.getByText('Nessun risultato')).toBeInTheDocument();
     expect(screen.queryByText('No results')).not.toBeInTheDocument();
   });
+
+  it('renders rich option content while keeping the plain label as the option name and tag', async () => {
+    const user = userEvent.setup();
+    render(
+      <ComboBox.Root
+        selectionMode='multiple'
+        items={people}
+        renderItem={(item) => (
+          <div>
+            <span>{item.label}</span>
+            <span>Rich detail</span>
+          </div>
+        )}
+        removeLabel='Remove'
+      >
+        <ComboBox.Label>Assignees</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input />
+        </ComboBox.Group>
+        <ComboBox.Popover />
+      </ComboBox.Root>,
+    );
+    const input = screen.getByRole('combobox') as HTMLInputElement;
+    await user.type(input, 'ada');
+    const option = await screen.findByRole('option', { name: /Ada Lovelace/ });
+    expect(option).toHaveTextContent('Rich detail');
+    await user.click(option);
+    expect(input.value).toBe('');
+    expect(document.body.querySelector('.rdk-combobox__tags')?.textContent).toContain('Ada Lovelace');
+  });
 });
