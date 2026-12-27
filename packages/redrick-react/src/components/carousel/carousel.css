@@ -4,12 +4,15 @@
     display: grid;
     gap: var(--rdk-space-200);
     --rdk-carousel-gap: var(--rdk-space-300);
+    container-type: inline-size;
   }
 
   .rdk-carousel__track {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--rdk-carousel-gap) * (var(--rdk-carousel-per-view, 1) - 1))) / var(--rdk-carousel-per-view, 1));
+    grid-auto-columns: calc(
+      (100% - (var(--rdk-carousel-gap) * (var(--rdk-carousel-per-view, 1) - 1))) / var(--rdk-carousel-per-view, 1)
+    );
     gap: var(--rdk-carousel-gap);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -107,10 +110,12 @@
     }
   }
 
-  /* One slide per view on a phone, whatever the prop says. */
-  @media (max-width: 640px) {
-    .rdk-carousel {
-      --rdk-carousel-per-view: 1;
+  /* One slide per view in a narrow container, whatever the prop says. */
+  @supports (container-type: inline-size) {
+    @container (max-width: 640px) {
+      .rdk-carousel__track {
+        --rdk-carousel-per-view: 1;
+      }
     }
   }
 }

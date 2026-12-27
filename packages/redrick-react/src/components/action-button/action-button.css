@@ -112,16 +112,23 @@
     border-radius: var(--rdk-radius-pill);
   }
 
-  /* Below the small breakpoint the label goes and the pill becomes the square again — the name is in `aria-label`. */
-  @media (max-width: 640px) {
-    .rdk-action-button[data-extended='true'].rdk-button {
-      inline-size: var(--rdk-action-size);
-      padding-inline: 0;
-      border-radius: var(--rdk-radius-pill);
-    }
+  /*
+   * Below a narrow container the label goes and the pill becomes the square again — the name is in `aria-label`.
+   * An ActionButton is inline-sized, so its own box cannot be the query container (inline-size containment would
+   * collapse it to zero); it queries the nearest ancestor container instead — a page, a shell pane, or the column
+   * the caller puts it in.
+   */
+  @supports (container-type: inline-size) {
+    @container (max-width: 640px) {
+      .rdk-action-button[data-extended='true'].rdk-button {
+        inline-size: var(--rdk-action-size);
+        padding-inline: 0;
+        border-radius: var(--rdk-radius-pill);
+      }
 
-    .rdk-action-button[data-extended='true'] .rdk-button__label {
-      display: none;
+      .rdk-action-button[data-extended='true'] .rdk-button__label {
+        display: none;
+      }
     }
   }
 
