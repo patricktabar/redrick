@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AreaChart, BarChart, LineChart, axisLayout } from '../src/charts.tsx';
@@ -136,5 +138,20 @@ describe('sequential ramp', () => {
     expect([0, 1, 2, 3, 4].map((i) => sequentialStep(i, 5))).toEqual([1, 2, 3, 4, 5]);
     expect(sequentialStep(0, 1)).toBe(3);
     expect(sequentialStep(9, 10)).toBe(5);
+  });
+});
+
+describe('the activity ring centre', () => {
+  const sheet = readFileSync(resolve(process.cwd(), 'src/charts.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = sheet.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return sheet.slice(start, sheet.indexOf('}', start));
+  };
+
+  it('sets the figure in the code face, the caption in the label face', () => {
+    expect(blockOf('.rdk-activity-ring__value-text {')).toContain('font-family: var(--rdk-font-family-code);');
+    expect(blockOf('.rdk-activity-ring__value-text {')).not.toContain('font-family-display');
+    expect(blockOf('.rdk-activity-ring__label {')).toContain('font-family: var(--rdk-font-family-label-sm);');
   });
 });
