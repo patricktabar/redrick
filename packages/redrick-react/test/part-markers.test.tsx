@@ -252,7 +252,15 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
       </ComboBox.Root>
     ),
   },
-  { family: 'search-field', render: () => <SearchField aria-label='Search' /> },
+  {
+    family: 'search-field',
+    render: () => (
+      <SearchField.Root>
+        <SearchField.Label>Search</SearchField.Label>
+        <SearchField.Control placeholder='Invoice ID' />
+      </SearchField.Root>
+    ),
+  },
   {
     family: 'date-picker',
     render: () => (

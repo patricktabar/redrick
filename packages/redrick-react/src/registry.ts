@@ -83,7 +83,7 @@ const rows: Row[] = [
     'SearchField',
     'A',
     ['SearchField'],
-    ['Root', 'Input', 'Clear'],
+    ['Root', 'Label', 'Control'],
     { size: false, variant: false, tone: false },
   ],
   [
