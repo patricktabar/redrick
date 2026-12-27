@@ -23,6 +23,7 @@
   overflow: clip;
   color: var(--rdk-color-fg-default);
   font-size: var(--rdk-font-size-body-sm);
+  container-type: inline-size;
 }
 
 /* ── header ──────────────────────────────────────────────────────────────────────────────────── */
@@ -569,57 +570,56 @@
   }
 }
 
-/* ── narrow viewports ───────────────────────────────────────────────────────────────────────── */
+/* ── narrow containers ──────────────────────────────────────────────────────────────────────── */
 
-@media (max-width: 720px) {
-  .rdk-schedule__header {
-    padding: var(--rdk-space-200) var(--rdk-space-300);
-  }
+@supports (container-type: inline-size) {
+  @container (max-width: 720px) {
+    .rdk-schedule__header {
+      padding: var(--rdk-space-200) var(--rdk-space-300);
+    }
 
-  .rdk-schedule__weekdays span {
-    padding-inline: 6px;
-    font-size: 0.625rem;
-  }
+    .rdk-schedule__weekdays span {
+      padding-inline: 6px;
+      font-size: 0.625rem;
+    }
 
-  .rdk-schedule__week {
-    min-block-size: 4.5rem;
-  }
+    .rdk-schedule__week {
+      min-block-size: 4.5rem;
+    }
 
-  .rdk-schedule__day {
-    padding: 4px;
-    gap: 2px;
-  }
+    .rdk-schedule__day {
+      padding: 4px;
+      gap: 2px;
+    }
 
-  /* A chip of 46px has no room for a title: the dots row takes over. */
-  .rdk-schedule__chips {
-    display: none;
-  }
+    /* A chip of 46px has no room for a title: the dots row takes over. */
+    .rdk-schedule__chips {
+      display: none;
+    }
 
-  .rdk-schedule__dots {
-    display: flex;
-  }
+    .rdk-schedule__dots {
+      display: flex;
+    }
 
-  /* «Tutto il giorno» in a 40px gutter is three lines of noise; the row's chips already say it.
-     Hidden, not removed: it holds the first grid track, and a removed item slides every day one cell left. */
-  .rdk-schedule__allday-label {
-    visibility: hidden;
-  }
+    /* «Tutto il giorno» in a 40px gutter is three lines of noise; the row's chips already say it.
+       Hidden, not removed: it holds the first grid track, and a removed item slides every day one cell left. */
+    .rdk-schedule__allday-label {
+      visibility: hidden;
+    }
 
-  .rdk-schedule__cols-head,
-  .rdk-schedule__allday,
-  .rdk-schedule__week-grid {
-    grid-template-columns: var(--rdk-schedule-gutter, 2.5rem) repeat(
-        var(--rdk-schedule-columns, 7),
-        minmax(0, 1fr)
-      );
-  }
+    .rdk-schedule__cols-head,
+    .rdk-schedule__allday,
+    .rdk-schedule__week-grid {
+      grid-template-columns: var(--rdk-schedule-gutter, 2.5rem) repeat(var(--rdk-schedule-columns, 7), minmax(0, 1fr));
+    }
 
-  .rdk-schedule__event {
-    padding: 2px 4px;
-  }
+    .rdk-schedule__event {
+      padding: 2px 4px;
+    }
 
-  .rdk-schedule__event-title,
-  .rdk-schedule__event-meta {
-    font-size: 0.625rem;
+    .rdk-schedule__event-title,
+    .rdk-schedule__event-meta {
+      font-size: 0.625rem;
+    }
   }
 }

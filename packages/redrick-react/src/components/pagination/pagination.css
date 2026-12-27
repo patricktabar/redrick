@@ -15,6 +15,7 @@
     gap: var(--rdk-space-300);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-md);
+    container-type: inline-size;
   }
 
   .rdk-pagination[data-size='sm'] {
@@ -132,9 +133,11 @@
     transform: rotate(180deg);
   }
 
-  @media (max-width: 480px) {
-    .rdk-pagination__range {
-      display: none;
+  @supports (container-type: inline-size) {
+    @container (max-width: 480px) {
+      .rdk-pagination__range {
+        display: none;
+      }
     }
   }
 }
