@@ -11,9 +11,8 @@ interface Geometry {
   /** The same outline with the base left open, so a border can trace the visible edge and not the seam. */
   stroke?: string;
   /**
-   * A stroke in the *fill's* colour, drawn round-joined. It is how the star gets its blunt points: at 24px a
-   * five-point polygon's corners are sharp enough to look like a shard, and 3.4px of round join is cheaper than
-   * a path with ten arcs in it.
+   * A stroke in the *fill's* colour, drawn round-joined. It is how the star's ray gets its blunt point: at
+   * this size a sharp apex reads as a shard, and 1.6px of round join is cheaper than a path with arcs in it.
    */
   soften?: number;
 }
@@ -26,11 +25,14 @@ interface Geometry {
  */
 const GEOMETRY: Record<CaretShape, Geometry> = {
   star: {
-    width: 24,
-    height: 24,
-    viewBox: '0 0 24 24',
-    fill: 'M12.00 0.84 L15.15 7.67 L22.61 8.55 L17.09 13.66 L18.56 21.03 L12.00 17.36 L5.44 21.03 L6.91 13.66 L1.39 8.55 L8.85 7.67 Z',
-    soften: 3.4,
+    /* One ray of the house star, not the star: a spike whose apex angle is the star's own (36°) and whose
+     * base is the chord between the two inner vertices beside it. Drawn at 14px tall the ratio holds —
+     * 9 / 14 gives 35.6° — so it reads as the same geometry the mark is built from, at caret scale. */
+    width: 9,
+    height: 14,
+    viewBox: '0 0 9 14',
+    fill: 'M4.5 14 L0 0 L9 0 Z',
+    soften: 1.6,
   },
   rounded: {
     width: 18,
@@ -87,4 +89,4 @@ export function Caret({ shape = 'star', className }: CaretProps) {
 }
 
 /** The gap an overlay leaves for its caret: the shape's drawn height, so the point meets the trigger. */
-export const CARET_GAP: Record<CaretShape, number> = { star: 24, rounded: 9, wedge: 5 };
+export const CARET_GAP: Record<CaretShape, number> = { star: 14, rounded: 9, wedge: 5 };
