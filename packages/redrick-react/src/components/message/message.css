@@ -23,8 +23,14 @@
     flex: none;
   }
 
-  .rdk-message:has(.rdk-message__header) .rdk-message__avatar {
-    translate: 0 calc(var(--rdk-line-height-label-sm) * var(--rdk-font-size-label-sm) / 2 - 50%);
+  /*
+   * `:has()` is above the support floor, so the shift lives behind `@supports`: a browser without it keeps the
+   * avatar at the top of the turn, which is where it was before, rather than breaking the layout.
+   */
+  @supports selector(:has(*)) {
+    .rdk-message:has(.rdk-message__header) .rdk-message__avatar {
+      translate: 0 calc(var(--rdk-line-height-label-sm) * var(--rdk-font-size-label-sm) / 2 - 50%);
+    }
   }
 
   .rdk-message__column {
