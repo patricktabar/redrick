@@ -51,4 +51,31 @@ describe('Tabs', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'false');
   });
+
+  it('renders the underline indicator on line and soft, not on enclosed', () => {
+    const renderVariant = (variant: 'line' | 'soft' | 'enclosed') => (
+      <Tabs.Root
+        variant={variant}
+        defaultSelectedKey='overview'
+      >
+        <Tabs.List aria-label='Sections'>
+          <Tabs.Tab id='overview'>Overview</Tabs.Tab>
+          <Tabs.Tab id='activity'>Activity</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel id='overview'>Overview panel</Tabs.Panel>
+        <Tabs.Panel id='activity'>Activity panel</Tabs.Panel>
+      </Tabs.Root>
+    );
+    const { container, rerender } = render(renderVariant('line'));
+    expect(container.querySelectorAll('.rdk-tabs__indicator')).toHaveLength(1);
+
+    rerender(renderVariant('soft'));
+    expect(container.querySelectorAll('.rdk-tabs__indicator')).toHaveLength(1);
+
+    rerender(renderVariant('enclosed'));
+    expect(container.querySelectorAll('.rdk-tabs__indicator')).toHaveLength(0);
+
+    rerender(renderVariant('line'));
+    expect(container.querySelectorAll('.rdk-tabs__indicator')).toHaveLength(1);
+  });
 });

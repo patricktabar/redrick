@@ -234,3 +234,20 @@ describe('the field message is one typographic role', () => {
     expect(css).toContain(`${root}[data-invalid] ${hint}`);
   });
 });
+
+describe('tabs leave no underline line on the enclosed variant', () => {
+  const css = readFileSync(join(ROOT, 'src/components/tabs/tabs.css'), 'utf8');
+
+  it('clears the list divider on soft and enclosed', () => {
+    /*
+     * The list carries a 1px divider under the `line` tabs. On the filled variants that divider
+     * would still read as an underline under the selected pill/tab even with the indicator gone.
+     */
+    const rule = css.slice(
+      css.indexOf(".rdk-tabs[data-variant='soft'] .rdk-tabs__list,"),
+      css.indexOf('}', css.indexOf(".rdk-tabs[data-variant='soft'] .rdk-tabs__list,")),
+    );
+    expect(rule).toContain(".rdk-tabs[data-variant='enclosed'] .rdk-tabs__list");
+    expect(rule).toContain('border-block-end: 0');
+  });
+});

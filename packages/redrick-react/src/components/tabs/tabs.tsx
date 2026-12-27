@@ -11,7 +11,17 @@ import {
   type TabProps,
   type TabsProps,
 } from 'react-aria-components';
-import { Children, forwardRef, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { useLocale } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
@@ -28,19 +38,31 @@ export interface TabsRootProps extends TabsProps {
   size?: TabsSize;
 }
 
+/**
+ * The list lives below Root and has to know whether the underline is part of the variant at all.
+ * `enclosed` fills the selected tab with a pill inside its track, so it must not paint the
+ * indicator: the hook writes opacity inline, which would otherwise beat any stylesheet rule
+ * trying to hide it. `line` and `soft` keep the sliding underline.
+ */
+const TabsVariantContext = createContext<TabsVariant>('line');
+
 const Root = forwardRef<HTMLDivElement, TabsRootProps>(function TabsRoot(
-  { className, variant = 'line', size = 'md', ...props },
+  { className, variant = 'line', size = 'md', children, ...props },
   ref,
 ) {
   return (
-    <RACTabs
-      ref={ref}
-      data-variant={variant}
-      data-size={size}
-      data-rdk-part={markedName('rdk-tabs')}
-      className={(renderProps) => cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)}
-      {...props}
-    />
+    <TabsVariantContext.Provider value={variant}>
+      <RACTabs
+        ref={ref}
+        data-variant={variant}
+        data-size={size}
+        data-rdk-part={markedName('rdk-tabs')}
+        className={(renderProps) => cx('rdk-tabs', typeof className === 'function' ? className(renderProps) : className)}
+        {...props}
+      >
+        {children}
+      </RACTabs>
+    </TabsVariantContext.Provider>
   );
 });
 
@@ -62,6 +84,8 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList(
   ref,
 ) {
   const state = useContext(TabListStateContext);
+  const variant = useContext(TabsVariantContext);
+  const showIndicator = variant !== 'enclosed';
   const listRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
@@ -72,7 +96,9 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList(
     containerRef: barRef,
     listRef,
     activeSelector: '[role="tab"][aria-selected="true"]',
-    dependency: state?.selectedKey,
+    // The variant belongs here: toggling line → enclosed → line unmounts and remounts the indicator,
+    // and the hook has to measure the new element when it comes back.
+    dependency: `${String(state?.selectedKey)}:${variant}`,
     direction: direction === 'rtl' ? 'rtl' : 'ltr',
   });
   // One ref, two owners: the hook writes the transform, the JSX keeps the element identity.
@@ -152,13 +178,13 @@ const List = forwardRef<HTMLDivElement, ListProps>(function TabsList(
     </RACTabList>
   );
 
-  const indicator = (
+  const indicator = showIndicator ? (
     <span
       ref={attachIndicator}
       {...part('rdk-tabs__indicator')}
       aria-hidden='true'
     />
-  );
+  ) : null;
 
   if (!moreLabel) {
     return (
