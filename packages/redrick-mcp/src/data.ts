@@ -162,6 +162,13 @@ export function listInventoryVersions(): string[] {
   return [...seen].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
+/** The newest snapshot shipped with the package — the latest release available to diff against. */
+export function latestInventory(): InventorySnapshot | null {
+  const versions = listInventoryVersions();
+  const latest = versions[versions.length - 1];
+  return latest ? loadInventory(latest) : null;
+}
+
 const mappingDirs = [
   // the checked-in source wins in a checkout, so editing a mapping needs no rebuild
   new URL('../mappings/', import.meta.url),

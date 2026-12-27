@@ -1,5 +1,6 @@
 export type Tier = 'A' | 'B' | 'C' | 'D';
-export type Status = 'planned' | 'styled' | 'tested';
+/** What the family is: `built` exports parts, `tested` also has its own test file. */
+export type Status = 'built' | 'tested';
 
 export interface FamilyEntry {
   /** Redrick namespace: `table` → `<Table.Root>`, `.rdk-table__row` */
@@ -10,14 +11,18 @@ export interface FamilyEntry {
   rac: string[];
   parts: string[];
   axes: { size: boolean; variant: boolean; tone: boolean };
-  /** Documented component variables; filled when the family reaches `tested`. */
+  /** Documented component variables — independent of `status`; `[]` means "not documented yet". */
   vars: string[];
+  /**
+   * `built`: the family exports parts; `tested`: it also has `packages/redrick-react/test/<id>.test.tsx`.
+   * Derived from `parts` and the test directory, never from `vars` — `page` is `built` with `vars: []`.
+   */
   status: Status;
 }
 
 type Row = [string, string, Tier, string[], string[], FamilyEntry['axes']];
 
-/** Inventory of every family Redrick ships. Status is the progress bar, not the plan. */
+/** Inventory of every family Redrick ships. `status` is what it is; `vars` is what it documents. */
 const rows: Row[] = [
   ['avatar', 'Avatar', 'A', [], ['Root', 'Image', 'Fallback', 'Group'], { size: true, variant: true, tone: true }],
   [
@@ -492,7 +497,7 @@ const rows: Row[] = [
   ],
 ];
 
-/** Families that have shipped: documented component variables, status set to tested. */
+/** Families that document component variables. Documentation only — status is derived below. */
 const shipped: Record<string, string[]> = {
   avatar: ['--rdk-avatar-size', '--rdk-avatar-bg', '--rdk-avatar-fg', '--rdk-avatar-ring'],
   button: ['--rdk-button-bg', '--rdk-button-fg', '--rdk-button-radius', '--rdk-button-height'],
@@ -565,9 +570,84 @@ const shipped: Record<string, string[]> = {
   ],
 };
 
+/**
+ * Families with their own test file at `packages/redrick-react/test/<id>.test.tsx`.
+ *
+ * `registry.ts` ships to browsers, so it cannot read the test directory at runtime: this set is the
+ * checked-in snapshot of that directory. `test/registry.test.ts` asserts it matches the files on disk,
+ * so adding or removing a `<id>.test.tsx` fails the suite until this set is updated.
+ */
+const testedFamilies = new Set<string>([
+  'action-button',
+  'app-shell',
+  'avatar',
+  'badge',
+  'banner',
+  'breadcrumbs',
+  'button',
+  'calendar',
+  'canvas-node',
+  'card',
+  'checkbox',
+  'color-picker',
+  'combo-box',
+  'date-field',
+  'date-picker',
+  'date-range-picker',
+  'dialog',
+  'disclosure',
+  'editable',
+  'file-trigger',
+  'form',
+  'grid',
+  'grid-list',
+  'info-state',
+  'keyboard',
+  'link',
+  'list-box',
+  'menu',
+  'meter',
+  'number-field',
+  'pagination',
+  'popover',
+  'progress-bar',
+  'radio',
+  'range-calendar',
+  'schedule',
+  'scroll-area',
+  'search-field',
+  'select',
+  'separator',
+  'sheet',
+  'sidebar',
+  'skeleton',
+  'slider',
+  'speed-dial',
+  'spinner',
+  'stepper',
+  'switch',
+  'table',
+  'tabs',
+  'tag-group',
+  'text-area',
+  'text-field',
+  'theme-toggle',
+  'time-field',
+  'toast',
+  'toggle-button',
+  'token-field',
+  'toolbar',
+  'tooltip',
+  'transfer-list',
+  'typography',
+]);
+
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {
   const vars = shipped[id] ?? [];
-  return { id, name, tier, rac, parts, axes, vars, status: vars.length ? 'tested' : 'planned' };
+  // Every row ships parts (`built`); a family with its own test file is `tested`. `vars` is the
+  // separate documentation statement, so a built/tested family can legitimately carry `vars: []`.
+  const status: Status = testedFamilies.has(id) ? 'tested' : 'built';
+  return { id, name, tier, rac, parts, axes, vars, status };
 });
 
 export const familiesInTier = (tier: Tier) => registry.filter((family) => family.tier === tier);

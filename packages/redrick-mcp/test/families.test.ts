@@ -11,7 +11,7 @@ import { listFamilies } from '../src/data.ts';
  * `list_families` reads the registry, and the registry is a hand-kept table — so the two can drift.
  * A grep of `redrick-mcp/dist` cannot catch that: the server imports the registry instead of inlining
  * it, so the bundle contains no family names at all. That is how `schedule` shipped in 0.23.0 with a
- * row that carried no variables and the status `planned`: present under its own name, empty to an agent.
+ * row that carried no variables and no test file: present under its own name, empty to an agent.
  *
  * This test reads the shipped package's own `dist/components/` directory — the surface a consumer
  * imports — and names every family the catalogue lacks (and every row it advertises that no longer ships).
@@ -111,5 +111,16 @@ describe('family catalogue', () => {
     expect(family.variables.length).toBeGreaterThan(3);
     expect(family.status).toBe('tested');
     expect(family.docsPage).toBe(true);
+  });
+
+  it('reports page as built with no documented variables', () => {
+    const family = JSON.parse(handlers.get_family({ id: 'page' }).content[0]!.text) as {
+      status: string;
+      parts: string[];
+      variables: string[];
+    };
+    expect(family.parts).toEqual(['Root', 'Header', 'Content']);
+    expect(family.variables).toEqual([]);
+    expect(family.status).toBe('built');
   });
 });
