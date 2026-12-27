@@ -178,8 +178,8 @@
   }
 
   /*
-   * Variants. `line` is the default and the only one that slides; the other two move the emphasis
-   * into the tab itself, so the indicator steps aside instead of doubling the signal.
+   * Variants. `line` and `soft` keep the sliding underline; `enclosed` fills the selected tab with
+   * a pill inside its track, so Tabs.List does not render the indicator for it.
    */
   /* The track hugs its segments: `flex: 1` on the bar's list would stretch it the full column. */
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__bar > .rdk-tabs__list {
@@ -223,10 +223,5 @@
   .rdk-tabs[data-variant='soft'] .rdk-tabs__list,
   .rdk-tabs[data-variant='enclosed'] .rdk-tabs__list {
     border-block-end: 0;
-  }
-
-  .rdk-tabs[data-variant='soft'] .rdk-tabs__indicator,
-  .rdk-tabs[data-variant='enclosed'] .rdk-tabs__indicator {
-    opacity: 0;
   }
 }
