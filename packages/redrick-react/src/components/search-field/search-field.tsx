@@ -44,7 +44,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function SearchFieldLabel
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-search__label')}
-      className={cx('rdk-search__label', className)}
+      className={cx('rdk-search__label', 'rdk-label--md', className)}
       {...props}
     />
   );

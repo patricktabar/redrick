@@ -1241,8 +1241,8 @@
       "tier": "A",
       "parts": [
         "Root",
-        "Input",
-        "Clear"
+        "Label",
+        "Control"
       ],
       "axes": {
         "size": false,
