@@ -17,6 +17,17 @@ const anchor = new Date(2026, 11, 10);
 const now = new Date(2026, 11, 10, 11, 20);
 const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute);
 
+/**
+ * What a chip says in its tooltip, read the way a keyboard user gets it: focus the trigger and wait for
+ * the tooltip to open. It used to be a native `title` attribute — the browser's own tooltip, square and
+ * foreign next to every other surface in the system.
+ */
+const tooltipTextFor = async (trigger: Element | null | undefined) => {
+  (trigger as HTMLElement).focus();
+  const tip = await screen.findByRole('tooltip', undefined, { timeout: 3000 });
+  return tip.textContent;
+};
+
 const events: ScheduleEvent[] = [
   { id: 'a', title: 'Sopralluogo Querceta', start: at(7, 9), end: at(7, 10, 30), tone: 'info' },
   { id: 'b', title: 'Preventivo Rossi', start: at(8, 9), end: at(8, 11, 30), tone: 'success' },
@@ -114,7 +125,7 @@ describe('Schedule', () => {
     expect(onGrid.join(' ')).not.toContain('DURC');
   });
 
-  it('does not put a time on an all-day event in the month grid', () => {
+  it('does not put a time on an all-day event in the month grid', async () => {
     // The month branch had no `allDay` exclusion, so the same event read "00:00 DURC in scadenza" here and
     // "DURC in scadenza" in week view — one event, two stories, and the wrong one on the default view.
     const { container } = render(<Surface />);
@@ -125,7 +136,7 @@ describe('Schedule', () => {
     expect(chip?.textContent).not.toMatch(/\d{2}:\d{2}/);
     expect(chip?.querySelector('.rdk-schedule__chip-time')).toBeNull();
     // The tooltip interpolated the same time, so it announced 00:00 as well.
-    expect(chip?.getAttribute('title')).toBe('DURC in scadenza');
+    expect(await tooltipTextFor(chip)).toBe('DURC in scadenza');
   });
 
   it('still puts a time on a timed event in the month grid', () => {
@@ -206,7 +217,8 @@ describe('Schedule', () => {
 
 /**
  * `meta` is drawn by the block and omitted by a chip on purpose: a month cell holds two or three single-line
- * chips, so a second line would cost the cell a chip. The chip carries the value in its native `title` instead.
+ * chips, so a second line would cost the cell a chip. The chip carries the value in its tooltip instead —
+ * the system's own Tooltip, not the browser's native `title` attribute.
  * These fixtures keep one event of each shape — timed with meta, timed without, all-day with — on one month.
  */
 const metaEvents: ScheduleEvent[] = [
@@ -234,7 +246,7 @@ const chipFor = (container: HTMLElement, text: string) =>
   [...container.querySelectorAll('.rdk-schedule__chip')].find((node) => node.textContent?.includes(text));
 
 describe('Schedule chips and meta', () => {
-  it('keeps meta out of a timed month chip and puts it in the tooltip', () => {
+  it('keeps meta out of a timed month chip and puts it in the tooltip', async () => {
     const { container } = render(<Surface events={metaEvents} />);
     const chip = chipFor(container, 'Sopralluogo');
     expect(chip).toBeTruthy();
@@ -244,11 +256,14 @@ describe('Schedule chips and meta', () => {
     expect(chip?.querySelector('.rdk-schedule__event-meta')).toBeNull();
     // Dot, time, label: three children, the same three the chip had before the tooltip. No second line.
     expect(chip?.children).toHaveLength(3);
+    // A button, so the tooltip has something to hang off — and no native title to draw the browser's own.
+    expect(chip?.tagName).toBe('BUTTON');
+    expect(chip?.hasAttribute('title')).toBe(false);
     // …and the value is one hover away: title, the time the chip draws, then the meta.
-    expect(chip?.getAttribute('title')).toBe('Sopralluogo Querceta · 09:00 · via Aurelia 18');
+    expect(await tooltipTextFor(chip)).toBe('Sopralluogo Querceta · 09:00 · via Aurelia 18');
   });
 
-  it('gives a month all-day chip the title and the meta, and no second line', () => {
+  it('gives a month all-day chip the title and the meta, and no second line', async () => {
     const { container } = render(<Surface events={metaEvents} />);
     const chip = chipFor(container, 'DURC');
     expect(chip).toBeTruthy();
@@ -258,33 +273,34 @@ describe('Schedule chips and meta', () => {
     // Dot and label, and nothing else: the meta did not become a third child.
     expect(chip?.children).toHaveLength(2);
     // No time on an all-day chip, so the tooltip is exactly `title · meta`.
-    expect(chip?.getAttribute('title')).toBe('DURC in scadenza · scade il 15/12');
+    expect(await tooltipTextFor(chip)).toBe('DURC in scadenza · scade il 15/12');
   });
 
-  it('gives an all-day row chip the title and the meta in its tooltip', () => {
+  it('gives an all-day row chip the title and the meta in its tooltip', async () => {
     const { container } = render(<Surface view='week' events={metaEvents} />);
     const chip = chipFor(container, 'DURC');
     expect(chip?.className).toContain('rdk-schedule__chip--allday');
     expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('DURC in scadenza');
-    expect(chip?.getAttribute('title')).toBe('DURC in scadenza · scade il 15/12');
+    expect(await tooltipTextFor(chip)).toBe('DURC in scadenza · scade il 15/12');
   });
 
-  it('tooltips the title alone on a chip whose event has no meta, with no dangling separator', () => {
+  it('tooltips the title alone on a chip whose event has no meta, with no dangling separator', async () => {
     const { container } = render(<Surface events={metaEvents} />);
     const chip = chipFor(container, 'Fattura');
     expect(chip?.querySelector('.rdk-schedule__chip-label')?.textContent).toBe('Fattura 042/2026');
-    expect(chip?.getAttribute('title')).toBe('Fattura 042/2026 · 09:00');
+    expect(await tooltipTextFor(chip)).toBe('Fattura 042/2026 · 09:00');
   });
 
-  it('drops a non-text meta from the tooltip instead of announcing an object', () => {
-    // `meta` is a ReactNode; a native tooltip can only carry text, so an element stays with the block.
+  it('drops a non-text meta from the tooltip instead of announcing an object', async () => {
+    // `meta` is a ReactNode; the tooltip carries text, so an element stays with the block.
     const elementMeta: ScheduleEvent[] = [
       { id: 'x', title: 'Rilievo in cantiere', start: at(7, 9), end: at(7, 10), meta: <span>Forte dei Marmi</span> },
     ];
     const { container } = render(<Surface events={elementMeta} />);
     const chip = chipFor(container, 'Rilievo');
-    expect(chip?.getAttribute('title')).toBe('Rilievo in cantiere · 09:00');
-    expect(chip?.getAttribute('title')).not.toContain('object');
+    const text = await tooltipTextFor(chip);
+    expect(text).toBe('Rilievo in cantiere · 09:00');
+    expect(text).not.toContain('object');
   });
 
   it('still draws meta as the block second line, which is why the type keeps it', () => {

@@ -38,18 +38,19 @@ zero-length entry, and a deadline that ends at 23:59 shows up on the wrong day w
 cell and the all-day row have no second line. Their chip is a dot, the time when there is one, and the title —
 because a month cell has room for two or three single-line chips, and a second line would cost it one of them.
 
-The value is not thrown away. Every chip carries a native `title`, so the tooltip reads:
+The value is not thrown away. Every chip is a `Tooltip` trigger — the system's own tooltip, the same one a
+button or an icon uses — so what opens on hover or focus reads:
 
 - `title · meta` on an all-day chip (month or all-day row);
 - `title · time · meta` on a timed month chip, after the time the chip already draws;
 - `title · time` (or just `title`) when the event has no `meta`.
 
-Nothing is drawn and nothing moves: the tooltip costs no layout. `meta` is a `ReactNode`, but a native tooltip
-carries only text, so a string or a number reaches the chip and an element stays with the block that can draw it.
+Nothing is drawn and nothing moves: the tooltip costs no layout. `meta` is a `ReactNode`, and the tooltip carries
+text, so a string or a number reaches the chip and an element stays with the block that can draw it.
 
-A native `title` is a hover tooltip: it does not open on keyboard focus, so it is a convenience, not the only
-route to the value. A flow that must expose `meta` without a pointer should render it beside the calendar, as the
-consumer does today with the legend.
+The chip is a button so the tooltip has a trigger that takes focus: the value opens on keyboard focus as well as
+on hover, and a chip never falls back to the browser's native `title` bubble. A flow that must expose `meta`
+without a pointer can still render it beside the calendar, as the consumer does today with the legend.
 
 **Do not compose a `meta` string expecting a chip to render it.** On month and all-day views that string exists
 only in the tooltip; if a reader must see it without hovering, put it in `title`, which the chip does draw.

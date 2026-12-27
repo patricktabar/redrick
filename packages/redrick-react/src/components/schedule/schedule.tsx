@@ -10,8 +10,10 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
+import { Button } from 'react-aria-components';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
+import { Tooltip } from '../tooltip/tooltip.tsx';
 import './schedule.css';
 
 /**
@@ -687,23 +689,26 @@ function MonthDay({ day, events, max, api }: { day: Date; events: PositionedEven
                 minute: '2-digit',
               }).format(event.start);
           return (
-            <span
+            <Tooltip.Trigger
               key={event.id}
-              {...part('rdk-schedule__chip')}
-              data-rdk-focus='control'
-              data-tone={event.tone ?? 'neutral'}
-              // One line, deliberately: the chip draws the dot, the time and the title. `meta` is the block's
-              // second line — here it would cost the cell one of its two chips — so it rides in the tooltip.
-              title={chipTitle(event, time)}
-              tabIndex={0}
+              delay={400}
             >
-              <span
-                {...part('rdk-schedule__chip-dot')}
-                aria-hidden='true'
-              />
-              {time ? <span {...part('rdk-schedule__chip-time')}>{time}</span> : null}
-              <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
-            </span>
+              <Button
+                {...part('rdk-schedule__chip')}
+                data-rdk-focus='control'
+                data-tone={event.tone ?? 'neutral'}
+              >
+                <span
+                  {...part('rdk-schedule__chip-dot')}
+                  aria-hidden='true'
+                />
+                {time ? <span {...part('rdk-schedule__chip-time')}>{time}</span> : null}
+                <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
+              </Button>
+              {/* One line, deliberately: the chip draws the dot, the time and the title. `meta` is the block's
+                  second line — here it would cost the cell one of its two chips — so it rides in the tooltip. */}
+              <Tooltip.Root>{chipTitle(event, time)}</Tooltip.Root>
+            </Tooltip.Trigger>
           );
         })}
         {hidden > 0 ? (
@@ -779,24 +784,25 @@ ScheduleWeekGrid.displayName = 'Schedule.WeekGrid';
 export function ScheduleEventBlock({ event, api }: { event: PositionedEvent; api: ScheduleApi }) {
   const time = new Intl.DateTimeFormat(api.locale, { hour: '2-digit', minute: '2-digit' }).format(event.start);
   return (
-    <div
-      {...part('rdk-schedule__event')}
-      data-rdk-focus='control'
-      data-tone={event.tone ?? 'neutral'}
-      data-lane={event.lane}
-      data-short={event.height < 45 ? '' : undefined}
-      data-selected={api.selectedId === event.id ? '' : undefined}
-      onClick={() => api.select(api.selectedId === event.id ? null : event.id)}
-      style={{ top: event.top, height: event.height }}
-      tabIndex={0}
-      title={`${event.title} · ${time}`}
-    >
-      <p {...part('rdk-schedule__event-title')}>{event.title}</p>
-      <p {...part('rdk-schedule__event-meta')}>
-        {time}
-        {event.meta ? ` · ${event.meta}` : null}
-      </p>
-    </div>
+    <Tooltip.Trigger delay={400}>
+      <Button
+        {...part('rdk-schedule__event')}
+        data-rdk-focus='control'
+        data-tone={event.tone ?? 'neutral'}
+        data-lane={event.lane}
+        data-short={event.height < 45 ? '' : undefined}
+        data-selected={api.selectedId === event.id ? '' : undefined}
+        onPress={() => api.select(api.selectedId === event.id ? null : event.id)}
+        style={{ top: event.top, height: event.height }}
+      >
+        <span {...part('rdk-schedule__event-title')}>{event.title}</span>
+        <span {...part('rdk-schedule__event-meta')}>
+          {time}
+          {event.meta ? ` · ${event.meta}` : null}
+        </span>
+      </Button>
+      <Tooltip.Root>{`${event.title} · ${time}`}</Tooltip.Root>
+    </Tooltip.Trigger>
   );
 }
 
@@ -835,20 +841,23 @@ export const ScheduleAllDayRow = forwardRef<HTMLDivElement, ScheduleAllDayRowPro
           {api.allDay
             .filter((event) => event.dayIndex === dayIndex)
             .map((event) => (
-              <span
+              <Tooltip.Trigger
                 key={event.id}
-                {...part('rdk-schedule__chip', 'rdk-schedule__chip--allday')}
-                data-rdk-focus='control'
-                data-tone={event.tone ?? 'neutral'}
-                title={chipTitle(event, null)}
-                tabIndex={0}
+                delay={400}
               >
-                <span
-                  {...part('rdk-schedule__chip-dot')}
-                  aria-hidden='true'
-                />
-                <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
-              </span>
+                <Button
+                  {...part('rdk-schedule__chip', 'rdk-schedule__chip--allday')}
+                  data-rdk-focus='control'
+                  data-tone={event.tone ?? 'neutral'}
+                >
+                  <span
+                    {...part('rdk-schedule__chip-dot')}
+                    aria-hidden='true'
+                  />
+                  <span {...part('rdk-schedule__chip-label')}>{event.title}</span>
+                </Button>
+                <Tooltip.Root>{chipTitle(event, null)}</Tooltip.Root>
+              </Tooltip.Trigger>
             ))}
         </div>
       ))}

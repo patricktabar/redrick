@@ -377,3 +377,35 @@ describe('the badge has room around its label', () => {
     expect(blockOf(".rdk-badge[data-size='2xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
   });
 });
+
+describe('the schedule keeps its clock above its appointments', () => {
+  const css = readFileSync(join(ROOT, 'src/components/schedule/schedule.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(`\n${selector} {`);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('stacks the now line above a hovered or selected block', () => {
+    const now = blockOf('.rdk-schedule__now');
+    const hover = css.slice(css.indexOf('.rdk-schedule__event:hover'), css.indexOf('}', css.indexOf('.rdk-schedule__event:hover')));
+    const z = (block: string) => Number(/z-index:\s*(\d+)/.exec(block)?.[1]);
+    expect(z(now)).toBeGreaterThan(z(hover));
+    expect(z(now)).toBeGreaterThan(2); // the stacked lane
+  });
+
+  it('centres the chip dot on the first line, in one line and in two', () => {
+    const dot = blockOf('.rdk-schedule__chip-dot');
+    expect(dot).toContain('align-self: flex-start');
+    expect(dot).toContain('margin-block-start: calc(0.625em - 3px)');
+  });
+
+  it('resets the button chrome the tooltip trigger brings', () => {
+    for (const selector of ['.rdk-schedule__chip', '.rdk-schedule__event']) {
+      const block = blockOf(selector);
+      expect(block, selector).toContain('border: 0');
+      expect(block, selector).toContain('font-family: inherit');
+      expect(block, selector).toContain('text-align: start');
+    }
+  });
+});
