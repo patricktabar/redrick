@@ -265,6 +265,20 @@ describe('the field message is one typographic role', () => {
   });
 
   /*
+   * The dividers rhythm applies to the panel's content children; the corner X is absolute and sits on
+   * its own inset (the panel's padding), so it must stay out of that margin — with it, the close button
+   * landed 12px below the title it is meant to sit beside.
+   */
+  it('keeps the dialog close button out of the dividers rhythm', () => {
+    const css = readFileSync(join(ROOT, 'src/components/dialog/dialog.css'), 'utf8');
+    const start = css.indexOf("[data-dividers='true'] > :not(");
+    expect(start).toBeGreaterThan(-1);
+    const rule = css.slice(start, css.indexOf('}', start));
+    expect(rule).toContain('.rdk-dialog__close');
+    expect(rule).toContain('margin-block: var(--rdk-space-300)');
+  });
+
+  /*
    * A sheet and a dialog are the same modality over the same page, so their scrims have to be the same
    * pale tint: one pale and one dark reads as two different weights of "modal". Both declare the
    * relative-colour scrim, with the flat --rdk-color-overlay kept as the fallback for engines without
