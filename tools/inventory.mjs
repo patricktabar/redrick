@@ -55,5 +55,5 @@ const out = join(ROOT, 'packages/redrick-mcp/inventory', `${version}.json`);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${JSON.stringify(snapshot, null, 2)}\n`);
 console.log(
-  `${version}: ${snapshot.families.length} families, ${snapshot.families.filter((f) => f.status === 'tested').length} tested → ${out}`,
+  `${version}: ${snapshot.families.length} families, ${snapshot.families.filter((f) => f.status === 'tested').length} tested, ${snapshot.families.filter((f) => f.status === 'built').length} built → ${out}`,
 );

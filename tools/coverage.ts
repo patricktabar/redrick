@@ -12,10 +12,11 @@ const wrapped = new Set(registry.flatMap((family) => family.rac));
 const missing = exported.filter((name) => !wrapped.has(name) && !(name in allowlist));
 const stale = [...new Set(registry.flatMap((family) => family.rac))].filter((name) => !exported.includes(name));
 
-const styled = registry.filter((family) => family.status !== 'planned').length;
+const tested = registry.filter((family) => family.status === 'tested').length;
+const built = registry.filter((family) => family.status === 'built').length;
 
 console.log(
-  `coverage: ${styled}/${registry.length} families styled · RAC exports ${exported.length} · allowlisted ${Object.keys(allowlist).length}`,
+  `coverage: ${registry.length}/${registry.length} families built (${tested} tested, ${built} built) · RAC exports ${exported.length} · allowlisted ${Object.keys(allowlist).length}`,
 );
 
 if (missing.length || stale.length) {

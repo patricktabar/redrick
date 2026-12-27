@@ -605,9 +605,9 @@ export const handlers = {
     }
 
     /*
-     * Every slot, with the family that fills it and whether that family can be used today. A consumer
-     * planning a list page must see "this page cannot be fully built because X is planned" without
-     * auditing 94 families by hand — that is the question the plan exists to answer.
+     * Every slot, with the family that fills it and whether the slot has a family at all. A consumer
+     * planning a page must see "no family exists for this slot yet" without auditing 94 families by
+     * hand — a family's status (`built` / `tested`) never blocks a slot, and neither does `vars: []`.
      */
     const families = listFamilies();
     const slots = best.pattern.sections.map((section) => {
@@ -616,16 +616,12 @@ export const handlers = {
       const matches = families.filter(
         (family) => text.includes(family.name.toLowerCase()) || text.includes(family.id),
       );
-      const blocked = matches.length === 0 || matches.every((family) => family.status === 'planned');
+      const blocked = matches.length === 0;
       return {
         slot: label,
         families: matches.map((family) => ({ id: family.id, status: family.status })),
         blocked,
-        reason: blocked
-          ? matches.length === 0
-            ? 'no family exists for this slot yet'
-            : `every family that fills it is planned (${matches.map((family) => family.id).join(', ')})`
-          : undefined,
+        reason: blocked ? 'no family exists for this slot yet' : undefined,
       };
     });
     const blocked = slots.filter((slot) => slot.blocked).map((slot) => slot.slot);

@@ -50,7 +50,7 @@ describe('stdio transport', () => {
 
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
       child.stdin.write(rpc(3, 'tools/list'));
-      const list = (await waitFor(3)) as { result: { tools: { name: string }[] } };
+      const list = (await waitFor(3)) as { result: { tools: { name: string; description: string }[] } };
       expect(list.result.tools).toHaveLength(20);
       const names = list.result.tools.map((t: { name: string }) => t.name);
       expect(names).toContain('search_docs');
@@ -59,6 +59,9 @@ describe('stdio transport', () => {
       expect(names).toContain('check_plan');
       expect(names).toContain('migrate_html');
       expect(list.result.tools.map((tool) => tool.name)).toContain('check_snippet');
+      const listFamiliesTool = list.result.tools.find((tool) => tool.name === 'list_families');
+      expect(listFamiliesTool?.description).toContain('built | tested');
+      expect(listFamiliesTool?.description).not.toMatch(/planned|styled/);
 
       child.stdin.write(rpc(4, 'tools/call', { name: 'get_token', arguments: { name: 'color-bg-canvas' } }));
       const call = (await waitFor(4)) as { result: { content: { text: string }[] } };

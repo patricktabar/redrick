@@ -859,11 +859,10 @@ const DEMOS: { id: string; category: Category; demo: ReactNode }[] = [
 const TESTED = new Set(DEMOS.map((entry) => entry.id));
 
 /**
- * Families the registry lists without documented variables. They ship — every one has its directory and
- * its export — this tab simply has no demo card for them. The heading says that instead of calling them
- * planned: they were never unbuilt.
+ * Families with no demo card in this tab. `status` describes tests now (`built` / `tested`), not demo
+ * cards, so the filter is the demo list itself. Every one ships in the package — directory and export.
  */
-const PLANNED = registry.filter((row) => row.status !== 'tested' && !TESTED.has(row.id));
+const PLANNED = registry.filter((row) => !TESTED.has(row.id));
 
 export function GalleryTab() {
   const categories = Object.keys(CATEGORY_LABEL) as Category[];
@@ -903,8 +902,8 @@ export function GalleryTab() {
           <span className='gallery-count'>{PLANNED.length}</span>
         </header>
         <p className='gallery-note'>
-          Families the registry lists without documented variables. They ship in the package like the rest
-          — every one is exported from its own path — this tab just has no card for them.
+          Families without a demo card in this tab. They ship in the package like the rest — every one
+          is exported from its own path — this tab just has no card for them.
         </p>
         <div className='gallery-planned'>
           {PLANNED.map((row) => (

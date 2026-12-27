@@ -18,7 +18,7 @@ about tokens, component families and theme generation.
 
 | Tool             | Input               | Returns                                                                           |
 | ---------------- | ------------------- | --------------------------------------------------------------------------------- |
-| `list_families`  | `tier?`, `status?`  | every family with parts, status and import specifier                              |
+| `list_families`  | `tier?`, `status?`  | every family with parts, status (`built` \| `tested`) and import specifier                  |
 | `get_family`     | `id`                | parts, React Aria exports, axes, CSS variables, import paths and the not-yet list |
 | `get_docs`       | `id`                | the family's MDX page: purpose, anatomy, usage, recipes, accessibility            |
 | `list_tokens`    | `prefix?`           | CSS custom properties from the built token sheet with values                      |

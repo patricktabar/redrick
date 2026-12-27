@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { handlers } from '../src/tools.ts';
-import { docsFor, listFamilies, loadTokens, tokensFor } from '../src/data.ts';
+import {
+  docsFor,
+  latestInventory,
+  listFamilies,
+  listInventoryVersions,
+  loadTokens,
+  tokensFor,
+} from '../src/data.ts';
 
 const parse = (result: { content: { text: string }[] }) => JSON.parse(result.content[0]?.text ?? '{}');
 
@@ -432,15 +439,36 @@ describe('redrick-mcp tools', () => {
       expect(Array.isArray(slot.families)).toBe(true);
       expect(typeof slot.blocked).toBe('boolean');
       for (const family of slot.families) {
-        expect(['planned', 'styled', 'tested']).toContain(family.status);
+        expect(['built', 'tested']).toContain(family.status);
       }
     }
     // The blocked list is exactly the blocked slots, and it decides whether the page is buildable.
     expect(out.blocked).toEqual(out.slots.filter((slot: { blocked: boolean }) => slot.blocked).map((slot: { slot: string }) => slot.slot));
     expect(out.buildable).toBe(out.blocked.length === 0);
     for (const slot of out.slots.filter((entry: { blocked: boolean }) => entry.blocked)) {
-      expect(slot.reason).toMatch(/planned|no family/);
+      expect(slot.reason).toMatch(/no family/);
     }
+  });
+
+  it('does not block Page.Header on a dashboard: built families without vars still fill their slot', () => {
+    const page = parse(handlers.get_family({ id: 'page' }));
+    expect(page.status).toBe('built');
+    expect(page.variables).toEqual([]);
+    expect(page.parts).toContain('Header');
+
+    const out = parse(handlers.plan_page({ intent: 'a dashboard to monitor deploys and act on failures' }));
+    const header = out.slots.find((slot: { slot: string }) => slot.slot === 'Page.Header');
+    expect(header, 'dashboard has a Page.Header slot').toBeDefined();
+    expect(header.families.map((family: { id: string }) => family.id)).toContain('page');
+    expect(header.blocked).toBe(false);
+    expect(out.blocked).not.toContain('Page.Header');
+  });
+
+  it('never emits the retired planned/styled statuses', () => {
+    const out = parse(handlers.list_families());
+    const statuses = new Set(out.families.map((family: { status: string }) => family.status));
+    expect(statuses).toEqual(new Set(['built', 'tested']));
+    expect(out.families.some((family: { status: string }) => ['planned', 'styled'].includes(family.status))).toBe(false);
   });
 
   /* The migration rule is "a slot migrates when its status flips" — this is the tool that says which did. */
@@ -455,6 +483,17 @@ describe('redrick-mcp tools', () => {
     // Families added since the snapshot — this is the list that grows as the system does.
     expect(out.added.map((entry: { id: string }) => entry.id)).toContain('theme-toggle');
     expect(out.removed).toEqual([]);
+  });
+
+  it('picks the newest snapshot and diffs the running registry against it as unchanged', () => {
+    const versions = listInventoryVersions();
+    const latest = latestInventory();
+    expect(latest?.version).toBe(versions[versions.length - 1]);
+    expect(latest?.version).toBe('0.31.0');
+    expect(latest?.families.every((family) => ['built', 'tested'].includes(family.status))).toBe(true);
+
+    const out = parse(handlers.diff_families({ from_version: latest!.version }));
+    expect(out.summary).toEqual({ statuses: 0, added: 0, removed: 0, parts: 0 });
   });
 
   it('reports an unknown version instead of guessing', () => {
