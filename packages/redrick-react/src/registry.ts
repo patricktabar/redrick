@@ -637,6 +637,7 @@ const testedFamilies = new Set<string>([
   'switch',
   'table',
   'tabs',
+  'tabs-nav',
   'tag-group',
   'text-area',
   'text-field',
