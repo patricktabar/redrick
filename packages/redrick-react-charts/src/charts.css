@@ -262,10 +262,14 @@
   pointer-events: none;
 }
 
+/*
+ * The figure in the middle is a reading, not a headline: code carries the digits at one width each, so a
+ * ring that counts up does not shiver as the number changes, and the label under it stays in the label face.
+ */
 .rdk-activity-ring__value-text {
-  font-family: var(--rdk-font-family-display);
+  font-family: var(--rdk-font-family-code);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
