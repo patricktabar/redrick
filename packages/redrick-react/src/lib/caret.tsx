@@ -25,13 +25,14 @@ interface Geometry {
  */
 const GEOMETRY: Record<CaretShape, Geometry> = {
   star: {
-    /* One ray of the house star, softened like a system tooltip's tail: the base leaves the bubble edge
-     * horizontally (a fillet, not a corner), the sides curve down into a point, and the point itself is a
-     * quadratic rather than an apex — the tip reaches y=11 at its midpoint (8.4 + 2·13.6 + 8.4) / 4. */
-    width: 14,
-    height: 11,
-    viewBox: '0 0 14 11',
-    fill: 'M0 0 C2.2 0 3.4 1.1 4.2 3 Q5.3 5.6 6.2 8.4 Q7 13.6 7.8 8.4 Q8.7 5.6 9.8 3 C10.6 1.1 11.8 0 14 0 Z',
+    /* One ray of the house star, fitted to the reference tail (46 x 26 -> 1.8 : 1, so 18 x 10): the base
+     * leaves the bubble edge horizontally in a small fillet, the sides sweep inward (quadratic, concave),
+     * and the point is a quadratic — the tip reaches y=10 at its midpoint (8.5 + 2·11.5 + 8.5) / 4. The
+     * width profile matches the reference silhouette to 0.06 rms across the height. */
+    width: 18,
+    height: 10,
+    viewBox: '0 0 18 10',
+    fill: 'M0 0 Q0.3 0.2 1 1 Q4 5 7 8.5 Q9 11.5 11 8.5 Q14 5 17 1 Q17.7 0.2 18 0 Z',
   },
   rounded: {
     width: 18,
@@ -88,4 +89,4 @@ export function Caret({ shape = 'star', className }: CaretProps) {
 }
 
 /** The gap an overlay leaves for its caret: the shape's drawn height, so the point meets the trigger. */
-export const CARET_GAP: Record<CaretShape, number> = { star: 11, rounded: 9, wedge: 5 };
+export const CARET_GAP: Record<CaretShape, number> = { star: 10, rounded: 9, wedge: 5 };

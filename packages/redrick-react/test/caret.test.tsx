@@ -6,9 +6,9 @@ import { CARET_GAP, CARET_SHAPES, Caret } from '../src/lib/caret.tsx';
  * The house caret is one ray of the star, softened — not the star itself.
  *
  * A five-point star under a tooltip read as a badge glued to the bubble rather than as a pointer. The ray
- * is the star's own point at caret scale, drawn the way a system tooltip's tail sits: the base leaves the
- * bubble's edge horizontally (a fillet, no corner), the sides curve down, and the point is a quadratic
- * rather than an apex.
+ * is the star's own point at caret scale, drawn like a system tooltip's tail: the base sweeps out of the
+ * bubble edge in two concave fillets, the sides rise into a rounded point (a quadratic, not an apex), and
+ * the proportions follow the reference tail — 46 × 26, so 1.8 : 1.
  */
 describe('the star caret', () => {
   const path = () => {
@@ -19,22 +19,22 @@ describe('the star caret', () => {
   it('is a single ray, drawn with curves and no straight corner', () => {
     const d = path();
     expect(d).not.toMatch(/L/);
-    expect(d).toMatch(/^M0 0 C/);
+    expect(d).toMatch(/^M0 0 Q/);
     // The base spans the whole width on the bubble edge, so the silhouette leaves it tangentially.
-    expect(d.endsWith('14 0 Z')).toBe(true);
+    expect(d.endsWith('18 0 Z')).toBe(true);
   });
 
   it('has a rounded point: the tip is a quadratic, not an apex', () => {
-    // The quadratic reaches y=11 at its midpoint: (8.4 + 2·13.6 + 8.4) / 4.
-    expect(path()).toContain('Q7 13.6 7.8 8.4');
+    // The quadratic reaches y=10 at its midpoint: (8.5 + 2·11.5 + 8.5) / 4.
+    expect(path()).toContain('Q9 11.5 11 8.5');
   });
 
-  it('is 14 × 11 and leaves the gap its drawn height needs', () => {
+  it('keeps the reference tail proportion — 18 × 10 is 1.8 : 1 — and the gap its height needs', () => {
     const { container } = render(<Caret shape='star' />);
     const svg = container.querySelector('svg')!;
-    expect(svg.getAttribute('width')).toBe('14');
-    expect(svg.getAttribute('height')).toBe('11');
-    expect(CARET_GAP.star).toBe(11);
+    expect(svg.getAttribute('width')).toBe('18');
+    expect(svg.getAttribute('height')).toBe('10');
+    expect(CARET_GAP.star).toBe(10);
     expect(CARET_SHAPES).toEqual(['star', 'rounded', 'wedge']);
   });
 });
