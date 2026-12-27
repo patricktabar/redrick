@@ -589,6 +589,7 @@ const testedFamilies = new Set<string>([
   'canvas-node',
   'card',
   'checkbox',
+  'code-block',
   'color-picker',
   'combo-box',
   'date-field',
