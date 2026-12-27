@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ProgressBar } from '../src/components/progress-bar/progress-bar.tsx';
+import { PROGRESS_TONES, ProgressBar } from '../src/components/progress-bar/progress-bar.tsx';
 
 describe('ProgressBar', () => {
   it('exposes progressbar semantics with a value', () => {
@@ -42,5 +42,17 @@ describe('ProgressBar', () => {
     );
     expect(screen.getByRole('progressbar')).toHaveAttribute('data-tone', 'warning');
     expect(screen.getByRole('progressbar')).toHaveAttribute('data-size', 'sm');
+  });
+
+  it('carries the same six tones as Badge, info included', () => {
+    expect(PROGRESS_TONES).toEqual(['neutral', 'accent', 'success', 'warning', 'danger', 'info']);
+    render(
+      <ProgressBar
+        aria-label='Syncing'
+        value={40}
+        tone='info'
+      />,
+    );
+    expect(screen.getByRole('progressbar')).toHaveAttribute('data-tone', 'info');
   });
 });
