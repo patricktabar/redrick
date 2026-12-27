@@ -7,6 +7,7 @@ import {
   type PaginationKeysetProps,
   type PaginationProps,
 } from '../src/components/pagination/pagination.tsx';
+import { IconChevronLeft } from '../src/lib/icons.tsx';
 import { expectConformant } from './conformance.tsx';
 
 const pageButtons = () =>
@@ -249,6 +250,28 @@ describe('Pagination', () => {
     render(<Pagination.Root pageCount={3} />);
     expect(pageButtons()).toEqual(['1', '2', '3']);
     expect(document.querySelectorAll('[data-rdk-part="pagination__item"]')).toHaveLength(3);
+  });
+
+  it('registers IconChevronLeft at the same dense default as the other chevrons', () => {
+    const { container } = render(<IconChevronLeft />);
+    expect(container.querySelector('svg')).toHaveAttribute('data-size', 'sm');
+  });
+
+  it.each([
+    [undefined, 'md'],
+    ['sm', 'sm'],
+    ['md', 'md'],
+  ] as const)('sizes both step icons from the Pagination size prop (%s → %s)', (size, expected) => {
+    render(
+      <Pagination.Root
+        page={2}
+        pageCount={5}
+        size={size}
+      />,
+    );
+    const icons = [...document.querySelectorAll('.rdk-pagination__icon')];
+    expect(icons).toHaveLength(2);
+    for (const icon of icons) expect(icon).toHaveAttribute('data-size', expected);
   });
 });
 

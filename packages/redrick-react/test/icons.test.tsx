@@ -44,6 +44,7 @@ describe('the base icon set', () => {
       'IconAttachment',
       'IconCheck',
       'IconChevronDown',
+      'IconChevronLeft',
       'IconChevronRight',
       'IconChevronsUpDown',
       'IconCopy',
