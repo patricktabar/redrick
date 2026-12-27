@@ -362,3 +362,18 @@ describe('the multiple variants share the overlay surface and trailing tick', ()
     expect(css).toContain('.rdk-select__list--multiple .rdk-select__item[data-selected] .rdk-select__item-tick');
   });
 });
+
+describe('the badge has room around its label', () => {
+  const css = readFileSync(join(ROOT, 'src/components/badge/badge.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('pads the pill 8px a side, and 6px on the xs and 2xs sizes', () => {
+    expect(blockOf('.rdk-badge {')).toContain('padding-inline: var(--rdk-space-200);');
+    expect(blockOf(".rdk-badge[data-size='xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
+    expect(blockOf(".rdk-badge[data-size='2xs'] {")).toContain('padding-inline: var(--rdk-space-150);');
+  });
+});

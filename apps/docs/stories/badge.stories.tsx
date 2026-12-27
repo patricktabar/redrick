@@ -24,11 +24,11 @@ export const Playground: Story = {};
 /** Six tones, four emphases: twenty-four labels, one component. */
 export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-250)' }}>
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)' }}>
       {BADGE_EMPHASES.map((emphasis) => (
         <div
           key={emphasis}
-          style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}
+          style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center', flexWrap: 'wrap' }}
         >
           <span style={{ inlineSize: 64, color: 'var(--rdk-color-fg-subtle)', fontSize: 12 }}>{emphasis}</span>
           {tones.map((tone) => (
@@ -75,7 +75,7 @@ export const Sizes: Story = {
 /** Where it is used: a model, a tool count, a file state — all in one row. */
 export const InContext: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 'var(--rdk-space-150)', alignItems: 'center', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: 'var(--rdk-space-200)', alignItems: 'center', flexWrap: 'wrap' }}>
       <strong style={{ fontFamily: 'var(--rdk-font-family-label-md)', fontSize: 'var(--rdk-font-size-label-md)' }}>
         Research Assistant
       </strong>

@@ -42,7 +42,7 @@ export const Playground: Story = {
 /** A team: three agents that split one job, holds theory and prompt only. */
 export const Team: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-250)', inlineSize: 520 }}>
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', inlineSize: 520 }}>
       <Agent name='Researcher' model='claude-sonnet-4.5' description='2 tools' instructions='Find three to five recent sources and summarise what each claims.' />
       <Agent name='Writer' model='gpt-4o' description='0 tools' instructions="Turn the researcher's notes into a short answer. Cite every claim." />
       <Agent name='Reviewer' model='gemini-2.5-pro' description='1 tool' instructions='Check each citation against its source and flag anything the source does not say.' />

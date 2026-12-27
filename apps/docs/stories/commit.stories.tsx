@@ -42,7 +42,7 @@ export const FileStatuses: Story = {
 /** A run of commits, newest first: what a task left behind. */
 export const History: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-250)', inlineSize: 520 }}>
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', inlineSize: 520 }}>
       <Commit
         message='Test the retry on a declined card'
         hash='c81f0e2d3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d'
