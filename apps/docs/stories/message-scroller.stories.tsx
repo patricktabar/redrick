@@ -64,7 +64,7 @@ function StreamingThread() {
     };
 
     return (
-      <div style={{ display: 'grid', gap: 'var(--rdk-space-250)', inlineSize: 460 }}>
+      <div style={{ display: 'grid', gap: 'var(--rdk-space-300)', inlineSize: 460 }}>
         <div style={{ blockSize: 360, overflow: 'hidden', border: '1px solid var(--rdk-color-border-subtle)', borderRadius: 'var(--rdk-radius-lg)', padding: 'var(--rdk-space-300)', background: 'var(--rdk-color-bg-surface)' }}>
           <MessageScroller label='Conversation'>
             {turns.map((turn) =>

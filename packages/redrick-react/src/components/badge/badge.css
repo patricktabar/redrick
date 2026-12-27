@@ -12,7 +12,7 @@
     align-items: center;
     gap: var(--rdk-space-100);
     max-inline-size: 100%;
-    padding-inline: var(--rdk-space-150);
+    padding-inline: var(--rdk-space-200);
     border: 1px solid var(--rdk-badge-border);
     border-radius: var(--rdk-radius-pill);
     background: var(--rdk-badge-bg);
@@ -37,13 +37,13 @@
   }
 
   .rdk-badge[data-size='xs'] {
-    padding-inline: var(--rdk-space-100);
+    padding-inline: var(--rdk-space-150);
     font-family: var(--rdk-font-family-label-xs, var(--rdk-font-family-label-sm));
     font-size: var(--rdk-font-size-label-xs, 10px);
   }
 
   .rdk-badge[data-size='2xs'] {
-    padding-inline: var(--rdk-space-100);
+    padding-inline: var(--rdk-space-150);
     font-size: 9px;
     letter-spacing: 0.02em;
     text-transform: uppercase;
