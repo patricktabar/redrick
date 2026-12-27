@@ -137,4 +137,17 @@ const Root = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchFieldRo
   );
 });
 
-export const SearchField = Object.assign(Root, { Root, Label, Control });
+export const SearchField = Object.assign(Root, { Label, Control }) as typeof Root & {
+  Root: typeof Root;
+  Label: typeof Label;
+  Control: typeof Control;
+};
+
+/*
+ * `SearchField.Root` is the same function as `SearchField`. As an enumerable property it makes the object
+ * point at itself, and Storybook's public-name walk (apps/docs/.storybook/public-names.ts) recurses over
+ * every uppercase key until the stack overflows and the whole iframe fails to render. A non-enumerable alias
+ * keeps the compound API — `SearchField.Root`, `SearchField.Label`, `SearchField.Control` — and the walk
+ * finite.
+ */
+Object.defineProperty(SearchField, 'Root', { value: Root, enumerable: false });

@@ -72,4 +72,21 @@ describe('SearchField', () => {
     );
     expect(screen.getByRole('searchbox')).toHaveAttribute('placeholder', 'Invoice ID or customer');
   });
+
+  it('keeps the compound finite for the public-name walk', () => {
+    // `SearchField.Root` is the same function as `SearchField`. As an enumerable property the object points
+    // at itself, and Storybook's public-name walk (apps/docs/.storybook/public-names.ts) recurses over
+    // uppercase keys until the stack overflows and the whole iframe fails to render.
+    expect(Object.keys(SearchField)).not.toContain('Root');
+    expect(SearchField.Root).toBe(SearchField);
+    const seen = new Set<object>();
+    const walk = (value: unknown): void => {
+      if (typeof value !== 'object' || value === null) return;
+      expect(seen.has(value), 'cycle in the public-name walk').toBe(false);
+      seen.add(value);
+      for (const [key, child] of Object.entries(value)) if (/^[A-Z]/.test(key)) walk(child);
+      seen.delete(value);
+    };
+    walk(SearchField);
+  });
 });
