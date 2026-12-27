@@ -26,13 +26,14 @@ interface Geometry {
 const GEOMETRY: Record<CaretShape, Geometry> = {
   star: {
     /* One ray of the house star, fitted to the reference tail's silhouette (167 x 68 -> 2.46 : 1, so
-     * 22 x 9): the base flares out of the bubble edge on a horizontal tangent (cubic fillet), the sides
-     * rise nearly straight (quadratic), and the point is a rounded cap (quadratic) — the tip reaches y=9
-     * at its midpoint (7.31 + 2·10.69 + 7.31) / 4. Width profile: 0.014 rms across the height. */
+     * 22 x 9). Each side is a single cubic that leaves the bubble edge on a horizontal tangent, flares
+     * into the slope and runs tangent-continuous into the cap (quadratic) — no corner at the base and
+     * none where the side meets the point, which reaches y=9 at its midpoint (7.93 + 2·10.07 + 7.93)/4.
+     * Width profile: 0.015 rms across the height. */
     width: 22,
     height: 9,
     viewBox: '0 0 22 9',
-    fill: 'M0 0 C1.98 0 2.04 0.69 2.67 0.66 Q4.37 2.07 8.39 7.31 Q11 10.69 13.61 7.31 Q17.63 2.07 19.33 0.66 C19.96 0.69 20.02 0 22 0 Z',
+    fill: 'M0 0 C3.73 0 6.15 4.96 8.97 7.93 Q11 10.07 13.03 7.93 C15.85 4.96 18.27 0 22 0 Z',
   },
   rounded: {
     width: 18,

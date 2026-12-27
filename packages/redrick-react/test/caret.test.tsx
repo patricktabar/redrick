@@ -25,8 +25,8 @@ describe('the star caret', () => {
   });
 
   it('has a rounded point: the tip is a quadratic, not an apex', () => {
-    // The quadratic reaches y=9 at its midpoint: (7.31 + 2·10.69 + 7.31) / 4.
-    expect(path()).toContain('Q11 10.69 13.61 7.31');
+    // The quadratic reaches y=9 at its midpoint: (7.93 + 2·10.07 + 7.93) / 4.
+    expect(path()).toContain('Q11 10.07 13.03 7.93');
   });
 
   it('keeps the reference tail proportion — 22 × 9 is 2.4 : 1 — and the gap its height needs', () => {
