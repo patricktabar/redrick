@@ -262,4 +262,21 @@ describe('the field message is one typographic role', () => {
     // The error variant: the root's data-invalid turns the hint itself.
     expect(css).toContain(`${root}[data-invalid] ${hint}`);
   });
+
+  /*
+   * A sheet and a dialog are the same modality over the same page, so their scrims have to be the same
+   * pale tint: one pale and one dark reads as two different weights of "modal". Both declare the
+   * relative-colour scrim, with the flat --rdk-color-overlay kept as the fallback for engines without
+   * relative colour.
+   */
+  it('gives sheet and dialog the same scrim', () => {
+    const dialog = readFileSync(join(ROOT, 'src/components/dialog/dialog.css'), 'utf8');
+    const sheet = readFileSync(join(ROOT, 'src/components/sheet/sheet.css'), 'utf8');
+    const SCRIM = 'hsl(from var(--rdk-color-fg-default) h 30% 95% / 0.62)';
+    expect(dialog).toContain(SCRIM);
+    expect(sheet).toContain(SCRIM);
+    expect(sheet).toContain('--rdk-sheet__overlay: var(--rdk-color-overlay);');
+    expect(sheet).toContain('background: var(--rdk-sheet__overlay);');
+    expect(sheet).toContain('backdrop-filter: blur(var(--rdk-glass-blur));');
+  });
 });

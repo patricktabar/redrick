@@ -4,7 +4,15 @@
     inset: 0;
     z-index: var(--rdk-z-index-modal);
     display: flex;
-    background: var(--rdk-color-overlay);
+    /*
+     * The same pale scrim as Dialog — a sheet and a dialog are the same modality over the same page, so
+     * they gray it out the same way: the family's own hue at 30% saturation and 95% lightness, with the
+     * flat overlay token kept as the fallback for engines without relative colour. The blur has
+     * something to work with instead of a dark scrim eating the page.
+     */
+    --rdk-sheet__overlay: var(--rdk-color-overlay);
+    --rdk-sheet__overlay: hsl(from var(--rdk-color-fg-default) h 30% 95% / 0.62);
+    background: var(--rdk-sheet__overlay);
     backdrop-filter: blur(var(--rdk-glass-blur));
   }
 
