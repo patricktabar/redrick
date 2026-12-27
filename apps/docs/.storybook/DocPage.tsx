@@ -15,17 +15,25 @@ const MARKER = /<!-- (canvas|controls|argtypes|source|stories): ([A-Za-z0-9_]+) 
 
 const BLOCKS = { canvas: Canvas, controls: Controls, argtypes: ArgTypes, source: Source, stories: Stories } as const;
 
+/**
+ * The YAML front matter belongs to the site — its sidebar and `<title>` read it — and the docs site parses it
+ * away. Storybook's `<Markdown>` has no such notion: it printed `--- title: Link ---` as the first paragraph of
+ * every page. Strip it here, where the prose enters the workshop.
+ */
+const FRONT_MATTER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
+
 export function DocPage({ source, stories }: { source: string; stories: Stories }) {
+  const body = source.replace(FRONT_MATTER, '');
   const parts: Array<{ text: string } | { block: string; story: string }> = [];
   let last = 0;
 
-  for (const match of source.matchAll(MARKER)) {
+  for (const match of body.matchAll(MARKER)) {
     const index = match.index ?? 0;
-    if (index > last) parts.push({ text: source.slice(last, index) });
+    if (index > last) parts.push({ text: body.slice(last, index) });
     parts.push({ block: match[1] ?? 'canvas', story: match[2] ?? '' });
     last = index + match[0].length;
   }
-  if (last < source.length) parts.push({ text: source.slice(last) });
+  if (last < body.length) parts.push({ text: body.slice(last) });
 
   return (
     <>
