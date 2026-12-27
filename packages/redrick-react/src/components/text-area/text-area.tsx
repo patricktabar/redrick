@@ -71,7 +71,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextAreaLabel({ 
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-field__label')}
-      className={cx('rdk-field__label', className)}
+      className={cx('rdk-field__label', 'rdk-label--md', className)}
       {...props}
     />
   );

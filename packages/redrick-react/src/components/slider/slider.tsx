@@ -33,7 +33,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function SliderLabel({ cl
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-slider__label')}
-      className={cx('rdk-slider__label', className)}
+      className={cx('rdk-slider__label', 'rdk-label--md', className)}
       {...props}
     />
   );

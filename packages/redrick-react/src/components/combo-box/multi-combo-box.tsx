@@ -193,7 +193,7 @@ export const MultiComboBoxLabel = forwardRef<HTMLLabelElement, { className?: str
         id={multi?.labelId}
         htmlFor={multi?.fieldId}
         data-rdk-part={markedName('rdk-combobox__label')}
-        className={cx('rdk-combobox__label', className)}
+        className={cx('rdk-combobox__label', 'rdk-label--md', className)}
         {...props}
       >
         {children}

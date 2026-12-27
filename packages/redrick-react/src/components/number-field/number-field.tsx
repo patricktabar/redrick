@@ -42,7 +42,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-field__label')}
-      className={cx('rdk-field__label', className)}
+      className={cx('rdk-field__label', 'rdk-label--md', className)}
       {...props}
     />
   );

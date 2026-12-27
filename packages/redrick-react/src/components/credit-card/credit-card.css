@@ -77,7 +77,6 @@
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
     opacity: 0.65;
   }
 

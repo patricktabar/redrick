@@ -189,15 +189,16 @@ describe('the field stack keeps one vertical rhythm', () => {
     ['components/scroll-field/scroll-field.css', '.rdk-scroll-field__label'],
   ];
 
-  it.each(labels)('%s carries the label-md role', (file, selector) => {
+  it.each(labels)('%s names the label-md role', (file, selector) => {
     const css = readFileSync(join(ROOT, 'src', file), 'utf8');
     const start = css.indexOf(`\n  ${selector} {`);
     expect(start).toBeGreaterThan(-1);
     const block = css.slice(start, css.indexOf('}', start));
     expect(block).toContain('font-size: var(--rdk-font-size-label-md)');
-    expect(block).toContain('line-height: var(--rdk-line-height-label-md)');
-    expect(block).toContain('letter-spacing: var(--rdk-letter-spacing-label-md)');
-    expect(block).toContain('font-weight: var(--rdk-font-weight-label-md)');
+    // The line box, tracking and weight are one shared contract in base.css, composed by the part.
+    expect(block).not.toContain('line-height:');
+    expect(block).not.toContain('letter-spacing:');
+    expect(block).not.toContain('font-weight:');
   });
 });
 

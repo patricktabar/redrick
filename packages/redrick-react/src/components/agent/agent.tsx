@@ -94,14 +94,14 @@ export function Agent({
 
       {instructions ? (
         <section {...part('rdk-agent__section')}>
-          <h4 {...part('rdk-agent__label')}>{labels?.instructions ?? 'Instructions'}</h4>
+          <h4 {...part('rdk-agent__label', 'rdk-label--sm')}>{labels?.instructions ?? 'Instructions'}</h4>
           <p {...part('rdk-agent__instructions')}>{instructions}</p>
         </section>
       ) : null}
 
       {tools.length ? (
         <section {...part('rdk-agent__section')}>
-          <h4 {...part('rdk-agent__label')}>{labels?.tools ?? 'Tools'}</h4>
+          <h4 {...part('rdk-agent__label', 'rdk-label--sm')}>{labels?.tools ?? 'Tools'}</h4>
           <Disclosure.Group {...part('rdk-agent__tools')}>
             {tools.map((tool) => (
               <Disclosure.Root
@@ -129,7 +129,7 @@ export function Agent({
 
       {output ? (
         <section {...part('rdk-agent__section')}>
-          <h4 {...part('rdk-agent__label')}>{labels?.schema ?? 'Output schema'}</h4>
+          <h4 {...part('rdk-agent__label', 'rdk-label--sm')}>{labels?.schema ?? 'Output schema'}</h4>
           <CodeBlock
             language={(output.language as 'ts') ?? 'ts'}
             code={output.schema}

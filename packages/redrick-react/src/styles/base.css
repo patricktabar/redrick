@@ -86,4 +86,31 @@
       --rdk-space-control-height-sm: var(--rdk-space-touch-floor);
     }
   }
+
+  /*
+   * One label contract per size role.
+   *
+   * The component sheets keep `font-size` because it names the role; the line box, tracking and weight live
+   * here once per role and the label parts compose the class beside their own. Copying those three properties
+   * into every sheet is what let a label hardcode `font-weight: 500` and another `600`, two hardcode tracking,
+   * and five omit the weight altogether. `label-md` is the form label, `label-sm` a caption on a mark,
+   * `label-lg` the dropzone label; they are different roles, not drift.
+   */
+  .rdk-label--md {
+    line-height: var(--rdk-line-height-label-md);
+    letter-spacing: var(--rdk-letter-spacing-label-md);
+    font-weight: var(--rdk-font-weight-label-md);
+  }
+
+  .rdk-label--sm {
+    line-height: var(--rdk-line-height-label-sm);
+    letter-spacing: var(--rdk-letter-spacing-label-sm);
+    font-weight: var(--rdk-font-weight-label-sm);
+  }
+
+  .rdk-label--lg {
+    line-height: var(--rdk-line-height-label-lg);
+    letter-spacing: var(--rdk-letter-spacing-label-lg);
+    font-weight: var(--rdk-font-weight-label-lg);
+  }
 }

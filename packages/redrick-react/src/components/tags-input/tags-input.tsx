@@ -164,7 +164,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     >
       {label ? (
         <label
-          {...part('rdk-tags-input__label')}
+          {...part('rdk-tags-input__label', 'rdk-label--md')}
           htmlFor={inputId}
         >
           {label}

@@ -252,6 +252,39 @@ export const AllSizes: Story = {
   ),
 };
 
+export const MixedRow: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        gap: 'var(--rdk-space-400)',
+        maxInlineSize: '32rem',
+      }}
+    >
+      <TextField.Root defaultValue='1200'>
+        <TextField.Label>Costo al chilometro</TextField.Label>
+        <TextField.Group>
+          <TextField.Addon side='start'>€</TextField.Addon>
+          <TextField.Control />
+        </TextField.Group>
+      </TextField.Root>
+      <Select.Root defaultSelectedKey='team'>
+        <Select.Label>Prezzario regionale</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='solo'>Solo</Select.Item>
+            <Select.Item id='team'>Team</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    </div>
+  ),
+};
+
 /** The states that decide whether the set is coherent: invalid, disabled, required, described. */
 export const States: Story = {
   render: () => (

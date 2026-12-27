@@ -125,7 +125,7 @@ const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
       data-size={size}
       data-status={countdown.status}
     >
-      {label ? <span {...part('rdk-timer__label')}>{label}</span> : null}
+      {label ? <span {...part('rdk-timer__label', 'rdk-label--md')}>{label}</span> : null}
       <span
         {...part('rdk-timer__digits')}
         role='timer'

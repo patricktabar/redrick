@@ -55,8 +55,6 @@
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
-    font-weight: 600;
-    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 

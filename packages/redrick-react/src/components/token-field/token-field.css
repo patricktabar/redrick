@@ -7,9 +7,6 @@
 
   .rdk-token-field__label {
     font-size: var(--rdk-font-size-label-md);
-    line-height: var(--rdk-line-height-label-md);
-    font-weight: var(--rdk-font-weight-label-md);
-    letter-spacing: var(--rdk-letter-spacing-label-md);
     color: var(--rdk-color-fg-default);
   }
 

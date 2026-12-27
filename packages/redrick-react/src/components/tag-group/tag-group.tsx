@@ -51,7 +51,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TagGroupLabel({ 
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-tag-group__label')}
-      className={cx('rdk-tag-group__label', className)}
+      className={cx('rdk-tag-group__label', 'rdk-label--md', className)}
       {...props}
     />
   );

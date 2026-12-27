@@ -39,7 +39,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
       {({ percentage, valueText }) => (
         <>
           <div {...part('rdk-meter__meta')}>
-            {label ? <RACLabel {...part('rdk-meter__label')}>{label}</RACLabel> : null}
+            {label ? <RACLabel {...part('rdk-meter__label', 'rdk-label--sm')}>{label}</RACLabel> : null}
             {showValue ? <span {...part('rdk-meter__value')}>{valueText}</span> : null}
           </div>
           <div {...part('rdk-meter__track')}>

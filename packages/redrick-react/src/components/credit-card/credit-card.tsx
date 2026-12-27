@@ -66,11 +66,11 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
           <p {...part('rdk-credit-card__number')}>{groups.join(' ')}</p>
           <div {...part('rdk-credit-card__bottom')}>
             <span {...part('rdk-credit-card__field')}>
-              <span {...part('rdk-credit-card__label')}>{labels?.holder ?? 'Card holder'}</span>
+              <span {...part('rdk-credit-card__label', 'rdk-label--sm')}>{labels?.holder ?? 'Card holder'}</span>
               <span {...part('rdk-credit-card__value')}>{holder}</span>
             </span>
             <span {...part('rdk-credit-card__field')}>
-              <span {...part('rdk-credit-card__label')}>{labels?.expires ?? 'Expires'}</span>
+              <span {...part('rdk-credit-card__label', 'rdk-label--sm')}>{labels?.expires ?? 'Expires'}</span>
               <span {...part('rdk-credit-card__value')}>{expiry}</span>
             </span>
           </div>
@@ -83,7 +83,7 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
           />
           <div {...part('rdk-credit-card__bottom')}>
             <span {...part('rdk-credit-card__field')}>
-              <span {...part('rdk-credit-card__label')}>{labels?.cvc ?? 'Security code'}</span>
+              <span {...part('rdk-credit-card__label', 'rdk-label--sm')}>{labels?.cvc ?? 'Security code'}</span>
               <span {...part('rdk-credit-card__value')}>
                 {cvc ? '•'.repeat(Math.max(cvc.length - 1, 0)) + cvc.slice(-1) : '•••'}
               </span>
