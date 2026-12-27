@@ -39,7 +39,7 @@
    */
   .rdk-tooltip[data-arrow='star'] {
     /* The ray's drawn height, so its point meets the trigger. */
-    --rdk-tooltip-arrow-gap: 14px;
+    --rdk-tooltip-arrow-gap: 11px;
   }
 
   .rdk-tooltip[data-arrow='rounded'] {

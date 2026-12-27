@@ -20,9 +20,9 @@ export interface TooltipRootProps extends TooltipProps {
    */
   hideArrow?: boolean;
   /**
-   * `star` is the house one: one ray of the star — a single spike whose point meets the trigger, the way the
-   * mark's own point is drawn. `rounded` is a triangle with softened corners, `wedge` the plain sharp one,
-   * for dense chrome where any height is a lot.
+   * `star` is the house one: one ray of the star, softened — the base flows out of the bubble's edge and the
+   * point is a curve, the way a system tooltip's tail sits. `rounded` is a triangle with softened corners,
+   * `wedge` the plain sharp one, for dense chrome where any height is a lot.
    */
   arrow?: CaretShape;
 }

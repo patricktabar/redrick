@@ -25,14 +25,13 @@ interface Geometry {
  */
 const GEOMETRY: Record<CaretShape, Geometry> = {
   star: {
-    /* One ray of the house star, not the star: a spike whose apex angle is the star's own (36°) and whose
-     * base is the chord between the two inner vertices beside it. Drawn at 14px tall the ratio holds —
-     * 9 / 14 gives 35.6° — so it reads as the same geometry the mark is built from, at caret scale. */
-    width: 9,
-    height: 14,
-    viewBox: '0 0 9 14',
-    fill: 'M4.5 14 L0 0 L9 0 Z',
-    soften: 1.6,
+    /* One ray of the house star, softened like a system tooltip's tail: the base leaves the bubble edge
+     * horizontally (a fillet, not a corner), the sides curve down into a point, and the point itself is a
+     * quadratic rather than an apex — the tip reaches y=11 at its midpoint (8.4 + 2·13.6 + 8.4) / 4. */
+    width: 14,
+    height: 11,
+    viewBox: '0 0 14 11',
+    fill: 'M0 0 C2.2 0 3.4 1.1 4.2 3 Q5.3 5.6 6.2 8.4 Q7 13.6 7.8 8.4 Q8.7 5.6 9.8 3 C10.6 1.1 11.8 0 14 0 Z',
   },
   rounded: {
     width: 18,
@@ -89,4 +88,4 @@ export function Caret({ shape = 'star', className }: CaretProps) {
 }
 
 /** The gap an overlay leaves for its caret: the shape's drawn height, so the point meets the trigger. */
-export const CARET_GAP: Record<CaretShape, number> = { star: 14, rounded: 9, wedge: 5 };
+export const CARET_GAP: Record<CaretShape, number> = { star: 11, rounded: 9, wedge: 5 };
