@@ -19,7 +19,6 @@
   .rdk-rating__label {
     color: var(--rdk-color-fg-default);
     font-size: var(--rdk-font-size-label-md);
-    font-weight: 500;
   }
 
   .rdk-rating__stars {

@@ -43,7 +43,7 @@ export function Marker({ children, variant = 'separator', icon, action, classNam
             {icon}
           </span>
         ) : null}
-        <span {...part('rdk-marker__label')}>{children}</span>
+        <span {...part('rdk-marker__label', 'rdk-label--sm')}>{children}</span>
         {action ? <span {...part('rdk-marker__action')}>{action}</span> : null}
       </span>
       {variant === 'separator' ? (

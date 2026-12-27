@@ -7,7 +7,6 @@
 
   .rdk-tag-group__label {
     font-size: var(--rdk-font-size-label-md);
-    font-weight: var(--rdk-font-weight-label-md);
     color: var(--rdk-color-fg-default);
   }
 

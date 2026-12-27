@@ -81,7 +81,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ 
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-combobox__label')}
-      className={cx('rdk-combobox__label', className)}
+      className={cx('rdk-combobox__label', 'rdk-label--md', className)}
       {...props}
     />
   );

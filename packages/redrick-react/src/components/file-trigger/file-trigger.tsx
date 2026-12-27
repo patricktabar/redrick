@@ -134,7 +134,7 @@ const DropZoneLabel = forwardRef<HTMLElement, TextProps>(function DropZoneLabel(
       ref={ref}
       slot='label'
       data-rdk-part={markedName('rdk-dropzone__label')}
-      className={cx('rdk-dropzone__label', className)}
+      className={cx('rdk-dropzone__label', 'rdk-label--lg', className)}
       {...props}
     />
   );

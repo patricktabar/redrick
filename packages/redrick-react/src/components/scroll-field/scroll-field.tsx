@@ -115,7 +115,7 @@ export const ScrollField = forwardRef<HTMLDivElement, ScrollFieldProps>(function
       data-disabled={isDisabled || undefined}
       data-digits={digits}
     >
-      <span {...part('rdk-scroll-field__label', isLabelHidden && 'rdk-scroll-field__sr')}>{label}</span>
+      <span {...part('rdk-scroll-field__label', 'rdk-label--md', isLabelHidden && 'rdk-scroll-field__sr')}>{label}</span>
       <div
         {...part('rdk-scroll-field__frame')}
         data-rdk-focus='control'

@@ -43,7 +43,7 @@ const MetricsCard = forwardRef<HTMLDivElement, MetricsCardProps>(function Metric
       className={cx('rdk-metrics-card', className)}
       {...props}
     >
-      <span {...part('rdk-metrics-card__label')}>{label}</span>
+      <span {...part('rdk-metrics-card__label', 'rdk-label--md')}>{label}</span>
       <span {...part('rdk-metrics-card__value-row')}>
         <span {...part('rdk-metrics-card__value')}>{value}</span>
         {unit ? <span {...part('rdk-metrics-card__unit')}>{unit}</span> : null}

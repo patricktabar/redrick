@@ -36,7 +36,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TokenFieldLabel(
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-token-field__label')}
-      className={cx('rdk-token-field__label', className)}
+      className={cx('rdk-token-field__label', 'rdk-label--md', className)}
       {...props}
     />
   );

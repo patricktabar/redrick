@@ -87,7 +87,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function SelectLabel({ cl
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-select__label')}
-      className={cx('rdk-select__label', className)}
+      className={cx('rdk-select__label', 'rdk-label--md', className)}
       {...props}
     />
   );

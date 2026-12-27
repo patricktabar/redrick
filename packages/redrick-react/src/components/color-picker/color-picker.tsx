@@ -233,7 +233,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ColorPickerLabel
       ref={ref}
       htmlFor={props.htmlFor ?? overlay?.inputId}
       data-rdk-part={markedName('rdk-color__label')}
-      className={cx('rdk-color__label', className)}
+      className={cx('rdk-color__label', 'rdk-label--md', className)}
       {...props}
     />
   );

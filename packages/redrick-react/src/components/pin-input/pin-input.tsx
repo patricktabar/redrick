@@ -114,7 +114,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
     >
       {label ? (
         <label
-          {...part('rdk-pin__label')}
+          {...part('rdk-pin__label', 'rdk-label--md')}
           htmlFor={inputId}
         >
           {label}

@@ -43,7 +43,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
       {({ percentage, valueText, isIndeterminate }) => (
         <>
           <div {...part('rdk-progress__meta')}>
-            {label ? <RACLabel {...part('rdk-progress__label')}>{label}</RACLabel> : null}
+            {label ? <RACLabel {...part('rdk-progress__label', 'rdk-label--sm')}>{label}</RACLabel> : null}
             {showValue ? <span {...part('rdk-progress__value')}>{valueText}</span> : null}
           </div>
           <div {...part('rdk-progress__track')}>

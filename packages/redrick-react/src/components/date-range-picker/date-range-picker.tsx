@@ -51,7 +51,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function DateRangePickerL
     <RACLabel
       ref={ref}
       data-rdk-part={markedName('rdk-date__label')}
-      className={cx('rdk-date__label', className)}
+      className={cx('rdk-date__label', 'rdk-label--md', className)}
       {...props}
     />
   );

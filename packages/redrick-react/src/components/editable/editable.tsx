@@ -247,7 +247,7 @@ const EditableLabel = forwardRef<HTMLLabelElement, { className?: string; childre
       htmlFor={editable?.fieldId}
       id={editable ? `${editable.fieldId}-label` : undefined}
       data-rdk-part={markedName('rdk-editable__label')}
-      className={cx('rdk-editable__label', className)}
+      className={cx('rdk-editable__label', 'rdk-label--sm', className)}
       {...props}
     >
       {children}

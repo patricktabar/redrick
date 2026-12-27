@@ -70,7 +70,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       }}
       aria-label={label}
     >
-      {!isLabelHidden ? <span {...part('rdk-rating__label')}>{label}</span> : null}
+      {!isLabelHidden ? <span {...part('rdk-rating__label', 'rdk-label--md')}>{label}</span> : null}
       <div {...part('rdk-rating__stars')}>
         {stars.map((star) => {
           // 4.5 means the fifth star is half drawn: the fraction is a fact about the average, not a value
