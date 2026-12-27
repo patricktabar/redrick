@@ -59,9 +59,21 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
           <div {...part('rdk-credit-card__top')}>
             <span {...part('rdk-credit-card__brand')}>{BRAND_LABEL[brand]}</span>
             <span
-              {...part('rdk-credit-card__chip')}
+              {...part('rdk-credit-card__contactless')}
               aria-hidden='true'
-            />
+            >
+              <svg
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='1.8'
+                strokeLinecap='round'
+              >
+                <path d='M8 8.6a5 5 0 0 1 0 6.8' />
+                <path d='M11.4 6.4a9 9 0 0 1 0 11.2' />
+                <path d='M14.8 4.2a13 13 0 0 1 0 15.6' />
+              </svg>
+            </span>
           </div>
           <p {...part('rdk-credit-card__number')}>{groups.join(' ')}</p>
           <div {...part('rdk-credit-card__bottom')}>
@@ -72,6 +84,16 @@ const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function CreditCa
             <span {...part('rdk-credit-card__field')}>
               <span {...part('rdk-credit-card__label', 'rdk-label--sm')}>{labels?.expires ?? 'Expires'}</span>
               <span {...part('rdk-credit-card__value')}>{expiry}</span>
+            </span>
+            <span {...part('rdk-credit-card__marks')}>
+              <span
+                {...part('rdk-credit-card__chip')}
+                aria-hidden='true'
+              />
+              <span
+                {...part('rdk-credit-card__network')}
+                aria-hidden='true'
+              />
             </span>
           </div>
         </>

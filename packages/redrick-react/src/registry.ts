@@ -600,6 +600,7 @@ const testedFamilies = new Set<string>([
   'checkbox',
   'color-picker',
   'combo-box',
+  'credit-card',
   'date-field',
   'date-picker',
   'date-range-picker',
