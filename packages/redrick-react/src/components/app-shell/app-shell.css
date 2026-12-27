@@ -38,9 +38,22 @@
     align-items: center;
     gap: var(--rdk-space-400);
     min-inline-size: 0;
+    /*
+     * The header row is the control row: the narrow layout's trigger floats at the same 12px inset from the
+     * top and is one control tall, so the header has to be exactly that tall or the trigger stops lining up
+     * with the title. A title used to drive the row with its own line box — 48px at the inherited 1.5 — and
+     * the heading's glyphs sat 8px below the button's centre.
+     */
+    min-block-size: calc(var(--rdk-space-control-height) + 2 * var(--rdk-space-300));
     padding: var(--rdk-space-300) var(--rdk-space-600);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     background: var(--rdk-app-shell-header-bg);
+  }
+
+  /* A title is an h1 the consumer writes; its line box must not outgrow the control beside it. */
+  .rdk-app-shell__header :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 0;
+    line-height: 1;
   }
 
   .rdk-app-shell__content {
