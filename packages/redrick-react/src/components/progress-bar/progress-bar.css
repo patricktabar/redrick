@@ -25,6 +25,9 @@
   .rdk-progress[data-tone='danger'] {
     --rdk-progress-fill: var(--rdk-tone-danger-solid);
   }
+  .rdk-progress[data-tone='info'] {
+    --rdk-progress-fill: var(--rdk-tone-info-solid);
+  }
 
   .rdk-progress__meta {
     display: flex;

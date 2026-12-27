@@ -8,7 +8,7 @@ import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import './progress-bar.css';
 
-export const PROGRESS_TONES = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
+export const PROGRESS_TONES = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'] as const;
 export type ProgressTone = (typeof PROGRESS_TONES)[number];
 export const PROGRESS_SIZES = ['sm', 'md'] as const;
 
