@@ -12,6 +12,12 @@
     display: grid;
     gap: var(--rdk-space-200);
     padding: var(--rdk-calendar-padding);
+    /*
+     * Seven cells and the surface's own padding, and no wider. The table stretches to its container, so in
+     * a wide one the columns outgrew the 32px squares and opened a gap between them — and a range band,
+     * painted by the cells themselves, broke into separate squares.
+     */
+    max-inline-size: calc(var(--rdk-calendar-cell) * 7 + 2 * var(--rdk-calendar-padding));
     font-family: var(--rdk-font-family-body-md);
     color: var(--rdk-color-fg-default);
     outline: none;
@@ -79,17 +85,19 @@
   }
 
   /*
-   * One rule, and it stays a table cell. A `display: flex` on a `<td>` takes it out of the table box model,
-   * so its width stops following the column: the day grid kept 36px cells inside columns that had
-   * stretched, the weekday header drifted off the days, and the range — painted by the cells themselves —
-   * broke into separated squares. Centring is `text-align` and `vertical-align`, which a cell understands.
+   * The class lands on the pressable `div` React Aria renders inside the `<td>`, not on the cell itself —
+   * the `<td>` is the column. The cell fills that column (`inline-size: 100%`) and the calendar caps its
+   * own width at seven cells, so a column is one cell wide: the days sit under the weekday initials and
+   * touch each other, which is what keeps a range band continuous. The box is a grid so the number is
+   * centred on both axes, not just horizontally.
    */
   .rdk-calendar__cell {
-    inline-size: var(--rdk-calendar-cell);
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
     block-size: var(--rdk-calendar-cell);
     padding: 0;
     text-align: center;
-    vertical-align: middle;
     border-radius: max(0px, calc(var(--rdk-calendar-radius) - var(--rdk-calendar-padding)));
     font-variant-numeric: tabular-nums;
     outline: none;
