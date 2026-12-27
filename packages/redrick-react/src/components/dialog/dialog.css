@@ -97,7 +97,9 @@
     border-block-start: 1px solid var(--rdk-color-border-subtle);
   }
 
-  .rdk-dialog__panel[data-dividers='true'] > :not(.rdk-dialog__header, .rdk-dialog__footer) {
+  /* The corner X is absolutely positioned and carries its own inset; it must not pick up the dividers'
+     body rhythm, or the margin pushes it 12px below the title it sits beside. */
+  .rdk-dialog__panel[data-dividers='true'] > :not(.rdk-dialog__header, .rdk-dialog__footer, .rdk-dialog__close) {
     margin-block: var(--rdk-space-300);
   }
 
