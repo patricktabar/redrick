@@ -20,7 +20,7 @@ const publishedVersions: string[] = JSON.parse(
 const config: Config = {
   title: 'Redrick',
   tagline: 'The design system your agent can read',
-  favicon: 'img/octopus.png',
+  favicon: 'brand/mark/octopus-curl.png',
 
   url: 'https://patricktabar.github.io',
   baseUrl: '/redrick/',
@@ -57,7 +57,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/octopus.png',
+    image: 'brand/redrick-brand-sheet.png',
     colorMode: {
       defaultMode: 'light',
       disableSwitch: true,

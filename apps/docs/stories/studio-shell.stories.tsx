@@ -114,7 +114,7 @@ function Knob({
 function Shell() {
   return (
     <div className='sh-canvas'>
-      <img className='sh-octopus' src='./img/octopus.png' alt='' aria-hidden='true' />
+      <img className='sh-octopus' src='./brand/mark/octopus.png' alt='' aria-hidden='true' />
 
       <header className='sh-top'>
         <span className='sh-brand'>

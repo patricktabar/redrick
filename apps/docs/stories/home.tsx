@@ -303,7 +303,7 @@ export function OctopusArt() {
 export function OctopusImage({ invert = false }: { invert?: boolean }) {
   return (
     <img
-      src='./img/octopus.png'
+      src='./brand/mark/octopus.png'
       alt=''
       style={{
         display: 'block',
@@ -472,7 +472,7 @@ export function HeroField({ kind, opacity }: { kind: 'ascii' | 'image'; opacity:
         }}
       >
         {kind === 'image' ? (
-          <img src='./img/octopus.png' alt='' style={{ inlineSize: '100%', blockSize: 'auto' }} />
+          <img src='./brand/mark/octopus.png' alt='' style={{ inlineSize: '100%', blockSize: 'auto' }} />
         ) : (
           <OctopusArt />
         )}
@@ -804,24 +804,11 @@ export function HeroBand() {
               color: INK,
             }}
           >
-            <span
-              style={{
-                // The wordmark keeps its own voice: sans, 600, two reds — the same lockup the docs chrome
-                // wears, so the page opens with the name rather than a slogan.
-                fontFamily: 'var(--rdk-font-family-sans)',
-                fontWeight: 600,
-                letterSpacing: '-0.02em',
-                // Storybook's docs CSS sets a font-size on spans in content; the wordmark must ride the
-                // headline's size, not the body's.
-                fontSize: 'inherit',
-                lineHeight: 'inherit',
-              }}
-            >
-              {/* The manager's own pair, not the accent token: the lockup is two fixed reds, and the home
-                  page was the one place painting a third (#c33a3f) for the same four letters. */}
-              <span style={{ color: '#b3232d', fontSize: 'inherit' }}>Red</span>
-              <span style={{ color: '#7f1620', fontSize: 'inherit' }}>rick</span>
-            </span>
+            <img
+              src='./brand/wordmark/redrick-wordmark.svg'
+              alt='Redrick'
+              style={{ height: '0.72em', width: 'auto', display: 'inline-block', verticalAlign: 'baseline' }}
+            />
             . A design system your agent can <GradientWord>read</GradientWord>.
           </h1>
           <p style={{ margin: 0, maxInlineSize: '52ch', fontSize: 16.5, lineHeight: 1.6, color: MUTED }}>
@@ -1029,7 +1016,7 @@ export function ContentField({ children }: { children: ReactNode }) {
   return (
     <div style={{ position: 'relative', overflow: 'hidden' }}>
       <img
-        src='./img/octopus.png'
+        src='./brand/mark/octopus.png'
         alt=''
         aria-hidden='true'
         style={{

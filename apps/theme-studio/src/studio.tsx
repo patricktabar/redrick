@@ -9,6 +9,7 @@ import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import { I18nProvider, type Key } from 'react-aria-components';
 import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
+import wordmark from '../../../brand/wordmark/redrick-wordmark.svg';
 import {
   bindGroup,
   buildTheme,
@@ -385,8 +386,11 @@ export function ThemeStudio() {
               size='title-sm'
               as='strong'>
               <span className='topbar__word'>
-                <span className='topbar__word-red'>Red</span>
-                <span className='topbar__word-dark'>rick</span>
+                <img
+                  className='topbar__wordmark'
+                  src={wordmark}
+                  alt='Redrick'
+                />
                 <span className='topbar__word-ink'>Studio</span>
               </span>
             </Text>

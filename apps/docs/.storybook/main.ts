@@ -13,7 +13,13 @@ const config: StorybookConfig = {
   // review.html lives here: it renders a family in light and dark for approval.
   // `static/` is the brand material: the manager header (manager.ts) and the docs hero read from it,
   // so the same file a page uses is the one the chrome uses.
-  staticDirs: ['../public', { from: '../static', to: '/' }],
+  staticDirs: [
+    '../public',
+    { from: '../static', to: '/' },
+    // The brand assets live at the repository root (`brand/`) and the site serves them through a symlink under its
+    // static folder; Storybook mounts the same folder so the Brand page's images resolve to `/brand/...` here too.
+    { from: '../../site/static/brand', to: '/brand' },
+  ],
 
   // The prose lives in `content/docs`, outside this package, and is imported as a string. Storybook 10 resolves
   // a `.md` import natively — no builder rule needed, and the one that lived here (`rspackFinal`) is not a real
