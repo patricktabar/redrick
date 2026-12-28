@@ -177,7 +177,7 @@ const preview = {
       storySort: {
         order: [
           'Foundations',
-          ['Redrick', 'Color', 'Elevation & Motion', 'Spacing & Radius', 'Typography', 'Z-index'],
+          ['Redrick', 'Brand', 'Color', 'Elevation & Motion', 'Spacing & Radius', 'Typography', 'Z-index'],
           'Actions',
           'Forms',
           'Pickers',
