@@ -54,6 +54,11 @@ function writeCategories(siteRoot) {
     const titles = [...source.matchAll(/title:\s*'([^']+)'/g)].map((match) => match[1]);
     const title = titles.find((value) => SECTIONS.includes(value.split('/')[0]));
     if (!title) continue;
+    /**
+     * Foundations and Tools are prose pages that carry an interactive story, not component families: they live
+     * under Docs, not under Components. Left in, they added nine cards to the gallery and nine to its count.
+     */
+    if (['Foundations', 'Tools'].includes(title.split('/')[0])) continue;
     const id = file.replace(/\.stories\.tsx$/, '');
     categories[id] = title.split('/')[0];
     familiesById[id] = { name: title.split('/').slice(1).join('/'), section: title.split('/')[0] };
@@ -82,12 +87,18 @@ function writeCategories(siteRoot) {
    */
   const versions = JSON.parse(readFileSync(join(siteRoot, 'versions.json'), 'utf8'));
   const releasedDocsDir = join(siteRoot, 'versioned_docs', `version-${versions[0]}`, 'components');
-  const families = Object.entries(familiesById).map(([id, entry]) => ({
-    ...entry,
-    id,
-    name: pageTitle(id) ?? entry.name,
-    nextOnly: existsSync(join(docsDir, `${id}.md`)) && !existsSync(join(releasedDocsDir, `${id}.md`)),
-  }));
+  const families = Object.entries(familiesById)
+    .map(([id, entry]) => ({
+      ...entry,
+      id,
+      name: pageTitle(id) ?? entry.name,
+      nextOnly: existsSync(join(docsDir, `${id}.md`)) && !existsSync(join(releasedDocsDir, `${id}.md`)),
+    }))
+    /**
+     * A story is not a family: `Content/Chat` composes four families into one thread and has no page of its own.
+     * Every family the gallery shows has a documentation page — the registry's families and the charts' alike.
+     */
+    .filter((entry) => pageTitle(entry.id) !== null);
   writeFileSync(join(dataDir, 'families.json'), `${JSON.stringify(families, null, 2)}\n`);
   console.log(`[site] ${families.length} documented families, ${Object.keys(categories).length} grouped by section`);
 

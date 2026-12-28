@@ -1,6 +1,7 @@
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import styles from './index.module.css';
+import { registry } from '@patricktabar/redrick-react/registry';
 
 /**
  * The homepage. Every value here comes from the site theme in `custom.css`, which in turn takes its four
@@ -36,7 +37,7 @@ const entries = [
  * discover it by following an import.
  */
 const packages: Array<[string, string]> = [
-  ['redrick-react', '105 component families: React Aria behaviour, plain CSS surfaces, tokens for every value.'],
+  ['redrick-react', `${registry.length} component families: React Aria behaviour, plain CSS surfaces, tokens for every value.`],
   ['redrick-react-charts', 'Four plots and two shapes, coloured only by chart tokens, each with its table.'],
   ['redrick-data-table', 'TanStack for the model, React Aria for the semantics, Redrick for the surface.'],
   ['redrick-tokens', 'DTCG JSON compiled into CSS custom properties, JS and the schema design tools read.'],
@@ -48,7 +49,7 @@ const packages: Array<[string, string]> = [
 ];
 
 const numbers = [
-  ['105', 'families'],
+  [String(registry.length), 'families'],
   ['47', 'glyphs'],
   ['9', 'packages in lockstep'],
   ['0', 'overrides needed'],
@@ -63,7 +64,7 @@ export default function Home() {
       <header className={styles.header}>
         <div className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>agentic first · React 19 · 105 families</p>
+            <p className={styles.eyebrow}>{`agentic first · React 19 · ${registry.length} families`}</p>
             <h1 className={styles.h1}>
               <span className={styles.brand}>
                 <span className={styles.brandRed}>Red</span>

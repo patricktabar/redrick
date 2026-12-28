@@ -75,6 +75,13 @@ const allFamilies: Family[] = (
 });
 
 /**
+ * The catalogue's own family count — the React registry, the number Storybook's home prints and the inventory
+ * carries. The gallery also shows the charts and the data-table, which ship from other packages: counting the
+ * cards said 124 where the registry says 106, and Storybook's home said 106.
+ */
+const CATALOGUE_FAMILIES = registry.length;
+
+/**
  * One section, or all of them.
  *
  * `section` exists because "Components" is a menu item, so a reader reasonably expects the sections inside it to be
@@ -100,14 +107,16 @@ export default function Components({ section }: { section?: string } = {}) {
 
   const families = sections.flatMap((name) => groups.get(name)!);
   const parts = families.reduce((n, family) => n + family.parts.length, 0);
+  /** All sections: the catalogue count, not the cards (charts and the data-table are cards from other packages). */
+  const familyCount = only ? families.length : CATALOGUE_FAMILIES;
 
   return (
     <div className={styles.main}>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
             {section
-              ? `generated · ${families.length} ${families.length === 1 ? 'family' : 'families'}`
-              : `generated · ${allFamilies.length} families · ${sections.length} sections`}
+              ? `generated · ${familyCount} ${familyCount === 1 ? 'family' : 'families'}`
+              : `generated · ${familyCount} families · ${sections.length} sections`}
           </p>
           <h1 className={styles.h1}>{section ?? 'Components'}</h1>
           <p className={styles.lede}>
@@ -119,7 +128,7 @@ export default function Components({ section }: { section?: string } = {}) {
           </p>
           <div className={styles.meta}>
             <span>
-              <b>{families.length}</b> {families.length === 1 ? 'family' : 'families'}
+              <b>{familyCount}</b> {familyCount === 1 ? 'family' : 'families'}
             </span>
             {/* Parts and test status come from the React registry. The charts ship from another package, so for them
                 the honest line is the family count — "0 parts" would read as a fact about the charts. */}

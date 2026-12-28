@@ -62,7 +62,7 @@ export function Hero() {
         A design system that ships its decisions.
       </h1>
       <p style={{ margin: 0, maxInlineSize: '62ch', fontSize: 17, lineHeight: 1.55, color: MUTED }}>
-        Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-seven component families whose
+        Tokens compiled once, twenty-six themes derived in OKLCH, and {FAMILIES} component families whose
         behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read. Nothing here needs a
         framework, a build plugin or a class name.
       </p>
@@ -379,7 +379,7 @@ export function HeroGraphic({ kind }: { kind: 'ascii' | 'image' }) {
           A design system that ships its decisions.
         </h1>
         <p style={{ margin: 0, maxInlineSize: '52ch', fontSize: 16, lineHeight: 1.55, color: MUTED }}>
-          Tokens compiled once, twenty-six themes derived in OKLCH, and ninety-seven component families whose
+          Tokens compiled once, twenty-six themes derived in OKLCH, and {FAMILIES} component families whose
           behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
