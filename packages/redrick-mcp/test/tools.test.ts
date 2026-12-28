@@ -343,6 +343,13 @@ describe('redrick-mcp tools', () => {
     expect(parse(handlers.search_docs({})).error).toMatch(/query is required/);
   });
 
+  it('serves the getting-started guide: install, the theme attribute, the devtools window', () => {
+    const answer = parse(handlers.get_guide({ id: 'getting-started' }));
+    expect(answer.mdx).toContain('data-rdk-theme');
+    expect(answer.mdx).toContain('RedrickDevTools');
+    expect(answer.mdx).toContain('RedrickProvider');
+  });
+
   it('serves the devtools guide: the mount, the provider and the shortcut', () => {
     const answer = parse(handlers.get_guide({ id: 'devtools' }));
     expect(answer.mdx).toContain('RedrickDevTools');
@@ -356,6 +363,7 @@ describe('redrick-mcp tools', () => {
     expect(ids).toContain('forms');
     expect(ids).toContain('data-tables');
     expect(ids).toContain('devtools');
+    expect(ids).toContain('getting-started');
     const guide = parse(handlers.get_guide({ id: 'forms' }));
     expect(guide.mdx).toContain('# Forms');
     expect(parse(handlers.get_guide({ id: 'nope' })).error).toMatch(/no guide/);
