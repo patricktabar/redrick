@@ -163,6 +163,7 @@ describe('the field stack keeps one vertical rhythm', () => {
     ['components/tags-input/tags-input.css', '.rdk-tags-input'],
     ['components/token-field/token-field.css', '.rdk-token-field'],
     ['components/scroll-field/scroll-field.css', '.rdk-scroll-field'],
+    ['components/search-field/search-field.css', '.rdk-search'],
   ];
 
   it.each(stacks)('%s takes its gap from the field-gap token', (file, selector) => {
@@ -187,6 +188,7 @@ describe('the field stack keeps one vertical rhythm', () => {
     ['components/tags-input/tags-input.css', '.rdk-tags-input__label'],
     ['components/token-field/token-field.css', '.rdk-token-field__label'],
     ['components/scroll-field/scroll-field.css', '.rdk-scroll-field__label'],
+    ['components/search-field/search-field.css', '.rdk-search__label'],
   ];
 
   it.each(labels)('%s names the label-md role', (file, selector) => {
@@ -396,5 +398,122 @@ describe('the calendar day sits under its weekday', () => {
     const rootStart = css.indexOf('\n  .rdk-calendar {');
     const root = css.slice(rootStart, css.indexOf('}', rootStart));
     expect(root).toContain('max-inline-size: calc(var(--rdk-calendar-cell) * 7 + 2 * var(--rdk-calendar-padding));');
+  });
+});
+
+describe('the schedule keeps its clock above its appointments', () => {
+  const css = readFileSync(join(ROOT, 'src/components/schedule/schedule.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(`\n${selector} {`);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('stacks the now line above a hovered or selected block', () => {
+    const now = blockOf('.rdk-schedule__now');
+    const hover = css.slice(css.indexOf('.rdk-schedule__event:hover'), css.indexOf('}', css.indexOf('.rdk-schedule__event:hover')));
+    const z = (block: string) => Number(/z-index:\s*(\d+)/.exec(block)?.[1]);
+    expect(z(now)).toBeGreaterThan(z(hover));
+    expect(z(now)).toBeGreaterThan(2); // the stacked lane
+  });
+
+  it('centres the chip dot on the first line, in one line and in two', () => {
+    const dot = blockOf('.rdk-schedule__chip-dot');
+    expect(dot).toContain('align-self: flex-start');
+    expect(dot).toContain('margin-block-start: calc(0.625em - 3px)');
+  });
+
+  it('resets the button chrome the tooltip trigger brings', () => {
+    for (const selector of ['.rdk-schedule__chip', '.rdk-schedule__event']) {
+      const block = blockOf(selector);
+      expect(block, selector).toContain('border: 0');
+      expect(block, selector).toContain('font-family: inherit');
+      expect(block, selector).toContain('text-align: start');
+    }
+  });
+});
+
+describe('the schedule header reads as two objects', () => {
+  const css = readFileSync(join(ROOT, 'src/components/schedule/schedule.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('joins the nav controls into one group, the way an ActionButton group reads', () => {
+    const nav = blockOf('.rdk-schedule__nav {');
+    expect(nav).toContain('display: inline-flex');
+    expect(nav).toContain('border: 1px solid var(--rdk-color-border-subtle);');
+    expect(nav).toContain('border-radius: var(--rdk-radius-control);');
+    expect(nav).toContain('overflow: hidden');
+    // The buttons inside drop their own box; the seam is the neighbour's leading hairline.
+    const buttons = blockOf('.rdk-schedule__step,\n.rdk-schedule__today {');
+    expect(buttons).toContain('border: 0;');
+    expect(buttons).toContain('border-radius: 0;');
+    expect(css).toContain('border-inline-start: 1px solid var(--rdk-color-border-subtle);');
+    // A ring drawn outside the button would be clipped by the group.
+    expect(css).toContain('outline-offset: -2px;');
+  });
+
+  it('sets the switcher 8px further from the group than the header gap', () => {
+    const header = blockOf('.rdk-schedule__header {');
+    expect(header).toContain('gap: var(--rdk-space-200);');
+    const nav = blockOf('.rdk-schedule__nav {');
+    expect(nav).toContain('margin-inline-end: var(--rdk-space-200);');
+  });
+});
+
+describe('the app shell header lines the title up with the trigger', () => {
+  const css = readFileSync(join(ROOT, 'src/components/app-shell/app-shell.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('pins the row to the control height and keeps a heading inside it', () => {
+    const header = blockOf('.rdk-app-shell__header {');
+    expect(header).toContain('min-block-size: calc(var(--rdk-space-control-height) + 2 * var(--rdk-space-300));');
+    expect(header).toContain('align-items: center;');
+    const heading = blockOf('.rdk-app-shell__header :where(h1, h2, h3, h4, h5, h6) {');
+    expect(heading).toContain('margin-block: 0;');
+    expect(heading).toContain('line-height: 1;');
+  });
+});
+
+describe('the scroll area shows its bar on hover only', () => {
+  const css = readFileSync(join(ROOT, 'src/components/scroll-area/scroll-area.css'), 'utf8');
+
+  it('keeps the thumb transparent until the pointer or the keyboard is in the area', () => {
+    expect(css).toContain('scrollbar-color: transparent transparent;');
+    expect(css).toContain(
+      '.rdk-scroll-area__viewport:hover,\n  .rdk-scroll-area__viewport:focus,\n  .rdk-scroll-area__viewport:focus-within {\n    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;',
+    );
+    // Safari's path: the same reveal on the pseudo-element.
+    expect(css).toContain('.rdk-scroll-area__viewport::-webkit-scrollbar-thumb {\n    border: 2px solid transparent;');
+    expect(css).toContain('background-color: transparent;');
+    expect(css).toContain('.rdk-scroll-area__viewport:hover::-webkit-scrollbar-thumb,');
+    expect(css).toContain('.rdk-scroll-area__viewport:focus-within::-webkit-scrollbar-thumb {');
+  });
+});
+
+describe('the message avatar hangs on the name line', () => {
+  const css = readFileSync(join(ROOT, 'src/components/message/message.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(selector);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('shifts the picture by half a line minus half of itself, only when there is a header', () => {
+    const avatar = blockOf('.rdk-message__avatar {');
+    expect(avatar).not.toContain('padding-block-start');
+    expect(blockOf('.rdk-message:has(.rdk-message__header) .rdk-message__avatar {')).toContain(
+      'translate: 0 calc(var(--rdk-line-height-label-sm) * var(--rdk-font-size-label-sm) / 2 - 50%);',
+    );
+    expect(blockOf('.rdk-message__header {')).toContain('align-items: center;');
+    expect(blockOf('.rdk-message__name {')).toContain('line-height: var(--rdk-line-height-label-sm);');
+    expect(blockOf('.rdk-message__meta {')).toContain('line-height: var(--rdk-line-height-label-sm);');
   });
 });

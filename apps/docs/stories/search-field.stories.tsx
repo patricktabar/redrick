@@ -23,6 +23,20 @@ export const Playground: Story = {};
 
 export const WithValue: Story = { args: { defaultValue: 'acme' } };
 
+export const WithVisibleLabel: Story = {
+  render: (args) => (
+    <div style={{ maxWidth: 420 }}>
+      <SearchField.Root
+        {...args}
+        label={undefined}
+      >
+        <SearchField.Label>Search invoices</SearchField.Label>
+        <SearchField.Control placeholder={args.placeholder} />
+      </SearchField.Root>
+    </div>
+  ),
+};
+
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 12 }}>

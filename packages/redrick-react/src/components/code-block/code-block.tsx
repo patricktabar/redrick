@@ -147,9 +147,9 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function Cod
             {...part('rdk-code__copy')}
             aria-label={copied ? 'Copied' : 'Copy code'}
             onPress={copy}
+            startIcon={copied ? <IconCheck /> : <IconCopy />}
           >
-            {copied ? <IconCheck /> : <IconCopy />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
+            {copied ? 'Copied' : 'Copy'}
           </Button>
         ) : null}
       </div>

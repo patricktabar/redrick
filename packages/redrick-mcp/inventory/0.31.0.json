@@ -355,7 +355,7 @@
         "variant": false,
         "tone": false
       },
-      "status": "built",
+      "status": "tested",
       "vars": []
     },
     {
@@ -478,7 +478,7 @@
         "variant": false,
         "tone": false
       },
-      "status": "built",
+      "status": "tested",
       "vars": []
     },
     {
@@ -1098,7 +1098,7 @@
         "variant": false,
         "tone": false
       },
-      "status": "built",
+      "status": "tested",
       "vars": []
     },
     {
@@ -1241,8 +1241,8 @@
       "tier": "A",
       "parts": [
         "Root",
-        "Input",
-        "Clear"
+        "Label",
+        "Control"
       ],
       "axes": {
         "size": false,
@@ -1411,7 +1411,7 @@
         "variant": false,
         "tone": false
       },
-      "status": "built",
+      "status": "tested",
       "vars": []
     },
     {
@@ -1564,6 +1564,24 @@
         "List",
         "Tab",
         "Panel"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-tabs-indicator"
+      ]
+    },
+    {
+      "id": "tabs-nav",
+      "name": "NavTabs",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Link"
       ],
       "axes": {
         "size": true,

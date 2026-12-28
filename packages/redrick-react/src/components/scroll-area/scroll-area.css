@@ -6,12 +6,23 @@
     overflow: hidden;
   }
 
+  /*
+   * The bar is a hint, not furniture: the thumb stays transparent until the pointer or the keyboard is in the
+   * area, so a list at rest reads as content, not as a control. The gutter keeps its width — the scrollbar is
+   * still there, only its colour changes — so nothing reflows on hover.
+   */
   .rdk-scroll-area__viewport {
     max-block-size: inherit;
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;
+    scrollbar-color: transparent transparent;
     overscroll-behavior: contain;
+  }
+
+  .rdk-scroll-area__viewport:hover,
+  .rdk-scroll-area__viewport:focus,
+  .rdk-scroll-area__viewport:focus-within {
+    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;
   }
 
   .rdk-scroll-area[data-orientation='vertical'] .rdk-scroll-area__viewport {
@@ -29,10 +40,17 @@
     block-size: var(--rdk-scrollbar-size);
   }
 
+  /* Safari has no `scrollbar-color`: the same reveal, on the pseudo-element. */
   .rdk-scroll-area__viewport::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: var(--rdk-radius-pill);
     background-clip: content-box;
+    background-color: transparent;
+  }
+
+  .rdk-scroll-area__viewport:hover::-webkit-scrollbar-thumb,
+  .rdk-scroll-area__viewport:focus::-webkit-scrollbar-thumb,
+  .rdk-scroll-area__viewport:focus-within::-webkit-scrollbar-thumb {
     background-color: var(--rdk-scrollbar-thumb);
   }
 

@@ -53,6 +53,12 @@ export { Select, type SelectProps } from './components/select/index.ts';
 export { Menu, type MenuTriggerProps } from './components/menu/index.ts';
 export { ComboBox, type ComboBoxProps } from './components/combo-box/index.ts';
 export { Tabs, type TabsProps } from './components/tabs/index.ts';
+export {
+  NavTabs,
+  type NavTabsLinkProps,
+  type NavTabsRootProps,
+  type NavTabsSize,
+} from './components/tabs-nav/index.ts';
 export { Disclosure } from './components/disclosure/index.ts';
 export { Toolbar } from './components/toolbar/index.ts';
 export { Breadcrumbs } from './components/breadcrumbs/index.ts';

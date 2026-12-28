@@ -46,6 +46,8 @@ export interface PromptInputProps {
   disabled?: boolean;
   /** Grows up to this many rows, then scrolls. */
   maxRows?: number;
+  /** Lines visible before the field has to grow — the starting height. `maxRows` is the ceiling. */
+  rows?: number;
   defaultValue?: string;
   /** Controlled text. Omit it and the composer keeps its own state, as every field in the system does. */
   value?: string;
@@ -55,6 +57,8 @@ export interface PromptInputProps {
 }
 
 const LINE = 24;
+/** The textarea's block padding: 3px above and 3px below, so one line is 30px — the send button's height. */
+const PAD = 6;
 
 /**
  * The composer: a field that sends on Enter, breaks on Shift+Enter, and turns its button into Stop while
@@ -76,6 +80,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
     children,
     disabled,
     maxRows = 8,
+    rows = 1,
     defaultValue = '',
     value: controlledValue,
     onValueChange,
@@ -92,16 +97,17 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
   const fieldRef = useRef<HTMLTextAreaElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  // Height follows the text, up to `maxRows`, then the field scrolls: a composer that grows without a limit
-  // eats the thread it is meant to sit under.
+  // Height follows the text, never below `rows` and up to `maxRows`, then the field scrolls: a composer that
+  // grows without a limit eats the thread it is meant to sit under.
   useLayoutEffect(() => {
     const field = fieldRef.current;
     if (!field) return;
     field.style.blockSize = 'auto';
-    const max = maxRows * LINE + 24;
-    field.style.blockSize = `${Math.min(field.scrollHeight, max)}px`;
-    field.style.overflowY = field.scrollHeight > max ? 'auto' : 'hidden';
-  }, [value, maxRows]);
+    const floor = rows * LINE + PAD;
+    const ceiling = Math.max(maxRows, rows) * LINE + PAD;
+    field.style.blockSize = `${Math.min(Math.max(field.scrollHeight, floor), ceiling)}px`;
+    field.style.overflowY = field.scrollHeight > ceiling ? 'auto' : 'hidden';
+  }, [value, rows, maxRows]);
 
   const send = () => {
     const text = value.trim();
@@ -144,7 +150,7 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
           aria-label={label}
           placeholder={placeholder}
           value={value}
-          rows={1}
+          rows={rows}
           disabled={disabled}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={onKeyDown}

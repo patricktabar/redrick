@@ -108,11 +108,13 @@
     font-size: var(--rdk-font-size-label-lg);
     font-weight: var(--rdk-font-weight-label-lg);
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     outline: none;
   }
 
-  .rdk-tabs__tab[data-hovered] {
+  .rdk-tabs__tab[data-hovered],
+  .rdk-tabs__tab:hover {
     color: var(--rdk-color-fg-default);
   }
 
@@ -120,7 +122,18 @@
     color: var(--rdk-color-fg-default);
   }
 
-  .rdk-tabs__tab[data-focus-visible] {
+  /*
+   * Navigation tabs (NavTabs) have no measured indicator: the current link's underline is drawn from
+   * `aria-current="page"` in CSS, so the bar is hook-free and can render in a Server Component. The inset
+   * shadow paints the same 2px accent rule at the bottom of the tab without changing its box.
+   */
+  .rdk-tabs__tab[aria-current='page'] {
+    color: var(--rdk-color-fg-default);
+    box-shadow: inset 0 -2px 0 0 var(--rdk-tabs-indicator, currentColor);
+  }
+
+  .rdk-tabs__tab[data-focus-visible],
+  .rdk-tabs__tab:focus-visible {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: -2px;
     border-radius: var(--rdk-radius-sm);

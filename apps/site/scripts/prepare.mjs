@@ -74,10 +74,19 @@ function writeCategories(siteRoot) {
     if (!existsSync(file)) return null;
     return /^title:\s*(.+)$/m.exec(readFileSync(file, 'utf8'))?.[1]?.trim() ?? null;
   };
+  const docsDir = join(siteRoot, '..', '..', 'content', 'docs', 'components');
+  /**
+   * A page that exists only in the unreleased docs: a family added since the last `docs:version` snapshot. Its
+   * URL is `/docs/next/...` — `/docs/components/<id>` resolves to the latest released version, where the page
+   * does not exist yet, and the build fails on the broken link the gallery just wrote.
+   */
+  const versions = JSON.parse(readFileSync(join(siteRoot, 'versions.json'), 'utf8'));
+  const releasedDocsDir = join(siteRoot, 'versioned_docs', `version-${versions[0]}`, 'components');
   const families = Object.entries(familiesById).map(([id, entry]) => ({
     ...entry,
     id,
     name: pageTitle(id) ?? entry.name,
+    nextOnly: existsSync(join(docsDir, `${id}.md`)) && !existsSync(join(releasedDocsDir, `${id}.md`)),
   }));
   writeFileSync(join(dataDir, 'families.json'), `${JSON.stringify(families, null, 2)}\n`);
   console.log(`[site] ${families.length} documented families, ${Object.keys(categories).length} grouped by section`);
@@ -110,7 +119,6 @@ function writeCategories(siteRoot) {
 
   // Not every registry family has a page (a few are chart or tooling families documented elsewhere). A card
   // that links to a page nobody wrote is a broken link the build catches — so the cards ask this list.
-  const docsDir = join(siteRoot, '..', '..', 'content', 'docs', 'components');
   const documented = existsSync(docsDir)
     ? readdirSync(docsDir)
         .filter((file) => file.endsWith('.md'))

@@ -469,6 +469,11 @@
       "import": "./dist/components/tabs/index.js"
     },
     "./tabs/styles.css": "./dist/components/tabs/tabs.css",
+    "./tabs-nav": {
+      "types": "./dist/components/tabs-nav/index.d.ts",
+      "import": "./dist/components/tabs-nav/index.js"
+    },
+    "./tabs-nav/styles.css": "./dist/components/tabs-nav/tabs-nav.css",
     "./tag-group": {
       "types": "./dist/components/tag-group/index.d.ts",
       "import": "./dist/components/tag-group/index.js"
