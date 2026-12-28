@@ -343,11 +343,19 @@ describe('redrick-mcp tools', () => {
     expect(parse(handlers.search_docs({})).error).toMatch(/query is required/);
   });
 
+  it('serves the devtools guide: the mount, the provider and the shortcut', () => {
+    const answer = parse(handlers.get_guide({ id: 'devtools' }));
+    expect(answer.mdx).toContain('RedrickDevTools');
+    expect(answer.mdx).toContain('RedrickProvider');
+    expect(answer.mdx).toContain('Ctrl+Shift+D');
+  });
+
   it('lists and serves the cross-family guides', () => {
     const list = parse(handlers.list_guides());
     const ids = list.guides.map((g: { id: string }) => g.id);
     expect(ids).toContain('forms');
     expect(ids).toContain('data-tables');
+    expect(ids).toContain('devtools');
     const guide = parse(handlers.get_guide({ id: 'forms' }));
     expect(guide.mdx).toContain('# Forms');
     expect(parse(handlers.get_guide({ id: 'nope' })).error).toMatch(/no guide/);

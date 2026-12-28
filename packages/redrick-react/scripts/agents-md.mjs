@@ -53,6 +53,24 @@ Each family is its own subpath package: importing \`Button\` does not pull in th
 calendar. Never import from the package root in application code — it exists for convenience in prototypes
 and it is the slow path.
 
+## Development tools (development only)
+
+\`@patricktabar/redrick-react/devtools\` carries the console watermark and the inspection window — there is
+no separate package to install. Mount the window once at the app root in development; it prints the watermark
+and one \`console.info\` line with the shortcut (\`Ctrl+Shift+D\`), and in a production build it renders its
+children and nothing else (\`force\` overrides that for staging and QA):
+
+\`\`\`tsx
+import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
+
+<RedrickDevTools shortcut='Ctrl+Shift+D'><App /></RedrickDevTools>;
+\`\`\`
+
+Wrapping the app in \`<RedrickDevTools>\` (or \`RedrickProvider\`, which prints the watermark alone, with
+\`hideBanner\` to turn it off) is what puts the watermark in the console: an app that skips both never shows it.
+\`highlightParts()\` and \`outlineCustom()\` box the parts and flag elements added inside a Redrick tree; both
+skip the window's own subtree. See the **Devtools** guide.
+
 ## The rules, in order of how often they are broken
 
 1. **No styling system of your own.** The library is plain CSS with \`--rdk-*\` custom properties and
