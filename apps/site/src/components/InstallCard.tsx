@@ -158,7 +158,7 @@ export function InstallCard({ snippet = 'core' }: { snippet?: string }) {
           )}
         </button>
       </div>
-      <pre className={styles.code} role='tabpanel' aria-label={`${manager} commands`}>
+      <pre className={`${styles.code} sb-unstyled`} role='tabpanel' aria-label={`${manager} commands`}>
         <code>
           {lines.map((line, index) => (
             <span key={index} className={styles.ln}>

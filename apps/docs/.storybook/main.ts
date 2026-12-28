@@ -17,8 +17,11 @@ const config: StorybookConfig = {
     '../public',
     { from: '../static', to: '/' },
     // The brand assets live at the repository root (`brand/`) and the site serves them through a symlink under its
-    // static folder; Storybook mounts the same folder so the Brand page's images resolve to `/brand/...` here too.
+    // static folder; Storybook mounts the same folder, and DocPage resolves the Brand page's images relatively
+    // (`./brand/...`), so the build works both at `/` locally and at `/redrick/storybook/` on Pages.
     { from: '../../site/static/brand', to: '/brand' },
+    // The MCP page's console-art image lives in the site's static folder (`/redrick/img/wordmark.png` there).
+    { from: '../../site/static/img', to: '/img' },
   ],
 
   // The prose lives in `content/docs`, outside this package, and is imported as a string. Storybook 10 resolves
