@@ -39,12 +39,30 @@ A generalist, token-driven design system for React — built on React Aria, plai
 ## Quick start
 
 ```bash
-pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens
+pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
 ```
 
-The order of the six stylesheets, the `data-rdk-theme` attribute, the React Server Component boundary
-(every family ships `'use client'`) and the Next / Vite / Remix snippets are in the Integration guide:
-`apps/docs/stories/guides/integration.mdx`.
+The Getting started guide walks from an empty app to a rendered control — the stylesheets in order, the
+`data-rdk-theme` attribute, the devtools window and a first component:
+[`content/docs/guides/getting-started.md`](content/docs/guides/getting-started.md). The full stylesheet order, the
+React Server Component boundary (every family ships `'use client'`) and the Next / Vite / Remix snippets are in
+the Integration guide: [`content/docs/guides/integration.md`](content/docs/guides/integration.md).
+
+Mount the devtools window once in development: it prints the console watermark and opens the inspection panel
+(`Ctrl+Shift+D`). It is a subpath of the same package — nothing extra to install — and in a production build it
+renders only your app (`force` keeps it for staging and QA):
+
+```tsx
+import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
+
+<RedrickDevTools>
+  <App />
+</RedrickDevTools>;
+```
+
+Wrapping the app in it — or in `RedrickProvider`, which prints the watermark alone — is what puts the watermark
+in the console. The details are in the Devtools guide:
+[`content/docs/guides/devtools.md`](content/docs/guides/devtools.md).
 
 ```tsx
 import '@patricktabar/redrick-tokens/tokens.css';
