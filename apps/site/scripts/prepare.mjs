@@ -207,10 +207,17 @@ function writeContent(siteRoot) {
       }
       const family = entry.name.replace(/\.mdx?$/, '');
       const text = readFileSync(fromPath, 'utf8');
-      const next = text.replace(/<!--\s*canvas:\s*(.+?)\s*-->/g, (_match, name) => {
-        rewritten += 1;
-        return `<Canvas name="${String(name).trim()}" family="${family}" />`;
-      });
+      const next = text
+        .replace(/<!--\s*canvas:\s*(.+?)\s*-->/g, (_match, name) => {
+          rewritten += 1;
+          return `<Canvas name="${String(name).trim()}" family="${family}" />`;
+        })
+        /**
+         * `<!-- install: core -->` becomes the card: the package-manager segmented control and the commands for
+         * the selected one. The snippet ids live in `content/install-snippets.json`; Storybook's DocPage reads the
+         * same marker and mounts the same component, and the MCP server serves the prose with the marker intact.
+         */
+        .replace(/<!--\s*install:\s*([a-z-]+)\s*-->/g, (_match, id) => `<InstallCard snippet="${String(id).trim()}" />`);
       writeFileSync(toPath, next);
     }
   };

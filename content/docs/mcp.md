@@ -16,15 +16,11 @@ the same files this page is rendered from.
 
 ## Install
 
-```bash
-# the server, wired into whatever agent you use
-npx -y @patricktabar/redrick-mcp
+<!-- install: mcp -->
 
-# the written half: AGENTS.md and DESIGN.md, into your repository
-npx -y @patricktabar/redrick-agents init
-```
-
-Both run through `npx`, so you can try them before adding a dependency. For a client that reads a config file:
+The first is the server, wired into whatever agent you use; the second is the written half — `AGENTS.md` and
+`DESIGN.md`, into your repository. Both run through the package runner (`npx`, `yarn dlx`, `pnpm dlx`, `bunx`),
+so you can try them before adding a dependency. For a client that reads a config file:
 
 ```json
 {
