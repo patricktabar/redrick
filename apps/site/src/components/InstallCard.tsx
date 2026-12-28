@@ -81,7 +81,7 @@ function copyText(lines: Line[]): string {
 }
 
 export function InstallCard({ snippet = 'core' }: { snippet?: string }) {
-  const steps = SNIPPETS[snippet] ?? SNIPPETS.core;
+  const steps = SNIPPETS[snippet] ?? SNIPPETS.core ?? [];
   const [manager, setManager] = useState<Manager>('pnpm');
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -104,8 +104,9 @@ export function InstallCard({ snippet = 'core' }: { snippet?: string }) {
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
-    const next = (MANAGERS.indexOf(manager) + (event.key === 'ArrowRight' ? 1 : MANAGERS.length - 1)) % MANAGERS.length;
-    setManager(MANAGERS[next]);
+    const next =
+      MANAGERS[(MANAGERS.indexOf(manager) + (event.key === 'ArrowRight' ? 1 : MANAGERS.length - 1)) % MANAGERS.length];
+    if (next) setManager(next);
   };
 
   return (
