@@ -1,5 +1,33 @@
 # @patricktabar/redrick-mcp
 
+## 0.32.0
+
+### Patch Changes
+
+- 37d6f69: The catalogue knows the devtools subpath.
+  
+  - New guide **Devtools** (`content/docs/guides/devtools.md`): there is no separate package — `@patricktabar/redrick-react/devtools` carries `<RedrickDevTools/>` (mount, props, `Ctrl+Shift+D`, the production gate and `force`, the `console.info` line), `RedrickProvider` / `hideBanner` / `printBanner` (the watermark goes to `console.info`), and `highlightParts` / `outlineCustom` (both skip the window's own subtree).
+  - `guides/integration.md` gains **Development tools**: mount `<RedrickDevTools>` at the root in development — wrapping the app in it, or in `RedrickProvider`, is what prints the watermark.
+  - `AGENTS.md` gains **Development tools (development only)** from the generator (`packages/redrick-react/scripts/agents-md.mjs`), so an agent reading only the shipped document sees the provider and the window.
+  - Tests: `list_guides` includes `devtools`; `get_guide({ id: 'devtools' })` carries `RedrickDevTools`, `RedrickProvider`, `Ctrl+Shift+D`.
+  - Budget: mcp assets 233k → 235k (measured 234.4k); redrick-agents assets 8.0k → 9.0k (measured 8.4k).
+- e237cd3: **Getting started** (`content/docs/guides/getting-started.md`): the install walk-through — the packages and `redrick-agents init`, the stylesheets in order, `data-rdk-theme` on `<html>`, the `<RedrickDevTools>` mount in development (`Ctrl+Shift+D`, the production gate and `force`, or `RedrickProvider` for the watermark alone), a first component. The Introduction and the README point at it; the guide is in the MCP corpus as `getting-started`.
+- aebd4f6: Pattern: the reference SVG geometry for the textures, three new variants, and a grain that reads.
+  
+  - 15 of the 18 textures are now SVG masks carrying the reference patterns' own geometry (percent-encoded data URIs filled with `--rdk-pattern-ink`): `polka-dots`, `tiny-checkers`, `stripes`, `noise`, `texture`, `graph-paper`, `diagonal-lines`, `diagonal-stripes`, `squares`, `plus`, `hideout`, `hexagons`, `rain`, `bank-note`, `eyes`. `grid`, `dots` and `checkers` stay gradients. Each tile keeps its SVG's aspect at `size = 16px` (28×49 hexagons, 100×20 bank notes, 40×1 stripes).
+  - New variants: `polka-dots`, `tiny-checkers`, `squares`.
+  - `noise` was in the variant list with no CSS rule at all, so the surface rendered empty. It is now fractal noise — `feTurbulence` with `stitchTiles`, the red channel as alpha and a linear contrast boost — turned into a mask in the ink token: a grain that reads at any `size`, and, layered over a gradient with `mix-blend-mode: overlay` and a white or black ink, a grainy gradient.
+  - `test/pattern.test.tsx`: every variant has a rule that draws something, the grain uses `feTurbulence`, every mask data URI is a standalone SVG with its namespace and a tile box, and each masked variant keeps its SVG aspect.
+  - Registry: `pattern` is tested; inventory snapshot `0.32.0` (106 families, 68 tested, 38 built).
+  - Docs: eighteen variants, the grain and grainy-gradient recipe, `GrainOnGradient` story.
+- Updated dependencies [50f085c]
+- Updated dependencies [aebd4f6]
+- Updated dependencies [21fd24f]
+- Updated dependencies [8cd1ca8]
+  - @patricktabar/redrick-react@0.32.0
+  - @patricktabar/redrick-themes@0.32.0
+  - @patricktabar/redrick-tokens@0.32.0
+
 ## 0.31.0
 
 ### Minor Changes
