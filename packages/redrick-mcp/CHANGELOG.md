@@ -1,5 +1,33 @@
 # @patricktabar/redrick-mcp
 
+## 0.32.1
+
+### Patch Changes
+
+- bd2f764: The brand assets live in one folder, and every surface uses them.
+  
+  - `brand/`: lockup (colour, dark, mono, white), wordmark (same four), mark (engraving, ink, white, and the tentacle **curl** for small sizes), the sheet, and a README with colours, rules and where each file is used.
+  - The mark's small cut is the curl (`octopus-curl*.png`), not the head: the spiral and its suckers read at 24px and below; the head read as a grey lump.
+  - Storybook manager and home, the docs navbar (lockup), the home headline (wordmark), the favicon (curl) and social image (sheet), the theme studio topbar (wordmark), and the devtools launcher (curl) all point at `brand/`; the duplicate `octopus.png` copies under `apps/*/static/img` are gone.
+  - The Brand page (`content/docs/foundations/brand.md`) documents the files and the rules, served by the site, Storybook and the docs corpus.
+- 3772aa5: The catalogue counts agree everywhere: 106 families, 293 parts, 68 tested.
+  
+  - The docs home said 105 families and the gallery counted its cards — 124, once `Content/Chat`, the Foundations and Tools prose pages with stories, and the charts/data-table from other packages were in the list. Storybook's home prints the registry count; the gallery now does too.
+  - `apps/site/scripts/prepare.mjs`: Foundations, Tools and page-less stories (`Content/Chat`) are not families — they no longer enter `families.json`, so the Components gallery no longer shows them as cards.
+  - `apps/site/src/components/Gallery.tsx`: the all-sections header shows the registry count (106 families · 293 parts · 68 tested); a section page keeps its own card count.
+  - `apps/site/src/pages/index.tsx` and `apps/docs/stories/home.tsx`: family counts read `registry.length` instead of 105 or "ninety-seven".
+  - `content/docs/index.md` and `README.md`: 106 families.
+  - New guard `tools/docs-counts.mjs` (in `pnpm content:check`): any catalogue-scale claim (≥ 50) of families, parts or tested in `content/docs`, `apps/site/src`, `apps/docs/stories` or the README must equal the registry.
+- 896b7e6: The install card in the docs: a window with a package-manager segmented control (npm · yarn · pnpm · bun) and the commands for the selected manager, plus a copy button.
+  
+  - `content/install-snippets.json` holds the snippets (`core`, `extras`, `mcp`, `start`) as install/run steps; the per-manager verbs (`npm i`/`npx -y`, `yarn add`/`yarn dlx`, `pnpm add`/`pnpm dlx`, `bun add`/`bunx`) are generated, so the four cannot drift.
+  - `content/docs` pages use `<!-- install: core -->`; the site rewrites it to `<InstallCard snippet="core" />` (prepare.mjs + MDXComponents), Storybook's DocPage mounts the same component. Getting started, Integration, MCP and the docs home use it instead of a single-manager bash block.
+  - The card is a plain React component with a CSS module on Redrick tokens; copy writes the commands without prompts or line continuations; arrow keys move the selection.
+- Updated dependencies [bd2f764]
+  - @patricktabar/redrick-react@0.32.1
+  - @patricktabar/redrick-themes@0.32.1
+  - @patricktabar/redrick-tokens@0.32.1
+
 ## 0.32.0
 
 ### Patch Changes
