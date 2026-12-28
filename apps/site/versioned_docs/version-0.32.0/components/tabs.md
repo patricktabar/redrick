@@ -8,7 +8,7 @@ title: Tabs
 
 ## Purpose
 
-Switches between sibling views of the same object. Tabs are not navigation: all panels belong to one page and one URL. For separate pages use a Link list; for progressive disclosure inside a panel use Disclosure.
+Switches between sibling views of the same object. Tabs are not navigation: all panels belong to one page and one URL. For separate pages use `NavTabs` (a server-safe `<nav>` of links) or `Link`; for progressive disclosure inside a panel use Disclosure.
 
 ## Anatomy
 
@@ -172,7 +172,7 @@ Two decisions behind it:
 
 ## Related
 
-Components/Disclosure · Components/Link · guides/navigation
+Components/Disclosure · Components/Link · Components/NavTabs · guides/navigation
 
 ## Overflowing: the selected tab comes into view
 

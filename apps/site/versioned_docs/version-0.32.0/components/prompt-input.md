@@ -22,7 +22,11 @@ half-finished word.
 ## Growth
 
 The field grows with the text up to `maxRows` (8 by default) and then scrolls. A composer that grows without
-a limit eats the thread it sits under.
+a limit eats the thread it sits under. `rows` sets how many lines it shows before it has to grow — 1 by
+default; `rows={3}` opens the composer three lines tall and `maxRows` is still the ceiling.
+
+One line is 30px: a 24px line box and 3px of padding above and below, the height of the send button, so the
+arrow and the text share a centre line. With a 6px padding the button bottom-aligned 3px below the text.
 
 ## Busy
 

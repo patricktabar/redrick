@@ -122,6 +122,24 @@ createRoot(document.getElementById('root')!).render(<App />);
 Import the stylesheets in `root.tsx` before your own; set the attribute on `<html>` in the root component.
 The same `'use client'` rule does not apply (Remix has no RSC), but the first-paint rule does.
 
+## Development tools
+
+The `devtools` subpath of `@patricktabar/redrick-react` carries the console watermark and the inspection window —
+there is nothing else to install. Mount the window once in development, at the root:
+
+```tsx
+import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
+
+<RedrickDevTools shortcut='Ctrl+Shift+D'>
+  <App />
+</RedrickDevTools>;
+```
+
+It prints the watermark and one `console.info` line with the shortcut, and in a production build it renders its
+children and nothing else (`force` overrides that for staging and QA). Wrapping the app in `<RedrickDevTools>` is
+what prints the banner — an app that skips both it and `RedrickProvider` never shows the watermark. See
+**Devtools** for the props, the provider and the DOM review helpers.
+
 ## When it looks wrong
 
 | Symptom | Cause |
