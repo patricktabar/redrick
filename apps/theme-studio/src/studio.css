@@ -59,20 +59,20 @@ body {
 }
 
 .topbar__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   letter-spacing: -0.01em;
 }
 
 /*
- * The same split the docs chrome wears: `Red` in the accent, `rick` one step deeper, the product word in
- * ink. All three are tokens, so the lockup follows the theme being edited — which is the point of this app.
+ * The wordmark is `brand/wordmark/redrick-wordmark.svg` — the same file the docs chrome and the Brand page use.
+ * It keeps its two fixed reds; the product word after it stays in the theme's ink.
  */
-.topbar__word-red {
-  color: var(--rdk-color-accent-9);
-}
-
-.topbar__word-dark {
-  /* accent-12 is near-black in this ramp and would read as the same word as `Studio`; 11 is the deep red. */
-  color: var(--rdk-color-accent-11);
+.topbar__wordmark {
+  display: block;
+  block-size: 1em;
+  inline-size: auto;
 }
 
 .topbar__word-ink {

@@ -81,24 +81,15 @@
 }
 
 /*
- * The wordmark inside the sentence, not above it. Inter 600 with the two tones the Storybook sidebar
- * uses (the site "takes its palette from the manager rather than choosing again" — this is that rule
- * applied to the split of the name), at 0.86em so its x-height sits with the serif's.
+ * The wordmark inside the sentence, not above it: `brand/wordmark/redrick-wordmark.svg`, the file the navbar
+ * and the Brand page use. Sized by cap height (0.72em) and sitting on the baseline, so it rides the headline's
+ * size the way the old two-colour spans did.
  */
 .brand {
-  font-family: var(--rdk-font-family-sans);
-  font-weight: 600;
-  font-size: 0.86em;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-}
-
-.brandRed {
-  color: var(--site-accent);
-}
-
-.brandDark {
-  color: #7f1620;
+  display: inline-block;
+  height: 0.72em;
+  width: auto;
+  vertical-align: baseline;
 }
 
 .grad {

@@ -157,29 +157,16 @@ body {
 }
 
 
-/* ── the wordmark, in two reds ─────────────────────────────────────────────────────────────────── */
+/* ── the lockup ─────────────────────────────────────────────────────────────────────────────────── */
 
 /*
- * `Red` in the accent, `rick` in the deeper red — the split the workshop's own lockup uses. The mark keeps its
- * ink; the colour is the name's job.
+ * `brand/lockup/redrick-lockup.svg` — the mark and the wordmark as one file, the same one the Brand page and
+ * Storybook show. 30px tall in the navbar; the width follows from the viewBox.
  */
-.rdk-wordmark {
-  display: inline-flex;
-  /* The workshop's lockup, character for character: Inter 600 at 17px. A serif wordmark next to an engraved
-     mark is a second voice; the engraving is the only thing on that line allowed to be old. */
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.rdk-wordmark__red {
-  color: var(--site-accent);
-}
-
-.rdk-wordmark__deep {
-  color: #7f1620;
+.navbar__lockup {
+  display: block;
+  block-size: 30px;
+  inline-size: auto;
 }
 
 /* ── the watermark ─────────────────────────────────────────────────────────────────────────────── */

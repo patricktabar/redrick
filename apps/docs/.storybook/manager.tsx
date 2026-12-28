@@ -20,8 +20,8 @@ const redrick = create({
   base: 'light',
   brandTitle: 'Redrick',
   brandUrl: 'https://github.com/patricktabar/redrick',
-  // The octopus, served from `apps/docs/static/` by the staticDirs mapping in main.ts.
-  brandImage: './img/octopus.png',
+  // The mark from `brand/` — the same file the Brand page shows — served by the staticDirs mapping in main.ts.
+  brandImage: './brand/mark/octopus.png',
   brandTarget: '_self',
 
   colorPrimary: '#b3232d',

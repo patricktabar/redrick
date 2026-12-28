@@ -4,3 +4,4 @@
  * component sources directly through the workspace export map.
  */
 declare module '*.css';
+declare module '*.svg';

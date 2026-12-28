@@ -66,11 +66,12 @@ export default function Home() {
           <div className={styles.heroText}>
             <p className={styles.eyebrow}>{`agentic first · React 19 · ${registry.length} families`}</p>
             <h1 className={styles.h1}>
-              <span className={styles.brand}>
-                <span className={styles.brandRed}>Red</span>
-                <span className={styles.brandDark}>rick</span>.
-              </span>{' '}
-              A design system your agent can <span className={styles.grad}>read</span>.
+              <img
+                className={styles.brand}
+                src='/redrick/brand/wordmark/redrick-wordmark.svg'
+                alt='Redrick'
+              />
+              <span>. </span>A design system your agent can <span className={styles.grad}>read</span>.
             </h1>
             <p className={styles.lede}>
               Not just components: <b>a catalogue you can ask</b>. The MCP server and the{' '}
@@ -101,7 +102,7 @@ export default function Home() {
           </div>
 
           <div className={styles.art} aria-hidden='true'>
-            <img src='/redrick/img/octopus.png' alt='' />
+            <img src='/redrick/brand/mark/octopus.png' alt='' />
           </div>
         </div>
       </header>

@@ -22,8 +22,15 @@ const BLOCKS = { canvas: Canvas, controls: Controls, argtypes: ArgTypes, source:
  */
 const FRONT_MATTER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
 
+/**
+ * The site resolves `@site/static/...` image paths to the baseUrl-prefixed URL; Storybook's `<Markdown>` takes
+ * the string literally. The brand page's images use the alias so one file works in both, and here the alias is
+ * replaced by the root path Storybook serves its static dirs from.
+ */
+const SITE_STATIC = /@site\/static\//g;
+
 export function DocPage({ source, stories }: { source: string; stories: Stories }) {
-  const body = source.replace(FRONT_MATTER, '');
+  const body = source.replace(FRONT_MATTER, '').replace(SITE_STATIC, '/');
   const parts: Array<{ text: string } | { block: string; story: string }> = [];
   let last = 0;
 
