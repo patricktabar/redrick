@@ -14,9 +14,9 @@ test('the watermark prints the wordmark, the built version and the accent for ea
   await page.addInitScript(() => {
     window.__rdk = [];
     // eslint-disable-next-line no-console -- the page console is the thing under test
-    const original = console.log;
+    const original = console.info;
     // eslint-disable-next-line no-console -- capture the story's output without losing it for the browser
-    console.log = (...args: unknown[]) => {
+    console.info = (...args: unknown[]) => {
       const first = typeof args[0] === 'string' ? args[0] : '';
       // The art is the long message; the credit line names the package. Matching on length rather than
       // on a glyph keeps this test about the banner, not about the drawing.

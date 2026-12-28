@@ -10,7 +10,7 @@ const capture = () => {
   const calls: string[][] = [];
   return {
     calls,
-    target: { log: (...args: Parameters<Console['log']>) => calls.push(args.map(String)) },
+    target: { info: (...args: Parameters<Console['info']>) => calls.push(args.map(String)) },
   };
 };
 
@@ -144,7 +144,7 @@ describe('emojiSupported', () => {
 describe('RedrickProvider', () => {
   it('prints by default', () => {
     stubMedia(false);
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {});
     render(
       <RedrickProvider>
         <span>app</span>
@@ -156,7 +156,7 @@ describe('RedrickProvider', () => {
   });
 
   it('stays silent when hideBanner is passed', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {});
     render(
       <RedrickProvider hideBanner>
         <span>app</span>
@@ -168,7 +168,7 @@ describe('RedrickProvider', () => {
 
   it('prints once even under StrictMode, and not again on re-render', () => {
     stubMedia(false);
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {});
 
     const tree = (
       <StrictMode>
