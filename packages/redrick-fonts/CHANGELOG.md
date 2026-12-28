@@ -1,5 +1,9 @@
 # @patricktabar/redrick-fonts
 
+## 0.32.1
+
+No changes in this release.
+
 ## 0.32.0
 
 No changes in this release.
