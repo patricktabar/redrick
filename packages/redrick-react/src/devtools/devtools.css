@@ -1,0 +1,154 @@
+@layer rdk.components {
+  /* ---- launcher: a glass disc over the corner, the octopus head as the mark ---- */
+  .rdk-devtools__launcher {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    z-index: var(--rdk-z-index-overlay, 40);
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 0;
+    border: 1px solid var(--rdk-color-glass-border);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-glass);
+    backdrop-filter: blur(var(--rdk-blur-md)) saturate(1.3);
+    box-shadow: var(--rdk-elevation-overlay);
+    cursor: pointer;
+  }
+
+  .rdk-devtools__launcher:hover {
+    background: var(--rdk-color-bg-raised);
+  }
+
+  .rdk-devtools__launcher:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-devtools__mark {
+    display: block;
+    inline-size: 24px;
+    block-size: 24px;
+    background: url('./octopus-mark.png') center / contain no-repeat;
+    opacity: 0.85;
+  }
+
+  /*
+   * The panel is a FloatingPanel on glass. Its body becomes a column so the ScrollArea inside owns the scroll:
+   * the body's own `overflow: auto` would give the panel two scrollbars.
+   */
+  .rdk-devtools__panel .rdk-floating-panel__body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--rdk-space-200);
+  }
+
+  .rdk-devtools__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-devtools__version {
+    font-family: var(--rdk-font-family-code);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 500;
+    color: var(--rdk-color-fg-muted);
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: var(--rdk-radius-pill);
+    padding: 1px 7px;
+  }
+
+  .rdk-devtools__stack {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px;
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  /* ---- identity tile: a translucent surface with a detail of the octopus behind the text ---- */
+  .rdk-devtools__identity {
+    position: relative;
+    overflow: hidden;
+    padding: 9px 10px;
+    border: 1px solid var(--rdk-color-glass-border);
+    border-radius: 10px;
+    background: color-mix(in oklch, var(--rdk-color-bg-surface) 62%, transparent);
+  }
+
+  .rdk-devtools__identity::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('./octopus.png') right -26px center / auto 132% no-repeat;
+    opacity: 0.12;
+    mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+  }
+
+  .rdk-devtools__identity > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- segmented tabs: opaque track, the active segment raised ---- */
+  .rdk-devtools__tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: 10px;
+    background: var(--rdk-color-bg-sunken);
+  }
+
+  .rdk-devtools__tab {
+    padding: 5px 0 6px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: var(--rdk-font-size-label-sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .rdk-devtools__tab--active {
+    background: var(--rdk-color-bg-raised);
+    color: var(--rdk-color-fg-default);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.14),
+      inset 0 0 0 1px var(--rdk-color-border-subtle);
+  }
+
+  .rdk-devtools__tab:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* ---- scroll and panes ---- */
+  .rdk-devtools__scroll {
+    min-block-size: 0;
+  }
+
+  .rdk-devtools__pane {
+    display: grid;
+    gap: 8px;
+    padding-inline-end: 4px;
+  }
+
+  .rdk-devtools__empty {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+}

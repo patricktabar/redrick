@@ -14,6 +14,11 @@
 
 const OVERLAY = 'data-rdk-devtools';
 const CUSTOM = 'data-rdk-custom';
+/** The `<RedrickDevTools/>` root. Its own parts are not what the inspector is looking for. */
+const ROOT = 'data-rdk-devtools-root';
+
+/** An element inside the devtools window or the overlay itself is the tool, not the page. */
+const own = (element: Element): boolean => element.closest(`[${ROOT}], [${OVERLAY}]`) !== null;
 
 const ensureOverlay = (): HTMLDivElement => {
   const existing = document.querySelector<HTMLDivElement>(`[${OVERLAY}]`);
@@ -45,7 +50,7 @@ export function highlightParts(container: ParentNode = document): () => void {
 
   const paint = () => {
     overlay.replaceChildren();
-    const marks = [...container.querySelectorAll<HTMLElement>('[data-rdk-part]')];
+    const marks = [...container.querySelectorAll<HTMLElement>('[data-rdk-part]')].filter((element) => !own(element));
     for (const element of marks) {
       const box = element.getBoundingClientRect();
       if (!box.width && !box.height) continue;
@@ -101,7 +106,7 @@ export function outlineCustom(container: ParentNode = document): () => void {
   // One pass over the tree: iterating each marked region would visit the same element once per region above it,
   // and the count would be a lie.
   for (const element of container.querySelectorAll<HTMLElement>('*')) {
-    if (element.closest(`[${OVERLAY}]`)) continue;
+    if (own(element)) continue;
     if (!element.closest('[data-rdk-part]')) continue;
     if (element.hasAttribute('data-rdk-part')) continue;
     if ([...element.classList].some(isToken)) continue;

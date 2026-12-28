@@ -28,7 +28,7 @@ writeFileSync(
   `export const REDRICK_VERSION = ${JSON.stringify(pkg.version)};\n`,
 );
 
-/** Copy every stylesheet into the compiled tree, keeping the component folder structure. */
+/** Copy every stylesheet — and the devtools' octopus crops — into the compiled tree, keeping the folder structure. */
 function copyCss(dir) {
   for (const entry of readdirSync(join(here, 'src', dir), { withFileTypes: true })) {
     const relative = join(dir, entry.name);
@@ -36,7 +36,7 @@ function copyCss(dir) {
       copyCss(relative);
       continue;
     }
-    if (!entry.name.endsWith('.css')) continue;
+    if (!/\.(css|png|svg)$/.test(entry.name)) continue;
     const target = join(here, 'dist', relative);
     cpSync(join(here, 'src', relative), target);
   }

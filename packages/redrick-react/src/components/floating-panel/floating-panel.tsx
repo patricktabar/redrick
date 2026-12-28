@@ -15,6 +15,8 @@ export interface FloatingPanelProps {
   closable?: boolean;
   /** What the drag handle and the close button announce. English by default. */
   labels?: { move?: string; close?: string };
+  /** The dialog's accessible name when `title` is not a plain string (a title with a badge in it, say). */
+  label?: string;
   /** `solid` by default; `glass` frosts a panel meant to hover over the page. */
   surface?: 'solid' | 'glass';
   /** Pixels moved per arrow key. */
@@ -37,6 +39,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
     onClose,
     closable = true,
     labels,
+    label,
     surface = 'solid',
     keyboardStep = 16,
     className,
@@ -118,7 +121,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       data-rdk-part={markedName('rdk-floating-panel')}
       className={cx('rdk-floating-panel', className, surface === 'glass' && 'rdk-surface-glass')}
       role='dialog'
-      aria-label={typeof title === 'string' ? title : undefined}
+      aria-label={typeof title === 'string' ? title : label}
       data-surface={surface}
       style={{ insetInlineEnd: position.x, insetBlockEnd: position.y }}
     >
