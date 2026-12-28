@@ -121,13 +121,21 @@ export const InContext: Story = {
       <div
         data-rdk-fx='glow'
         data-fx-demo='glow-tone'
-        style={{ '--rdk-fx-color': 'color-mix(in oklab, var(--rdk-color-accent-9) 80%, transparent)' } as CSSProperties}
+        style={{
+          ...panel,
+          ...raised,
+          border: 0,
+          blockSize: 200,
+          justifyItems: 'start',
+          alignContent: 'end',
+          // The attribute sits on the rounded surface itself: the halo inherits that radius, so it wraps the
+          // corners instead of being a rectangle around a rounded card.
+          '--rdk-fx-color': 'color-mix(in oklab, var(--rdk-color-accent-9) 80%, transparent)',
+        } as CSSProperties}
       >
-        <div style={{ ...panel, ...raised, border: 0, blockSize: 200, justifyItems: 'start', alignContent: 'end' }}>
-          <span style={{ ...label, color: 'var(--rdk-color-fg-default)' }}>New</span>
-          <span style={{ fontSize: '1.25rem' }}>Redrick Studio</span>
-          <span style={{ ...label, textTransform: 'none', letterSpacing: 0 }}>a halo, not a shadow</span>
-        </div>
+        <span style={{ ...label, color: 'var(--rdk-color-fg-default)' }}>New</span>
+        <span style={{ fontSize: '1.25rem' }}>Redrick Studio</span>
+        <span style={{ ...label, textTransform: 'none', letterSpacing: 0 }}>a halo, not a shadow</span>
       </div>
 
       <div style={{ display: 'grid', gap: 14, alignContent: 'center' }}>

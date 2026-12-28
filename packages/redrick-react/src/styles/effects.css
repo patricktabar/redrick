@@ -44,12 +44,18 @@
   }
 
   /*
-   * Glow is a halo, not a second shadow: a radial gradient in a pseudo-element, masked to the band *outside*
-   * the element. That is how it stays behind the surface it decorates without a z-index trick — nothing is
-   * ever painted over the fill, so a card keeps its own colour and only the space around it is lit.
+   * Glow is a halo, not a second shadow: a **vertical gradient** in a pseudo-element, masked to the band
+   * *outside* the element. That is how it stays behind the surface it decorates without a z-index trick —
+   * nothing is ever painted over the fill, so a card keeps its own colour and only the space around it is lit.
    *
-   * `mask-composite` is the gate: without it the pseudo would paint a full radial wash over the content, so
-   * the effect is absent there instead of ugly.
+   * The gradient runs top to bottom on purpose. A `radial-gradient(closest-side)` is an ellipse in a non-square
+   * box: the light peaked at the middle of the sides and missed the corners, so the halo read as an oval lying
+   * under the card rather than a light on it. A linear gradient is constant across the inline axis, so what the
+   * mask cuts is a band that follows the element's own rounded rectangle — brightest above, gone by the middle,
+   * and the same on both sides.
+   *
+   * `mask-composite` is the gate: without it the pseudo would paint a full wash over the content, so the effect
+   * is absent there instead of ugly.
    */
   [data-rdk-fx='glow'] {
     position: relative;
@@ -63,13 +69,15 @@
       padding: var(--rdk-fx-spread, var(--rdk-space-600));
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(
-        closest-side,
-        transparent 55%,
-        var(--rdk-fx-color, color-mix(in oklab, var(--rdk-color-accent-9) 70%, transparent)) 82%,
-        transparent 100%
+      background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--rdk-fx-color, var(--rdk-color-accent-9)) 45%, transparent) 0%,
+        transparent 50%
       );
-      filter: blur(var(--rdk-fx-blur, var(--rdk-blur-md)));
+      filter: blur(calc(var(--rdk-fx-blur, var(--rdk-blur-md)) * 1.25));
+      /* Behind the element's own fill: the blur bleeds inward past the mask's edge, and a card with an opaque
+       * background should not be tinted along its top edge by its own halo. */
+      z-index: -1;
       /* WebKit spellings first: in Chromium `-webkit-mask` is an alias of `mask`, so the standard pair has to
        * come second or it resets the composite to `add` and the halo floods the surface. */
       -webkit-mask:
