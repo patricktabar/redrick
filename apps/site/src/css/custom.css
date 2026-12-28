@@ -97,7 +97,7 @@ body {
 /* ── sidebar ────────────────────────────────────────────────────────────────────────────────────── */
 
 /*
- * A sidebar of 108 families is a column of identical rows until something breaks it up. The group titles do that
+ * A long sidebar of families is a column of identical rows until something breaks it up. The group titles do that
  * job: uppercase, letterspaced, in the accent, one per workshop section — and the families beneath them stay
  * quiet so the eye can skip a section it does not need.
  */
