@@ -40,12 +40,18 @@ const own = (
 ) => page.locator(selector).evaluate((el, prop) => getComputedStyle(el)[prop as 'animationName'], property);
 
 test.describe('Effects', () => {
-  test('glow paints a radial halo around the element without covering it', async ({ page }) => {
+  test('glow paints a vertical halo around the element without covering it', async ({ page }) => {
     await page.goto(OVERVIEW);
 
     const halo = await pseudo(page, '[data-fx-demo="glow"]');
-    expect(halo.backgroundImage).toContain('radial-gradient');
+    // A top-to-bottom gradient, not a radial one: a radial gradient is an ellipse in a non-square box and does
+    // not follow the element's radius. `linear-gradient` is constant across the inline axis, so the band the
+    // mask cuts follows the rounded rectangle.
+    expect(halo.backgroundImage).toContain('linear-gradient');
+    expect(halo.backgroundImage).not.toContain('radial-gradient');
     expect(halo.position).toBe('absolute');
+    // Behind the fill, so the blur does not tint the surface along its top edge.
+    expect(halo.zIndex).toBe('-1');
     // Masked to the band outside the element: `exclude` in Chromium, `xor` in WebKit. The pseudo has two mask
     // layers, so the computed value repeats the keyword once per layer.
     expect(['exclude', 'xor']).toContain(halo.maskComposite.split(',')[0].trim());
@@ -112,7 +118,7 @@ test.describe('Effects', () => {
     }
 
     // The halo and the ring are still painted; only the movement is gone.
-    expect((await pseudo(page, '[data-fx-demo="glow"]')).backgroundImage).toContain('radial-gradient');
+    expect((await pseudo(page, '[data-fx-demo="glow"]')).backgroundImage).toContain('linear-gradient');
     expect((await pseudo(page, '[data-fx-demo="border-spin"]')).backgroundImage).toContain('conic-gradient');
 
     // Type gets its ink back instead of staying transparent with a frozen sweep.
