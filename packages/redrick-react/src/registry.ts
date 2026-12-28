@@ -620,6 +620,7 @@ const testedFamilies = new Set<string>([
   'meter',
   'number-field',
   'pagination',
+  'pattern',
   'popover',
   'progress-bar',
   'prompt-input',

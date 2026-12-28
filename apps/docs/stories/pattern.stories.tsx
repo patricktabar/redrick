@@ -1,4 +1,5 @@
 import { Pattern, PATTERN_INTENSITIES, PATTERN_VARIANTS, type PatternVariant } from '@patricktabar/redrick-react/pattern';
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 
@@ -48,7 +49,7 @@ export const Playground: Story = {
   ],
 };
 
-/** Every variant at the same tile size: fifteen textures, one number to learn. */
+/** Every variant at the same tile size: eighteen textures, one number to learn. */
 export const All: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, padding: 24 }}>
@@ -76,6 +77,51 @@ export const All: Story = {
             }}
           >
             {variant}
+          </span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/**
+ * Grain over a gradient. The band carries the gradient and isolates the blend; the grain is `noise` with the
+ * ink set to white or black and `mix-blend-mode: overlay`, so it lightens and darkens the gradient instead of
+ * sitting on it as a flat layer.
+ */
+export const GrainOnGradient: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 16, padding: 24 }}>
+      {[
+        { label: 'white ink, overlay — foil', ink: '#fff' },
+        { label: 'black ink, overlay — film grain', ink: '#000' },
+      ].map(({ label, ink }) => (
+        <div
+          key={label}
+          style={{
+            position: 'relative',
+            blockSize: 160,
+            overflow: 'hidden',
+            borderRadius: 'var(--rdk-radius-lg)',
+            isolation: 'isolate',
+            background:
+              'linear-gradient(120deg, var(--rdk-color-accent-9) 0%, var(--rdk-color-accent-6) 55%, var(--rdk-color-accent-4) 100%)',
+          }}
+        >
+          <Pattern
+            variant='noise'
+            intensity='strong'
+            style={{ '--rdk-pattern-ink': ink, mixBlendMode: 'overlay' } as CSSProperties}
+          />
+          <span
+            style={{
+              position: 'absolute',
+              inset: 12,
+              fontFamily: 'var(--rdk-font-family-label-sm)',
+              color: 'var(--rdk-color-accent-12)',
+            }}
+          >
+            {label}
           </span>
         </div>
       ))}

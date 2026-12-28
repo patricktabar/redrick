@@ -9,13 +9,16 @@ import './pattern.css';
 export const PATTERN_VARIANTS = [
   'grid',
   'dots',
+  'polka-dots',
   'checkers',
+  'tiny-checkers',
   'stripes',
   'noise',
   'texture',
   'graph-paper',
   'diagonal-lines',
   'diagonal-stripes',
+  'squares',
   'plus',
   'hideout',
   'hexagons',
@@ -40,8 +43,9 @@ export interface PatternProps {
 }
 
 /**
- * A tiled background, drawn with gradients — and, for the four shapes a gradient cannot draw, a mask filled with
- * the same token. No image request either way, and the ink follows the scheme.
+ * A tiled background. Three textures are gradients (`grid`, `dots`, `checkers`); the rest are an SVG mask —
+ * filled shapes for the patterned ones, and fractal noise for `noise` — painted with the same ink token. No
+ * image request either way, and the ink follows the scheme.
  *
  * Always `aria-hidden`: a texture is decoration. If a surface needs a pattern to be understood, the pattern is
  * the wrong tool — that is a chart, or an illustration.
