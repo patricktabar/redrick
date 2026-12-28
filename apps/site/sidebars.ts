@@ -66,9 +66,55 @@ const sections = [...groups.keys()].sort((a, b) => {
  * `Guides` is how a system is used, `Foundations` is what it is made of, `Patterns` is what people build with it —
  * three questions a reader arrives with, and three groups rather than one alphabetical list of 33 titles.
  */
+
+/**
+ * The reading order of each group. A guide is read, not looked up: `Getting started` opens the shelf, then
+ * integration and theming, then the components and the cross-cutting topics, and the repository/agent notes and
+ * support close it. Titles not named here follow, alphabetically, so a new page still lands somewhere sensible.
+ */
+const PROSE_ORDER: Record<string, string[]> = {
+  guides: [
+    'Getting started',
+    'Integration',
+    'Theming',
+    'Composition',
+    'Composition patterns',
+    'Forms',
+    'Data tables',
+    'Data display',
+    'Feedback',
+    'Loading states',
+    'Navigation',
+    'Layout',
+    'Charts',
+    'Canvas',
+    'AI chat',
+    'Accessibility',
+    'Internationalization',
+    'Right-to-left',
+    'Motion',
+    'Density',
+    'Shape and surface',
+    'Presets',
+    'Formatting',
+    'Devtools',
+    'Packages and the repository',
+    'Agent integration (MCP)',
+    'Parity with other systems',
+    'Support',
+  ],
+  foundations: ['Brand', 'Color', 'Typography', 'Spacing & Radius', 'Elevation & Motion', 'Iconography', 'Z-index', 'DOM contract'],
+  patterns: ['Context', 'Stack trace'],
+};
+
 function proseGroup(dir: string): Array<{ id: string; title: string }> {
   const folder = join(contentDir, dir);
   if (!existsSync(folder)) return [];
+  const order = PROSE_ORDER[dir] ?? [];
+  const rank = (title: string) => {
+    const index = order.indexOf(title);
+    return index === -1 ? order.length : index;
+  };
   return readdirSync(folder)
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
@@ -76,7 +122,7 @@ function proseGroup(dir: string): Array<{ id: string; title: string }> {
       const title = /^title:\s*(.+)$/m.exec(source)?.[1]?.trim() ?? file.replace(/\.md$/, '');
       return { id: `${dir}/${file.replace(/\.md$/, '')}`, title };
     })
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .sort((a, b) => rank(a.title) - rank(b.title) || a.title.localeCompare(b.title));
 }
 
 const PROSE: Array<[string, string]> = [
