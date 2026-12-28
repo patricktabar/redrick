@@ -184,4 +184,41 @@ describe('label typography is one contract per size role', () => {
     }
     expect(missing).toEqual([]);
   });
+
+  /**
+   * ask-franco#1398. The report quoted `select.css` missing line-height, tracking and weight while
+   * `text-field.css` had them — true on 0.30.0, before the role moved to base.css (#426). The regression is
+   * pinned here at the Select label itself: the sheet keeps only the role name and the ink, `.rdk-label--md`
+   * owns the other three properties, and both Select label branches (single and multi) compose the class.
+   */
+  describe('the Select label carries the complete label-md role', () => {
+    const sheetRule = componentRules.find(
+      (rule) => rule.file.endsWith('components/select/select.css') && rule.selector === '.rdk-select__label',
+    );
+
+    it('the sheet names the role and leaves line-height, tracking and weight to .rdk-label--md', () => {
+      expect(sheetRule?.declarations['font-size']).toBe('var(--rdk-font-size-label-md)');
+      expect(sheetRule?.declarations['color']).toBe('var(--rdk-color-fg-default)');
+      for (const property of ['line-height', 'letter-spacing', 'font-weight'] as const) {
+        expect(sheetRule?.declarations[property], `${property} must not be copied into the sheet`).toBeUndefined();
+      }
+    });
+
+    it('the role class declares the three properties from the label-md tokens', () => {
+      expect(roleContract('label-md')).toEqual({
+        'line-height': 'var(--rdk-line-height-label-md)',
+        'letter-spacing': 'var(--rdk-letter-spacing-label-md)',
+        'font-weight': 'var(--rdk-font-weight-label-md)',
+      });
+    });
+
+    it('both Select label branches compose the role class beside their own', () => {
+      for (const file of ['select.tsx', 'multi-select.tsx']) {
+        const source = readFileSync(join(COMPONENTS, 'select', file), 'utf8');
+        expect(source, `${file} composes rdk-label--md on the label`).toMatch(
+          /cx\('rdk-select__label',\s*'rdk-label--md'/,
+        );
+      }
+    });
+  });
 });
