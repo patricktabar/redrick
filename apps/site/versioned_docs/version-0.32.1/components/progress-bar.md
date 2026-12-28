@@ -40,9 +40,9 @@ Omit `value` (or pass `isIndeterminate`) and the fill sweeps instead of filling.
 
 ## Tone
 
-`neutral` is the default — ink in range, and `success` / `warning` / `danger` when the value means
-something. `accent` paints the brand colour, which belongs on a headline metric, not on a quota that
-sits next to a brand-red button.
+`neutral` is the default — ink in range, and `success` / `warning` / `danger` / `info` when the value means
+something (the same six tones as Badge). `accent` paints the brand colour, which belongs on a headline metric,
+not on a quota that sits next to a brand-red button.
 
 ## Tokens
 

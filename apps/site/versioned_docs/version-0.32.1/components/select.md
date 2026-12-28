@@ -18,6 +18,7 @@ Picks one option from a list the user does not need to search. For more than ~15
 | `Select.Label`   | `Label`       | `htmlFor` wiring                                          |
 | `Select.Trigger` | `Button`      | opens the list; `aria-haspopup="listbox"`                 |
 | `Select.Value`   | `SelectValue` | renders the selected option's text                        |
+| `Select.Error`   | `FieldError`  | the message under the trigger while the field is invalid  |
 | `Select.Popover` | `Popover`     | anchored surface, `min-inline-size: var(--trigger-width)` |
 | `Select.List`    | `ListBox`     | keyboard-navigable options                                |
 | `Select.Item`    | `ListBoxItem` | one option; `id` is the value                             |
@@ -51,6 +52,50 @@ Without `defaultValue` or `value` the trigger renders `data-placeholder` and the
 ## Disabled
 
 <Canvas name="Disabled" family="select" />
+
+## Invalid
+
+`isInvalid` on `Select.Root` (both single and `selectionMode='multiple'`) turns the trigger border to
+`--rdk-tone-danger-border`, the same rule `TextField`'s control carries, and puts `aria-invalid="true"` and
+`data-invalid="true"` on the trigger — not just on the root where React Aria puts it. `Select.Error` is the
+message under the trigger: it renders only while invalid, and the trigger's `aria-describedby` points at it,
+so a screen reader hears it through the control. Do not add a second `role="alert"` element next to it.
+
+```tsx
+<Select.Root isInvalid>
+  <Select.Label>Country</Select.Label>
+  <Select.Trigger>
+    <Select.Value />
+  </Select.Trigger>
+  <Select.Error>Choose a country</Select.Error>
+  <Select.Popover>
+    <Select.List>
+      <Select.Item id='it'>Italy</Select.Item>
+    </Select.List>
+  </Select.Popover>
+</Select.Root>
+```
+
+<Canvas name="Invalid" family="select" />
+
+## Rich items
+
+An option's children can be rich content — a `Persona` with avatar, name and description, for example. Set
+`textValue` to the plain name so `Select.Value` (and typeahead) shows "Anna Rossi" instead of the concatenated
+text of the children. Use `Persona` `size='sm'` for compact option rows.
+
+```tsx
+<Select.Item id='anna' textValue='Anna Rossi'>
+  <Persona
+    name='Anna Rossi'
+    description='Product designer · Milan'
+    initials='AR'
+    size='sm'
+  />
+</Select.Item>
+```
+
+<Canvas name="RichItems" family="select" />
 
 ## Tokens
 

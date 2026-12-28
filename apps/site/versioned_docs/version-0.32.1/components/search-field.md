@@ -12,22 +12,38 @@ Filters a visible collection. It differs from TextField in three ways: the acces
 
 ## Anatomy
 
-| Part          | RAC export    | Responsibility                                                   |
-| ------------- | ------------- | ---------------------------------------------------------------- |
-| `SearchField` | `SearchField` | root; provides `state` and `isEmpty` to the render props         |
-| `__icon`      | `—`           | magnifier, `aria-hidden`                                         |
-| `__input`     | `Input`       | `role=searchbox`                                                 |
-| `__clear`     | `Button`      | real button, labelled "Clear search", calls `state.setValue('')` |
+| Part                  | RAC export    | Responsibility                                                                       |
+| --------------------- | ------------- | ------------------------------------------------------------------------------------ |
+| `SearchField.Root`    | `SearchField` | root; provides `state` and `isEmpty` to the render props                             |
+| `SearchField.Label`   | `Label`       | visible label above the field; associated with the input; wins over the `label` prop |
+| `SearchField.Control` | `Input`       | `role=searchbox`; the bordered group renders the icon and clear button around it     |
+| `__group`             | `—`           | bordered field box                                                                   |
+| `__icon`              | `—`           | magnifier, `aria-hidden`                                                             |
+| `__clear`             | `Button`      | real button, labelled "Clear search", calls `state.setValue('')`                     |
+
+`SearchField` also works as the root directly (`<SearchField label='…' />`) for dense toolbars with no room
+for a visible label: the `label` prop becomes the input's `aria-label`, defaulting to `Search`. When a
+`SearchField.Label` is rendered, it is the accessible name and the prop does not shadow it.
 
 ## Usage
 
 ```tsx
+<SearchField.Root>
+  <SearchField.Label>Search invoices</SearchField.Label>
+  <SearchField.Control placeholder='Invoice ID or customer' />
+</SearchField.Root>
+```
 
+<Canvas name="WithVisibleLabel" family="search-field" />
+
+For a dense toolbar with no visible label:
+
+```tsx
 <SearchField
   label='Search invoices'
   placeholder='Invoice ID or customer'
   onInput={filter}
-/>;
+/>
 ```
 
 <Canvas name="Playground" family="search-field" />
@@ -53,6 +69,8 @@ The clear affordance is a button, not an icon with a click handler, so it is rea
 ## Accessibility
 
 - Role is `searchbox`, not `textbox` — screen readers announce it as search.
+- `SearchField.Label` renders a visible label and associates it with the input (`htmlFor`/`id` plus `aria-labelledby`); it wins over the `label` prop when both are present.
+- With neither a visible label nor the `label` prop, the input keeps the default name `Search`.
 - The native browser clear button is hidden so there is one affordance, not two.
 - Debounce remote filtering; do not fire a request per keystroke.
 

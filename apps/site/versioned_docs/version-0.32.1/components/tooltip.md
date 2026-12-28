@@ -34,6 +34,16 @@ A short label that appears on hover or focus for controls whose meaning is carri
 
 The arrow reads its rotation from the placement RAC computes.
 
+`arrow` picks the shape and `star` is the default — a single softened ray of the star, fitted to the
+reference tail (22 × 9), drawn with curves only: no corner at the base and none where the side meets the
+point. The gap follows the shape's drawn height, so the point meets the trigger.
+
+| `arrow`   | Shape                                 | Gap |
+| --------- | ------------------------------------- | --- |
+| `star`    | one softened ray of the star, default | 9px |
+| `rounded` | the rotated square, the quiet caret   | 9px |
+| `wedge`   | the small triangular pointer          | 5px |
+
 <Canvas name="CustomArrow" family="tooltip" />
 
 ### Hiding it
