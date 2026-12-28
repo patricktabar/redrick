@@ -147,8 +147,11 @@ export interface BannerOptions {
   version?: string;
   /** Where the link points. */
   repository?: string;
-  /** The object to print to. Defaults to the global console. */
-  target?: Pick<Console, 'log'>;
+  /**
+   * The object to print to. Defaults to the global console, and to `info` rather than `log`: the watermark
+   * is a notice, and a console filter that hides verbose logs should still show it.
+   */
+  target?: Pick<Console, 'info'>;
 }
 
 export type Scheme = 'light' | 'dark';
@@ -247,8 +250,8 @@ export function printBanner(options: BannerOptions = {}): () => void {
     }
 
     // No trailing newline: a console that prints one adds its own blank line under the art.
-    target.log(template.replace(/\n$/, ''), ...styles);
-    target.log(
+    target.info(template.replace(/\n$/, ''), ...styles);
+    target.info(
       `%c@patricktabar/redrick %cv${version}%c — %c${repository}`,
       'color: inherit;',
       `color: ${accent}; font-weight: 600;`,
@@ -259,7 +262,7 @@ export function printBanner(options: BannerOptions = {}): () => void {
     // The one line a team that never opens the docs will still read. A consumer reported six defects that the
     // catalogue already answered, because nothing in their project said the catalogue existed.
     if (!options.quietCatalogue) {
-      target.log(
+      target.info(
         `%cWriting Redrick? %cAGENTS.md and the MCP server answer "does this exist" and "how do I use it": ` +
           `%cnpx -y @patricktabar/redrick-agents%c · %cnpx -y @patricktabar/redrick-mcp%c`,
         'color: inherit; opacity: 0.7; font-size: 11px;',
