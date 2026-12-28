@@ -1,6 +1,6 @@
 # Record page — one object, everything about it
 
-intent: record detail single view profile entity overview summary inspect object
+intent: record detail single view profile entity overview summary inspect object review approve send share edit close archive quote client
 when: the user is looking at one object with no list beside it: a customer, an order, a server, a contract.
 priority: identity and state, then the actions, then the attributes that change decisions, then history.
 sections:

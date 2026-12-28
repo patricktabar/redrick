@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { handlers } from '../src/tools.ts';
 import {
@@ -254,6 +256,37 @@ describe('redrick-mcp tools', () => {
     expect(out.note).toContain('does not have a pattern');
   });
 
+  it('needs a curated keyword: a body-only score cannot declare a match', () => {
+    // "hairline" is in the prose of search and admin-table, in no intent list and in no pattern's name.
+    const out = parse(handlers.plan_page({ intent: 'hairline' }));
+    expect(out.matched).toBeNull();
+    expect(out.note).toContain('no pattern keyword matched');
+    expect(out.note).toContain('hairline');
+    expect(out.alternatives.length).toBeGreaterThan(0);
+  });
+
+  it('returns no match for an intent in another language instead of a confident wrong one', () => {
+    const out = parse(handlers.plan_page({ intent: 'una pagina per controllare le fatture dei clienti' }));
+    expect(out.matched).toBeNull();
+    expect(out.note).toContain('no pattern keyword matched');
+  });
+
+  it('routes the verbs a record page is asked for to record', () => {
+    const out = parse(handlers.plan_page({ intent: 'review a quote and send it to the client' }));
+    expect(out.matched?.id).toBe('record');
+  });
+
+  it('every pattern carries a non-empty intent list', () => {
+    const dir = join(process.cwd(), '..', '..', 'docs', 'patterns');
+    const files = readdirSync(dir).filter((file) => file.endsWith('.md') && !file.startsWith('_'));
+    expect(files.length).toBeGreaterThanOrEqual(6);
+    for (const file of files) {
+      const text = readFileSync(join(dir, file), 'utf8');
+      const intent = /^intent:\s*(.+)$/m.exec(text)?.[1]?.trim() ?? '';
+      expect(intent.split(/\s+/).filter(Boolean).length, `${file} has an intent list`).toBeGreaterThan(0);
+    }
+  });
+
   it('lists the archetypes with what each is for', () => {
     const out = parse(handlers.list_patterns());
     expect(out.count).toBeGreaterThanOrEqual(6);
@@ -431,7 +464,7 @@ describe('redrick-mcp tools', () => {
    * A consumer planning a list page must see what cannot be built today without auditing 94 families.
    */
   it('names every slot, its family status, and what blocks the page', () => {
-    const out = parse(handlers.plan_page({ intent: 'a page to list invoices and open one' }));
+    const out = parse(handlers.plan_page({ intent: 'a list detail page of invoices' }));
     expect(Array.isArray(out.slots)).toBe(true);
     expect(out.slots.length).toBeGreaterThan(2);
     for (const slot of out.slots) {
