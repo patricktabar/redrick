@@ -1,5 +1,40 @@
 # @patricktabar/redrick-react
 
+## 0.32.0
+
+### Minor Changes
+
+- 50f085c: `<RedrickDevTools/>` — the development window: launcher, glass floating panel, segmented tabs, overlay scroll.
+  
+  - Mount once at the app root: renders its children untouched and adds a glass launcher disc (octopus head mark) in the corner that opens a `FloatingPanel` on glass (`surface='glass'`). The panel body is a `ScrollArea variant='overlay'`, so the bar sits above the content instead of moving the layout.
+  - Structure: identity tile (octopus detail behind the text), opaque segmented tabs (`Tokens | States | Box | A11y`) and the active pane — panes are empty states until the inspector lands.
+  - Gate: in a production build the component returns its children only; `force` renders it anyway (staging, QA, docs). Props: `defaultOpen`, `shortcut` (`Ctrl+Shift+D`, parsed by `parseShortcut`), `tokenPrefix` (`--rdk-`), `themes`, `force`, `hideBanner`, `className`.
+  - `console.info` on mount: one line saying the tool is mounted and the chord that toggles it.
+  - `data-rdk-devtools-root` marks the tool's own subtree; `highlightParts` and `outlineCustom` skip it (`data-rdk-devtools` stays the overlay's attribute).
+  - `FloatingPanel` gains `label`: the dialog's accessible name when `title` is not a plain string (the devtools title carries the version chip).
+  - `build.mjs` copies png/svg assets from `src` next to the stylesheets, so the devtools octopus crops ship in `dist/devtools`.
+- aebd4f6: Pattern: the reference SVG geometry for the textures, three new variants, and a grain that reads.
+  
+  - 15 of the 18 textures are now SVG masks carrying the reference patterns' own geometry (percent-encoded data URIs filled with `--rdk-pattern-ink`): `polka-dots`, `tiny-checkers`, `stripes`, `noise`, `texture`, `graph-paper`, `diagonal-lines`, `diagonal-stripes`, `squares`, `plus`, `hideout`, `hexagons`, `rain`, `bank-note`, `eyes`. `grid`, `dots` and `checkers` stay gradients. Each tile keeps its SVG's aspect at `size = 16px` (28×49 hexagons, 100×20 bank notes, 40×1 stripes).
+  - New variants: `polka-dots`, `tiny-checkers`, `squares`.
+  - `noise` was in the variant list with no CSS rule at all, so the surface rendered empty. It is now fractal noise — `feTurbulence` with `stitchTiles`, the red channel as alpha and a linear contrast boost — turned into a mask in the ink token: a grain that reads at any `size`, and, layered over a gradient with `mix-blend-mode: overlay` and a white or black ink, a grainy gradient.
+  - `test/pattern.test.tsx`: every variant has a rule that draws something, the grain uses `feTurbulence`, every mask data URI is a standalone SVG with its namespace and a tile box, and each masked variant keeps its SVG aspect.
+  - Registry: `pattern` is tested; inventory snapshot `0.32.0` (106 families, 68 tested, 38 built).
+  - Docs: eighteen variants, the grain and grainy-gradient recipe, `GrainOnGradient` story.
+- 21fd24f: Select: the invalid state reaches the trigger, and `Select.Error` carries the message.
+  
+  - `isInvalid` on `Select.Root` now puts `aria-invalid="true"` and `data-invalid="true"` on the trigger, the way `TextField.Control` gets them. React Aria puts `data-invalid` on the root only and its `Button` drops `aria-invalid` in `filterDOMProps`; the trigger reads the state from `SelectContext` and writes both attributes on the node.
+  - `select.css` paints `.rdk-select__trigger[data-invalid]` with `--rdk-tone-danger-border` — the same rule `text-field.css` applies to `.rdk-field__control` — placed after the focus rule so an invalid trigger keeps the danger border while focused.
+  - New `Select.Error` part: React Aria's `FieldError` in the single root (renders only while invalid; the Select adds its id to the trigger's `aria-describedby`), and the same role by hand in the `selectionMode='multiple'` root, which now accepts `isInvalid` too. The message is `body-sm` at the body-sm line height in `--rdk-color-fg-danger`, no margin — the shared field role.
+  - Docs: `Select.Error` in the anatomy table, an "Invalid" section, and an `Invalid` story.
+
+### Patch Changes
+
+- 8cd1ca8: The console watermark prints with `console.info`, not `console.log`.
+  
+  `printBanner` wrote through `target.log`; the watermark is a notice, so it now goes to `info` (and `BannerOptions.target` is `Pick<Console, 'info'>`). A console filter that hides verbose logs still shows it.
+- @patricktabar/redrick-tokens@0.32.0
+
 ## 0.31.0
 
 ### Minor Changes
