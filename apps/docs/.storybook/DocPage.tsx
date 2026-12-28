@@ -26,12 +26,23 @@ const FRONT_MATTER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
 /**
  * The site resolves `@site/static/...` image paths to the baseUrl-prefixed URL; Storybook's `<Markdown>` takes
  * the string literally. The brand page's images use the alias so one file works in both, and here the alias is
- * replaced by the root path Storybook serves its static dirs from.
+ * replaced by the **relative** root of Storybook's static dirs.
+ *
+ * Relative, not `/`: the build is served under `/redrick/storybook/` on Pages, so a root-absolute `/brand/...`
+ * resolved against the domain root and 404'd — every image on the Brand page was broken once deployed, while the
+ * local build at `/` looked fine. `./brand/...` resolves beside `iframe.html` in both.
+ *
+ * The MCP page's `<img src="/redrick/img/...">` is the same story one level up (the site's baseUrl), so an
+ * image's `src="/redrick/` is made relative too; `apps/site/static/img` is mounted at `/img` for it.
  */
 const SITE_STATIC = /@site\/static\//g;
+const SITE_BASE = /(src=")\/redrick\//g;
 
 export function DocPage({ source, stories }: { source: string; stories: Stories }) {
-  const body = source.replace(FRONT_MATTER, '').replace(SITE_STATIC, '/');
+  const body = source
+    .replace(FRONT_MATTER, '')
+    .replace(SITE_STATIC, './')
+    .replace(SITE_BASE, '$1./');
   const parts: Array<{ text: string } | { block: string; story: string }> = [];
   let last = 0;
 
