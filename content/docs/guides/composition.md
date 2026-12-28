@@ -13,7 +13,9 @@ agent: search for the shape you are about to build before you build it.
 
 A recipe is a block. A whole page — its order, its rhythm, its type roles, what not to do — lives in
 `docs/patterns/`, and the MCP server answers it with `plan_page`: give it an intent ("a page to watch
-deploys and act on failures") and it names the archetype, or says it has none rather than guessing.
+deploys and act on failures") and it names the archetype, or says it has none rather than guessing. A match
+needs a keyword from the pattern's `intent:` list, and those lists are English: an intent in another language
+comes back with no match and the words it read, not a confident wrong archetype.
 
 ## Product card
 

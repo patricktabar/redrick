@@ -1,5 +1,34 @@
 # @patricktabar/redrick-themes
 
+## 0.31.0
+
+### Minor Changes
+
+- 4b8de2e: Themes: an `inkTint` facet, and the Studio opens at 25.
+  
+  `inkTint` (0–40) mixes `accent.11` into `fg.default`, `fg.muted` and `fg.subtle` in OKLCH, so a page
+  belongs to its family instead of sitting in neutral ink. Only the three ink steps move: surfaces and
+  borders keep the neutral ramp. 0 is the default and is byte-identical to what shipped before the facet
+  existed, so every preset and every theme generated earlier is unchanged.
+  
+  The mix keeps each step's lightness, so it inverts on its own in dark: `accent.11` is light there, and
+  the text warms instead of darkening. Contrast holds at every level — measured on ember at 40%, the
+  ceiling: 13.6:1 for `fg.default` and 7.0:1 for `fg.muted` in light, 11.8:1 and 8.9:1 in dark, against
+  floors of 7 and 4.5.
+
+### Patch Changes
+
+- 4ac9748: Themes: a generated theme emits every tone role the token build ships.
+  
+  `tone.*.border-quiet` and `tone.*.on-subtle` were in the token build and in the shipped presets, but not
+  in `ROLE_STEP` — so `generateTheme` left those two declarations out. Inside a generated theme a chip took
+  its fill from the theme and its border and ink from `:root`: a green tag with a red outline after switching
+  preset in the Studio.
+  
+  Both roles now come from the same ramp steps the tokens use (`border-quiet` = step 7, `on-subtle` =
+  step 10), and a test walks every `--rdk-tone-*` the token build ships and fails if the generator omits one.
+- @patricktabar/redrick-tokens@0.31.0
+
 ## 0.30.0
 
 ### Patch Changes

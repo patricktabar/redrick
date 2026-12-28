@@ -1,5 +1,274 @@
 # @patricktabar/redrick-react
 
+## 0.31.0
+
+### Minor Changes
+
+- e7996b6: Button: the gradient fill is a glass capsule.
+  
+  `emphasis='gradient'` now reads as the inset capsule of the reference: the tone at step 9 under a hair
+  of black at the top, a bright rim mixed from the same step (`color-mix(in oklab, mid 45%, white)`), a
+  glow inside the bottom edge, and a breath of the neighbouring family at the top right. The three-family
+  idea stays — accent into info, danger into warning, success into info, warning into danger, neutral into
+  a lighter neutral — but now the families read as depth instead of two corners.
+  
+  Ink flips by scheme (`--rdk-gradient-on` is `neutral-1`). Measured on the rendered sheet at 2×, white on
+  the capsule floor never drops below 6.3:1 (accent 6.83, neutral 6.34, danger 10.79); dark-scheme ink
+  clears 5.5:1 on every tone. Step 9 stays the ceiling for a light stop.
+- 4ef95f2: `status` now says what a family **is**: `built` (it exports parts) or `tested` (it also has its own
+  `packages/redrick-react/test/<id>.test.tsx`). The old vocabulary (`planned` / `styled`) is gone — a
+  family with no documented CSS variables was reading as "not built", so 52 of 106 families looked like
+  they did not exist.
+  
+  Documented CSS variables stay where they already were: `vars` on the family, `variables` in
+  `get_family`. An empty list is a documentation statement, independent of status: `page` reports
+  `status: 'built'` with `vars: []`, and the two fields disagreeing is the correct state.
+  
+  `plan_page` now blocks a slot only when **no family fills it** (`no family exists for this slot yet`);
+  it no longer blocks a slot because its families are `planned`. A dashboard plan returns `Page.Header`
+  unblocked. `list_families` describes and filters the new vocabulary (`built | tested`), and the
+  coverage gate counts built/tested families instead of styled. A new inventory snapshot, `0.31.0.json`,
+  records the 67 tested / 39 built split without rewriting the older snapshots; the loader picks the
+  newest snapshot for diffs.
+- 2a8d061: PromptInput: a `rows` prop for the starting height, and the send icon shares a centre line with the text.
+  
+  - `rows` (1 by default): the field opens that many lines tall and still grows to `maxRows`. `maxRows` never caps
+    below `rows`.
+  - `.rdk-prompt__textarea` padding 6px → 3px: one line is now 30px, the send button's height, so the arrow and
+    the text sit on the same centre line. At 6px the button bottom-aligned 3px below the text line.
+  - The height math accounts for the 6px total padding (`rows × 24 + 6`).
+- 2a8d061: SearchField gains a visible `Label` part.
+  
+  `SearchField.Label` renders a label above the field in the same shape as `Select.Label` and
+  `TextField.Label`, and RAC associates it with the searchbox (`htmlFor`/`id` plus `aria-labelledby`).
+  `SearchField.Root` and `SearchField.Control` expose the compound form while the flat
+  `<SearchField label='…' />` stays for dense toolbars; when a visible label is rendered it is the
+  accessible name and the `label` prop does not shadow it. With neither, the input keeps the default
+  name `Search`. The field stack takes `--rdk-space-field-gap` and the label carries the full label-md
+  role, matching the other field families.
+- 2a8d061: NavTabs: a server-safe navigation module in its own subpath.
+  
+  `@patricktabar/redrick-react/tabs-nav` exports `NavTabs.Root` and `NavTabs.Link`: a `<nav>` of real
+  `<a href>` links for route switches, with no `role="tab"`, no `aria-controls` and no panel. The current
+  link carries `aria-current="page"`, and the active underline is painted from that attribute in the shared
+  `rdk-tabs__*` stylesheet, so the module has no `'use client'`, no hooks and no state — a Server Component
+  can render it without promoting the page. It shares the `Tabs` bar geometry (horizon, gap, padding, sizes)
+  through CSS rather than importing the client component. No overflow `moreLabel` in this cut.
+
+### Patch Changes
+
+- 2a8d061: AppShell: the title lines up with the sidebar trigger in the narrow header.
+  
+  The narrow layout's trigger floats at the header's 12px inset and is one control tall, so the header has to be
+  exactly that tall or the trigger stops lining up. The title (an `h1` the consumer writes) was driving the row
+  with its own line box — 48px at the inherited 1.5 — and its glyphs sat 14px below the trigger's centre. The
+  header now pins `min-block-size` to the control height plus its padding, and a heading inside it drops its
+  margin and sets `line-height: 1`. Measured: header 57px (56 + the border), heading box 32px, cap centre 27.5px
+  against the trigger centre 28px — 0.5px apart, was 14px.
+- a789af9: Badge: 8px of side padding instead of 6px, and 6px instead of 4px on `xs` and `2xs`.
+  
+  At 6px a side the label sat nearly against the pill's rounded ends (a 45px word in a 59px pill, 6px of
+  padding and the 1px border). The matrix story also asked for `--rdk-space-250`, which is not in the scale
+  (4 / 6 / 8 / 12 / 16 / 24 …), so its rows had no gap at all: they now use `--rdk-space-300` (12px), and the
+  pills in a row sit 8px apart (`--rdk-space-200`). The same missing token was fixed in the agent, commit and
+  message-scroller stories.
+- 5cb9321: Button: an outline button hovers in its own tone.
+  
+  Its border is `--rdk-t-border` — the tone's — while the hover fill was `--rdk-color-bg-hover`, a neutral
+  grey, so the two read as different materials. The hover is now `--rdk-t-subtle`: the same step the soft
+  fill sits on, in the button's tone, no new token. Ghost keeps the neutral hover for now — its ink is the
+  tone's, its fill is not.
+- cf37cd9: Calendar: the day cells sit under their weekday initials again, and a range band stays continuous.
+  
+  `.rdk-calendar__cell` lands on the pressable `div` React Aria renders inside the `<td>` — not on the
+  cell — while the `<td>` is the whole column. The 32px day square hugged the column's leading edge and
+  the weekday initials drifted right of the days whenever the table was wider than seven cells; and a wide
+  table opened a gap between the squares, which broke the range band painted by the cells into separate
+  squares. The calendar now caps its own width at seven cells plus its padding, and the cell fills its
+  column (`inline-size: 100%`) with the number centred on both axes. Measured at a 760px container: the
+  calendar is 248px wide, header centre 53 / 85 / 117px equals cell centre 53 / 85 / 117px, cells 32px
+  wide with a 0px gap between them.
+- 882514b: Card: the header→body step is a fixed 12px.
+  
+  `.rdk-card__body` took its top padding from the inner-parts rhythm (`--rdk-space-150`, 6px; the
+  `header + body` rule narrowed it to 4px), so a `Card.Header` title sat almost on top of its content and a
+  consumer could not widen it without a rule of its own. The body now uses `--rdk-space-300` (12px) on the
+  block start, with the bottom padding unchanged and the step independent of `--rdk-card-pad` — `padding="lg"`
+  widens the card edges and leaves the title-to-body distance at 12px.
+  
+  Measured on the rendered DOM (header's last line box to body's first line box): title + paragraph 12px,
+  title + form 12px, both also 12px with `padding="lg"`; the header carries no bottom padding. Tests in
+  `css-contract` pin the rule and guard against a header + body override.
+- e217ec8: Tooltip: the house caret is one ray of the star, softened — not the star.
+  
+  `arrow='star'` drew a five-point star under the bubble; it read as a badge glued to the tooltip rather
+  than as a pointer. The caret is now a single ray of that star, fitted to the reference tail's silhouette
+  (167 × 68 → 2.46 : 1, so 22 × 9), curves only: each side is a single cubic that leaves the bubble edge
+  on a horizontal tangent, flares into the slope and runs tangent-continuous into the quadratic cap — no
+  corner at the base and none where the side meets the point. Width profile against the reference:
+  0.015 rms across the height.
+  
+  The arrow gap follows the ray's drawn height (9px instead of 19px for the 24px star box), so the point
+  meets the trigger. `rounded` and `wedge` are unchanged.
+- 2a8d061: CodeBlock: the Copy button's icon sits in the icon slot, so the button gap separates it from the label.
+  
+  The icon was passed as a child, which lands inside `.rdk-button__label` — a span that is not a flex container —
+  so the icon and "Copy" touched. `startIcon` renders `.rdk-button__icon` beside `.rdk-button__label` inside
+  `.rdk-button__content` (gap `--rdk-space-100`, 4px).
+- 4a4cd0f: Content components measure their container, not the window.
+  
+  Seven component sheets still broke on viewport width: schedule (720px), split-view (767px), carousel (640px),
+  description-list (640px), action-button (640px), transfer-list (559px) and pagination (480px). A pager in a
+  442px column of a 1280px window still printed its range line because the window was wide. Each sheet now uses
+  a container query at the same breakpoint, guarded by `@supports (container-type: inline-size)`; the breakpoints
+  are unchanged, only what they measure is.
+  
+  A component query cannot restyle its own container, so split-view, description-list and transfer-list put the
+  narrow layout on their descendants (panes and items span all columns) and carousel sets the per-view variable on
+  its track. action-button is inline-sized, so it queries the nearest ancestor container (a page, shell pane or
+  column) rather than collapsing its own box with inline-size containment. A test greps component sheets for
+  viewport width `@media` and fails, with app-shell, page and sidebar as the shell-level allowlist.
+- 2a8d061: CreditCard: a face that reads as an object — bigger chip in its own corner, two circles, contactless arcs, a
+  hairline border with a lit rim.
+  
+  - The chip moved out of the top row into the trailing corner of the bottom row, above the two circles, and grew
+    from 30 × 22 to 44 × 34 (13% of the card's width on the 340px card): a pad and two grooves, not a badge.
+  - A hairline of the card's own ink (`color-mix`) with a lit top rim and a shaded bottom edge, so the slab has a
+    thickness instead of a flat fill.
+  - Two overlapping circles in the card's ink — a network mark that never claims a brand's colours.
+  - A contactless mark (three arcs) in the trailing corner of the top row.
+- 83c3b2a: Dialog: the corner close button sits at the top beside the title on a `dividers` panel.
+  
+  `.rdk-dialog__panel[data-dividers='true'] > :not(.rdk-dialog__header, .rdk-dialog__footer)` gave every
+  other child `margin-block: var(--rdk-space-300)` — including the absolutely positioned corner X, which
+  then landed 12px below the title it sits beside (29px from the panel's top instead of 17px). The close
+  button is excluded from the dividers' rhythm; measured on the rendered panel: title box top 17px, close
+  button top 17px.
+- 18950a8: Editable: the submit and cancel controls are square icon buttons.
+  
+  `Editable.Submit` and `Editable.Cancel` were two text buttons of different widths ("Save" / "Cancel").
+  They are now a matching pair of square icon buttons — a check and a cross — sized from the control
+  ladder (24 / 28 / 32px with `size` sm / md / lg). The words stay as the accessible name: a string child
+  (`<Editable.Submit>Save</Editable.Submit>`) or an `aria-label` names the button, the defaults are `Save`
+  and `Cancel`, and a non-string child is still rendered as the content.
+- 1aaea17: Field: one vertical rhythm for every field family.
+  
+  Seven of the ten field families stacked label, control and message with `--rdk-space-100` (4px) written by
+  hand while the `.rdk-field` stack used `--rdk-space-field-gap` (8px), so two fields side by side in a form
+  sat at different heights. select, combo-box, date-field, pin-input, tags-input, token-field and
+  scroll-field now take the field-gap token, and their labels carry the full label-md role — line-height and
+  letter-spacing included, which the `.rdk-field` label already had. Measured side by side: label top 22px
+  in both, control top 46px and 32px tall in both, description top 102px in both.
+  
+  The message under a field is one typographic role in every family too: body-sm at the body-sm line
+  height, margin 0, muted ink, with the error in `--rdk-color-fg-danger`. An invalid field turns its own
+  hint to the danger ink (`[data-invalid]` on the field root), so a consumer does not need a second element
+  to say what went wrong.
+- 34ab3aa: Label typography is one contract per size role.
+  
+  Every `__label` rule declaring a `font-size` — 21 across the component sheets, in three roles — now takes its
+  line-height, letter-spacing and font-weight from one shared class in `styles/base.css` that the part composes:
+  `.rdk-label--md` for the form label (14 rules), `.rdk-label--sm` for a caption on a mark (6), and
+  `.rdk-label--lg` for the dropzone label (1). The three properties are declared once per role instead of copied,
+  so the hardcoded `font-weight: 500` and `600`, the two literal letter-spacings and the missing declarations on
+  five labels are gone; every label gets the role's token line box and weight.
+  
+  `label-sm` and `label-lg` remain distinct roles, named as exceptions in the test. The test walks the
+  stylesheets, enumerates the 21 rules and their roles from `font-size`, and fails on a literal weight, a missing
+  declaration or a copy of the role properties in a component sheet. A mixed row of a TextField label and a
+  Select label measures both labels at top 16px with the same 15.996px line box, 0.504px tracking and 500 weight.
+- 2a8d061: Message: the avatar is centred on the name and time line instead of sitting 2px below it.
+  
+  The header is one 16px line (label-sm at 11px × 1.455); the picture was pinned to the top of the turn with a
+  2px nudge, so a 32px avatar hung below the name. It is now shifted by half a line minus half of itself
+  (`translate: 0 calc(line-height × font-size / 2 - 50%)`), whatever size the avatar is — and only when a header
+  is rendered (`:has(.rdk-message__header)`), so a headerless turn keeps the picture at the content's top. The
+  header itself centres name and time (`align-items: center`) and both carry the label-sm line height.
+- baea99d: Select and ComboBox: give the multiple popovers the shared overlay surface and right-align the multiple
+  ComboBox tick.
+  
+  The multiple popovers (`MultiSelectPopover` and `MultiComboBoxPopover`) now carry `rdk-popover` alongside their
+  own class, so they get the same border, radius, raised background and overlay shadow as the single variants
+  instead of painting transparent. The ComboBox item is a flex row, so the selected tick's `margin-inline-start:
+  auto` pushes it to the trailing edge instead of sitting next to the label.
+  
+  Rich options are documented and shown in new Storybook examples: `Persona` inside `Select.Item` and
+  `ComboBox.Item`, with `textValue` carrying the plain name so `Select.Value` and the ComboBox input show the
+  name rather than the concatenated children. `Select.Value` now renders `selectedText` by default (falling back
+  to the item's rendered children when no text value exists), plain-text `Select.Item`s derive a `textValue`, and
+  the multiple ComboBox accepts `renderItem` for rich option content.
+- f1c6b6c: Pagination: both step chevrons render at the same size.
+  
+  `IconChevronLeft` is now registered at `'sm'` beside `IconChevronDown` and `IconChevronRight`, and
+  `Pagination` passes its own `size` prop to both step icons, so Prev and Next stay matched at `md`
+  (16px) and `sm` (12px) instead of drifting when a default changes.
+- 76e6453: ProgressBar: the `info` tone, the sixth tone the rest of the system carries.
+  
+  `PROGRESS_TONES` was `neutral | accent | success | warning | danger` while Badge carries `info` too, so a
+  caller mapping a status tone onto a progress bar had to fall back to `accent`. `info` now fills with
+  `--rdk-tone-info-solid`.
+- 2a8d061: Schedule: the chip's tooltip is the system Tooltip, the dot stays on the first line when the chip wraps, and the
+  now line stays above a hovered block.
+  
+  - Month and all-day chips and the event block were spans/divs carrying a native `title` attribute — the browser's
+    own bubble, square and without the house caret. They are now React Aria `Button`s wrapped in `Tooltip.Trigger`
+    with `Tooltip.Root` (400 ms delay, as the tooltip docs ask), so the value opens on hover and on keyboard focus
+    in the system's tooltip. Button chrome is reset in CSS (`border: 0`, `font-family: inherit`, `text-align: start`).
+  - `.rdk-schedule__chip-dot` is centred on the chip's first line (`align-self: flex-start; margin-block-start:
+    calc(0.625em - 3px)`): on hover the chip goes two lines and `align-items: flex-start` left the dot at the top
+    edge. Measured: dot centre 9.88px from the chip top = first-line centre 9.88px, in one line and in two.
+  - `.rdk-schedule__now` z-index 2 → 7, above the hovered/selected block (z 6): hovering an appointment no longer
+    hides the time line. Verified with the pointer over the block: `elementsFromPoint` on the line returns the
+    now marker first.
+- 2a8d061: Schedule header: the nav controls are one joined group, and the view switcher stands 16px from it.
+  
+  - `.rdk-schedule__nav` is the group now — a single hairline around prev / today / next, one seam between
+    neighbours, outer corners at the control radius (the ActionButton group's mechanism) — instead of three
+    separate bordered boxes with a 4px gap. Focus rings draw inside the button (`outline-offset: -2px`) because
+    the group clips at its border.
+  - `.rdk-schedule__nav` carries `margin-inline-end: var(--rdk-space-200)`, so the granularity switcher sits
+    16px from the group (the header's 8px gap plus 8px). Measured in Chromium: nav→switch 16px, seam 1px,
+    buttons 32 / 42.6 / 32px wide, group 34px tall.
+- 2a8d061: ScrollArea: the scrollbar appears on hover.
+  
+  The default variant's thumb is transparent until the pointer or the keyboard is in the area (`:hover`, `:focus`,
+  `:focus-within`), and shows its tinted colour then — the gutter keeps its width, so nothing reflows. The
+  `::-webkit-scrollbar` rules carry the same reveal for Safari, which has no `scrollbar-color`. The overlay variant
+  already revealed on hover (`autoHide: 'leave'`); the docs now describe both.
+- c7099ae: Sheet: the overlay uses the same pale scrim as Dialog.
+  
+  `.rdk-sheet__overlay` painted `var(--rdk-color-overlay)` — a dark scrim (`color-mix(in oklab, #121010 40%,
+  transparent)`) — under a `blur(8px)`, so a sheet greyed the page out to charcoal while a dialog over the same
+  page used the pale relative-colour tint. It now declares the same scrim as Dialog:
+  `hsl(from var(--rdk-color-fg-default) h 30% 95% / 0.62)`, with `--rdk-color-overlay` kept as the fallback for
+  engines without relative colour. Both overlays compute to `color(srgb 0.965 0.935 0.935 / 0.62)` with the same
+  blur; `css-contract.test.ts` asserts the two sheets carry the same scrim.
+- 2a8d061: SpeechInput: the microphone is Lucide's `Mic` mark, not a capsule and an arc drawn in CSS.
+  
+  The drawn one was a 7×11 lozenge with a 5px arc under it and no stem: at 16px it read as a lozenge with a
+  smile. `IconMic` joins the internal set (`makeIcon(Mic)`), the button renders it at `md` (16px) or `sm` (12px)
+  for the small button, and the `.rdk-speech__mic::after` drawing is gone.
+- 6ca74d1: Storybook docs pages no longer print their YAML front matter.
+  
+  Every prose file in `content/docs` starts with `--- title: … ---`, which the site parses and Storybook's
+  `<Markdown>` does not: the docs page for Link opened on a literal `--- title: Link ---` paragraph. `DocPage`
+  strips the front matter before it splits the prose on the canvas markers — 150 files checked, all strip clean.
+- d9a09c5: Tabs: the enclosed variant no longer paints the sliding underline.
+  
+  `enclosed` marks the selected tab with its own pill, so rendering the indicator doubled the signal and its inline opacity write beat the stylesheet rule meant to hide it. `Tabs.List` now omits the indicator for `enclosed`; `line` and `soft` keep the sliding underline exactly as before. The list divider is already cleared on the filled variants, so no stray line remains.
+- 0c0bc09: Timeline: the time, the dot and the title share one line.
+  
+  Each column carried its own `line-height: normal` and the dot its own 6px offset, so the three centres landed
+  at 8.6px, 11px and 7.2px from the top of the row. The time and the title now take their role's line height
+  (label-sm at 11px and label-md at 12px both come to 16px in the type scale) and the dot is centred in that
+  line box (`margin-block-start: calc((line-height × font-size − 10px) / 2)`). Measured: time centre 37.5px,
+  dot centre 37.98px, title centre 37.0px.
+- 8d8e5e2: Tooltip: the `arrow` prop is documented — its three shapes, the default and the gap each one leaves.
+  
+  `star` (default) is one softened ray of the star, 22 × 9; `rounded` is the rotated square; `wedge` is the
+  small triangular pointer. The gaps are 9px, 9px and 5px, the drawn height of each shape.
+- @patricktabar/redrick-tokens@0.31.0
+
 ## 0.30.0
 
 ### Minor Changes

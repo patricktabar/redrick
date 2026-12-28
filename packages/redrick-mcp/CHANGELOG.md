@@ -1,5 +1,71 @@
 # @patricktabar/redrick-mcp
 
+## 0.31.0
+
+### Minor Changes
+
+- 4ef95f2: `status` now says what a family **is**: `built` (it exports parts) or `tested` (it also has its own
+  `packages/redrick-react/test/<id>.test.tsx`). The old vocabulary (`planned` / `styled`) is gone — a
+  family with no documented CSS variables was reading as "not built", so 52 of 106 families looked like
+  they did not exist.
+  
+  Documented CSS variables stay where they already were: `vars` on the family, `variables` in
+  `get_family`. An empty list is a documentation statement, independent of status: `page` reports
+  `status: 'built'` with `vars: []`, and the two fields disagreeing is the correct state.
+  
+  `plan_page` now blocks a slot only when **no family fills it** (`no family exists for this slot yet`);
+  it no longer blocks a slot because its families are `planned`. A dashboard plan returns `Page.Header`
+  unblocked. `list_families` describes and filters the new vocabulary (`built | tested`), and the
+  coverage gate counts built/tested families instead of styled. A new inventory snapshot, `0.31.0.json`,
+  records the 67 tested / 39 built split without rewriting the older snapshots; the loader picks the
+  newest snapshot for diffs.
+
+### Patch Changes
+
+- 829c8ed: `plan_page`: a match needs a curated keyword, and the intent lists are parsed as the word lists they are.
+  
+  - `intent:` was read with the comma splitter, so every list arrived as one string of spaces and `intentHits` was always 0: the archetype was chosen by prose alone. The line is now split on whitespace.
+  - A match requires an `intent:` keyword or a word from the pattern's name (`intentHits + nameHits > 0`); a body-only score returns `matched: null` with the alternatives and the words the matcher read (`no pattern keyword matched — the intent words were: …`). An Italian intent no longer returns a confident English archetype.
+  - Name hits compare whole words of the pattern's name, not substrings (`per` matched `operate`).
+  - Curated lists grew for the verbs these pages are asked for: `record` — review, approve, send, share, edit, close, archive, quote, client; `admin-table` — filter, sort, select, export; `auth` — sign.
+  - The tool description and `guides/composition` say the matcher reads English keywords.
+- Updated dependencies [2a8d061]
+- Updated dependencies [a789af9]
+- Updated dependencies [e7996b6]
+- Updated dependencies [5cb9321]
+- Updated dependencies [cf37cd9]
+- Updated dependencies [882514b]
+- Updated dependencies [e217ec8]
+- Updated dependencies [2a8d061]
+- Updated dependencies [4a4cd0f]
+- Updated dependencies [2a8d061]
+- Updated dependencies [83c3b2a]
+- Updated dependencies [18950a8]
+- Updated dependencies [1aaea17]
+- Updated dependencies [34ab3aa]
+- Updated dependencies [4ef95f2]
+- Updated dependencies [2a8d061]
+- Updated dependencies [baea99d]
+- Updated dependencies [f1c6b6c]
+- Updated dependencies [76e6453]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [c7099ae]
+- Updated dependencies [2a8d061]
+- Updated dependencies [6ca74d1]
+- Updated dependencies [d9a09c5]
+- Updated dependencies [2a8d061]
+- Updated dependencies [4b8de2e]
+- Updated dependencies [4ac9748]
+- Updated dependencies [0c0bc09]
+- Updated dependencies [8d8e5e2]
+  - @patricktabar/redrick-react@0.31.0
+  - @patricktabar/redrick-themes@0.31.0
+  - @patricktabar/redrick-tokens@0.31.0
+
 ## 0.30.0
 
 ### Patch Changes

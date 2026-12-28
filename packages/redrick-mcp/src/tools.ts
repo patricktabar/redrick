@@ -585,10 +585,11 @@ export const handlers = {
       .map((pattern) => {
         const intentHits = pattern.intent.filter((keyword) => words.includes(keyword)).length;
         const bodyHits = words.filter((word) => pattern.body.toLowerCase().includes(word)).length;
-        const nameHits = words.filter((word) => pattern.name.toLowerCase().includes(word)).length;
+        const nameWords = pattern.name.toLowerCase().split(/[^a-z0-9]+/);
+        const nameHits = words.filter((word) => nameWords.includes(word)).length;
         // Curated routing words outrank prose: a domain term ("deploys") should beat a word that appears
         // in six pattern files only because every page has it.
-        return { pattern, score: intentHits * 5 + nameHits * 3 + Math.min(bodyHits, 3) };
+        return { pattern, intentHits, nameHits, score: intentHits * 5 + nameHits * 3 + Math.min(bodyHits, 3) };
       })
       .sort((a, b) => b.score - a.score);
 
@@ -601,6 +602,21 @@ export const handlers = {
         matched: null,
         alternatives,
         note: 'nothing matched — this is a composition the system does not have a pattern for. Build from Guides/Composition and add the pattern when it settles.',
+      });
+    }
+
+    /*
+     * A match needs a curated hit — an `intent:` keyword or the pattern's own name. Prose is shared by every
+     * pattern (six mention "list", all of them mention "the page"), so a body-only score is noise that used
+     * to declare a match: an Italian intent, which matches no English keyword, came back as a confident
+     * archetype chosen by two incidental words. The intent lists are English; say so instead of guessing.
+     */
+    if (best.intentHits + best.nameHits === 0) {
+      return asText({
+        intent,
+        matched: null,
+        alternatives,
+        note: `no pattern keyword matched — the intent words were: ${words.join(', ')}. Patterns are matched on English keywords, so a non-English intent returns no match rather than a wrong one.`,
       });
     }
 

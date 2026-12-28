@@ -1,6 +1,6 @@
 # Auth — sign in, sign up, reset
 
-intent: auth login signin signup register password reset forgot verify otp one time code sso session
+intent: auth login sign signin signup register password reset forgot verify otp one time code sso session
 when: the user has no session and needs one. The page has exactly one job and no navigation.
 priority: the field the user must fill, then the one action, then the alternative (another provider, another mode).
 sections:

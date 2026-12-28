@@ -1,5 +1,43 @@
 # @patricktabar/redrick-data-table
 
+## 0.31.0
+
+### Patch Changes
+
+- Updated dependencies [2a8d061]
+- Updated dependencies [a789af9]
+- Updated dependencies [e7996b6]
+- Updated dependencies [5cb9321]
+- Updated dependencies [cf37cd9]
+- Updated dependencies [882514b]
+- Updated dependencies [e217ec8]
+- Updated dependencies [2a8d061]
+- Updated dependencies [4a4cd0f]
+- Updated dependencies [2a8d061]
+- Updated dependencies [83c3b2a]
+- Updated dependencies [18950a8]
+- Updated dependencies [1aaea17]
+- Updated dependencies [34ab3aa]
+- Updated dependencies [4ef95f2]
+- Updated dependencies [2a8d061]
+- Updated dependencies [baea99d]
+- Updated dependencies [f1c6b6c]
+- Updated dependencies [76e6453]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [2a8d061]
+- Updated dependencies [c7099ae]
+- Updated dependencies [2a8d061]
+- Updated dependencies [6ca74d1]
+- Updated dependencies [d9a09c5]
+- Updated dependencies [2a8d061]
+- Updated dependencies [0c0bc09]
+- Updated dependencies [8d8e5e2]
+  - @patricktabar/redrick-react@0.31.0
+  - @patricktabar/redrick-tokens@0.31.0
+
 ## 0.30.0
 
 ### Patch Changes

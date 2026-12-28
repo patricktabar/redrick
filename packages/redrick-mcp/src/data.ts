@@ -412,7 +412,8 @@ export function loadPatterns(): DesignPattern[] {
       found.push({
         id: file.replace(/\.md$/, ''),
         name,
-        intent: list('intent'),
+        // The intent line is a word list separated by spaces (`intent: record detail review send`), not commas.
+        intent: field('intent').split(/\s+/).filter(Boolean),
         when: field('when'),
         priority: field('priority'),
         sections: block('sections', /^\d+\.\s+/),

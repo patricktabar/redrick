@@ -1,6 +1,6 @@
 # Admin table — a collection you operate on
 
-intent: admin table bulk actions manage rows operators moderation queue jobs users accounts audit
+intent: admin table bulk actions manage rows operators moderation queue jobs users accounts audit filter sort select export
 when: the user acts on many records at once, and the table is the work surface rather than the index.
 priority: the selection state first (it decides every action), then the columns that identify a row, then the actions.
 sections:
