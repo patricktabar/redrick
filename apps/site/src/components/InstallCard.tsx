@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import snippets from '../../../../content/install-snippets.json';
 import styles from './InstallCard.module.css';
 
@@ -92,14 +92,14 @@ export function InstallCard({ snippet = 'core' }: { snippet?: string }) {
 
   const lines = buildLines(manager, steps);
 
-  const copy = useCallback(() => {
+  const copy = () => {
     const text = copyText(buildLines(manager, steps));
     void navigator.clipboard?.writeText(text).then(() => {
       setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1600);
     });
-  }, [manager, steps]);
+  };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
