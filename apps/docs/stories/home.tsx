@@ -67,15 +67,32 @@ export function Hero() {
         framework, a build plugin or a class name.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-        <a href='?path=/docs/guides-integration--docs' style={buttonStyle(true)}>
-          Install it
+        <a href={storyHref('/docs/guides-getting-started--docs')} target='_top' style={buttonStyle(true)}>
+          Getting started
         </a>
-        <a href='?path=/docs/foundations-color--docs' style={buttonStyle(false)}>
+        <a href={storyHref('/docs/foundations-color--docs')} target='_top' style={buttonStyle(false)}>
           See the foundations
         </a>
       </div>
     </section>
   );
+}
+
+/**
+ * The manager page at `path`. The docs render inside the preview iframe, so a bare `?path=` would navigate
+ * the iframe to the manager's URL: the top window is the manager, and its URL is this page with the query
+ * replaced — same origin, same folder, so a static Storybook under a subpath keeps working.
+ */
+function storyHref(path: string): string {
+  const fallback = `?path=${path}`;
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const url = new URL(window.top?.location.href ?? window.location.href);
+    url.search = `?path=${path}`;
+    return url.href;
+  } catch {
+    return fallback;
+  }
 }
 
 function buttonStyle(primary: boolean) {
@@ -97,6 +114,7 @@ function Card({ title, children, href }: { title: string; children: ReactNode; h
   return (
     <a
       href={href}
+      target='_top'
       style={{
         display: 'grid',
         gap: 6,
@@ -119,17 +137,17 @@ export function StartHere() {
     <section style={{ display: 'grid', gap: 14, padding: 'var(--rdk-space-500) 0' }}>
       <h2 style={sectionTitle}>Start here</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
-        <Card title='Integration' href='?path=/docs/guides-integration--docs'>
+        <Card title='Integration' href={storyHref('/docs/guides-integration--docs')}>
           Six stylesheets in a fixed order, one attribute on <code>&lt;html&gt;</code>, and the boundary
           that trips people up.
         </Card>
-        <Card title='Theming' href='?path=/docs/guides-theming--docs'>
+        <Card title='Theming' href={storyHref('/docs/guides-theming--docs')}>
           How a theme is derived, what a preset changes, and how to build one from two brand colours.
         </Card>
-        <Card title='Composition' href='?path=/docs/guides-composition--docs'>
+        <Card title='Composition' href={storyHref('/docs/guides-composition--docs')}>
           What the parts of a family are, and the rules that keep a new one from being a second Button.
         </Card>
-        <Card title='For agents' href='?path=/docs/guides-agent-integration-mcp--docs'>
+        <Card title='For agents' href={storyHref('/docs/guides-agent-integration-mcp--docs')}>
           The MCP server: fourteen tools over the registry, the tokens and the theme generator.
         </Card>
       </div>
@@ -383,11 +401,11 @@ export function HeroGraphic({ kind }: { kind: 'ascii' | 'image' }) {
           behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <a href='?path=/docs/guides-integration--docs' style={buttonStyle(true)}>
-            Install it
+          <a href={storyHref('/docs/guides-getting-started--docs')} target='_top' style={buttonStyle(true)}>
+            Getting started
           </a>
-          <a href='?path=/docs/guides-packages-and-the-repository--docs' style={buttonStyle(false)}>
-            How it is built
+          <a href={storyHref('/docs/guides-packages-and-the-repository--docs')} target='_top' style={buttonStyle(false)}>
+            Find out more
           </a>
         </div>
       </div>
@@ -491,11 +509,11 @@ export function HeroField({ kind, opacity }: { kind: 'ascii' | 'image'; opacity:
           is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <a href='?path=/docs/guides-integration--docs' style={buttonStyle(true)}>
-            Install it
+          <a href={storyHref('/docs/guides-getting-started--docs')} target='_top' style={buttonStyle(true)}>
+            Getting started
           </a>
-          <a href='?path=/docs/guides-packages-and-the-repository--docs' style={buttonStyle(false)}>
-            How it is built
+          <a href={storyHref('/docs/guides-packages-and-the-repository--docs')} target='_top' style={buttonStyle(false)}>
+            Find out more
           </a>
         </div>
       </div>
@@ -627,11 +645,11 @@ export function HeroFinal({ artTone = '#d9ccc3', artSize = 9 }: { artTone?: stri
           is React Aria&rsquo;s and whose surface is a stylesheet you can read.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBlockStart: 'var(--rdk-space-200)' }}>
-          <a href='?path=/docs/guides-integration--docs' style={buttonStyle(true)}>
-            Install it
+          <a href={storyHref('/docs/guides-getting-started--docs')} target='_top' style={buttonStyle(true)}>
+            Getting started
           </a>
-          <a href='?path=/docs/guides-packages-and-the-repository--docs' style={buttonStyle(false)}>
-            How it is built
+          <a href={storyHref('/docs/guides-packages-and-the-repository--docs')} target='_top' style={buttonStyle(false)}>
+            Find out more
           </a>
         </div>
       </div>
@@ -811,11 +829,11 @@ export function HeroBand() {
             behaviour is React Aria&rsquo;s and whose surface is a stylesheet you can read.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBlockStart: 'var(--rdk-space-200)' }}>
-            <a href='?path=/docs/guides-integration--docs' style={buttonStyle(true)}>
-              Install it
+            <a href={storyHref('/docs/guides-getting-started--docs')} target='_top' style={buttonStyle(true)}>
+              Getting started
             </a>
-            <a href='?path=/docs/guides-packages-and-the-repository--docs' style={buttonStyle(false)}>
-              How it is built
+            <a href={storyHref('/docs/guides-packages-and-the-repository--docs')} target='_top' style={buttonStyle(false)}>
+              Find out more
             </a>
           </div>
         </div>
