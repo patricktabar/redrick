@@ -9,14 +9,12 @@ order that works, with the three setups people actually use.
 
 ## Install
 
-```bash
-pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-# add what you use
-pnpm add @patricktabar/redrick-react-charts @patricktabar/redrick-data-table @patricktabar/redrick-formats
-```
+<!-- install: core -->
 
 React 19 is a peer dependency. Every family is imported by subpath (`@patricktabar/redrick-react/button`),
-so a page pays for the components it renders and nothing else.
+so a page pays for the components it renders and nothing else. Add the rest when you use them:
+
+<!-- install: extras -->
 
 ## The stylesheet order
 

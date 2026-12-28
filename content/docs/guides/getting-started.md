@@ -10,19 +10,15 @@ that works.
 
 ## 1. Install
 
-```bash
-pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-# add what you use
-pnpm add @patricktabar/redrick-react-charts @patricktabar/redrick-data-table @patricktabar/redrick-formats
-```
+<!-- install: core -->
 
 React 19 is a peer dependency. Every family is its own subpath (`@patricktabar/redrick-react/button`), so a
-page pays for the components it renders and nothing else. If an agent writes the code, add the two documents it
-reads first:
+page pays for the components it renders and nothing else. The last line writes `AGENTS.md` and `DESIGN.md` into
+your repository — the two files an agent reads before it writes its first component.
 
-```bash
-npx -y @patricktabar/redrick-agents init
-```
+Add the rest when you use them:
+
+<!-- install: extras -->
 
 ## 2. Import the stylesheets, in this order
 

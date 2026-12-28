@@ -58,13 +58,11 @@ second copy to fall out of date, and a guard in the build fails when someone tri
 
 ## Install
 
-```bash
-npm i @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-npx -y @patricktabar/redrick-agents init
-```
+<!-- install: start -->
 
 The second command writes `AGENTS.md` and `DESIGN.md` into your repository — the two files an agent reads before
-it writes its first component, and the reason it can ask the catalogue instead of guessing.
+it writes its first component, and the reason it can ask the catalogue instead of guessing. The third serves the
+catalogue over MCP.
 
 **Getting started** is the walk-through: the stylesheets in order, the theme attribute on `<html>`, and
 `<RedrickDevTools>` mounted at the root in development — it prints the console watermark and opens the inspection

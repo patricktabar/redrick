@@ -1,0 +1,18 @@
+{
+  "core": [
+    { "install": ["@patricktabar/redrick-react", "@patricktabar/redrick-tokens", "@patricktabar/redrick-fonts"] },
+    { "run": ["@patricktabar/redrick-agents", "init"] }
+  ],
+  "extras": [
+    { "install": ["@patricktabar/redrick-react-charts", "@patricktabar/redrick-data-table", "@patricktabar/redrick-formats"] }
+  ],
+  "mcp": [
+    { "run": ["@patricktabar/redrick-mcp"] },
+    { "run": ["@patricktabar/redrick-agents", "init"] }
+  ],
+  "start": [
+    { "install": ["@patricktabar/redrick-react", "@patricktabar/redrick-tokens", "@patricktabar/redrick-fonts"] },
+    { "run": ["@patricktabar/redrick-agents", "init"] },
+    { "run": ["@patricktabar/redrick-mcp"] }
+  ]
+}
