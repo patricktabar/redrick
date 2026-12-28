@@ -38,6 +38,48 @@
     color: inherit;
   }
 
+  /*
+   * Native widget chrome off on every field control.
+   *
+   * `appearance: auto` is the browser drawing its own field, and Safari and Firefox keep doing it on an `<input>`
+   * even after the border and background are ours — a native bezel with an inset shadow. That is why a TextField
+   * looked shadowed on its fill while a Select trigger (a `<button>`) was flat: the shadow was never a token, it
+   * was the UA stylesheet, and Chromium hides the difference. One list, one place, so the field surface is the
+   * same in every browser and every family — text, number, date, search, combobox, select, textarea, pin, tags,
+   * token, editable, colour.
+   */
+  :where(
+      .rdk-field__control,
+      .rdk-field__control--multiline,
+      .rdk-field__group,
+      .rdk-select__trigger,
+      .rdk-combobox__group,
+      .rdk-combobox__input,
+      .rdk-number__group,
+      .rdk-number__input,
+      .rdk-date__group,
+      .rdk-date__input,
+      .rdk-date__segment,
+      .rdk-datepicker__group,
+      .rdk-datepicker__input,
+      .rdk-search__group,
+      .rdk-search__input,
+      .rdk-pin__input,
+      .rdk-prompt__field,
+      .rdk-prompt__textarea,
+      .rdk-tags-input__entry,
+      .rdk-token-field__input,
+      .rdk-editable__control,
+      .rdk-editable__input,
+      .rdk-color__field,
+      .rdk-color__group,
+      .rdk-color__input,
+      .rdk-color__trigger
+    ) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   [hidden] {
     display: none !important;
   }
