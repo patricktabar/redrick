@@ -259,3 +259,24 @@ body {
   background: var(--rdk-color-bg-sunken, #faf6f4);
   font-size: 0.875rem;
 }
+
+/* ── code blocks ───────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * The copy and word-wrap buttons. Docusaurus sizes them around an 18px icon with 0.4rem padding — a 33 × 34px
+ * tile with a light border on a dark block, which read as a button the size of the line height. The same control
+ * at 24px with a 14px icon: still a 24px hit target, no longer a tile.
+ *
+ * `.theme-code-block button.clean-btn` (0,2,1) beats Docusaurus's `.buttonGroup button` (0,1,1) without
+ * `!important`; the hashed `buttonGroup_…` class is not a stable selector, the element is.
+ */
+.theme-code-block button.clean-btn {
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.theme-code-block button.clean-btn svg,
+.theme-code-block button.clean-btn span[class*='copyButtonIcons'] {
+  width: 14px;
+  height: 14px;
+}
