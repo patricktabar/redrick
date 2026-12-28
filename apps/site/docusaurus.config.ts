@@ -79,14 +79,18 @@ const config: Config = {
         ...(publishedVersions.length
           ? [{type: 'docsVersionDropdown' as const, position: 'left' as const, dropdownActiveClassDisabled: true}]
           : []),
-        { to: '/studio', label: 'Studio', position: 'left' },
+        // The right-hand cluster is where you leave the docs: Studio, the workshop and the repository. They were
+        // mixed into the reading items on the left — Studio sat between the version dropdown and Storybook as if
+        // it were another page of the guide. An item that opens an app or a repository belongs at the edge, with
+        // the other doors.
+        { to: '/studio', label: 'Studio', position: 'right', className: 'navbar__studio' },
         // The workshop is hosted beside the docs (see prepare.mjs), so the manager is reachable when not on the box
         // that builds it. The URL is absolute because Docusaurus validates `href` against its own routes: a
         // same-origin path to a static tree it does not own reads as a broken link, and it is not one.
         {
           href: 'https://patricktabar.github.io/redrick/storybook/',
           label: 'Storybook',
-          position: 'left',
+          position: 'right',
           target: '_blank',
         },
         {
