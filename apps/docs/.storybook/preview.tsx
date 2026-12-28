@@ -2,7 +2,7 @@ import '@patricktabar/redrick-fonts/inter.css';
 import '@patricktabar/redrick-fonts/serif.css';
 import '@patricktabar/redrick-fonts/mono.css';
 import '@patricktabar/redrick-react/styles.css';
-import { printBanner } from '@patricktabar/redrick-react/devtools';
+import { printBanner, RedrickDevTools } from '@patricktabar/redrick-react/devtools';
 import '@patricktabar/redrick-tokens/themes/index.css';
 import '@patricktabar/redrick-tokens/density.css';
 import presets from '@patricktabar/redrick-tokens/presets.json';
@@ -32,7 +32,7 @@ let bannerPrinted = false;
  * never reviewed in one theme by accident, and adding a preset needs no change here.
  */
 const preview = {
-  initialGlobals: { theme: 'redrick-light', lang: 'it' },
+  initialGlobals: { theme: 'redrick-light', lang: 'it', devtools: 'off' },
   globalTypes: {
     lang: {
       name: 'Language',
@@ -56,6 +56,19 @@ const preview = {
           value: variant.id,
           title: `${familyName(variant.family)} · ${variant.scheme}`,
         })),
+        showName: true,
+        dynamicTitle: true,
+      },
+    },
+    devtools: {
+      name: 'Devtools',
+      description: 'Mount RedrickDevTools around the story',
+      toolbar: {
+        icon: 'wrench',
+        items: [
+          { value: 'off', title: 'Off' },
+          { value: 'on', title: 'On' },
+        ],
         showName: true,
         dynamicTitle: true,
       },
@@ -99,13 +112,27 @@ const preview = {
       const onCard =
         typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cardTile') === '1';
 
-      const story = (
+      const page = (
         <RealCopyProvider lang={lang}>
           {/* The language is not only the strings: a date and a currency format with it. */}
           <I18nProvider locale={lang === 'it' ? 'it-IT' : 'en-US'}>
             <Story />
           </I18nProvider>
         </RealCopyProvider>
+      );
+
+      // The toolbar's Devtools switch mounts the real window around the story: `force` because a built
+      // Storybook is a production bundle, `hideBanner` because the decorator already printed the watermark.
+      const withDevtools = (context.globals.devtools as string) === 'on';
+      const story = withDevtools ? (
+        <RedrickDevTools
+          force
+          hideBanner
+        >
+          {page}
+        </RedrickDevTools>
+      ) : (
+        page
       );
 
       if (!onCard) return story;
@@ -143,13 +170,14 @@ const preview = {
     },
     /*
      * The component groups are a reading order, not an alphabet: you meet a Button before you meet the
-     * Overlay it opens. Foundations and Guides stay on top, Charts after Data & AI.
+     * Overlay it opens. Foundations opens with Redrick — the landing page — then the token pages; Guides and
+     * Patterns sit at the bottom, Charts after Data & AI.
      */
     options: {
       storySort: {
         order: [
-          'Home',
           'Foundations',
+          ['Redrick', 'Color', 'Elevation & Motion', 'Spacing & Radius', 'Typography', 'Z-index'],
           'Actions',
           'Forms',
           'Pickers',
