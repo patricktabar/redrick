@@ -39,6 +39,10 @@ component invents a colour.
 Remove the colour and the ladder must still read as a hierarchy: solid is a filled block, soft is a tinted
 block, surface has a border, outline has only a border, ghost is text. That is what this next canvas proves.
 
+Soft walks two steps of its own ramp — 5 into 3, where the fill token sits — instead of laying neutral
+ink over the tint. Ink over a pale fill carries a third of the chroma the hue has at that lightness
+(0.0225 against 0.0787 on accent), which is why a soft accent button used to read grey rather than deep.
+
 <Canvas name="EmphasisMatrixGreyscale" family="button" />
 
 ## Icon-only
@@ -75,9 +79,21 @@ one, and the user cannot tell whether it will come back.
 
 ## Gradient fill
 
-`emphasis='gradient'` fills the button with two stops of its tone's ramp — accent by default, and any
-tone that has a ramp. The stops are semantic tokens (`--rdk-gradient-<tone>-from/to`), so a theme
-moves the button with it; no component knows a hex.
+`emphasis='gradient'` is a glass capsule: the tone at step 9 under a hair of black at the top, a rim that
+is itself a gradient (bright top-left, gone at mid-run, bright bottom-right, painted in the 1px border box
+with `background-clip: border-box`), a glow inside the bottom edge and a breath of a neighbouring family
+at the top right — accent into warning, danger into warning, success into info, warning into danger, info
+into accent, neutral into a lighter neutral. The neighbour stays warm on purpose: accent into info gave a
+blue corner on a red capsule that read as a foreign colour rather than as depth.
+
+Ink flips by scheme — white in light, near-black in dark — because `--rdk-gradient-on` is `neutral-1`.
+Step 9 is the lightest stop available: white ink on step 8 measures 4.04:1 and on step 7 2.69:1.
+Measured on the rendered sheet at 2×, white on the capsule floor never drops below 6.3:1 (accent 6.83,
+neutral 6.34, danger 10.79) and dark-scheme ink clears 5.5:1 on every tone.
+
+The button does not use `data-rdk-gradient` to do it. That attribute means a decorative wash on a
+surface (`accent | aurora | mesh | scrim`), and a button carrying `data-rdk-gradient='accent'` matched
+both rules at once.
 
 ```tsx
 <Button emphasis='gradient'>Upgrade plan</Button>
