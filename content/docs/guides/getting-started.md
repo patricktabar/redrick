@@ -93,6 +93,6 @@ contract is the variable.
 
 - **[Integration](/docs/guides/integration/)** — the full stylesheet order, RSC, Next.js, Vite, Remix.
 - **[Theming](/docs/guides/theming/)** — presets, the generator, `data-rdk-theme` at runtime.
-- **[Devtools](/docs/guides/devtools/)** — the window, the watermark, the DOM helpers.
+- **[Devtools](../devtools/)** — the window, the watermark, the DOM helpers.
 - **[Components](/docs/components)** — a family at a time: parts, usage, and the rules it keeps.
 - **[MCP](/docs/mcp)** — the same knowledge, answerable by an agent.

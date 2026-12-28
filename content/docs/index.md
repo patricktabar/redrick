@@ -73,9 +73,9 @@ production build it renders nothing but your app.
 
 ## Where to go next
 
-- **[Getting started](/docs/guides/getting-started/)** — install, stylesheets, the devtools window, a first component.
+- **[Getting started](guides/getting-started/)** — install, stylesheets, the devtools window, a first component.
 - **[Integration](/docs/guides/integration/)** — the stylesheet order in full, RSC, Next.js, Vite, Remix.
-- **[Devtools](/docs/guides/devtools/)** — the inspection window, the watermark, the DOM helpers.
+- **[Devtools](guides/devtools/)** — the inspection window, the watermark, the DOM helpers.
 - **[Components](/docs/components)** — a family at a time: parts, usage, and the rules it keeps.
 - **[MCP](/docs/mcp)** — the ten tools, how to install them, and what they answer.
 - **[Studio](/studio)** — the theme generator, live, with contrast measured before you commit.
