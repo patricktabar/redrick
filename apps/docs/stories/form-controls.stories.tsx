@@ -24,11 +24,21 @@ type Story = StoryObj<typeof meta>;
 const sizes = ['sm', 'md', 'lg'] as const;
 const cities = ['Amsterdam', 'Berlin', 'Copenhagen'];
 
-const cell: React.CSSProperties = { display: 'grid', gap: 'var(--rdk-space-100)', minInlineSize: '11rem' };
+/**
+ * The matrix is a table, not a list of forms: one row per control, one column per size, hairlines between rows.
+ * The label column and the three size columns share one grid template so the header sits exactly over the
+ * controls; the container scrolls sideways instead of squeezing a date range under its neighbour.
+ */
+const GRID = '9.5rem repeat(3, minmax(17rem, 1fr))';
+
+const cell: React.CSSProperties = { display: 'grid', gap: 'var(--rdk-space-100)', minInlineSize: 0 };
 const label: React.CSSProperties = {
+  fontFamily: 'var(--rdk-font-family-sans)',
   fontSize: 11,
+  fontWeight: 600,
   textTransform: 'uppercase',
-  letterSpacing: '0.05em',
+  letterSpacing: '0.06em',
+  lineHeight: '18px',
   color: 'var(--rdk-color-fg-muted)',
 };
 
@@ -36,19 +46,31 @@ function Row({
   title,
   name,
   children,
+  last = false,
 }: {
   title: string;
   name: string;
   children: (size: (typeof sizes)[number]) => React.ReactNode;
+  last?: boolean;
 }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '9rem repeat(3, 1fr)', gap: 'var(--rdk-space-400)', alignItems: 'start' }}>
-      <div style={{ ...label, paddingBlockStart: 'var(--rdk-space-200)' }}>{title}</div>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: GRID,
+        gap: 'var(--rdk-space-400)',
+        alignItems: 'start',
+        paddingBlock: 'var(--rdk-space-400)',
+        borderBlockEnd: last ? undefined : '1px solid var(--rdk-color-border-subtle)',
+      }}
+    >
+      <div style={{ ...label, paddingBlockStart: 1 }}>{title}</div>
       {sizes.map((size) => (
         <div
           key={size}
           data-control={name}
           data-size={size}
+          style={cell}
         >
           {children(size)}
         </div>
@@ -59,18 +81,27 @@ function Row({
 
 export const AllSizes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--rdk-space-500)', justifyItems: 'start' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '9rem repeat(3, 1fr)', gap: 'var(--rdk-space-400)' }}>
-        <span />
-        {sizes.map((size) => (
-          <span
-            key={size}
-            style={label}
-          >
-            {size}
-          </span>
-        ))}
-      </div>
+    <div style={{ overflowX: 'auto', maxInlineSize: '100%' }}>
+      <div style={{ display: 'grid', minInlineSize: '62rem', maxInlineSize: '74rem' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: GRID,
+            gap: 'var(--rdk-space-400)',
+            paddingBlockEnd: 'var(--rdk-space-300)',
+            borderBlockEnd: '1px solid var(--rdk-color-border-default)',
+          }}
+        >
+          <span style={{ ...label, color: 'var(--rdk-color-fg-subtle)' }}>control</span>
+          {sizes.map((size) => (
+            <span
+              key={size}
+              style={label}
+            >
+              {size}
+            </span>
+          ))}
+        </div>
 
       <Row title='Text field' name='text-field'>
         {(size) => (
@@ -238,7 +269,7 @@ export const AllSizes: Story = {
         )}
       </Row>
 
-      <Row title='Switch' name='switch'>
+      <Row title='Switch' name='switch' last>
         {(size) => (
           <Switch
             size={size}
@@ -248,6 +279,7 @@ export const AllSizes: Story = {
           </Switch>
         )}
       </Row>
+      </div>
     </div>
   ),
 };
