@@ -80,6 +80,44 @@ export const Disabled: Story = {
   ),
 };
 
+export const Invalid: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxWidth: 320 }}>
+      <Select.Root isInvalid>
+        <Select.Label>Country</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Error>Choose a country</Select.Error>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='it'>Italy</Select.Item>
+            <Select.Item id='fr'>France</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+      <Select.Root
+        selectionMode='multiple'
+        isInvalid
+        items={[
+          { id: 'a', label: 'Cantiere' },
+          { id: 'b', label: 'Fornitori' },
+        ]}
+      >
+        <Select.Label>Categories</Select.Label>
+        <Select.Trigger>Categories</Select.Trigger>
+        <Select.Error>Pick at least one category</Select.Error>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='a'>Cantiere</Select.Item>
+            <Select.Item id='b'>Fornitori</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    </div>
+  ),
+};
+
 /** The select of a real form: a long option set, a chosen value and the hint that explains it. */
 function SelectRealContent() {
   const copy = useRealCopy();

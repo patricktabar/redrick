@@ -22,6 +22,7 @@ export interface MultiSelectItem {
 interface MultiSelectContextValue {
   fieldId: string;
   labelId: string;
+  errorId: string;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   listRef: React.RefObject<HTMLDivElement | null>;
   registerTrigger: (node: HTMLButtonElement | null) => void;
@@ -33,6 +34,7 @@ interface MultiSelectContextValue {
   items: MultiSelectItem[];
   placeholder: ReactNode;
   isDisabled?: boolean;
+  isInvalid?: boolean;
   removeLabel?: TagRemoveLabel;
 }
 
@@ -49,6 +51,7 @@ export interface MultiSelectRootProps {
   defaultSelectedKeys?: Iterable<Key>;
   onSelectionChange?: (keys: Set<Key>) => void;
   isDisabled?: boolean;
+  isInvalid?: boolean;
   size?: ControlSize;
   removeLabel?: TagRemoveLabel;
   className?: string;
@@ -71,6 +74,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
     defaultSelectedKeys,
     onSelectionChange,
     isDisabled,
+    isInvalid,
     size = 'md',
     removeLabel,
     className,
@@ -105,6 +109,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
       value={{
         fieldId,
         labelId: `${fieldId}-label`,
+        errorId: `${fieldId}-error`,
         triggerRef,
         listRef,
         registerTrigger,
@@ -116,6 +121,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
         items,
         placeholder,
         isDisabled,
+        isInvalid,
         removeLabel,
       }}
     >
@@ -125,6 +131,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
         className={cx('rdk-select', 'rdk-select--multiple', className)}
         data-size={size}
         data-disabled={isDisabled ? '' : undefined}
+        data-invalid={isInvalid ? 'true' : undefined}
         data-open={isOpen ? '' : undefined}
       >
         {children}
@@ -189,6 +196,12 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
         <RACButton
           ref={(node: HTMLButtonElement | null) => {
             multi.registerTrigger(node);
+            // React Aria's Button drops `aria-invalid` in filterDOMProps, so the invalid state is written on the
+            // node itself; the message is referenced through `aria-describedby`, as FieldError wires it in single.
+            if (node) {
+              if (multi.isInvalid) node.setAttribute('aria-invalid', 'true');
+              else node.removeAttribute('aria-invalid');
+            }
             if (typeof ref === 'function') (ref as (value: HTMLButtonElement | null) => void)(node);
             else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
           }}
@@ -198,8 +211,10 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
           aria-haspopup='listbox'
           aria-expanded={multi.isOpen}
           aria-labelledby={multi.labelId}
+          aria-describedby={multi.isInvalid ? multi.errorId : undefined}
           aria-controls={multi.listRef.current?.id}
           data-rdk-part={markedName('rdk-select__trigger')}
+          data-invalid={multi.isInvalid ? 'true' : undefined}
           className={cx('rdk-select__trigger', 'rdk-select__trigger--summary', className)}
           onPress={() => multi.setOpen(!multi.isOpen)}
           {...props}

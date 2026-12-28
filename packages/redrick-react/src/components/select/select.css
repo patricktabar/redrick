@@ -83,6 +83,14 @@
     color: var(--rdk-color-fg-default);
   }
 
+  /* The message under the trigger is the shared field role: body-sm at the body-sm line height, danger ink. */
+  .rdk-select__error {
+    margin: 0;
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+    color: var(--rdk-color-fg-danger);
+  }
+
   .rdk-select__trigger {
     display: flex;
     align-items: center;
@@ -111,6 +119,11 @@
   .rdk-select__trigger[data-focus-visible] {
     border-color: var(--rdk-color-focus-ring);
     box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
+  }
+
+  /* The same rule the TextField control carries: an invalid field is the danger border, after focus so it wins. */
+  .rdk-select__trigger[data-invalid] {
+    border-color: var(--rdk-tone-danger-border);
   }
 
   .rdk-select__trigger[data-placeholder] .rdk-select__value {
