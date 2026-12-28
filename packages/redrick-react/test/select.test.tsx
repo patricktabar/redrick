@@ -55,6 +55,102 @@ describe('Select', () => {
   });
 });
 
+describe('the invalid state', () => {
+  const invalidSingle = (
+    <Select.Root
+      aria-label='Country'
+      isInvalid
+    >
+      <Select.Label>Country</Select.Label>
+      <Select.Trigger>
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Error>Choose a country</Select.Error>
+      <Select.Popover>
+        <Select.List>
+          <Select.Item id='it'>Italy</Select.Item>
+        </Select.List>
+      </Select.Popover>
+    </Select.Root>
+  );
+
+  it('puts aria-invalid and data-invalid on the trigger when the field is invalid', () => {
+    render(invalidSingle);
+    const trigger = screen.getByRole('button', { name: /Country/ });
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    expect(trigger).toHaveAttribute('data-invalid', 'true');
+    // React Aria puts it on the root; the trigger carries the same pair now.
+    expect(trigger.closest('.rdk-select')).toHaveAttribute('data-invalid', 'true');
+  });
+
+  it('leaves the trigger clean when the field is valid, and renders no error', () => {
+    renderSelect();
+    const trigger = screen.getByRole('button', { name: /Plan/ });
+    expect(trigger).not.toHaveAttribute('aria-invalid');
+    expect(trigger).not.toHaveAttribute('data-invalid');
+    expect(document.querySelector('.rdk-select__error')).toBeNull();
+  });
+
+  it('wires the error message through the trigger aria-describedby', () => {
+    render(invalidSingle);
+    const trigger = screen.getByRole('button', { name: /Country/ });
+    const error = document.querySelector('.rdk-select__error') as HTMLElement;
+    expect(error).toHaveTextContent('Choose a country');
+    expect(error).toHaveAttribute('data-rdk-part', 'select__error');
+    expect(error.id).not.toBe('');
+    expect(trigger.getAttribute('aria-describedby')?.split(' ')).toContain(error.id);
+  });
+
+  it('gives the multiple trigger the same pair and points it at the error', () => {
+    render(
+      <Select.Root
+        aria-label='Categoria'
+        selectionMode='multiple'
+        isInvalid
+        items={[{ id: 'a', label: 'Cantiere' }]}
+      >
+        <Select.Label>Categoria</Select.Label>
+        <Select.Trigger>Categoria</Select.Trigger>
+        <Select.Error>Pick at least one</Select.Error>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='a'>Cantiere</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>,
+    );
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    expect(trigger).toHaveAttribute('data-invalid', 'true');
+    const error = document.querySelector('.rdk-select__error') as HTMLElement;
+    expect(error).toHaveTextContent('Pick at least one');
+    expect(trigger).toHaveAttribute('aria-describedby', error.id);
+  });
+
+  it('renders no error in the multiple root when valid', () => {
+    render(
+      <Select.Root
+        aria-label='Categoria'
+        selectionMode='multiple'
+        items={[{ id: 'a', label: 'Cantiere' }]}
+      >
+        <Select.Label>Categoria</Select.Label>
+        <Select.Trigger>Categoria</Select.Trigger>
+        <Select.Error>Pick at least one</Select.Error>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='a'>Cantiere</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>,
+    );
+    const trigger = screen.getByRole('button');
+    expect(trigger).not.toHaveAttribute('aria-invalid');
+    expect(trigger).not.toHaveAttribute('data-invalid');
+    expect(document.querySelector('.rdk-select__error')).toBeNull();
+  });
+});
+
 describe('the option trailing edge', () => {
   const options = (
     <Select.Root

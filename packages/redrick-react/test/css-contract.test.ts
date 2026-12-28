@@ -298,6 +298,46 @@ describe('the field message is one typographic role', () => {
   });
 });
 
+/*
+ * Select is a button trigger, not an input, so React Aria leaves the trigger without `data-invalid` and its
+ * Button drops `aria-invalid` in filterDOMProps — the state lived only on the root and the border never turned.
+ * The trigger now carries the pair and paints the same rule as TextField's control, and the message under it is
+ * the shared field role in the danger ink.
+ */
+describe('an invalid Select turns its trigger and names its error like a field', () => {
+  const css = readFileSync(join(ROOT, 'src/components/select/select.css'), 'utf8');
+  const blockOf = (selector: string) => {
+    const start = css.indexOf(`\n  ${selector} {`);
+    expect(start, selector).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf('}', start));
+  };
+
+  it('paints the trigger with the danger border on data-invalid', () => {
+    expect(blockOf('.rdk-select__trigger[data-invalid]')).toContain(
+      'border-color: var(--rdk-tone-danger-border);',
+    );
+    // After the focus rule: a hovered or focused invalid trigger keeps the danger border, as the field control does.
+    expect(css.indexOf('.rdk-select__trigger[data-invalid]')).toBeGreaterThan(
+      css.indexOf('.rdk-select__trigger[data-focus-visible]'),
+    );
+  });
+
+  it('gives the error message the field role in the danger ink', () => {
+    const block = blockOf('.rdk-select__error');
+    expect(block).toContain('font-size: var(--rdk-font-size-body-sm)');
+    expect(block).toContain('line-height: var(--rdk-line-height-body-sm)');
+    expect(block).toContain('color: var(--rdk-color-fg-danger)');
+    expect(block).toContain('margin: 0');
+  });
+
+  it('renders the trigger invalid pair from SelectContext, because RAC Button filters aria-invalid', () => {
+    const source = readFileSync(join(ROOT, 'src/components/select/select.tsx'), 'utf8');
+    expect(source).toContain("node.setAttribute('aria-invalid', 'true')");
+    expect(source).toContain("data-invalid={invalid ? 'true' : undefined}");
+    expect(source).toContain('FieldError as RACFieldError');
+  });
+});
+
 describe('tabs leave no underline line on the enclosed variant', () => {
   const css = readFileSync(join(ROOT, 'src/components/tabs/tabs.css'), 'utf8');
 

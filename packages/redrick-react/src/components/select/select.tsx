@@ -1,12 +1,15 @@
 import {
   Button as RACButton,
+  FieldError as RACFieldError,
   Label as RACLabel,
   ListBox as RACListBox,
   ListBoxItem as RACListBoxItem,
   Select as RACSelect,
+  SelectContext,
   SelectValue as RACSelectValue,
   Separator as RACSeparator,
   type ButtonProps,
+  type FieldErrorProps,
   type LabelProps,
   type ListBoxItemProps,
   type ListBoxProps,
@@ -14,7 +17,7 @@ import {
   type SelectProps,
   type SelectValueRenderProps,
 } from 'react-aria-components';
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useCallback, useContext, type HTMLAttributes, type MutableRefObject, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import type { ControlSize } from '../../lib/types.ts';
@@ -99,6 +102,26 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   ref,
 ) {
   const multi = useMultiSelect();
+  /*
+   * React Aria marks the Select root `data-invalid` and leaves the trigger bare: its Button drops
+   * `aria-invalid` in filterDOMProps because a button is not a form control to it. The validation state
+   * is still on SelectContext, so the trigger reads it and writes both attributes on the node itself —
+   * `data-invalid` for the border rule, `aria-invalid` for assistive tech, the pair TextField.Control
+   * gets from RAC for free.
+   */
+  // ContextValue is a union of shapes; the Select props it carries are where `isInvalid` lives.
+  const invalid = Boolean((useContext(SelectContext) as { isInvalid?: boolean } | null)?.isInvalid);
+  const attach = useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (node) {
+        if (invalid) node.setAttribute('aria-invalid', 'true');
+        else node.removeAttribute('aria-invalid');
+      }
+      if (typeof ref === 'function') ref(node);
+      else if (ref) (ref as MutableRefObject<HTMLButtonElement | null>).current = node;
+    },
+    [invalid, ref],
+  );
   if (multi) {
     return (
       <MultiTrigger
@@ -112,8 +135,9 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   }
   return (
     <RACButton
-      ref={ref}
+      ref={attach}
       data-rdk-part={markedName('rdk-select__trigger')}
+      data-invalid={invalid ? 'true' : undefined}
       className={(renderProps) =>
         cx('rdk-select__trigger', typeof className === 'function' ? className(renderProps) : className)
       }
@@ -264,11 +288,50 @@ const SectionSeparator = forwardRef<HTMLDivElement, { className?: string }>(func
   );
 });
 
+/**
+ * The message under the trigger while the field is invalid.
+ *
+ * In the single root it is React Aria's `FieldError`: it renders only when `isInvalid`, and the Select
+ * adds its id to the trigger's `aria-describedby`, so the message is announced through the control and
+ * not as a stray alert. The multiple root is our own context, so it renders the same role by hand and
+ * the trigger points `aria-describedby` at it.
+ */
+const Error = forwardRef<HTMLElement, FieldErrorProps>(function SelectError({ className, children, ...props }, ref) {
+  const multi = useMultiSelect();
+  if (multi) {
+    if (!multi.isInvalid) return null;
+    return (
+      <span
+        ref={ref}
+        id={multi.errorId}
+        data-rdk-part={markedName('rdk-select__error')}
+        className={cx('rdk-select__error', typeof className === 'string' ? className : undefined)}
+        {...(props as HTMLAttributes<HTMLSpanElement>)}
+      >
+        {typeof children === 'function' ? undefined : children}
+      </span>
+    );
+  }
+  return (
+    <RACFieldError
+      ref={ref}
+      data-rdk-part={markedName('rdk-select__error')}
+      className={(renderProps) =>
+        cx('rdk-select__error', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    >
+      {children}
+    </RACFieldError>
+  );
+});
+
 export const Select = {
   Root,
   Label,
   Trigger,
   Value,
+  Error,
   Popover,
   List,
   Item,
