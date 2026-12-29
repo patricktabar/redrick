@@ -355,6 +355,19 @@ describe('tabs leave no underline line on the enclosed variant', () => {
   });
 });
 
+describe('the tabs overflow trigger takes the touch floor on a coarse pointer', () => {
+  const css = readFileSync(join(ROOT, 'src/components/tabs/tabs.css'), 'utf8');
+
+  it('gives the More trigger and the tab the 44px floor under pointer: coarse', () => {
+    // ask-franco#1377: the tabs were lifted by the app, the More trigger sat at ~28px beside them.
+    const coarse = css.slice(css.indexOf('@media (pointer: coarse)'));
+    expect(coarse, 'a coarse-pointer block in tabs.css').not.toBe('');
+    expect(coarse).toContain('.rdk-tabs__tab,\n    .rdk-tabs__more');
+    expect(coarse).toContain('min-block-size: var(--rdk-space-touch-floor);');
+    expect(coarse).toContain('min-inline-size: var(--rdk-space-touch-floor);');
+  });
+});
+
 describe('the timeline row shares one line', () => {
   const css = readFileSync(join(ROOT, 'src/components/timeline/timeline.css'), 'utf8');
   const blockOf = (selector: string) => {

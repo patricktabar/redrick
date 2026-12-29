@@ -87,6 +87,25 @@
     color: var(--rdk-color-fg-default);
   }
 
+  /*
+   * Touch: the tab and the overflow trigger are both targets, so both take the 44px floor on a coarse pointer.
+   * A consumer's app had lifted the tabs to the floor and left the More trigger at its 28px content box beside
+   * them (ask-franco#1377); the floor belongs here, not in an app. Centring is explicit because a block tab
+   * pins its text to the top once the box grows past the line.
+   */
+  @media (pointer: coarse) {
+    .rdk-tabs__tab,
+    .rdk-tabs__more {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--rdk-space-touch-floor);
+    }
+
+    .rdk-tabs__more {
+      min-inline-size: var(--rdk-space-touch-floor);
+    }
+  }
+
   .rdk-tabs__list {
     display: flex;
     gap: var(--rdk-space-200);
