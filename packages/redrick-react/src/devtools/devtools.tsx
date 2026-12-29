@@ -443,6 +443,18 @@ export function RedrickDevTools({
                         <span className='rdk-devtools__component'>
                           &lt;{inspection.component}&gt;
                           {pinned && <PinIcon />}
+                          {inspection.score.overridden > 0 && (
+                            <Status
+                              className='rdk-devtools__status'
+                              data-tone-match={inspection.score.tone}
+                              tone={inspection.score.tone}
+                              size='md'
+                              pulse
+                            >
+                              {inspection.score.overridden} override
+                              {inspection.score.overridden === 1 ? '' : 's'}
+                            </Status>
+                          )}
                         </span>
                       </span>
                     ) : (
@@ -450,20 +462,6 @@ export function RedrickDevTools({
                     )
                   }
                   description={inspection ? <span className='rdk-devtools__tagline'>{inspection.tag}</span> : undefined}
-                  meta={
-                    inspection && inspection.score.overridden > 0 ? (
-                      <Status
-                        className='rdk-devtools__status'
-                        data-tone-match={inspection.score.tone}
-                        tone={inspection.score.tone}
-                        size='md'
-                        pulse
-                      >
-                        {inspection.score.overridden} override
-                        {inspection.score.overridden === 1 ? '' : 's'}
-                      </Status>
-                    ) : undefined
-                  }
                 />
                 {inspection ? (
                   <ProgressBar

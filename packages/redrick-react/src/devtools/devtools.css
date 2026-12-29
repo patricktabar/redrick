@@ -203,12 +203,6 @@
     line-height: 1.4;
   }
 
-  .rdk-devtools__identity .rdk-tile__meta {
-    position: absolute;
-    inset-block-start: 8px;
-    inset-inline-end: 10px;
-  }
-
   .rdk-devtools__identity::before {
     content: '';
     position: absolute;
