@@ -22,6 +22,7 @@ import { cx } from '../lib/cx.ts';
 import { FloatingPanel } from '../components/floating-panel/floating-panel.tsx';
 import { ScrollArea } from '../components/scroll-area/scroll-area.tsx';
 import { Badge } from '../components/badge/badge.tsx';
+import { Button } from '../components/button/button.tsx';
 import { Keyboard } from '../components/keyboard/keyboard.tsx';
 import { ProgressBar } from '../components/progress-bar/progress-bar.tsx';
 import { Status } from '../components/status/status.tsx';
@@ -451,18 +452,6 @@ export function RedrickDevTools({
                             {inspection.score.overridden === 1 ? '' : 's'}
                           </Status>
                         )}
-                        {pinned && (
-                          <button
-                            type='button'
-                            className='rdk-devtools__release'
-                            onClick={() => {
-                              setPinned(null);
-                              setHovered(null);
-                            }}
-                          >
-                            Release
-                          </button>
-                        )}
                       </span>
                       <span className='rdk-devtools__tagline'>{inspection.tag}</span>
                     </div>
@@ -656,6 +645,20 @@ export function RedrickDevTools({
                   ))}{' '}
                   toggles
                 </span>
+                {pinned && (
+                  <Button
+                    className='rdk-devtools__release'
+                    size='sm'
+                    tone='accent'
+                    emphasis='solid'
+                    onPress={() => {
+                      setPinned(null);
+                      setHovered(null);
+                    }}
+                  >
+                    Release
+                  </Button>
+                )}
               </footer>
             </FloatingPanel>
           </>
