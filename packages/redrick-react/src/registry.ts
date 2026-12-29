@@ -609,7 +609,6 @@ const testedFamilies = new Set<string>([
   'disclosure',
   'editable',
   'file-trigger',
-  'floating-panel',
   'form',
   'grid',
   'grid-list',
