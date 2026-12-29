@@ -283,7 +283,7 @@
     gap: 8px;
     min-inline-size: 0;
     margin-block: 10px 0;
-    padding-inline: 2px;
+    padding-inline: 8px;
   }
 
   .rdk-devtools__meta--empty {
@@ -300,7 +300,7 @@
   .rdk-devtools__distance {
     inline-size: 100%;
     margin-block: 2px 16px;
-    padding-inline: 8px;
+    padding-inline: 2px;
   }
 
   .rdk-devtools__distance--empty {
@@ -495,6 +495,14 @@
   .rdk-devtools__note-count {
     font-weight: 600;
     color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-devtools__note-count[data-tone='success'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-devtools__note-count[data-tone='danger'] {
+    color: var(--rdk-tone-danger-text);
   }
 
   .rdk-devtools__note code {

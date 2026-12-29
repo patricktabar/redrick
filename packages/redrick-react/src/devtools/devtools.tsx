@@ -465,7 +465,13 @@ export function RedrickDevTools({
                         : 'Standard component'}
                     </Status>
                     <p className='rdk-devtools__note rdk-devtools__note--meta'>
-                      <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
+                      <span
+                        className='rdk-devtools__note-count'
+                        data-tone={inspection.score.tone}
+                      >
+                        {inspection.score.percent}%
+                      </span>{' '}
+                      aligned —{' '}
                       {inspection.score.overridden} of {inspection.score.total} values set outside the system.
                     </p>
                   </div>
