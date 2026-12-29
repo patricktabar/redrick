@@ -69,7 +69,9 @@
    */
   .rdk-devtools__panel {
     inline-size: min(500px, calc(100vw - 24px));
-    max-block-size: min(640px, calc(100vh - 24px));
+    /* One height for every tab: switching panes must not resize the window. */
+    block-size: min(640px, calc(100vh - 24px));
+    max-block-size: none;
     overflow: hidden;
   }
 
@@ -287,6 +289,18 @@
   /* ---- scroll and panes ---- */
   .rdk-devtools__scroll {
     min-block-size: 0;
+    block-size: 100%;
+  }
+
+  .rdk-devtools__scroll .rdk-scroll-area__viewport {
+    block-size: 100%;
+    max-block-size: none;
+    /* The scrollbar is always visible here: the pane is the only hint that there is more below. */
+    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;
+  }
+
+  .rdk-devtools__scroll .rdk-scroll-area__viewport::-webkit-scrollbar-thumb {
+    background-color: var(--rdk-scrollbar-thumb);
   }
 
   .rdk-devtools__pane {
@@ -308,7 +322,6 @@
     display: grid;
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: 10px;
-    overflow: hidden;
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
@@ -328,6 +341,11 @@
   }
 
   .rdk-devtools__row--head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    border-start-start-radius: 9px;
+    border-start-end-radius: 9px;
     background: var(--rdk-color-bg-sunken);
     font-family: var(--rdk-font-family-label-sm);
     font-size: 10px;

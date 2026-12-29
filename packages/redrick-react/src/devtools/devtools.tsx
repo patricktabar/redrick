@@ -508,10 +508,7 @@ export function RedrickDevTools({
                     ))}
                   </Tabs.List>
                 </Tabs.Root>
-                <ScrollArea
-                  variant='overlay'
-                  className='rdk-devtools__scroll'
-                >
+                <ScrollArea className='rdk-devtools__scroll'>
                   <div
                     role='tabpanel'
                     className='rdk-devtools__pane'
