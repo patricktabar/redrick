@@ -73,6 +73,10 @@
     overflow: hidden;
   }
 
+  /*
+   * Two layers, two pseudo-elements: the aurora token is itself a list of gradients, so putting the dots and the
+   * wash in one `background-image` shifted `background-size` onto the second aurora stop and tiled it in squares.
+   */
   .rdk-devtools__panel::before {
     content: '';
     position: absolute;
@@ -80,12 +84,18 @@
     z-index: 0;
     pointer-events: none;
     opacity: 0.55;
-    background-image:
-      radial-gradient(var(--rdk-color-border-subtle) 1px, transparent 1.2px),
-      var(--rdk-gradient-image-aurora);
-    background-size:
-      18px 18px,
-      auto;
+    background-image: var(--rdk-gradient-image-aurora);
+  }
+
+  .rdk-devtools__panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: radial-gradient(var(--rdk-color-border-subtle) 1px, transparent 1.2px);
+    background-size: 18px 18px;
   }
 
   .rdk-devtools__panel > * {
