@@ -6,10 +6,10 @@
     "note": "assets 8.0k -> 9.0k for the Development tools section in AGENTS.md (the devtools subpath, RedrickDevTools, RedrickProvider, highlightParts/outlineCustom) — measured 8.4k."
   },
   "redrick-data-table": {
-    "js": 9216,
+    "js": 9728,
     "css": 4608,
     "assets": 7168,
-    "note": "rowAction, selectionBar and addRow: a link/button row header with its own press-and-tab path, the floating selection surface, and the in-frame creation slot with its form state. measured 4445 -> 8329 js, 2939 -> 3897 css (gzip bytes) on the release that added all three. TanStack v9 (native useTable + tableFeatures): 8348 -> 9067 js and 3.9k -> 4544 assets (declarations, which now spell out the feature set), css unchanged — v9 is not smaller here: a consumer bundle of this package measures 103,313 -> 105,754 js gzip, the store layer v9 adds costs more than the tree-shaken row models save. css 4.0k -> 4.5k for the add-row's ruled treatment: four dashed edges, the wash, the radius and the leading plus, measured 4,414 gzip. Assets 5.0k -> 7k because the budget now measures the tarball npm would build, which carries the README, LICENSE and CHANGELOG the old dist walk never saw — measured 6.1k"
+    "note": "rowAction, selectionBar and addRow: a link/button row header with its own press-and-tab path, the floating selection surface, and the in-frame creation slot with its form state. measured 4445 -> 8329 js, 2939 -> 3897 css (gzip bytes) on the release that added all three. TanStack v9 (native useTable + tableFeatures): 8348 -> 9067 js and 3.9k -> 4544 assets (declarations, which now spell out the feature set), css unchanged — v9 is not smaller here: a consumer bundle of this package measures 103,313 -> 105,754 js gzip, the store layer v9 adds costs more than the tree-shaken row models save. css 4.0k -> 4.5k for the add-row's ruled treatment: four dashed edges, the wash, the radius and the leading plus, measured 4,414 gzip. Assets 5.0k -> 7k because the budget now measures the tarball npm would build, which carries the README, LICENSE and CHANGELOG the old dist walk never saw — measured 6.1k. js 9k -> 9.5k for maxHeight on the non-virtualized DataTable: the ScrollArea overlay wrapper and the data-scroll branch — measured 9.0k js gzip on the shipping pipeline (pnpm build && node tools/theme-pairs.mjs)."
   },
   "redrick-fonts": {
     "js": 0,

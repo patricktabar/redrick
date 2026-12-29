@@ -81,8 +81,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
             clickScroll: true,
           },
           overflow: {
-            x: orientation === 'horizontal' ? 'scroll' : 'hidden',
-            y: orientation === 'vertical' ? 'scroll' : 'hidden',
+            x: orientation === 'horizontal' || orientation === 'both' ? 'scroll' : 'hidden',
+            y: orientation === 'vertical' || orientation === 'both' ? 'scroll' : 'hidden',
           },
         }}
         {...shared}

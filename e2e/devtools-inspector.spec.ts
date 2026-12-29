@@ -87,21 +87,21 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
   }
 
   // The scroll area is the overlay variant: its bar sits above the rows and fades until the table is hovered.
-  await expect(page.locator('.rdk-devtools__scroll .os-scrollbar-vertical')).toHaveCount(1);
-  const barBox = (await page.locator('.rdk-devtools__scroll .os-scrollbar-vertical').boundingBox())!;
+  await expect(page.locator('.rdk-devtools__tablewrap .os-scrollbar-vertical')).toHaveCount(1);
+  const barBox = (await page.locator('.rdk-devtools__tablewrap .os-scrollbar-vertical').boundingBox())!;
   expect(barBox.width).toBeGreaterThan(4);
-  const headBefore = (await page.locator('.rdk-devtools__row--head').boundingBox())!;
-  const firstRow = page.locator('.rdk-devtools__row:not(.rdk-devtools__row--head)').first();
+  const headBefore = (await page.locator('.rdk-devtools__table .rdk-table__column').first().boundingBox())!;
+  const firstRow = page.locator('.rdk-devtools__table .rdk-table__row').first();
   const rowBefore = (await firstRow.boundingBox())!;
-  await page.locator('.rdk-devtools__scroll').hover();
+  await page.locator('.rdk-devtools__tablewrap').hover();
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(700);
-  const headAfter = (await page.locator('.rdk-devtools__row--head').boundingBox())!;
+  const headAfter = (await page.locator('.rdk-devtools__table .rdk-table__column').first().boundingBox())!;
   const rowAfter = (await firstRow.boundingBox())!;
   expect(Math.abs(headAfter.y - headBefore.y)).toBeLessThan(2);
   expect(rowAfter.y).toBeLessThan(rowBefore.y - 20);
-  await expect(page.locator('.rdk-devtools__scroll .os-scrollbar-vertical')).toHaveClass(/os-scrollbar-visible/);
-  expect(await page.locator('.rdk-devtools__row--head').evaluate((node) => getComputedStyle(node).position)).toBe(
+  await expect(page.locator('.rdk-devtools__tablewrap .os-scrollbar-vertical')).toHaveClass(/os-scrollbar-visible/);
+  expect(await page.locator('.rdk-devtools__table .rdk-table__column').first().evaluate((node) => getComputedStyle(node).position)).toBe(
     'sticky',
   );
 });
@@ -115,7 +115,7 @@ test('the empty state keeps the vertical rhythm and the scroll pane fills the pa
       identity: rect('.rdk-devtools__identity'),
       bar: rect('.rdk-devtools__distance'),
       tabs: rect('.rdk-devtools__tabs'),
-      scroll: rect('.rdk-devtools__scroll'),
+      scroll: rect('.rdk-devtools__pane'),
     };
   });
   expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(4, 0);

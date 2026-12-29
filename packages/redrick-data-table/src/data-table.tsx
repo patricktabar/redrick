@@ -34,6 +34,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Table } from '@patricktabar/redrick-react/table';
+import { ScrollArea } from '@patricktabar/redrick-react/scroll-area';
 import { Checkbox } from '@patricktabar/redrick-react/checkbox';
 import { Button } from '@patricktabar/redrick-react/button';
 import { Toolbar } from '@patricktabar/redrick-react/toolbar';
@@ -585,6 +586,8 @@ export function DataTable<T extends RowData>({
       </Table.Root>
   );
 
+  const scrollable = !virtualized && maxHeight != null;
+
   return (
     <>
       <div
@@ -592,6 +595,7 @@ export function DataTable<T extends RowData>({
         data-sticky-first={stickyFirstColumn ? 'true' : undefined}
         data-resizable={resizable ? 'true' : undefined}
         data-virtualized={virtualized ? 'true' : undefined}
+        data-scroll={scrollable ? 'y' : undefined}
         data-row-action={rowAction ? 'true' : undefined}
         onPointerDownCapture={managed ? markTick : undefined}
         onKeyDownCapture={
@@ -602,7 +606,7 @@ export function DataTable<T extends RowData>({
               }
             : undefined
         }
-        style={virtualized && maxHeight ? ({ '--rdk-data-table-max-height': maxHeight } as CSSProperties) : undefined}
+        style={maxHeight ? ({ '--rdk-data-table-max-height': maxHeight } as CSSProperties) : undefined}
       >
         {virtualized ? (
           <Virtualizer
@@ -611,6 +615,16 @@ export function DataTable<T extends RowData>({
           >
             {grid}
           </Virtualizer>
+        ) : scrollable ? (
+          <ScrollArea
+            variant='overlay'
+            autoHide='never'
+            orientation='both'
+            maxHeight={maxHeight}
+            className='rdk-data-table__scroll'
+          >
+            {grid}
+          </ScrollArea>
         ) : resizable ? (
           <Table.ResizableContainer>{grid}</Table.ResizableContainer>
         ) : (

@@ -20,10 +20,10 @@ import {
 } from 'react';
 import { cx } from '../lib/cx.ts';
 import { FloatingPanel } from '../components/floating-panel/floating-panel.tsx';
-import { ScrollArea } from '../components/scroll-area/scroll-area.tsx';
 import { Badge } from '../components/badge/badge.tsx';
 import { Button } from '../components/button/button.tsx';
 import { Keyboard } from '../components/keyboard/keyboard.tsx';
+import { Table } from '../components/table/table.tsx';
 import { ProgressBar } from '../components/progress-bar/progress-bar.tsx';
 import { Status } from '../components/status/status.tsx';
 import { Tabs } from '../components/tabs/tabs.tsx';
@@ -503,144 +503,218 @@ export function RedrickDevTools({
                     ))}
                   </Tabs.List>
                 </Tabs.Root>
-                <ScrollArea
-                  variant='overlay'
-                  autoHide='never'
-                  className='rdk-devtools__scroll'
+                <div
+                  role='tabpanel'
+                  className='rdk-devtools__pane'
+                  data-tab={active}
                 >
-                  <div
-                    role='tabpanel'
-                    className='rdk-devtools__pane'
-                    data-tab={active}
-                  >
-                    {!inspection ? (
-                      <p className='rdk-devtools__empty'>
-                        Hover a Redrick element to read the tokens its rules use.
+                  {!inspection ? (
+                    <p className='rdk-devtools__empty'>
+                      Hover a Redrick element to read the tokens its rules use.
+                    </p>
+                  ) : active === 'tokens' ? (
+                    <>
+                      <div className='rdk-devtools__tablewrap'>
+                        <Table.Root
+                          maxHeight='100%'
+                          aria-label='Tokens'
+                          className='rdk-devtools__table'
+                        >
+                          <Table.Header>
+                            <Table.Column className='rdk-devtools__col-status'>
+                              <span className='rdk-devtools__sr'>Status</span>
+                            </Table.Column>
+                            <Table.Column isRowHeader>Property</Table.Column>
+                            <Table.Column>Token / Value</Table.Column>
+                            <Table.Column className='rdk-devtools__col-source'>Source</Table.Column>
+                          </Table.Header>
+                          <Table.Body>
+                            {inspection.tokens.map((row) => (
+                              <Table.Row
+                                key={row.property}
+                                id={row.property}
+                              >
+                                <Table.Cell>
+                                  <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__warn'}>
+                                    {row.ok ? <CheckIcon /> : <WarnIcon />}
+                                  </span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__prop'>{row.property}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__stackcell'>
+                                    <span className='rdk-devtools__token'>{row.token}</span>
+                                    <span className='rdk-devtools__value'>{row.value}</span>
+                                  </span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__source'>
+                                    {row.source === 'default' ? (
+                                      <span className='rdk-devtools__muted'>default</span>
+                                    ) : (
+                                      <span className='rdk-devtools__origin'>{row.source}</span>
+                                    )}
+                                  </span>
+                                </Table.Cell>
+                              </Table.Row>
+                            ))}
+                          </Table.Body>
+                        </Table.Root>
+                      </div>
+                      <p className='rdk-devtools__note'>
+                        <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
+                        {inspection.score.overridden} of {inspection.score.total} values set outside the system.
                       </p>
-                    ) : active === 'tokens' ? (
-                      <>
-                        <div className='rdk-devtools__table' role='table' aria-label='Tokens'>
-                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
-                            <span />
-                            <span role='columnheader'>Property</span>
-                            <span role='columnheader'>Token / Value</span>
-                            <span role='columnheader'>Source</span>
-                          </div>
-                          {inspection.tokens.map((row) => (
-                            <div
-                              className={row.ok ? 'rdk-devtools__row' : 'rdk-devtools__row rdk-devtools__row--over'}
-                              role='row'
-                              key={row.property}
-                            >
-                              <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__warn'}>
-                                {row.ok ? <CheckIcon /> : <WarnIcon />}
-                              </span>
-                              <span className='rdk-devtools__prop'>{row.property}</span>
-                              <span className='rdk-devtools__stackcell'>
-                                <span className='rdk-devtools__token'>{row.token}</span>
-                                <span className='rdk-devtools__value'>{row.value}</span>
-                              </span>
-                              <span className='rdk-devtools__source'>
-                                {row.source === 'default' ? (
-                                  <span className='rdk-devtools__muted'>default</span>
-                                ) : (
-                                  <span className='rdk-devtools__origin'>{row.source}</span>
-                                )}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        <p className='rdk-devtools__note'>
-                          <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
-                          {inspection.score.overridden} of {inspection.score.total} values set outside the system.
-                        </p>
-                      </>
-                    ) : active === 'states' ? (
-                      <>
-                        <div className='rdk-devtools__table' role='table' aria-label='States'>
-                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
-                            <span />
-                            <span role='columnheader'>Attribute</span>
-                            <span role='columnheader'>Value</span>
-                            <span role='columnheader'>On</span>
-                          </div>
-                          {states.map((row) => (
-                            <div className='rdk-devtools__row' role='row' key={`${row.on}-${row.attribute}`}>
-                              <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__muted'}>
-                                {row.ok ? <CheckIcon /> : '·'}
-                              </span>
-                              <span className='rdk-devtools__prop'>{row.attribute}</span>
-                              <span className='rdk-devtools__value'>{row.value}</span>
-                              <span className='rdk-devtools__token'>{row.on}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <p className='rdk-devtools__note'>
-                          <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
-                        </p>
-                      </>
-                    ) : active === 'a11y' ? (
-                      <>
-                        <div className='rdk-devtools__table' role='table' aria-label='Accessibility'>
-                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
-                            <span />
-                            <span role='columnheader'>Check</span>
-                            <span role='columnheader'>Value</span>
-                            <span role='columnheader'>Result</span>
-                          </div>
-                          {a11y.map((row) => (
-                            <div className='rdk-devtools__row' role='row' key={row.check}>
-                              <span className={row.tone === 'danger' ? 'rdk-devtools__warn' : 'rdk-devtools__ok'}>
-                                {row.tone === 'danger' ? <WarnIcon /> : <CheckIcon />}
-                              </span>
-                              <span className='rdk-devtools__prop'>{row.check}</span>
-                              <span className='rdk-devtools__value'>{row.value}</span>
-                              <span className='rdk-devtools__source'>
-                                {row.result === 'pass' ? (
-                                  <span className='rdk-devtools__muted'>pass</span>
-                                ) : row.result === '—' ? (
-                                  <span className='rdk-devtools__muted'>—</span>
-                                ) : (
-                                  <Badge
-                                    tone={row.tone === 'neutral' ? 'neutral' : row.tone}
-                                    emphasis='outline'
-                                    size='xs'
-                                  >
-                                    {row.result}
-                                  </Badge>
-                                )}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        <p className='rdk-devtools__note'>
-                          axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
-                          gradients and images report <code>N/A</code>.
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <div className='rdk-devtools__table' role='table' aria-label='Box'>
-                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
-                            <span />
-                            <span role='columnheader'>Measure</span>
-                            <span role='columnheader'>Value</span>
-                            <span role='columnheader'>Token</span>
-                          </div>
-                          {box.map((row) => (
-                            <div className='rdk-devtools__row' role='row' key={row.measure}>
-                              <span className='rdk-devtools__muted'>·</span>
-                              <span className='rdk-devtools__prop'>{row.measure}</span>
-                              <span className='rdk-devtools__value'>{row.value}</span>
-                              <span className='rdk-devtools__token'>{row.token}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <p className='rdk-devtools__note'>Measured on the rendered box.</p>
-                      </>
-                    )}
-                  </div>
-                </ScrollArea>
+                    </>
+                  ) : active === 'states' ? (
+                    <>
+                      <div className='rdk-devtools__tablewrap'>
+                        <Table.Root
+                          maxHeight='100%'
+                          aria-label='States'
+                          className='rdk-devtools__table'
+                        >
+                          <Table.Header>
+                            <Table.Column className='rdk-devtools__col-status'>
+                              <span className='rdk-devtools__sr'>On</span>
+                            </Table.Column>
+                            <Table.Column isRowHeader>Attribute</Table.Column>
+                            <Table.Column>Value</Table.Column>
+                            <Table.Column className='rdk-devtools__col-source'>On</Table.Column>
+                          </Table.Header>
+                          <Table.Body>
+                            {states.map((row) => (
+                              <Table.Row
+                                key={`${row.on}-${row.attribute}`}
+                                id={`${row.on}-${row.attribute}`}
+                              >
+                                <Table.Cell>
+                                  <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__muted'}>
+                                    {row.ok ? <CheckIcon /> : '·'}
+                                  </span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__prop'>{row.attribute}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__value'>{row.value}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__token'>{row.on}</span>
+                                </Table.Cell>
+                              </Table.Row>
+                            ))}
+                          </Table.Body>
+                        </Table.Root>
+                      </div>
+                      <p className='rdk-devtools__note'>
+                        <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
+                      </p>
+                    </>
+                  ) : active === 'a11y' ? (
+                    <>
+                      <div className='rdk-devtools__tablewrap'>
+                        <Table.Root
+                          maxHeight='100%'
+                          aria-label='Accessibility'
+                          className='rdk-devtools__table'
+                        >
+                          <Table.Header>
+                            <Table.Column className='rdk-devtools__col-status'>
+                              <span className='rdk-devtools__sr'>Result</span>
+                            </Table.Column>
+                            <Table.Column isRowHeader>Check</Table.Column>
+                            <Table.Column>Value</Table.Column>
+                            <Table.Column className='rdk-devtools__col-source'>Result</Table.Column>
+                          </Table.Header>
+                          <Table.Body>
+                            {a11y.map((row) => (
+                              <Table.Row
+                                key={row.check}
+                                id={row.check}
+                              >
+                                <Table.Cell>
+                                  <span className={row.tone === 'danger' ? 'rdk-devtools__warn' : 'rdk-devtools__ok'}>
+                                    {row.tone === 'danger' ? <WarnIcon /> : <CheckIcon />}
+                                  </span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__prop'>{row.check}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__value'>{row.value}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__source'>
+                                    {row.result === 'pass' ? (
+                                      <span className='rdk-devtools__muted'>pass</span>
+                                    ) : row.result === '—' ? (
+                                      <span className='rdk-devtools__muted'>—</span>
+                                    ) : (
+                                      <Badge
+                                        tone={row.tone === 'neutral' ? 'neutral' : row.tone}
+                                        emphasis='outline'
+                                        size='xs'
+                                      >
+                                        {row.result}
+                                      </Badge>
+                                    )}
+                                  </span>
+                                </Table.Cell>
+                              </Table.Row>
+                            ))}
+                          </Table.Body>
+                        </Table.Root>
+                      </div>
+                      <p className='rdk-devtools__note'>
+                        axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
+                        gradients and images report <code>N/A</code>.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className='rdk-devtools__tablewrap'>
+                        <Table.Root
+                          maxHeight='100%'
+                          aria-label='Box'
+                          className='rdk-devtools__table'
+                        >
+                          <Table.Header>
+                            <Table.Column className='rdk-devtools__col-status'>
+                              <span className='rdk-devtools__sr'>Measure</span>
+                            </Table.Column>
+                            <Table.Column isRowHeader>Measure</Table.Column>
+                            <Table.Column>Value</Table.Column>
+                            <Table.Column className='rdk-devtools__col-source'>Token</Table.Column>
+                          </Table.Header>
+                          <Table.Body>
+                            {box.map((row) => (
+                              <Table.Row
+                                key={row.measure}
+                                id={row.measure}
+                              >
+                                <Table.Cell>
+                                  <span className='rdk-devtools__muted'>·</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__prop'>{row.measure}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__value'>{row.value}</span>
+                                </Table.Cell>
+                                <Table.Cell>
+                                  <span className='rdk-devtools__token'>{row.token}</span>
+                                </Table.Cell>
+                              </Table.Row>
+                            ))}
+                          </Table.Body>
+                        </Table.Root>
+                      </div>
+                      <p className='rdk-devtools__note'>Measured on the rendered box.</p>
+                    </>
+                  )}
+                </div>
               </div>
               <footer className='rdk-devtools__foot'>
                 <span className='rdk-devtools__foot-group'>
