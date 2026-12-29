@@ -426,6 +426,11 @@
     padding-inline-end: 16px;
   }
 
+  /* The last column's cells follow their header's end alignment (Source, On, Result, Token). */
+  .rdk-devtools__table .rdk-table__cell:last-child {
+    text-align: end;
+  }
+
   .rdk-devtools__table .rdk-table__row[data-hovered] {
     background: transparent;
   }
