@@ -9,6 +9,8 @@ export const SCROLL_AREA_ORIENTATIONS = ['vertical', 'horizontal', 'both'] as co
 export const SCROLL_AREA_VARIANTS = ['default', 'overlay'] as const;
 /** Which edges dissolve. `y` and `x` fade both ends of the axis; the single letters fade one edge. */
 export const SCROLL_AREA_FADES = ['none', 'y', 'x', 't', 'b', 's', 'e'] as const;
+/** When the overlay bar hides. `never` keeps it on screen. */
+export const SCROLL_AREA_AUTO_HIDE = ['leave', 'never', 'scroll', 'move'] as const;
 
 export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
@@ -21,6 +23,8 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
    * for panels and sidebars, not for every list.
    */
   variant?: (typeof SCROLL_AREA_VARIANTS)[number];
+  /** When the overlay bar hides (default `leave`: it fades once the pointer leaves the area). */
+  autoHide?: (typeof SCROLL_AREA_AUTO_HIDE)[number];
   /** A mask that dissolves the content at the edges, so a cut-off line does not read as the end of the list. */
   fade?: (typeof SCROLL_AREA_FADES)[number];
   /** How deep the fade runs. Defaults to 12% of the box, capped so tall panes stay subtle. */
@@ -42,6 +46,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     maxHeight,
     orientation = 'vertical',
     variant = 'default',
+    autoHide = 'leave',
     fade = 'none',
     fadeSize,
     style,
@@ -70,7 +75,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         options={{
           scrollbars: {
             theme: 'rdk',
-            autoHide: 'leave',
+            autoHide,
             autoHideDelay: 400,
             clickScroll: true,
           },

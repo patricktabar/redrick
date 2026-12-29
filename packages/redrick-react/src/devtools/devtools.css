@@ -303,10 +303,16 @@
   }
 
   /* ---- tables ---- */
+  /*
+   * A column of rows, not a grid: a sticky grid item is confined to its own grid area and cannot stay at the top
+   * of the scrollport, so the rows slid over the header. The frame is a shadow, not a border, so nothing scrolls
+   * away and the header does not shift by a pixel when it sticks.
+   */
   .rdk-devtools__table {
-    display: grid;
-    border: 1px solid var(--rdk-color-border-subtle);
+    display: flex;
+    flex-direction: column;
     border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--rdk-color-border-subtle);
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
@@ -321,14 +327,16 @@
     line-height: 1.4;
   }
 
-  .rdk-devtools__row:first-child {
+  .rdk-devtools__row:first-child,
+  .rdk-devtools__row--head + .rdk-devtools__row {
     border-block-start: 0;
   }
 
   .rdk-devtools__row--head {
     position: sticky;
     inset-block-start: 0;
-    z-index: 1;
+    z-index: 2;
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
     border-start-start-radius: 9px;
     border-start-end-radius: 9px;
     background: var(--rdk-color-bg-sunken);
@@ -428,7 +436,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px 10px;
+    /* One height whether or not Release is there: the footer must not grow when the pin appears. */
+    min-block-size: 44px;
+    padding: 0 14px;
     border-block-start: 1px solid var(--rdk-color-border-subtle);
     font-size: 11px;
     color: var(--rdk-color-fg-muted);

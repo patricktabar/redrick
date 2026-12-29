@@ -27,6 +27,19 @@
     border-block-end: 1px solid var(--rdk-color-border-default);
   }
 
+  /* A bounded table keeps its header at the top of the scrollport while the body rows scroll under it. */
+  .rdk-table__scroll[data-scroll='y'] .rdk-table__header {
+    border-block-end: 0;
+  }
+
+  .rdk-table__scroll[data-scroll='y'] .rdk-table__column {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--rdk-color-bg-sunken);
+    box-shadow: inset 0 -1px 0 var(--rdk-color-border-default);
+  }
+
   .rdk-table__column {
     /* Positioned so the resize handle can hang at the edge without taking a line of its own. */
     position: relative;

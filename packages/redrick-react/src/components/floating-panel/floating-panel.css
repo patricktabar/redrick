@@ -34,9 +34,10 @@
     cursor: grabbing;
   }
 
+  /* The header is the drag handle: it takes focus for arrow-key moving, but never draws a ring around the panel. */
+  .rdk-floating-panel__header:focus,
   .rdk-floating-panel__header:focus-visible {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: -2px;
+    outline: none;
   }
 
   .rdk-floating-panel__title {

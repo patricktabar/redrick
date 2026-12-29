@@ -505,6 +505,7 @@ export function RedrickDevTools({
                 </Tabs.Root>
                 <ScrollArea
                   variant='overlay'
+                  autoHide='never'
                   className='rdk-devtools__scroll'
                 >
                   <div
@@ -657,7 +658,7 @@ export function RedrickDevTools({
                 {pinned && (
                   <Button
                     className='rdk-devtools__release'
-                    size='sm'
+                    size='xs'
                     tone='accent'
                     emphasis='solid'
                     onPress={() => {
