@@ -336,6 +336,8 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
+    /* The top edge sits on the scrollport boundary, where the table's outside box-shadow is clipped. */
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
     border-block-end: 1px solid var(--rdk-color-border-subtle);
     border-start-start-radius: 9px;
     border-start-end-radius: 9px;

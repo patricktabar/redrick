@@ -74,7 +74,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         element='div'
         options={{
           scrollbars: {
-            theme: 'rdk',
+            /* OverlayScrollbars v2 takes the class name itself; `os-theme-rdk` is the theme rule in scroll-area.css. */
+            theme: 'os-theme-rdk',
             autoHide,
             autoHideDelay: 400,
             clickScroll: true,
