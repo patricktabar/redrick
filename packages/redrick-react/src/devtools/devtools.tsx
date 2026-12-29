@@ -504,7 +504,7 @@ export function RedrickDevTools({
                     className='rdk-devtools__tabs'
                     selectedKey={active}
                     onSelectionChange={(key) => setActive(key as TabId)}
-                    size='sm'
+                    size='md'
                   >
                     <Tabs.List aria-label='Inspect'>
                       {TABS.map((entry) => (
