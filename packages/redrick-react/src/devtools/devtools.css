@@ -286,12 +286,6 @@
   .rdk-devtools__scroll .rdk-scroll-area__viewport {
     block-size: 100%;
     max-block-size: none;
-    /* The scrollbar is always visible here: the pane is the only hint that there is more below. */
-    scrollbar-color: var(--rdk-scrollbar-thumb) transparent;
-  }
-
-  .rdk-devtools__scroll .rdk-scroll-area__viewport::-webkit-scrollbar-thumb {
-    background-color: var(--rdk-scrollbar-thumb);
   }
 
   .rdk-devtools__pane {
