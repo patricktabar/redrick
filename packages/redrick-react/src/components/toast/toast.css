@@ -2,7 +2,7 @@
   /* The stack owns the position so the fold counter can sit above the newest toast. */
   .rdk-toast__stack {
     position: fixed;
-    inset-block-end: var(--rdk-space-400);
+    inset-block-end: var(--rdk-toast-offset, var(--rdk-space-400));
     inset-inline-end: var(--rdk-space-400);
     z-index: var(--rdk-z-index-toast);
     display: grid;

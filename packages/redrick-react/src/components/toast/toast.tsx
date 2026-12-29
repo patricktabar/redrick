@@ -29,6 +29,11 @@ export interface ToastContent {
   action?: ToastAction;
   /** Work is in flight: the icon slot holds a spinner and the toast announces itself as busy. */
   pending?: boolean;
+  /**
+   * How the toast is announced: `alert` interrupts (danger and warning default to it), `status` waits its turn
+   * (success, info, neutral and accent default to it).
+   */
+  role?: 'alert' | 'status';
 }
 
 /** The default life of a toast. Every toast can override it; the component does not guess. */
@@ -116,6 +121,12 @@ export interface ToastProps {
    * hiding it is a decision, so it reads as a hide flag rather than a boolean to switch on.
    */
   hideCloseButton?: boolean;
+  /** Accessible label of the dismiss control (default `Dismiss`). */
+  dismissLabel?: string;
+  /** Label of the fold control; a string replaces the default `+N more`, a function receives the hidden count. */
+  moreLabel?: string | ((count: number) => string);
+  /** Bottom offset of the fixed stack, any CSS length (default `--rdk-space-400`). */
+  offset?: string;
 }
 
 /** The remaining life of a toast: a hairline that shrinks, clipped to the toast's own radius. */
@@ -154,6 +165,9 @@ export function Toast({
   hideCloseButton = false,
   showProgress = false,
   progressPlacement = 'bottom',
+  dismissLabel = 'Dismiss',
+  moreLabel = (count: number) => `+${count} more`,
+  offset,
   'aria-label': ariaLabel = 'Notifications',
 }: ToastProps) {
   // Hovering or focusing the stack unfolds it: the counter is never the only way back to a toast.
@@ -194,6 +208,7 @@ export function Toast({
       className={cx('rdk-toast__stack', className)}
       data-expanded={isOpen ? 'true' : undefined}
       data-paused={paused ? 'true' : undefined}
+      style={offset ? ({ '--rdk-toast-offset': offset } as CSSProperties) : undefined}
       onPointerEnter={() => {
         setExpanded(true);
         setPaused(true);
@@ -228,9 +243,15 @@ export function Toast({
           {({ toast }) => {
             const index = visible.findIndex((queued) => queued.key === toast.key);
             const hidden = folded && !expanded && index < hiddenCount;
+            const announced =
+              toast.content.role ??
+              (toast.content.tone === 'danger' || toast.content.tone === 'warning' ? 'alert' : 'status');
             return (
               <RACToast
                 toast={toast}
+                ref={(node) => {
+                  if (node) node.setAttribute('role', announced === 'alert' ? 'alertdialog' : 'status');
+                }}
                 {...part('rdk-toast')}
                 data-tone={toast.content.tone ?? 'neutral'}
                 data-variant={variant}
@@ -254,7 +275,10 @@ export function Toast({
                     <IconInfo />
                   )}
                 </span>
-                <RACToastContent {...part('rdk-toast__content')}>
+                <RACToastContent
+                  {...part('rdk-toast__content')}
+                  {...({ role: announced } as Record<string, unknown>)}
+                >
                   <RACText
                     slot='title'
                     {...part('rdk-toast__title')}
