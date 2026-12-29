@@ -27,7 +27,7 @@ describe('the devtools window', () => {
     expect(root.contains(screen.getByText('the app'))).toBe(false);
   });
 
-  it('opens the panel on the launcher, as a glass dialog with an overlay ScrollArea', async () => {
+  it('opens the panel on the launcher, as a glass dialog with the tab pane', async () => {
     quietInfo();
     const user = userEvent.setup();
     const { container } = render(<RedrickDevTools />);
@@ -35,7 +35,7 @@ describe('the devtools window', () => {
     const dialog = screen.getByRole('dialog', { name: 'Redrick DevTools' });
     expect(dialog).toBeInTheDocument();
     expect(dialog.className).toContain('rdk-surface-glass');
-    expect(container.querySelector('.rdk-scroll-area--overlay')).toBeTruthy();
+    expect(container.querySelector('.rdk-devtools__pane')).toBeTruthy();
     expect(screen.getByText('0.0.0-dev')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Open Redrick DevTools' })).toBeNull();
   });

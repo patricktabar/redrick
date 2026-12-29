@@ -121,6 +121,11 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    /* title-md (1rem) so the wordmark lines up with the 18px curl and the version pill. */
+    font-family: var(--rdk-font-family-title-md, var(--rdk-font-family-sans));
+    font-size: var(--rdk-font-size-title-md);
+    font-weight: var(--rdk-font-weight-title-md, 600);
+    line-height: var(--rdk-line-height-title-md, 1.25);
   }
 
   .rdk-devtools__curl {
@@ -165,11 +170,37 @@
   /* ---- identity tile: a translucent surface with a detail of the octopus behind the text ---- */
   .rdk-devtools__identity {
     position: relative;
+    display: block;
     overflow: hidden;
     padding: 9px 12px 10px;
     border: 1px solid var(--rdk-color-glass-border);
     border-radius: 10px;
     background: color-mix(in oklch, var(--rdk-color-bg-surface) 62%, transparent);
+  }
+
+  .rdk-devtools__identity .rdk-tile__body {
+    position: static;
+    display: block;
+    gap: 0;
+  }
+
+  .rdk-devtools__identity .rdk-tile__head {
+    display: block;
+  }
+
+  .rdk-devtools__identity .rdk-tile__title {
+    display: block;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .rdk-devtools__identity .rdk-tile__description {
+    display: block;
+    margin: 0;
+    -webkit-line-clamp: unset;
+    font-family: var(--rdk-font-family-code);
+    font-size: 11px;
+    line-height: 1.4;
   }
 
   .rdk-devtools__identity::before {
@@ -201,7 +232,7 @@
     font-weight: 500;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--rdk-color-fg-subtle);
+    color: var(--rdk-color-support-10);
   }
 
   .rdk-devtools__component {
@@ -277,81 +308,95 @@
     gap: 5px;
   }
 
-  /* ---- scroll and panes ---- */
-  .rdk-devtools__scroll {
+  /* ---- panes ---- */
+  .rdk-devtools__pane {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     min-block-size: 0;
     block-size: 100%;
-  }
-
-  .rdk-devtools__scroll .rdk-scroll-area__viewport {
-    block-size: 100%;
-    max-block-size: none;
-  }
-
-  .rdk-devtools__pane {
-    display: grid;
-    gap: 8px;
-    align-content: start;
-    padding: 0 2px 10px;
-  }
-
-  .rdk-devtools__empty {
-    margin: 0;
+    padding: 0 0 12px;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
   }
 
-  /* ---- tables ---- */
-  /*
-   * A column of rows, not a grid: a sticky grid item is confined to its own grid area and cannot stay at the top
-   * of the scrollport, so the rows slid over the header. The frame is a shadow, not a border, so nothing scrolls
-   * away and the header does not shift by a pixel when it sticks.
-   */
-  .rdk-devtools__table {
+  /* ---- tables: the real Table component, compact ---- */
+  .rdk-devtools__tablewrap {
     display: flex;
-    flex-direction: column;
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .rdk-devtools__tablewrap > * {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    block-size: 100%;
+  }
+
+  /* The overlay bar belongs to the rows, not to the header: it starts under the 34px header band. */
+  .rdk-devtools__tablewrap .os-scrollbar-vertical {
+    inset-block-start: 34px !important;
+    block-size: calc(100% - 34px) !important;
+  }
+
+  .rdk-devtools__tablewrap .rdk-table__scroll {
     border-radius: 10px;
     box-shadow: 0 0 0 1px var(--rdk-color-border-subtle);
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
-  .rdk-devtools__row {
-    display: grid;
-    grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-block-start: 1px solid var(--rdk-color-border-subtle);
+  .rdk-devtools__table.rdk-table {
+    --rdk-table-row-height: 44px;
+    /* Separate borders: with border-collapse the collapsed cell edges left hairline seams where scrolled rows showed through the sticky header. */
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 12px;
-    line-height: 1.4;
   }
 
-  .rdk-devtools__row:first-child,
-  .rdk-devtools__row--head + .rdk-devtools__row {
-    border-block-start: 0;
-  }
-
-  .rdk-devtools__row--head {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-    /* The top edge sits on the scrollport boundary, where the table's outside box-shadow is clipped. */
-    border-block-start: 1px solid var(--rdk-color-border-subtle);
-    border-block-end: 1px solid var(--rdk-color-border-subtle);
-    border-start-start-radius: 9px;
-    border-start-end-radius: 9px;
+  .rdk-devtools__tablewrap .rdk-devtools__table .rdk-table__column {
+    block-size: 34px;
+    padding: 0 8px;
     background: var(--rdk-color-bg-sunken);
+    /* Same hairline as the row rules, not the darker header border-default. */
+    box-shadow: inset 0 -1px 0 var(--rdk-color-border-subtle);
+    color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--rdk-color-fg-muted);
   }
 
-  .rdk-devtools__row--over {
-    background: color-mix(in oklch, var(--rdk-tone-warning-solid) 7%, transparent);
+  .rdk-devtools__table .rdk-table__cell {
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+
+  .rdk-devtools__table .rdk-table__column:last-child,
+  .rdk-devtools__table .rdk-table__cell:last-child {
+    padding-inline-end: 16px;
+  }
+
+  .rdk-devtools__table .rdk-table__row[data-hovered] {
+    background: transparent;
+  }
+
+  .rdk-devtools__col-status {
+    inline-size: 22px;
+  }
+
+  .rdk-devtools__col-source {
+    text-align: end;
+  }
+
+  .rdk-devtools__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .rdk-devtools__ok {

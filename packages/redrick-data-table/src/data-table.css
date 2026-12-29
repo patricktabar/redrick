@@ -15,7 +15,7 @@
     --rdk-data-table-radius: var(--rdk-radius-surface);
 
     overflow: auto;
-    max-block-size: 100%;
+    max-block-size: var(--rdk-data-table-max-height, 100%);
     border: 1px solid var(--rdk-color-border-subtle);
     border-radius: var(--rdk-data-table-radius);
     background: var(--rdk-color-bg-surface);
@@ -265,6 +265,21 @@
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* With a maxHeight the table scrolls inside an overlay scroll area; the header columns stay on top. */
+  .rdk-data-table[data-scroll='y'] {
+    overflow: hidden;
+    max-block-size: var(--rdk-data-table-max-height);
+  }
+
+  .rdk-data-table[data-scroll='y'] .rdk-data-table__scroll {
+    block-size: 100%;
+  }
+
+  /* The table's own horizontal wrapper would capture the sticky header; the outer overlay scroll area owns both axes. */
+  .rdk-data-table[data-scroll='y'] .rdk-table__scroll {
+    overflow: visible;
   }
 
   /* A virtualized table scrolls itself: the height is part of the contract, not a suggestion. */
