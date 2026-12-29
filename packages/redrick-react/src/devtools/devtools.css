@@ -298,7 +298,8 @@
   }
 
   .rdk-devtools__note--outside {
-    margin: 0 8px 10px;
+    margin: 0;
+    padding: 0 8px 4px;
     line-height: 1.4;
   }
 
@@ -368,7 +369,7 @@
     flex: 1 1 auto;
     gap: 8px;
     min-block-size: 0;
-    padding: 0 4px;
+    padding: 0 4px 8px;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
