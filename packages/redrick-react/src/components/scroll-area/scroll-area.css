@@ -68,18 +68,6 @@
     max-block-size: inherit;
   }
 
-  /* The theme is ours, not the library's default grey: same token as the native thumb, so the two variants match. */
-  .os-theme-rdk {
-    --os-size: var(--rdk-scrollbar-size, calc(8px * var(--rdk-scale-space)));
-    --os-padding-perpendicular: 2px;
-    --os-padding-axis: 2px;
-    --os-handle-border-radius: var(--rdk-radius-pill);
-    --os-handle-bg: var(--rdk-color-scrollbar-thumb);
-    --os-handle-bg-hover: var(--rdk-color-scrollbar-thumb-hover);
-    --os-handle-bg-active: var(--rdk-color-scrollbar-thumb-hover);
-    --os-track-bg: transparent;
-  }
-
   /*
    * The fade is a mask on the viewport, so it dissolves the content itself instead of painting a gradient over it —
    * a gradient would have to know the surface colour, and a themed page has several.
@@ -117,4 +105,20 @@
   .rdk-scroll-area[data-fade='e'] .os-viewport {
     mask-image: linear-gradient(to left, transparent 0, #000 var(--rdk-scroll-fade));
   }
+}
+
+/*
+ * Unlayered on purpose: overlayscrollbars.css ships its defaults (`.os-scrollbar { --os-size: 0; … }`) unlayered,
+ * and an unlayered rule always beats a layered one whatever its specificity. Inside @layer rdk.components these
+ * variables lost, the bar measured 0px wide and no scrollbar was ever visible. The extra class outranks the library.
+ */
+.rdk-scroll-area--overlay .os-scrollbar.os-theme-rdk {
+  --os-size: var(--rdk-scrollbar-size, calc(8px * var(--rdk-scale-space)));
+  --os-padding-perpendicular: 2px;
+  --os-padding-axis: 2px;
+  --os-handle-border-radius: var(--rdk-radius-pill);
+  --os-handle-bg: var(--rdk-color-scrollbar-thumb);
+  --os-handle-bg-hover: var(--rdk-color-scrollbar-thumb-hover);
+  --os-handle-bg-active: var(--rdk-color-scrollbar-thumb-hover);
+  --os-track-bg: transparent;
 }

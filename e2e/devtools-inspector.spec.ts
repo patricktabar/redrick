@@ -88,6 +88,8 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
 
   // The scroll area is the overlay variant: its bar sits above the rows and fades until the table is hovered.
   await expect(page.locator('.rdk-devtools__scroll .os-scrollbar-vertical')).toHaveCount(1);
+  const barBox = (await page.locator('.rdk-devtools__scroll .os-scrollbar-vertical').boundingBox())!;
+  expect(barBox.width).toBeGreaterThan(4);
   const headBefore = (await page.locator('.rdk-devtools__row--head').boundingBox())!;
   const firstRow = page.locator('.rdk-devtools__row:not(.rdk-devtools__row--head)').first();
   const rowBefore = (await firstRow.boundingBox())!;
