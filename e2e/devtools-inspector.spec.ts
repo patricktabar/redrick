@@ -97,3 +97,21 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
   expect(style.overflowY).toBe('auto');
   expect(style.scrollbarColor).not.toContain('transparent transparent');
 });
+
+test('the empty state keeps the vertical rhythm and the scroll pane fills the panel', async ({ page }) => {
+  await page.goto('/iframe.html?id=tools-redrickdevtools--inspecting&viewMode=story');
+  await page.locator('.rdk-devtools__panel').waitFor();
+  const boxes = await page.evaluate(() => {
+    const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    return {
+      identity: rect('.rdk-devtools__identity'),
+      bar: rect('.rdk-devtools__distance'),
+      tabs: rect('.rdk-devtools__tabs'),
+      scroll: rect('.rdk-devtools__scroll'),
+    };
+  });
+  expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(4, 0);
+  expect(boxes.tabs.top - boxes.bar.bottom).toBeCloseTo(8, 0);
+  expect(boxes.scroll.top - boxes.tabs.bottom).toBeCloseTo(4, 0);
+  expect(boxes.scroll.height).toBeGreaterThan(300);
+});
