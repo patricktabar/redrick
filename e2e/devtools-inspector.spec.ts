@@ -83,19 +83,22 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
     expect(Math.abs((await height()) - tokensHeight)).toBeLessThan(0.5);
   }
 
-  const style = await page.evaluate(() => {
-    const head = document.querySelector('.rdk-devtools__row--head')!;
-    const viewport = document.querySelector('.rdk-devtools__scroll .rdk-scroll-area__viewport')!;
-    const cs = getComputedStyle(viewport);
-    return {
-      sticky: getComputedStyle(head).position,
-      scrollbarColor: cs.scrollbarColor,
-      overflowY: cs.overflowY,
-    };
-  });
-  expect(style.sticky).toBe('sticky');
-  expect(style.overflowY).toBe('auto');
-  expect(style.scrollbarColor).not.toContain('transparent transparent');
+  // The scroll area is the overlay variant: its bar sits above the rows and fades until the table is hovered.
+  await expect(page.locator('.rdk-devtools__scroll .os-scrollbar-vertical')).toHaveCount(1);
+  const headBefore = (await page.locator('.rdk-devtools__row--head').boundingBox())!;
+  const firstRow = page.locator('.rdk-devtools__row:not(.rdk-devtools__row--head)').first();
+  const rowBefore = (await firstRow.boundingBox())!;
+  await page.locator('.rdk-devtools__scroll').hover();
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(700);
+  const headAfter = (await page.locator('.rdk-devtools__row--head').boundingBox())!;
+  const rowAfter = (await firstRow.boundingBox())!;
+  expect(Math.abs(headAfter.y - headBefore.y)).toBeLessThan(2);
+  expect(rowAfter.y).toBeLessThan(rowBefore.y - 20);
+  await expect(page.locator('.rdk-devtools__scroll .os-scrollbar-vertical')).toHaveClass(/os-scrollbar-visible/);
+  expect(await page.locator('.rdk-devtools__row--head').evaluate((node) => getComputedStyle(node).position)).toBe(
+    'sticky',
+  );
 });
 
 test('the empty state keeps the vertical rhythm and the scroll pane fills the panel', async ({ page }) => {
