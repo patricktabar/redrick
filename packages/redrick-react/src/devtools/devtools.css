@@ -121,6 +121,11 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    /* title-md (1rem) so the wordmark lines up with the 18px curl and the version pill. */
+    font-family: var(--rdk-font-family-title-md, var(--rdk-font-family-sans));
+    font-size: var(--rdk-font-size-title-md);
+    font-weight: var(--rdk-font-weight-title-md, 600);
+    line-height: var(--rdk-line-height-title-md, 1.25);
   }
 
   .rdk-devtools__curl {
