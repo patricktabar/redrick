@@ -69,10 +69,16 @@
    */
   .rdk-devtools__panel {
     inline-size: min(500px, calc(100vw - 24px));
-    max-block-size: min(640px, calc(100vh - 24px));
+    /* One height for every tab: switching panes must not resize the window. */
+    block-size: min(640px, calc(100vh - 24px));
+    max-block-size: none;
     overflow: hidden;
   }
 
+  /*
+   * Two layers, two pseudo-elements: the aurora token is itself a list of gradients, so putting the dots and the
+   * wash in one `background-image` shifted `background-size` onto the second aurora stop and tiled it in squares.
+   */
   .rdk-devtools__panel::before {
     content: '';
     position: absolute;
@@ -80,12 +86,18 @@
     z-index: 0;
     pointer-events: none;
     opacity: 0.55;
-    background-image:
-      radial-gradient(var(--rdk-color-border-subtle) 1px, transparent 1.2px),
-      var(--rdk-gradient-image-aurora);
-    background-size:
-      18px 18px,
-      auto;
+    background-image: var(--rdk-gradient-image-aurora);
+  }
+
+  .rdk-devtools__panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: radial-gradient(var(--rdk-color-border-subtle) 1px, transparent 1.2px);
+    background-size: 18px 18px;
   }
 
   .rdk-devtools__panel > * {
@@ -224,20 +236,7 @@
   }
 
   .rdk-devtools__release {
-    padding: 0 5px;
-    border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: 4px;
-    background: transparent;
-    color: var(--rdk-color-fg-muted);
-    font-family: var(--rdk-font-family-label-sm);
-    font-size: 10px;
-    line-height: 16px;
-    cursor: pointer;
-  }
-
-  .rdk-devtools__release:hover {
-    color: var(--rdk-color-fg-default);
-    background: var(--rdk-color-bg-hover);
+    margin-inline-start: auto;
   }
 
   .rdk-devtools__tagline {
@@ -249,6 +248,10 @@
   .rdk-devtools__distance {
     inline-size: 100%;
     margin-block: 4px 8px;
+  }
+
+  .rdk-devtools__distance--empty {
+    block-size: 4px;
   }
 
   /* ---- tabs: the enclosed variant, full width, count as a subtle badge ---- */
@@ -277,6 +280,12 @@
   /* ---- scroll and panes ---- */
   .rdk-devtools__scroll {
     min-block-size: 0;
+    block-size: 100%;
+  }
+
+  .rdk-devtools__scroll .rdk-scroll-area__viewport {
+    block-size: 100%;
+    max-block-size: none;
   }
 
   .rdk-devtools__pane {
@@ -294,11 +303,16 @@
   }
 
   /* ---- tables ---- */
+  /*
+   * A column of rows, not a grid: a sticky grid item is confined to its own grid area and cannot stay at the top
+   * of the scrollport, so the rows slid over the header. The frame is a shadow, not a border, so nothing scrolls
+   * away and the header does not shift by a pixel when it sticks.
+   */
   .rdk-devtools__table {
-    display: grid;
-    border: 1px solid var(--rdk-color-border-subtle);
+    display: flex;
+    flex-direction: column;
     border-radius: 10px;
-    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--rdk-color-border-subtle);
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
@@ -313,11 +327,18 @@
     line-height: 1.4;
   }
 
-  .rdk-devtools__row:first-child {
+  .rdk-devtools__row:first-child,
+  .rdk-devtools__row--head + .rdk-devtools__row {
     border-block-start: 0;
   }
 
   .rdk-devtools__row--head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    border-block-end: 1px solid var(--rdk-color-border-subtle);
+    border-start-start-radius: 9px;
+    border-start-end-radius: 9px;
     background: var(--rdk-color-bg-sunken);
     font-family: var(--rdk-font-family-label-sm);
     font-size: 10px;
@@ -415,7 +436,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px 10px;
+    /* One height whether or not Release is there: the footer must not grow when the pin appears. */
+    min-block-size: 44px;
+    padding: 0 14px;
     border-block-start: 1px solid var(--rdk-color-border-subtle);
     font-size: 11px;
     color: var(--rdk-color-fg-muted);

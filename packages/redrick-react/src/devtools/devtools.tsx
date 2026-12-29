@@ -22,6 +22,7 @@ import { cx } from '../lib/cx.ts';
 import { FloatingPanel } from '../components/floating-panel/floating-panel.tsx';
 import { ScrollArea } from '../components/scroll-area/scroll-area.tsx';
 import { Badge } from '../components/badge/badge.tsx';
+import { Button } from '../components/button/button.tsx';
 import { Keyboard } from '../components/keyboard/keyboard.tsx';
 import { ProgressBar } from '../components/progress-bar/progress-bar.tsx';
 import { Status } from '../components/status/status.tsx';
@@ -451,18 +452,6 @@ export function RedrickDevTools({
                             {inspection.score.overridden === 1 ? '' : 's'}
                           </Status>
                         )}
-                        {pinned && (
-                          <button
-                            type='button'
-                            className='rdk-devtools__release'
-                            onClick={() => {
-                              setPinned(null);
-                              setHovered(null);
-                            }}
-                          >
-                            Release
-                          </button>
-                        )}
                       </span>
                       <span className='rdk-devtools__tagline'>{inspection.tag}</span>
                     </div>
@@ -470,13 +459,19 @@ export function RedrickDevTools({
                     <span className='rdk-devtools__empty'>Hover a Redrick element to inspect it.</span>
                   )}
                 </div>
-                {inspection && (
+                {inspection ? (
                   <ProgressBar
                     className='rdk-devtools__distance'
                     aria-label='Alignment with the design system'
                     value={inspection.score.percent}
                     tone={inspection.score.tone}
                     size='sm'
+                  />
+                ) : (
+                  /* Keeps the fourth grid row (and the 4px / 8px rhythm) when nothing is hovered. */
+                  <div
+                    className='rdk-devtools__distance rdk-devtools__distance--empty'
+                    aria-hidden='true'
                   />
                 )}
                 <Tabs.Root
@@ -510,6 +505,7 @@ export function RedrickDevTools({
                 </Tabs.Root>
                 <ScrollArea
                   variant='overlay'
+                  autoHide='never'
                   className='rdk-devtools__scroll'
                 >
                   <div
@@ -659,6 +655,20 @@ export function RedrickDevTools({
                   ))}{' '}
                   toggles
                 </span>
+                {pinned && (
+                  <Button
+                    className='rdk-devtools__release'
+                    size='xs'
+                    tone='accent'
+                    emphasis='solid'
+                    onPress={() => {
+                      setPinned(null);
+                      setHovered(null);
+                    }}
+                  >
+                    Release
+                  </Button>
+                )}
               </footer>
             </FloatingPanel>
           </>

@@ -57,3 +57,33 @@ describe('Table scroll container', () => {
   });
 });
 
+
+describe('Table with a bounded height', () => {
+  it('scrolls in an overlay area and flags the header to stick', () => {
+    const { container } = render(
+      <Table.Root
+        aria-label='Projects'
+        maxHeight='240px'
+      >
+        <Table.Header>
+          <Table.Column isRowHeader>Name</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          {rows.map((row) => (
+            <Table.Row
+              key={row.id}
+              id={row.id}
+            >
+              <Table.Cell>{row.name}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>,
+    );
+    const scroll = container.querySelector('.rdk-table__scroll');
+    expect(scroll).toHaveAttribute('data-rdk-part', 'table__scroll');
+    expect(scroll).toHaveAttribute('data-scroll', 'y');
+    expect(scroll).toHaveClass('rdk-scroll-area--overlay');
+    expect((scroll as HTMLElement).style.maxHeight).toBe('240px');
+  });
+});
