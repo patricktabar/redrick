@@ -28,21 +28,39 @@ createRoot(root).render(
 ```
 
 `<RedrickDevTools/>` renders its children untouched and adds a glass disc in the corner that opens the
-inspection panel — a `FloatingPanel` on glass, an identity tile, segmented tabs (`Tokens | States | Box | A11y`)
-and an overlay `ScrollArea`. `Ctrl+Shift+D` toggles the panel; `shortcut` overrides it.
+inspector — a `FloatingPanel` on glass over an aurora wash with a dot texture. Hovering a Redrick component
+highlights it with a dashed ring four pixels off its box and a tag with the component name; a click pins the
+selection (page clicks and Enter are blocked while inspecting), `Esc` or **Release** releases it.
 
-| Prop | Default | |
-| --- | --- | --- |
-| `defaultOpen` | `false` | open the panel on mount |
-| `shortcut` | `'Ctrl+Shift+D'` | chord that toggles the panel (`parseShortcut` reads it) |
-| `tokenPrefix` | `'--rdk-'` | prefix of the tokens the panels read |
-| `themes` | — | theme names for the switcher: the package cannot know which theme sheets the app loaded |
-| `force` | `false` | render in a production build too — staging, QA, docs |
-| `hideBanner` | `false` | keep the console watermark out when children are wrapped |
+| Prop | Default | | |
+| --- | --- | --- | --- |
+| `defaultOpen` | `false` | open the panel on mount | |
+| `shortcut` | `'Ctrl+Alt+Shift+D'` | chord that toggles the panel; on macOS `⌘⌥⇧D` and `Ctrl` is accepted in place of `⌘` | |
+| `tokenPrefix` | `'--rdk-'` | prefix of the tokens the panels read | |
+| `themes` | — | theme names for the switcher: the package cannot know which theme sheets the app loaded | |
+| `force` | `false` | render in a production build too — staging, QA, docs | |
+| `hideBanner` | `false` | keep the console watermark out when children are wrapped | |
 
-In a production build (`process.env.NODE_ENV === 'production'`) the component returns only its children: the
-panel and its listeners are not rendered, and a bundler removes the branch. Mount it in development only, or
-pass `force` where QA needs it. On mount it writes one `console.info` line with the chord that toggles it.
+In a production build (`process.env.NODE_ENV === 'production'`) the component returns only its children unless
+the address carries `?rdkDevTools=1` (or `true`). Nothing is written to cookies or storage: the shortcut adds
+and removes the parameter, keeping path, hash and the other parameters, and puts it back if a navigation drops
+it while the tool is on. On mount it writes one `console.info` line with the chord that toggles it.
+
+## The panel
+
+- **Element tile** — `ELEMENT`, the component name (`<Select>`), the pin glyph and the override count as a
+  `Status` whose tone matches the alignment bar, and the tag line (`button.rdk-select__trigger`).
+- **Alignment bar** — `100 × OK / total` over the properties the Tokens tab inspects: 100 is green, 50–99
+  warning, below 50 danger. A property is OK when its value comes from the component's own token/default rule;
+  an inline style or a non-`rdk-` class makes it overridden.
+- **Tabs** — `Tokens | States | A11y | Box` (enclosed, small), each with its row count.
+  - **Tokens** — property, token and resolved value stacked, and the source (`default`, `STYLE`, `CLASS`).
+  - **States** — the `data-*` and `aria-*` attributes on the part and its root.
+  - **A11y** — role, accessible name, focusability, label association and the contrast ratio with its WCAG
+    level. Contrast and the accessibility checks run through `axe-core` on the selected element only, loaded
+    when the tool is on; gradients and images report `N/A`.
+  - **Box** — width, height, margin, padding, border width and `box-sizing`.
+- **Footer** — `Esc` releases the pin; the toggle chord is drawn with `Keyboard` keycaps for the platform.
 
 ## The watermark
 

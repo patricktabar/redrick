@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * #475 — the inspector: hover highlights with the ring and the name tag, a click pins, Escape releases, and the
+ * panel reads the component (identity, tokens table, alignment bar, override source, tabs, axe contrast).
+ */
+test('hovering a Select highlights it, pins on click and fills the panel', async ({ page }) => {
+  await page.goto('/iframe.html?id=tools-redrickdevtools--inspecting&viewMode=story');
+  const trigger = page.locator('.rdk-select__trigger');
+  await trigger.waitFor();
+
+  await trigger.hover();
+  await expect(page.locator('.rdk-devtools__ring')).toBeVisible();
+  await expect(page.locator('.rdk-devtools__tag')).toHaveText('<Select>');
+  await expect(page.locator('.rdk-devtools__component')).toContainText('<Select>');
+  await expect(page.locator('.rdk-devtools__tagline')).toContainText('rdk-select__trigger');
+
+  // The Tokens tab: rows, a token/value stack and the alignment note.
+  await expect(page.locator('.rdk-devtools__table')).toContainText('background-color');
+  await expect(page.locator('.rdk-devtools__table')).toContainText('--rdk-color-bg-field');
+  await expect(page.locator('.rdk-devtools__note')).toContainText('aligned');
+  await expect(page.locator('.rdk-devtools__distance')).toBeVisible();
+
+  // A click pins: the Release control appears and the selection survives the pointer leaving.
+  await trigger.click();
+  await expect(page.locator('.rdk-devtools__release')).toBeVisible();
+  await page.mouse.move(900, 600);
+  await expect(page.locator('.rdk-devtools__tag')).toHaveText('<Select>');
+
+  // Escape releases the pin; nothing is hovered under the pointer, so the overlay goes away.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.rdk-devtools__release')).toBeHidden();
+  await expect(page.locator('.rdk-devtools__tag')).toBeHidden();
+});
+
+test('an inline style shows as an override and the alignment bar drops to warning', async ({ page }) => {
+  await page.goto('/iframe.html?id=tools-redrickdevtools--inspecting&viewMode=story');
+  const button = page.locator('.rdk-button').first();
+  await button.waitFor();
+  await button.hover();
+
+  await expect(page.locator('.rdk-devtools__component')).toContainText('<Button>');
+  await expect(page.locator('.rdk-devtools__status')).toContainText('1 override');
+  await expect(page.locator('.rdk-devtools__status')).toHaveAttribute('data-tone-match', 'warning');
+  await expect(page.locator('.rdk-devtools__origin')).toHaveText('STYLE');
+  await expect(page.locator('.rdk-devtools__distance')).toHaveAttribute('data-tone', 'warning');
+  await expect(page.locator('.rdk-devtools__note')).toContainText('1 of');
+});
+
+test('the tabs switch panes and the A11y tab shows the axe contrast result', async ({ page }) => {
+  await page.goto('/iframe.html?id=tools-redrickdevtools--inspecting&viewMode=story');
+  const trigger = page.locator('.rdk-select__trigger');
+  await trigger.waitFor();
+  await trigger.hover();
+
+  await page.getByRole('tab', { name: /States/ }).click();
+  await expect(page.locator('.rdk-devtools__pane')).toHaveAttribute('data-tab', 'states');
+  await expect(page.locator('.rdk-devtools__table')).toContainText('data-rdk-part');
+
+  await page.getByRole('tab', { name: /A11y/ }).click();
+  await expect(page.locator('.rdk-devtools__pane')).toHaveAttribute('data-tab', 'a11y');
+  await expect(page.locator('.rdk-devtools__table')).toContainText('role');
+  await expect(page.locator('.rdk-devtools__table')).toContainText('contrast');
+  // axe-core runs on the element: the ratio or N/A, never an empty cell.
+  await expect(page.locator('.rdk-devtools__table')).toContainText(/[0-9]+\.[0-9]{2} : 1|N\/A/);
+
+  await page.getByRole('tab', { name: /Box/ }).click();
+  await expect(page.locator('.rdk-devtools__pane')).toHaveAttribute('data-tab', 'box');
+  await expect(page.locator('.rdk-devtools__table')).toContainText('box-sizing');
+});
