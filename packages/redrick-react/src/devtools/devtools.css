@@ -160,7 +160,7 @@
 
   .rdk-devtools__stack {
     display: grid;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
     gap: 0;
     flex: 1 1 auto;
     min-block-size: 0;
@@ -274,6 +274,26 @@
     font-family: var(--rdk-font-family-code);
     font-size: 10.5px;
     color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-inline-size: 0;
+    margin-block: 8px 0;
+  }
+
+  .rdk-devtools__meta--empty {
+    margin: 0;
+    block-size: 0;
+  }
+
+  .rdk-devtools__note--meta {
+    margin: 0;
+    text-align: end;
+    line-height: 1.3;
   }
 
   .rdk-devtools__distance {

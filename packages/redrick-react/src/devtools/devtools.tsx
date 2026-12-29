@@ -443,18 +443,6 @@ export function RedrickDevTools({
                         <span className='rdk-devtools__component'>
                           &lt;{inspection.component}&gt;
                           {pinned && <PinIcon />}
-                          {inspection.score.overridden > 0 && (
-                            <Status
-                              className='rdk-devtools__status'
-                              data-tone-match={inspection.score.tone}
-                              tone={inspection.score.tone}
-                              size='md'
-                              pulse
-                            >
-                              {inspection.score.overridden} override
-                              {inspection.score.overridden === 1 ? '' : 's'}
-                            </Status>
-                          )}
                         </span>
                       </span>
                     ) : (
@@ -463,6 +451,30 @@ export function RedrickDevTools({
                   }
                   description={inspection ? <span className='rdk-devtools__tagline'>{inspection.tag}</span> : undefined}
                 />
+                {inspection ? (
+                  <div className='rdk-devtools__meta'>
+                    <Status
+                      className='rdk-devtools__status'
+                      data-tone-match={inspection.score.overridden > 0 ? inspection.score.tone : 'success'}
+                      tone={inspection.score.overridden > 0 ? inspection.score.tone : 'success'}
+                      size='md'
+                      pulse
+                    >
+                      {inspection.score.overridden > 0
+                        ? `${inspection.score.overridden} override${inspection.score.overridden === 1 ? '' : 's'}`
+                        : 'Standard component'}
+                    </Status>
+                    <p className='rdk-devtools__note rdk-devtools__note--meta'>
+                      <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
+                      {inspection.score.overridden} of {inspection.score.total} values set outside the system.
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    className='rdk-devtools__meta rdk-devtools__meta--empty'
+                    aria-hidden='true'
+                  />
+                )}
                 {inspection ? (
                   <ProgressBar
                     className='rdk-devtools__distance'
@@ -566,10 +578,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
-                        {inspection.score.overridden} of {inspection.score.total} values set outside the system.
-                      </p>
                     </>
                   ) : active === 'states' ? (
                     <>
