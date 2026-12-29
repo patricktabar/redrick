@@ -18,24 +18,45 @@ import {
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
+import { ScrollArea } from '../scroll-area/scroll-area.tsx';
 import './table.css';
 
-const Root = forwardRef<HTMLTableElement, TableProps>(function TableRoot({ className, ...props }, ref) {
+const Root = forwardRef<HTMLTableElement, TableProps & { maxHeight?: string }>(function TableRoot(
+  { className, maxHeight, ...props },
+  ref,
+) {
+  const table = (
+    <RACTable
+      ref={ref}
+      data-rdk-part={markedName('rdk-table')}
+      className={(renderProps) =>
+        cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)
+      }
+      {...props}
+    />
+  );
   /*
    * A table cannot shrink below its columns' min-content width, so at a narrow viewport it widens the page
    * instead of itself. The wrapper is the scroll container; the table keeps its class and its ref.
+   *
+   * With `maxHeight` the wrapper becomes an overlay scroll area on both axes and the header sticks to the top of
+   * the scrollport, so the body rows scroll under a fixed header.
    */
+  if (maxHeight == null) {
+    return <div {...part('rdk-table__scroll')}>{table}</div>;
+  }
   return (
-    <div {...part('rdk-table__scroll')}>
-      <RACTable
-        ref={ref}
-        data-rdk-part={markedName('rdk-table')}
-        className={(renderProps) =>
-          cx('rdk-table', typeof className === 'function' ? className(renderProps) : className)
-        }
-        {...props}
-      />
-    </div>
+    <ScrollArea
+      variant='overlay'
+      autoHide='never'
+      orientation='both'
+      maxHeight={maxHeight}
+      {...part('rdk-table__scroll')}
+      data-scroll='y'
+      className='rdk-table__scroll'
+    >
+      {table}
+    </ScrollArea>
   );
 });
 

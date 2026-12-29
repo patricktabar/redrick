@@ -11,7 +11,9 @@ test('hovering a Select highlights it, pins on click and fills the panel', async
 
   await trigger.hover();
   await expect(page.locator('.rdk-devtools__ring')).toBeVisible();
+  const footerHeight = (await page.locator('.rdk-devtools__foot').boundingBox())!.height;
   await expect(page.locator('.rdk-devtools__tag')).toHaveText('<Select>');
+  expect((await page.locator('.rdk-devtools__foot').boundingBox())!.height).toBeCloseTo(footerHeight, 0);
   await expect(page.locator('.rdk-devtools__component')).toContainText('<Select>');
   await expect(page.locator('.rdk-devtools__tagline')).toContainText('rdk-select__trigger');
 
@@ -26,6 +28,7 @@ test('hovering a Select highlights it, pins on click and fills the panel', async
   await expect(page.locator('.rdk-devtools__release')).toBeVisible();
   await page.mouse.move(900, 600);
   await expect(page.locator('.rdk-devtools__tag')).toHaveText('<Select>');
+  expect((await page.locator('.rdk-devtools__foot').boundingBox())!.height).toBeCloseTo(footerHeight, 0);
 
   // Escape releases the pin; nothing is hovered under the pointer, so the overlay goes away.
   await page.keyboard.press('Escape');
