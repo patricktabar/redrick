@@ -236,20 +236,7 @@
   }
 
   .rdk-devtools__release {
-    padding: 0 5px;
-    border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: 4px;
-    background: transparent;
-    color: var(--rdk-color-fg-muted);
-    font-family: var(--rdk-font-family-label-sm);
-    font-size: 10px;
-    line-height: 16px;
-    cursor: pointer;
-  }
-
-  .rdk-devtools__release:hover {
-    color: var(--rdk-color-fg-default);
-    background: var(--rdk-color-bg-hover);
+    margin-inline-start: auto;
   }
 
   .rdk-devtools__tagline {
