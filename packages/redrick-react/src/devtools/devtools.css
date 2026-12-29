@@ -374,6 +374,12 @@
     font-size: var(--rdk-font-size-body-sm);
   }
 
+  .rdk-devtools__pane > .rdk-devtools__empty {
+    /* Same 12px inset as the identity tile's message (4px panel + 8px here). */
+    padding: 8px;
+    margin: 0;
+  }
+
   /* ---- tables: the real Table component, compact ---- */
   .rdk-devtools__tablewrap {
     display: flex;
