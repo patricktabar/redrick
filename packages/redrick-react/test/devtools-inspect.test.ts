@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   alignmentScore,
   componentLabel,
@@ -9,11 +9,17 @@ import {
   inspectTarget,
   matchesShortcut,
   parseShortcut,
+  resetInspectProbe,
   setDevToolsParam,
   shortcutKeys,
   tagLabel,
   tokenForValue,
 } from '../src/devtools/inspect.ts';
+
+afterEach(() => {
+  document.body.innerHTML = '';
+  resetInspectProbe();
+});
 
 describe('alignment score', () => {
   it('is 100 and success only when nothing is overridden', () => {

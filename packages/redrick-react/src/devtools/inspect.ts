@@ -206,6 +206,12 @@ const PROBE_PROPERTIES: Record<string, keyof CSSStyleDeclaration> = {
   gap: 'gap',
 };
 
+/** Test helper: remove the hidden probe element the resolvers use. */
+export function resetInspectProbe(): void {
+  probe?.remove();
+  probe = null;
+}
+
 const ensureProbe = (): HTMLElement | null => {
   if (typeof document === 'undefined') return null;
   if (!probe) {
