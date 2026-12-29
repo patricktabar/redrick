@@ -363,7 +363,7 @@
     flex: 1 1 auto;
     gap: 8px;
     min-block-size: 0;
-    padding: 4px 2px;
+    padding: 0 4px;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
