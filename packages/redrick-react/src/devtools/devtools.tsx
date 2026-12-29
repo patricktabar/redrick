@@ -13,7 +13,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -204,8 +203,8 @@ export function RedrickDevTools({
   const [active, setActive] = useState<TabId>('tokens');
   const [hovered, setHovered] = useState<Element | null>(null);
   const [pinned, setPinned] = useState<Element | null>(null);
-  const [rect, setRect] = useState<DOMRect | null>(null);
-  const [contrast, setContrast] = useState<ContrastResult | null>(null);
+  const [_frame, setFrame] = useState(0);
+  const [contrastState, setContrastState] = useState<{ element: Element; result: ContrastResult } | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const printed = useRef(false);
   const announced = useRef(false);
@@ -343,14 +342,10 @@ export function RedrickDevTools({
     };
   }, [enabled, open]);
 
-  // The overlay follows the target through scroll and resize.
-  useLayoutEffect(() => {
-    if (!target) {
-      setRect(null);
-      return;
-    }
-    const update = () => setRect(target.getBoundingClientRect());
-    update();
+  // The overlay follows the target through scroll and resize: the rect is read on render, a scroll bumps a tick.
+  useEffect(() => {
+    if (!target) return;
+    const update = () => setFrame((current) => current + 1);
     window.addEventListener('scroll', update, true);
     window.addEventListener('resize', update);
     return () => {
@@ -361,13 +356,10 @@ export function RedrickDevTools({
 
   // Contrast and accessibility run through axe-core on the selected element only, loaded when the tool is on.
   useEffect(() => {
-    if (!open || !target) {
-      setContrast(null);
-      return;
-    }
+    if (!open || !target) return;
     let cancelled = false;
     runContrast(target).then((result) => {
-      if (!cancelled) setContrast(result);
+      if (!cancelled) setContrastState({ element: target, result });
     });
     return () => {
       cancelled = true;
@@ -387,6 +379,8 @@ export function RedrickDevTools({
 
   if (!enabled) return <>{children}</>;
 
+  const rect = open && target ? target.getBoundingClientRect() : null;
+  const contrast = contrastState && contrastState.element === target ? contrastState.result : null;
   const states = target ? readStateRows(target) : [];
   const box = target ? readBoxRows(target, tokenPrefix) : [];
   const a11y = target ? readA11yRows(target, contrast) : [];
