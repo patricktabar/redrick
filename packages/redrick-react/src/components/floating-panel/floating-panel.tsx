@@ -1,4 +1,13 @@
-import { forwardRef, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { IconX } from '../../lib/icons.tsx';
@@ -21,6 +30,11 @@ export interface FloatingPanelProps {
   surface?: 'solid' | 'glass';
   /** Pixels moved per arrow key. */
   keyboardStep?: number;
+  /**
+   * How far the panel may hang past the left and right edges of the window, in pixels (100 by default). The header
+   * can never leave the window top or bottom — it is the only handle to drag the panel back.
+   */
+  edgeThreshold?: number;
   className?: string;
 }
 
@@ -42,6 +56,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
     label,
     surface = 'solid',
     keyboardStep = 16,
+    edgeThreshold = 100,
     className,
   },
   ref,
@@ -50,17 +65,46 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
   const [position, setPosition] = useState(defaultPosition);
   const dragging = useRef<{ pointerX: number; pointerY: number; startX: number; startY: number } | null>(null);
 
-  const clamp = (next: { x: number; y: number }) => {
+  /*
+   * The position is an inset from the bottom-right corner: a smaller x/y moves the panel right/down, a larger one
+   * moves it left/up. The header is the only handle, so it has to stay reachable: vertically it never leaves the
+   * window (the body may hang below the bottom edge when the window is shorter than the panel); horizontally the
+   * panel may hang past an edge by `edgeThreshold` pixels.
+   */
+  const clamp = useCallback(
+    (next: { x: number; y: number }) => {
+      const panel = panelRef.current;
+      if (!panel) return next;
+      const rect = panel.getBoundingClientRect();
+      const header = panel.firstElementChild as HTMLElement | null;
+      const headerHeight = header?.getBoundingClientRect().height ?? rect.height;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const minX = -edgeThreshold;
+      const maxX = Math.max(viewportWidth - rect.width + edgeThreshold, minX);
+      const minY = headerHeight - rect.height;
+      const maxY = Math.max(viewportHeight - rect.height, minY);
+      return {
+        x: Math.min(Math.max(next.x, minX), maxX),
+        y: Math.min(Math.max(next.y, minY), maxY),
+      };
+    },
+    [edgeThreshold],
+  );
+
+  // Keep the header reachable when the window or the panel itself changes size.
+  useEffect(() => {
     const panel = panelRef.current;
-    if (!panel) return next;
-    const rect = panel.getBoundingClientRect();
-    const maxX = Math.max(window.innerWidth - rect.width - 8, 8);
-    const maxY = Math.max(window.innerHeight - rect.height - 8, 8);
-    return {
-      x: Math.min(Math.max(next.x, 8), Math.max(maxX, 8)),
-      y: Math.min(Math.max(next.y, 8), Math.max(maxY, 8)),
+    if (!panel) return;
+    const reclamp = () => setPosition((current) => clamp(current));
+    window.addEventListener('resize', reclamp);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(reclamp) : null;
+    observer?.observe(panel);
+    return () => {
+      window.removeEventListener('resize', reclamp);
+      observer?.disconnect();
     };
-  };
+  }, [clamp]);
 
   useEffect(() => {
     const move = (event: globalThis.PointerEvent) => {
@@ -84,7 +128,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', stop);
     };
-  }, []);
+  }, [clamp]);
 
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     dragging.current = {

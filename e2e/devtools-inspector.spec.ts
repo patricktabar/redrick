@@ -68,3 +68,32 @@ test('the tabs switch panes and the A11y tab shows the axe contrast result', asy
   await expect(page.locator('.rdk-devtools__pane')).toHaveAttribute('data-tab', 'box');
   await expect(page.locator('.rdk-devtools__table')).toContainText('box-sizing');
 });
+
+test('the panel keeps one height across tabs, the header sticks and the scrollbar is visible', async ({ page }) => {
+  await page.goto('/iframe.html?id=tools-redrickdevtools--inspecting&viewMode=story');
+  const trigger = page.locator('.rdk-select__trigger');
+  await trigger.waitFor();
+  await trigger.hover();
+
+  const panel = page.locator('.rdk-devtools__panel');
+  const height = async () => (await panel.boundingBox())!.height;
+  const tokensHeight = await height();
+  for (const name of [/States/, /A11y/, /Box/, /Tokens/]) {
+    await page.getByRole('tab', { name }).click();
+    expect(Math.abs((await height()) - tokensHeight)).toBeLessThan(0.5);
+  }
+
+  const style = await page.evaluate(() => {
+    const head = document.querySelector('.rdk-devtools__row--head')!;
+    const viewport = document.querySelector('.rdk-devtools__scroll .rdk-scroll-area__viewport')!;
+    const cs = getComputedStyle(viewport);
+    return {
+      sticky: getComputedStyle(head).position,
+      scrollbarColor: cs.scrollbarColor,
+      overflowY: cs.overflowY,
+    };
+  });
+  expect(style.sticky).toBe('sticky');
+  expect(style.overflowY).toBe('auto');
+  expect(style.scrollbarColor).not.toContain('transparent transparent');
+});
