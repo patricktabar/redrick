@@ -496,40 +496,42 @@ export function RedrickDevTools({
                     aria-hidden='true'
                   />
                 )}
-                <Tabs.Root
-                  className='rdk-devtools__tabs'
-                  selectedKey={active}
-                  onSelectionChange={(key) => setActive(key as TabId)}
-                  variant='enclosed'
-                  size='sm'
+                <Tile
+                  className='rdk-devtools__tabs-tile'
+                  title={<span className='rdk-devtools__sr'>Inspect</span>}
                 >
-                  <Tabs.List aria-label='Inspect'>
-                    {TABS.map((entry) => (
-                      <Tabs.Tab
-                        key={entry.id}
-                        id={entry.id}
-                      >
-                        <span className='rdk-devtools__tab-label'>
-                          {entry.label}
-                          {inspection && (
-                            <Badge
-                              tone='neutral'
-                              emphasis='subtle'
-                              size='xs'
-                            >
-                              {counts[entry.id]}
-                            </Badge>
-                          )}
-                        </span>
-                      </Tabs.Tab>
-                    ))}
-                  </Tabs.List>
-                </Tabs.Root>
-                <div
-                  role='tabpanel'
-                  className='rdk-devtools__pane'
-                  data-tab={active}
-                >
+                  <Tabs.Root
+                    className='rdk-devtools__tabs'
+                    selectedKey={active}
+                    onSelectionChange={(key) => setActive(key as TabId)}
+                    size='sm'
+                  >
+                    <Tabs.List aria-label='Inspect'>
+                      {TABS.map((entry) => (
+                        <Tabs.Tab
+                          key={entry.id}
+                          id={entry.id}
+                        >
+                          <span className='rdk-devtools__tab-label'>
+                            {entry.label}
+                            {inspection && (
+                              <Badge
+                                tone='neutral'
+                                emphasis='subtle'
+                                size='xs'
+                              >
+                                {counts[entry.id]}
+                              </Badge>
+                            )}
+                          </span>
+                        </Tabs.Tab>
+                      ))}
+                    </Tabs.List>
+                    <Tabs.Panel
+                      id={active}
+                      className='rdk-devtools__pane'
+                      data-tab={active}
+                    >
                   {!inspection ? (
                     <p className='rdk-devtools__empty'>
                       Hover a Redrick element to read the tokens its rules use.
@@ -732,7 +734,9 @@ export function RedrickDevTools({
                       <p className='rdk-devtools__note'>Measured on the rendered box.</p>
                     </>
                   )}
-                </div>
+                    </Tabs.Panel>
+                  </Tabs.Root>
+                </Tile>
               </div>
               <footer className='rdk-devtools__foot'>
                 <span className='rdk-devtools__foot-group'>

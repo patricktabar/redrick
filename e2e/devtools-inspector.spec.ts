@@ -114,12 +114,12 @@ test('the empty state keeps the vertical rhythm and the scroll pane fills the pa
     return {
       identity: rect('.rdk-devtools__identity'),
       bar: rect('.rdk-devtools__distance'),
-      tabs: rect('.rdk-devtools__tabs'),
-      scroll: rect('.rdk-devtools__pane'),
+      tile: rect('.rdk-devtools__tabs-tile'),
+      pane: rect('.rdk-devtools__pane'),
     };
   });
   expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(2, 0);
-  expect(boxes.tabs.top - boxes.bar.bottom).toBeCloseTo(16, 0);
-  expect(boxes.scroll.top - boxes.tabs.bottom).toBeCloseTo(6, 0);
-  expect(boxes.scroll.height).toBeGreaterThan(300);
+  expect(boxes.tile.top - boxes.bar.bottom).toBeCloseTo(16, 0);
+  expect(boxes.tile.height).toBeGreaterThan(300);
+  expect(boxes.pane.height).toBeGreaterThan(200);
 });

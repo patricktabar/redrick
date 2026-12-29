@@ -160,7 +160,7 @@
 
   .rdk-devtools__stack {
     display: grid;
-    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     gap: 0;
     flex: 1 1 auto;
     min-block-size: 0;
@@ -307,13 +307,38 @@
     block-size: 4px;
   }
 
-  /* ---- tabs: the enclosed variant, full width, count as a subtle badge ---- */
-  .rdk-devtools__tabs {
-    inline-size: 100%;
-    margin-block-end: 6px;
+  /* ---- tabs + table in one Tile: standard tabs, full width, panel with a 4px 2px inset ---- */
+  .rdk-devtools__tabs-tile {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
-  .rdk-devtools__tabs[data-variant='enclosed'] .rdk-tabs__list {
+  .rdk-devtools__tabs-tile .rdk-tile__head {
+    display: none;
+  }
+
+  .rdk-devtools__tabs-tile .rdk-tile__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    gap: 0;
+  }
+
+  .rdk-devtools__tabs {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    inline-size: 100%;
+  }
+
+  .rdk-devtools__tabs .rdk-tabs__bar > .rdk-tabs__list {
     inline-size: 100%;
   }
 
@@ -334,10 +359,10 @@
   .rdk-devtools__pane {
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
     gap: 8px;
     min-block-size: 0;
-    block-size: 100%;
-    padding: 0 0 12px;
+    padding: 4px 2px;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
@@ -364,7 +389,7 @@
   }
 
   .rdk-devtools__tablewrap .rdk-table__scroll {
-    border-radius: 10px;
+    border-radius: 8px;
     box-shadow: 0 0 0 1px var(--rdk-color-border-subtle);
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
