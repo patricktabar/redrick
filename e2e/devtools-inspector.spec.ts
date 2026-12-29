@@ -118,8 +118,8 @@ test('the empty state keeps the vertical rhythm and the scroll pane fills the pa
       scroll: rect('.rdk-devtools__pane'),
     };
   });
-  expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(4, 0);
-  expect(boxes.tabs.top - boxes.bar.bottom).toBeCloseTo(8, 0);
-  expect(boxes.scroll.top - boxes.tabs.bottom).toBeCloseTo(4, 0);
+  expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(2, 0);
+  expect(boxes.tabs.top - boxes.bar.bottom).toBeCloseTo(16, 0);
+  expect(boxes.scroll.top - boxes.tabs.bottom).toBeCloseTo(6, 0);
   expect(boxes.scroll.height).toBeGreaterThan(300);
 });
