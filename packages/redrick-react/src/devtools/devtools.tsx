@@ -1,17 +1,14 @@
 /**
  * `<RedrickDevTools/>` — the development window.
  *
- * Mount it once at the root of an app in development: it renders its children untouched and adds a launcher
- * that opens a floating panel. The panel is a `FloatingPanel` on glass with an overlay `ScrollArea`, so it
- * sits over the page without hiding what is underneath.
+ * Mount it once at the root of an app in development: it renders its children untouched and adds a launcher that
+ * opens a floating inspector. Hovering a Redrick component highlights it; a click pins the selection; the panel
+ * reads its tokens, overrides, states, box and accessibility.
  *
- * The gate is here, not in the import: in a production build the component returns its children and nothing
- * else (bundlers replace `process.env.NODE_ENV`, so the branch is eliminated with the panel). `force` renders
- * it in a production build for staging, QA and the docs. The imperative helpers — `highlightParts`,
- * `outlineCustom`, `printBanner` — are explicit calls and stay ungated.
- *
- * The root carries `data-rdk-devtools-root`, which the inspector uses to leave the tool's own subtree alone;
- * `data-rdk-devtools` is the overlay element `highlightParts` owns, so it is not used here.
+ * The gate is here, not in the import: in a production build the component returns its children and nothing else
+ * unless `force` is set or the address carries `?rdkDevTools=1`. Bundlers replace `process.env.NODE_ENV`, so the
+ * branch is eliminated with the panel. The imperative helpers — `highlightParts`, `outlineCustom`, `printBanner`
+ * — are explicit calls and stay ungated.
  */
 import {
   useCallback,
@@ -24,8 +21,38 @@ import {
 import { cx } from '../lib/cx.ts';
 import { FloatingPanel } from '../components/floating-panel/floating-panel.tsx';
 import { ScrollArea } from '../components/scroll-area/scroll-area.tsx';
+import { Badge } from '../components/badge/badge.tsx';
+import { Keyboard } from '../components/keyboard/keyboard.tsx';
+import { ProgressBar } from '../components/progress-bar/progress-bar.tsx';
+import { Status } from '../components/status/status.tsx';
+import { Tabs } from '../components/tabs/tabs.tsx';
 import { printBanner } from './banner.ts';
 import { REDRICK_VERSION } from './version.ts';
+import {
+  DEFAULT_SHORTCUT,
+  alignmentScore,
+  componentLabel,
+  contrastLevel,
+  devToolsParamOn,
+  inspectTarget,
+  isMacPlatform,
+  matchesShortcut,
+  parseShortcut,
+  readA11yRows,
+  readBoxRows,
+  readStateRows,
+  readTokenRows,
+  setDevToolsParam,
+  shortcutKeys,
+  tagLabel,
+  type AlignmentScore,
+  type ContrastResult,
+  type ShortcutKeys,
+  type TokenRow,
+} from './inspect.ts';
+
+export { parseShortcut } from './inspect.ts';
+export type ShortcutChord = ShortcutKeys;
 import './devtools.css';
 
 /** The marker the inspector leaves alone. `data-rdk-devtools` is the overlay's own attribute. */
@@ -35,7 +62,7 @@ export interface RedrickDevToolsProps {
   children?: ReactNode;
   /** Open the panel on mount. Closed by default: the launcher is the affordance. */
   defaultOpen?: boolean;
-  /** Key combination that toggles the panel — `Ctrl+Shift+D` by default. */
+  /** Key combination that toggles the inspector — `Ctrl+Alt+Shift+D` by default. */
   shortcut?: string;
   /** The prefix of the design tokens the panels read. */
   tokenPrefix?: string;
@@ -48,31 +75,35 @@ export interface RedrickDevToolsProps {
   className?: string;
 }
 
-/** A parsed key chord: modifiers plus one lower-case key. */
-export interface ShortcutChord {
-  ctrl: boolean;
-  shift: boolean;
-  alt: boolean;
-  meta: boolean;
-  key: string;
-}
+type TabId = 'tokens' | 'states' | 'a11y' | 'box';
 
-/** `Ctrl+Shift+D` → `{ ctrl: true, shift: true, alt: false, meta: false, key: 'd' }`. */
-export function parseShortcut(shortcut: string): ShortcutChord {
-  const parts = shortcut
-    .split('+')
-    .map((part) => part.trim().toLowerCase())
-    .filter(Boolean);
-  const key = parts.pop() ?? '';
-  const chord: ShortcutChord = { ctrl: false, shift: false, alt: false, meta: false, key };
-  for (const part of parts) {
-    if (part === 'ctrl' || part === 'control') chord.ctrl = true;
-    else if (part === 'shift') chord.shift = true;
-    else if (part === 'alt' || part === 'option') chord.alt = true;
-    else if (part === 'meta' || part === 'cmd' || part === 'command') chord.meta = true;
-  }
-  return chord;
-}
+const TABS: { id: TabId; label: string }[] = [
+  { id: 'tokens', label: 'Tokens' },
+  { id: 'states', label: 'States' },
+  { id: 'a11y', label: 'A11y' },
+  { id: 'box', label: 'Box' },
+];
+
+/** The axe-core rules the A11y tab runs on the selected element. */
+const A11Y_RULES = [
+  'color-contrast',
+  'aria-allowed-attr',
+  'aria-required-attr',
+  'aria-valid-attr',
+  'aria-valid-attr-value',
+  'aria-roles',
+  'aria-input-field-name',
+  'aria-toggle-field-name',
+  'button-name',
+  'label',
+  'link-name',
+  'select-name',
+  'image-alt',
+  'form-field-multiple-labels',
+  'aria-hidden-focus',
+];
+
+const URL_PARAM = 'rdkDevTools';
 
 /*
  * The literal `process.env.NODE_ENV` is what bundlers replace with the build's mode; the `typeof` guard keeps
@@ -86,31 +117,114 @@ const isProduction = (): boolean => {
   return process.env.NODE_ENV === 'production';
 };
 
-const TABS = [
-  { id: 'tokens', label: 'Tokens', empty: 'Hover a Redrick element to read the tokens its rules use.' },
-  { id: 'states', label: 'States', empty: 'Hover a Redrick element to read its state attributes.' },
-  { id: 'box', label: 'Box', empty: 'Hover a Redrick element to measure its box.' },
-  { id: 'a11y', label: 'A11y', empty: 'Hover a Redrick element to read its role, name and ARIA attributes.' },
-] as const;
+const CheckIcon = () => (
+  <svg viewBox='0 0 12 12' width='12' height='12' aria-hidden='true'>
+    <circle cx='6' cy='6' r='5.2' fill='none' stroke='currentColor' strokeWidth='1.2' />
+    <path
+      d='M3.6 6.1 5.3 7.8 8.4 4.4'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.3'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    />
+  </svg>
+);
 
-type TabId = (typeof TABS)[number]['id'];
+const WarnIcon = () => (
+  <svg viewBox='0 0 12 12' width='12' height='12' aria-hidden='true'>
+    <path d='M6 1.4 11 10.4H1L6 1.4Z' fill='none' stroke='currentColor' strokeWidth='1.2' strokeLinejoin='round' />
+    <path d='M6 4.6v2.6M6 8.9v.1' stroke='currentColor' strokeWidth='1.2' strokeLinecap='round' />
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg className='rdk-devtools__pin' viewBox='0 0 12 12' width='11' height='11' aria-label='pinned' role='img'>
+    <path d='M4.1 1.6h3.8l-.5 3 1.6 1.6v.8H6.7V11H5.3V7H3v-.8l1.6-1.6-.5-3Z' fill='currentColor' />
+  </svg>
+);
+
+interface Inspection {
+  component: string;
+  tag: string;
+  tokens: TokenRow[];
+  score: AlignmentScore;
+}
+
+interface AxeRuleResult {
+  id: string;
+  nodes: { element: Element; any?: { data?: { contrastRatio?: number } }[] }[];
+}
+
+async function runContrast(element: Element): Promise<ContrastResult> {
+  const style = getComputedStyle(element);
+  const fontSize = parseFloat(style.fontSize || '0') || 0;
+  const bold = parseInt(style.fontWeight || '400', 10) >= 700;
+  try {
+    const module = await import('axe-core');
+    const axe = (module as unknown as { default?: typeof module }).default ?? module;
+    const results = await axe.run(element, {
+      runOnly: { type: 'rule', values: A11Y_RULES },
+    });
+    const buckets: [keyof typeof results, 'pass' | 'fail' | 'na'][] = [
+      ['passes', 'pass'],
+      ['violations', 'fail'],
+      ['incomplete', 'na'],
+    ];
+    for (const [bucket, kind] of buckets) {
+      const rule = (results[bucket] as unknown as AxeRuleResult[]).find((entry) => entry.id === 'color-contrast');
+      if (!rule) continue;
+      const node = rule.nodes.find((entry) => entry.element === element) ?? rule.nodes[0];
+      const data = node?.any?.[0]?.data;
+      const ratio = typeof data?.contrastRatio === 'number' ? data.contrastRatio : null;
+      if (kind === 'na' || ratio == null) return { ratio: null, level: 'N/A', tone: 'neutral', fontSize };
+      return { ratio, ...contrastLevel(ratio, fontSize, bold), fontSize };
+    }
+    return { ratio: null, level: 'N/A', tone: 'neutral', fontSize };
+  } catch {
+    return { ratio: null, level: 'N/A', tone: 'neutral', fontSize };
+  }
+}
 
 export function RedrickDevTools({
   children,
   defaultOpen = false,
-  shortcut = 'Ctrl+Shift+D',
+  shortcut = DEFAULT_SHORTCUT,
   tokenPrefix = '--rdk-',
-  themes,
+  themes: _themes,
   force = false,
   hideBanner = false,
   className,
 }: RedrickDevToolsProps) {
-  const enabled = force || !isProduction();
-  const [open, setOpen] = useState(defaultOpen);
+  const production = isProduction();
+  const urlWanted = typeof window !== 'undefined' && devToolsParamOn(window.location.search, URL_PARAM);
+  const enabled = force || !production || urlWanted;
+  const [open, setOpen] = useState(defaultOpen || (production && !force && urlWanted));
   const [active, setActive] = useState<TabId>('tokens');
+  const [hovered, setHovered] = useState<Element | null>(null);
+  const [pinned, setPinned] = useState<Element | null>(null);
+  const [_frame, setFrame] = useState(0);
+  const [contrastState, setContrastState] = useState<{ element: Element; result: ContrastResult } | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const printed = useRef(false);
   const announced = useRef(false);
+  const mac = useMemo(() => isMacPlatform(), []);
   const chord = useMemo(() => parseShortcut(shortcut), [shortcut]);
+  const target = pinned ?? hovered;
+
+  const setOpenWithUrl = useCallback(
+    (next: boolean) => {
+      setOpen(next);
+      if (!next) {
+        setPinned(null);
+        setHovered(null);
+      }
+      if (production && !force && typeof window !== 'undefined') {
+        window.history.replaceState(window.history.state, '', setDevToolsParam(next, window.location.href, URL_PARAM));
+      }
+    },
+    [production, force],
+  );
 
   useEffect(() => {
     if (!enabled || !children || hideBanner || printed.current) return;
@@ -132,108 +246,432 @@ export function RedrickDevTools({
     );
   }, [enabled, shortcut]);
 
+  // Shortcut toggles the panel. Escape releases the pin, or closes the panel when nothing is pinned.
   useEffect(() => {
     if (!enabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.ctrlKey !== chord.ctrl ||
-        event.shiftKey !== chord.shift ||
-        event.altKey !== chord.alt ||
-        event.metaKey !== chord.meta ||
-        event.key.toLowerCase() !== chord.key
-      ) {
+      if (matchesShortcut(event, chord, mac)) {
+        event.preventDefault();
+        setOpenWithUrl(!open);
         return;
       }
-      event.preventDefault();
-      setOpen((current) => !current);
+      if (event.key === 'Escape' && open) {
+        if (pinned) {
+          setPinned(null);
+          setHovered(null);
+        } else {
+          setOpenWithUrl(false);
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [enabled, chord]);
+  }, [enabled, chord, mac, open, pinned, setOpenWithUrl]);
 
-  const openPanel = useCallback(() => setOpen(true), []);
-  const closePanel = useCallback(() => setOpen(false), []);
+  // Production: a navigation that drops the parameter while the tool is on gets it back.
+  useEffect(() => {
+    if (!enabled || !production || force || !open) return;
+    const onPopState = () => {
+      if (!devToolsParamOn(window.location.search, URL_PARAM)) {
+        window.history.replaceState(
+          window.history.state,
+          '',
+          setDevToolsParam(true, window.location.href, URL_PARAM),
+        );
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [enabled, production, force, open]);
+
+  // Hover: the closest marked part, unless the pointer is over the devtools itself or a pin holds the selection.
+  useEffect(() => {
+    if (!enabled || !open || pinned) return;
+    const onMove = (event: PointerEvent) => {
+      const node = event.target instanceof Element ? inspectTarget(event.target) : null;
+      if (!node || rootRef.current?.contains(node)) return;
+      setHovered((current) => (current === node ? current : node));
+    };
+    const onLeave = () => setHovered(null);
+    document.addEventListener('pointermove', onMove, { capture: true, passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    return () => {
+      document.removeEventListener('pointermove', onMove, { capture: true });
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+    };
+  }, [enabled, open, pinned]);
+
+  // While inspecting, a page click only selects (and pins) — it never presses the button or follows the link.
+  useEffect(() => {
+    if (!enabled || !open) return;
+    const onClick = (event: MouseEvent) => {
+      const node = event.target instanceof Element ? event.target : null;
+      if (node && rootRef.current?.contains(node)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const marked = node ? inspectTarget(node) : null;
+      if (marked) {
+        setPinned(marked);
+        setHovered(marked);
+      }
+    };
+    /*
+     * Presses start on pointerdown in react-aria: a Select trigger opens its popover there, before any click. So the
+     * press itself is swallowed outside the panel; the click below still selects and pins.
+     */
+    const onPointerDown = (event: PointerEvent) => {
+      const node = event.target instanceof Element ? event.target : null;
+      if (node && rootRef.current?.contains(node)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter') return;
+      const node = event.target instanceof Element ? event.target : null;
+      if (node && rootRef.current?.contains(node)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener('pointerdown', onPointerDown, { capture: true });
+    document.addEventListener('click', onClick, { capture: true });
+    document.addEventListener('keydown', onKeyDown, { capture: true });
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, { capture: true });
+      document.removeEventListener('click', onClick, { capture: true });
+      document.removeEventListener('keydown', onKeyDown, { capture: true });
+    };
+  }, [enabled, open]);
+
+  // The overlay follows the target through scroll and resize: the rect is read on render, a scroll bumps a tick.
+  useEffect(() => {
+    if (!target) return;
+    const update = () => setFrame((current) => current + 1);
+    window.addEventListener('scroll', update, true);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
+    };
+  }, [target]);
+
+  // Contrast and accessibility run through axe-core on the selected element only, loaded when the tool is on.
+  useEffect(() => {
+    if (!open || !target) return;
+    let cancelled = false;
+    runContrast(target).then((result) => {
+      if (!cancelled) setContrastState({ element: target, result });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, target]);
+
+  const inspection = useMemo<Inspection | null>(() => {
+    if (!target) return null;
+    const tokens = readTokenRows(target, tokenPrefix);
+    return {
+      component: componentLabel(target),
+      tag: tagLabel(target),
+      tokens,
+      score: alignmentScore(tokens),
+    };
+  }, [target, tokenPrefix]);
 
   if (!enabled) return <>{children}</>;
 
-  const tab = TABS.find((entry) => entry.id === active) ?? TABS[0];
+  const rect = open && target ? target.getBoundingClientRect() : null;
+  const contrast = contrastState && contrastState.element === target ? contrastState.result : null;
+  const states = target ? readStateRows(target) : [];
+  const box = target ? readBoxRows(target, tokenPrefix) : [];
+  const a11y = target ? readA11yRows(target, contrast) : [];
+  const counts: Record<TabId, number> = {
+    tokens: inspection?.tokens.length ?? 0,
+    states: states.length,
+    a11y: a11y.length,
+    box: box.length,
+  };
+  const keys = shortcutKeys(shortcut, mac);
 
   return (
     <>
       {children}
       <div
+        ref={rootRef}
         className={cx('rdk-devtools', className)}
         {...{ [DEVTOOLS_ROOT_ATTR]: '' }}
       >
         {open ? (
-        <FloatingPanel
-          className='rdk-devtools__panel'
-          surface='glass'
-          title={
-            <span className='rdk-devtools__title'>
-              Redrick DevTools
-              <span className='rdk-devtools__version'>{REDRICK_VERSION}</span>
-            </span>
-          }
-          labels={{ move: 'Move Redrick DevTools', close: 'Close Redrick DevTools' }}
-          label='Redrick DevTools'
-          onClose={closePanel}
-        >
-          <div className='rdk-devtools__stack'>
-            <div className='rdk-devtools__identity'>
-              <p className='rdk-devtools__empty'>Hover a Redrick element to inspect it.</p>
-            </div>
-            <div
-              className='rdk-devtools__tabs'
-              role='tablist'
-              aria-label='Inspect'
-            >
-              {TABS.map((entry) => (
-                <button
-                  key={entry.id}
-                  type='button'
-                  role='tab'
-                  id={`rdk-devtools-tab-${entry.id}`}
-                  aria-selected={entry.id === active}
-                  aria-controls={`rdk-devtools-pane-${entry.id}`}
-                  className={cx('rdk-devtools__tab', entry.id === active && 'rdk-devtools__tab--active')}
-                  onClick={() => setActive(entry.id)}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
-            <ScrollArea
-              variant='overlay'
-              className='rdk-devtools__scroll'
-            >
+          <>
+            {rect && target && (
               <div
-                role='tabpanel'
-                id={`rdk-devtools-pane-${tab.id}`}
-                aria-labelledby={`rdk-devtools-tab-${tab.id}`}
-                className='rdk-devtools__pane'
-                data-tab={tab.id}
-                data-token-prefix={tokenPrefix}
-                data-themes={themes?.join(' ')}
+                className='rdk-devtools__overlay'
+                style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
               >
-                <p className='rdk-devtools__empty'>{tab.empty}</p>
+                <span className='rdk-devtools__ring' aria-hidden='true' />
+                <span className='rdk-devtools__tag' aria-hidden='true'>
+                  {inspection?.component ? `<${inspection.component}>` : ''}
+                </span>
               </div>
-            </ScrollArea>
-          </div>
-        </FloatingPanel>
-      ) : (
-        <button
-          type='button'
-          className='rdk-devtools__launcher'
-          aria-label='Open Redrick DevTools'
-          aria-expanded={false}
-          onClick={openPanel}
-        >
-          <span
-            aria-hidden='true'
-            className='rdk-devtools__mark'
-          />
-        </button>
+            )}
+            <FloatingPanel
+              className='rdk-devtools__panel'
+              surface='glass'
+              title={
+                <span className='rdk-devtools__title'>
+                  <span className='rdk-devtools__curl' aria-hidden='true' />
+                  <span className='rdk-devtools__wordmark'>
+                    <span className='rdk-devtools__red'>Red</span>
+                    <span className='rdk-devtools__rick'>rick</span>
+                  </span>
+                  DevTools
+                  <span className='rdk-devtools__version'>{REDRICK_VERSION}</span>
+                </span>
+              }
+              labels={{ move: 'Move Redrick DevTools', close: 'Close Redrick DevTools' }}
+              label='Redrick DevTools'
+              onClose={() => setOpenWithUrl(false)}
+            >
+              <div className='rdk-devtools__stack'>
+                <div className='rdk-devtools__identity'>
+                  {inspection ? (
+                    <div className='rdk-devtools__identity-main'>
+                      <span className='rdk-devtools__eyebrow'>Element</span>
+                      <span className='rdk-devtools__component'>
+                        &lt;{inspection.component}&gt;
+                        {pinned && <PinIcon />}
+                        {inspection.score.overridden > 0 && (
+                          <Status
+                            className='rdk-devtools__status'
+                            data-tone-match={inspection.score.tone}
+                            tone={inspection.score.tone}
+                            size='md'
+                            pulse
+                          >
+                            {inspection.score.overridden} override
+                            {inspection.score.overridden === 1 ? '' : 's'}
+                          </Status>
+                        )}
+                        {pinned && (
+                          <button
+                            type='button'
+                            className='rdk-devtools__release'
+                            onClick={() => {
+                              setPinned(null);
+                              setHovered(null);
+                            }}
+                          >
+                            Release
+                          </button>
+                        )}
+                      </span>
+                      <span className='rdk-devtools__tagline'>{inspection.tag}</span>
+                    </div>
+                  ) : (
+                    <span className='rdk-devtools__empty'>Hover a Redrick element to inspect it.</span>
+                  )}
+                </div>
+                {inspection && (
+                  <ProgressBar
+                    className='rdk-devtools__distance'
+                    aria-label='Alignment with the design system'
+                    value={inspection.score.percent}
+                    tone={inspection.score.tone}
+                    size='sm'
+                  />
+                )}
+                <Tabs.Root
+                  className='rdk-devtools__tabs'
+                  selectedKey={active}
+                  onSelectionChange={(key) => setActive(key as TabId)}
+                  variant='enclosed'
+                  size='sm'
+                >
+                  <Tabs.List aria-label='Inspect'>
+                    {TABS.map((entry) => (
+                      <Tabs.Tab
+                        key={entry.id}
+                        id={entry.id}
+                      >
+                        <span className='rdk-devtools__tab-label'>
+                          {entry.label}
+                          {inspection && (
+                            <Badge
+                              tone='neutral'
+                              emphasis='subtle'
+                              size='xs'
+                            >
+                              {counts[entry.id]}
+                            </Badge>
+                          )}
+                        </span>
+                      </Tabs.Tab>
+                    ))}
+                  </Tabs.List>
+                </Tabs.Root>
+                <ScrollArea
+                  variant='overlay'
+                  className='rdk-devtools__scroll'
+                >
+                  <div
+                    role='tabpanel'
+                    className='rdk-devtools__pane'
+                    data-tab={active}
+                  >
+                    {!inspection ? (
+                      <p className='rdk-devtools__empty'>
+                        Hover a Redrick element to read the tokens its rules use.
+                      </p>
+                    ) : active === 'tokens' ? (
+                      <>
+                        <div className='rdk-devtools__table' role='table' aria-label='Tokens'>
+                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
+                            <span />
+                            <span role='columnheader'>Property</span>
+                            <span role='columnheader'>Token / Value</span>
+                            <span role='columnheader'>Source</span>
+                          </div>
+                          {inspection.tokens.map((row) => (
+                            <div
+                              className={row.ok ? 'rdk-devtools__row' : 'rdk-devtools__row rdk-devtools__row--over'}
+                              role='row'
+                              key={row.property}
+                            >
+                              <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__warn'}>
+                                {row.ok ? <CheckIcon /> : <WarnIcon />}
+                              </span>
+                              <span className='rdk-devtools__prop'>{row.property}</span>
+                              <span className='rdk-devtools__stackcell'>
+                                <span className='rdk-devtools__token'>{row.token}</span>
+                                <span className='rdk-devtools__value'>{row.value}</span>
+                              </span>
+                              <span className='rdk-devtools__source'>
+                                {row.source === 'default' ? (
+                                  <span className='rdk-devtools__muted'>default</span>
+                                ) : (
+                                  <span className='rdk-devtools__origin'>{row.source}</span>
+                                )}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                        <p className='rdk-devtools__note'>
+                          <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
+                          {inspection.score.overridden} of {inspection.score.total} values set outside the system.
+                        </p>
+                      </>
+                    ) : active === 'states' ? (
+                      <>
+                        <div className='rdk-devtools__table' role='table' aria-label='States'>
+                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
+                            <span />
+                            <span role='columnheader'>Attribute</span>
+                            <span role='columnheader'>Value</span>
+                            <span role='columnheader'>On</span>
+                          </div>
+                          {states.map((row) => (
+                            <div className='rdk-devtools__row' role='row' key={`${row.on}-${row.attribute}`}>
+                              <span className={row.ok ? 'rdk-devtools__ok' : 'rdk-devtools__muted'}>
+                                {row.ok ? <CheckIcon /> : '·'}
+                              </span>
+                              <span className='rdk-devtools__prop'>{row.attribute}</span>
+                              <span className='rdk-devtools__value'>{row.value}</span>
+                              <span className='rdk-devtools__token'>{row.on}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <p className='rdk-devtools__note'>
+                          <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
+                        </p>
+                      </>
+                    ) : active === 'a11y' ? (
+                      <>
+                        <div className='rdk-devtools__table' role='table' aria-label='Accessibility'>
+                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
+                            <span />
+                            <span role='columnheader'>Check</span>
+                            <span role='columnheader'>Value</span>
+                            <span role='columnheader'>Result</span>
+                          </div>
+                          {a11y.map((row) => (
+                            <div className='rdk-devtools__row' role='row' key={row.check}>
+                              <span className={row.tone === 'danger' ? 'rdk-devtools__warn' : 'rdk-devtools__ok'}>
+                                {row.tone === 'danger' ? <WarnIcon /> : <CheckIcon />}
+                              </span>
+                              <span className='rdk-devtools__prop'>{row.check}</span>
+                              <span className='rdk-devtools__value'>{row.value}</span>
+                              <span className='rdk-devtools__source'>
+                                {row.result === 'pass' ? (
+                                  <span className='rdk-devtools__muted'>pass</span>
+                                ) : row.result === '—' ? (
+                                  <span className='rdk-devtools__muted'>—</span>
+                                ) : (
+                                  <Badge
+                                    tone={row.tone === 'neutral' ? 'neutral' : row.tone}
+                                    emphasis='outline'
+                                    size='xs'
+                                  >
+                                    {row.result}
+                                  </Badge>
+                                )}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                        <p className='rdk-devtools__note'>
+                          axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
+                          gradients and images report <code>N/A</code>.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <div className='rdk-devtools__table' role='table' aria-label='Box'>
+                          <div className='rdk-devtools__row rdk-devtools__row--head' role='row'>
+                            <span />
+                            <span role='columnheader'>Measure</span>
+                            <span role='columnheader'>Value</span>
+                            <span role='columnheader'>Token</span>
+                          </div>
+                          {box.map((row) => (
+                            <div className='rdk-devtools__row' role='row' key={row.measure}>
+                              <span className='rdk-devtools__muted'>·</span>
+                              <span className='rdk-devtools__prop'>{row.measure}</span>
+                              <span className='rdk-devtools__value'>{row.value}</span>
+                              <span className='rdk-devtools__token'>{row.token}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <p className='rdk-devtools__note'>Measured on the rendered box.</p>
+                      </>
+                    )}
+                  </div>
+                </ScrollArea>
+              </div>
+              <footer className='rdk-devtools__foot'>
+                <span className='rdk-devtools__foot-group'>
+                  <Keyboard size='sm'>Esc</Keyboard> releases the pin
+                </span>
+                <span className='rdk-devtools__foot-dot' />
+                <span className='rdk-devtools__foot-group'>
+                  {keys.map((key) => (
+                    <Keyboard size='sm' key={key}>
+                      {key}
+                    </Keyboard>
+                  ))}{' '}
+                  toggles
+                </span>
+              </footer>
+            </FloatingPanel>
+          </>
+        ) : (
+          <button
+            type='button'
+            className='rdk-devtools__launcher'
+            aria-label='Open Redrick DevTools'
+            aria-expanded={false}
+            onClick={() => setOpenWithUrl(true)}
+          >
+            <span aria-hidden='true' className='rdk-devtools__mark' />
+          </button>
         )}
       </div>
     </>

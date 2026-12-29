@@ -354,7 +354,7 @@ describe('redrick-mcp tools', () => {
     const answer = parse(handlers.get_guide({ id: 'devtools' }));
     expect(answer.mdx).toContain('RedrickDevTools');
     expect(answer.mdx).toContain('RedrickProvider');
-    expect(answer.mdx).toContain('Ctrl+Shift+D');
+    expect(answer.mdx).toContain('Ctrl+Alt+Shift+D');
   });
 
   it('lists and serves the cross-family guides', () => {

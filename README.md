@@ -49,7 +49,7 @@ React Server Component boundary (every family ships `'use client'`) and the Next
 the Integration guide: [`content/docs/guides/integration.md`](content/docs/guides/integration.md).
 
 Mount the devtools window once in development: it prints the console watermark and opens the inspection panel
-(`Ctrl+Shift+D`). It is a subpath of the same package — nothing extra to install — and in a production build it
+(`Ctrl+Alt+Shift+D`). It is a subpath of the same package — nothing extra to install — and in a production build it
 renders only your app (`force` keeps it for staging and QA):
 
 ```tsx

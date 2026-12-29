@@ -50,14 +50,16 @@ describe('the devtools window', () => {
     expect(screen.getByRole('button', { name: 'Open Redrick DevTools' })).toBeInTheDocument();
   });
 
-  it('toggles with the default chord Ctrl+Shift+D and ignores the chord without its modifiers', () => {
+  it('toggles with the default chord Ctrl+Alt+Shift+D and ignores the chord without its modifiers', () => {
     quietInfo();
     render(<RedrickDevTools />);
     fireEvent.keyDown(window, { key: 'd', ctrlKey: true });
     expect(screen.queryByRole('dialog')).toBeNull();
     fireEvent.keyDown(window, { key: 'd', ctrlKey: true, shiftKey: true });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.keyDown(window, { key: 'd', ctrlKey: true, altKey: true, shiftKey: true });
     expect(screen.getByRole('dialog', { name: 'Redrick DevTools' })).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'd', ctrlKey: true, shiftKey: true });
+    fireEvent.keyDown(window, { key: 'd', ctrlKey: true, altKey: true, shiftKey: true });
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 

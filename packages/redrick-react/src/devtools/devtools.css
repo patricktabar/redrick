@@ -35,26 +35,105 @@
     opacity: 0.85;
   }
 
+  /* ---- the inspector overlay: dashed ring 4px off the part, the name tag above it ---- */
+  .rdk-devtools__overlay {
+    position: fixed;
+    z-index: 45;
+    pointer-events: none;
+  }
+
+  .rdk-devtools__ring {
+    position: absolute;
+    inset: -4px;
+    border: 2px dashed var(--rdk-tone-accent-solid);
+    border-radius: calc(var(--rdk-radius-md) + 4px);
+  }
+
+  .rdk-devtools__tag {
+    position: absolute;
+    inset-inline-end: -4px;
+    inset-block-end: calc(100% + 8px);
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: var(--rdk-tone-accent-solid);
+    color: var(--rdk-color-fg-on-accent);
+    font-family: var(--rdk-font-family-code);
+    font-size: 11px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
   /*
-   * The panel is a FloatingPanel on glass. Its body becomes a column so the ScrollArea inside owns the scroll:
-   * the body's own `overflow: auto` would give the panel two scrollbars.
+   * The panel is a FloatingPanel on glass, widened for the tables. The aurora wash and the dot texture sit in
+   * ::before behind the content, so the header and the body share one surface.
+   */
+  .rdk-devtools__panel {
+    inline-size: min(500px, calc(100vw - 24px));
+    max-block-size: min(640px, calc(100vh - 24px));
+    overflow: hidden;
+  }
+
+  .rdk-devtools__panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(var(--rdk-color-border-subtle) 1px, transparent 1.2px),
+      var(--rdk-gradient-image-aurora);
+    background-size:
+      18px 18px,
+      auto;
+  }
+
+  .rdk-devtools__panel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+   * Its body becomes a column so the ScrollArea inside owns the scroll: the body's own `overflow: auto` would
+   * give the panel two scrollbars.
    */
   .rdk-devtools__panel .rdk-floating-panel__body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding: var(--rdk-space-200);
+    padding: 0;
+    min-block-size: 0;
   }
 
   .rdk-devtools__title {
     display: inline-flex;
     align-items: center;
-    gap: var(--rdk-space-100);
+    gap: 6px;
+  }
+
+  .rdk-devtools__curl {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    background: url('./octopus-mark.png') center / contain no-repeat;
+  }
+
+  /* the wordmark's two halves, slightly muted so the header sits in the glass */
+  .rdk-devtools__wordmark {
+    display: inline-flex;
+  }
+
+  .rdk-devtools__red {
+    color: color-mix(in oklch, #b3232d 78%, var(--rdk-color-fg-muted));
+  }
+
+  .rdk-devtools__rick {
+    color: color-mix(in oklch, #7f1620 78%, var(--rdk-color-fg-muted));
   }
 
   .rdk-devtools__version {
     font-family: var(--rdk-font-family-code);
-    font-size: var(--rdk-font-size-label-sm);
+    font-size: 10.5px;
     font-weight: 500;
     color: var(--rdk-color-fg-muted);
     border: 1px solid var(--rdk-color-border-subtle);
@@ -64,17 +143,18 @@
 
   .rdk-devtools__stack {
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr);
-    gap: 8px;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 0;
     flex: 1 1 auto;
     min-block-size: 0;
+    padding: 8px 12px 0;
   }
 
   /* ---- identity tile: a translucent surface with a detail of the octopus behind the text ---- */
   .rdk-devtools__identity {
     position: relative;
     overflow: hidden;
-    padding: 9px 10px;
+    padding: 9px 12px 10px;
     border: 1px solid var(--rdk-color-glass-border);
     border-radius: 10px;
     background: color-mix(in oklch, var(--rdk-color-bg-surface) 62%, transparent);
@@ -86,10 +166,10 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: url('./octopus.png') right -26px center / auto 132% no-repeat;
+    background: url('./octopus.png') right -30px center / auto 150% no-repeat;
     opacity: 0.12;
-    mask-image: linear-gradient(to right, transparent 0%, #000 46%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 52%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 52%);
   }
 
   .rdk-devtools__identity > * {
@@ -97,41 +177,101 @@
     z-index: 1;
   }
 
-  /* ---- segmented tabs: opaque track, the active segment raised ---- */
-  .rdk-devtools__tabs {
+  .rdk-devtools__identity-main {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
     gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--rdk-color-border-subtle);
-    border-radius: 10px;
-    background: var(--rdk-color-bg-sunken);
+    min-inline-size: 0;
   }
 
-  .rdk-devtools__tab {
-    padding: 5px 0 6px;
-    border: 0;
-    border-radius: 8px;
+  .rdk-devtools__eyebrow {
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-devtools__component {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--rdk-font-family-code);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .rdk-devtools__pin {
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__status {
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: 11.5px;
+  }
+
+  .rdk-devtools__status[data-tone-match='success'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-devtools__status[data-tone-match='warning'] {
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-devtools__status[data-tone-match='danger'] {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-devtools__release {
+    padding: 0 5px;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: 4px;
     background: transparent;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
-    font-size: var(--rdk-font-size-label-sm);
-    font-weight: 500;
+    font-size: 10px;
+    line-height: 16px;
     cursor: pointer;
   }
 
-  .rdk-devtools__tab--active {
-    background: var(--rdk-color-bg-raised);
+  .rdk-devtools__release:hover {
     color: var(--rdk-color-fg-default);
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.14),
-      inset 0 0 0 1px var(--rdk-color-border-subtle);
+    background: var(--rdk-color-bg-hover);
   }
 
-  .rdk-devtools__tab:focus-visible {
-    outline: 2px solid var(--rdk-color-focus-ring);
-    outline-offset: 1px;
+  .rdk-devtools__tagline {
+    font-family: var(--rdk-font-family-code);
+    font-size: 10.5px;
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__distance {
+    inline-size: 100%;
+    margin-block: 4px 8px;
+  }
+
+  /* ---- tabs: the enclosed variant, full width, count as a subtle badge ---- */
+  .rdk-devtools__tabs {
+    inline-size: 100%;
+    margin-block-end: 4px;
+  }
+
+  .rdk-devtools__tabs[data-variant='enclosed'] .rdk-tabs__list {
+    inline-size: 100%;
+  }
+
+  .rdk-devtools__tabs .rdk-tabs__tab {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rdk-devtools__tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
   /* ---- scroll and panes ---- */
@@ -142,7 +282,8 @@
   .rdk-devtools__pane {
     display: grid;
     gap: 8px;
-    padding-inline-end: 4px;
+    align-content: start;
+    padding: 0 2px 10px;
   }
 
   .rdk-devtools__empty {
@@ -150,5 +291,147 @@
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  /* ---- tables ---- */
+  .rdk-devtools__table {
+    display: grid;
+    border: 1px solid var(--rdk-color-border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
+  }
+
+  .rdk-devtools__row {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .rdk-devtools__row:first-child {
+    border-block-start: 0;
+  }
+
+  .rdk-devtools__row--head {
+    background: var(--rdk-color-bg-sunken);
+    font-family: var(--rdk-font-family-label-sm);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__row--over {
+    background: color-mix(in oklch, var(--rdk-tone-warning-solid) 7%, transparent);
+  }
+
+  .rdk-devtools__ok {
+    display: inline-grid;
+    place-items: center;
+    color: var(--rdk-tone-success-solid);
+  }
+
+  .rdk-devtools__warn {
+    display: inline-grid;
+    place-items: center;
+    color: var(--rdk-tone-warning-solid);
+  }
+
+  .rdk-devtools__muted {
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__stackcell {
+    display: grid;
+    gap: 1px;
+    min-inline-size: 0;
+  }
+
+  .rdk-devtools__prop {
+    font-family: var(--rdk-font-family-code);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-devtools__token {
+    font-family: var(--rdk-font-family-code);
+    font-size: 10.5px;
+    color: var(--rdk-color-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-devtools__value {
+    font-family: var(--rdk-font-family-code);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-devtools__source {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 10px;
+  }
+
+  .rdk-devtools__origin {
+    padding: 0 5px;
+    border-radius: 4px;
+    background: color-mix(in oklch, var(--rdk-tone-warning-solid) 16%, transparent);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-code);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    line-height: 16px;
+  }
+
+  .rdk-devtools__note {
+    margin: 0;
+    font-size: 11px;
+    color: var(--rdk-color-fg-subtle);
+  }
+
+  .rdk-devtools__note-count {
+    font-weight: 600;
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-devtools__note code {
+    font-family: var(--rdk-font-family-code);
+    font-size: 10.5px;
+  }
+
+  .rdk-devtools__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 10px;
+    border-block-start: 1px solid var(--rdk-color-border-subtle);
+    font-size: 11px;
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-devtools__foot-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rdk-devtools__foot-dot {
+    inline-size: 3px;
+    block-size: 3px;
+    border-radius: 50%;
+    background: var(--rdk-color-fg-muted);
+    opacity: 0.6;
   }
 }

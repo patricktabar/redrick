@@ -66,7 +66,7 @@ catalogue over MCP.
 
 **Getting started** is the walk-through: the stylesheets in order, the theme attribute on `<html>`, and
 `<RedrickDevTools>` mounted at the root in development — it prints the console watermark and opens the inspection
-window (`Ctrl+Shift+D`). There is no extra package: `@patricktabar/redrick-react/devtools` is a subpath, and in a
+window (`Ctrl+Alt+Shift+D`). There is no extra package: `@patricktabar/redrick-react/devtools` is a subpath, and in a
 production build it renders nothing but your app.
 
 ## Where to go next
