@@ -354,13 +354,18 @@
 
   .rdk-devtools__table.rdk-table {
     --rdk-table-row-height: 44px;
+    /* Separate borders: with border-collapse the collapsed cell edges left hairline seams where scrolled rows showed through the sticky header. */
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 12px;
   }
 
-  .rdk-devtools__table .rdk-table__column {
+  .rdk-devtools__tablewrap .rdk-devtools__table .rdk-table__column {
     block-size: 34px;
     padding: 0 8px;
     background: var(--rdk-color-bg-sunken);
+    /* Same hairline as the row rules, not the darker header border-default. */
+    box-shadow: inset 0 -1px 0 var(--rdk-color-border-subtle);
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-label-sm);
     font-size: 10px;
