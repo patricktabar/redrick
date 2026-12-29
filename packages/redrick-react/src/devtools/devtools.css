@@ -250,6 +250,10 @@
     margin-block: 4px 8px;
   }
 
+  .rdk-devtools__distance--empty {
+    block-size: 4px;
+  }
+
   /* ---- tabs: the enclosed variant, full width, count as a subtle badge ---- */
   .rdk-devtools__tabs {
     inline-size: 100%;
