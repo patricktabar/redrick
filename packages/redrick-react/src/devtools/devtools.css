@@ -337,7 +337,8 @@
   /* The overlay bar belongs to the rows, not to the header: it starts under the 34px header band. */
   .rdk-devtools__tablewrap .os-scrollbar-vertical {
     inset-block-start: 34px !important;
-    block-size: calc(100% - 34px) !important;
+    /* Leave room at the bottom so the rounded corner does not clip the thumb. */
+    block-size: calc(100% - 34px - 10px) !important;
   }
 
   .rdk-devtools__tablewrap .rdk-table__scroll {

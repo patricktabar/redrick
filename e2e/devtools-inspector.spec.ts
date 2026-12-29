@@ -95,7 +95,7 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
   const rowBefore = (await firstRow.boundingBox())!;
   await page.locator('.rdk-devtools__tablewrap').hover();
   await page.mouse.wheel(0, 400);
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(150);
   const headAfter = (await page.locator('.rdk-devtools__table .rdk-table__column').first().boundingBox())!;
   const rowAfter = (await firstRow.boundingBox())!;
   expect(Math.abs(headAfter.y - headBefore.y)).toBeLessThan(2);
