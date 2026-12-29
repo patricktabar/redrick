@@ -628,9 +628,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
-                      </p>
                     </>
                   ) : active === 'a11y' ? (
                     <>
@@ -687,10 +684,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
-                        gradients and images report <code>N/A</code>.
-                      </p>
                     </>
                   ) : (
                     <>
@@ -731,12 +724,27 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>Measured on the rendered box.</p>
                     </>
                   )}
                     </Tabs.Panel>
                   </Tabs.Root>
                 </Tile>
+                {inspection && active !== 'tokens' ? (
+                  <p className='rdk-devtools__note rdk-devtools__note--outside'>
+                    {active === 'states' ? (
+                      <>
+                        <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
+                      </>
+                    ) : active === 'a11y' ? (
+                      <>
+                        axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
+                        gradients and images report <code>N/A</code>.
+                      </>
+                    ) : (
+                      'Measured on the rendered box.'
+                    )}
+                  </p>
+                ) : null}
               </div>
               <footer className='rdk-devtools__foot'>
                 <span className='rdk-devtools__foot-group'>
