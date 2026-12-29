@@ -24,6 +24,7 @@ import { Badge } from '../components/badge/badge.tsx';
 import { Button } from '../components/button/button.tsx';
 import { Keyboard } from '../components/keyboard/keyboard.tsx';
 import { Table } from '../components/table/table.tsx';
+import { Tile } from '../components/tile/tile.tsx';
 import { ProgressBar } from '../components/progress-bar/progress-bar.tsx';
 import { Status } from '../components/status/status.tsx';
 import { Tabs } from '../components/tabs/tabs.tsx';
@@ -433,32 +434,37 @@ export function RedrickDevTools({
               onClose={() => setOpenWithUrl(false)}
             >
               <div className='rdk-devtools__stack'>
-                <div className='rdk-devtools__identity'>
-                  {inspection ? (
-                    <div className='rdk-devtools__identity-main'>
-                      <span className='rdk-devtools__eyebrow'>Element</span>
-                      <span className='rdk-devtools__component'>
-                        &lt;{inspection.component}&gt;
-                        {pinned && <PinIcon />}
-                        {inspection.score.overridden > 0 && (
-                          <Status
-                            className='rdk-devtools__status'
-                            data-tone-match={inspection.score.tone}
-                            tone={inspection.score.tone}
-                            size='md'
-                            pulse
-                          >
-                            {inspection.score.overridden} override
-                            {inspection.score.overridden === 1 ? '' : 's'}
-                          </Status>
-                        )}
+                <Tile
+                  className='rdk-devtools__identity'
+                  title={
+                    inspection ? (
+                      <span className='rdk-devtools__identity-main'>
+                        <span className='rdk-devtools__eyebrow'>Element</span>
+                        <span className='rdk-devtools__component'>
+                          &lt;{inspection.component}&gt;
+                          {pinned && <PinIcon />}
+                        </span>
                       </span>
-                      <span className='rdk-devtools__tagline'>{inspection.tag}</span>
-                    </div>
-                  ) : (
-                    <span className='rdk-devtools__empty'>Hover a Redrick element to inspect it.</span>
-                  )}
-                </div>
+                    ) : (
+                      <span className='rdk-devtools__empty'>Hover a Redrick element to inspect it.</span>
+                    )
+                  }
+                  description={inspection ? <span className='rdk-devtools__tagline'>{inspection.tag}</span> : undefined}
+                  meta={
+                    inspection && inspection.score.overridden > 0 ? (
+                      <Status
+                        className='rdk-devtools__status'
+                        data-tone-match={inspection.score.tone}
+                        tone={inspection.score.tone}
+                        size='md'
+                        pulse
+                      >
+                        {inspection.score.overridden} override
+                        {inspection.score.overridden === 1 ? '' : 's'}
+                      </Status>
+                    ) : undefined
+                  }
+                />
                 {inspection ? (
                   <ProgressBar
                     className='rdk-devtools__distance'
