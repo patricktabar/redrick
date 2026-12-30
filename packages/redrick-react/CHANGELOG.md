@@ -1,5 +1,52 @@
 # @patricktabar/redrick-react
 
+## 0.33.0
+
+### Minor Changes
+
+- 4184fdf: Toast announcements, labels and offset are configurable; `NavTabs.Link` can render a framework link.
+  
+  - `ToastContent.role` (`'alert' | 'status'`): the toast root is `role="status"` for neutral/accent/success/info and `role="alertdialog"` for danger/warning, and the content carries the same `alert`/`status` role — a success toast no longer interrupts as an alert.
+  - `Toast` props `dismissLabel` (default `Dismiss`), `moreLabel` (string or `(count) => string`, default `+N more`) and `offset` (CSS length, sets `--rdk-toast-offset`, default `--rdk-space-400`).
+  - `NavTabs.Link` accepts `asChild`: the single child element (e.g. `next/link`) receives the tab props (`className`, `aria-current`, `data-rdk-part`, `data-rdk-focus`, rest props), staying a client-side link.
+- 43f4216: The Redrick DevTools inspector: hover highlights a component, click pins it, and the panel reads its tokens, overrides, states, box and accessibility.
+  
+  - **Panel** — `FloatingPanel` on glass (500px) over an aurora wash with a dot texture; header with the octopus curl, the bicolor wordmark and the version; element tile with `ELEMENT`, the component name, the pin glyph, a `Status` for the override count and the tag line; an alignment `ProgressBar` (`100 × OK / total`, success at 100, warning below, danger under 50); the standard `Tabs` (enclosed, small, full width) `Tokens | States | A11y | Box` with subtle count badges; a `Keyboard` footer for the platform (`Ctrl Alt Shift D` / `⌘ ⌥ ⇧ D`).
+  - **Readings** — Tokens (`Property · Token / Value · Source`, ✓/⚠, `STYLE` / `CLASS` overrides), States (`data-*` / `aria-*`), Box (size, margin, padding, border, box-sizing), A11y (role, name, focusability, label association, contrast with WCAG level from `axe-core` loaded on demand).
+  - **Activation** — in production the tool turns on with `?rdkDevTools=1` (no storage); the shortcut adds and removes the parameter; `force` stays for Storybook and docs. Default shortcut is now `Ctrl+Alt+Shift+D` (on macOS `⌘⌥⇧D`).
+  - Adds `axe-core` as a dependency of `@patricktabar/redrick-react` (imported dynamically only when the inspector opens).
+- 7c9550e: Scrollable Table with a fixed header, and a scroll bar that can stay on screen.
+  
+  - `Table.Root` takes `maxHeight` (any CSS length). The wrapper becomes an overlay scroll area on both axes (`data-scroll='y'`) and the header columns stick to the top of the scrollport, so body rows scroll under a fixed header with its bottom rule kept.
+  - `ScrollArea` takes `autoHide` (`leave` default, `never`, `scroll`, `move`) to choose when the overlay bar hides; `never` keeps it visible.
+  - `FloatingPanel` header no longer draws a focus ring — it is the drag handle, focusable for arrow-key moving but never outlined.
+
+### Patch Changes
+
+- 28c5613: The devtools tables are the real `Table` component, and `ScrollArea variant='overlay'` scrolls on both axes.
+  
+  - The devtools Tokens / States / A11y / Box tables were custom divs without `data-rdk-part`. They now render `Table.Root` with `maxHeight='100%'`, so they are a real `<table role="grid" data-rdk-part="table">` with the sticky header, the overlay scrollbar and the note under the table; the compact typography lives in devtools overrides.
+  - `ScrollArea` with `orientation='both'` passed `overflow: hidden` on both axes to OverlayScrollbars (`both` matched neither branch), so an overlay area on both axes could not scroll. Fixed.
+- 3881d66: Every field control resets the native widget appearance, so a TextField no longer shows the browser's inset shadow on its fill.
+  
+  `appearance: auto` lets Safari and Firefox draw their own `<input>` bezel — an inset shadow on the field background — even when the border and background come from the tokens. A Select trigger is a `<button>` and was already flat, so the TextField looked shadowed next to it; Chromium hides the difference. `base.css` now sets `appearance: none` once for every field control: text field (control, group, multiline), select trigger, combobox, number, date, time, datepicker, search, pin, prompt, tags input, token field, editable, colour picker. The field surface is the same in every browser and every family.
+- 7c9550e: FloatingPanel keeps its header inside the window: dragging, resizing or growing content can no longer push the only handle off screen.
+  
+  The header can never leave the window top or bottom — the body may hang below the bottom edge when the window is shorter than the panel — and horizontally the panel may hang past an edge by `edgeThreshold` pixels (a new prop, 100 by default). The clamp is re-applied on window resize and when the panel itself changes size (ResizeObserver), not only while dragging.
+- 1c051a6: The glow effect is a vertical gradient that follows the element's shape.
+  
+  `data-rdk-fx="glow"` painted a `radial-gradient(closest-side)` in the band outside the element: in a non-square box that is an ellipse, so the light peaked at the middle of the sides and missed the corners and the halo read as an oval lying under the card. It is now a top-to-bottom `linear-gradient` — constant across the inline axis — masked to the same band, so the halo follows the element's own rounded rectangle: brightest above, gone by the middle, the same on both sides, and subtle (45% of `--rdk-fx-color` at the top, blurred at 1.25× `--rdk-fx-blur`). The pseudo sits behind the element's fill (`z-index: -1`) so the blur no longer tints the top edge of an opaque surface.
+  
+  Put the attribute on the rounded surface itself: the halo inherits its `border-radius`. The Effects story now does that in both the overview and the in-context card.
+- ed1507c: The overlay ScrollArea bar is visible again, and the devtools table header keeps its top border.
+  
+  - `ScrollArea variant='overlay'` passed `theme: 'rdk'` to OverlayScrollbars, which takes the class name itself: no `os-theme-rdk` class matched, and even with it the theme variables sat inside `@layer rdk.components` while the library ships its `.os-scrollbar { --os-size: 0 }` defaults unlayered. The theme now passes `os-theme-rdk` and its variables live in an unlayered `.rdk-scroll-area--overlay .os-scrollbar.os-theme-rdk` rule, so the bar is 8px wide and themed (e2e pins the width).
+  - The devtools table header carries its own `border-block-start`: the table's outside `box-shadow` frame is clipped where the table's top edge meets the scrollport, which read as a missing top border.
+- 6547bba: The Tabs overflow trigger takes the 44px touch floor on coarse pointers.
+  
+  `.rdk-tabs__more` (the «Altre» / More button) was sized only by its padding and label-lg font — about 28px tall — while the tabs beside it had been lifted to the 44px floor by the consumer's app (ask-franco#1377). Under `(pointer: coarse)` in `tabs.css`, both `.rdk-tabs__tab` and `.rdk-tabs__more` now take `min-block-size: var(--rdk-space-touch-floor)` (the More trigger also `min-inline-size`), centred explicitly because a block tab pins its text to the top once the box grows past the line. A CSS-contract test pins the block and an e2e measures the rendered boxes under `hasTouch`.
+- @patricktabar/redrick-tokens@0.33.0
+
 ## 0.32.1
 
 ### Patch Changes
