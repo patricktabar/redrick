@@ -104,6 +104,10 @@ are two primary actions, which is no primary action.
 
 <!-- canvas: Gradient -->
 
+## Alignment
+
+`align?: 'center' | 'start'` — aligns the label and icon inside the box; `start` is for block buttons and menu triggers.
+
 ## Sizes
 
 | Size | Height | Where                                              |

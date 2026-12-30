@@ -6,7 +6,7 @@
   }
 
   .rdk-daterange__separator {
-    color: var(--rdk-color-fg-muted);
+    color: var(--rdk-daterange__separator, var(--rdk-color-fg-muted));
   }
 
   .rdk-daterange .rdk-datepicker__popover {

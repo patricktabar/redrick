@@ -13,6 +13,8 @@ export type Tone = (typeof BUTTON_TONES)[number];
 export const BUTTON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 export type Size = (typeof BUTTON_SIZES)[number];
 export const BUTTON_SHAPES = ['square', 'circle'] as const;
+export const BUTTON_ALIGNS = ['start', 'center'] as const;
+export type Align = (typeof BUTTON_ALIGNS)[number];
 
 export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   children?: ReactNode;
@@ -30,6 +32,8 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children'> {
   isIconOnly?: boolean;
   /** Corner treatment of an icon-only button. `square` follows the control ladder, `circle` is round. */
   shape?: (typeof BUTTON_SHAPES)[number];
+  /** Label/icon alignment inside the box: `center` (default) or `start`, for block/menu-trigger buttons. */
+  align?: Align;
   /**
    * Keep a disabled button in the tab order, so it can be focused and say why it is disabled.
    *
@@ -53,6 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     isPending,
     isIconOnly = false,
     shape = 'square',
+    align = 'center',
     isDisabled,
     isFocusableWhenDisabled = false,
     onPress,
@@ -84,6 +89,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-size={size}
       data-icon-only={isIconOnly ? 'true' : undefined}
       data-shape={isIconOnly ? shape : undefined}
+      data-align={align}
       className={(renderProps) =>
         cx(
           'rdk-button',

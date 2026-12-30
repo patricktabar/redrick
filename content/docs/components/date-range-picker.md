@@ -29,7 +29,7 @@ Two date fields and a range calendar in one control. Use it for stays, billing p
   <DateRangePicker.Label>Stay</DateRangePicker.Label>
   <DateRangePicker.Group>
     <DateRangePicker.StartInput>{(s) => <DateRangePicker.Segment segment={s} />}</DateRangePicker.StartInput>
-    <span className='rdk-daterange__separator'>–</span>
+    <DateRangePicker.Separator />
     <DateRangePicker.EndInput>{(s) => <DateRangePicker.Segment segment={s} />}</DateRangePicker.EndInput>
     <DateRangePicker.Button aria-label='Open calendar' />
   </DateRangePicker.Group>

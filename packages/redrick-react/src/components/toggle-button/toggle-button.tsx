@@ -22,11 +22,13 @@ export interface ToggleButtonProps extends Omit<RACToggleButtonProps, 'children'
   tone?: Tone;
   size?: Size;
   startIcon?: ReactNode;
+  /** Label/icon alignment inside the box: `center` (default) or `start`. */
+  align?: 'start' | 'center';
 }
 
 /** A Button with `aria-pressed`; selected state switches to the soft emphasis by default. */
 export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(function ToggleButton(
-  { emphasis = 'outline', tone = 'neutral', size = 'md', className, children, startIcon, ...props },
+  { emphasis = 'outline', tone = 'neutral', size = 'md', align = 'center', className, children, startIcon, ...props },
   ref,
 ) {
   return (
@@ -35,6 +37,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
       data-emphasis={emphasis}
       data-tone={tone}
       data-size={size}
+      data-align={align}
       data-rdk-part={markedName('rdk-toggle')}
       data-rdk-focus='control'
       className={(renderProps) =>
