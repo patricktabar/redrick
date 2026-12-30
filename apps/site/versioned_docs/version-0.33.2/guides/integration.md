@@ -128,7 +128,7 @@ there is nothing else to install. Mount the window once in development, at the r
 ```tsx
 import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
 
-<RedrickDevTools shortcut='Ctrl+Shift+D'>
+<RedrickDevTools shortcut='Ctrl+Alt+Shift+D'>
   <App />
 </RedrickDevTools>;
 ```

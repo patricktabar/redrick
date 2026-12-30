@@ -55,11 +55,11 @@ the page but one overlay.
 ```tsx
 import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
 
-<RedrickDevTools shortcut='Ctrl+Shift+D' />;
+<RedrickDevTools shortcut='Ctrl+Alt+Shift+D' />;
 ```
 
 It renders its children untouched, and in a production build it returns only them unless you pass `force` — for
-staging, QA and the docs. On mount it writes one `console.info` line with the chord that toggles it (`Ctrl+Shift+D`
+staging, QA and the docs. On mount it writes one `console.info` line with the chord that toggles it (`Ctrl+Alt+Shift+D`
 by default; `shortcut` overrides it). Its own subtree carries `data-rdk-devtools-root`, so `highlightParts` and
 `outlineCustom` leave it alone.
 

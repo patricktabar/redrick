@@ -52,7 +52,7 @@ subtree is the density lever; density is an attribute, not a theme.
 ## 4. Wrap the app: the devtools window
 
 Mount `<RedrickDevTools>` once at the root in development. It renders the app untouched and adds the console
-watermark and the inspection window — a glass disc in the corner, `Ctrl+Shift+D` toggles the panel:
+watermark and the inspection window — a glass disc in the corner, `Ctrl+Alt+Shift+D` toggles the panel:
 
 ```tsx
 // src/main.tsx — Vite; in Next.js put it in a small 'use client' boundary the layout renders
