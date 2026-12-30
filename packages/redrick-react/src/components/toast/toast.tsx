@@ -317,7 +317,7 @@ export function Toast({
                   <CloseButton
                     slot='close'
                     size='md'
-                    label='Dismiss'
+                    label={dismissLabel}
                     {...part('rdk-toast__close')}
                     data-rdk-focus='control'
                   />
@@ -335,7 +335,7 @@ export function Toast({
           data-rdk-focus='control'
           onClick={() => setExpanded(true)}
         >
-          +{hiddenCount} more
+          {typeof moreLabel === 'function' ? moreLabel(hiddenCount) : moreLabel}
         </button>
       ) : null}
     </div>
