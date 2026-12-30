@@ -9,14 +9,12 @@ order that works, with the three setups people actually use.
 
 ## Install
 
-```bash
-pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-# add what you use
-pnpm add @patricktabar/redrick-react-charts @patricktabar/redrick-data-table @patricktabar/redrick-formats
-```
+<InstallCard snippet="core" />
 
 React 19 is a peer dependency. Every family is imported by subpath (`@patricktabar/redrick-react/button`),
-so a page pays for the components it renders and nothing else.
+so a page pays for the components it renders and nothing else. Add the rest when you use them:
+
+<InstallCard snippet="extras" />
 
 ## The stylesheet order
 
@@ -130,7 +128,7 @@ there is nothing else to install. Mount the window once in development, at the r
 ```tsx
 import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
 
-<RedrickDevTools shortcut='Ctrl+Shift+D'>
+<RedrickDevTools shortcut='Ctrl+Alt+Shift+D'>
   <App />
 </RedrickDevTools>;
 ```

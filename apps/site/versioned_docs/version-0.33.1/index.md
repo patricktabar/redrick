@@ -30,7 +30,7 @@ presets ship, and each one was checked for contrast pair by pair.
 **Type is a curated stack, not a font.** Serif for display, sans for body and controls, mono for identifiers and
 code, with the fallbacks named explicitly so a page still looks decided on a machine that has never seen the font.
 
-**The catalogue is data.** A registry of 105 families — parts, axes, variables, status — is the same structure
+**The catalogue is data.** A registry of 106 families — parts, axes, variables, status — is the same structure
 this site renders, Storybook is grouped by, and the MCP server answers from. Documentation that lives in three
 places is documentation that is wrong in two of them.
 
@@ -58,17 +58,15 @@ second copy to fall out of date, and a guard in the build fails when someone tri
 
 ## Install
 
-```bash
-npm i @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
-npx -y @patricktabar/redrick-agents init
-```
+<InstallCard snippet="start" />
 
 The second command writes `AGENTS.md` and `DESIGN.md` into your repository — the two files an agent reads before
-it writes its first component, and the reason it can ask the catalogue instead of guessing.
+it writes its first component, and the reason it can ask the catalogue instead of guessing. The third serves the
+catalogue over MCP.
 
 **Getting started** is the walk-through: the stylesheets in order, the theme attribute on `<html>`, and
 `<RedrickDevTools>` mounted at the root in development — it prints the console watermark and opens the inspection
-window (`Ctrl+Shift+D`). There is no extra package: `@patricktabar/redrick-react/devtools` is a subpath, and in a
+window (`Ctrl+Alt+Shift+D`). There is no extra package: `@patricktabar/redrick-react/devtools` is a subpath, and in a
 production build it renders nothing but your app.
 
 ## Where to go next
