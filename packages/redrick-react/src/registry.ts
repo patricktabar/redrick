@@ -588,6 +588,7 @@ const shipped: Record<string, string[]> = {
  * so adding or removing a `<id>.test.tsx` fails the suite until this set is updated.
  */
 const testedFamilies = new Set<string>([
+  'icon',
   'action-button',
   'app-shell',
   'avatar',
