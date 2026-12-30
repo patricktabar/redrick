@@ -8,7 +8,7 @@
   
   - `ToastContent.role` (`'alert' | 'status'`): the toast root is `role="status"` for neutral/accent/success/info and `role="alertdialog"` for danger/warning, and the content carries the same `alert`/`status` role — a success toast no longer interrupts as an alert.
   - `Toast` props `dismissLabel` (default `Dismiss`), `moreLabel` (string or `(count) => string`, default `+N more`) and `offset` (CSS length, sets `--rdk-toast-offset`, default `--rdk-space-400`).
-  - `NavTabs.Link` accepts `asChild`: the single child element (e.g. `next/link`) receives the tab props (`className`, `aria-current`, `data-rdk-part`, `data-rdk-focus`, rest props), staying a client-side link.
+  - `NavTabs.Link` accepts `render`: the callback receives the tab props (`className`, `aria-current`, `data-rdk-part`, `data-rdk-focus`, rest props, `children`) and returns the link element (e.g. `next/link`), staying server-safe.
 - 43f4216: The Redrick DevTools inspector: hover highlights a component, click pins it, and the panel reads its tokens, overrides, states, box and accessibility.
   
   - **Panel** — `FloatingPanel` on glass (500px) over an aurora wash with a dot texture; header with the octopus curl, the bicolor wordmark and the version; element tile with `ELEMENT`, the component name, the pin glyph, a `Status` for the override count and the tag line; an alignment `ProgressBar` (`100 × OK / total`, success at 100, warning below, danger under 50); the standard `Tabs` (enclosed, small, full width) `Tokens | States | A11y | Box` with subtle count badges; a `Keyboard` footer for the platform (`Ctrl Alt Shift D` / `⌘ ⌥ ⇧ D`).

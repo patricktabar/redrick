@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import './tabs-nav.css';
 
 /**
@@ -49,29 +49,26 @@ function Root({ className, size = 'md', children, ...props }: NavTabsRootProps) 
 export interface NavTabsLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'children'> {
   /** Marks this link as the current page (`aria-current="page"`), which draws the CSS underline. */
   current?: boolean;
-  /** Renders the single child element (a framework link) with the tab's props merged into it. */
-  asChild?: boolean;
+  /**
+   * Renders the link element yourself (e.g. a framework `Link`), receiving the tab's props — server-safe:
+   * this module imports no React runtime.
+   */
+  render?: (
+    props: Record<string, unknown> & {
+      children?: ReactNode;
+    },
+  ) => ReactNode;
   children?: ReactNode;
 }
 
-function Link({ current = false, className, children, asChild = false, ...props }: NavTabsLinkProps) {
+function Link({ current = false, className, children, render, ...props }: NavTabsLinkProps) {
   const tabProps = {
     ...props,
     'aria-current': current ? 'page' : props['aria-current'],
     ...part('rdk-tabs__tab', className),
     'data-rdk-focus': 'control',
   };
-  if (asChild) {
-    const child = Children.only(children);
-    if (isValidElement(child)) {
-      const childProps = (child as ReactElement<Record<string, unknown>>).props;
-      const childClass = typeof childProps.className === 'string' ? childProps.className : undefined;
-      return cloneElement(child as ReactElement<Record<string, unknown>>, {
-        ...tabProps,
-        className: cx(tabProps.className, childClass),
-      });
-    }
-  }
+  if (render) return <>{render({ ...tabProps, children })}</>;
   return <a {...tabProps}>{children}</a>;
 }
 
