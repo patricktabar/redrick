@@ -2,616 +2,685 @@
   {
     "name": "ActionButton",
     "section": "Actions",
-    "id": "action-button"
+    "id": "action-button",
+    "nextOnly": false
   },
   {
     "name": "ActivityRing",
     "section": "Charts",
-    "id": "activity-ring"
+    "id": "activity-ring",
+    "nextOnly": false
   },
   {
     "name": "Agent",
     "section": "Data & AI",
-    "id": "agent"
+    "id": "agent",
+    "nextOnly": false
   },
   {
     "name": "AppShell",
     "section": "Layout",
-    "id": "app-shell"
+    "id": "app-shell",
+    "nextOnly": false
   },
   {
     "name": "AreaChart",
     "section": "Charts",
-    "id": "area-chart"
+    "id": "area-chart",
+    "nextOnly": false
   },
   {
     "name": "Artifact",
     "section": "Data & AI",
-    "id": "artifact"
+    "id": "artifact",
+    "nextOnly": false
   },
   {
     "name": "Attachment",
     "section": "Content",
-    "id": "attachment"
+    "id": "attachment",
+    "nextOnly": false
   },
   {
     "name": "AudioPlayer",
     "section": "Media",
-    "id": "audio-player"
+    "id": "audio-player",
+    "nextOnly": false
   },
   {
     "name": "Avatar",
     "section": "Content",
-    "id": "avatar"
+    "id": "avatar",
+    "nextOnly": false
   },
   {
     "name": "Badge",
     "section": "Feedback & status",
-    "id": "badge"
+    "id": "badge",
+    "nextOnly": false
   },
   {
     "name": "Banner",
     "section": "Feedback & status",
-    "id": "banner"
+    "id": "banner",
+    "nextOnly": false
   },
   {
     "name": "BarChart",
     "section": "Charts",
-    "id": "bar-chart"
+    "id": "bar-chart",
+    "nextOnly": false
   },
   {
     "name": "Beam",
     "section": "Charts",
-    "id": "beam"
+    "id": "beam",
+    "nextOnly": false
   },
   {
     "name": "Breadcrumbs",
     "section": "Navigation",
-    "id": "breadcrumbs"
+    "id": "breadcrumbs",
+    "nextOnly": false
   },
   {
     "name": "Bubble",
     "section": "Media",
-    "id": "bubble"
+    "id": "bubble",
+    "nextOnly": false
   },
   {
     "name": "Button",
     "section": "Actions",
-    "id": "button"
+    "id": "button",
+    "nextOnly": false
   },
   {
     "name": "Calendar",
     "section": "Pickers",
-    "id": "calendar"
+    "id": "calendar",
+    "nextOnly": false
   },
   {
     "name": "CanvasNode",
     "section": "Layout",
-    "id": "canvas-node"
+    "id": "canvas-node",
+    "nextOnly": false
   },
   {
     "name": "Card",
     "section": "Content",
-    "id": "card"
+    "id": "card",
+    "nextOnly": false
   },
   {
     "name": "Carousel",
     "section": "Collections",
-    "id": "carousel"
+    "id": "carousel",
+    "nextOnly": false
   },
   {
     "name": "Chart parts",
     "section": "Charts",
-    "id": "chart-parts"
-  },
-  {
-    "name": "Chat",
-    "section": "Content",
-    "id": "chat"
+    "id": "chart-parts",
+    "nextOnly": false
   },
   {
     "name": "Checkbox",
     "section": "Forms",
-    "id": "checkbox"
+    "id": "checkbox",
+    "nextOnly": false
   },
   {
     "name": "ClipboardButton",
     "section": "Actions",
-    "id": "clipboard"
+    "id": "clipboard",
+    "nextOnly": false
   },
   {
     "name": "CloseButton",
     "section": "Actions",
-    "id": "close-button"
+    "id": "close-button",
+    "nextOnly": false
   },
   {
     "name": "CodeBlock",
     "section": "Content",
-    "id": "code-block"
+    "id": "code-block",
+    "nextOnly": false
   },
   {
     "name": "CodeEditor",
     "section": "Content",
-    "id": "code-editor"
+    "id": "code-editor",
+    "nextOnly": false
   },
   {
     "name": "ColorPicker",
     "section": "Pickers",
-    "id": "color-picker"
-  },
-  {
-    "name": "Color scheme",
-    "section": "Foundations",
-    "id": "color-scheme"
+    "id": "color-picker",
+    "nextOnly": false
   },
   {
     "name": "ComboBox",
     "section": "Forms",
-    "id": "combo-box"
+    "id": "combo-box",
+    "nextOnly": false
   },
   {
     "name": "Comment",
     "section": "Content",
-    "id": "comment"
+    "id": "comment",
+    "nextOnly": false
   },
   {
     "name": "Commit",
     "section": "Data & AI",
-    "id": "commit"
-  },
-  {
-    "name": "Console watermark",
-    "section": "Tools",
-    "id": "console-watermark"
+    "id": "commit",
+    "nextOnly": false
   },
   {
     "name": "ContextualHelp",
     "section": "Overlays",
-    "id": "contextual-help"
+    "id": "contextual-help",
+    "nextOnly": false
   },
   {
     "name": "CreditCard",
     "section": "Content",
-    "id": "credit-card"
+    "id": "credit-card",
+    "nextOnly": false
   },
   {
     "name": "DataTable",
     "section": "Collections",
-    "id": "data-table"
+    "id": "data-table",
+    "nextOnly": false
   },
   {
     "name": "DateField",
     "section": "Pickers",
-    "id": "date-field"
+    "id": "date-field",
+    "nextOnly": false
   },
   {
     "name": "DatePicker",
     "section": "Pickers",
-    "id": "date-picker"
+    "id": "date-picker",
+    "nextOnly": false
   },
   {
     "name": "DateRangePicker",
     "section": "Pickers",
-    "id": "date-range-picker"
+    "id": "date-range-picker",
+    "nextOnly": false
   },
   {
     "name": "DescriptionList",
     "section": "Content",
-    "id": "description-list"
+    "id": "description-list",
+    "nextOnly": false
   },
   {
     "name": "Dialog",
     "section": "Overlays",
-    "id": "dialog"
+    "id": "dialog",
+    "nextOnly": false
   },
   {
     "name": "Disclosure",
     "section": "Navigation",
-    "id": "disclosure"
+    "id": "disclosure",
+    "nextOnly": false
   },
   {
     "name": "Editable",
     "section": "Forms",
-    "id": "editable"
-  },
-  {
-    "name": "Effects",
-    "section": "Foundations",
-    "id": "effects"
+    "id": "editable",
+    "nextOnly": false
   },
   {
     "name": "FileTrigger",
     "section": "Forms",
-    "id": "file-trigger"
+    "id": "file-trigger",
+    "nextOnly": false
   },
   {
     "name": "FloatingPanel",
     "section": "Overlays",
-    "id": "floating-panel"
-  },
-  {
-    "name": "Form controls",
-    "section": "Foundations",
-    "id": "form-controls"
+    "id": "floating-panel",
+    "nextOnly": false
   },
   {
     "name": "Form",
     "section": "Forms",
-    "id": "form"
-  },
-  {
-    "name": "Gradients",
-    "section": "Foundations",
-    "id": "gradients"
+    "id": "form",
+    "nextOnly": false
   },
   {
     "name": "GridList",
     "section": "Collections",
-    "id": "grid-list"
+    "id": "grid-list",
+    "nextOnly": false
   },
   {
     "name": "Grid",
     "section": "Layout",
-    "id": "grid"
-  },
-  {
-    "name": "Domain icons",
-    "section": "Foundations",
-    "id": "iconography"
-  },
-  {
-    "name": "Icons",
-    "section": "Foundations",
-    "id": "icons"
+    "id": "grid",
+    "nextOnly": false
   },
   {
     "name": "InfoState",
     "section": "Feedback & status",
-    "id": "info-state"
+    "id": "info-state",
+    "nextOnly": false
   },
   {
     "name": "Keyboard",
     "section": "Content",
-    "id": "keyboard"
+    "id": "keyboard",
+    "nextOnly": false
   },
   {
     "name": "LineChart",
     "section": "Charts",
-    "id": "line-chart"
+    "id": "line-chart",
+    "nextOnly": false
   },
   {
     "name": "Link",
     "section": "Navigation",
-    "id": "link"
+    "id": "link",
+    "nextOnly": false
   },
   {
     "name": "ListBox",
     "section": "Collections",
-    "id": "list-box"
+    "id": "list-box",
+    "nextOnly": false
   },
   {
     "name": "Marker",
     "section": "Content",
-    "id": "marker"
+    "id": "marker",
+    "nextOnly": false
   },
   {
     "name": "Marquee",
     "section": "Layout",
-    "id": "marquee"
+    "id": "marquee",
+    "nextOnly": false
   },
   {
     "name": "Masonry",
     "section": "Collections",
-    "id": "masonry"
+    "id": "masonry",
+    "nextOnly": false
   },
   {
     "name": "Menu",
     "section": "Collections",
-    "id": "menu"
+    "id": "menu",
+    "nextOnly": false
   },
   {
     "name": "MessageScroller",
     "section": "Media",
-    "id": "message-scroller"
+    "id": "message-scroller",
+    "nextOnly": false
   },
   {
     "name": "Message",
     "section": "Content",
-    "id": "message"
+    "id": "message",
+    "nextOnly": false
   },
   {
     "name": "Meter",
     "section": "Feedback & status",
-    "id": "meter"
+    "id": "meter",
+    "nextOnly": false
   },
   {
     "name": "MetricsCard",
     "section": "Data & AI",
-    "id": "metrics-card"
+    "id": "metrics-card",
+    "nextOnly": false
   },
   {
     "name": "NavigationTree",
     "section": "Collections",
-    "id": "navigation-tree"
+    "id": "navigation-tree",
+    "nextOnly": false
   },
   {
     "name": "NumberField",
     "section": "Forms",
-    "id": "number-field"
+    "id": "number-field",
+    "nextOnly": false
   },
   {
     "name": "Page",
     "section": "Layout",
-    "id": "page"
+    "id": "page",
+    "nextOnly": false
   },
   {
     "name": "Pagination",
     "section": "Collections",
-    "id": "pagination"
+    "id": "pagination",
+    "nextOnly": false
   },
   {
     "name": "Pattern",
     "section": "Layout",
-    "id": "pattern"
+    "id": "pattern",
+    "nextOnly": false
   },
   {
     "name": "Persona",
     "section": "Content",
-    "id": "persona"
+    "id": "persona",
+    "nextOnly": false
   },
   {
     "name": "PinInput",
     "section": "Forms",
-    "id": "pin-input"
+    "id": "pin-input",
+    "nextOnly": false
   },
   {
     "name": "Popover",
     "section": "Overlays",
-    "id": "popover"
+    "id": "popover",
+    "nextOnly": false
   },
   {
     "name": "ProgressBar",
     "section": "Feedback & status",
-    "id": "progress-bar"
+    "id": "progress-bar",
+    "nextOnly": false
   },
   {
     "name": "PromptInput",
     "section": "Data & AI",
-    "id": "prompt-input"
+    "id": "prompt-input",
+    "nextOnly": false
   },
   {
     "name": "QRCode",
     "section": "Content",
-    "id": "qr-code"
+    "id": "qr-code",
+    "nextOnly": false
   },
   {
     "name": "Radio",
     "section": "Forms",
-    "id": "radio"
+    "id": "radio",
+    "nextOnly": false
   },
   {
     "name": "RangeCalendar",
     "section": "Pickers",
-    "id": "range-calendar"
+    "id": "range-calendar",
+    "nextOnly": false
   },
   {
     "name": "Rating",
     "section": "Forms",
-    "id": "rating"
+    "id": "rating",
+    "nextOnly": false
   },
   {
     "name": "ScatterChart",
     "section": "Charts",
-    "id": "scatter-chart"
+    "id": "scatter-chart",
+    "nextOnly": false
   },
   {
     "name": "Schedule",
     "section": "Pickers",
-    "id": "schedule"
+    "id": "schedule",
+    "nextOnly": false
   },
   {
     "name": "ScrollArea",
     "section": "Layout",
-    "id": "scroll-area"
+    "id": "scroll-area",
+    "nextOnly": false
   },
   {
     "name": "ScrollField",
     "section": "Forms",
-    "id": "scroll-field"
+    "id": "scroll-field",
+    "nextOnly": false
   },
   {
     "name": "SearchField",
     "section": "Forms",
-    "id": "search-field"
+    "id": "search-field",
+    "nextOnly": false
   },
   {
     "name": "SegmentedControl",
     "section": "Forms",
-    "id": "segmented-control"
+    "id": "segmented-control",
+    "nextOnly": false
   },
   {
     "name": "Select",
     "section": "Forms",
-    "id": "select"
+    "id": "select",
+    "nextOnly": false
   },
   {
     "name": "Separator",
     "section": "Layout",
-    "id": "separator"
+    "id": "separator",
+    "nextOnly": false
   },
   {
     "name": "Sheet",
     "section": "Overlays",
-    "id": "sheet"
+    "id": "sheet",
+    "nextOnly": false
   },
   {
     "name": "Sidebar",
     "section": "Layout",
-    "id": "sidebar"
+    "id": "sidebar",
+    "nextOnly": false
   },
   {
     "name": "Skeleton",
     "section": "Feedback & status",
-    "id": "skeleton"
+    "id": "skeleton",
+    "nextOnly": false
   },
   {
     "name": "Slider",
     "section": "Forms",
-    "id": "slider"
+    "id": "slider",
+    "nextOnly": false
   },
   {
     "name": "SpeechInput",
     "section": "Data & AI",
-    "id": "speech-input"
+    "id": "speech-input",
+    "nextOnly": false
   },
   {
     "name": "SpeedDial",
     "section": "Actions",
-    "id": "speed-dial"
+    "id": "speed-dial",
+    "nextOnly": false
   },
   {
     "name": "Spinner",
     "section": "Feedback & status",
-    "id": "spinner"
+    "id": "spinner",
+    "nextOnly": false
   },
   {
     "name": "SplitButton",
     "section": "Actions",
-    "id": "split-button"
+    "id": "split-button",
+    "nextOnly": false
   },
   {
     "name": "SplitView",
     "section": "Navigation",
-    "id": "split-view"
+    "id": "split-view",
+    "nextOnly": false
   },
   {
     "name": "Status",
     "section": "Feedback & status",
-    "id": "status"
+    "id": "status",
+    "nextOnly": false
   },
   {
     "name": "Stepper",
     "section": "Navigation",
-    "id": "stepper"
-  },
-  {
-    "name": "Surfaces",
-    "section": "Foundations",
-    "id": "surfaces"
+    "id": "stepper",
+    "nextOnly": false
   },
   {
     "name": "Switch",
     "section": "Forms",
-    "id": "switch"
+    "id": "switch",
+    "nextOnly": false
   },
   {
     "name": "Table",
     "section": "Collections",
-    "id": "table"
+    "id": "table",
+    "nextOnly": false
+  },
+  {
+    "name": "NavTabs",
+    "section": "Navigation",
+    "id": "tabs-nav",
+    "nextOnly": false
   },
   {
     "name": "Tabs",
     "section": "Navigation",
-    "id": "tabs"
+    "id": "tabs",
+    "nextOnly": false
   },
   {
     "name": "TagGroup",
     "section": "Collections",
-    "id": "tag-group"
+    "id": "tag-group",
+    "nextOnly": false
   },
   {
     "name": "TagsInput",
     "section": "Forms",
-    "id": "tags-input"
+    "id": "tags-input",
+    "nextOnly": false
   },
   {
     "name": "TextArea",
     "section": "Forms",
-    "id": "text-area"
+    "id": "text-area",
+    "nextOnly": false
   },
   {
     "name": "TextField",
     "section": "Forms",
-    "id": "text-field"
-  },
-  {
-    "name": "Theme studio",
-    "section": "Tools",
-    "id": "theme-studio"
+    "id": "text-field",
+    "nextOnly": false
   },
   {
     "name": "ThemeToggle",
     "section": "Forms",
-    "id": "theme-toggle"
+    "id": "theme-toggle",
+    "nextOnly": false
   },
   {
     "name": "Tile",
     "section": "Layout",
-    "id": "tile"
+    "id": "tile",
+    "nextOnly": false
   },
   {
     "name": "TimeField",
     "section": "Pickers",
-    "id": "time-field"
+    "id": "time-field",
+    "nextOnly": false
   },
   {
     "name": "Timeline",
     "section": "Layout",
-    "id": "timeline"
+    "id": "timeline",
+    "nextOnly": false
   },
   {
     "name": "Timer",
     "section": "Feedback & status",
-    "id": "timer"
+    "id": "timer",
+    "nextOnly": false
   },
   {
     "name": "Toast",
     "section": "Feedback & status",
-    "id": "toast"
+    "id": "toast",
+    "nextOnly": false
   },
   {
     "name": "ToggleButton",
     "section": "Actions",
-    "id": "toggle-button"
+    "id": "toggle-button",
+    "nextOnly": false
   },
   {
     "name": "TokenField",
     "section": "Forms",
-    "id": "token-field"
+    "id": "token-field",
+    "nextOnly": false
   },
   {
     "name": "Toolbar",
     "section": "Actions",
-    "id": "toolbar"
+    "id": "toolbar",
+    "nextOnly": false
   },
   {
     "name": "Tooltip",
     "section": "Overlays",
-    "id": "tooltip"
+    "id": "tooltip",
+    "nextOnly": false
   },
   {
     "name": "Trace",
     "section": "Data & AI",
-    "id": "trace"
+    "id": "trace",
+    "nextOnly": false
   },
   {
     "name": "TransferList",
     "section": "Collections",
-    "id": "transfer-list"
+    "id": "transfer-list",
+    "nextOnly": false
   },
   {
     "name": "Tree",
     "section": "Collections",
-    "id": "tree"
+    "id": "tree",
+    "nextOnly": false
   },
   {
     "name": "Typography",
     "section": "Content",
-    "id": "typography"
+    "id": "typography",
+    "nextOnly": false
   },
   {
     "name": "VideoPlayer",
     "section": "Media",
-    "id": "video-player"
+    "id": "video-player",
+    "nextOnly": false
   }
 ]

@@ -95,7 +95,7 @@ test('the panel keeps one height across tabs, the header sticks and the scrollba
   const rowBefore = (await firstRow.boundingBox())!;
   await page.locator('.rdk-devtools__tablewrap').hover();
   await page.mouse.wheel(0, 400);
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(150);
   const headAfter = (await page.locator('.rdk-devtools__table .rdk-table__column').first().boundingBox())!;
   const rowAfter = (await firstRow.boundingBox())!;
   expect(Math.abs(headAfter.y - headBefore.y)).toBeLessThan(2);
@@ -114,12 +114,12 @@ test('the empty state keeps the vertical rhythm and the scroll pane fills the pa
     return {
       identity: rect('.rdk-devtools__identity'),
       bar: rect('.rdk-devtools__distance'),
-      tabs: rect('.rdk-devtools__tabs'),
-      scroll: rect('.rdk-devtools__pane'),
+      tile: rect('.rdk-devtools__tabs-tile'),
+      pane: rect('.rdk-devtools__pane'),
     };
   });
-  expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(4, 0);
-  expect(boxes.tabs.top - boxes.bar.bottom).toBeCloseTo(8, 0);
-  expect(boxes.scroll.top - boxes.tabs.bottom).toBeCloseTo(4, 0);
-  expect(boxes.scroll.height).toBeGreaterThan(300);
+  expect(boxes.bar.top - boxes.identity.bottom).toBeCloseTo(2, 0);
+  expect(boxes.tile.top - boxes.bar.bottom).toBeCloseTo(16, 0);
+  expect(boxes.tile.height).toBeGreaterThan(300);
+  expect(boxes.pane.height).toBeGreaterThan(200);
 });

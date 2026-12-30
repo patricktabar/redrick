@@ -618,7 +618,7 @@ export function DataTable<T extends RowData>({
         ) : scrollable ? (
           <ScrollArea
             variant='overlay'
-            autoHide='never'
+            autoHide='leave'
             orientation='both'
             maxHeight={maxHeight}
             className='rdk-data-table__scroll'

@@ -443,18 +443,6 @@ export function RedrickDevTools({
                         <span className='rdk-devtools__component'>
                           &lt;{inspection.component}&gt;
                           {pinned && <PinIcon />}
-                          {inspection.score.overridden > 0 && (
-                            <Status
-                              className='rdk-devtools__status'
-                              data-tone-match={inspection.score.tone}
-                              tone={inspection.score.tone}
-                              size='md'
-                              pulse
-                            >
-                              {inspection.score.overridden} override
-                              {inspection.score.overridden === 1 ? '' : 's'}
-                            </Status>
-                          )}
                         </span>
                       </span>
                     ) : (
@@ -463,6 +451,36 @@ export function RedrickDevTools({
                   }
                   description={inspection ? <span className='rdk-devtools__tagline'>{inspection.tag}</span> : undefined}
                 />
+                {inspection ? (
+                  <div className='rdk-devtools__meta'>
+                    <Status
+                      className='rdk-devtools__status'
+                      data-tone-match={inspection.score.overridden > 0 ? inspection.score.tone : 'success'}
+                      tone={inspection.score.overridden > 0 ? inspection.score.tone : 'success'}
+                      size='md'
+                      pulse
+                    >
+                      {inspection.score.overridden > 0
+                        ? `${inspection.score.overridden} override${inspection.score.overridden === 1 ? '' : 's'}`
+                        : 'Standard component'}
+                    </Status>
+                    <p className='rdk-devtools__note rdk-devtools__note--meta'>
+                      <span
+                        className='rdk-devtools__note-count'
+                        data-tone={inspection.score.tone}
+                      >
+                        {inspection.score.percent}%
+                      </span>{' '}
+                      aligned —{' '}
+                      {inspection.score.overridden} of {inspection.score.total} values set outside the system.
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    className='rdk-devtools__meta rdk-devtools__meta--empty'
+                    aria-hidden='true'
+                  />
+                )}
                 {inspection ? (
                   <ProgressBar
                     className='rdk-devtools__distance'
@@ -478,40 +496,42 @@ export function RedrickDevTools({
                     aria-hidden='true'
                   />
                 )}
-                <Tabs.Root
-                  className='rdk-devtools__tabs'
-                  selectedKey={active}
-                  onSelectionChange={(key) => setActive(key as TabId)}
-                  variant='enclosed'
-                  size='sm'
+                <Tile
+                  className='rdk-devtools__tabs-tile'
+                  title={<span className='rdk-devtools__sr'>Inspect</span>}
                 >
-                  <Tabs.List aria-label='Inspect'>
-                    {TABS.map((entry) => (
-                      <Tabs.Tab
-                        key={entry.id}
-                        id={entry.id}
-                      >
-                        <span className='rdk-devtools__tab-label'>
-                          {entry.label}
-                          {inspection && (
-                            <Badge
-                              tone='neutral'
-                              emphasis='subtle'
-                              size='xs'
-                            >
-                              {counts[entry.id]}
-                            </Badge>
-                          )}
-                        </span>
-                      </Tabs.Tab>
-                    ))}
-                  </Tabs.List>
-                </Tabs.Root>
-                <div
-                  role='tabpanel'
-                  className='rdk-devtools__pane'
-                  data-tab={active}
-                >
+                  <Tabs.Root
+                    className='rdk-devtools__tabs'
+                    selectedKey={active}
+                    onSelectionChange={(key) => setActive(key as TabId)}
+                    size='md'
+                  >
+                    <Tabs.List aria-label='Inspect'>
+                      {TABS.map((entry) => (
+                        <Tabs.Tab
+                          key={entry.id}
+                          id={entry.id}
+                        >
+                          <span className='rdk-devtools__tab-label'>
+                            {entry.label}
+                            {inspection && (
+                              <Badge
+                                tone='neutral'
+                                emphasis='subtle'
+                                size='xs'
+                              >
+                                {counts[entry.id]}
+                              </Badge>
+                            )}
+                          </span>
+                        </Tabs.Tab>
+                      ))}
+                    </Tabs.List>
+                    <Tabs.Panel
+                      id={active}
+                      className='rdk-devtools__pane'
+                      data-tab={active}
+                    >
                   {!inspection ? (
                     <p className='rdk-devtools__empty'>
                       Hover a Redrick element to read the tokens its rules use.
@@ -566,10 +586,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        <span className='rdk-devtools__note-count'>{inspection.score.percent}%</span> aligned —{' '}
-                        {inspection.score.overridden} of {inspection.score.total} values set outside the system.
-                      </p>
                     </>
                   ) : active === 'states' ? (
                     <>
@@ -612,9 +628,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
-                      </p>
                     </>
                   ) : active === 'a11y' ? (
                     <>
@@ -671,10 +684,6 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>
-                        axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
-                        gradients and images report <code>N/A</code>.
-                      </p>
                     </>
                   ) : (
                     <>
@@ -715,10 +724,27 @@ export function RedrickDevTools({
                           </Table.Body>
                         </Table.Root>
                       </div>
-                      <p className='rdk-devtools__note'>Measured on the rendered box.</p>
                     </>
                   )}
-                </div>
+                    </Tabs.Panel>
+                  </Tabs.Root>
+                </Tile>
+                {inspection && active !== 'tokens' ? (
+                  <p className='rdk-devtools__note rdk-devtools__note--outside'>
+                    {active === 'states' ? (
+                      <>
+                        <code>data-*</code> and <code>aria-*</code> attributes on the part and its root.
+                      </>
+                    ) : active === 'a11y' ? (
+                      <>
+                        axe-core, {A11Y_RULES.length} rules on this element. Contrast on the computed fill and ink;
+                        gradients and images report <code>N/A</code>.
+                      </>
+                    ) : (
+                      'Measured on the rendered box.'
+                    )}
+                  </p>
+                ) : null}
               </div>
               <footer className='rdk-devtools__foot'>
                 <span className='rdk-devtools__foot-group'>
