@@ -326,6 +326,9 @@ describe('redrick-mcp tools', () => {
     const out = parse(handlers.get_docs({ id: 'button' }));
     expect(out.mdx).toContain('# Button');
     expect(parse(handlers.get_docs({ id: 'nope' })).error).toContain('unknown family');
+    const devtools = parse(handlers.get_docs({ id: 'devtools' }));
+    expect(devtools.kind).toBe('guide');
+    expect(devtools.mdx).toContain('RedrickDevTools');
   });
 
   it('audits without emitting css', () => {
