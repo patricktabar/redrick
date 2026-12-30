@@ -46,6 +46,23 @@ stopOutline();
 hand-rolled separator, an icon box — and lists them in the console. Both return a cleanup function and add nothing to
 the page but one overlay.
 
+### The devtools window
+
+`<RedrickDevTools/>` is the shell around them: a glass launcher disc in the corner that opens a floating panel —
+`FloatingPanel` on glass, an identity tile, segmented tabs (`Tokens | States | Box | A11y`) and an overlay
+`ScrollArea` for the pane. Mount it once in development:
+
+```tsx
+import { RedrickDevTools } from '@patricktabar/redrick-react/devtools';
+
+<RedrickDevTools shortcut='Ctrl+Alt+Shift+D' />;
+```
+
+It renders its children untouched, and in a production build it returns only them unless you pass `force` — for
+staging, QA and the docs. On mount it writes one `console.info` line with the chord that toggles it (`Ctrl+Alt+Shift+D`
+by default; `shortcut` overrides it). Its own subtree carries `data-rdk-devtools-root`, so `highlightParts` and
+`outlineCustom` leave it alone.
+
 ## Before you report a bug
 
 Most "the DS is broken" reports are one of three things, and all three are visible from outside the library — no source
