@@ -1007,7 +1007,12 @@ export const handlers = {
 
   get_docs(args: { id: string }) {
     const family = findFamily(args.id);
-    if (!family) return asText({ error: `unknown family "${args.id}" — call list_families` });
+    if (!family) {
+      // Non-component entrypoints (e.g. devtools) are documented as guides, not families.
+      const guide = guideFor(args.id);
+      if (guide) return asText({ id: args.id, kind: 'guide', mdx: guide });
+      return asText({ error: `unknown family "${args.id}" — call list_families` });
+    }
     const mdx = docsFor(family.id);
     return mdx ? asText({ id: family.id, mdx }) : asText({ error: `no docs page for ${family.id}` });
   },
