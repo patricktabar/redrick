@@ -541,7 +541,7 @@ describe('redrick-mcp tools', () => {
     const versions = listInventoryVersions();
     const latest = latestInventory();
     expect(latest?.version).toBe(versions[versions.length - 1]);
-    expect(latest?.version).toBe('0.32.0');
+    expect(latest?.version).toBe('0.34.0');
     expect(latest?.families.every((family) => ['built', 'tested'].includes(family.status))).toBe(true);
 
     const out = parse(handlers.diff_families({ from_version: latest!.version }));
