@@ -57,7 +57,7 @@ it while the tool is on. On mount it writes one `console.info` line with the cho
   - **Tokens** — property, token and resolved value stacked, and the source (`default`, `STYLE`, `CLASS`).
   - **States** — the `data-*` and `aria-*` attributes on the part and its root.
   - **A11y** — role, accessible name, focusability, label association and the contrast ratio with its WCAG
-    level. Contrast and the accessibility checks run through `axe-core` on the selected element only, loaded
+    level. Contrast and the accessibility checks run through `axe-core` (installed with `@patricktabar/redrick-react`, no separate install) on the selected element only, loaded
     when the tool is on; gradients and images report `N/A`.
   - **Box** — width, height, margin, padding, border width and `box-sizing`.
 - **Footer** — `Esc` releases the pin; the toggle chord is drawn with `Keyboard` keycaps for the platform.
