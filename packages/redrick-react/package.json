@@ -234,6 +234,11 @@
       "import": "./dist/components/grid-list/index.js"
     },
     "./grid-list/styles.css": "./dist/components/grid-list/grid-list.css",
+    "./icon": {
+      "types": "./dist/components/icon/index.d.ts",
+      "import": "./dist/components/icon/index.js"
+    },
+    "./icon/styles.css": "./dist/components/icon/icon.css",
     "./info-state": {
       "types": "./dist/components/info-state/index.d.ts",
       "import": "./dist/components/info-state/index.js"
