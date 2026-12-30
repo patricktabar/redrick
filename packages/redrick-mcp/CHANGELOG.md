@@ -1,5 +1,19 @@
 # @patricktabar/redrick-mcp
 
+## 0.34.0
+
+### Patch Changes
+
+- a33050b: `get_docs("devtools")` resolves to the DevTools guide.
+  
+  `RedrickDevTools` is a subpath entrypoint documented as a guide, not a registry family, so `get_docs` answered `unknown family "devtools"`. When the id is not a family, `get_docs` now falls back to the guide of the same name and returns it with `kind: "guide"`.
+- Updated dependencies [21f88d3]
+- Updated dependencies [e3d4b91]
+- Updated dependencies [f13894c]
+  - @patricktabar/redrick-react@0.34.0
+  - @patricktabar/redrick-themes@0.34.0
+  - @patricktabar/redrick-tokens@0.34.0
+
 ## 0.33.2
 
 ### Patch Changes
