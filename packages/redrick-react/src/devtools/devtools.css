@@ -160,7 +160,7 @@
 
   .rdk-devtools__stack {
     display: grid;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     gap: 0;
     flex: 1 1 auto;
     min-block-size: 0;
@@ -276,22 +276,76 @@
     color: var(--rdk-color-fg-muted);
   }
 
+  .rdk-devtools__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-inline-size: 0;
+    margin-block: 10px 0;
+    padding-inline: 8px;
+  }
+
+  .rdk-devtools__meta--empty {
+    margin: 0;
+    block-size: 0;
+  }
+
+  .rdk-devtools__note--meta {
+    margin: 0;
+    text-align: end;
+    line-height: 1.3;
+  }
+
+  .rdk-devtools__note--outside {
+    margin: 0;
+    padding: 0 8px 4px;
+    line-height: 1.4;
+  }
+
   .rdk-devtools__distance {
     inline-size: 100%;
-    margin-block: 4px 8px;
+    margin-block: 2px 16px;
+    padding-inline: 2px;
   }
 
   .rdk-devtools__distance--empty {
     block-size: 4px;
   }
 
-  /* ---- tabs: the enclosed variant, full width, count as a subtle badge ---- */
-  .rdk-devtools__tabs {
-    inline-size: 100%;
-    margin-block-end: 4px;
+  /* ---- tabs + table in one Tile: standard tabs, full width, panel with a 4px 2px inset ---- */
+  .rdk-devtools__tabs-tile {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    margin-block-end: 8px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
 
-  .rdk-devtools__tabs[data-variant='enclosed'] .rdk-tabs__list {
+  .rdk-devtools__tabs-tile .rdk-tile__head {
+    display: none;
+  }
+
+  .rdk-devtools__tabs-tile .rdk-tile__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    gap: 0;
+  }
+
+  .rdk-devtools__tabs {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    inline-size: 100%;
+  }
+
+  .rdk-devtools__tabs .rdk-tabs__bar > .rdk-tabs__list {
     inline-size: 100%;
   }
 
@@ -312,13 +366,19 @@
   .rdk-devtools__pane {
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
     gap: 8px;
     min-block-size: 0;
-    block-size: 100%;
-    padding: 0 0 12px;
+    padding: 0 4px 8px;
     color: var(--rdk-color-fg-muted);
     font-family: var(--rdk-font-family-body-sm);
     font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-devtools__pane > .rdk-devtools__empty {
+    /* Same 12px inset as the identity tile's message (4px panel + 8px here). */
+    padding: 8px;
+    margin: 0;
   }
 
   /* ---- tables: the real Table component, compact ---- */
@@ -337,11 +397,12 @@
   /* The overlay bar belongs to the rows, not to the header: it starts under the 34px header band. */
   .rdk-devtools__tablewrap .os-scrollbar-vertical {
     inset-block-start: 34px !important;
-    block-size: calc(100% - 34px) !important;
+    /* Leave room at the bottom so the rounded corner does not clip the thumb. */
+    block-size: calc(100% - 34px - 10px) !important;
   }
 
   .rdk-devtools__tablewrap .rdk-table__scroll {
-    border-radius: 10px;
+    border-radius: 8px;
     box-shadow: 0 0 0 1px var(--rdk-color-border-subtle);
     background: color-mix(in oklch, var(--rdk-color-bg-raised) 70%, transparent);
   }
@@ -376,6 +437,11 @@
   .rdk-devtools__table .rdk-table__column:last-child,
   .rdk-devtools__table .rdk-table__cell:last-child {
     padding-inline-end: 16px;
+  }
+
+  /* The last column's cells follow their header's end alignment (Source, On, Result, Token). */
+  .rdk-devtools__table .rdk-table__cell:last-child {
+    text-align: end;
   }
 
   .rdk-devtools__table .rdk-table__row[data-hovered] {
@@ -472,6 +538,14 @@
   .rdk-devtools__note-count {
     font-weight: 600;
     color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-devtools__note-count[data-tone='success'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-devtools__note-count[data-tone='danger'] {
+    color: var(--rdk-tone-danger-text);
   }
 
   .rdk-devtools__note code {

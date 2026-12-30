@@ -117,8 +117,9 @@
   --os-padding-perpendicular: 2px;
   --os-padding-axis: 2px;
   --os-handle-border-radius: var(--rdk-radius-pill);
-  --os-handle-bg: var(--rdk-color-scrollbar-thumb);
-  --os-handle-bg-hover: var(--rdk-color-scrollbar-thumb-hover);
-  --os-handle-bg-active: var(--rdk-color-scrollbar-thumb-hover);
+  /* Translucent: the overlay thumb keeps the token colour but lets the content behind show through. */
+  --os-handle-bg: color-mix(in oklch, var(--rdk-color-scrollbar-thumb) 70%, transparent);
+  --os-handle-bg-hover: color-mix(in oklch, var(--rdk-color-scrollbar-thumb-hover) 82%, transparent);
+  --os-handle-bg-active: color-mix(in oklch, var(--rdk-color-scrollbar-thumb-hover) 90%, transparent);
   --os-track-bg: transparent;
 }

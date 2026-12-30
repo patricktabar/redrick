@@ -48,7 +48,7 @@ const Root = forwardRef<HTMLTableElement, TableProps & { maxHeight?: string }>(f
   return (
     <ScrollArea
       variant='overlay'
-      autoHide='never'
+      autoHide='leave'
       orientation='both'
       maxHeight={maxHeight}
       {...part('rdk-table__scroll')}
