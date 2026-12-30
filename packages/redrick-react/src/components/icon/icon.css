@@ -1,0 +1,30 @@
+@layer rdk.components {
+  /* Sizes and base ink live with the icon primitive in styles/base.css; this adds the public roles. */
+  .rdk-icon[data-tone='neutral'] {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-icon[data-tone='accent'] {
+    color: var(--rdk-tone-accent-text);
+  }
+
+  .rdk-icon[data-tone='danger'] {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-icon[data-tone='success'] {
+    color: var(--rdk-tone-success-text);
+  }
+
+  .rdk-icon[data-tone='warning'] {
+    color: var(--rdk-tone-warning-text);
+  }
+
+  .rdk-icon[data-ink='muted'] {
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-icon[data-ink='subtle'] {
+    color: var(--rdk-color-fg-subtle);
+  }
+}

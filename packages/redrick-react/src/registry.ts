@@ -58,6 +58,7 @@ const rows: Row[] = [
     { size: true, variant: false, tone: false },
   ],
   ['close-button', 'CloseButton', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: false }],
+  ['icon', 'Icon', 'A', [], ['Root'], { size: true, variant: false, tone: true }],
   ['spinner', 'Spinner', 'A', [], ['Root'], { size: true, variant: true, tone: false }],
   ['button', 'Button', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: true }],
   [
