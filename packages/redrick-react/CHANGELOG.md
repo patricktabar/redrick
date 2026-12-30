@@ -1,5 +1,22 @@
 # @patricktabar/redrick-react
 
+## 0.34.0
+
+### Minor Changes
+
+- 21f88d3: `DateRangePicker.Separator` part and `Button`/`ToggleButton` `align` prop.
+  
+  - `DateRangePicker.Separator` renders the en dash between the two inputs as a documented part (`data-rdk-part="rdk-daterange__separator"`), defaulting to `–`; `--rdk-daterange__separator` overrides its colour (docs and story now use the part instead of a raw class).
+  - `Button` and `ToggleButton` accept `align?: 'start' | 'center'` (default `center`), setting `data-align` and aligning icon and label at the start for block buttons and menu triggers without an app-side CSS override.
+- e3d4b91: `Icon` family: documented sizes, tones and inks for glyphs.
+  
+  `@patricktabar/redrick-react/icon` exports `Icon`, which wraps a glyph with the role size (`sm|md|lg|xl` from `--rdk-icon-size-*`), a separate semantic `tone` (`neutral|accent|danger|success|warning`) and ink role (`inherit|muted|subtle`, default `inherit` = 85% of currentColor), plus an optional `label` for non-decorative icons. The `rdk-icon` class is now a documented part instead of something apps write by hand; listed in the registry and MCP docs.
+
+### Patch Changes
+
+- f13894c: Register the Icon family as tested and keep the registry, focus-marker coverage, inventory snapshot and size budgets in step with it.
+- @patricktabar/redrick-tokens@0.34.0
+
 ## 0.33.2
 
 ### Patch Changes
