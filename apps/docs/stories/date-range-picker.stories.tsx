@@ -21,7 +21,7 @@ const Picker = (props: {
         <DateRangePicker.StartInput>
           {(segment) => <DateRangePicker.Segment segment={segment} />}
         </DateRangePicker.StartInput>
-        <span className='rdk-daterange__separator'>–</span>
+        <DateRangePicker.Separator />
         <DateRangePicker.EndInput>
           {(segment) => <DateRangePicker.Segment segment={segment} />}
         </DateRangePicker.EndInput>
@@ -90,7 +90,7 @@ function DateRangePickerRealContent() {
           <DateRangePicker.StartInput>
             {(segment) => <DateRangePicker.Segment segment={segment} />}
           </DateRangePicker.StartInput>
-          <span className='rdk-daterange__separator'>–</span>
+          <DateRangePicker.Separator />
           <DateRangePicker.EndInput>
             {(segment) => <DateRangePicker.Segment segment={segment} />}
           </DateRangePicker.EndInput>

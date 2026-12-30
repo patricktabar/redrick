@@ -19,7 +19,7 @@ import {
   type TextProps,
 } from 'react-aria-components';
 import type { DateValue } from '@internationalized/date';
-import { forwardRef, useContext, type ReactNode } from 'react';
+import { forwardRef, useContext, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import type { ControlSize } from '../../lib/types.ts';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
@@ -239,11 +239,27 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function DateRangePick
   );
 });
 
+const Separator = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<'span'>>(
+  function DateRangePickerSeparator({ className, children, ...props }, ref) {
+    return (
+      <span
+        ref={ref}
+        {...part('rdk-daterange__separator', className)}
+        aria-hidden='true'
+        {...props}
+      >
+        {children ?? '–'}
+      </span>
+    );
+  },
+);
+
 export const DateRangePicker = {
   Root,
   Label,
   Group,
   StartInput,
+  Separator,
   EndInput,
   Segment,
   Button: ButtonSlot,

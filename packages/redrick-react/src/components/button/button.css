@@ -1,4 +1,9 @@
 @layer rdk.components {
+  /* Block/menu-trigger buttons align their icon and label at the start without an app-side override. */
+  .rdk-button[data-align='start'] {
+    justify-content: flex-start;
+  }
+
   .rdk-button {
     --rdk-button-bg: var(--rdk-t-fill, var(--rdk-color-accent-bg));
     --rdk-button-bg-hover: var(--rdk-t-fill-hover, var(--rdk-color-accent-bg-hover));
