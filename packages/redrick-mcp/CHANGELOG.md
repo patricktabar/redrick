@@ -1,5 +1,24 @@
 # @patricktabar/redrick-mcp
 
+## 0.35.0
+
+### Minor Changes
+
+- d237526: Catalogue `devtools` as a family and export its stylesheet.
+  
+  `RedrickDevTools` is now a registry family like every component family: `list_families`, `get_family` and
+  `get_docs` resolve it, the docs page `content/docs/components/devtools.md` ships with the MCP server, and
+  `@patricktabar/redrick-react/devtools/styles.css` is an exported entry point so the catalogue's import
+  specifier resolves. The MCP tests guard that every exported family (`tabs-nav` and `devtools` included)
+  is catalogued.
+
+### Patch Changes
+
+- Updated dependencies [d237526]
+  - @patricktabar/redrick-react@0.35.0
+  - @patricktabar/redrick-themes@0.35.0
+  - @patricktabar/redrick-tokens@0.35.0
+
 ## 0.34.0
 
 ### Patch Changes
