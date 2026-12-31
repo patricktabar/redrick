@@ -1,5 +1,24 @@
 # @patricktabar/redrick-react
 
+## 0.36.0
+
+### Minor Changes
+
+- dd4a532: Catalogue discoverability: aliases, when-to-use, ranked search, suggestions and the CLI `init` fix.
+  
+  - Every family in the registry now carries 2–5 search aliases and a `whenToUse` line contrasting it with its nearest neighbour; `list_families` returns the aliases and `get_family` returns both.
+  - `search_docs` adds family id/name/alias hits and ranks them above page sections, so "tabs navigation links" reaches `tabs-nav`.
+  - `get_family` and `get_docs` unknown-family errors include `didYouMean` with the closest ids.
+  - `@patricktabar/redrick-react/README.md` points at `@patricktabar/redrick-agents` and the MCP tools/resources from the first lines.
+  - `@patricktabar/redrick-agents` CLI: `init` is recognised as the subcommand instead of being used as the target directory, and a missing target folder is created.
+
+### Patch Changes
+
+- c72e743: Checkbox and Radio take the 44 px touch floor on a coarse pointer.
+  
+  Under `@media (pointer: coarse)` the family root (the clickable label) gets `min-block-size` and `min-inline-size` from `--rdk-space-touch-floor`, with the box/circle centred and its 14/16/20 px size unchanged. Desktop is untouched; a touch table row or short radio label can grow to 44 px, which is the floor documented in the Accessibility guide.
+- @patricktabar/redrick-tokens@0.36.0
+
 ## 0.35.0
 
 ### Minor Changes
