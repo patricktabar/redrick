@@ -12,8 +12,8 @@ the repository.
 
 | Tool             | Answers                                                            | Typical question                   |
 | ---------------- | ------------------------------------------------------------------ | ---------------------------------- |
-| `list_families`  | every family with tier, status, parts and import                   | "what components exist for dates?" |
-| `get_family`     | one family's parts, React Aria exports, axes and CSS variables     | "how do I compose a Select?"       |
+| `list_families`  | every family with tier, status, parts, aliases and import          | "what components exist for dates?" |
+| `get_family`     | parts, React Aria exports, axes, CSS variables, aliases, whenToUse | "how do I compose a Select?"       |
 | `list_tokens`    | CSS custom properties and their values, filterable by prefix       | "what spacing tokens are there?"   |
 | `list_presets`   | the 24 shipped variants with their family and seeds                | "which themes can I offer?"        |
 | `get_preset`     | one variant's overridden tokens and its selector                   | "what does kanagawa-dark change?"  |
@@ -24,7 +24,7 @@ the repository.
 | `audit_theme`    | contrast pairs for two brand colours, without CSS                  | "would #7f5af0 pass?"              |
 | `check_snippet`  | errors and warnings for a piece of TSX written from memory         | "is this integration correct?"     |
 | `generate_theme` | OKLCH ramps, contrast audit and a CSS block from two brand colours | "give me a theme from #4f46e5"     |
-| `search_docs`    | section-level search over every component page, guide and analysis | "what does the system say about focus?" |
+| `search_docs`    | section search; family id/name/alias matches rank first            | "what does the system say about focus?" |
 | `list_guides`    | the cross-family guides with their titles                           | "what is there to read?"           |
 | `get_guide`      | one guide in full (forms, data-tables, parity, accessibility…)     | "how do forms and fields wire up?" |
 | `get_parity`     | what other systems do that Redrick does not, per family            | "can this system do a pending button?" |
@@ -33,6 +33,12 @@ Start with the handbook. The server's `initialize` instructions point at `AGENTS
 clients that only surface tools read them with `get_agents_md` and `get_design_md` (the `build_screen`
 prompt does both first), and clients that prefer resources find them at `redrick://AGENTS.md` and
 `redrick://DESIGN.md`.
+
+Every family carries 2–5 search aliases (`tabs-nav`: “tab links”, “route tabs”, “segmented links”,
+“tabs navigation links”) and a `whenToUse` line that contrasts it with its nearest neighbour
+(`NavTabs` for link-based route navigation versus `Tabs` for ARIA tab panels). `search_docs` ranks
+family id, name and alias matches above page sections, and an unknown family error returns
+`didYouMean` with the closest ids.
 
 Resources serve the same data as documents for clients that prefer reading over calling:
 `redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens/{prefix}` and

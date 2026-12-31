@@ -10,6 +10,7 @@ import {
   loadPatterns,
   loadSources,
   parityFor,
+  suggestFamilies,
   findPreset,
   importSpecifier,
   listFamilies,
@@ -148,6 +149,7 @@ export const handlers = {
         tier: f.tier,
         status: f.status,
         parts: f.parts,
+        aliases: f.aliases,
         import: importSpecifier(f).package,
       }));
     return asText({ count: rows.length, families: rows });
@@ -156,7 +158,10 @@ export const handlers = {
   get_family(args: { id?: string } = {}) {
     if (!args.id) return asText({ error: 'id is required' });
     const family = findFamily(args.id);
-    if (!family) return asText({ error: `unknown family: ${args.id}` });
+    if (!family) {
+      const didYouMean = suggestFamilies(args.id);
+      return asText({ error: `unknown family: ${args.id}`, ...(didYouMean.length ? { didYouMean } : {}) });
+    }
     return asText({
       id: family.id,
       name: family.name,
@@ -166,6 +171,8 @@ export const handlers = {
       rac: family.rac,
       axes: family.axes,
       variables: family.vars,
+      aliases: family.aliases,
+      whenToUse: family.whenToUse,
       import: importSpecifier(family),
       docsPage: docsFor(family.id) !== null,
       notYet: notYetFor(family.id),
@@ -492,7 +499,29 @@ export const handlers = {
     const limit = Math.min(Math.max(args.limit ?? 5, 1), 20);
     const terms = query.split(/\s+/).filter(Boolean);
 
-    const hits = loadDocsIndex()
+    const familyHits = listFamilies()
+      .map((family) => {
+        const names = [family.id, family.name, ...family.aliases].map((name) => name.toLowerCase());
+        let score = 0;
+        for (const term of terms) {
+          if (names.some((name) => name === term || name.split(/[^a-z0-9]+/).includes(term) || name.includes(term))) {
+            score += 8;
+          }
+        }
+        if (names.some((name) => name === query || name.includes(query))) score += 40;
+        if (score === 0) return null;
+        return {
+          source: 'component' as const,
+          id: family.id,
+          title: family.name,
+          heading: 'Family',
+          score,
+          snippet: family.whenToUse || family.aliases.join(', '),
+        };
+      })
+      .filter((hit): hit is NonNullable<typeof hit> => hit !== null);
+
+    const hits = [...loadDocsIndex()
       .map((section) => {
         const body = section.text.toLowerCase();
         const heading = section.heading.toLowerCase();
@@ -515,7 +544,7 @@ export const handlers = {
           snippet: line.replace(/\s+/g, ' ').trim().slice(0, 240),
         };
       })
-      .filter((hit): hit is NonNullable<typeof hit> => hit !== null)
+      .filter((hit): hit is NonNullable<typeof hit> => hit !== null), ...familyHits]
       .sort((a, b) => b.score - a.score)
       .slice(0, limit);
 
@@ -1021,7 +1050,11 @@ export const handlers = {
       // Non-component entrypoints (e.g. devtools) are documented as guides, not families.
       const guide = guideFor(args.id);
       if (guide) return asText({ id: args.id, kind: 'guide', mdx: guide });
-      return asText({ error: `unknown family "${args.id}" — call list_families` });
+      const didYouMean = suggestFamilies(args.id);
+      return asText({
+        error: `unknown family "${args.id}" — call list_families`,
+        ...(didYouMean.length ? { didYouMean } : {}),
+      });
     }
     const mdx = docsFor(family.id);
     return mdx ? asText({ id: family.id, mdx }) : asText({ error: `no docs page for ${family.id}` });

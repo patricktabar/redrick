@@ -1,11 +1,17 @@
 # @patricktabar/redrick-react
 
-94 component families on React Aria, styled with plain CSS custom properties. One subpath per family,
+108 component families on React Aria, styled with plain CSS custom properties. One subpath per family,
 so a page pays for the components it renders and nothing else.
 
 ```bash
 pnpm add @patricktabar/redrick-react @patricktabar/redrick-tokens @patricktabar/redrick-fonts
 ```
+
+**New here — human or agent?** Read `@patricktabar/redrick-agents` first: `AGENTS.md` (install, imports,
+the rules most often broken, the full inventory) and `DESIGN.md` (tokens, type roles, radii, spacing,
+recipes). With the MCP server (`@patricktabar/redrick-mcp`) read them with `get_agents_md` /
+`get_design_md`, or as the resources `redrick://AGENTS.md` / `redrick://DESIGN.md`; the server's
+initialize instructions point at both.
 
 ```tsx
 import { Button } from '@patricktabar/redrick-react/button';
@@ -32,7 +38,7 @@ a flash.
 
 ## Pairs with
 
-`@patricktabar/redrick-tokens` and `@patricktabar/redrick-fonts` are required; `@patricktabar/redrick-data-table` and `@patricktabar/redrick-react-charts` are separate because of their weight.
+`@patricktabar/redrick-tokens` and `@patricktabar/redrick-fonts` are required; `@patricktabar/redrick-data-table` and `@patricktabar/redrick-react-charts` are separate because of their weight. `@patricktabar/redrick-agents` ships the two handbook documents, and `@patricktabar/redrick-mcp` serves the catalogue, the tokens and both documents to agents.
 
 ---
 

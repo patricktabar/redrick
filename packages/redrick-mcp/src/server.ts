@@ -23,7 +23,7 @@ export function createServer() {
     {
       title: 'List Redrick component families',
       description:
-        'Lists the component families this design system ships with their tier, status, parts and import specifier. Status is what the family is: built (exports parts) or tested (has tests); documented CSS variables are reported separately by get_family. Filter by tier (A-D) or status (built | tested).',
+        'Lists the component families this design system ships with their tier, status, parts, search aliases and import specifier. Status is what the family is: built (exports parts) or tested (has tests); documented CSS variables are reported separately by get_family. Filter by tier (A-D) or status (built | tested).',
       inputSchema: { tier: z.string().optional(), status: z.string().optional() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.list_families(args)) }] }),
@@ -45,7 +45,7 @@ export function createServer() {
     {
       title: 'Describe one component family',
       description:
-        'Returns the parts, React Aria exports, styling axes, documented CSS variables and import paths for one family id (e.g. "button", "date-picker").',
+        'Returns the parts, React Aria exports, styling axes, documented CSS variables, aliases, a whenToUse line (when this family instead of a neighbour) and import paths for one family id (e.g. "button", "date-picker"). Unknown ids return didYouMean suggestions.',
       inputSchema: { id: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.get_family(args)) }] }),
@@ -111,7 +111,7 @@ export function createServer() {
     {
       title: 'Search the documentation',
       description:
-        'Searches every component page, guide and the parity analysis for a phrase and returns the matching sections with a snippet. Use it before inventing an API: "focus ring", "busy button", "pinned column".',
+        'Searches every component page, guide and the parity analysis for a phrase and returns the matching sections with a snippet; family id, name and alias matches rank first. Use it before inventing an API: "focus ring", "busy button", "pinned column", "tabs navigation links".',
       inputSchema: { query: z.string(), limit: z.number().optional() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.search_docs(args)) }] }),
@@ -265,7 +265,7 @@ export function createServer() {
     {
       title: "Read a family's documentation",
       description:
-        'Returns the MDX page a family ships with: purpose, anatomy, usage, recipes and accessibility notes. Better than the parts list when the question is "how is this used".',
+        'Returns the MDX page a family ships with: purpose, anatomy, usage, recipes and accessibility notes. Better than the parts list when the question is "how is this used". Unknown ids return didYouMean suggestions and guides (e.g. "devtools") still resolve.',
       inputSchema: { id: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.get_docs(args)) }] }),

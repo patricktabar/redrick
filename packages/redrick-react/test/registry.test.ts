@@ -50,6 +50,17 @@ describe('registry', () => {
     expect(mismatched, 'update the testedFamilies set in src/registry.ts to match test/*.test.tsx').toEqual([]);
   });
 
+  it('gives every family 2–5 aliases and a when-to-use line', () => {
+    for (const family of registry) {
+      expect(family.aliases.length, `${family.id} aliases`).toBeGreaterThanOrEqual(2);
+      expect(family.aliases.length, `${family.id} aliases`).toBeLessThanOrEqual(5);
+      expect(family.whenToUse.trim(), `${family.id} whenToUse`).not.toBe('');
+    }
+    const tabsNav = registry.find((family) => family.id === 'tabs-nav');
+    expect(tabsNav?.aliases).toContain('tabs navigation links');
+    expect(tabsNav?.whenToUse).toContain('NavTabs');
+  });
+
   it('only declares exports that react-aria-components actually has', () => {
     const real = new Set(Object.keys(RAC));
     const bogus = registry.flatMap((family) =>
