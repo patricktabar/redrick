@@ -48,3 +48,8 @@ pointer is coarse:
 The default and small control heights grow to 44 px; `xs` stays at 24 px, because a dense table row is
 its own target and a 44 px row in a table is a different design. A consumer no longer patches this in its
 own stylesheet — it is a property of the system, and the mobile stories are where it is checked.
+
+Checkbox and Radio have no control ladder of their own: under the same `(pointer: coarse)` query their root
+label takes `min-block-size`/`min-inline-size` of the floor and centres the glyph, while the box/circle
+keeps its 14/16/20 px size. On touch a table row or a short radio label therefore grows to 44 px — that is
+the floor, not a regression. The tabs overflow trigger (`.rdk-tabs__more`) takes the floor the same way.
