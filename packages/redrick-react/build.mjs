@@ -62,6 +62,7 @@ pkg.exports = {
   /* Not a component family, so it cannot come from the directory scan: the console watermark is a tool an app
    * imports on purpose, and it must not be pulled in by the barrel. */
   './devtools': { types: './dist/devtools/index.d.ts', import: './dist/devtools/index.js' },
+  './devtools/styles.css': './dist/devtools/devtools.css',
 };
 for (const family of families) {
   pkg.exports[`./${family}`] = {

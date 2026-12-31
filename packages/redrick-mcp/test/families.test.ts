@@ -49,10 +49,16 @@ function shippedFamilies(): string[] {
       `no ${components} — build @patricktabar/redrick-react first (turbo builds it before this test's own build)`,
     );
   }
-  return readdirSync(components, { withFileTypes: true })
+  const families = readdirSync(components, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
+  // The devtools subpath is a family with its own entry point, not a components/ folder.
+  if (existsSync(join(resolvedPackageRoot(), 'dist', 'devtools', 'index.js'))) {
+    families.push('devtools');
+    families.sort();
+  }
+  return families;
 }
 
 describe('family catalogue', () => {

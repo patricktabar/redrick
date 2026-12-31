@@ -327,7 +327,7 @@ describe('redrick-mcp tools', () => {
     expect(out.mdx).toContain('# Button');
     expect(parse(handlers.get_docs({ id: 'nope' })).error).toContain('unknown family');
     const devtools = parse(handlers.get_docs({ id: 'devtools' }));
-    expect(devtools.kind).toBe('guide');
+    expect(devtools.id).toBe('devtools');
     expect(devtools.mdx).toContain('RedrickDevTools');
   });
 
@@ -541,7 +541,7 @@ describe('redrick-mcp tools', () => {
     const versions = listInventoryVersions();
     const latest = latestInventory();
     expect(latest?.version).toBe(versions[versions.length - 1]);
-    expect(latest?.version).toBe('0.34.0');
+    expect(latest?.version).toBe('0.35.0');
     expect(latest?.families.every((family) => ['built', 'tested'].includes(family.status))).toBe(true);
 
     const out = parse(handlers.diff_families({ from_version: latest!.version }));
@@ -575,6 +575,19 @@ describe('redrick-mcp tools', () => {
     const out = parse(handlers.migrate_classes({ code: `<div className="bg-brand-500 bg-canvas">x</div>` }));
     expect(out.unmapped).toEqual(['bg-brand-500']);
     expect(out.substitutions['bg-canvas']).toBeDefined();
+  });
+
+  it('catalogues every exported family, devtools included', () => {
+    const ids = listFamilies().map((family) => family.id);
+    expect(ids).toContain('tabs-nav');
+    expect(ids).toContain('devtools');
+    for (const id of ['tabs-nav', 'devtools']) {
+      const family = parse(handlers.get_family({ id }));
+      expect(family.id).toBe(id);
+      const docs = parse(handlers.get_docs({ id }));
+      expect(docs.error).toBeUndefined();
+      expect(docs.mdx.length).toBeGreaterThan(100);
+    }
   });
 
   it('has a docs page for every family', () => {
