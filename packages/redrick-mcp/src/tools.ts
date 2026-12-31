@@ -3,6 +3,7 @@ import {
   docsFor,
   findFamily,
   guideFor,
+  loadDocument,
   notYetFor,
   listGuides,
   loadDocsIndex,
@@ -535,6 +536,15 @@ export const handlers = {
   },
 
   /** The parity analysis, whole or per family section: what other systems do that we do not. */
+  /** The two handbook documents, as tools: clients that only surface tools still get them. */
+  get_agents_md() {
+    return asText({ id: 'AGENTS.md', markdown: loadDocument('AGENTS.md') });
+  },
+
+  get_design_md() {
+    return asText({ id: 'DESIGN.md', markdown: loadDocument('DESIGN.md') });
+  },
+
   get_parity(args: { family?: string; scope?: string } = {}) {
     const md = parityFor();
     if (!md) return asText({ error: 'the parity analysis is not in this checkout (docs/analysis/component-parity.md)' });

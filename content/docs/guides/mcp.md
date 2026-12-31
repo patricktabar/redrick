@@ -19,6 +19,8 @@ the repository.
 | `get_preset`     | one variant's overridden tokens and its selector                   | "what does kanagawa-dark change?"  |
 | `get_token`      | one token's exact value by name                                    | "what is --rdk-space-400?"         |
 | `get_docs`       | the MDX page a family ships (purpose, recipes, a11y)               | "how is this used?"                |
+| `get_agents_md`  | AGENTS.md: how to write code with Redrick (rules, imports, inventory) | "how should I write this?"      |
+| `get_design_md`  | DESIGN.md: tokens, type roles, radii, spacing, recipes             | "which token is this?"             |
 | `audit_theme`    | contrast pairs for two brand colours, without CSS                  | "would #7f5af0 pass?"              |
 | `check_snippet`  | errors and warnings for a piece of TSX written from memory         | "is this integration correct?"     |
 | `generate_theme` | OKLCH ramps, contrast audit and a CSS block from two brand colours | "give me a theme from #4f46e5"     |
@@ -26,6 +28,11 @@ the repository.
 | `list_guides`    | the cross-family guides with their titles                           | "what is there to read?"           |
 | `get_guide`      | one guide in full (forms, data-tables, parity, accessibility…)     | "how do forms and fields wire up?" |
 | `get_parity`     | what other systems do that Redrick does not, per family            | "can this system do a pending button?" |
+
+Start with the handbook. The server's `initialize` instructions point at `AGENTS.md` and `DESIGN.md`;
+clients that only surface tools read them with `get_agents_md` and `get_design_md` (the `build_screen`
+prompt does both first), and clients that prefer resources find them at `redrick://AGENTS.md` and
+`redrick://DESIGN.md`.
 
 Resources serve the same data as documents for clients that prefer reading over calling:
 `redrick://family/{id}`, `redrick://preset/{id}`, `redrick://tokens/{prefix}` and
