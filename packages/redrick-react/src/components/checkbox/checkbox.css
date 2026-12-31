@@ -88,6 +88,22 @@
     font-family: var(--rdk-font-family-body-md);
   }
 
+  /*
+   * Touch floor. The label is the target, so the root takes the 44px hit area on a coarse pointer and
+   * stays centred; the box keeps its 14/16/20px size. Desktop is untouched.
+   */
+  @media (pointer: coarse) {
+    .rdk-checkbox {
+      min-block-size: var(--rdk-space-touch-floor);
+      min-inline-size: var(--rdk-space-touch-floor);
+      align-items: center;
+    }
+
+    .rdk-checkbox__box {
+      margin-block-start: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .rdk-checkbox__box {
       transition: none;

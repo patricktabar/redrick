@@ -569,4 +569,22 @@ describe('the message avatar hangs on the name line', () => {
     expect(blockOf('.rdk-message__name {')).toContain('line-height: var(--rdk-line-height-label-sm);');
     expect(blockOf('.rdk-message__meta {')).toContain('line-height: var(--rdk-line-height-label-sm);');
   });
+
+  it('gives Checkbox and Radio roots the 44px touch floor on a coarse pointer, glyph unchanged', () => {
+    for (const [name, root, glyph] of [
+      ['checkbox', '.rdk-checkbox', '.rdk-checkbox__box'],
+      ['radio', '.rdk-radio', '.rdk-radio__circle'],
+    ] as const) {
+      const sheet = readFileSync(join(__dirname, '..', 'src', 'components', name, `${name}.css`), 'utf8');
+      const coarseStart = sheet.indexOf('@media (pointer: coarse)');
+      expect(coarseStart, `${name} has a coarse-pointer block`).toBeGreaterThan(-1);
+      const coarse = sheet.slice(coarseStart);
+      expect(coarse).toContain(`${root} {`);
+      expect(coarse).toContain('min-block-size: var(--rdk-space-touch-floor);');
+      expect(coarse).toContain('min-inline-size: var(--rdk-space-touch-floor);');
+      expect(coarse).toContain('align-items: center;');
+      expect(coarse).toContain(`${glyph} {`);
+      expect(coarse).not.toMatch(/\b${glyph.replace('.', '\\.')} \{[^}]*inline-size/);
+    }
+  });
 });
