@@ -59,6 +59,7 @@ const rows: Row[] = [
   ],
   ['close-button', 'CloseButton', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: false }],
   ['icon', 'Icon', 'A', [], ['Root'], { size: true, variant: false, tone: true }],
+  ['devtools', 'RedrickDevTools', 'A', [], ['Root'], { size: false, variant: false, tone: false }],
   ['spinner', 'Spinner', 'A', [], ['Root'], { size: true, variant: true, tone: false }],
   ['button', 'Button', 'A', ['Button'], ['Root'], { size: true, variant: true, tone: true }],
   [

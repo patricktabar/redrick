@@ -39,6 +39,7 @@
       "types": "./dist/devtools/index.d.ts",
       "import": "./dist/devtools/index.js"
     },
+    "./devtools/styles.css": "./dist/devtools/devtools.css",
     "./action-button": {
       "types": "./dist/components/action-button/index.d.ts",
       "import": "./dist/components/action-button/index.js"
