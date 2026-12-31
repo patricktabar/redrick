@@ -5,7 +5,7 @@
  * It writes and it prints; it never edits a file it did not write. A file that already exists is reported
  * and skipped unless `--force`, because an AGENTS.md a team has customised is worth more than a fresh copy.
  */
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +16,9 @@ const MARKER = 'REDRICK-AGENTS-GENERATED';
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const selfTest = args.includes('--self-test');
-const target = args.find((arg) => !arg.startsWith('-')) ?? process.cwd();
+const positional = args.filter((arg) => !arg.startsWith('-'));
+// `init` is the documented subcommand, not a target directory: skip it when it is the first word.
+const target = (positional[0] === 'init' ? positional[1] : positional[0]) ?? process.cwd();
 
 if (selfTest) {
   for (const document of DOCUMENTS) {
@@ -29,6 +31,7 @@ if (selfTest) {
   process.exit(0);
 }
 
+mkdirSync(target, { recursive: true });
 let written = 0;
 for (const document of DOCUMENTS) {
   const destination = join(target, document);

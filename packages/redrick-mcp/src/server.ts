@@ -10,14 +10,20 @@ const text = (result: { content: { type: 'text'; text: string }[] }) => result.c
  * Tool descriptions are written for an agent: what the tool answers, not how it is implemented.
  */
 export function createServer() {
-  const server = new McpServer({ name: 'redrick', version: '0.1.0' });
+  const server = new McpServer(
+    { name: 'redrick', version: '0.1.0' },
+    {
+      instructions:
+        'Redrick design system. Before writing or reviewing any Redrick code, read the two handbook documents: AGENTS.md — how to write code with Redrick (install, imports, rules, inventory) — with get_agents_md (or the redrick://AGENTS.md resource), and DESIGN.md — tokens, type roles, radii, spacing and component recipes — with get_design_md (or redrick://DESIGN.md). Then use list_families/get_family/get_docs for components, list_tokens/get_token for exact values, and check_snippet before returning code.',
+    },
+  );
 
   server.registerTool(
     'list_families',
     {
       title: 'List Redrick component families',
       description:
-        'Lists the component families this design system ships with their tier, status, parts and import specifier. Status is what the family is: built (exports parts) or tested (has tests); documented CSS variables are reported separately by get_family. Filter by tier (A-D) or status (built | tested).',
+        'Lists the component families this design system ships with their tier, status, parts, search aliases and import specifier. Status is what the family is: built (exports parts) or tested (has tests); documented CSS variables are reported separately by get_family. Filter by tier (A-D) or status (built | tested).',
       inputSchema: { tier: z.string().optional(), status: z.string().optional() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.list_families(args)) }] }),
@@ -39,7 +45,7 @@ export function createServer() {
     {
       title: 'Describe one component family',
       description:
-        'Returns the parts, React Aria exports, styling axes, documented CSS variables and import paths for one family id (e.g. "button", "date-picker").',
+        'Returns the parts, React Aria exports, styling axes, documented CSS variables, aliases, a whenToUse line (when this family instead of a neighbour) and import paths for one family id (e.g. "button", "date-picker"). Unknown ids return didYouMean suggestions.',
       inputSchema: { id: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.get_family(args)) }] }),
@@ -105,7 +111,7 @@ export function createServer() {
     {
       title: 'Search the documentation',
       description:
-        'Searches every component page, guide and the parity analysis for a phrase and returns the matching sections with a snippet. Use it before inventing an API: "focus ring", "busy button", "pinned column".',
+        'Searches every component page, guide and the parity analysis for a phrase and returns the matching sections with a snippet; family id, name and alias matches rank first. Use it before inventing an API: "focus ring", "busy button", "pinned column", "tabs navigation links".',
       inputSchema: { query: z.string(), limit: z.number().optional() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.search_docs(args)) }] }),
@@ -131,6 +137,28 @@ export function createServer() {
       inputSchema: { id: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.get_guide(args)) }] }),
+  );
+
+  server.registerTool(
+    'get_agents_md',
+    {
+      title: 'Read AGENTS.md — how to write code with Redrick',
+      description:
+        'Returns AGENTS.md: install, imports, the rules that are most often broken, and the full family inventory. Read it before writing or reviewing any Redrick code. Also available as the resource redrick://AGENTS.md.',
+      inputSchema: {},
+    },
+    async () => ({ content: [{ type: 'text', text: text(handlers.get_agents_md()) }] }),
+  );
+
+  server.registerTool(
+    'get_design_md',
+    {
+      title: 'Read DESIGN.md — Redrick design tokens',
+      description:
+        'Returns DESIGN.md: colours, type roles, radii, spacing and component recipes in the getdesign schema. Read it before choosing colours, type or spacing; use list_tokens/get_token for exact values. Also available as the resource redrick://DESIGN.md.',
+      inputSchema: {},
+    },
+    async () => ({ content: [{ type: 'text', text: text(handlers.get_design_md()) }] }),
   );
 
   server.registerTool(
@@ -237,7 +265,7 @@ export function createServer() {
     {
       title: "Read a family's documentation",
       description:
-        'Returns the MDX page a family ships with: purpose, anatomy, usage, recipes and accessibility notes. Better than the parts list when the question is "how is this used".',
+        'Returns the MDX page a family ships with: purpose, anatomy, usage, recipes and accessibility notes. Better than the parts list when the question is "how is this used". Unknown ids return didYouMean suggestions and guides (e.g. "devtools") still resolve.',
       inputSchema: { id: z.string() },
     },
     async (args) => ({ content: [{ type: 'text', text: text(handlers.get_docs(args)) }] }),
@@ -375,7 +403,7 @@ export function createServer() {
           role: 'user',
           content: {
             type: 'text',
-            text: `Build this with Redrick: ${goal}\n\n1. list_families to see what exists. 2. get_docs and get_family for every family you plan to use. 3. list_tokens before naming a variable. 4. check_snippet on the final TSX and fix every error before answering. Import from @patricktabar/redrick-react/<family> and the tokens stylesheet first.`,
+            text: `Build this with Redrick: ${goal}\n\n0. get_agents_md and get_design_md first: AGENTS.md carries the rules and the inventory, DESIGN.md the tokens and recipes. 1. list_families to see what exists. 2. get_docs and get_family for every family you plan to use. 3. list_tokens before naming a variable. 4. check_snippet on the final TSX and fix every error before answering. Import from @patricktabar/redrick-react/<family> and the tokens stylesheet first.`,
           },
         },
       ],

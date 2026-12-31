@@ -46,6 +46,49 @@ export function findFamily(id: string): FamilyEntry | undefined {
   return registry.find((f) => f.id === id || f.name.toLowerCase() === id.toLowerCase());
 }
 
+const editDistance = (a: string, b: string): number => {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    let previous = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const saved = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+      previous = saved;
+    }
+  }
+  return row[b.length]!;
+};
+
+/**
+ * Closest families for an id an agent typed from memory. A near-miss is the normal case
+ * ("tabs-nav" vs "tabs", "combobox" vs "combo-box"); a dead-end error is a wasted turn.
+ */
+export function suggestFamilies(input: string, limit = 4): string[] {
+  const query = input.trim().toLowerCase();
+  if (!query) return [];
+  const queryTokens = query.split(/[^a-z0-9]+/).filter(Boolean);
+  return registry
+    .map((family) => {
+      const names = [family.id, family.name.toLowerCase(), ...family.aliases.map((alias) => alias.toLowerCase())];
+      let score = 0;
+      for (const name of names) {
+        if (name === query) score = Math.max(score, 120);
+        if (name.includes(query) || query.includes(name)) score = Math.max(score, 70);
+        const distance = editDistance(query, name);
+        score = Math.max(score, Math.max(0, 14 - distance) * 4);
+        const nameTokens = name.split(/[^a-z0-9]+/).filter(Boolean);
+        const overlap = queryTokens.filter((token) => nameTokens.includes(token)).length;
+        score = Math.max(score, overlap * 12);
+      }
+      return { id: family.id, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.id);
+}
+
 /** The import specifier a consumer writes for a family, plus the stylesheet next to it. */
 export function importSpecifier(family: FamilyEntry) {
   return {

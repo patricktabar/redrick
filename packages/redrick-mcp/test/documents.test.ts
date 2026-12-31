@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadDocument } from '../src/data.ts';
+import { handlers } from '../src/tools.ts';
 
 /**
  * The two resources are the same bytes as the shipped files: if they ever diverge, an agent connected to the
@@ -22,5 +23,14 @@ describe('agent documents', () => {
       expect(design).toContain(key);
     }
     expect(design).toMatch(/\{colors\.[a-z-]+\}/);
+  });
+
+  it('serves both documents as tools, not only as resources', () => {
+    const agents = JSON.parse(handlers.get_agents_md().content[0]!.text) as { id: string; markdown: string };
+    expect(agents.id).toBe('AGENTS.md');
+    expect(agents.markdown).toContain('# AGENTS.md');
+    const design = JSON.parse(handlers.get_design_md().content[0]!.text) as { id: string; markdown: string };
+    expect(design.id).toBe('DESIGN.md');
+    expect(design.markdown).toContain('REDRICK-AGENTS-GENERATED');
   });
 });

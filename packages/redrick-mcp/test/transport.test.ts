@@ -45,15 +45,19 @@ describe('stdio transport', () => {
           clientInfo: { name: 'smoke', version: '0' },
         }),
       );
-      const init = (await waitFor(1)) as { result: { serverInfo: { name: string } } };
+      const init = (await waitFor(1)) as { result: { serverInfo: { name: string }; instructions?: string } };
       expect(init.result.serverInfo.name).toBe('redrick');
+      expect(init.result.instructions).toContain('AGENTS.md');
+      expect(init.result.instructions).toContain('DESIGN.md');
 
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
       child.stdin.write(rpc(3, 'tools/list'));
       const list = (await waitFor(3)) as { result: { tools: { name: string; description: string }[] } };
-      expect(list.result.tools).toHaveLength(20);
+      expect(list.result.tools).toHaveLength(22);
       const names = list.result.tools.map((t: { name: string }) => t.name);
       expect(names).toContain('search_docs');
+      expect(names).toContain('get_agents_md');
+      expect(names).toContain('get_design_md');
       expect(names).toContain('get_parity');
       expect(names).toContain('plan_page');
       expect(names).toContain('check_plan');
