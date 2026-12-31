@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 /**
  * The accessibility guide makes the 44px floor a property of the system. Checkbox and Radio take it on
@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
  */
 test.use({ hasTouch: true });
 
-const box = async (page: import('@playwright/test').Page, selector: string) =>
+const box = async (page: Page, selector: string) =>
   page.evaluate((target) => {
     const element = document.querySelector<HTMLElement>(target);
     if (!element) return null;
