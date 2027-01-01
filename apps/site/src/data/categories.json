@@ -28,6 +28,7 @@
   "code-editor": "Content",
   "color-picker": "Pickers",
   "combo-box": "Forms",
+  "command-menu": "Forms",
   "comment": "Content",
   "commit": "Data & AI",
   "contextual-help": "Overlays",
