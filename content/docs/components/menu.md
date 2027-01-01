@@ -15,6 +15,7 @@ A list of commands attached to a trigger. It is not navigation and not a form co
 | Part                            | RAC export              | Responsibility                                     |
 | ------------------------------- | ----------------------- | -------------------------------------------------- |
 | `Menu.Trigger`                  | `MenuTrigger`           | owns open state; child must be a React Aria Button |
+| `Menu.ContextTrigger`           | `MenuTrigger trigger='contextMenu'` | right-click, Shift+F10 and ContextMenu key target wrapper |
 | `Menu.Popover`                  | `Popover`               | anchored surface                                   |
 | `Menu.Root`                     | `Menu`                  | the menu; `onAction(key)` fires per item           |
 | `Menu.Section / .SectionHeader` | `MenuSection / Header`  | grouping with a label                              |
@@ -206,6 +207,37 @@ Collision is handled by the overlay: a menu near the bottom of the viewport flip
 rather than being clipped. Do not compute the side yourself — the trigger's position is state the
 menu already knows.
 
+## Context menu
+
+`Menu.ContextTrigger` attaches the same menu to a target area: the first child is the target, the second is
+`Menu.Popover`. Right-click opens at the pointer; focusing the target and pressing `Shift+F10` or the
+`ContextMenu` key opens at its center.
+
+```tsx
+<Menu.ContextTrigger aria-label='Project row'>
+  <div>Project Atlas</div>
+  <Menu.Popover>
+    <Menu.Root onAction={(key) => run(key)}>
+      <Menu.Item id='open'>Open</Menu.Item>
+      <Menu.Item id='delete' emphasis='danger'>Delete…</Menu.Item>
+    </Menu.Root>
+  </Menu.Popover>
+</Menu.ContextTrigger>
+```
+
+<!-- canvas: ContextMenu -->
+
+- Right-click, Ctrl+click on macOS, `Shift+F10`, the `ContextMenu` key, and a platform touch long press all
+  open the menu. On touch, React Aria supplies long press on iOS where the browser does not emit
+  `contextmenu`; Android emits it natively. Where a touch surface emits neither, provide a visible
+  `Menu.Trigger` as the fallback.
+- Escape and an outside click close the menu. Focus returns to the target when focus was not deliberately
+  moved to another control, matching `Menu.Trigger`.
+- Items, sections, submenus, disabled and destructive states, dismissal and keyboard navigation are the
+  existing `Menu` parts — nothing is re-implemented for the context trigger.
+- The target wrapper is a tab stop by default (`tabIndex={0}`, `role='group'`); pass `tabIndex`, `role`,
+  `aria-label` or `isDisabled` to match the content.
+
 ## Async
 
 Three parts, one idea: a menu that is waiting is still a menu, and it says what it is doing.
@@ -234,7 +266,6 @@ stay inside the product, and an arrow on an internal route is a lie. Where a row
 
 ## Not yet
 
-- **Context menu.** No right-click wrapper family; `Menu.Trigger` is a press trigger only.
 - **Density.** The density scale applies globally; there is no per-item `size`.
 
 Async loading has shipped (`Menu.Loading`, `Menu.LoadMore`), link items render an anchor, and

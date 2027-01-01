@@ -17,7 +17,18 @@ import {
   type PopoverProps,
   type TextProps,
 } from 'react-aria-components';
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { usePress } from 'react-aria';
+import {
+  Children,
+  cloneElement,
+  forwardRef,
+  isValidElement,
+  useRef,
+  type HTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { Popover as RPopover } from '../popover/popover.tsx';
@@ -323,8 +334,132 @@ const SectionDetail = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement
   );
 });
 
+export interface MenuContextTriggerProps
+  extends Omit<MenuTriggerProps, 'trigger' | 'children'>,
+    Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /**
+   * The target first, then the Menu.Popover — the same order as `Menu.Trigger`, except the first child is the
+   * area that opens the menu rather than a button.
+   */
+  children: ReactNode;
+  /** Disables opening the menu from this target. */
+  isDisabled?: boolean;
+}
+
+/**
+ * The target element a context menu attaches to. It carries the PressResponder context from the RAC menu trigger
+ * so the menu opens at the pointer, but drops the press handlers: a target can contain its own links and buttons.
+ */
+const ContextTarget = forwardRef<
+  HTMLDivElement,
+  Omit<HTMLAttributes<HTMLDivElement>, 'children'> & { children?: ReactNode; isDisabled?: boolean }
+>(function MenuContextTarget(
+  { children, className, role = 'group', tabIndex = 0, isDisabled, onContextMenu, onKeyDown, ...props },
+  ref,
+) {
+  const localRef = useRef<HTMLDivElement | null>(null);
+  const { pressProps } = usePress({ ref: localRef });
+  const trigger = pressProps as {
+    id?: string;
+    onContextMenu?: (event: ReactMouseEvent<HTMLDivElement>) => void;
+  };
+
+  const handleContextMenu = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (isDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    // Focus the target before the menu mounts, so FocusScope restores focus here when it closes.
+    event.currentTarget.focus({ preventScroll: true });
+    trigger.onContextMenu?.(event);
+    onContextMenu?.(event);
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!isDisabled && (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) {
+      event.preventDefault();
+      event.stopPropagation();
+      const target = event.currentTarget;
+      const rect = target.getBoundingClientRect();
+      // The browser's contextmenu event carries the coordinates React Aria positions the popover at.
+      target.dispatchEvent(
+        new MouseEvent('contextmenu', {
+          bubbles: true,
+          cancelable: true,
+          button: 2,
+          clientX: rect.left + rect.width / 2,
+          clientY: rect.top + rect.height / 2,
+        }),
+      );
+    }
+    onKeyDown?.(event);
+  };
+
+  const mergeRef = (node: HTMLDivElement | null) => {
+    localRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  };
+
+  return (
+    <div
+      {...props}
+      {...part('rdk-menu__context-trigger', className)}
+      id={trigger.id}
+      ref={mergeRef}
+      role={role}
+      tabIndex={isDisabled ? -1 : tabIndex}
+      aria-disabled={isDisabled || undefined}
+      data-rdk-focus='control'
+      onContextMenu={handleContextMenu}
+      onKeyDown={handleKeyDown}
+    >
+      {children}
+    </div>
+  );
+});
+
+/**
+ * Opens `Menu` on right click, Ctrl+click, Shift+F10, the ContextMenu key, or a touch long press (where the
+ * platform emits one). The menu itself is the existing `Menu.Popover` + `Menu.Root`, so items, sections,
+ * submenus, dismissal and keyboard navigation are unchanged.
+ */
+const ContextTrigger = forwardRef<HTMLDivElement, MenuContextTriggerProps>(function MenuContextTrigger(
+  { children, isDisabled, isOpen, defaultOpen, onOpenChange, ...props },
+  ref,
+) {
+  const [target, ...overlayChildren] = Children.toArray(children);
+  // A context menu starts at the pointer, with no gap; the press trigger keeps its 4px offset.
+  const overlays = overlayChildren.map((child) =>
+    isValidElement<{ offset?: number }>(child) && child.type === Popover && child.props.offset === undefined
+      ? cloneElement(child, { offset: 0 })
+      : child,
+  );
+  const triggerProps = {
+    trigger: 'contextMenu',
+    isDisabled,
+    isOpen,
+    defaultOpen,
+    onOpenChange,
+  } as unknown as MenuTriggerProps;
+  return (
+    <RACMenuTrigger {...triggerProps}>
+      <ContextTarget
+        ref={ref}
+        isDisabled={isDisabled}
+        {...props}
+      >
+        {target}
+      </ContextTarget>
+      {overlays}
+    </RACMenuTrigger>
+  );
+});
+
 export const Menu = {
   Trigger,
+  ContextTrigger,
   Root,
   Popover,
   Section,

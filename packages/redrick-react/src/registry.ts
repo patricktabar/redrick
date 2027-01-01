@@ -276,7 +276,7 @@ const rows: Row[] = [
     'Menu',
     'B',
     ['Menu', 'MenuTrigger', 'MenuItem', 'MenuSection', 'MenuLoadMoreItem', 'SubmenuTrigger'],
-    ['Root', 'Trigger', 'Item', 'Section'],
+    ['Root', 'Trigger', 'ContextTrigger', 'Item', 'Section'],
     { size: false, variant: false, tone: false },
   ],
   [
