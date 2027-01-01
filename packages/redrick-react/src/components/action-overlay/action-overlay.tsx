@@ -79,4 +79,9 @@ type ActionOverlayComponent = typeof Root & {
  * keeps it visible on coarse pointers. `<ActionOverlay>` is the root; `ActionOverlay.Root` is the same
  * part under the family part graph and `ActionOverlay.Actions` is the toolbar slot.
  */
-export const ActionOverlay = Object.assign(Root, { Root, Actions }) as ActionOverlayComponent;
+export const ActionOverlay = Object.assign(Root, { Actions }) as ActionOverlayComponent;
+/*
+ * A non-enumerable alias: Storybook's public-name walk recurses over every uppercase property, and an
+ * enumerable `Root` pointing at the component itself overflows the stack for every story in the docs.
+ */
+Object.defineProperty(ActionOverlay, 'Root', { value: Root, enumerable: false });

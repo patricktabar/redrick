@@ -30,3 +30,5 @@ dashboards sharing a URL, and nobody reads the third.
 `Page` owns the grid and the header, `MetricsCard` owns one number with its context, `DataTable` owns
 sorting, selection and the row model, `Banner` owns the one message that is not a card, `Status` owns the
 dot, `Timeline` owns the sequence.
+
+Reference composition: `content/docs/patterns/operational-dashboard.md` (`Patterns/Operational dashboard`).

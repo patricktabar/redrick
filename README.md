@@ -6,7 +6,7 @@
 
 A generalist, token-driven design system for React — built on React Aria, plain CSS and CSS custom properties.
 
-> **Status: 0.x, published.** Tokens, the theme engine and all 114 component families are built and tested;
+> **Status: 0.x, published.** Tokens, the theme engine and all 115 component families are built and tested;
 > the docs, theme studio, example app and MCP server run. Nine packages are on npm — `pnpm add
 > @patricktabar/redrick-react` is enough to start — and the surface is still moving: a minor can change how
 > something looks or add an export, a patch is a fix.
@@ -29,7 +29,7 @@ A generalist, token-driven design system for React — built on React Aria, plai
 | `@patricktabar/redrick-tokens`       | DTCG tokens → `tokens.css`, `tokens.json`, per-theme CSS      | built       |
 | `@patricktabar/redrick-fonts`        | Inter, Source Serif 4, JetBrains Mono (self-hosted, OFL)      | built       |
 | `@patricktabar/redrick-themes`       | OKLCH palette synthesis, contrast audit, theme emitter        | built       |
-| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 114 families |
+| `@patricktabar/redrick-react`        | Components, subpath per family (`/button`, `/dialog`, …)      | 115 families |
 | `@patricktabar/redrick-react-charts` | Recharts wrapper, token-driven                                | built       |
 | `@patricktabar/redrick-mcp`          | MCP server exposing the registry, tokens and themes to agents | 20 tools    |
 | `apps/docs`                          | Storybook 10 on Rsbuild                                       | running     |
