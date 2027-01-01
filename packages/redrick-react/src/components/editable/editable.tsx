@@ -337,7 +337,6 @@ const EditableInput = forwardRef<HTMLInputElement | HTMLTextAreaElement, Editabl
     disabled: isDisabled,
     'aria-invalid': error ? true : undefined,
     'aria-errormessage': error ? `${editable.fieldId}-error` : undefined,
-    'aria-label': undefined,
     'data-rdk-part': markedName('rdk-editable__input'),
     className: cx('rdk-editable__input', className),
     onChange: (event: { target: { value: string } }) => setDraft(event.target.value),

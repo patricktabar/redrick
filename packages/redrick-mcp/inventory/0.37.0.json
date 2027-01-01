@@ -1151,6 +1151,25 @@
       "vars": []
     },
     {
+      "id": "property-grid",
+      "name": "PropertyGrid",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Row"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-property-grid-control-height",
+        "--rdk-property-grid-trigger-radius"
+      ]
+    },
+    {
       "id": "qr-code",
       "name": "QRCode",
       "tier": "D",
