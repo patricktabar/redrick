@@ -138,7 +138,7 @@ describe('Select multiple', () => {
         </Select.Root>
       </div>,
     );
-    const [first, second] = screen.getAllByRole('button');
+    const [first, second] = screen.getAllByRole('button') as [HTMLElement, HTMLElement];
     await user.click(first);
     expect(first).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Escape}');

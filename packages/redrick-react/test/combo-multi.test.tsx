@@ -164,7 +164,7 @@ describe('ComboBox multiple', () => {
         </button>
       </div>,
     );
-    const [first, second] = screen.getAllByRole('combobox') as HTMLInputElement[];
+    const [first, second] = screen.getAllByRole('combobox') as [HTMLInputElement, HTMLInputElement];
     await user.click(first);
     expect(first).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Escape}');
