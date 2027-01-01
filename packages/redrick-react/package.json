@@ -85,6 +85,11 @@
       "import": "./dist/components/banner/index.js"
     },
     "./banner/styles.css": "./dist/components/banner/banner.css",
+    "./block": {
+      "types": "./dist/components/block/index.d.ts",
+      "import": "./dist/components/block/index.js"
+    },
+    "./block/styles.css": "./dist/components/block/block.css",
     "./breadcrumbs": {
       "types": "./dist/components/breadcrumbs/index.d.ts",
       "import": "./dist/components/breadcrumbs/index.js"

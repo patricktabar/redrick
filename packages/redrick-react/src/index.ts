@@ -51,6 +51,17 @@ export { Tooltip, type TooltipTriggerComponentProps } from './components/tooltip
 export { Popover } from './components/popover/index.ts';
 export { Select, type SelectProps } from './components/select/index.ts';
 export { Menu, type MenuTriggerProps } from './components/menu/index.ts';
+export {
+  Block,
+  Sortable,
+  BLOCK_TYPES,
+  type BlockLabels,
+  type BlockRootProps,
+  type BlockTypeOption,
+  type DropPosition,
+  type DropTarget,
+  type SortableProps,
+} from './components/block/index.ts';
 export { ComboBox, type ComboBoxProps } from './components/combo-box/index.ts';
 export { Tabs, type TabsProps } from './components/tabs/index.ts';
 export {

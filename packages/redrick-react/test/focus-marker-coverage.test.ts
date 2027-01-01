@@ -125,7 +125,7 @@ for (const rule of ringRules) {
 describe('data-rdk-focus coverage', () => {
   it('found the ring rules it is supposed to judge', () => {
     // A parser that matches nothing passes every assertion below, so pin the shape of what it read.
-    expect(sheets).toHaveLength(108);
+    expect(sheets).toHaveLength(109);
     expect(ringRules.length).toBeGreaterThanOrEqual(50);
     expect(ringRules.flatMap((rule) => rule.parts).length).toBeGreaterThanOrEqual(50);
   });
