@@ -1,15 +1,7 @@
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type HTMLAttributes,
-  type KeyboardEvent,
-  type PointerEvent,
-} from 'react';
+import { forwardRef, useRef, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
+import { useResizableSeparator } from '../../lib/resizable.ts';
 import './split-view.css';
 
 export interface SplitViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -32,65 +24,16 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
   { className, size, defaultValue = 32, onSizeChange, min = 18, max = 72, label, children, ...props },
   ref,
 ) {
-  const [internal, setInternal] = useState(defaultValue);
-  const current = size ?? internal;
   const containerRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-
-  // Stable identity: the pointer listener below is installed once, and a stale `commit` would clamp
-  // against the values from the first render.
-  const commit = useCallback(
-    (next: number) => {
-      const clamped = Math.min(Math.max(next, min), max);
-      if (size === undefined) setInternal(clamped);
-      onSizeChange?.(clamped);
-    },
-    [min, max, size, onSizeChange],
-  );
-
-  useEffect(() => {
-    const move = (event: globalThis.PointerEvent) => {
-      if (!dragging.current || !containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      commit(((event.clientX - rect.left) / rect.width) * 100);
-    };
-    const stop = () => {
-      dragging.current = false;
-      document.body.style.removeProperty('cursor');
-      document.body.style.removeProperty('user-select');
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', stop);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', stop);
-    };
-  }, [commit]);
-
-  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
-    dragging.current = true;
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    // A drag that selects text across both panes is the classic splitter bug.
-    document.body.style.cursor = 'col-resize';
-    document.body.style.userSelect = 'none';
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? 10 : 2;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      commit(current - step);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      commit(current + step);
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      commit(min);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      commit(max);
-    }
-  };
+  const { value: current, handleProps } = useResizableSeparator({
+    value: size,
+    defaultValue,
+    onValueChange: onSizeChange,
+    min,
+    max,
+    label,
+    containerRef,
+  });
 
   return (
     <div
@@ -108,17 +51,7 @@ const SplitView = forwardRef<HTMLDivElement, SplitViewProps>(function SplitView(
       <div
         {...part('rdk-split-view__handle')}
         data-rdk-focus='control'
-        role='separator'
-        tabIndex={0}
-        aria-label={label}
-        aria-orientation='vertical'
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={Math.round(current)}
-        aria-valuetext={`${Math.round(current)}%`}
-        onPointerDown={startDrag}
-        onKeyDown={onKeyDown}
-        onDoubleClick={() => commit(defaultValue)}
+        {...handleProps}
       />
       <div {...part('rdk-split-view__pane')}>{children[1]}</div>
     </div>

@@ -82,6 +82,7 @@
   "select": "Forms",
   "separator": "Layout",
   "sheet": "Overlays",
+  "side-peek": "Overlays",
   "sidebar": "Layout",
   "skeleton": "Feedback & status",
   "slider": "Forms",

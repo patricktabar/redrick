@@ -20,6 +20,7 @@ import { MessageScroller } from '../src/components/message-scroller/index.ts';
 import { PromptInput } from '../src/components/prompt-input/index.ts';
 import { QRCode } from '../src/components/qr-code/index.ts';
 import { Sheet } from '../src/components/sheet/index.ts';
+import { SidePeek } from '../src/components/side-peek/index.ts';
 import { SpeechInput } from '../src/components/speech-input/index.ts';
 import { SpeedDial } from '../src/components/speed-dial/index.ts';
 import { SplitButton } from '../src/components/split-button/index.ts';
@@ -759,6 +760,24 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
           <div>Sheet body</div>
         </Sheet.Panel>
       </Sheet.Trigger>
+    ),
+  },
+  {
+    family: 'side-peek',
+    render: () => (
+      <SidePeek.Root
+        defaultOpen
+        defaultActiveItem='a'
+      >
+        <SidePeek.Trigger itemKey='a'>Open peek</SidePeek.Trigger>
+        <SidePeek.Panel
+          title='Peek'
+          description='Detail'
+          actions={<Button size='sm'>Approve</Button>}
+        >
+          <div>Peek body</div>
+        </SidePeek.Panel>
+      </SidePeek.Root>
     ),
   },
   {
