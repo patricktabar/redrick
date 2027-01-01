@@ -1,7 +1,7 @@
 <!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->
 # AGENTS.md
 
-Redrick is a React component library: nine packages, 110 component families, one token source.
+Redrick is a React component library: nine packages, 114 component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
 the table at the bottom is the inventory, never a hand-kept list.
 
@@ -131,6 +131,7 @@ more often than the coordinates are.
 | `Disclosure` | `@patricktabar/redrick-react/disclosure` | `Root` `Trigger` `Panel` `Group` | B |
 | `Editable` | `@patricktabar/redrick-react/editable` | `Root` `Label` `Preview` `Input` `Controls` `Submit` `Cancel` `Edit` | A |
 | `FileTrigger` | `@patricktabar/redrick-react/file-trigger` | `Root` `Trigger` `DropTarget` `FileInput` | A |
+| `Filter` | `@patricktabar/redrick-react/filter` | `Root` `Group` `Rule` `Field` `Operator` `Value` `Combinator` `AddRule` `RemoveRule` `Bar` `Pills` `Pill` `Builder` | B |
 | `FloatingPanel` | `@patricktabar/redrick-react/floating-panel` | `Root` | D |
 | `Form` | `@patricktabar/redrick-react/form` | `Root` `Error` | A |
 | `Grid` | `@patricktabar/redrick-react/grid` | `Root` | D |
@@ -206,8 +207,8 @@ more often than the coordinates are.
 | `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` `Label` `Blockquote` `Mark` `Highlight` | A |
 | `VideoPlayer` | `@patricktabar/redrick-react/video-player` | `Root` | D |
 
-Tier A–D is the audit depth, not a quality ranking. **110** families across the tiers
-(A: 25, B: 25, C: 28, D: 32); 71 of them carry unit tests, the rest are verified through Storybook.
+Tier A–D is the audit depth, not a quality ranking. **114** families across the tiers
+(A: 25, B: 28, C: 29, D: 32); 75 of them carry unit tests, the rest are verified through Storybook.
 
 ## Where the rest is written down
 
