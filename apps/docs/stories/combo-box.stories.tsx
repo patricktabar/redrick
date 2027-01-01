@@ -145,6 +145,7 @@ function MultiplePeople() {
         >
           <ComboBox.Label>Assignees</ComboBox.Label>
           <ComboBox.Group>
+            <ComboBox.Tags />
             <ComboBox.Input />
           </ComboBox.Group>
           <ComboBox.Popover />
@@ -230,6 +231,7 @@ function RichMultiplePeople() {
       >
         <ComboBox.Label>Assignees</ComboBox.Label>
         <ComboBox.Group>
+          <ComboBox.Tags />
           <ComboBox.Input />
         </ComboBox.Group>
         <ComboBox.Popover />
@@ -241,4 +243,3 @@ function RichMultiplePeople() {
 export const RichMultiple: Story = {
   render: () => <RichMultiplePeople />,
 };
-

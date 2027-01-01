@@ -3,11 +3,12 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from 'react';
 import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
@@ -22,6 +23,7 @@ import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import type { ControlSize } from '../../lib/types.ts';
 import { TagGroup } from '../tag-group/tag-group.tsx';
+import { claimExclusivePopover } from '../../lib/exclusive-popover.ts';
 import '../tag-group/tag-group.css';
 
 export interface MultiComboBoxItem {
@@ -110,11 +112,13 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
 ) {
   const autoId = useId();
   const fieldId = id ?? `rdk-multicombo-${autoId}`;
+  const listId = `${fieldId}-list`;
   const [uncontrolledKeys, setUncontrolledKeys] = useState<Key[]>(() => [...(defaultSelectedKeys ?? [])]);
   const [uncontrolledInput, setUncontrolledInput] = useState(defaultInputValue ?? '');
   const [isOpen, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const groupRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   /* Written by the provider, read by the parts: a mutable object handed out through context is a render
    * with a side effect wearing a different hat. */
@@ -138,6 +142,47 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
     onInputChange?.(value);
   };
 
+  /*
+   * The same dismissal and exclusivity rules as the multiple Select: Escape returns focus to the input, a
+   * pointer down outside the root and the popover closes, focus moving into a dialog/overlay closes, and only
+   * one multi-value popover (Select or ComboBox) may be open at a time.
+   */
+  useEffect(() => {
+    if (!isOpen) return;
+    const entry = { close: () => setOpen(false) };
+    const release = claimExclusivePopover(entry);
+    const popoverOf = () => document.getElementById(listId)?.closest('[data-rdk-part="combobox__popover"]');
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      setOpen(false);
+      inputRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (rootRef.current?.contains(target)) return;
+      if (popoverOf()?.contains(target)) return;
+      setOpen(false);
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (rootRef.current?.contains(target)) return;
+      if (popoverOf()?.contains(target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('focusin', onFocusIn);
+      release();
+    };
+  }, [isOpen, listId]);
+
   const filtered = useMemo(() => {
     // `normalize('NFD')` and the diacritic strip: typing "elettricista" has to find "Elettricista" and typing
     // "citta" has to find "Città". A latin keyboard is not a reason to miss a result.
@@ -156,7 +201,7 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
       value={{
         fieldId,
         labelId: `${fieldId}-label`,
-        listId: `${fieldId}-list`,
+        listId,
         inputRef,
         groupRef,
         registerInput,
@@ -177,7 +222,11 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
       }}
     >
       <div
-        ref={ref}
+        ref={(node) => {
+          rootRef.current = node;
+          if (typeof ref === 'function') ref(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        }}
         data-rdk-part={markedName('rdk-combobox')}
         className={cx('rdk-combobox', 'rdk-combobox--multiple', className)}
         data-size={size}
@@ -213,10 +262,6 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
     const multi = useMultiComboBox();
     if (!multi) return null;
 
-    const tags = multi.selectedKeys
-      .map((key) => multi.items.find((item) => item.id === key))
-      .filter((item): item is MultiComboBoxItem => item !== undefined);
-
     return (
       <div
         ref={(node: HTMLDivElement | null) => {
@@ -233,26 +278,6 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
         }}
         {...props}
       >
-        {tags.length > 0 ? (
-          <TagGroup.Root
-            size='sm'
-            onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
-            {...part('rdk-combobox__tags')}
-          >
-            <TagGroup.List>
-              {tags.map((tag) => (
-                <TagGroup.Tag
-                  key={tag.id}
-                  id={tag.id}
-                  textValue={tag.label}
-                  removeLabel={multi.removeLabel}
-                >
-                  {tag.label}
-                </TagGroup.Tag>
-              ))}
-            </TagGroup.List>
-          </TagGroup.Root>
-        ) : null}
         {children}
         <button
           type='button'
@@ -268,6 +293,41 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
   },
 );
 
+/** Selected values as removable tags; place it inside Group, outside it, or omit it for dropdown-only selection. */
+export const MultiComboBoxTags = forwardRef<HTMLDivElement, { className?: string; size?: ControlSize }>(
+  function MultiComboBoxTagsPart({ className, size = 'sm', ...props }, ref) {
+    const multi = useMultiComboBox();
+    if (!multi) return null;
+    const tags = multi.selectedKeys
+      .map((key) => multi.items.find((item) => item.id === key))
+      .filter((item): item is MultiComboBoxItem => item !== undefined);
+    if (tags.length === 0) return null;
+    return (
+      <TagGroup.Root
+        ref={ref}
+        size={size}
+        onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
+        {...part('rdk-combobox__tags')}
+        className={cx('rdk-combobox__tags', className)}
+        {...props}
+      >
+        <TagGroup.List>
+          {tags.map((tag) => (
+            <TagGroup.Tag
+              key={tag.id}
+              id={tag.id}
+              textValue={tag.label}
+              removeLabel={multi.removeLabel}
+            >
+              {tag.label}
+            </TagGroup.Tag>
+          ))}
+        </TagGroup.List>
+      </TagGroup.Root>
+    );
+  },
+);
+
 export const MultiComboBoxInput = forwardRef<HTMLInputElement, { className?: string }>(function MultiComboBoxInputPart(
   { className, ...props },
   ref,
@@ -275,7 +335,7 @@ export const MultiComboBoxInput = forwardRef<HTMLInputElement, { className?: str
   const multi = useMultiComboBox();
   if (!multi) return null;
 
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'Enter') {
       multi.setOpen(true);
       requestAnimationFrame(() => {

@@ -30,6 +30,7 @@ import {
   MultiComboBoxList,
   MultiComboBoxPopover,
   MultiComboBoxRoot,
+  MultiComboBoxTags,
   useMultiComboBox,
   type MultiComboBoxItem,
   type MultiComboBoxRootProps,
@@ -209,7 +210,7 @@ const Item = forwardRef<HTMLDivElement, ListBoxItemProps>(function ComboBoxItem(
   );
 });
 
-export const ComboBox = { Root, Label, Group, Input, Toggle, Popover, List, Item };
+export const ComboBox = { Root, Label, Group, Tags: MultiComboBoxTags, Input, Toggle, Popover, List, Item };
 export type { ComboBoxProps };
 export type { MultiComboBoxItem };
 export type { RedrickComboBoxProps as ComboBoxRootProps };

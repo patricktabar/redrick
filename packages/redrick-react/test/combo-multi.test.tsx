@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ComboBox } from '../src/components/combo-box/combo-box.tsx';
@@ -20,6 +20,7 @@ function renderMulti(onSelectionChange = vi.fn(), labels?: { empty?: string }) {
     >
       <ComboBox.Label>Assignees</ComboBox.Label>
       <ComboBox.Group>
+        <ComboBox.Tags />
         <ComboBox.Input />
       </ComboBox.Group>
       <ComboBox.Popover />
@@ -94,6 +95,7 @@ describe('ComboBox multiple', () => {
       >
         <ComboBox.Label>Assignees</ComboBox.Label>
         <ComboBox.Group>
+          <ComboBox.Tags />
           <ComboBox.Input />
         </ComboBox.Group>
         <ComboBox.Popover />
@@ -106,5 +108,80 @@ describe('ComboBox multiple', () => {
     await user.click(option);
     expect(input.value).toBe('');
     expect(document.body.querySelector('.rdk-combobox__tags')?.textContent).toContain('Ada Lovelace');
+  });
+
+  it('omits tags when the consumer does not place ComboBox.Tags', async () => {
+    const user = userEvent.setup();
+    render(
+      <ComboBox.Root
+        selectionMode='multiple'
+        items={people}
+        defaultSelectedKeys={['ada']}
+      >
+        <ComboBox.Label>Assignees</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Input />
+        </ComboBox.Group>
+        <ComboBox.Popover />
+      </ComboBox.Root>,
+    );
+    expect(document.body.querySelector('.rdk-combobox__tags')).toBeNull();
+    await user.click(screen.getByRole('combobox'));
+    expect(await screen.findByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true');
+  });
+
+  it('closes on Escape, outside pointer down, focus out and when another multi ComboBox opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <ComboBox.Root
+          selectionMode='multiple'
+          items={people}
+        >
+          <ComboBox.Label>First</ComboBox.Label>
+          <ComboBox.Group>
+            <ComboBox.Tags />
+            <ComboBox.Input />
+          </ComboBox.Group>
+          <ComboBox.Popover />
+        </ComboBox.Root>
+        <ComboBox.Root
+          selectionMode='multiple'
+          items={people}
+        >
+          <ComboBox.Label>Second</ComboBox.Label>
+          <ComboBox.Group>
+            <ComboBox.Tags />
+            <ComboBox.Input />
+          </ComboBox.Group>
+          <ComboBox.Popover />
+        </ComboBox.Root>
+        <button
+          type='button'
+          id='open-dialog'
+        >
+          Open dialog
+        </button>
+      </div>,
+    );
+    const [first, second] = screen.getAllByRole('combobox') as HTMLInputElement[];
+    await user.click(first);
+    expect(first).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(first);
+    await user.click(document.body);
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(first);
+    await user.click(second);
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+    expect(second).toHaveAttribute('aria-expanded', 'true');
+
+    const outside = document.getElementById('open-dialog') as HTMLButtonElement;
+    outside.focus();
+    fireEvent.focusIn(outside);
+    expect(second).toHaveAttribute('aria-expanded', 'false');
   });
 });
