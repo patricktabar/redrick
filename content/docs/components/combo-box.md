@@ -86,6 +86,23 @@ In the multiple variant the options come from `items`, whose `label` still drive
 
 <!-- canvas: RichMultiple -->
 
+## Multiple parts
+
+The multiple variant uses the same parts model as multiple `Select`: `ComboBox.Tags` is a separate part, so the consumer decides whether chips sit inside `ComboBox.Group` (the default composition), outside it, or not at all (selection only in the dropdown). `ComboBox.Group` no longer renders tags by itself.
+
+```tsx
+<ComboBox.Root selectionMode='multiple' items={items}>
+  <ComboBox.Label>Assignees</ComboBox.Label>
+  <ComboBox.Group>
+    <ComboBox.Tags />
+    <ComboBox.Input />
+  </ComboBox.Group>
+  <ComboBox.Popover />
+</ComboBox.Root>
+```
+
+Escape closes the popover and returns focus to the input; a pointer down outside the root and the popover closes it; focus moving into a dialog/overlay closes it; opening another multiple Select or ComboBox closes the one that was open.
+
 ## Tokens
 
 | Variable                 | Default                |

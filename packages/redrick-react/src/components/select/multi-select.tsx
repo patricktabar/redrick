@@ -12,6 +12,7 @@ import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import type { ControlSize } from '../../lib/types.ts';
 import { TagGroup } from '../tag-group/tag-group.tsx';
+import { claimExclusivePopover } from '../../lib/exclusive-popover.ts';
 import '../tag-group/tag-group.css';
 
 export interface MultiSelectItem {
@@ -39,9 +40,6 @@ interface MultiSelectContextValue {
 }
 
 const MultiSelectContext = createContext<MultiSelectContextValue | null>(null);
-
-/** Only one multiple Select may be open at a time; opening another closes the previous one. */
-let activeMultiSelect: { close: () => void } | null = null;
 
 /** `null` outside a multiple Select — every part uses this to know which root it belongs to. */
 export const useMultiSelect = () => useContext(MultiSelectContext);
@@ -116,8 +114,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
   useEffect(() => {
     if (!isOpen) return;
     const entry = { close: () => setOpen(false) };
-    if (activeMultiSelect && activeMultiSelect !== entry) activeMultiSelect.close();
-    activeMultiSelect = entry;
+    const release = claimExclusivePopover(entry);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
@@ -148,7 +145,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
-      if (activeMultiSelect === entry) activeMultiSelect = null;
+      release();
     };
   }, [isOpen]);
 
