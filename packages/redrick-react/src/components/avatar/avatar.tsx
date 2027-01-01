@@ -3,6 +3,7 @@ import {
   forwardRef,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type HTMLAttributes,
   type ImgHTMLAttributes,
@@ -10,6 +11,9 @@ import {
 } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
+import { AVATAR_GRID_SIZE, AVATAR_PATTERNS, generateAvatarGrid, type AvatarPattern } from './generator.ts';
+export { AVATAR_PATTERNS };
+export type { AvatarPattern };
 import './avatar.css';
 
 type ImageState = 'loading' | 'loaded' | 'error';
@@ -38,7 +42,7 @@ export type AvatarTone = (typeof AVATAR_TONES)[number];
  * `subtle` is the default because most avatars in a list are not the subject; `solid` is for the one that
  * is. Both draw the same ring-and-gap, so a row of them holds its rhythm either way.
  */
-export const AVATAR_VARIANTS = ['solid', 'subtle'] as const;
+export const AVATAR_VARIANTS = ['solid', 'subtle', 'gradient'] as const;
 export type AvatarVariant = (typeof AVATAR_VARIANTS)[number];
 
 export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
@@ -55,7 +59,10 @@ export interface AvatarRootProps extends HTMLAttributes<HTMLSpanElement> {
    * canvas — two greys a few points apart, which read as an empty circle with a smudge in it.
    */
   tone?: AvatarTone;
-  /** `solid` fills with the tone and prints `on-solid`; `subtle` fills with the wash and inks `*-text`. */
+  /**
+   * `solid` fills with the tone and prints `on-solid`; `subtle` fills with the wash and inks `*-text`;
+   * `gradient` runs the solid tone into the page's ink, so the glyph keeps its contrast on both ends.
+   */
   variant?: AvatarVariant;
   children?: ReactNode;
 }
@@ -144,6 +151,63 @@ const Fallback = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(fu
   );
 });
 
+export interface AvatarGeneratedProps extends HTMLAttributes<HTMLSpanElement> {
+  /** The identity: an email or user id. Normalised (trim + lowercase) before hashing. */
+  seed: string;
+  /** `life-mirror` is the house style; `life` is free-form and `life-bloom` is denser. */
+  pattern?: AvatarPattern;
+  /** Optional initials over the glyph; the glyph is the default, without initials. */
+  initials?: string;
+}
+
+const Generated = forwardRef<HTMLSpanElement, AvatarGeneratedProps>(function AvatarGenerated(
+  { seed, pattern = 'life-mirror', initials, className, ...props },
+  ref,
+) {
+  const { state } = useContext(StateContext);
+  const grid = useMemo(() => generateAvatarGrid(seed, pattern), [seed, pattern]);
+  if (state === 'loaded') return null;
+  return (
+    <span
+      ref={ref}
+      aria-hidden='true'
+      data-rdk-part={markedName('rdk-avatar__generated')}
+      className={cx('rdk-avatar__fallback', 'rdk-avatar__generated', className)}
+      {...props}
+    >
+      <svg
+        viewBox={`0 0 ${AVATAR_GRID_SIZE} ${AVATAR_GRID_SIZE}`}
+        aria-hidden='true'
+        focusable='false'
+      >
+        {grid.map((row, y) =>
+          row.map((live, x) =>
+            live ? (
+              <rect
+                key={`${x}-${y}`}
+                x={x + 0.09}
+                y={y + 0.09}
+                width={0.82}
+                height={0.82}
+                rx={0.18}
+                fill='currentColor'
+              />
+            ) : null,
+          ),
+        )}
+      </svg>
+      {initials ? (
+        <span
+          data-rdk-part={markedName('rdk-avatar__generated-initials')}
+          className='rdk-avatar__generated-initials'
+        >
+          {initials}
+        </span>
+      ) : null}
+    </span>
+  );
+});
+
 export interface AvatarGroupProps extends HTMLAttributes<HTMLSpanElement> {
   children?: ReactNode;
 }
@@ -166,4 +230,4 @@ const Group = forwardRef<HTMLSpanElement, AvatarGroupProps>(function AvatarGroup
   );
 });
 
-export const Avatar = { Root, Image, Fallback, Group };
+export const Avatar = { Root, Image, Fallback, Generated, Group };

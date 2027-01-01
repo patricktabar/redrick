@@ -96,6 +96,16 @@
     --rdk-avatar-ring: var(--rdk-avatar-edge);
   }
 
+  .rdk-avatar[data-variant='gradient'] {
+    --rdk-avatar-bg: linear-gradient(
+      135deg,
+      var(--rdk-avatar-solid),
+      color-mix(in oklab, var(--rdk-avatar-solid) 72%, var(--rdk-color-fg-default))
+    );
+    --rdk-avatar-fg: var(--rdk-avatar-on-solid);
+    --rdk-avatar-ring: var(--rdk-avatar-solid);
+  }
+
   .rdk-avatar[data-shape='rounded'] {
     border-radius: var(--rdk-radius-md);
   }
@@ -182,6 +192,26 @@
     block-size: 100%;
     background: var(--rdk-avatar-bg);
     user-select: none;
+  }
+
+  .rdk-avatar__generated {
+    position: relative;
+  }
+
+  .rdk-avatar__generated svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .rdk-avatar__generated-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    color: var(--rdk-avatar-on-solid);
+    background: color-mix(in oklab, var(--rdk-avatar-solid) 86%, transparent);
   }
 
   .rdk-avatar-group {

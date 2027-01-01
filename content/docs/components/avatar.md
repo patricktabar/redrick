@@ -19,6 +19,7 @@ A face, logo or pair of initials for a person, team or workspace. Its job is rec
 | `Avatar.Root`     | —          | size, shape and the `data-state` (`loading` / `loaded` / `error`)     |
 | `Avatar.Image`    | —          | the portrait; hidden until it loads, `alt` required (may be `''`)     |
 | `Avatar.Fallback` | —          | initials or an icon, `aria-hidden`, shown while loading or on failure |
+| `Avatar.Generated` | —         | deterministic Conway glyph, `aria-hidden`, shown while loading or on failure |
 | `Avatar.Group`    | —          | stacked avatars with a surface-coloured ring between them             |
 
 ## Usage
@@ -38,9 +39,25 @@ Always pair an image with a fallback. A broken URL, a slow connection and a pers
 
 <!-- canvas: Playground -->
 
-## Emphasis & tone
+## Tone & variant
 
-Avatar has no emphasis or tone axes. Its background comes from the neutral tone (`--rdk-avatar-bg`, `--rdk-avatar-fg`) because initials are content, not a status signal. Do not tint an avatar red to mean "failed deploy" — put a status tag next to it.
+Avatar has `tone` (`accent | info | success | warning | danger | neutral`, default `neutral`) and `variant` (`subtle` default, `solid`, `gradient`). `subtle` fills with the tone wash and inks `*-text`; `solid` fills with the tone and prints `on-solid`; `gradient` runs the solid tone into the page ink, so both ends keep the on-solid contrast. A tone is identity, not status: do not tint an avatar red to mean "failed deploy" — put a status tag next to it.
+
+## Generated avatars
+
+`Avatar.Generated` draws a deterministic Conway's Game of Life glyph from a `seed` (email or user id, trimmed and lowercased before hashing). Same seed and `pattern` always produce the same 11×11 grid on server and client; no image is stored or requested.
+
+```tsx
+<Avatar.Root tone='accent' variant='solid' aria-label='Ada Lovelace'>
+  <Avatar.Generated seed='ada@redrick.dev' />
+</Avatar.Root>
+```
+
+- `pattern`: `life-mirror` (default, the house style), `life` (free-form), `life-bloom` (denser).
+- `initials`: optional overlay; without it the glyph is the whole avatar.
+- The generator is frozen (`AVATAR_GENERATOR_VERSION = 1`): changing the grid, density, generations or hash is a new version, never an edit in place, or every existing avatar changes. If the identity can change, store the seed; if a permanent pin is needed, store the seed and version.
+- Cells use `currentColor` (`--rdk-avatar-fg`) and the root's variant background, so the glyph follows the theme and the scheme.
+
 
 ## Sizes
 
