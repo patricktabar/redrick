@@ -82,6 +82,7 @@ import { CodeBlock } from '../src/components/code-block/index.ts';
 import { ColorPicker } from '../src/components/color-picker/index.ts';
 import { DateRangePicker } from '../src/components/date-range-picker/index.ts';
 import { Calendar } from '../src/components/calendar/index.ts';
+import { Filter } from '../src/components/filter/index.ts';
 import { FileInput } from '../src/components/file-trigger/index.ts';
 import { Form } from '../src/components/form/index.ts';
 import { ListBox } from '../src/components/list-box/index.ts';
@@ -1179,6 +1180,40 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
     },
   },
   { family: 'separator', render: () => <Separator /> },
+  {
+    family: 'filter',
+    render: () => (
+      <Filter.Root
+        fields={[
+          { id: 'title', label: 'Title', type: 'string' },
+          {
+            id: 'status',
+            label: 'Status',
+            type: 'select',
+            options: [{ id: 'open', label: 'Open' }],
+          },
+        ]}
+        value={{
+          combinator: 'and',
+          rules: [
+            { field: 'title', operator: 'contains', value: 'report' },
+            { field: 'status', operator: 'is', value: 'open' },
+          ],
+        }}
+      >
+        <Filter.Bar />
+        <Filter.Group>
+          <Filter.Rule>
+            <Filter.Field />
+            <Filter.Operator />
+            <Filter.Value />
+            <Filter.RemoveRule />
+          </Filter.Rule>
+          <Filter.AddRule />
+        </Filter.Group>
+      </Filter.Root>
+    ),
+  },
 ];
 
 // Underscores matter: `rdk-card__header` is a part, `rdk-card--solid` is a state. The earlier version of this

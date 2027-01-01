@@ -1,0 +1,194 @@
+@layer rdk.components {
+  .rdk-filter {
+    display: grid;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+    font-family: var(--rdk-font-family-body-md);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-filter__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-inline-size: 0;
+  }
+
+  /* One active filter: the control ladder's height, the field's border and fill, a pill's corners. */
+  .rdk-filter__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-50);
+    max-inline-size: 100%;
+    min-block-size: var(--rdk-space-control-height-sm);
+    padding-inline: var(--rdk-space-150) var(--rdk-space-50);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-bg-field);
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-font-size-label-sm);
+    line-height: var(--rdk-line-height-label-sm);
+  }
+
+  .rdk-filter__pill:hover {
+    border-color: var(--rdk-color-border-strong);
+  }
+
+  .rdk-filter__pill-edit {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .rdk-filter__pill-edit[data-hovered] {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-filter__pill-edit[data-focus-visible] {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .rdk-filter__pill-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rdk-filter__pill-remove {
+    --rdk-close-size: calc(16px * var(--rdk-scale-space));
+    margin-inline-end: calc(-1 * var(--rdk-space-50));
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-filter__pill-remove:hover {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-filter__popover-panel {
+    padding: 0;
+  }
+
+  .rdk-filter__pill-popover,
+  .rdk-filter__builder-popover {
+    max-inline-size: min(44rem, calc(100vw - var(--rdk-space-400)));
+  }
+
+  .rdk-filter__pill-editor,
+  .rdk-filter__builder {
+    display: grid;
+    gap: var(--rdk-space-150);
+    padding: var(--rdk-space-200);
+    min-inline-size: min(36rem, calc(100vw - var(--rdk-space-400)));
+  }
+
+  .rdk-filter__group {
+    display: grid;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__rules {
+    display: grid;
+    gap: var(--rdk-space-150);
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__combinator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    justify-self: start;
+  }
+
+  .rdk-filter__rule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__field,
+  .rdk-filter__operator,
+  .rdk-filter__value {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__field > *,
+  .rdk-filter__operator > *,
+  .rdk-filter__value > * {
+    inline-size: 100%;
+  }
+
+  .rdk-filter__value {
+    flex: 1.4 1 9rem;
+  }
+
+  .rdk-filter__value[data-editor='checkbox'] {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--rdk-space-control-height);
+  }
+
+  .rdk-filter__range {
+    display: flex;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__range > * {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .rdk-filter__range-sep {
+    flex: none;
+    color: var(--rdk-color-fg-muted);
+    font-size: var(--rdk-font-size-body-sm);
+  }
+
+  .rdk-filter__add,
+  .rdk-filter__add-rule {
+    flex: none;
+  }
+
+  .rdk-filter__remove {
+    flex: none;
+  }
+
+  .rdk-filter__sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+}

@@ -43,6 +43,7 @@
   "disclosure": "Navigation",
   "editable": "Forms",
   "file-trigger": "Forms",
+  "filter": "Forms",
   "floating-panel": "Overlays",
   "form": "Forms",
   "grid-list": "Collections",
