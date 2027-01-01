@@ -66,6 +66,7 @@ import { TagGroup } from '../src/components/tag-group/index.ts';
 import { TimelineList } from '../src/components/timeline/index.ts';
 import { Toolbar } from '../src/components/toolbar/index.ts';
 import { Banner } from '../src/components/banner/index.ts';
+import { Block, Sortable } from '../src/components/block/index.ts';
 import {
   Blockquote,
   FootnoteList,
@@ -664,6 +665,14 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
     ),
   },
   { family: 'banner', render: () => <Banner>Payment failed.</Banner> },
+  {
+    family: 'block',
+    render: () => (
+      <Sortable ids={['one']}>
+        <Block.Root id='one'>A block</Block.Root>
+      </Sortable>
+    ),
+  },
   {
     family: 'attachment',
     render: () => (

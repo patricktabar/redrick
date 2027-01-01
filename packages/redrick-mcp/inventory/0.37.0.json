@@ -160,6 +160,30 @@
       ]
     },
     {
+      "id": "block",
+      "name": "Block",
+      "tier": "C",
+      "parts": [
+        "Root",
+        "Gutter",
+        "Add",
+        "Handle",
+        "Content",
+        "DropIndicator",
+        "List",
+        "Live"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-block-gutter-width"
+      ]
+    },
+    {
       "id": "breadcrumbs",
       "name": "Breadcrumbs",
       "tier": "B",

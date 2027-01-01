@@ -78,6 +78,12 @@
     "nextOnly": false
   },
   {
+    "name": "Block",
+    "section": "Content",
+    "id": "block",
+    "nextOnly": true
+  },
+  {
     "name": "Breadcrumbs",
     "section": "Navigation",
     "id": "breadcrumbs",
