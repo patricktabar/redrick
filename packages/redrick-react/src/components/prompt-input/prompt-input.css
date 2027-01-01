@@ -20,6 +20,10 @@
     background: var(--rdk-color-bg-surface);
   }
 
+  .rdk-prompt[data-shape='pill'] .rdk-prompt__field {
+    border-radius: var(--rdk-radius-pill);
+  }
+
   .rdk-prompt__field:focus-within {
     border-color: var(--rdk-color-accent-border, var(--rdk-color-border-strong));
     box-shadow: 0 0 0 1px var(--rdk-color-accent-border, transparent);

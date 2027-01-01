@@ -1,5 +1,5 @@
 import { SearchField } from '@patricktabar/redrick-react/search-field';
-import { CONTROL_SIZES } from '@patricktabar/redrick-react';
+import { CONTROL_SIZES, FIELD_SHAPES, FIELD_SURFACES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
@@ -7,9 +7,17 @@ import { useRealCopy } from './real-copy.tsx';
 const meta = {
   title: 'Forms/SearchField',
   component: SearchField,
-  args: { label: 'Search invoices', placeholder: 'Invoice ID or customer', size: 'md' },
+  args: {
+    label: 'Search invoices',
+    placeholder: 'Invoice ID or customer',
+    size: 'md',
+    shape: 'rounded',
+    surface: 'solid',
+  },
   argTypes: controls({
     size: CONTROL_SIZES,
+    shape: FIELD_SHAPES,
+    surface: FIELD_SURFACES,
     isDisabled: { control: 'boolean' },
     label: { type: 'ReactNode' },
     placeholder: { type: 'string' },
@@ -77,3 +85,55 @@ function SearchFieldRealContent() {
 }
 
 export const RealContent: Story = { render: () => <SearchFieldRealContent /> };
+
+/** The showcase: a pill search field in glass, floating over a page that is still readable behind it. */
+export const PillGlass: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', overflow: 'hidden' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+          blockSize: '100vh',
+        }}
+      >
+        {Array.from({ length: 9 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              padding: '0 var(--rdk-space-200)',
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 3 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+              color: 'var(--rdk-color-fg-muted)',
+              fontFamily: 'var(--rdk-font-family-label-md)',
+              fontSize: 'var(--rdk-font-size-label-md)',
+            }}
+          >
+            Invoice INV-{1042 + index} · Apollo
+          </div>
+        ))}
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          insetBlockStart: 'var(--rdk-space-400)',
+          insetInline: 'var(--rdk-space-400)',
+          maxWidth: 420,
+        }}
+      >
+        <SearchField
+          label='Search invoices'
+          placeholder='Invoice ID or customer'
+          defaultValue='acme'
+          shape='pill'
+          surface='glass'
+        />
+      </div>
+    </div>
+  ),
+};

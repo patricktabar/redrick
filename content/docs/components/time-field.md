@@ -23,11 +23,10 @@ A typed clock time. It shares every part and token with DateField — only the v
 ## Usage
 
 ```tsx
-
 <TimeField.Root defaultValue={parseTime('09:30')}>
   <TimeField.Label>Start time</TimeField.Label>
   <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
-</TimeField.Root>;
+</TimeField.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -80,3 +79,11 @@ A typed clock time. It shares every part and token with DateField — only the v
 
 Components/DateField · Components/DatePicker · guides/i18n
 ````
+
+## Shape and surface
+
+`TimeField.Root` shares `DateField`'s stylesheet and the same `shape='rounded' | 'pill'` and
+`surface='solid' | 'glass'` axes, including the glass trio, `--rdk-blur-surface` and solid-surface
+fallback.
+
+<!-- canvas: ShapeAndSurface -->

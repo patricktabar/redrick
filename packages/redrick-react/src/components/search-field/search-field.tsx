@@ -10,7 +10,8 @@ import {
 import { Children, Fragment, createContext, forwardRef, isValidElement, useContext, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { fieldGlassAttr } from '../../lib/field-axes.tsx';
 import './search-field.css';
 import { IconSearch, IconX } from '../../lib/icons.tsx';
 
@@ -24,6 +25,10 @@ export interface SearchFieldProps extends Omit<
   /** What the clear button announces. English by default. */
   labels?: { clear?: string };
   size?: ControlSize;
+  /** `rounded` is the control corner; `pill` is the fully round capsule. */
+  shape?: FieldShape;
+  /** `solid` is the field fill; `glass` frosts a field that floats over content. */
+  surface?: FieldSurface;
   /** Optional parts: `SearchField.Label` above the field and `SearchField.Control` for the input. */
   children?: ReactNode;
 }
@@ -91,7 +96,7 @@ function containsLabel(children: ReactNode): boolean {
  * passed to RAC as `aria-label`, so the visible label wins instead of being shadowed by it.
  */
 const Root = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchFieldRoot(
-  { label, placeholder, size = 'md', labels, children, ...props },
+  { label, placeholder, size = 'md', shape = 'rounded', surface = 'solid', labels, children, ...props },
   ref,
 ) {
   const visibleLabel = containsLabel(children);
@@ -106,6 +111,8 @@ const Root = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchFieldRo
       ref={ref}
       aria-label={accessibleName}
       data-size={size}
+      data-shape={shape}
+      data-surface={surface}
       data-rdk-part={markedName('rdk-search')}
       className={({ isEmpty }) => cx('rdk-search', isEmpty && 'rdk-search--empty')}
       {...rest}
@@ -113,7 +120,11 @@ const Root = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchFieldRo
       {({ state, isEmpty }) => (
         <SearchFieldContext.Provider value={{ placeholder }}>
           {labelParts}
-          <div {...part('rdk-search__group')}>
+          <div
+            {...part('rdk-search__group')}
+            data-rdk-sheen='true'
+            {...fieldGlassAttr(surface)}
+          >
             <span
               {...part('rdk-search__icon')}
               aria-hidden='true'

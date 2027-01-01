@@ -62,6 +62,16 @@
     box-shadow: none;
   }
 
+  .rdk-select[data-shape='pill'] .rdk-select__trigger,
+  .rdk-select[data-shape='pill'] .rdk-select__field {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  /* The trigger inside a chip field is borderless; the pill belongs to the field, and chips keep their own shape. */
+  .rdk-select[data-shape='pill'] .rdk-select__field .rdk-select__trigger {
+    border-radius: 0;
+  }
+
   .rdk-select__trigger--summary {
     justify-content: space-between;
   }
@@ -116,8 +126,6 @@
     font-size: var(--rdk-font-size-label-sm);
     font-variant-numeric: tabular-nums;
   }
-
-
 
   .rdk-select__label {
     font-size: var(--rdk-font-size-label-md);
@@ -241,6 +249,10 @@
 }
 
 @layer rdk.components {
-.rdk-select[data-size='sm'] .rdk-select__trigger { block-size: var(--rdk-space-control-height-sm); }
-  .rdk-select[data-size='lg'] .rdk-select__trigger { block-size: var(--rdk-space-control-height-lg); }
+  .rdk-select[data-size='sm'] .rdk-select__trigger {
+    block-size: var(--rdk-space-control-height-sm);
+  }
+  .rdk-select[data-size='lg'] .rdk-select__trigger {
+    block-size: var(--rdk-space-control-height-lg);
+  }
 }

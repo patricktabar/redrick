@@ -12,24 +12,43 @@ import {
   type GroupProps,
   type LabelProps,
   type TextProps,
-  type TimeFieldProps,
+  type TimeFieldProps as RACTimeFieldProps,
 } from 'react-aria-components';
 import type { Time } from '@internationalized/date';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName } from '../../lib/part.ts';
+import type { FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import './time-field.css';
 
-const Root = forwardRef<HTMLDivElement, TimeFieldProps<Time>>(function TimeFieldRoot({ className, ...props }, ref) {
+export interface TimeFieldRootProps extends RACTimeFieldProps<Time> {
+  /** `rounded` is the control corner; `pill` is the fully round capsule. */
+  shape?: FieldShape;
+  /** `solid` is the field fill; `glass` frosts a field that floats over content. */
+  surface?: FieldSurface;
+}
+
+const Root = forwardRef<HTMLDivElement, TimeFieldRootProps>(function TimeFieldRoot(
+  { className, shape = 'rounded', surface = 'solid', ...props },
+  ref,
+) {
   return (
-    <RACTimeField
-      ref={ref}
-      data-rdk-part={markedName('rdk-date')}
-      className={(renderProps) =>
-        cx('rdk-date', 'rdk-time', typeof className === 'function' ? className(renderProps) : className)
-      }
-      {...props}
-    />
+    <FieldAxesProvider
+      shape={shape}
+      surface={surface}
+    >
+      <RACTimeField
+        ref={ref}
+        data-rdk-part={markedName('rdk-date')}
+        className={(renderProps) =>
+          cx('rdk-date', 'rdk-time', typeof className === 'function' ? className(renderProps) : className)
+        }
+        data-shape={shape}
+        data-surface={surface}
+        {...props}
+      />
+    </FieldAxesProvider>
   );
 });
 
@@ -45,9 +64,12 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TimeFieldLabel({
 });
 
 const Input = forwardRef<HTMLDivElement, DateInputProps>(function TimeFieldInput({ className, ...props }, ref) {
+  const { surface } = useFieldAxes();
   return (
     <RACDateInput
       ref={ref}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-date__input')}
       className={(renderProps) =>
         cx('rdk-date__input', typeof className === 'function' ? className(renderProps) : className)
@@ -71,9 +93,12 @@ const Segment = forwardRef<HTMLDivElement, DateSegmentProps>(function TimeFieldS
 });
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function TimeFieldGroup({ className, ...props }, ref) {
+  const { surface } = useFieldAxes();
   return (
     <RACGroup
       ref={ref}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx('rdk-date__group', typeof className === 'function' ? className(renderProps) : className)

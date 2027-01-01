@@ -9,6 +9,8 @@ import {
 } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
+import type { FieldShape, FieldSurface } from '../../lib/types.ts';
+import { fieldGlassAttr } from '../../lib/field-axes.tsx';
 import './prompt-input.css';
 
 export interface PromptInputProps {
@@ -44,6 +46,10 @@ export interface PromptInputProps {
   /** Icon buttons beside the send button: attach, model picker, tools. */
   children?: ReactNode;
   disabled?: boolean;
+  /** `rounded` is the control corner; `pill` is the fully round capsule. */
+  shape?: FieldShape;
+  /** `solid` is the field fill; `glass` frosts a field that floats over content. */
+  surface?: FieldSurface;
   /** Grows up to this many rows, then scrolls. */
   maxRows?: number;
   /** Lines visible before the field has to grow — the starting height. `maxRows` is the ceiling. */
@@ -81,6 +87,8 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
     disabled,
     maxRows = 8,
     rows = 1,
+    shape = 'rounded',
+    surface = 'solid',
     defaultValue = '',
     value: controlledValue,
     onValueChange,
@@ -140,10 +148,16 @@ export const PromptInput = forwardRef<HTMLFormElement, PromptInputProps>(functio
       data-rdk-part={markedName('rdk-prompt')}
       className={cx('rdk-prompt', className)}
       onSubmit={onFormSubmit}
+      data-shape={shape}
+      data-surface={surface}
       data-busy={isBusy ? '' : undefined}
     >
       {attachments ? <div {...part('rdk-prompt__attachments')}>{attachments}</div> : null}
-      <div {...part('rdk-prompt__field')}>
+      <div
+        {...part('rdk-prompt__field')}
+        data-rdk-sheen='true'
+        {...fieldGlassAttr(surface)}
+      >
         <textarea
           ref={fieldRef}
           {...part('rdk-prompt__textarea')}

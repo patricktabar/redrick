@@ -8,7 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 const meta = {
   title: 'Data & AI/PromptInput',
   component: PromptInput,
-  args: { onSubmit: () => {}, label: 'Message' },
+  args: { onSubmit: () => {}, label: 'Message', shape: 'rounded', surface: 'solid' },
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof PromptInput>;
 export default meta;
@@ -30,12 +30,30 @@ export const WithAttachments: Story = {
         {...args}
         attachments={
           <>
-            <Attachment name='spec.pdf' meta='PDF · 320 KB' icon={<IconFile />} onRemove={() => {}} size='sm' state='idle' />
-            <Attachment name='notes.md' meta='MD · 4 KB' icon={<IconFile />} onRemove={() => {}} size='sm' state='idle' />
+            <Attachment
+              name='spec.pdf'
+              meta='PDF · 320 KB'
+              icon={<IconFile />}
+              onRemove={() => {}}
+              size='sm'
+              state='idle'
+            />
+            <Attachment
+              name='notes.md'
+              meta='MD · 4 KB'
+              icon={<IconFile />}
+              onRemove={() => {}}
+              size='sm'
+              state='idle'
+            />
           </>
         }
       >
-        <ActionButton size='sm' label='Attach a file' icon={<IconPlus />} />
+        <ActionButton
+          size='sm'
+          label='Attach a file'
+          icon={<IconPlus />}
+        />
       </PromptInput>
     </div>
   ),
@@ -62,3 +80,39 @@ function BusyComposer(args: React.ComponentProps<typeof PromptInput>) {
 }
 
 export const Busy: Story = { render: (args) => <BusyComposer {...args} /> };
+
+/** A glass composer over the thread, with a pill field. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: (args) => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', inlineSize: 460, marginInlineStart: 'auto' }}>
+        <PromptInput
+          {...args}
+          shape='pill'
+          surface='glass'
+        />
+      </div>
+    </div>
+  ),
+};

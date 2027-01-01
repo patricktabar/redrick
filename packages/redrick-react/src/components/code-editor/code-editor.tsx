@@ -201,6 +201,7 @@ export const CodeEditor = forwardRef<HTMLDivElement, CodeEditorProps>(function C
         else if (ref) ref.current = node;
       }}
       {...part('rdk-code-editor', className)}
+      data-rdk-sheen='true'
       style={height ? { height } : undefined}
       data-read-only={readOnly ? '' : undefined}
       role='group'

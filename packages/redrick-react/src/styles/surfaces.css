@@ -31,6 +31,52 @@
   }
 
   /*
+   * One sheen per control. A field group paints the sheen once; an inner input that sits on a transparent
+   * background inside the group must not stack a second gradient on top of it.
+   */
+  .rdk-field__group [data-rdk-sheen],
+  .rdk-date__group [data-rdk-sheen],
+  .rdk-select__field [data-rdk-sheen] {
+    background-image: none;
+  }
+
+  /*
+   * Field glass: the same trio as the surface glass, sized for a control (blur-surface, not blur-xl) and
+   * with the solid surface fallback where backdrop-filter is unsupported. Background is set as
+   * `background-color` so the shared sheen stays on the glass fill instead of being reset.
+   */
+  [data-rdk-field-glass] {
+    background-color: var(--rdk-color-glass);
+    border-color: var(--rdk-color-glass-border);
+    backdrop-filter: blur(var(--rdk-blur-surface)) saturate(1.4);
+    box-shadow: inset 0 1px 0 var(--rdk-color-glass-highlight);
+  }
+
+  [data-rdk-field-glass][data-focus-visible],
+  [data-rdk-field-glass]:focus-within {
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow:
+      0 0 0 1px var(--rdk-color-focus-ring),
+      inset 0 1px 0 var(--rdk-color-glass-highlight);
+  }
+
+  /* An inner part inside a glass group is transparent; the group owns the material and the sheen. */
+  .rdk-date__group [data-rdk-field-glass],
+  .rdk-select__field [data-rdk-field-glass] {
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-color: transparent;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-rdk-field-glass] {
+      background-color: var(--rdk-color-bg-surface);
+      backdrop-filter: none;
+    }
+  }
+
+  /*
    * Saturated fills: the ink of the neutral sheen has nothing to darken on an accent, so the accent
    * recipe carries a stronger tint — measured 14% reads the same on a fill as 5% on a neutral one.
    */
@@ -66,11 +112,7 @@
 
   /* Type keeps its own stops: a gradient headline must clear the same contrast floor as a solid one. */
   [data-rdk-gradient-text] {
-    background-image: linear-gradient(
-      120deg,
-      var(--rdk-gradient-text-accent-from),
-      var(--rdk-gradient-text-accent-to)
-    );
+    background-image: linear-gradient(120deg, var(--rdk-gradient-text-accent-from), var(--rdk-gradient-text-accent-to));
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;

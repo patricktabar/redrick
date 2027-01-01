@@ -132,26 +132,26 @@ const assignments = [
  * clears the field, and the list stays open for the next one.
  */
 function MultiplePeople() {
-    const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['ada']));
-    return (
-      <div style={{ maxWidth: 380 }}>
-        <ComboBox.Root
-          selectionMode='multiple'
-          items={assignments}
-          selectedKeys={keys}
-          onSelectionChange={setKeys}
-          placeholder='Search people'
-          removeLabel='Remove'
-        >
-          <ComboBox.Label>Assignees</ComboBox.Label>
-          <ComboBox.Group>
-            <ComboBox.Tags />
-            <ComboBox.Input />
-          </ComboBox.Group>
-          <ComboBox.Popover />
-        </ComboBox.Root>
-      </div>
-    );
+  const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['ada']));
+  return (
+    <div style={{ maxWidth: 380 }}>
+      <ComboBox.Root
+        selectionMode='multiple'
+        items={assignments}
+        selectedKeys={keys}
+        onSelectionChange={setKeys}
+        placeholder='Search people'
+        removeLabel='Remove'
+      >
+        <ComboBox.Label>Assignees</ComboBox.Label>
+        <ComboBox.Group>
+          <ComboBox.Tags />
+          <ComboBox.Input />
+        </ComboBox.Group>
+        <ComboBox.Popover />
+      </ComboBox.Root>
+    </div>
+  );
 }
 
 export const Multiple: Story = {
@@ -242,4 +242,51 @@ function RichMultiplePeople() {
 
 export const RichMultiple: Story = {
   render: () => <RichMultiplePeople />,
+};
+
+/** The group takes the pill and glass axes; the listbox itself stays solid. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', maxWidth: 320 }}>
+        <ComboBox.Root
+          shape='pill'
+          surface='glass'
+        >
+          <ComboBox.Label>City</ComboBox.Label>
+          <ComboBox.Group>
+            <ComboBox.Input placeholder='Start typing' />
+            <ComboBox.Toggle />
+          </ComboBox.Group>
+          <ComboBox.Popover>
+            <ComboBox.List>
+              <ComboBox.Item id='berlin'>Berlin</ComboBox.Item>
+              <ComboBox.Item id='milan'>Milan</ComboBox.Item>
+            </ComboBox.List>
+          </ComboBox.Popover>
+        </ComboBox.Root>
+      </div>
+    </div>
+  ),
 };

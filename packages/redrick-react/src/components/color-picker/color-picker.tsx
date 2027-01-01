@@ -263,6 +263,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function ColorPickerT
         overlay?.setOpen(!overlay.isOpen);
         onPress?.(event);
       }}
+      data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-color__trigger')}
       data-rdk-focus='control'
       className={(renderProps) =>
@@ -318,7 +319,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
       {overlay?.alpha ? (
         <Group>
           <span className='rdk-color__group-label'>
-            alpha · {Math.round((overlay.color.getChannelValue('alpha')) * 100)}%
+            alpha · {Math.round(overlay.color.getChannelValue('alpha') * 100)}%
           </span>
           <Slider
             channel='alpha'
@@ -333,12 +334,18 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
         </Group>
       ) : null}
       {swatches?.length ? (
-        <div className='rdk-color__swatches-group' data-rdk-part={markedName('rdk-color__swatches-group')}>
+        <div
+          className='rdk-color__swatches-group'
+          data-rdk-part={markedName('rdk-color__swatches-group')}
+        >
           {/* An eyebrow, because a strip of squares with numbers on it does not say what it is. One named
               ramp names itself; two named ramps name themselves and an eyebrow above them would only
               repeat the word twice. Unnamed swatches fall back to the caller's label. */}
           {namedRamps.length <= 1 && ramps.length <= 1 ? (
-            <span className='rdk-color__eyebrow' data-rdk-part={markedName('rdk-color__eyebrow')}>
+            <span
+              className='rdk-color__eyebrow'
+              data-rdk-part={markedName('rdk-color__eyebrow')}
+            >
               {namedRamps[0] ?? overlay?.swatchesLabel}
             </span>
           ) : null}
@@ -350,9 +357,7 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
               data-ramp={ramp || undefined}
             >
               {/* One ramp does not need naming: the field above it already says which colour this is. */}
-              {ramp && ramps.length > 1 ? (
-                <span className='rdk-color__ramp-label'>{ramp}</span>
-              ) : null}
+              {ramp && ramps.length > 1 ? <span className='rdk-color__ramp-label'>{ramp}</span> : null}
               <RACColorSwatchPicker
                 aria-label={ramp ? `${overlay?.swatchesLabel}: ${ramp}` : overlay?.swatchesLabel}
                 value={overlay?.color}
@@ -365,7 +370,10 @@ const Popover = forwardRef<HTMLDivElement, PopoverProps>(function ColorPickerPop
                 {swatches
                   .filter((swatch) => (swatch.ramp ?? '') === ramp)
                   .map((swatch) => (
-                    <SwatchItem key={swatch.token ?? swatch.value} swatch={swatch} />
+                    <SwatchItem
+                      key={swatch.token ?? swatch.value}
+                      swatch={swatch}
+                    />
                   ))}
               </RACColorSwatchPicker>
             </div>
@@ -522,6 +530,7 @@ const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
       <select
         aria-label={overlay?.formatLabel}
         value={format}
+        data-rdk-sheen='true'
         data-rdk-part={markedName('rdk-color__format-select-input')}
         data-rdk-focus='control'
         className='rdk-color__format-select-input'
@@ -561,10 +570,7 @@ const Field = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(functio
 const FieldInput = forwardRef<
   HTMLInputElement,
   Omit<InputProps, 'className' | 'style'> & { className?: string; style?: CSSProperties }
->(function ColorPickerFieldInput(
-  { className, onChange, onFocus, onBlur, ...props },
-  ref,
-) {
+>(function ColorPickerFieldInput({ className, onChange, onFocus, onBlur, ...props }, ref) {
   const overlay = useContext(OverlayContext);
   const color = overlay?.color;
   const format = overlay?.format ?? 'hex';
@@ -601,6 +607,7 @@ const FieldInput = forwardRef<
         if (colour) overlay?.setColor(colour);
         onChange?.(event);
       }}
+      data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-color__input')}
       data-format={format}
       data-invalid={invalid || undefined}
@@ -706,7 +713,10 @@ export function parseColorInput(text: string, alpha = false): Color | null {
   const oklch = value.match(/^oklch\(([^)]+)\)$/);
   if (oklch) {
     const [channels, alphaPart] = oklch[1]!.split('/');
-    const parts = channels!.trim().split(/\s+/).map((part) => Number.parseFloat(part));
+    const parts = channels!
+      .trim()
+      .split(/\s+/)
+      .map((part) => Number.parseFloat(part));
     if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
     const [r, g, b] = fromOklch(parts[0]!, parts[1]!, parts[2]!);
     const a = alphaPart ? Number.parseFloat(alphaPart) : alpha ? 1 : 1;
@@ -723,7 +733,11 @@ export function parseColorInput(text: string, alpha = false): Color | null {
   const hsl = value.match(/^hsla?\(([^)]+)\)$/);
   if (hsl) {
     const [channels, alphaPart] = hsl[1]!.split('/');
-    const parts = channels!.trim().split(/[\s,]+/).filter(Boolean).map(Number.parseFloat);
+    const parts = channels!
+      .trim()
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map(Number.parseFloat);
     if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
     const [r, g, b] = fromHsl(parts[0]!, parts[1]!, parts[2]!);
     const raw = alphaPart ? Number.parseFloat(alphaPart) : (parts[3] ?? 1);
@@ -740,7 +754,11 @@ export function parseColorInput(text: string, alpha = false): Color | null {
   const rgb = value.match(/^rgba?\(([^)]+)\)$/);
   if (rgb) {
     const [channels, alphaPart] = rgb[1]!.split('/');
-    const parts = channels!.trim().split(/[\s,]+/).filter(Boolean).map(Number.parseFloat);
+    const parts = channels!
+      .trim()
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map(Number.parseFloat);
     if (parts.length < 3 || parts.slice(0, 3).some((part) => !Number.isFinite(part))) return null;
     // `rgba(r, g, b, a)` puts the alpha fourth; `rgb(r g b / a)` puts it after the slash.
     const raw = alphaPart ? Number.parseFloat(alphaPart) : (parts[3] ?? 1);
@@ -780,16 +798,14 @@ function fromHsl(h: number, s: number, l: number): [number, number, number] {
               ? [x, 0, chroma]
               : [chroma, 0, x];
   const m = lightness - chroma / 2;
-  return [r1!, g1!, b1!].map((channel) => Math.round(clamp01(channel + m) * 255)) as [
-    number,
-    number,
-    number,
-  ];
+  return [r1!, g1!, b1!].map((channel) => Math.round(clamp01(channel + m) * 255)) as [number, number, number];
 }
 
 /** Takes a 0..1 channel, writes two hex digits. */
 const hex2 = (value: number): string =>
-  Math.round(clamp01(value) * 255).toString(16).padStart(2, '0');
+  Math.round(clamp01(value) * 255)
+    .toString(16)
+    .padStart(2, '0');
 
 /** The colour in the format the caller asked for, with the alpha channel only when it is enabled. */
 export function writeColor(color: Color, format: ColorFormat, alpha: boolean): string {
@@ -799,9 +815,11 @@ export function writeColor(color: Color, format: ColorFormat, alpha: boolean): s
    * area hands back once the picker is not in rgb, and what made dragging the handle crash the story.
    */
   const rgb = color.toFormat('rgb');
-  const [r, g, b] = (['red', 'green', 'blue'] as const).map(
-    (channel) => rgb.getChannelValue(channel) / 255,
-  ) as [number, number, number];
+  const [r, g, b] = (['red', 'green', 'blue'] as const).map((channel) => rgb.getChannelValue(channel) / 255) as [
+    number,
+    number,
+    number,
+  ];
   const a = color.getChannelValue('alpha');
   const withAlpha = alpha && a < 1;
   const suffix = withAlpha ? ` / ${Number(a.toFixed(2))}` : '';
@@ -853,7 +871,10 @@ function rgbOf(value: string): [number, number, number] | null {
   }
   const rgb = text.match(/rgba?\(([^)]+)\)/);
   if (rgb) {
-    const parts = rgb[1]!.split(/[\s,/]+/).filter(Boolean).map(Number);
+    const parts = rgb[1]!
+      .split(/[\s,/]+/)
+      .filter(Boolean)
+      .map(Number);
     if (parts.length >= 3 && parts.slice(0, 3).every((part) => Number.isFinite(part))) {
       return [parts[0]!, parts[1]!, parts[2]!];
     }
@@ -895,10 +916,7 @@ interface ReadoutProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
 }
 
 /** The colour in the system's own language. Read-only: the field above it is the editable one. */
-const Value = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerValue(
-  { color, className, ...props },
-  ref,
-) {
+const Value = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerValue({ color, className, ...props }, ref) {
   const overlay = useContext(OverlayContext);
   const current = color ?? overlay?.color;
   const rgb = current ? rgbOf(current.toString('hex')) : null;
@@ -958,11 +976,7 @@ const Contrast = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerC
   // canvas. Measuring the raw channels would report a figure nobody can see.
   const foreground =
     raw && background && alpha < 1
-      ? (raw.map((channel, index) => channel * alpha + background![index]! * (1 - alpha)) as [
-          number,
-          number,
-          number,
-        ])
+      ? (raw.map((channel, index) => channel * alpha + background![index]! * (1 - alpha)) as [number, number, number])
       : raw;
   const ratio = foreground && background ? contrastRatio(foreground, background) : null;
   const verdict = ratio === null ? null : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : 'fails';
@@ -977,7 +991,10 @@ const Contrast = forwardRef<HTMLSpanElement, ReadoutProps>(function ColorPickerC
       {...props}
     >
       <b>{ratio === null ? '—' : `${ratio.toFixed(2)}:1`}</b>
-      <span>{verdict ?? 'on canvas'}{alpha < 1 ? ' · composited' : ''}</span>
+      <span>
+        {verdict ?? 'on canvas'}
+        {alpha < 1 ? ' · composited' : ''}
+      </span>
     </span>
   );
 });

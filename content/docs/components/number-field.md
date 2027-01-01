@@ -12,18 +12,17 @@ Numeric input with steppers. For free-form numbers (prices, IDs) use TextField w
 
 ## Anatomy
 
-| Part                                 | RAC export             | Responsibility                                                     |
+| Part | RAC export | Responsibility |
 | ------------------------------------ | ---------------------- | ------------------------------------------------------------------ | ----------------------------- |
-| `NumberField.Root`                   | `NumberField`          | state, min/max, step                                               |
-| `NumberField.Label`                  | `Label`                | htmlFor wiring                                                     |
-| `NumberField.Group`                  | `Group`                | the bordered row; publishes `data-focus-within` and `data-invalid` |
-| `NumberField.Input`                  | `Input`                | `role=spinbutton`, tabular numerals                                |
-| `NumberField.Increment / .Decrement` | `Button slot=increment | decrement`                                                         | keyboard and pointer steppers |
+| `NumberField.Root` | `NumberField` | state, min/max, step |
+| `NumberField.Label` | `Label` | htmlFor wiring |
+| `NumberField.Group` | `Group` | the bordered row; publishes `data-focus-within` and `data-invalid` |
+| `NumberField.Input` | `Input` | `role=spinbutton`, tabular numerals |
+| `NumberField.Increment / .Decrement` | `Button slot=increment | decrement` | keyboard and pointer steppers |
 
 ## Usage
 
 ```tsx
-
 <NumberField.Root
   defaultValue={2}
   minValue={0}
@@ -35,7 +34,7 @@ Numeric input with steppers. For free-form numbers (prices, IDs) use TextField w
     <NumberField.Input />
     <NumberField.Increment slot='increment'>+</NumberField.Increment>
   </NumberField.Group>
-</NumberField.Root>;
+</NumberField.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -124,3 +123,16 @@ Numeric input with steppers. For free-form numbers (prices, IDs) use TextField w
 ## Related
 
 Components/TextField · Components/Slider · Components/Form (next)
+
+## Shape and surface
+
+`NumberField.Root` takes `shape='rounded' | 'pill'` and `surface='solid' | 'glass'`. The pill corner
+rounds the group and steppers; glass fills the group with the existing glass trio and
+`--rdk-blur-surface`, falling back to `--rdk-color-bg-surface` when `backdrop-filter` is unsupported.
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute      | Values                       | Where              |
+| -------------- | ---------------------------- | ------------------ |
+| `data-shape`   | `rounded` (default) · `pill` | `NumberField.Root` |
+| `data-surface` | `solid` (default) · `glass`  | `NumberField.Root` |

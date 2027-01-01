@@ -35,11 +35,11 @@ says what the press does, without reading the label.
 
 ## Slots
 
-| Slot | Where it goes |
-| --- | --- |
+| Slot          | Where it goes                                           |
+| ------------- | ------------------------------------------------------- |
 | `attachments` | a wrapping row above the field — use `Attachment` chips |
-| `children` | icon actions beside Send: attach, model picker, tools |
-| `label` | the field's accessible name; the placeholder is not one |
+| `children`    | icon actions beside Send: attach, model picker, tools   |
+| `label`       | the field's accessible name; the placeholder is not one |
 
 ## Not yet
 
@@ -48,10 +48,24 @@ says what the press does, without reading the label.
 
 ## Labels
 
-| key | default | what it is |
-| --- | --- | --- |
-| `labels.send` | `Send message` | the send button's accessible name |
-| `labels.stop` | `Stop generating` | the stop button's accessible name |
+| key           | default                            | what it is                                                                                                                                  |
+| ------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `labels.send` | `Send message`                     | the send button's accessible name                                                                                                           |
+| `labels.stop` | `Stop generating`                  | the stop button's accessible name                                                                                                           |
 | `labels.hint` | the `Enter` / `Shift + Enter` line | the sentence under the field — a `ReactNode`, because the `<kbd>` markup is not the same shape in every language. `false` removes the line. |
-| `placeholder` | `Ask anything…` | the field's placeholder — a prop of its own, since it is visible copy |
-| `label` | `Message` | the field's accessible name |
+| `placeholder` | `Ask anything…`                    | the field's placeholder — a prop of its own, since it is visible copy                                                                       |
+| `label`       | `Message`                          | the field's accessible name                                                                                                                 |
+
+## Shape and surface
+
+`PromptInput` takes `shape='rounded' | 'pill'` and `surface='solid' | 'glass'`. The field surface (the
+box holding the textarea and actions) paints the shared sheen, the pill corner and the glass fill; the
+send button is already a pill. Glass keeps solid ink on the text and placeholder, a visible focus ring
+and the `--rdk-color-bg-surface` fallback.
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute      | Values                       | Where                   |
+| -------------- | ---------------------------- | ----------------------- |
+| `data-shape`   | `rounded` (default) · `pill` | `PromptInput` form root |
+| `data-surface` | `solid` (default) · `glass`  | `PromptInput` form root |

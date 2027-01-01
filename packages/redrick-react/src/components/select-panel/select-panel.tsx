@@ -263,52 +263,52 @@ export const SelectPanelLabel = forwardRef<HTMLLabelElement, { className?: strin
   },
 );
 
-export const SelectPanelTrigger = forwardRef<
-  HTMLButtonElement,
-  { className?: string; children?: ReactNode }
->(function SelectPanelTrigger({ className, children, ...props }, ref) {
-  const panel = useSelectPanel();
-  if (!panel) return null;
-  const chosen = panel.items.filter((item) => panel.selectedKeys.includes(item.id));
-  const summary =
-    children ??
-    (panel.selectionMode === 'single'
-      ? chosen[0]?.label ?? panel.placeholder
-      : chosen.length > 0
-        ? `${chosen.length} selected`
-        : panel.placeholder);
-  const empty = chosen.length === 0 && children === undefined;
-  return (
-    <RACButton
-      ref={(node: HTMLButtonElement | null) => {
-        panel.registerTrigger(node);
-        if (typeof ref === 'function') ref(node);
-        else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
-      }}
-      id={panel.fieldId}
-      type='button'
-      isDisabled={panel.isDisabled}
-      aria-haspopup='dialog'
-      aria-expanded={panel.isOpen}
-      aria-labelledby={panel.labelId}
-      aria-controls={panel.isOpen ? panel.listId : undefined}
-      data-rdk-part={markedName('rdk-select-panel__trigger')}
-      data-rdk-focus='control'
-      data-placeholder={empty || undefined}
-      className={cx('rdk-select-panel__trigger', className)}
-      onPress={() => panel.setOpen(!panel.isOpen)}
-      {...props}
-    >
-      <span {...part('rdk-select-panel__value')}>{summary}</span>
-      <span
-        {...part('rdk-select-panel__caret')}
-        aria-hidden='true'
+export const SelectPanelTrigger = forwardRef<HTMLButtonElement, { className?: string; children?: ReactNode }>(
+  function SelectPanelTrigger({ className, children, ...props }, ref) {
+    const panel = useSelectPanel();
+    if (!panel) return null;
+    const chosen = panel.items.filter((item) => panel.selectedKeys.includes(item.id));
+    const summary =
+      children ??
+      (panel.selectionMode === 'single'
+        ? (chosen[0]?.label ?? panel.placeholder)
+        : chosen.length > 0
+          ? `${chosen.length} selected`
+          : panel.placeholder);
+    const empty = chosen.length === 0 && children === undefined;
+    return (
+      <RACButton
+        ref={(node: HTMLButtonElement | null) => {
+          panel.registerTrigger(node);
+          if (typeof ref === 'function') ref(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+        }}
+        id={panel.fieldId}
+        type='button'
+        isDisabled={panel.isDisabled}
+        aria-haspopup='dialog'
+        aria-expanded={panel.isOpen}
+        aria-labelledby={panel.labelId}
+        aria-controls={panel.isOpen ? panel.listId : undefined}
+        data-rdk-sheen='true'
+        data-rdk-part={markedName('rdk-select-panel__trigger')}
+        data-rdk-focus='control'
+        data-placeholder={empty || undefined}
+        className={cx('rdk-select-panel__trigger', className)}
+        onPress={() => panel.setOpen(!panel.isOpen)}
+        {...props}
       >
-        <IconChevronDown />
-      </span>
-    </RACButton>
-  );
-});
+        <span {...part('rdk-select-panel__value')}>{summary}</span>
+        <span
+          {...part('rdk-select-panel__caret')}
+          aria-hidden='true'
+        >
+          <IconChevronDown />
+        </span>
+      </RACButton>
+    );
+  },
+);
 
 export const SelectPanelPopover = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
   function SelectPanelPopover({ className, children, ...props }, ref) {
@@ -423,9 +423,7 @@ export const SelectPanelList = forwardRef<HTMLDivElement, { className?: string }
           key={section.key}
           className='rdk-select-panel__section'
         >
-          {section.title ? (
-            <RACHeader className='rdk-select-panel__section-header'>{section.title}</RACHeader>
-          ) : null}
+          {section.title ? <RACHeader className='rdk-select-panel__section-header'>{section.title}</RACHeader> : null}
           {section.items.map((item) => (
             <RACListBoxItem
               key={item.id}

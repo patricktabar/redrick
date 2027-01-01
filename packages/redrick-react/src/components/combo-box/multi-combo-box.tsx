@@ -21,7 +21,8 @@ import {
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import { TagGroup } from '../tag-group/tag-group.tsx';
 import { claimExclusivePopover } from '../../lib/exclusive-popover.ts';
 import '../tag-group/tag-group.css';
@@ -73,6 +74,8 @@ export interface MultiComboBoxRootProps {
   placeholder?: string;
   isDisabled?: boolean;
   size?: ControlSize;
+  shape?: FieldShape;
+  surface?: FieldSurface;
   removeLabel?: TagRemoveLabel;
   /** The words the field speaks on its own: the empty list and nothing else. */
   labels?: { empty?: string };
@@ -103,6 +106,8 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
     placeholder,
     isDisabled,
     size = 'md',
+    shape = 'rounded',
+    surface = 'solid',
     removeLabel,
     labels,
     className,
@@ -221,20 +226,27 @@ export const MultiComboBoxRoot = forwardRef<HTMLDivElement, MultiComboBoxRootPro
         removeLabel,
       }}
     >
-      <div
-        ref={(node) => {
-          rootRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }}
-        data-rdk-part={markedName('rdk-combobox')}
-        className={cx('rdk-combobox', 'rdk-combobox--multiple', className)}
-        data-size={size}
-        data-disabled={isDisabled ? '' : undefined}
-        data-open={isOpen ? '' : undefined}
+      <FieldAxesProvider
+        shape={shape}
+        surface={surface}
       >
-        {children}
-      </div>
+        <div
+          ref={(node) => {
+            rootRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          }}
+          data-rdk-part={markedName('rdk-combobox')}
+          className={cx('rdk-combobox', 'rdk-combobox--multiple', className)}
+          data-size={size}
+          data-shape={shape}
+          data-surface={surface}
+          data-disabled={isDisabled ? '' : undefined}
+          data-open={isOpen ? '' : undefined}
+        >
+          {children}
+        </div>
+      </FieldAxesProvider>
     </MultiComboBoxContext.Provider>
   );
 });
@@ -260,6 +272,7 @@ export const MultiComboBoxLabel = forwardRef<HTMLLabelElement, { className?: str
 export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
   function MultiComboBoxGroupPart({ className, children, ...props }, ref) {
     const multi = useMultiComboBox();
+    const { surface } = useFieldAxes();
     if (!multi) return null;
 
     return (
@@ -269,6 +282,8 @@ export const MultiComboBoxGroup = forwardRef<HTMLDivElement, { className?: strin
           if (typeof ref === 'function') (ref as (value: HTMLDivElement | null) => void)(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
+        data-rdk-sheen='true'
+        {...fieldGlassAttr(surface)}
         data-rdk-part={markedName('rdk-combobox__group')}
         className={cx('rdk-combobox__group', 'rdk-combobox__group--multiple', className)}
         data-disabled={multi.isDisabled ? '' : undefined}

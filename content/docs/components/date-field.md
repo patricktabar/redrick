@@ -23,11 +23,10 @@ A typed date with editable segments. Use it when the user knows the date and typ
 ## Usage
 
 ```tsx
-
 <DateField.Root defaultValue={parseDate('2026-05-12')}>
   <DateField.Label>Due date</DateField.Label>
   <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
-</DateField.Root>;
+</DateField.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -80,3 +79,17 @@ A typed date with editable segments. Use it when the user knows the date and typ
 
 Components/DatePicker · Components/TimeField · Components/Calendar
 ````
+
+## Shape and surface
+
+`DateField.Root` takes `shape='rounded' | 'pill'` and `surface='solid' | 'glass'`; the same axes are on
+`TimeField` because the two share their stylesheet. Glass uses the existing trio and
+`--rdk-blur-surface` with the solid `--rdk-color-bg-surface` fallback; the pill corner rounds the group
+and standalone input.
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute      | Values                       | Where            |
+| -------------- | ---------------------------- | ---------------- |
+| `data-shape`   | `rounded` (default) · `pill` | `DateField.Root` |
+| `data-surface` | `solid` (default) · `glass`  | `DateField.Root` |

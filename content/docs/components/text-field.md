@@ -23,12 +23,11 @@ required — so consumers cannot forget it. Use `TextArea` for multi-line, `Sear
 ## Usage
 
 ```tsx
-
 <TextField.Root>
   <TextField.Label>Email</TextField.Label>
   <TextField.Control type='email' />
   <TextField.Description>We never share it.</TextField.Description>
-</TextField.Root>;
+</TextField.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -69,10 +68,10 @@ A description is persistent help; an error replaces it while the field is invali
 
 Two states a hand-rolled field always gets wrong, so they are props:
 
-| Prop              | On                          | What it does |
-| ----------------- | --------------------------- | ------------ |
-| `isPending`       | `TextField.Root`            | spinner at the trailing edge, `aria-busy` on the control, field stays editable — freezing input on every round trip is a field nobody can type in |
-| `revealable`      | `TextField.Root`, `type='password'` | adds a show/hide toggle with `aria-pressed`; the value survives the flip. Opt-in, because revealing a credential is a policy, not a nicety |
+| Prop         | On                                  | What it does                                                                                                                                      |
+| ------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPending`  | `TextField.Root`                    | spinner at the trailing edge, `aria-busy` on the control, field stays editable — freezing input on every round trip is a field nobody can type in |
+| `revealable` | `TextField.Root`, `type='password'` | adds a show/hide toggle with `aria-pressed`; the value survives the flip. Opt-in, because revealing a credential is a policy, not a nicety        |
 
 `TextField.Pending` and `TextField.Reveal` still exist: place one yourself and the root stops drawing
 its own, which is what you want when the affordance belongs somewhere else in the group.
@@ -151,3 +150,33 @@ its own, which is what you want when the affordance belongs somewhere else in th
 ## Related
 
 Components/TextArea (next) · Components/SearchField (next) · guides/i18n
+
+## Shape and surface
+
+`TextField.Root` takes `shape='rounded' | 'pill'` and `surface='solid' | 'glass'`. The shape reaches the
+control, group, clear button and addons; the surface frosts the field fill with the existing glass trio
+and falls back to `--rdk-color-bg-surface` without `backdrop-filter`. `TextArea` intentionally does not
+take either axis.
+
+```tsx
+<TextField.Root
+  shape='pill'
+  surface='glass'
+  defaultValue='ada@example.com'
+>
+  <TextField.Label>Work email</TextField.Label>
+  <TextField.Group>
+    <TextField.Addon>@</TextField.Addon>
+    <TextField.Control type='email' />
+    <TextField.Clear />
+  </TextField.Group>
+</TextField.Root>
+```
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute              | Values                       | Where                                 |
+| ---------------------- | ---------------------------- | ------------------------------------- |
+| `data-shape`           | `rounded` (default) · `pill` | field root                            |
+| `data-surface`         | `solid` (default) · `glass`  | field root                            |
+| `data-rdk-field-glass` | `true`                       | group/control painting the glass fill |

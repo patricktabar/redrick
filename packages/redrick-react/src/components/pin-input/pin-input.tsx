@@ -158,6 +158,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
             <span
               key={index}
               {...part('rdk-pin__slot')}
+              data-rdk-sheen='true'
               data-filled={character ? '' : undefined}
               data-active={index === activeIndex && current.length < length ? '' : undefined}
             >

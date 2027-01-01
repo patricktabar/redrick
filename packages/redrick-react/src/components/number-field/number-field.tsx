@@ -11,29 +11,45 @@ import {
   type GroupProps,
   type InputProps,
   type LabelProps,
-  type NumberFieldProps,
+  type NumberFieldProps as RACNumberFieldProps,
   type TextProps,
 } from 'react-aria-components';
 import { forwardRef } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName } from '../../lib/part.ts';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import './number-field.css';
 
-const Root = forwardRef<HTMLDivElement, NumberFieldProps & { size?: ControlSize }>(function NumberFieldRoot(
-  { className, size = 'md', ...props },
+export interface NumberFieldProps extends RACNumberFieldProps {
+  size?: ControlSize;
+  /** `rounded` is the control corner; `pill` is the fully round capsule. */
+  shape?: FieldShape;
+  /** `solid` is the field fill; `glass` frosts a field that floats over content. */
+  surface?: FieldSurface;
+}
+
+const Root = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberFieldRoot(
+  { className, size = 'md', shape = 'rounded', surface = 'solid', ...props },
   ref,
 ) {
   return (
-    <RACNumberField
-      ref={ref}
-      data-rdk-part={markedName('rdk-field')}
-      className={(renderProps) =>
-        cx('rdk-field', 'rdk-number', typeof className === 'function' ? className(renderProps) : className)
-      }
-      data-size={size}
-      {...props}
-    />
+    <FieldAxesProvider
+      shape={shape}
+      surface={surface}
+    >
+      <RACNumberField
+        ref={ref}
+        data-rdk-part={markedName('rdk-field')}
+        className={(renderProps) =>
+          cx('rdk-field', 'rdk-number', typeof className === 'function' ? className(renderProps) : className)
+        }
+        data-size={size}
+        data-shape={shape}
+        data-surface={surface}
+        {...props}
+      />
+    </FieldAxesProvider>
   );
 });
 
@@ -49,9 +65,12 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function NumberFieldLabel
 });
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function NumberFieldGroup({ className, ...props }, ref) {
+  const { surface } = useFieldAxes();
   return (
     <RACGroup
       ref={ref}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-number__group')}
       className={(renderProps) =>
         cx('rdk-number__group', typeof className === 'function' ? className(renderProps) : className)
@@ -122,4 +141,3 @@ const Error = forwardRef<HTMLDivElement, FieldErrorProps>(function NumberFieldEr
 });
 
 export const NumberField = { Root, Label, Group, Input, Increment, Decrement, Description, Error };
-export type { NumberFieldProps };

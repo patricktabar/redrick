@@ -7,37 +7,43 @@ import {
   type FieldErrorProps,
   type InputProps,
   type LabelProps,
-  type TextFieldProps,
+  type TextFieldProps as RACTextFieldProps,
   type TextProps,
 } from 'react-aria-components';
 import { Children, forwardRef, isValidElement, useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName } from '../../lib/part.ts';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import { FieldStateProvider, useFieldState } from '../../lib/field-state.tsx';
 import { IconEye, IconEyeOff, IconX } from '../../lib/icons.tsx';
 import { Spinner } from '../spinner/spinner.tsx';
 import './text-field.css';
 
-const Root = forwardRef<
-  HTMLDivElement,
-  TextFieldProps & {
-    size?: ControlSize;
-    /**
-     * The field is waiting for the server. It stays editable unless you also disable it — a field that
-     * freezes on every keystroke's round trip is a field nobody can type in.
-     */
-    isPending?: boolean;
-    /**
-     * Adds the show/hide toggle to a password field. Off by default and it stays the consumer's call:
-     * some products forbid revealing a credential, and a reveal button is a policy, not a nicety.
-     */
-    revealable?: boolean;
-  }
->(function TextFieldRoot(
+export interface TextFieldProps extends RACTextFieldProps {
+  size?: ControlSize;
+  /** `rounded` is the control corner; `pill` is the fully round capsule. */
+  shape?: FieldShape;
+  /** `solid` is the field fill; `glass` frosts a field that floats over content. */
+  surface?: FieldSurface;
+  /**
+   * The field is waiting for the server. It stays editable unless you also disable it — a field that
+   * freezes on every keystroke's round trip is a field nobody can type in.
+   */
+  isPending?: boolean;
+  /**
+   * Adds the show/hide toggle to a password field. Off by default and it stays the consumer's call:
+   * some products forbid revealing a credential, and a reveal button is a policy, not a nicety.
+   */
+  revealable?: boolean;
+}
+
+const Root = forwardRef<HTMLDivElement, TextFieldProps>(function TextFieldRoot(
   {
     className,
     size = 'md',
+    shape = 'rounded',
+    surface = 'solid',
     type,
     onChange,
     value,
@@ -74,31 +80,38 @@ const Root = forwardRef<
         toggleReveal: () => setRevealed((prev) => !prev),
       }}
     >
-      <RACTextField
-        ref={ref}
-        data-rdk-part={markedName('rdk-field')}
-        className={(renderProps) =>
-          cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)
-        }
-        data-size={size}
-        data-pending={isPending ? 'true' : undefined}
-        /* The type has to change here: the root owns it, so an input that sets its own is ignored. */
-        /* The toggle is the root's promise: drop `revealable` and the dots come back. */
-        type={type === 'password' && revealable && revealed ? 'text' : type}
-        maxLength={maxLength}
-        /*
-         * The mirrored value is always what the input renders, so `TextField.Clear` works in an
-         * uncontrolled field too: calling onChange('') without owning the value left the text on screen.
-         */
-        value={value ?? mirrored}
-        onChange={(next) => {
-          setMirrored(next);
-          onChange?.(next);
-        }}
-        {...props}
+      <FieldAxesProvider
+        shape={shape}
+        surface={surface}
       >
-        {children}
-      </RACTextField>
+        <RACTextField
+          ref={ref}
+          data-rdk-part={markedName('rdk-field')}
+          className={(renderProps) =>
+            cx('rdk-field', typeof className === 'function' ? className(renderProps) : className)
+          }
+          data-size={size}
+          data-shape={shape}
+          data-surface={surface}
+          data-pending={isPending ? 'true' : undefined}
+          /* The type has to change here: the root owns it, so an input that sets its own is ignored. */
+          /* The toggle is the root's promise: drop `revealable` and the dots come back. */
+          type={type === 'password' && revealable && revealed ? 'text' : type}
+          maxLength={maxLength}
+          /*
+           * The mirrored value is always what the input renders, so `TextField.Clear` works in an
+           * uncontrolled field too: calling onChange('') without owning the value left the text on screen.
+           */
+          value={value ?? mirrored}
+          onChange={(next) => {
+            setMirrored(next);
+            onChange?.(next);
+          }}
+          {...props}
+        >
+          {children}
+        </RACTextField>
+      </FieldAxesProvider>
     </FieldStateProvider>
   );
 });
@@ -109,12 +122,14 @@ const Group = forwardRef<HTMLDivElement, { className?: string; children?: ReactN
   ref,
 ) {
   const { pending, revealable } = useFieldState();
+  const { surface } = useFieldAxes();
   const kids = Children.toArray(children);
   const placed = (slot: unknown) => kids.some((kid) => isValidElement(kid) && kid.type === slot);
   return (
     <div
       ref={ref}
       data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-field__group')}
       data-rdk-focus='container'
       className={cx('rdk-field__group', className)}
@@ -177,11 +192,14 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function TextFieldLabel({
 
 const Control = forwardRef<HTMLInputElement, InputProps>(function TextFieldInput({ className, ...props }, ref) {
   const { pending } = useFieldState();
+  const { surface } = useFieldAxes();
   return (
     <RACInput
       ref={ref}
       /* React Aria puts the input's type on the root; announcing the wait belongs on the control. */
       aria-busy={pending || undefined}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-field__control')}
       data-rdk-focus='control'
       className={(renderProps) =>
@@ -295,4 +313,3 @@ const Count = forwardRef<HTMLSpanElement, { className?: string }>(function TextF
 });
 
 export const TextField = { Root, Label, Group, Addon, Control, Clear, Reveal, Pending, Description, Error, Count };
-export type { TextFieldProps };

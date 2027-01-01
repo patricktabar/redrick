@@ -1,5 +1,15 @@
 import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
-import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   Button as RACButton,
   ListBox as RACListBox,
@@ -10,7 +20,8 @@ import {
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import { TagGroup } from '../tag-group/tag-group.tsx';
 import { claimExclusivePopover } from '../../lib/exclusive-popover.ts';
 import '../tag-group/tag-group.css';
@@ -54,6 +65,8 @@ export interface MultiSelectRootProps {
   isDisabled?: boolean;
   isInvalid?: boolean;
   size?: ControlSize;
+  shape?: FieldShape;
+  surface?: FieldSurface;
   removeLabel?: TagRemoveLabel;
   className?: string;
   children?: ReactNode;
@@ -77,6 +90,8 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
     isDisabled,
     isInvalid,
     size = 'md',
+    shape = 'rounded',
+    surface = 'solid',
     removeLabel,
     className,
     children,
@@ -170,21 +185,28 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
         removeLabel,
       }}
     >
-      <div
-        ref={(node) => {
-          rootRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }}
-        data-rdk-part={markedName('rdk-select')}
-        className={cx('rdk-select', 'rdk-select--multiple', className)}
-        data-size={size}
-        data-disabled={isDisabled ? '' : undefined}
-        data-invalid={isInvalid ? 'true' : undefined}
-        data-open={isOpen ? '' : undefined}
+      <FieldAxesProvider
+        shape={shape}
+        surface={surface}
       >
-        {children}
-      </div>
+        <div
+          ref={(node) => {
+            rootRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          }}
+          data-rdk-part={markedName('rdk-select')}
+          className={cx('rdk-select', 'rdk-select--multiple', className)}
+          data-size={size}
+          data-shape={shape}
+          data-surface={surface}
+          data-disabled={isDisabled ? '' : undefined}
+          data-invalid={isInvalid ? 'true' : undefined}
+          data-open={isOpen ? '' : undefined}
+        >
+          {children}
+        </div>
+      </FieldAxesProvider>
     </MultiSelectContext.Provider>
   );
 });
@@ -210,6 +232,7 @@ export const MultiLabel = forwardRef<HTMLLabelElement, { className?: string; chi
 export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; children?: ReactNode }>(
   function MultiSelectTrigger({ className, children, ...props }, ref) {
     const multi = useMultiSelect();
+    const { surface } = useFieldAxes();
     if (!multi) return null;
 
     return (
@@ -234,6 +257,8 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
           aria-labelledby={multi.labelId}
           aria-describedby={multi.isInvalid ? multi.errorId : undefined}
           aria-controls={multi.listRef.current?.id}
+          data-rdk-sheen='true'
+          {...fieldGlassAttr(surface)}
           data-rdk-part={markedName('rdk-select__trigger')}
           data-invalid={multi.isInvalid ? 'true' : undefined}
           className={cx('rdk-select__trigger', 'rdk-select__trigger--summary', className)}
@@ -298,10 +323,13 @@ export const MultiTags = forwardRef<HTMLDivElement, { className?: string; size?:
  */
 export const MultiField = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
   function MultiSelectField({ className, ...props }, ref) {
+    const { surface } = useFieldAxes();
     return (
       <div
         ref={ref}
         {...part('rdk-select__field')}
+        data-rdk-sheen='true'
+        {...fieldGlassAttr(surface)}
         className={cx('rdk-select__field', className)}
         {...props}
       />

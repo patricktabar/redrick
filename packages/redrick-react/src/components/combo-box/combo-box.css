@@ -87,6 +87,15 @@
    * with its own curve, and on an 8px radius the two curves visibly disagree — the ring looks tighter than the
    * field it is supposed to frame. A 1px shadow inherits the border-radius exactly, so they agree by construction.
    */
+  .rdk-combobox[data-shape='pill'] .rdk-combobox__group {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-combobox[data-shape='pill'] .rdk-combobox__toggle,
+  .rdk-combobox[data-shape='pill'] .rdk-combobox__caret {
+    border-radius: var(--rdk-radius-pill);
+  }
+
   .rdk-combobox__group[data-focus-within],
   .rdk-combobox__group:focus-within {
     border-color: var(--rdk-color-focus-ring);
@@ -172,6 +181,10 @@
 }
 
 @layer rdk.components {
-.rdk-combobox[data-size='sm'] .rdk-combobox__group { block-size: var(--rdk-space-control-height-sm); }
-  .rdk-combobox[data-size='lg'] .rdk-combobox__group { block-size: var(--rdk-space-control-height-lg); }
+  .rdk-combobox[data-size='sm'] .rdk-combobox__group {
+    block-size: var(--rdk-space-control-height-sm);
+  }
+  .rdk-combobox[data-size='lg'] .rdk-combobox__group {
+    block-size: var(--rdk-space-control-height-lg);
+  }
 }
