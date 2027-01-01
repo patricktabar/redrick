@@ -1,0 +1,86 @@
+@layer rdk.components {
+  .rdk-action-overlay {
+    --rdk-action-overlay-radius: var(--rdk-radius-surface);
+    --rdk-action-overlay-bg: var(--rdk-color-overlay);
+    --rdk-action-overlay-padding: var(--rdk-space-150);
+
+    position: relative;
+    display: inline-grid;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    vertical-align: top;
+    border-radius: var(--rdk-action-overlay-radius);
+    overflow: hidden;
+  }
+
+  .rdk-action-overlay > *:not(.rdk-action-overlay__actions) {
+    border-radius: inherit;
+    min-inline-size: 0;
+  }
+
+  .rdk-action-overlay[data-shape='pill'] {
+    --rdk-action-overlay-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-action-overlay[data-shape='square'] {
+    --rdk-action-overlay-radius: 0;
+  }
+
+  .rdk-action-overlay:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /*
+   * The layer sits over the whole child so a card's link or a row's menu stays clickable underneath:
+   * the container takes no pointer events and only the controls themselves take them back. Visibility
+   * is what keeps the hidden actions out of the tab order; opacity alone would leave invisible buttons
+   * focusable. Focus inside the wrapper (including the wrapper itself) reveals them, so the keyboard
+   * path works without hover.
+   */
+  .rdk-action-overlay__actions {
+    position: absolute;
+    inset: 0;
+    z-index: var(--rdk-z-index-raised);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--rdk-space-100);
+    padding: var(--rdk-action-overlay-padding);
+    border-radius: inherit;
+    background: var(--rdk-action-overlay-bg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-action-overlay[data-transparent] .rdk-action-overlay__actions {
+    background: transparent;
+  }
+
+  .rdk-action-overlay__actions > * {
+    pointer-events: auto;
+  }
+
+  .rdk-action-overlay:hover > .rdk-action-overlay__actions,
+  .rdk-action-overlay:focus-within > .rdk-action-overlay__actions,
+  .rdk-action-overlay:focus-visible > .rdk-action-overlay__actions {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Touch has no hover: the actions are always present on a coarse pointer and stay in the tab order. */
+  @media (pointer: coarse) {
+    .rdk-action-overlay__actions {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-action-overlay__actions {
+      transition: none;
+    }
+  }
+}

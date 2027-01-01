@@ -13,6 +13,7 @@ import { Comment } from '../src/components/comment/index.ts';
 import { Commit } from '../src/components/commit/index.ts';
 import { CreditCard } from '../src/components/credit-card/index.ts';
 import { ActionButton } from '../src/components/action-button/index.ts';
+import { ActionOverlay } from '../src/components/action-overlay/index.ts';
 import { Attachment } from '../src/components/attachment/index.ts';
 import { Marquee } from '../src/components/marquee/index.ts';
 import { Masonry, MasonryItem } from '../src/components/masonry/index.ts';
@@ -742,6 +743,17 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
         label='Create'
         actions={[{ id: 'new', label: 'New order', icon: <span /> }]}
       />
+    ),
+  },
+  {
+    family: 'action-overlay',
+    render: () => (
+      <ActionOverlay.Root>
+        <span>Media</span>
+        <ActionOverlay.Actions>
+          <Button size='sm'>Edit</Button>
+        </ActionOverlay.Actions>
+      </ActionOverlay.Root>
     ),
   },
   {

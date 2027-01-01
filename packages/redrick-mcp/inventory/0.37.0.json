@@ -19,6 +19,26 @@
       "vars": []
     },
     {
+      "id": "action-overlay",
+      "name": "ActionOverlay",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Actions"
+      ],
+      "axes": {
+        "size": false,
+        "variant": true,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-action-overlay-radius",
+        "--rdk-action-overlay-bg",
+        "--rdk-action-overlay-padding"
+      ]
+    },
+    {
       "id": "agent",
       "name": "Agent",
       "tier": "D",
