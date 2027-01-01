@@ -122,7 +122,7 @@
 
   .rdk-select-panel__section-header {
     padding: var(--rdk-space-150) var(--rdk-space-150) var(--rdk-space-50);
-    color: var(--rdk-color-fg-muted);
+    color: var(--rdk-color-fg-label);
     font-family: var(--rdk-font-family-label-sm);
     font-size: var(--rdk-font-size-label-sm);
     font-weight: 600;
