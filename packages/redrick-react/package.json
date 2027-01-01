@@ -425,6 +425,11 @@
       "import": "./dist/components/sheet/index.js"
     },
     "./sheet/styles.css": "./dist/components/sheet/sheet.css",
+    "./side-peek": {
+      "types": "./dist/components/side-peek/index.d.ts",
+      "import": "./dist/components/side-peek/index.js"
+    },
+    "./side-peek/styles.css": "./dist/components/side-peek/side-peek.css",
     "./sidebar": {
       "types": "./dist/components/sidebar/index.d.ts",
       "import": "./dist/components/sidebar/index.js"
