@@ -302,6 +302,12 @@ const guideSources: Array<{ dir: URL; ext: string }> = [
   { dir: new URL('../content/stories/guides/', import.meta.url), ext: '.mdx' },
 ];
 
+/** Pattern pages rendered in the docs site and Storybook, distinct from the archetype briefs in docs/patterns. */
+const patternDocSources: Array<{ dir: URL; ext: string }> = [
+  { dir: new URL('../../../content/docs/patterns/', import.meta.url), ext: '.md' },
+  { dir: new URL('../content/docs/patterns/', import.meta.url), ext: '.md' },
+];
+
 const patternsDirs = [
   new URL('../../../docs/patterns/', import.meta.url),
   new URL('../../docs/patterns/', import.meta.url),
@@ -540,6 +546,10 @@ export function loadDocsIndex(): DocSection[] {
     }
   };
   collect(patternsDirs, 'pattern');
+  collect(
+    patternDocSources.map(({ dir }) => dir),
+    'pattern',
+  );
   // collect already accepts both extensions, so the sources are just their directories.
   collect(
     docsSources.map(({ dir }) => dir),

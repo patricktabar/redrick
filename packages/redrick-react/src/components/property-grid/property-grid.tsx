@@ -846,7 +846,16 @@ const PropertyGridRoot = forwardRef<HTMLDListElement, PropertyGridProps>(functio
   );
 });
 
+type PropertyGridComponent = typeof PropertyGridRoot & {
+  Root: typeof PropertyGridRoot;
+  Row: typeof PropertyGridRow;
+};
+
 export const PropertyGrid = Object.assign(PropertyGridRoot, {
-  Root: PropertyGridRoot,
   Row: PropertyGridRow,
-});
+}) as PropertyGridComponent;
+/*
+ * A non-enumerable alias: Storybook's public-name walk recurses over every uppercase property, and an
+ * enumerable `Root` pointing at the component itself overflows the stack for every story in the docs.
+ */
+Object.defineProperty(PropertyGrid, 'Root', { value: PropertyGridRoot, enumerable: false });

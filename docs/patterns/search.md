@@ -29,3 +29,5 @@ beside the count is the cheapest proof; a highlighted match is the second.
 `SearchField` for the query, `Checkbox`/`RadioGroup` facets or `TagGroup` for the applied chips,
 `Table` or `GridList` for the results, `InfoState` for none, `Pagination`-style controls via `Button`
 and `Text`.
+
+Reference composition: `content/docs/patterns/search-results.md` (`Patterns/Search and results`).
