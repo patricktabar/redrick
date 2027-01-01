@@ -706,6 +706,33 @@
       ]
     },
     {
+      "id": "filter",
+      "name": "Filter",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Group",
+        "Rule",
+        "Field",
+        "Operator",
+        "Value",
+        "AddRule",
+        "RemoveRule",
+        "Combinator",
+        "Bar",
+        "Pills",
+        "Pill",
+        "Builder"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": []
+    },
+    {
       "id": "floating-panel",
       "name": "FloatingPanel",
       "tier": "D",

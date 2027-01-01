@@ -225,6 +225,11 @@
       "import": "./dist/components/file-trigger/index.js"
     },
     "./file-trigger/styles.css": "./dist/components/file-trigger/file-trigger.css",
+    "./filter": {
+      "types": "./dist/components/filter/index.d.ts",
+      "import": "./dist/components/filter/index.js"
+    },
+    "./filter/styles.css": "./dist/components/filter/filter.css",
     "./floating-panel": {
       "types": "./dist/components/floating-panel/index.d.ts",
       "import": "./dist/components/floating-panel/index.js"

@@ -258,6 +258,12 @@
     "nextOnly": false
   },
   {
+    "name": "Filter",
+    "section": "Forms",
+    "id": "filter",
+    "nextOnly": true
+  },
+  {
     "name": "FloatingPanel",
     "section": "Overlays",
     "id": "floating-panel",
