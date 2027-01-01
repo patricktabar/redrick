@@ -400,6 +400,11 @@
       "import": "./dist/components/select/index.js"
     },
     "./select/styles.css": "./dist/components/select/select.css",
+    "./select-panel": {
+      "types": "./dist/components/select-panel/index.d.ts",
+      "import": "./dist/components/select-panel/index.js"
+    },
+    "./select-panel/styles.css": "./dist/components/select-panel/select-panel.css",
     "./separator": {
       "types": "./dist/components/separator/index.d.ts",
       "import": "./dist/components/separator/index.js"
