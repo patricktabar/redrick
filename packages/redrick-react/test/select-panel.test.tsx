@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import type { Key } from 'react-aria-components';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SelectPanel } from '../src/components/select-panel/select-panel.tsx';
@@ -9,7 +10,7 @@ const items = [
   { id: 'c', label: 'Review', description: 'Waiting on review', group: 'Suggestions' },
 ];
 
-function renderPanel(props: { multiple?: boolean; showSelected?: boolean; onSelectionChange?: (keys: Set<string>) => void } = {}) {
+function renderPanel(props: { multiple?: boolean; showSelected?: boolean; onSelectionChange?: (keys: Set<Key>) => void } = {}) {
   return render(
     <SelectPanel.Root
       items={items}
