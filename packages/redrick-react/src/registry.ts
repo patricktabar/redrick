@@ -639,6 +639,7 @@ const shipped: Record<string, string[]> = {
 const testedFamilies = new Set<string>([
   'icon',
   'action-button',
+  'attachment',
   'app-shell',
   'avatar',
   'badge',

@@ -83,7 +83,8 @@
     white-space: nowrap;
   }
 
-  .rdk-attachment__action {
+  .rdk-attachment__action,
+  .rdk-attachment__retry {
     display: grid;
     place-items: center;
     flex: none;
@@ -97,12 +98,19 @@
     cursor: pointer;
   }
 
-  .rdk-attachment__action:hover {
+  /* Retry is the recovery action on a failed row, so it carries the same danger ink as the failure line. */
+  .rdk-attachment__retry {
+    color: var(--rdk-tone-danger-text);
+  }
+
+  .rdk-attachment__action:hover,
+  .rdk-attachment__retry:hover {
     background: var(--rdk-color-bg-hover, var(--rdk-color-bg-surface));
     color: var(--rdk-color-fg-default);
   }
 
-  .rdk-attachment__action:focus-visible {
+  .rdk-attachment__action:focus-visible,
+  .rdk-attachment__retry:focus-visible {
     outline: 2px solid var(--rdk-color-focus-ring);
     outline-offset: 1px;
   }
