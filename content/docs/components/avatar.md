@@ -39,9 +39,48 @@ Always pair an image with a fallback. A broken URL, a slow connection and a pers
 
 <!-- canvas: Playground -->
 
-## Tone & variant
+## Axes
 
-Avatar has `tone` (`accent | info | success | warning | danger | neutral`, default `neutral`) and `variant` (`subtle` default, `solid`, `gradient`). `subtle` fills with the tone wash and inks `*-text`; `solid` fills with the tone and prints `on-solid`; `gradient` runs the solid tone into the page ink, so both ends keep the on-solid contrast. A tone is identity, not status: do not tint an avatar red to mean "failed deploy" — put a status tag next to it.
+Avatar is the clearest place to read the system's axes. Each keyword writes a `data-*` attribute on the root and the stylesheet maps it to tokens; the values are exported (`AVATAR_SIZES`, `AVATAR_TONES`, `AVATAR_VARIANTS`, `AVATAR_SHAPES`, `AVATAR_PRESENCES`) for Storybook and MCP. See `guides/axes` for the shared rule.
+
+### `size` — a role, not a number
+
+| Value | Box | Use for |
+| --- | --- | --- |
+| `xs` | 20px | the tightest stack and inline mentions |
+| `sm` | 24px | dense rows: table cells, feed items |
+| `md` | 32px (default) | the normal list row |
+| `lg` | 40px | a card or a header beside a name |
+| `xl` | 48px | a profile header |
+
+The size sets the box, the ring width and the initials size together; do not override one of the three by hand.
+
+### `tone` — the colour family
+
+| Value | Meaning |
+| --- | --- |
+| `neutral` (default) | the quiet default; a list of avatars is not a traffic light |
+| `accent` | the brand identity — the usual choice for `solid` |
+| `info · success · warning · danger` | a colour family for an avatar that belongs to that family; **not** a status — put a `Status`/`Badge` next to it for "failed deploy" |
+
+Every tone resolves to the same five values (`-solid`, `-on-solid`, `-subtle`, `-text`, `-border`), contrast-checked in both schemes. Tone is identity, not meaning.
+
+### `variant` — which tone tokens paint the avatar
+
+| Value | Fill | Ink | When |
+| --- | --- | --- | --- |
+| `subtle` (default) | `--rdk-tone-*-subtle` wash | `--rdk-tone-*-text` | lists, quiet default |
+| `solid` | `--rdk-tone-*-solid` | `--rdk-tone-*-on-solid` | the single subject; the house style for `Avatar.Generated` |
+| `gradient` | solid tone → page ink (`color-mix`) | `--rdk-tone-*-on-solid` | a little depth without a second colour; both ends keep the on-solid contrast |
+
+### `shape`
+
+`circle` for people, `rounded` for workspaces, projects and logos. Shape does not travel to the contents of an avatar — it is the outer box.
+
+### `presence` and `state`
+
+`presence` (`online | away | busy | offline`) draws the dot outside the circle and is announced as a word; it is a state of the person, not of the row. `data-state` (`loading | loaded | error`) is the image phase and is published by the root.
+
 
 ## Generated avatars
 
@@ -53,7 +92,7 @@ Avatar has `tone` (`accent | info | success | warning | danger | neutral`, defau
 </Avatar.Root>
 ```
 
-- `pattern`: `life-mirror` (default, the house style), `life` (free-form), `life-bloom` (denser).
+- `pattern`: `life-mirror` (default, the house style), `life` (free-form), `life-bloom` (denser). These are seed presets, not different automata: Conway's B3/S23 is the only rule.
 - `initials`: optional overlay; without it the glyph is the whole avatar.
 - The generator is frozen (`AVATAR_GENERATOR_VERSION = 1`): changing the grid, density, generations or hash is a new version, never an edit in place, or every existing avatar changes. If the identity can change, store the seed; if a permanent pin is needed, store the seed and version.
 - Cells use `currentColor` (`--rdk-avatar-fg`) and the root's variant background, so the glyph follows the theme and the scheme.
