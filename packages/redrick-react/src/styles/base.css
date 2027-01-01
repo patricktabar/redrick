@@ -7,6 +7,8 @@
 :root {
   --rdk-scrollbar-thumb: color-mix(in oklch, var(--rdk-color-accent-9) 35%, var(--rdk-color-fg-default));
   --rdk-scrollbar-thumb-hover: color-mix(in oklch, var(--rdk-color-accent-9) 55%, var(--rdk-color-fg-default));
+  /* Alpha 0: a scrollbar track must not paint a rectangle over a rounded field's corners. */
+  --rdk-scrollbar-track: rgb(0 0 0 / 0);
 }
 
 [data-rdk-scheme='dark'] {
