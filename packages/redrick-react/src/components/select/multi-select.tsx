@@ -1,5 +1,5 @@
 import type { TagRemoveLabel } from '../tag-group/tag-group.tsx';
-import { createContext, forwardRef, useCallback, useContext, useId, useRef, useState, type ReactNode } from 'react';
+import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
   Button as RACButton,
   ListBox as RACListBox,
@@ -39,6 +39,9 @@ interface MultiSelectContextValue {
 }
 
 const MultiSelectContext = createContext<MultiSelectContextValue | null>(null);
+
+/** Only one multiple Select may be open at a time; opening another closes the previous one. */
+let activeMultiSelect: { close: () => void } | null = null;
 
 /** `null` outside a multiple Select — every part uses this to know which root it belongs to. */
 export const useMultiSelect = () => useContext(MultiSelectContext);
@@ -89,6 +92,7 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
   const [isOpen, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   /* The refs are written by the provider, not by whoever reads the context: a consumer may read them, but
    * handing out mutable objects through context is how a render becomes a side effect. */
@@ -103,6 +107,50 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
     if (!selectedKeys) setUncontrolled(keys);
     onSelectionChange?.(new Set(keys));
   };
+
+  /*
+   * Dismissal and exclusivity are owned here, not by the non-modal popover: Escape closes and returns focus to the
+   * trigger, a pointer down outside the root and the popover closes, focus moving into a dialog or another overlay
+   * closes, and opening one multiple Select closes any other one that was open.
+   */
+  useEffect(() => {
+    if (!isOpen) return;
+    const entry = { close: () => setOpen(false) };
+    if (activeMultiSelect && activeMultiSelect !== entry) activeMultiSelect.close();
+    activeMultiSelect = entry;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (rootRef.current?.contains(target)) return;
+      const popover = listRef.current?.closest('[data-rdk-part="select__popover"]');
+      if (popover?.contains(target)) return;
+      setOpen(false);
+    };
+    /* A modal dialog (or any other overlay) takes focus: the dropdown must not stay open above it. */
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (rootRef.current?.contains(target)) return;
+      const popover = listRef.current?.closest('[data-rdk-part="select__popover"]');
+      if (popover?.contains(target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('focusin', onFocusIn);
+      if (activeMultiSelect === entry) activeMultiSelect = null;
+    };
+  }, [isOpen]);
 
   return (
     <MultiSelectContext.Provider
@@ -126,7 +174,11 @@ export const MultiSelectRoot = forwardRef<HTMLDivElement, MultiSelectRootProps>(
       }}
     >
       <div
-        ref={ref}
+        ref={(node) => {
+          rootRef.current = node;
+          if (typeof ref === 'function') ref(node);
+          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        }}
         data-rdk-part={markedName('rdk-select')}
         className={cx('rdk-select', 'rdk-select--multiple', className)}
         data-size={size}
@@ -163,36 +215,8 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
     const multi = useMultiSelect();
     if (!multi) return null;
 
-    const tags = multi.selectedKeys
-      .map((key) => multi.items.find((entry) => entry.id === key))
-      .filter((entry): entry is MultiSelectItem => entry !== undefined);
-
     return (
       <>
-        {/*
-         * The tags are a sibling of the button, not a child: a CloseButton inside a Button is a <button> inside a
-         * <button>, which React repairs by moving it out and browsers re-parent on hydration.
-         */}
-        {tags.length > 0 ? (
-          <TagGroup.Root
-            size='sm'
-            onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
-            {...part('rdk-select__tags')}
-          >
-            <TagGroup.List>
-              {tags.map((tag) => (
-                <TagGroup.Tag
-                  key={tag.id}
-                  id={tag.id}
-                  textValue={tag.label}
-                  removeLabel={multi.removeLabel}
-                >
-                  {tag.label}
-                </TagGroup.Tag>
-              ))}
-            </TagGroup.List>
-          </TagGroup.Root>
-        ) : null}
         <RACButton
           ref={(node: HTMLButtonElement | null) => {
             multi.registerTrigger(node);
@@ -228,6 +252,62 @@ export const MultiTrigger = forwardRef<HTMLButtonElement, { className?: string; 
           </span>
         </RACButton>
       </>
+    );
+  },
+);
+
+/**
+ * The selected values as removable tags. A part, not a child of the trigger: place it above, below or inside
+ * `Select.Field`, or omit it when the selection is only shown in the dropdown.
+ */
+export const MultiTags = forwardRef<HTMLDivElement, { className?: string; size?: ControlSize }>(
+  function MultiSelectTags({ className, size = 'sm', ...props }, ref) {
+    const multi = useMultiSelect();
+    if (!multi) return null;
+    const tags = multi.selectedKeys
+      .map((key) => multi.items.find((entry) => entry.id === key))
+      .filter((entry): entry is MultiSelectItem => entry !== undefined);
+    if (tags.length === 0) return null;
+    return (
+      <TagGroup.Root
+        ref={ref}
+        size={size}
+        onRemove={(keys) => multi.setSelectedKeys(multi.selectedKeys.filter((key) => !keys.has(key)))}
+        {...part('rdk-select__tags')}
+        className={cx('rdk-select__tags', className)}
+        {...props}
+      >
+        <TagGroup.List>
+          {tags.map((tag) => (
+            <TagGroup.Tag
+              key={tag.id}
+              id={tag.id}
+              textValue={tag.label}
+              removeLabel={multi.removeLabel}
+            >
+              {tag.label}
+            </TagGroup.Tag>
+          ))}
+        </TagGroup.List>
+      </TagGroup.Root>
+    );
+  },
+);
+
+/**
+ * The one bordered field surface for the chips-inside layout: put `Select.Tags` and `Select.Trigger` inside it and
+ * the trigger loses its own border, so chips and trigger read as one control. A plain wrapper; the parts stay
+ * siblings, so no button is nested in another button.
+ */
+export const MultiField = forwardRef<HTMLDivElement, { className?: string; children?: ReactNode }>(
+  function MultiSelectField({ className, ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        {...part('rdk-select__field')}
+        className={cx('rdk-select__field', className)}
+        {...props}
+      />
     );
   },
 );

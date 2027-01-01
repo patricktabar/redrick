@@ -206,6 +206,46 @@ multiple keeps the same children, and a detail never jumps from the left of the 
 The row is `Toolbar` + `SearchField` + `Select` + `Select` — there is no `filter` family and none is needed; what the recipe
 was missing was this slot.
 
+## Multiple
+
+`selectionMode='multiple'` is a **parts model**, not one fixed layout. The parts are `Select.Label`,
+`Select.Field`, `Select.Tags`, `Select.Trigger`, `Select.Popover`, `Select.List` and `Select.Error`; place them
+where the screen needs them. `Select.Tags` renders the selected values as removable tags; omit it and the
+selection lives only in the dropdown's ticks.
+
+Chips inside one field surface:
+
+```tsx
+<Select.Root selectionMode='multiple' items={items}>
+  <Select.Label>Categoria</Select.Label>
+  <Select.Field>
+    <Select.Tags />
+    <Select.Trigger>Aggiungi</Select.Trigger>
+  </Select.Field>
+  <Select.Popover>
+    <Select.List>{/* Select.Item … */}</Select.List>
+  </Select.Popover>
+</Select.Root>
+```
+
+Tags outside the field, or no tags at all:
+
+```tsx
+<Select.Label>Categoria</Select.Label>
+<Select.Field>
+  <Select.Trigger>Aggiungi</Select.Trigger>
+</Select.Field>
+<Select.Tags />
+```
+
+- `Select.Field` owns the border and focus ring; the trigger inside it is borderless. Without `Select.Field`
+  the trigger is a normal bordered field, as in single Select.
+- `Select.Tags` is a `TagGroup` of the selected values; removal calls `onSelectionChange` and keeps the list
+  open. Pass `size` to change the tag size (default `sm`).
+- Escape closes the popover and returns focus to the trigger; a pointer down outside the root and the popover
+  closes it; opening another multiple Select closes the one that was open.
+- The list stays open while toggling so choosing four values is not four openings.
+
 ## Related
 
 Components/ComboBox · Components/Radio · Components/Menu

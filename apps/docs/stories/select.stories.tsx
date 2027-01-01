@@ -174,7 +174,10 @@ function MultipleFrameworks() {
           removeLabel='Remove'
         >
           <Select.Label>Frameworks</Select.Label>
-          <Select.Trigger>Choose frameworks</Select.Trigger>
+          <Select.Field>
+            <Select.Tags />
+            <Select.Trigger>Aggiungi</Select.Trigger>
+          </Select.Field>
           <Select.Popover>
             <Select.List>
               {frameworks.map((framework) => (
@@ -194,6 +197,59 @@ function MultipleFrameworks() {
 
 export const Multiple: Story = {
   render: () => <MultipleFrameworks />,
+};
+
+/** Parts are placed where the layout needs them: tags outside the field, or omitted for a dropdown-only summary. */
+export const MultipleParts: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-400)', maxWidth: 380 }}>
+      <Select.Root
+        selectionMode='multiple'
+        items={frameworks}
+        defaultSelectedKeys={['react', 'svelte']}
+      >
+        <Select.Label>Tags after the field</Select.Label>
+        <Select.Field>
+          <Select.Trigger>Aggiungi</Select.Trigger>
+        </Select.Field>
+        <Select.Tags />
+        <Select.Popover>
+          <Select.List>
+            {frameworks.map((framework) => (
+              <Select.Item
+                key={framework.id}
+                id={framework.id}
+              >
+                {framework.label}
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+      <Select.Root
+        selectionMode='multiple'
+        items={frameworks}
+        defaultSelectedKeys={['vue']}
+      >
+        <Select.Label>Selection only in the dropdown</Select.Label>
+        <Select.Field>
+          <Select.Trigger>Choose frameworks</Select.Trigger>
+        </Select.Field>
+        <Select.Popover>
+          <Select.List>
+            {frameworks.map((framework) => (
+              <Select.Item
+                key={framework.id}
+                id={framework.id}
+              >
+                {framework.label}
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    </div>
+  ),
 };
 
 const people = [
