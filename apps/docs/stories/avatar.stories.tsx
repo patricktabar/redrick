@@ -3,6 +3,7 @@ import {
   AVATAR_PRESENCES,
   AVATAR_SHAPES,
   AVATAR_SIZES,
+  AVATAR_PATTERNS,
   AVATAR_TONES,
   AVATAR_VARIANTS,
   type AvatarRootProps,
@@ -190,3 +191,36 @@ function AvatarRealContent() {
 }
 
 export const RealContent: Story = { render: () => <AvatarRealContent /> };
+
+export const Variants: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+      {AVATAR_VARIANTS.map((variant) => (
+        <div key={variant} style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+          <Avatar.Root tone='accent' variant={variant}>
+            <Avatar.Fallback>AL</Avatar.Fallback>
+          </Avatar.Root>
+          <span>{variant}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const Generated: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 20 }}>
+      {AVATAR_PATTERNS.map((pattern) => (
+        <div key={pattern} style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+          {['ada@redrick.dev', 'grace@redrick.dev', 'alan@redrick.dev', 'linus@redrick.dev'].map((seed) => (
+            <Avatar.Root key={seed} tone='accent' variant='solid' aria-label={seed}>
+              <Avatar.Generated seed={seed} pattern={pattern} />
+            </Avatar.Root>
+          ))}
+          <span>{pattern}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
