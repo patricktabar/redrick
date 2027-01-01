@@ -2,14 +2,40 @@
   .rdk-progress {
     --rdk-progress-fill: var(--rdk-tone-neutral-solid);
     --rdk-progress-height: calc(8px * var(--rdk-scale-space));
+    --rdk-progress-size: calc(48px * var(--rdk-scale-space));
+    --rdk-progress-stroke: 4px;
+    --rdk-progress-value-size: var(--rdk-font-size-label-sm);
 
     display: grid;
     gap: var(--rdk-space-100);
     font-family: var(--rdk-font-family-body-sm);
   }
 
+  .rdk-progress[data-size='xs'] {
+    --rdk-progress-height: calc(2px * var(--rdk-scale-space));
+    --rdk-progress-size: calc(24px * var(--rdk-scale-space));
+    --rdk-progress-stroke: 2px;
+    --rdk-progress-value-size: calc(0.5rem * var(--rdk-scale-font));
+  }
+
   .rdk-progress[data-size='sm'] {
     --rdk-progress-height: calc(4px * var(--rdk-scale-space));
+    --rdk-progress-size: calc(32px * var(--rdk-scale-space));
+    --rdk-progress-stroke: 3px;
+    --rdk-progress-value-size: calc(0.5625rem * var(--rdk-scale-font));
+  }
+
+  .rdk-progress[data-size='md'] {
+    --rdk-progress-size: calc(48px * var(--rdk-scale-space));
+    --rdk-progress-stroke: 4px;
+    --rdk-progress-value-size: var(--rdk-font-size-label-sm);
+  }
+
+  .rdk-progress[data-size='lg'] {
+    --rdk-progress-height: calc(12px * var(--rdk-scale-space));
+    --rdk-progress-size: calc(64px * var(--rdk-scale-space));
+    --rdk-progress-stroke: 5px;
+    --rdk-progress-value-size: var(--rdk-font-size-label-md);
   }
 
   .rdk-progress[data-tone='accent'] {
@@ -27,6 +53,12 @@
   }
   .rdk-progress[data-tone='info'] {
     --rdk-progress-fill: var(--rdk-tone-info-solid);
+  }
+
+  .rdk-progress[data-shape='circular'] {
+    display: inline-grid;
+    justify-items: start;
+    inline-size: fit-content;
   }
 
   .rdk-progress__meta {
@@ -74,12 +106,72 @@
     }
   }
 
+  /* Circular ring: an SVG circle in a 100 × 100 box, its stroke non-scaling so the token stays px. */
+  .rdk-progress__ring {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--rdk-progress-size);
+    block-size: var(--rdk-progress-size);
+  }
+
+  .rdk-progress__ring-svg {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .rdk-progress__ring-track,
+  .rdk-progress__ring-fill {
+    fill: none;
+    stroke-width: var(--rdk-progress-stroke);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rdk-progress__ring-track {
+    stroke: var(--rdk-color-bg-sunken);
+  }
+
+  .rdk-progress__ring-fill {
+    stroke: var(--rdk-progress-fill);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-progress__ring-fill[data-indeterminate] {
+    stroke-dasharray: 22 78;
+    animation: rdk-progress-ring 1.4s linear infinite;
+  }
+
+  @keyframes rdk-progress-ring {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  .rdk-progress__value--ring {
+    grid-area: 1 / 1;
+    z-index: 1;
+    color: var(--rdk-color-fg-default);
+    font-size: var(--rdk-progress-value-size);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .rdk-progress__fill {
       transition: none;
     }
 
     .rdk-progress__fill[data-indeterminate] {
+      animation: none;
+    }
+
+    .rdk-progress__ring-fill {
+      transition: none;
+    }
+
+    .rdk-progress__ring-fill[data-indeterminate] {
       animation: none;
     }
   }

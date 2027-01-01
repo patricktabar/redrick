@@ -11,6 +11,7 @@ title: ProgressBar
 ## Purpose
 
 Reports how far a task has come. Progress is about completion; for a quantity in a range (storage, score) use Meter.
+`shape="circular"` draws the same progress as a ring.
 
 ## Anatomy
 
@@ -24,15 +25,27 @@ Reports how far a task has come. Progress is about completion; for a quantity in
 
 <ProgressBar label="Uploading" value={40} showValue />
 <ProgressBar label="Syncing" />               // indeterminate
+<ProgressBar label="Uploading" value={68} shape="circular" showValue />
 ```
 
 <!-- canvas: Playground -->
 
+## Circular
+
+`shape="circular"` replaces the bar with a ring. The optional value label sits inside the ring, and
+`showValue` is ignored while indeterminate — there is no number to show. Sizes are `xs` / `sm` / `md` / `lg`.
+
+<!-- canvas: Circular -->
+
+<!-- canvas: CircularSizes -->
+
 ## Indeterminate
 
-Omit `value` (or pass `isIndeterminate`) and the fill sweeps instead of filling.
+Omit `value` (or pass `isIndeterminate`) and the fill sweeps instead of filling; the ring shows a chasing arc.
 
 <!-- canvas: Indeterminate -->
+
+<!-- canvas: CircularIndeterminate -->
 
 ## Tones
 
@@ -46,15 +59,20 @@ not on a quota that sits next to a brand-red button.
 
 ## Tokens
 
-| Variable                | Default                                        |
-| ----------------------- | ---------------------------------------------- |
-| `--rdk-progress-fill`   | --rdk-tone-neutral-solid (or the tone's solid) |
-| `--rdk-progress-height` | 8px (4px for sm)                               |
+| Variable                    | Default                                        |
+| --------------------------- | ---------------------------------------------- |
+| `--rdk-progress-fill`       | --rdk-tone-neutral-solid (or the tone's solid) |
+| `--rdk-progress-height`     | 8px (2px xs, 4px sm, 12px lg)                  |
+| `--rdk-progress-size`       | 48px ring (24px xs, 32px sm, 64px lg)          |
+| `--rdk-progress-stroke`     | 4px ring stroke (2px xs, 3px sm, 5px lg)       |
+| `--rdk-progress-value-size` | label-sm (scaled down for xs/sm, up for lg)    |
 
 ## Accessibility
 
 - The element is a `progressbar` with `aria-valuenow`, and the label names it through RAC's Label.
 - Indeterminate progress has no value — do not fake a percentage.
+- The ring is decorative SVG (`aria-hidden`); the root carries the progressbar role and value.
+- The ring's indeterminate animation stops under `prefers-reduced-motion: reduce`.
 - Announce completion with a Toast or Banner, not by mutating this element.
 
 ## Composition recipes
@@ -63,6 +81,11 @@ not on a quota that sits next to a brand-red button.
 
 ````tsx
 <ProgressBar label="Uploading" value={percent} showValue />```
+
+**Circular upload indicator**
+
+````tsx
+<ProgressBar label="Uploading" value={percent} shape="circular" showValue />```
 
 **Onboarding steps**
 
