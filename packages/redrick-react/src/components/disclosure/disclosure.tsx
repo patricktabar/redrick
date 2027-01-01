@@ -10,7 +10,7 @@ import {
   type DisclosureProps,
   type HeadingProps,
 } from 'react-aria-components';
-import { createContext, forwardRef, useContext } from 'react';
+import { createContext, forwardRef, useContext, type HTMLAttributes } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
 import { IconChevronDown } from '../../lib/icons.tsx';
@@ -115,6 +115,23 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function DisclosureTr
   );
 });
 
+/**
+ * Header actions sit beside the trigger, never inside it: a button in the slot keeps its own
+ * press and keyboard behaviour and cannot expand or collapse the section.
+ */
+const Actions = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(function DisclosureActions(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <span
+      ref={ref}
+      {...part('rdk-disclosure__actions', className)}
+      {...props}
+    />
+  );
+});
+
 const Panel = forwardRef<HTMLDivElement, DisclosurePanelProps>(function DisclosurePanelRoot(
   { className, ...props },
   ref,
@@ -131,4 +148,4 @@ const Panel = forwardRef<HTMLDivElement, DisclosurePanelProps>(function Disclosu
   );
 });
 
-export const Disclosure = { Root, Group, Heading, Trigger, Panel };
+export const Disclosure = { Root, Group, Heading, Trigger, Actions, Panel };

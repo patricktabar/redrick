@@ -18,6 +18,7 @@ Shows or hides one block of related content in place. Use it for FAQs, advanced 
 | `Disclosure.Group`   | `DisclosureGroup`     | one or many expanded panels                    |
 | `Disclosure.Heading` | `Heading`             | keeps the trigger in the heading outline       |
 | `Disclosure.Trigger` | `Button slot=trigger` | `aria-expanded`, arrow rotates                 |
+| `Disclosure.Actions` | `span` slot           | header actions beside the trigger              |
 | `Disclosure.Panel`   | `DisclosurePanel`     | the content; RAC keeps it mounted and hides it |
 
 ## Usage
@@ -34,9 +35,32 @@ Shows or hides one block of related content in place. Use it for FAQs, advanced 
 
 <!-- canvas: Playground -->
 
+## Header actions
+
+Place `Disclosure.Actions` inside `Disclosure.Heading`, beside the trigger. Actions are siblings of the
+trigger, not nested inside it: pressing them (pointer or keyboard) never expands or collapses the section, and
+they keep their own tab stops after the trigger.
+
+```tsx
+<Disclosure.Root>
+  <Disclosure.Heading>
+    <Disclosure.Trigger>Shipping details</Disclosure.Trigger>
+    <Disclosure.Actions>
+      <Button size='sm' emphasis='ghost' tone='neutral'>Copy</Button>
+    </Disclosure.Actions>
+  </Disclosure.Heading>
+  <Disclosure.Panel>Flat rate below 50 units, then by weight.</Disclosure.Panel>
+</Disclosure.Root>
+```
+
+<!-- canvas: HeaderActions -->
+
+Bright/dimmed header appearances are not a Disclosure prop: use `variant` for the header surface and the
+action component's own emphasis for the control.
+
 ## Groups
 
-`allowsMultipleExpanded` defaults to true; pass false for an accordion.
+`allowsMultipleExpanded` defaults to false: pass true for a settings panel where several sections may stay open.
 
 <!-- canvas: Group -->
 
@@ -51,6 +75,7 @@ Shows or hides one block of related content in place. Use it for FAQs, advanced 
 ## Accessibility
 
 - The trigger is a button with `aria-expanded` and `aria-controls`; the panel is a region, not removed from the DOM.
+- Header actions are outside the trigger, so they do not toggle the panel and are reachable in the normal tab order.
 - Collapsed panels are hidden, so tests must assert visibility rather than presence.
 - Keep the trigger inside a heading so the page outline still describes the content.
 
@@ -134,8 +159,8 @@ rule still applies to icons that sit *beside* a label — buttons, menus, tags.
 
 ## Not yet
 
-- **Single-open group.** Several disclosures can be open at once; an accordion that closes the
-  previous one is not shipped.
+- **Bright/dimmed header appearances.** Surface emphasis belongs to `variant` (`plain` / `filled`) and the
+  action component's own tone, not a second Disclosure appearance.
 
 ## Related
 
