@@ -834,7 +834,7 @@ export const FAMILY_WHEN: Record<string, string> = {
   'message-scroller': 'Use MessageScroller for a scrolling transcript; use ScrollArea for generic scrollable content.',
   message: 'Use Message for one conversation turn; use Bubble for just the speech bubble.',
   bubble: 'Use Bubble for a chat bubble alone; use Message when the turn needs avatar, name and time.',
-  badge: 'Use Badge for a compact label or count; use Status when the state changes and needs a dot.',
+  badge: 'Use Badge for a compact label or count, with an optional icon or dot; use Status for a live state that changes, with a dot and word.',
   persona: 'Use Persona for a human profile summary; use Agent for an AI agent summary.',
   pattern: 'Use Pattern for a decorative background texture; use Card for a content surface.',
   'action-button': 'Use ActionButton for a compact icon action; use Button when the action needs a text label.',

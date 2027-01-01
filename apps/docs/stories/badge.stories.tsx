@@ -1,5 +1,6 @@
 import { Badge, BADGE_EMPHASES, BADGE_SIZES, BADGE_TONES } from '@patricktabar/redrick-react/badge';
 import type { Meta, StoryObj } from '@storybook/react';
+import { IconSuccess } from '@patricktabar/redrick-react/icons';
 import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -12,6 +13,8 @@ const meta = {
     emphasis: BADGE_EMPHASES,
     size: BADGE_SIZES,
     suffix: { type: 'ReactNode', description: 'A count or an icon after the label: `v2`, `12`.' },
+    icon: { type: 'ReactNode', description: 'A leading decorative icon. The label carries the meaning.' },
+    dot: { type: 'boolean', description: 'A tone-coloured status dot before the label; ignored when `icon` is set.' },
   }),
 } satisfies Meta<typeof Badge>;
 export default meta;
@@ -67,6 +70,32 @@ export const Sizes: Story = {
         tone='accent'
       >
         Stable
+      </Badge>
+    </div>
+  ),
+};
+
+/** A dot for a static state read at a glance, an icon for a known mark. */
+export const WithIconAndDot: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--rdk-space-200)', justifyItems: 'start' }}>
+      <Badge
+        tone='warning'
+        dot
+      >
+        Bozza
+      </Badge>
+      <Badge
+        tone='success'
+        dot
+      >
+        Confermato
+      </Badge>
+      <Badge
+        tone='success'
+        icon={<IconSuccess />}
+      >
+        Confermato
       </Badge>
     </div>
   ),

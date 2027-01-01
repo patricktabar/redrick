@@ -22,6 +22,10 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize;
   /** A count or an icon after the label: `v2`, `12`. */
   suffix?: ReactNode;
+  /** A leading decorative icon. The label carries the meaning. */
+  icon?: ReactNode;
+  /** A tone-coloured status dot before the label, for a state read at a glance. Ignored when `icon` is set. */
+  dot?: boolean;
 }
 
 /**
@@ -36,6 +40,8 @@ export function Badge({
   emphasis = 'subtle',
   size = 'sm',
   suffix,
+  icon,
+  dot = false,
   className,
   ...props
 }: BadgeProps) {
@@ -48,6 +54,19 @@ export function Badge({
       data-size={size}
       {...props}
     >
+      {icon ? (
+        <span
+          {...part('rdk-badge__icon')}
+          aria-hidden='true'
+        >
+          {icon}
+        </span>
+      ) : dot ? (
+        <span
+          {...part('rdk-badge__dot')}
+          aria-hidden='true'
+        />
+      ) : null}
       <span {...part('rdk-badge__label')}>{children}</span>
       {suffix ? <span {...part('rdk-badge__suffix')}>{suffix}</span> : null}
     </span>
