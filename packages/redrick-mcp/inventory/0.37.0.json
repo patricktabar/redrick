@@ -1422,6 +1422,26 @@
       ]
     },
     {
+      "id": "side-peek",
+      "name": "SidePeek",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Trigger",
+        "Panel",
+        "ModeSwitch"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-side-peek-width"
+      ]
+    },
+    {
       "id": "sidebar",
       "name": "Sidebar",
       "tier": "B",

@@ -504,6 +504,12 @@
     "nextOnly": false
   },
   {
+    "name": "SidePeek",
+    "section": "Overlays",
+    "id": "side-peek",
+    "nextOnly": true
+  },
+  {
     "name": "Sidebar",
     "section": "Layout",
     "id": "sidebar",

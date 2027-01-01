@@ -77,6 +77,19 @@ export {
 export { Skeleton, type SkeletonProps } from './components/skeleton/index.ts';
 export { Keyboard, type RedrickKeyboardProps } from './components/keyboard/index.ts';
 export { Sheet, type SheetSide } from './components/sheet/index.ts';
+export {
+  SidePeek,
+  SIDE_PEEK_MODES,
+  useSidePeek,
+  type SidePeekContent,
+  type SidePeekContextValue,
+  type SidePeekLabels,
+  type SidePeekMode,
+  type SidePeekModeSwitchProps,
+  type SidePeekPanelProps,
+  type SidePeekRootProps,
+  type SidePeekTriggerProps,
+} from './components/side-peek/index.ts';
 export { AppShell, APP_SHELL_NARROW_AT, type AppShellProps } from './components/app-shell/index.ts';
 export {
   Sidebar,

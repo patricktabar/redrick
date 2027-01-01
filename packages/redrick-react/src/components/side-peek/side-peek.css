@@ -1,0 +1,168 @@
+@layer rdk.components {
+  .rdk-side-peek {
+    display: contents;
+  }
+
+  /*
+   * Non-modal: the fixed box is only as wide as the peek, so the page to its inline-start stays clickable and
+   * keeps its own scroll. No scrim, no focus containment.
+   */
+  .rdk-side-peek__side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--rdk-z-index-overlay, 40);
+    display: flex;
+    inline-size: var(--rdk-side-peek-width, 36%);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .rdk-side-peek__panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--rdk-space-300);
+    min-inline-size: 0;
+    min-block-size: 0;
+    block-size: 100%;
+    padding: var(--rdk-space-400);
+    border-inline-start: 1px solid var(--rdk-color-border-default);
+    background: var(--rdk-color-bg-raised);
+    box-shadow: var(--rdk-elevation-overlay);
+    color: var(--rdk-color-fg-default);
+    outline: none;
+  }
+
+  .rdk-side-peek__panel--side {
+    flex: 1 1 auto;
+    inline-size: 100%;
+  }
+
+  /* Center reuses the Dialog panel; its grid rows become header + scrolling content. */
+  .rdk-side-peek__panel--center {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rdk-side-peek__panel--sheet {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rdk-side-peek__resizer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -4px;
+    z-index: 1;
+    inline-size: 9px;
+    cursor: col-resize;
+    outline: none;
+    touch-action: none;
+  }
+
+  /* The visible rule is 1px and the hit area is 9px: a one-pixel drag target is a rumour. */
+  .rdk-side-peek__resizer::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 4px;
+    inline-size: 1px;
+    background: var(--rdk-color-border-subtle);
+  }
+
+  .rdk-side-peek__resizer:hover::before,
+  .rdk-side-peek__resizer:focus-visible::before {
+    background: var(--rdk-color-focus-ring);
+  }
+
+  .rdk-side-peek__resizer:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: -2px;
+    border-radius: var(--rdk-radius-sm);
+  }
+
+  .rdk-side-peek__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rdk-space-200);
+    min-inline-size: 0;
+  }
+
+  .rdk-side-peek__heading {
+    display: grid;
+    flex: 1 1 12rem;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+  }
+
+  .rdk-side-peek__title {
+    margin: 0;
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-title-lg);
+    font-size: var(--rdk-font-size-title-lg);
+    font-weight: var(--rdk-font-weight-semibold);
+    line-height: var(--rdk-line-height-title-lg);
+    letter-spacing: -0.006em;
+  }
+
+  .rdk-side-peek__description {
+    margin: 0;
+    color: var(--rdk-color-fg-muted);
+    font-family: var(--rdk-font-family-body-sm);
+    font-size: var(--rdk-font-size-body-sm);
+    line-height: var(--rdk-line-height-body-sm);
+  }
+
+  .rdk-side-peek__actions {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--rdk-space-100);
+  }
+
+  .rdk-side-peek__mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-25);
+    padding: var(--rdk-space-25);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-sunken);
+  }
+
+  .rdk-side-peek__content {
+    display: grid;
+    align-content: start;
+    gap: var(--rdk-space-300);
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-side-peek__page-surface {
+    position: fixed;
+    inset: 0;
+    z-index: var(--rdk-z-index-modal);
+    overflow: auto;
+    background: var(--rdk-color-bg-canvas);
+  }
+
+  .rdk-side-peek__page {
+    max-inline-size: none;
+    min-block-size: 100%;
+  }
+
+  .rdk-side-peek__page-content {
+    min-block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-side-peek__resizer::before {
+      transition: none;
+    }
+  }
+}
