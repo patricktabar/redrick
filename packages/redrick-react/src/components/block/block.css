@@ -1,0 +1,151 @@
+@layer rdk.components {
+  .rdk-block__list {
+    position: relative;
+    display: grid;
+    gap: var(--rdk-space-100);
+    min-inline-size: 0;
+  }
+
+  .rdk-block {
+    --rdk-block-gutter-width: calc(var(--rdk-space-control-height-xs) * 2 + var(--rdk-space-50));
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rdk-block-gutter-width) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--rdk-space-100);
+    min-inline-size: 0;
+    border-radius: var(--rdk-radius-control);
+  }
+
+  .rdk-block[data-dragging] {
+    opacity: 0.55;
+  }
+
+  /*
+   * The gutter stays in the DOM and in the tab order; opacity is the reveal. Hiding it with
+   * pointer-events: none alone would leave it invisible and unreachable, and display: none would
+   * take the keyboard path away. Hover, focus-within, an open menu and coarse pointers all show it.
+   */
+  .rdk-block__gutter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rdk-space-50);
+    min-block-size: var(--rdk-space-control-height-xs);
+    opacity: 0;
+    transition: opacity var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-block:hover > .rdk-block__gutter,
+  .rdk-block:focus-within > .rdk-block__gutter,
+  .rdk-block[data-menu-open] > .rdk-block__gutter,
+  .rdk-block[data-dragging] > .rdk-block__gutter {
+    opacity: 1;
+  }
+
+  @media (pointer: coarse) {
+    .rdk-block__gutter {
+      opacity: 1;
+    }
+  }
+
+  .rdk-block__add,
+  .rdk-block__handle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--rdk-space-control-height-xs);
+    block-size: var(--rdk-space-control-height-xs);
+    padding: 0;
+    border: 0;
+    border-radius: var(--rdk-radius-inset);
+    background: transparent;
+    color: var(--rdk-color-fg-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--rdk-motion-duration) var(--rdk-motion-ease),
+      color var(--rdk-motion-duration) var(--rdk-motion-ease);
+  }
+
+  .rdk-block__add:hover,
+  .rdk-block__handle:hover {
+    background: var(--rdk-color-bg-hover);
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-block__add:focus-visible,
+  .rdk-block__handle:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .rdk-block__handle {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .rdk-block__handle[data-dragging] {
+    cursor: grabbing;
+  }
+
+  .rdk-block__content {
+    min-inline-size: 0;
+    padding-block: var(--rdk-space-50);
+    border-radius: var(--rdk-radius-inset);
+    color: var(--rdk-color-fg-default);
+    font-family: var(--rdk-font-family-body-md);
+    font-size: var(--rdk-font-size-body-md);
+    line-height: var(--rdk-line-height-body-md);
+  }
+
+  .rdk-block[data-block-type='heading'] .rdk-block__content {
+    font-family: var(--rdk-font-family-title-lg);
+    font-size: var(--rdk-font-size-title-lg);
+    font-weight: var(--rdk-font-weight-title-lg);
+    line-height: var(--rdk-line-height-title-lg);
+  }
+
+  .rdk-block[data-block-type='quote'] .rdk-block__content {
+    padding-inline-start: var(--rdk-space-300);
+    border-inline-start: 2px solid var(--rdk-color-border-default);
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-block[data-block-type='list'] .rdk-block__content {
+    padding-inline-start: var(--rdk-space-300);
+  }
+
+  .rdk-block__drop {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    block-size: 2px;
+    border-radius: var(--rdk-radius-pill);
+    background: var(--rdk-color-accent-9);
+    pointer-events: none;
+  }
+
+  .rdk-block__drop[data-position='before'] {
+    inset-block-start: calc(-1 * var(--rdk-space-100));
+  }
+
+  .rdk-block__drop[data-position='after'] {
+    inset-block-end: calc(-1 * var(--rdk-space-100));
+  }
+
+  .rdk-block__live {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdk-block__gutter,
+    .rdk-block__add,
+    .rdk-block__handle {
+      transition: none;
+    }
+  }
+}
