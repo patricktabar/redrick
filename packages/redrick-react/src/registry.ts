@@ -558,6 +558,27 @@ const rows: Row[] = [
     ['Root', 'Group', 'Button', 'Popover', 'RangeCalendar'],
     { size: true, variant: false, tone: false },
   ],
+  [
+    'datetime-picker',
+    'DateTimePicker',
+    'B',
+    ['DatePicker', 'DateRangePicker'],
+    [
+      'Root',
+      'Label',
+      'Group',
+      'Input',
+      'StartInput',
+      'Separator',
+      'EndInput',
+      'Segment',
+      'Button',
+      'Popover',
+      'Description',
+      'Error',
+    ],
+    { size: true, variant: false, tone: false },
+  ],
 ];
 
 /** Families that document component variables. Documentation only — status is derived below. */
@@ -614,6 +635,7 @@ const shipped: Record<string, string[]> = {
   'property-grid': ['--rdk-property-grid-control-height', '--rdk-property-grid-trigger-radius'],
   'range-calendar': ['--rdk-calendar-cell'],
   'date-range-picker': ['--rdk-datepicker__group'],
+  'datetime-picker': ['--rdk-datepicker__group', '--rdk-date__group'],
   // The scale is written from `useSchedule({ hourHeight })`; the rest are the grid's knobs and the
   // per-tone override each event block reads.
   schedule: [
@@ -668,6 +690,7 @@ const testedFamilies = new Set<string>([
   'date-field',
   'date-picker',
   'date-range-picker',
+  'datetime-picker',
   'dialog',
   'disclosure',
   'editable',
@@ -849,6 +872,7 @@ export const FAMILY_ALIASES: Record<string, string[]> = {
   'time-field': ['time input', 'time entry', 'time field'],
   'date-picker': ['date picker', 'datepicker', 'date popover'],
   'date-range-picker': ['date range picker', 'daterange', 'start end date picker'],
+  'datetime-picker': ['datetime picker', 'date time picker', 'date and time picker', 'datetime field'],
 };
 
 /** One-line "when to use this instead of <neighbour>" for `get_family`. */
@@ -966,9 +990,13 @@ export const FAMILY_WHEN: Record<string, string> = {
   calendar: 'Use Calendar to pick a date; use RangeCalendar to pick a range.',
   'range-calendar': 'Use RangeCalendar to pick a date range; use Calendar for a single date.',
   'date-field': 'Use DateField to enter a date; use DatePicker when a calendar popover helps.',
-  'time-field': 'Use TimeField to enter a time; use DateField for a date.',
-  'date-picker': 'Use DatePicker for one date with a calendar popover; use DateRangePicker for a range.',
-  'date-range-picker': 'Use DateRangePicker for a start and end date; use DatePicker for a single date.',
+  'time-field': 'Use TimeField to enter a time; use DateField for a date; use DateTimePicker for date and time together.',
+  'date-picker':
+    'Use DatePicker for one date with a calendar popover; use DateRangePicker for a range; use DateTimePicker when the field also carries a time.',
+  'date-range-picker':
+    'Use DateRangePicker for a start and end date; use DatePicker for a single date; use DateTimePicker when the range also carries times.',
+  'datetime-picker':
+    'Use DateTimePicker for a date and time in one field, single or range; use DatePicker or DateRangePicker for a date alone and TimeField for a time alone.',
 };
 
 export const registry: FamilyEntry[] = rows.map(([id, name, tier, rac, parts, axes]) => {

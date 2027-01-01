@@ -205,6 +205,11 @@
       "import": "./dist/components/date-range-picker/index.js"
     },
     "./date-range-picker/styles.css": "./dist/components/date-range-picker/date-range-picker.css",
+    "./datetime-picker": {
+      "types": "./dist/components/datetime-picker/index.d.ts",
+      "import": "./dist/components/datetime-picker/index.js"
+    },
+    "./datetime-picker/styles.css": "./dist/components/datetime-picker/datetime-picker.css",
     "./description-list": {
       "types": "./dist/components/description-list/index.d.ts",
       "import": "./dist/components/description-list/index.js"

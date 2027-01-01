@@ -36,6 +36,7 @@ import { CodeEditor } from '../src/components/code-editor/index.ts';
 import { ComboBox } from '../src/components/combo-box/index.ts';
 import { CloseButton } from '../src/components/close-button/index.ts';
 import { DatePicker } from '../src/components/date-picker/index.ts';
+import { DateTimePicker } from '../src/components/datetime-picker/index.ts';
 import { Dialog } from '../src/components/dialog/index.ts';
 import { Grid } from '../src/components/grid/index.ts';
 import { DateField } from '../src/components/date-field/index.ts';
@@ -275,6 +276,19 @@ const SWEPT: { family: string; render: () => ReactElement }[] = [
           <DatePicker.Button aria-label='Open calendar' />
         </DatePicker.Group>
       </DatePicker.Root>
+    ),
+  },
+  {
+    family: 'datetime-picker',
+    render: () => (
+      <DateTimePicker.Root>
+        <DateTimePicker.Label>Starts at</DateTimePicker.Label>
+        <DateTimePicker.Group>
+          <DateTimePicker.Input>{(segment) => <DateTimePicker.Segment segment={segment} />}</DateTimePicker.Input>
+          <DateTimePicker.Button aria-label='Open calendar' />
+        </DateTimePicker.Group>
+        <DateTimePicker.Description>Local time.</DateTimePicker.Description>
+      </DateTimePicker.Root>
     ),
   },
   {

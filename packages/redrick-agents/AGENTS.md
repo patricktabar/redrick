@@ -1,7 +1,7 @@
 <!-- REDRICK-AGENTS-GENERATED: refresh with `npx @patricktabar/redrick-agents init --force` -->
 # AGENTS.md
 
-Redrick is a React component library: nine packages, 114 component families, one token source.
+Redrick is a React component library: nine packages, 116 component families, one token source.
 This file is what an agent needs before writing code that uses it. It is **generated** from the registry —
 the table at the bottom is the inventory, never a hand-kept list.
 
@@ -96,6 +96,7 @@ more often than the coordinates are.
 | Family | Import | Parts | Tier |
 | --- | --- | --- | --- |
 | `ActionButton` | `@patricktabar/redrick-react/action-button` | `Root` `Group` | D |
+| `ActionOverlay` | `@patricktabar/redrick-react/action-overlay` | `Root` `Actions` | B |
 | `Agent` | `@patricktabar/redrick-react/agent` | `Root` | D |
 | `AppShell` | `@patricktabar/redrick-react/app-shell` | `Root` `Header` `Content` | B |
 | `Artifact` | `@patricktabar/redrick-react/artifact` | `Root` | D |
@@ -104,6 +105,7 @@ more often than the coordinates are.
 | `Avatar` | `@patricktabar/redrick-react/avatar` | `Root` `Image` `Fallback` `Group` | A |
 | `Badge` | `@patricktabar/redrick-react/badge` | `Root` | C |
 | `Banner` | `@patricktabar/redrick-react/banner` | `Root` `Title` `Action` `Dismiss` | A |
+| `Block` | `@patricktabar/redrick-react/block` | `Root` `Gutter` `Add` `Handle` `Content` `DropIndicator` `List` `Live` | C |
 | `Breadcrumbs` | `@patricktabar/redrick-react/breadcrumbs` | `Root` `Item` `Separator` | B |
 | `Bubble` | `@patricktabar/redrick-react/bubble` | `Root` | C |
 | `Button` | `@patricktabar/redrick-react/button` | `Root` | A |
@@ -118,6 +120,7 @@ more often than the coordinates are.
 | `CodeEditor` | `@patricktabar/redrick-react/code-editor` | `Root` | D |
 | `ColorPicker` | `@patricktabar/redrick-react/color-picker` | `Root` `Trigger` `Popover` `Area` `Slider` `Field` `Swatch` `Wheel` | B |
 | `ComboBox` | `@patricktabar/redrick-react/combo-box` | `Root` `Input` `Toggle` `Popover` `Item` | B |
+| `CommandMenu` | `@patricktabar/redrick-react/command-menu` | `Root` `Editor` `Popover` `List` `Empty` | B |
 | `Comment` | `@patricktabar/redrick-react/comment` | `Root` | C |
 | `Commit` | `@patricktabar/redrick-react/commit` | `Root` | D |
 | `ContextualHelp` | `@patricktabar/redrick-react/contextual-help` | `Root` | D |
@@ -125,13 +128,14 @@ more often than the coordinates are.
 | `DateField` | `@patricktabar/redrick-react/date-field` | `Root` `Group` `Segment` | D |
 | `DatePicker` | `@patricktabar/redrick-react/date-picker` | `Root` `Group` `Button` `Popover` `Calendar` | D |
 | `DateRangePicker` | `@patricktabar/redrick-react/date-range-picker` | `Root` `Group` `Button` `Popover` `RangeCalendar` | D |
+| `DateTimePicker` | `@patricktabar/redrick-react/datetime-picker` | `Root` `Label` `Group` `Input` `StartInput` `Separator` `EndInput` `Segment` `Button` `Popover` `Description` `Error` | B |
 | `DescriptionList` | `@patricktabar/redrick-react/description-list` | `Root` `Item` | D |
 | `RedrickDevTools` | `@patricktabar/redrick-react/devtools` | `Root` | A |
 | `Dialog` | `@patricktabar/redrick-react/dialog` | `Root` `Trigger` `Overlay` `Content` `Title` `Close` | B |
 | `Disclosure` | `@patricktabar/redrick-react/disclosure` | `Root` `Trigger` `Panel` `Group` | B |
 | `Editable` | `@patricktabar/redrick-react/editable` | `Root` `Label` `Preview` `Input` `Controls` `Submit` `Cancel` `Edit` | A |
 | `FileTrigger` | `@patricktabar/redrick-react/file-trigger` | `Root` `Trigger` `DropTarget` `FileInput` | A |
-| `Filter` | `@patricktabar/redrick-react/filter` | `Root` `Group` `Rule` `Field` `Operator` `Value` `Combinator` `AddRule` `RemoveRule` `Bar` `Pills` `Pill` `Builder` | B |
+| `Filter` | `@patricktabar/redrick-react/filter` | `Root` `Group` `Rule` `Field` `Operator` `Value` `AddRule` `RemoveRule` `Combinator` `Bar` `Pills` `Pill` `Builder` | B |
 | `FloatingPanel` | `@patricktabar/redrick-react/floating-panel` | `Root` | D |
 | `Form` | `@patricktabar/redrick-react/form` | `Root` `Error` | A |
 | `Grid` | `@patricktabar/redrick-react/grid` | `Root` | D |
@@ -144,7 +148,7 @@ more often than the coordinates are.
 | `Marker` | `@patricktabar/redrick-react/marker` | `Root` | D |
 | `Marquee` | `@patricktabar/redrick-react/marquee` | `Root` | D |
 | `Masonry` | `@patricktabar/redrick-react/masonry` | `Root` `Item` | D |
-| `Menu` | `@patricktabar/redrick-react/menu` | `Root` `Trigger` `Item` `Section` | B |
+| `Menu` | `@patricktabar/redrick-react/menu` | `Root` `Trigger` `ContextTrigger` `Item` `Section` | B |
 | `Message` | `@patricktabar/redrick-react/message` | `Root` | C |
 | `MessageScroller` | `@patricktabar/redrick-react/message-scroller` | `Root` `Item` | C |
 | `Meter` | `@patricktabar/redrick-react/meter` | `Root` `Track` `Fill` `Label` `Value` | C |
@@ -159,6 +163,7 @@ more often than the coordinates are.
 | `Popover` | `@patricktabar/redrick-react/popover` | `Root` `Arrow` | B |
 | `ProgressBar` | `@patricktabar/redrick-react/progress-bar` | `Root` `Track` `Fill` `Label` `Value` | C |
 | `PromptInput` | `@patricktabar/redrick-react/prompt-input` | `Root` | C |
+| `PropertyGrid` | `@patricktabar/redrick-react/property-grid` | `Root` `Row` | B |
 | `QRCode` | `@patricktabar/redrick-react/qr-code` | `Root` | D |
 | `Radio` | `@patricktabar/redrick-react/radio` | `Root` `Circle` `Label` `Group` | A |
 | `RangeCalendar` | `@patricktabar/redrick-react/range-calendar` | `Root` `Grid` `Cell` | D |
@@ -207,8 +212,8 @@ more often than the coordinates are.
 | `Typography` | `@patricktabar/redrick-react/typography` | `Heading` `Text` `Header` `Label` `Blockquote` `Mark` `Highlight` | A |
 | `VideoPlayer` | `@patricktabar/redrick-react/video-player` | `Root` | D |
 
-Tier A–D is the audit depth, not a quality ranking. **114** families across the tiers
-(A: 25, B: 28, C: 29, D: 32); 75 of them carry unit tests, the rest are verified through Storybook.
+Tier A–D is the audit depth, not a quality ranking. **116** families across the tiers
+(A: 25, B: 30, C: 29, D: 32); 77 of them carry unit tests, the rest are verified through Storybook.
 
 ## Where the rest is written down
 

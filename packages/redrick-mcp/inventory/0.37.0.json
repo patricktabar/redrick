@@ -607,6 +607,35 @@
       ]
     },
     {
+      "id": "datetime-picker",
+      "name": "DateTimePicker",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Label",
+        "Group",
+        "Input",
+        "StartInput",
+        "Separator",
+        "EndInput",
+        "Segment",
+        "Button",
+        "Popover",
+        "Description",
+        "Error"
+      ],
+      "axes": {
+        "size": true,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": [
+        "--rdk-datepicker__group",
+        "--rdk-date__group"
+      ]
+    },
+    {
       "id": "description-list",
       "name": "DescriptionList",
       "tier": "D",

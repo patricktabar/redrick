@@ -234,6 +234,12 @@
     "nextOnly": false
   },
   {
+    "name": "DateTimePicker",
+    "section": "Pickers",
+    "id": "datetime-picker",
+    "nextOnly": true
+  },
+  {
     "name": "DescriptionList",
     "section": "Content",
     "id": "description-list",
