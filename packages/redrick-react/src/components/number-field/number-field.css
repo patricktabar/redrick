@@ -10,6 +10,14 @@
     overflow: hidden;
   }
 
+  .rdk-number[data-shape='pill'] .rdk-number__group {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  .rdk-number[data-shape='pill'] .rdk-number__stepper {
+    border-radius: var(--rdk-radius-pill);
+  }
+
   .rdk-number__group[data-focus-within],
   .rdk-number__group:focus-within {
     border-color: var(--rdk-color-focus-ring);
@@ -68,6 +76,10 @@
 }
 
 @layer rdk.components {
-.rdk-number[data-size='sm'] .rdk-number__group { block-size: var(--rdk-space-control-height-sm); }
-  .rdk-number[data-size='lg'] .rdk-number__group { block-size: var(--rdk-space-control-height-lg); }
+  .rdk-number[data-size='sm'] .rdk-number__group {
+    block-size: var(--rdk-space-control-height-sm);
+  }
+  .rdk-number[data-size='lg'] .rdk-number__group {
+    block-size: var(--rdk-space-control-height-lg);
+  }
 }

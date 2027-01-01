@@ -18,7 +18,8 @@ import {
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName } from '../../lib/part.ts';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './combo-box.css';
@@ -37,33 +38,52 @@ import {
 } from './multi-combo-box.tsx';
 
 export type RedrickComboBoxProps =
-  | (Omit<ComboBoxProps<object>, 'selectionMode'> & { size?: ControlSize; selectionMode?: 'single' })
-  | (MultiComboBoxRootProps & { selectionMode: 'multiple'; size?: ControlSize });
+  | (Omit<ComboBoxProps<object>, 'selectionMode'> & {
+      size?: ControlSize;
+      shape?: FieldShape;
+      surface?: FieldSurface;
+      selectionMode?: 'single';
+    })
+  | (MultiComboBoxRootProps & {
+      selectionMode: 'multiple';
+      size?: ControlSize;
+      shape?: FieldShape;
+      surface?: FieldSurface;
+    });
 
 const Root = forwardRef<HTMLDivElement, RedrickComboBoxProps>(function ComboBoxRoot(props, ref) {
-  const { size = 'md' } = props;
+  const { size = 'md', shape = 'rounded', surface = 'solid' } = props;
   if (props.selectionMode === 'multiple') {
-    const { selectionMode: _ignored, size: _size, ...multi } = props;
+    const { selectionMode: _ignored, size: _size, shape: _shape, surface: _surface, ...multi } = props;
     return (
       <MultiComboBoxRoot
         ref={ref}
         size={size}
+        shape={shape}
+        surface={surface}
         {...multi}
       />
     );
   }
-  const { className, size: _size, selectionMode: _ignored, ...props_ } = props;
+  const { className, size: _size, shape: _shape, surface: _surface, selectionMode: _ignored, ...props_ } = props;
   return (
-    <RACComboBox
-      ref={ref}
-      data-rdk-part={markedName('rdk-combobox')}
-      className={(renderProps) => {
-        const resolved = typeof className === 'function' ? className(renderProps) : className;
-        return cx('rdk-combobox', resolved);
-      }}
-      data-size={size}
-      {...props_}
-    />
+    <FieldAxesProvider
+      shape={shape}
+      surface={surface}
+    >
+      <RACComboBox
+        ref={ref}
+        data-rdk-part={markedName('rdk-combobox')}
+        className={(renderProps) => {
+          const resolved = typeof className === 'function' ? className(renderProps) : className;
+          return cx('rdk-combobox', resolved);
+        }}
+        data-size={size}
+        data-shape={shape}
+        data-surface={surface}
+        {...props_}
+      />
+    </FieldAxesProvider>
   );
 });
 
@@ -90,6 +110,7 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(function ComboBoxLabel({ 
 
 const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ className, ...props }, ref) {
   const multi = useMultiComboBox();
+  const { surface } = useFieldAxes();
   if (multi) {
     return (
       <MultiComboBoxGroup
@@ -102,6 +123,8 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function ComboBoxGroup({ cl
   return (
     <RACGroup
       ref={ref}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-combobox__group')}
       data-rdk-focus='container'
       className={(renderProps) =>

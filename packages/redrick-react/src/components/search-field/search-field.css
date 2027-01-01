@@ -7,6 +7,11 @@
     /* A field fills its form like every other control; the fixed 240px floor clipped placeholders. */
     inline-size: 100%;
     min-inline-size: calc(240px * var(--rdk-scale-space));
+    --rdk-search-radius: var(--rdk-radius-control);
+  }
+
+  .rdk-search[data-shape='pill'] {
+    --rdk-search-radius: var(--rdk-radius-pill);
   }
 
   .rdk-search__label {
@@ -21,7 +26,7 @@
     block-size: var(--rdk-space-control-height);
     padding-inline: var(--rdk-space-control-x);
     border: 1px solid var(--rdk-color-border-default);
-    border-radius: var(--rdk-radius-control);
+    border-radius: var(--rdk-search-radius);
     background: var(--rdk-color-bg-field);
     color: var(--rdk-color-fg-muted);
     inline-size: 100%;
@@ -75,6 +80,19 @@
     background: transparent;
     color: var(--rdk-color-fg-muted);
     cursor: pointer;
+  }
+
+  .rdk-search[data-shape='pill'] .rdk-search__clear {
+    border-radius: var(--rdk-radius-pill);
+  }
+
+  /* Glass keeps solid ink: the placeholder is a token, never a tint of the backdrop. */
+  .rdk-search[data-surface='glass'] .rdk-search__input {
+    color: var(--rdk-color-fg-default);
+  }
+
+  .rdk-search[data-surface='glass'] .rdk-search__input::placeholder {
+    color: var(--rdk-color-fg-muted);
   }
 
   .rdk-search__clear[data-hovered] {

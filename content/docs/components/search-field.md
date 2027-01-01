@@ -116,3 +116,27 @@ The clear affordance is a button, not an icon with a click handler, so it is rea
 ## Related
 
 Components/TextField · Components/Table (next) · guides/i18n
+
+## Shape and surface
+
+`shape='pill'` and `surface='glass'` make the toolbar search a glass capsule over the page. Solid ink
+stays on the input and placeholder, the focus ring stays visible, and `@supports not (backdrop-filter:
+blur(1px))` falls back to `--rdk-color-bg-surface`. The pill corner travels to the clear button; the
+axes are `data-shape` and `data-surface` on the root.
+
+```tsx
+<SearchField
+  label='Search invoices'
+  placeholder='Invoice ID or customer'
+  shape='pill'
+  surface='glass'
+/>
+```
+
+<!-- canvas: PillGlass -->
+
+| Variable              | Default                                                        | Purpose                           |
+| --------------------- | -------------------------------------------------------------- | --------------------------------- |
+| `--rdk-search-radius` | `--rdk-radius-control` (`--rdk-radius-pill` on `shape='pill'`) | the group and clear-button corner |
+| `--rdk-color-glass`   | glass fill                                                     | `surface='glass'` background      |
+| `--rdk-blur-surface`  | `--rdk-blur-md`                                                | glass backdrop blur               |

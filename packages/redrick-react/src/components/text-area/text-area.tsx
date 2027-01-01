@@ -81,6 +81,7 @@ const Control = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea
   return (
     <RACTextArea
       ref={ref}
+      data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-field__control')}
       className={(renderProps) =>
         cx(

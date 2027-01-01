@@ -163,36 +163,36 @@ const frameworks = [
  * four things into four openings — and the chosen values sit in the trigger as tags you can take back out.
  */
 function MultipleFrameworks() {
-    const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['react', 'svelte']));
-    return (
-      <div style={{ maxWidth: 380 }}>
-        <Select.Root
-          selectionMode='multiple'
-          items={frameworks}
-          selectedKeys={keys}
-          onSelectionChange={setKeys}
-          removeLabel='Remove'
-        >
-          <Select.Label>Frameworks</Select.Label>
-          <Select.Field>
-            <Select.Tags />
-            <Select.Trigger>Aggiungi</Select.Trigger>
-          </Select.Field>
-          <Select.Popover>
-            <Select.List>
-              {frameworks.map((framework) => (
-                <Select.Item
-                  key={framework.id}
-                  id={framework.id}
-                >
-                  {framework.label}
-                </Select.Item>
-              ))}
-            </Select.List>
-          </Select.Popover>
-        </Select.Root>
-      </div>
-    );
+  const [keys, setKeys] = useState<Set<Key>>(new Set<Key>(['react', 'svelte']));
+  return (
+    <div style={{ maxWidth: 380 }}>
+      <Select.Root
+        selectionMode='multiple'
+        items={frameworks}
+        selectedKeys={keys}
+        onSelectionChange={setKeys}
+        removeLabel='Remove'
+      >
+        <Select.Label>Frameworks</Select.Label>
+        <Select.Field>
+          <Select.Tags />
+          <Select.Trigger>Aggiungi</Select.Trigger>
+        </Select.Field>
+        <Select.Popover>
+          <Select.List>
+            {frameworks.map((framework) => (
+              <Select.Item
+                key={framework.id}
+                id={framework.id}
+              >
+                {framework.label}
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>
+    </div>
+  );
 }
 
 export const Multiple: Story = {
@@ -324,5 +324,79 @@ export const FacetCounts: Story = {
         </Select.List>
       </Select.Popover>
     </Select.Root>
+  ),
+};
+
+/** The trigger takes the same pill and glass axes as the other single-line fields. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', display: 'grid', gap: 'var(--rdk-space-300)', maxWidth: 320 }}>
+        <Select.Root
+          shape='pill'
+          surface='glass'
+          defaultValue='solo'
+        >
+          <Select.Label>Plan</Select.Label>
+          <Select.Trigger>
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Popover>
+            <Select.List>
+              {options.map((o) => (
+                <Select.Item
+                  key={o.id}
+                  id={o.id}
+                >
+                  {o.label}
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+        <Select.Root
+          shape='pill'
+          defaultValue='solo'
+        >
+          <Select.Label>Plan</Select.Label>
+          <Select.Trigger>
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Popover>
+            <Select.List>
+              {options.map((o) => (
+                <Select.Item
+                  key={o.id}
+                  id={o.id}
+                >
+                  {o.label}
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+      </div>
+    </div>
   ),
 };

@@ -46,6 +46,7 @@ const Input = forwardRef<HTMLInputElement, TokenInputProps>(function TokenFieldI
   return (
     <RACTokenInput
       ref={ref}
+      data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-token-field__input')}
       data-rdk-focus='container'
       className={(renderProps) =>

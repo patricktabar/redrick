@@ -25,7 +25,6 @@ A text input that filters a list as you type. Use it when the option set is long
 ## Usage
 
 ```tsx
-
 <ComboBox.Root>
   <ComboBox.Label>City</ComboBox.Label>
   <ComboBox.Group>
@@ -37,7 +36,7 @@ A text input that filters a list as you type. Use it when the option set is long
       <ComboBox.Item id='berlin'>Berlin</ComboBox.Item>
     </ComboBox.List>
   </ComboBox.Popover>
-</ComboBox.Root>;
+</ComboBox.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -59,7 +58,10 @@ An option's children can be rich content — a `Persona` with avatar, name and d
 concatenated text of the children. Use `Persona` `size='sm'` for compact option rows.
 
 ```tsx
-<ComboBox.Item id='anna' textValue='Anna Rossi'>
+<ComboBox.Item
+  id='anna'
+  textValue='Anna Rossi'
+>
   <Persona
     name='Anna Rossi'
     description='Product designer · Milan'
@@ -78,7 +80,12 @@ In the multiple variant the options come from `items`, whose `label` still drive
 <ComboBox.Root
   selectionMode='multiple'
   items={[{ id: 'anna', label: 'Anna Rossi' }]}
-  renderItem={(item) => <Persona name={item.label} size='sm' />}
+  renderItem={(item) => (
+    <Persona
+      name={item.label}
+      size='sm'
+    />
+  )}
 >
   …
 </ComboBox.Root>
@@ -91,7 +98,10 @@ In the multiple variant the options come from `items`, whose `label` still drive
 The multiple variant uses the same parts model as multiple `Select`: `ComboBox.Tags` is a separate part, so the consumer decides whether chips sit inside `ComboBox.Group` (the default composition), outside it, or not at all (selection only in the dropdown). `ComboBox.Group` no longer renders tags by itself.
 
 ```tsx
-<ComboBox.Root selectionMode='multiple' items={items}>
+<ComboBox.Root
+  selectionMode='multiple'
+  items={items}
+>
   <ComboBox.Label>Assignees</ComboBox.Label>
   <ComboBox.Group>
     <ComboBox.Tags />
@@ -193,3 +203,17 @@ Escape closes the popover and returns focus to the input; a pointer down outside
 ## Related
 
 Components/Select · Components/SearchField · Components/Autocomplete (next)
+
+## Shape and surface
+
+`ComboBox.Root` takes `shape='rounded' | 'pill'` and `surface='solid' | 'glass'`; the group paints the
+fill and the shared sheen, while the listbox stays a solid popover. Glass uses the existing trio and
+`--rdk-blur-surface` with the `@supports not (backdrop-filter: blur(1px))` fallback to
+`--rdk-color-bg-surface`. Tags in multiple mode keep their own shape.
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute      | Values                       | Where           |
+| -------------- | ---------------------------- | --------------- |
+| `data-shape`   | `rounded` (default) · `pill` | `ComboBox.Root` |
+| `data-surface` | `solid` (default) · `glass`  | `ComboBox.Root` |

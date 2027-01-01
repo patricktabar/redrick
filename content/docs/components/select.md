@@ -26,7 +26,6 @@ Picks one option from a list the user does not need to search. For more than ~15
 ## Usage
 
 ```tsx
-
 <Select.Root>
   <Select.Label>Plan</Select.Label>
   <Select.Trigger>
@@ -38,7 +37,7 @@ Picks one option from a list the user does not need to search. For more than ~15
       <Select.Item id='team'>Team</Select.Item>
     </Select.List>
   </Select.Popover>
-</Select.Root>;
+</Select.Root>
 ```
 
 <!-- canvas: Playground -->
@@ -85,7 +84,10 @@ An option's children can be rich content — a `Persona` with avatar, name and d
 text of the children. Use `Persona` `size='sm'` for compact option rows.
 
 ```tsx
-<Select.Item id='anna' textValue='Anna Rossi'>
+<Select.Item
+  id='anna'
+  textValue='Anna Rossi'
+>
   <Persona
     name='Anna Rossi'
     description='Product designer · Milan'
@@ -166,13 +168,16 @@ text of the children. Use `Persona` `size='sm'` for compact option rows.
 
 Two variables, both set on the instance — no new prop, no size name:
 
-| variable | default | for |
-| --- | --- | --- |
-| `--rdk-select-min` | `calc(96px * var(--rdk-scale-space))` | the floor that keeps a trigger from collapsing to a chevron. A 104px pill inside a toolbar, or a picker in a 64px track, sets its own. |
-| `--rdk-space-control-height` | the size step | the trigger's block size, when the row it sits in is 24px and the form step is 32. |
+| variable                     | default                               | for                                                                                                                                    |
+| ---------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `--rdk-select-min`           | `calc(96px * var(--rdk-scale-space))` | the floor that keeps a trigger from collapsing to a chevron. A 104px pill inside a toolbar, or a picker in a 64px track, sets its own. |
+| `--rdk-space-control-height` | the size step                         | the trigger's block size, when the row it sits in is 24px and the form step is 32.                                                     |
 
 ```tsx
-<Select.Root aria-label='VAT rate' style={{ '--rdk-select-min': '104px', '--rdk-space-control-height': '24px' }}>
+<Select.Root
+  aria-label='VAT rate'
+  style={{ '--rdk-select-min': '104px', '--rdk-space-control-height': '24px' }}
+>
   …
 </Select.Root>
 ```
@@ -216,7 +221,10 @@ selection lives only in the dropdown's ticks.
 Chips inside one field surface:
 
 ```tsx
-<Select.Root selectionMode='multiple' items={items}>
+<Select.Root
+  selectionMode='multiple'
+  items={items}
+>
   <Select.Label>Categoria</Select.Label>
   <Select.Field>
     <Select.Tags />
@@ -249,3 +257,18 @@ Tags outside the field, or no tags at all:
 ## Related
 
 Components/ComboBox · Components/Radio · Components/Menu
+
+## Shape and surface
+
+The single trigger and the multiple field take `shape='rounded' | 'pill'` and `surface='solid' |
+'glass'`. A pill field rounds its field surface and trigger; selected tags keep their own shape. Glass
+uses `--rdk-color-glass`, `--rdk-color-glass-border`, `--rdk-color-glass-highlight` and
+`--rdk-blur-surface`, with the solid `--rdk-color-bg-surface` fallback. The popover stays its own
+surface.
+
+<!-- canvas: ShapeAndSurface -->
+
+| Attribute      | Values                       | Where         |
+| -------------- | ---------------------------- | ------------- |
+| `data-shape`   | `rounded` (default) · `pill` | `Select.Root` |
+| `data-surface` | `solid` (default) · `glass`  | `Select.Root` |

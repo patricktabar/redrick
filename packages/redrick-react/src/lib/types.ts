@@ -9,3 +9,13 @@ export type ControlSize = (typeof CONTROL_SIZES)[number];
  */
 export const SIZES = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 export type Size = (typeof SIZES)[number];
+
+/**
+ * Field axes shared by the single-line field families: the corner (`rounded` control or `pill`) and the
+ * material (`solid` field fill or `glass` for a field floating over content).
+ */
+export const FIELD_SHAPES = ['rounded', 'pill'] as const;
+export type FieldShape = (typeof FIELD_SHAPES)[number];
+
+export const FIELD_SURFACES = ['solid', 'glass'] as const;
+export type FieldSurface = (typeof FIELD_SURFACES)[number];

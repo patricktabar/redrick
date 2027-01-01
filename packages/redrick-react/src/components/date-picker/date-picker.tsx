@@ -101,6 +101,7 @@ const Group = forwardRef<HTMLDivElement, GroupProps>(function DatePickerGroup({ 
   return (
     <RACGroup
       ref={ref}
+      data-rdk-sheen='true'
       data-rdk-part={markedName('rdk-date__group')}
       className={(renderProps) =>
         cx(

@@ -57,3 +57,42 @@ function DateFieldRealContent() {
 }
 
 export const RealContent: Story = { render: () => <DateFieldRealContent /> };
+
+/** Pill and glass on a date field floating over content. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', maxWidth: 240 }}>
+        <DateField.Root
+          shape='pill'
+          surface='glass'
+          defaultValue={parseDate('2026-05-12')}
+        >
+          <DateField.Label>Due date</DateField.Label>
+          <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
+        </DateField.Root>
+      </div>
+    </div>
+  ),
+};

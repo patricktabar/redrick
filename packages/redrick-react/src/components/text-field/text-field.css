@@ -13,6 +13,10 @@
     font-family: var(--rdk-font-family-label-lg);
   }
 
+  .rdk-field[data-shape='pill'] {
+    --rdk-field-radius: var(--rdk-radius-pill);
+  }
+
   .rdk-field__label {
     font-size: var(--rdk-font-size-label-md);
     color: var(--rdk-color-fg-default);
@@ -68,7 +72,9 @@
   }
 
   .rdk-field__control[data-focus-visible]:-webkit-autofill {
-    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring), inset 0 0 0 1000px var(--rdk-field-control-bg);
+    box-shadow:
+      0 0 0 1px var(--rdk-color-focus-ring),
+      inset 0 0 0 1000px var(--rdk-field-control-bg);
   }
 
   .rdk-field__control[data-invalid] {
@@ -128,6 +134,11 @@
     color: var(--rdk-color-fg-muted);
     font-size: var(--rdk-font-size-body-sm);
     white-space: nowrap;
+  }
+
+  .rdk-field[data-shape='pill'] .rdk-field__clear,
+  .rdk-field[data-shape='pill'] .rdk-field__addon {
+    border-radius: var(--rdk-radius-pill);
   }
 
   .rdk-field__addon[data-side='start'] {

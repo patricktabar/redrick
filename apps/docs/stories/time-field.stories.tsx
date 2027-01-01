@@ -47,3 +47,42 @@ function TimeFieldRealContent() {
 }
 
 export const RealContent: Story = { render: () => <TimeFieldRealContent /> };
+
+/** Pill and glass on a time field floating over content. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', maxWidth: 240 }}>
+        <TimeField.Root
+          shape='pill'
+          surface='glass'
+          defaultValue={parseTime('09:30')}
+        >
+          <TimeField.Label>Start time</TimeField.Label>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
+        </TimeField.Root>
+      </div>
+    </div>
+  ),
+};

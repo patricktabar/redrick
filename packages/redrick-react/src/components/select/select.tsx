@@ -20,7 +20,8 @@ import {
 import { forwardRef, useCallback, useContext, type HTMLAttributes, type MutableRefObject, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
-import type { ControlSize } from '../../lib/types.ts';
+import type { ControlSize, FieldShape, FieldSurface } from '../../lib/types.ts';
+import { FieldAxesProvider, fieldGlassAttr, useFieldAxes } from '../../lib/field-axes.tsx';
 import { Popover as RPopover } from '../popover/popover.tsx';
 import '../popover/popover.css';
 import './select.css';
@@ -43,38 +44,51 @@ export type SelectSize = ControlSize;
 export type RedrickSelectProps =
   | (Omit<SelectProps<object>, 'selectionMode'> & {
       size?: ControlSize;
+      shape?: FieldShape;
+      surface?: FieldSurface;
       selectionMode?: 'single';
     })
   | (MultiSelectRootProps & {
       selectionMode: 'multiple';
       size?: ControlSize;
+      shape?: FieldShape;
+      surface?: FieldSurface;
       className?: string;
     });
 
 const Root = forwardRef<HTMLDivElement, RedrickSelectProps>(function SelectRoot(props, ref) {
-  const { size = 'md' } = props;
+  const { size = 'md', shape = 'rounded', surface = 'solid' } = props;
   if (props.selectionMode === 'multiple') {
-    const { selectionMode: _ignored, size: _size, ...multi } = props;
+    const { selectionMode: _ignored, size: _size, shape: _shape, surface: _surface, ...multi } = props;
     return (
       <MultiSelectRoot
         ref={ref}
         size={size}
+        shape={shape}
+        surface={surface}
         {...multi}
       />
     );
   }
-  const { className, size: _size, selectionMode: _ignored, ...props_ } = props;
+  const { className, size: _size, shape: _shape, surface: _surface, selectionMode: _ignored, ...props_ } = props;
   return (
-    <RACSelect
-      ref={ref}
-      data-rdk-part={markedName('rdk-select')}
-      className={(renderProps) => {
-        const resolved = typeof className === 'function' ? className(renderProps) : className;
-        return cx('rdk-select', resolved);
-      }}
-      data-size={size}
-      {...props_}
-    />
+    <FieldAxesProvider
+      shape={shape}
+      surface={surface}
+    >
+      <RACSelect
+        ref={ref}
+        data-rdk-part={markedName('rdk-select')}
+        className={(renderProps) => {
+          const resolved = typeof className === 'function' ? className(renderProps) : className;
+          return cx('rdk-select', resolved);
+        }}
+        data-size={size}
+        data-shape={shape}
+        data-surface={surface}
+        {...props_}
+      />
+    </FieldAxesProvider>
   );
 });
 
@@ -113,6 +127,7 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
    */
   // ContextValue is a union of shapes; the Select props it carries are where `isInvalid` lives.
   const invalid = Boolean((useContext(SelectContext) as { isInvalid?: boolean } | null)?.isInvalid);
+  const { surface } = useFieldAxes();
   const attach = useCallback(
     (node: HTMLButtonElement | null) => {
       if (node) {
@@ -138,6 +153,8 @@ const Trigger = forwardRef<HTMLButtonElement, ButtonProps>(function SelectTrigge
   return (
     <RACButton
       ref={attach}
+      data-rdk-sheen='true'
+      {...fieldGlassAttr(surface)}
       data-rdk-part={markedName('rdk-select__trigger')}
       data-invalid={invalid ? 'true' : undefined}
       className={(renderProps) =>
@@ -172,8 +189,7 @@ const Value = forwardRef<
       {...props}
     >
       {children ??
-        (({ selectedText, state }) =>
-          selectedText || (state.selectedItems[0]?.props?.children as ReactNode))}
+        (({ selectedText, state }) => selectedText || (state.selectedItems[0]?.props?.children as ReactNode))}
     </RACSelectValue>
   );
 });

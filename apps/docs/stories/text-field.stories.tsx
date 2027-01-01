@@ -1,5 +1,5 @@
 import { TextField } from '@patricktabar/redrick-react/text-field';
-import { CONTROL_SIZES } from '@patricktabar/redrick-react';
+import { CONTROL_SIZES, FIELD_SHAPES, FIELD_SURFACES } from '@patricktabar/redrick-react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { controls } from './controls.ts';
 import { useRealCopy } from './real-copy.tsx';
@@ -7,9 +7,11 @@ import { useRealCopy } from './real-copy.tsx';
 const meta = {
   title: 'Forms/TextField',
   component: TextField.Root,
-  args: { isDisabled: false, isRequired: false, isInvalid: false },
+  args: { isDisabled: false, isRequired: false, isInvalid: false, shape: 'rounded', surface: 'solid' },
   argTypes: controls({
     size: CONTROL_SIZES,
+    shape: FIELD_SHAPES,
+    surface: FIELD_SURFACES,
     isDisabled: { control: 'boolean' },
     isRequired: { control: 'boolean' },
     isInvalid: { control: 'boolean' },
@@ -180,3 +182,56 @@ function TextFieldRealContent() {
 }
 
 export const RealContent: Story = { render: () => <TextFieldRealContent /> };
+
+/** Pill and glass on a field that floats over content, with the shape travelling to its clear button and addon. */
+export const ShapeAndSurface: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ position: 'relative', blockSize: '100vh', padding: 'var(--rdk-space-400)', overflow: 'hidden' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'grid',
+          gridAutoRows: '1fr',
+          gap: 'var(--rdk-space-200)',
+          padding: 'var(--rdk-space-400)',
+        }}
+      >
+        {Array.from({ length: 8 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              borderRadius: 'var(--rdk-radius-sm)',
+              background: index % 2 === 0 ? 'var(--rdk-tone-accent-subtle)' : 'var(--rdk-color-bg-surface)',
+            }}
+          />
+        ))}
+      </div>
+      <div style={{ position: 'relative', display: 'grid', gap: 'var(--rdk-space-300)', maxWidth: 360 }}>
+        <TextField.Root
+          shape='pill'
+          surface='glass'
+          defaultValue='ada@example.com'
+        >
+          <TextField.Label>Work email</TextField.Label>
+          <TextField.Group>
+            <TextField.Addon>@</TextField.Addon>
+            <TextField.Control type='email' />
+            <TextField.Clear />
+          </TextField.Group>
+        </TextField.Root>
+        <TextField.Root
+          shape='pill'
+          defaultValue='acme'
+        >
+          <TextField.Label>Workspace slug</TextField.Label>
+          <TextField.Group>
+            <TextField.Control />
+            <TextField.Clear />
+          </TextField.Group>
+        </TextField.Root>
+      </div>
+    </div>
+  ),
+};
