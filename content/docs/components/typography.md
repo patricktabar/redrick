@@ -47,8 +47,9 @@ reader navigation — pass `size` instead.
 
 ## Tone
 
-Tone is meaning: `muted` for secondary prose, `accent` for inline emphasis, `danger` for errors. It never
-changes size or weight.
+Tone is meaning: `muted` for secondary prose, `accent` for inline emphasis, `danger` for errors. `support` is
+the secondary ink between `default` and `muted`: a label or title that is quieter than the primary text but
+does not state a condition. It never changes size or weight.
 
 <!-- canvas: Tones -->
 

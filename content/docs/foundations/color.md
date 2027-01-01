@@ -136,9 +136,14 @@ Rules:
 
 ## Support: the second voice
 
-`--rdk-color-fg-label` is the label colour — an eyebrow above a title, a section name, a rail's group label. It is not the
-accent (which is structural: buttons, links, the selected row) and it is not a semantic tone (which states a condition).
-It is a quieter relative of the family's own accent, so a label belongs to the palette it is printed in.
+`--rdk-color-fg-label` is the support colour — the second voice. It is not the accent (which is structural: buttons,
+links, the selected row) and it is not a semantic tone (which states a condition). It is a quieter relative of the
+family's own accent, so a label belongs to the palette it is printed in.
+
+It is also the typography's `support` tone: the ink level between `default` and `muted`, for titles and labels that are
+more important than muted text but do not warrant the accent or a semantic state. `Text` and `Heading` take it as
+`tone='support'`; components that fill a surface (Button, Badge, Status, Tag) do not — `support` has no solid/on-solid
+pair. Every value is measured on the canvas, surface, raised and sunken backgrounds in both schemes.
 
 Each preset resolves `--rdk-color-support-10` from its accent — the hue rotated 40° on the warm side, at the eyebrow's
 lightness — and `--rdk-color-fg-label` aliases it. That is what makes ochre the right label for ember's orange and teal the right one for
@@ -150,7 +155,9 @@ Support control under Accent in the Theme Studio. A chosen value is audited like
 canvas, the theme is not exported. The studio shows the derived value first, so an override is a decision about a colour
 somebody has seen, not a hex typed blind.
 
-Measured per family, every value clears 4.5:1 on its canvas. Three sit close to a semantic ramp — redrick 2°, ember 9°,
-slate 9° — and that is deliberate: the label is small, it is never the only signal, and the alternative was a colour that
+Measured per family, every value clears 4.5:1 on every surface it can be printed on — canvas, surface, raised and
+sunken — in both schemes; the lowest pair is forest light on sunken at 4.67:1. Three sit close to a semantic ramp —
+redrick 2°, ember 9°, slate 9° — and that is deliberate: the label is small, it is never the only signal, and the
+alternative was a colour that
 did not belong to the family. When a surface needs to say *something is wrong*, it uses the tone, not the label.
 

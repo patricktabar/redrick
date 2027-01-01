@@ -1,5 +1,6 @@
 import { Tile } from '@patricktabar/redrick-react/tile';
 import { Status } from '@patricktabar/redrick-react/status';
+import { Text } from '@patricktabar/redrick-react/typography';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -34,6 +35,30 @@ export const WithStatus: Story = {
     title: 'Apollo · preview',
     description: 'Opened by a pull request, waiting for one approval.',
     meta: <Status size='sm' tone='warning'>Waiting</Status>,
+  },
+};
+
+/** A title that qualifies rather than names — a preview, a draft — takes the secondary support ink. */
+export const SupportTitle: Story = {
+  args: {
+    title: (
+      <Text
+        as='span'
+        size='title-sm'
+        tone='support'
+      >
+        Apollo · preview
+      </Text>
+    ),
+    description: 'Opened by a pull request, waiting for one approval.',
+    meta: (
+      <Status
+        size='sm'
+        tone='warning'
+      >
+        Waiting
+      </Status>
+    ),
   },
 };
 
