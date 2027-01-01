@@ -45,6 +45,11 @@
       "import": "./dist/components/action-button/index.js"
     },
     "./action-button/styles.css": "./dist/components/action-button/action-button.css",
+    "./action-overlay": {
+      "types": "./dist/components/action-overlay/index.d.ts",
+      "import": "./dist/components/action-overlay/index.js"
+    },
+    "./action-overlay/styles.css": "./dist/components/action-overlay/action-overlay.css",
     "./agent": {
       "types": "./dist/components/agent/index.d.ts",
       "import": "./dist/components/agent/index.js"

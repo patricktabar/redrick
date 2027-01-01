@@ -59,6 +59,13 @@ export { Popover } from './components/popover/index.ts';
 export { Select, type SelectProps } from './components/select/index.ts';
 export { Menu, type MenuTriggerProps } from './components/menu/index.ts';
 export {
+  ActionOverlay,
+  ACTION_OVERLAY_SHAPES,
+  type ActionOverlayActionsProps,
+  type ActionOverlayRootProps,
+  type ActionOverlayShape,
+} from './components/action-overlay/index.ts';
+export {
   Block,
   Sortable,
   BLOCK_TYPES,

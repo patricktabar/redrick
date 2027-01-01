@@ -189,6 +189,14 @@ const rows: Row[] = [
   ['trace', 'Trace', 'C', [], ['Root', 'Item'], { size: false, variant: true, tone: false }],
   ['prompt-input', 'PromptInput', 'C', [], ['Root'], { size: false, variant: false, tone: false }],
   ['attachment', 'Attachment', 'D', [], ['Root'], { size: true, variant: false, tone: false }],
+  [
+    'action-overlay',
+    'ActionOverlay',
+    'B',
+    ['Toolbar'],
+    ['Root', 'Actions'],
+    { size: false, variant: true, tone: false },
+  ],
   ['message-scroller', 'MessageScroller', 'C', [], ['Root', 'Item'], { size: false, variant: false, tone: false }],
   ['message', 'Message', 'C', [], ['Root'], { size: false, variant: true, tone: false }],
   ['bubble', 'Bubble', 'C', [], ['Root'], { size: false, variant: true, tone: false }],
@@ -591,6 +599,7 @@ const shipped: Record<string, string[]> = {
   skeleton: ['--rdk-skeleton__line'],
   keyboard: ['--rdk-kbd'],
   sheet: ['--rdk-sheet__panel', '--rdk-sheet__overlay'],
+  'action-overlay': ['--rdk-action-overlay-radius', '--rdk-action-overlay-bg', '--rdk-action-overlay-padding'],
   'side-peek': ['--rdk-side-peek-width'],
   'scroll-area': ['--rdk-scrollbar-size'],
   'tag-group': ['--rdk-tag', '--rdk-tag__remove'],
@@ -637,6 +646,7 @@ const shipped: Record<string, string[]> = {
  * so adding or removing a `<id>.test.tsx` fails the suite until this set is updated.
  */
 const testedFamilies = new Set<string>([
+  'action-overlay',
   'icon',
   'action-button',
   'app-shell',
@@ -770,6 +780,7 @@ export const FAMILY_ALIASES: Record<string, string[]> = {
   trace: ['trace list', 'agent trace', 'execution trace'],
   'prompt-input': ['prompt box', 'chat composer', 'ai prompt input'],
   attachment: ['attached file', 'file chip', 'attachment item'],
+  'action-overlay': ['action overlay', 'hover actions', 'media actions', 'card overlay actions'],
   'message-scroller': ['chat scroller', 'transcript scroll', 'message list scroll'],
   message: ['chat message', 'message row', 'conversation turn'],
   bubble: ['chat bubble', 'speech bubble', 'message bubble'],
@@ -888,6 +899,7 @@ export const FAMILY_WHEN: Record<string, string> = {
   trace: 'Use Trace for an execution trace list; use Timeline for a general event history.',
   'prompt-input': 'Use PromptInput for an AI prompt composer; use TextArea for a plain multi-line field.',
   attachment: 'Use Attachment to represent one attached file; use FileTrigger to open the file picker.',
+  'action-overlay': 'Use ActionOverlay to reveal edit, delete or more actions over media, avatars, tiles, cards and attachments on hover or focus; use Toolbar when those actions belong in the page flow.',
   'message-scroller': 'Use MessageScroller for a scrolling transcript; use ScrollArea for generic scrollable content.',
   message: 'Use Message for one conversation turn; use Bubble for just the speech bubble.',
   bubble: 'Use Bubble for a chat bubble alone; use Message when the turn needs avatar, name and time.',

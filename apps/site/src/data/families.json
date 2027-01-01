@@ -6,6 +6,12 @@
     "nextOnly": false
   },
   {
+    "name": "ActionOverlay",
+    "section": "Content",
+    "id": "action-overlay",
+    "nextOnly": true
+  },
+  {
     "name": "ActivityRing",
     "section": "Charts",
     "id": "activity-ring",
