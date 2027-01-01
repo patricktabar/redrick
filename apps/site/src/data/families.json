@@ -468,6 +468,12 @@
     "nextOnly": false
   },
   {
+    "name": "SelectPanel",
+    "section": "Forms",
+    "id": "select-panel",
+    "nextOnly": true
+  },
+  {
     "name": "Select",
     "section": "Forms",
     "id": "select",

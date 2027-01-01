@@ -78,6 +78,7 @@
   "scroll-field": "Forms",
   "search-field": "Forms",
   "segmented-control": "Forms",
+  "select-panel": "Forms",
   "select": "Forms",
   "separator": "Layout",
   "sheet": "Overlays",
