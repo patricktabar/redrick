@@ -80,7 +80,7 @@ export const HeadingLevels: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 6 }}>
-      {(['default', 'muted', 'subtle', 'accent', 'danger'] as const).map((tone) => (
+      {(['default', 'muted', 'support', 'subtle', 'accent', 'danger'] as const).map((tone) => (
         <Text
           {...args}
           key={tone}

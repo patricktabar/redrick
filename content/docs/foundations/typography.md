@@ -145,6 +145,7 @@ each inventing its own weight and tracking. `Page.Header` and `Card.Header` both
 
 It is a label, not a headline: it never wraps to a second line by design, never carries the `h1`, and takes
 `--rdk-color-fg-label` when it belongs to a palette and `--rdk-color-fg-muted` when it is describing a card.
+The same ink is available to any text as `tone='support'` — the secondary level between `default` and `muted`.
 
 ## Raw steps
 

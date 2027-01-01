@@ -1,5 +1,6 @@
 import { MetricsCard, METRIC_DELTA_TONES } from '@patricktabar/redrick-react/metrics-card';
 import type { Meta, StoryObj } from '@storybook/react';
+import { Text } from '@patricktabar/redrick-react/typography';
 import { controls } from './controls.ts';
 
 const meta = {
@@ -28,6 +29,22 @@ export const Playground: Story = {
     value: '1,284',
     delta: { value: '+12.4%', tone: 'success', direction: 'up' },
     comparison: 'vs. last 30 days',
+  },
+};
+
+export const SupportLabel: Story = {
+  args: {
+    label: (
+      <Text
+        as='span'
+        size='label-md'
+        tone='support'
+      >
+        Bozze da confermare
+      </Text>
+    ),
+    value: '5',
+    comparison: 'Aspettano la tua conferma.',
   },
 };
 

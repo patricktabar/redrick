@@ -587,4 +587,8 @@ describe('the message avatar hangs on the name line', () => {
       expect(coarse).not.toMatch(/\b${glyph.replace('.', '\\.')} \{[^}]*inline-size/);
     }
   });
+  it('maps the support text tone to the label ink', () => {
+    const sheet = readFileSync(join(__dirname, '..', 'src', 'components', 'typography', 'typography.css'), 'utf8');
+    expect(sheet).toMatch(/\.rdk-text\[data-tone='support'\]\s*\{\s*color:\s*var\(--rdk-color-fg-label\);/);
+  });
 });

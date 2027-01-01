@@ -25,7 +25,7 @@ export const TEXT_ROLES = [
 ] as const;
 export type TextRole = (typeof TEXT_ROLES)[number];
 
-export const TEXT_TONES = ['default', 'muted', 'subtle', 'accent', 'success', 'warning', 'danger', 'inverse'] as const;
+export const TEXT_TONES = ['default', 'muted', 'support', 'subtle', 'accent', 'success', 'warning', 'danger', 'inverse'] as const;
 export type TextTone = (typeof TEXT_TONES)[number];
 /** Which of the three orchestrated families to use: sans for UI, serif for prose, mono for identifiers. */
 export const TEXT_FAMILIES = ['sans', 'serif', 'mono'] as const;

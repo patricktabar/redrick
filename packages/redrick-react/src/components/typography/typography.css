@@ -160,6 +160,10 @@
   .rdk-text[data-tone='muted'] {
     color: var(--rdk-color-fg-muted);
   }
+  /* The secondary ink: between default and muted, the label role's colour. */
+  .rdk-text[data-tone='support'] {
+    color: var(--rdk-color-fg-label);
+  }
   .rdk-text[data-tone='subtle'] {
     color: var(--rdk-color-fg-subtle);
   }
