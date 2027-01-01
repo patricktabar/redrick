@@ -17,6 +17,22 @@ deploys and act on failures") and it names the archetype, or says it has none ra
 needs a keyword from the pattern's `intent:` list, and those lists are English: an intent in another language
 comes back with no match and the words it read, not a confident wrong archetype.
 
+
+## Composition Brief (before code)
+
+Write this before any implementation, and stop for approval.
+
+1. **Visual archetype** — the page shape (dashboard, record, search, settings, first-run, landing, pricing, catalog) and why it fits the content; name the alternative you rejected. The archetypes live in `docs/patterns/`; `plan_page` names the matching one from an intent.
+2. **Surface stack** — canvas, surface, raised, sunken by token (`--rdk-color-bg-canvas`, `--rdk-color-bg-surface`, `--rdk-color-bg-raised`, `--rdk-color-bg-sunken`); where a hairline separator is enough; where you deliberately use neither border nor shadow (`foundations/elevation`, `guides/shape-and-surface`).
+3. **Visual rhythm** — the sequence of densities: a wide hero, a dense data band, a narrow text block; what repeats and where the eye rests. Uniform padding everywhere is a cliché.
+4. **Typography contract** — roles, not ad-hoc sizes: serif for display/headline, sans for body, controls and large metrics, mono for identifiers and code; `tabular-nums` for metrics and tables; tracking only on uppercase labels; the maximum measure in `ch` (60–75 for body).
+5. **Anti-cliché** — three obvious choices you will not make here, each with the alternative you choose instead (a grid of three equal cards, an icon in a circle above the title, the same padding on every section).
+6. **Catalogue proof** — every family, part, prop and token named in the brief must exist in the MCP (`search_docs`, `list_tokens`). If a pattern is missing, say so and propose the closest composition; a gap becomes a ticket, not an invented component.
+7. **Interaction & state contract** — empty, loading, error, disabled, selected; keyboard and focus order; dismissal and focus return for popover/menu/dialog; hover-only actions also appear on `:focus-within` and stay visible under `@media (pointer: coarse)`; no drag-only interaction.
+8. **Responsive, density and accessibility** — breakpoints/containers and what collapses first; `data-rdk-density` where the surface is dense; touch floor 44px; tone pairs from the contrast-checked palette; visible focus; accessible names; reduced motion.
+
+If the brief needs data the repo cannot answer (the audience, the one action that matters, the content volume), ask at most two questions before writing it; do not ask what the MCP or the catalogue can answer.
+
 ## Product card
 
 A tile is the card: a face, a title, one line of description, and something in the corner. `interactive`
