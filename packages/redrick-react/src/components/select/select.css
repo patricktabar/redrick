@@ -5,20 +5,61 @@
     font-family: var(--rdk-font-family-body-md);
   }
 
-  /* The multiple trigger grows with its tags: a fixed height would clip the second row. */
-  .rdk-select__trigger--multiple {
-    align-items: center;
-    flex-wrap: wrap;
-    block-size: auto;
-    min-block-size: var(--rdk-space-control-height);
-    padding-block: var(--rdk-space-50);
-  }
-
-  /* The tags sit under the trigger, not inside it: a remove button inside a button is invalid HTML. */
+  /* The tags are a part of their own; a remove button inside a button is invalid HTML, so they never nest in Trigger. */
   .rdk-select__tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--rdk-space-50);
+  }
+
+  /*
+   * The chips-inside-field layout: one border, one focus ring, chips wrapping beside a borderless trigger. The
+   * trigger keeps its own focus/aria state; the ring is drawn by the field so removing a chip or opening the list
+   * keeps the whole control outlined.
+   */
+  .rdk-select__field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rdk-space-50);
+    min-block-size: var(--rdk-space-control-height);
+    padding: var(--rdk-space-50) var(--rdk-space-control-x);
+    border: 1px solid var(--rdk-color-border-default);
+    border-radius: var(--rdk-radius-control);
+    background: var(--rdk-color-bg-field);
+  }
+
+  .rdk-select__field:focus-within {
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
+  }
+
+  .rdk-select[data-invalid] .rdk-select__field {
+    border-color: var(--rdk-tone-danger-border);
+  }
+
+  .rdk-select[data-disabled] .rdk-select__field {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .rdk-select__field .rdk-select__trigger {
+    flex: 1 1 6rem;
+    block-size: auto;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .rdk-select__field .rdk-select__trigger[data-hovered],
+  .rdk-select__field .rdk-select__trigger[data-focus-visible],
+  .rdk-select__field .rdk-select__trigger[data-invalid] {
+    border-color: transparent;
+    box-shadow: none;
   }
 
   .rdk-select__trigger--summary {

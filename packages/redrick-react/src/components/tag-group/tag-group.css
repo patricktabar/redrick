@@ -104,9 +104,20 @@
   }
 
   .rdk-tag__remove {
+    /* The close button is a sm CloseButton by default (20px); a sm tag is only 20px tall including its border,
+       so the remove control follows the tag's own height ladder instead of spilling past the pill. */
+    --rdk-close-size: calc(18px * var(--rdk-scale-space));
     margin-inline-end: calc(-1 * var(--rdk-space-50));
     color: currentColor;
     opacity: 0.85;
+  }
+
+  .rdk-tag[data-size='sm'] .rdk-tag__remove {
+    --rdk-close-size: calc(16px * var(--rdk-scale-space));
+  }
+
+  .rdk-tag[data-size='lg'] .rdk-tag__remove {
+    --rdk-close-size: calc(22px * var(--rdk-scale-space));
   }
 
   .rdk-tag__remove[data-hovered] {

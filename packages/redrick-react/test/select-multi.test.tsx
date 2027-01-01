@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Select } from '../src/components/select/select.tsx';
@@ -18,7 +18,10 @@ function renderMulti(props: { onSelectionChange?: (keys: Set<string | number>) =
       {...props}
     >
       <Select.Label>Frameworks</Select.Label>
-      <Select.Trigger>Choose frameworks</Select.Trigger>
+      <Select.Field>
+        <Select.Tags />
+        <Select.Trigger>Choose frameworks</Select.Trigger>
+      </Select.Field>
       <Select.Popover>
         <Select.List>
           {frameworks.map((framework) => (
@@ -72,5 +75,119 @@ describe('Select multiple', () => {
     await user.click(remove);
 
     expect([...onSelectionChange.mock.calls.at(-1)?.[0] as Set<string>]).toEqual([]);
+  });
+
+  it('omits the tags part when the consumer does not place it, leaving selection in the dropdown', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Select.Root
+        selectionMode='multiple'
+        items={frameworks}
+        defaultSelectedKeys={['react']}
+      >
+        <Select.Label>Frameworks</Select.Label>
+        <Select.Trigger>Choose frameworks</Select.Trigger>
+        <Select.Popover>
+          <Select.List>
+            <Select.Item id='react'>React</Select.Item>
+          </Select.List>
+        </Select.Popover>
+      </Select.Root>,
+    );
+    expect(container.querySelector('.rdk-select__tags')).toBeNull();
+    expect(screen.getByRole('button')).toHaveTextContent('Choose frameworks');
+    await user.click(screen.getByRole('button'));
+    expect(screen.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true');
+  });
+
+  it('closes on Escape, on a pointer down outside, and when another multiple Select opens', async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <Select.Root
+          aria-label='First'
+          selectionMode='multiple'
+          items={frameworks}
+        >
+          <Select.Label>First</Select.Label>
+          <Select.Field>
+            <Select.Tags />
+            <Select.Trigger>First</Select.Trigger>
+          </Select.Field>
+          <Select.Popover>
+            <Select.List>
+              <Select.Item id='react'>React</Select.Item>
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+        <Select.Root
+          aria-label='Second'
+          selectionMode='multiple'
+          items={frameworks}
+        >
+          <Select.Label>Second</Select.Label>
+          <Select.Field>
+            <Select.Tags />
+            <Select.Trigger>Second</Select.Trigger>
+          </Select.Field>
+          <Select.Popover>
+            <Select.List>
+              <Select.Item id='svelte'>Svelte</Select.Item>
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+      </div>,
+    );
+    const [first, second] = screen.getAllByRole('button');
+    await user.click(first);
+    expect(first).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(first);
+    await user.click(document.body);
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(first);
+    await user.click(second);
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+    expect(second).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('closes when focus moves into a dialog or another overlay', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <>
+        <Select.Root
+          aria-label='Categories'
+          selectionMode='multiple'
+          items={frameworks}
+        >
+          <Select.Label>Categories</Select.Label>
+          <Select.Field>
+            <Select.Tags />
+            <Select.Trigger>Add</Select.Trigger>
+          </Select.Field>
+          <Select.Popover>
+            <Select.List>
+              <Select.Item id='react'>React</Select.Item>
+            </Select.List>
+          </Select.Popover>
+        </Select.Root>
+        <button
+          type='button'
+          id='open-dialog'
+        >
+          Open dialog
+        </button>
+      </>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Categories' });
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const outside = container.querySelector('#open-dialog') as HTMLButtonElement;
+    outside.focus();
+    fireEvent.focusIn(outside);
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 });

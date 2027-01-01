@@ -26,10 +26,12 @@ import '../popover/popover.css';
 import './select.css';
 import { IconChevronDown } from '../../lib/icons.tsx';
 import {
+  MultiField,
   MultiLabel,
   MultiList,
   MultiPopover,
   MultiSelectRoot,
+  MultiTags,
   MultiTrigger,
   useMultiSelect,
   type MultiSelectItem,
@@ -329,6 +331,8 @@ const Error = forwardRef<HTMLElement, FieldErrorProps>(function SelectError({ cl
 export const Select = {
   Root,
   Label,
+  Field: MultiField,
+  Tags: MultiTags,
   Trigger,
   Value,
   Error,
