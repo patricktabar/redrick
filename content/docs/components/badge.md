@@ -32,6 +32,16 @@ text and inside other components: it must never grow taller than the line it sit
 
 ## Colour
 
-Five tones — `neutral`, `accent`, `success`, `warning`, `danger` — each mapping to the `--rdk-tone-*`
+Six tones — `neutral`, `accent`, `success`, `warning`, `danger`, `info` — each mapping to the `--rdk-tone-*`
 family, so a badge and a `Status` dot in the same row are the same green. The word is always there: a badge
 whose only meaning is its colour is a decoration.
+
+## Icon and dot
+
+`icon` puts a decorative glyph before the label; `dot` is the tone-coloured status dot for a state read at a
+glance. Both are `aria-hidden`: the label is the meaning. `icon` wins when both are passed.
+
+```tsx
+<Badge tone='warning' dot>Bozza</Badge>
+<Badge tone='success' icon={<IconSuccess />}>Confermato</Badge>
+```

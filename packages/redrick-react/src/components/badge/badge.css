@@ -30,6 +30,21 @@
     text-overflow: ellipsis;
   }
 
+  .rdk-badge__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+
+  /* The dot follows the badge's own ink (so a solid badge gets an on-solid dot) and the label's size. */
+  .rdk-badge__dot {
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: var(--rdk-radius-pill);
+    background: currentColor;
+  }
+
   /* The suffix is a count or a unit: it must not shift the pill's width as the number grows. */
   .rdk-badge__suffix {
     font-variant-numeric: tabular-nums;
