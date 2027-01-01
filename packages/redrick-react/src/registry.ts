@@ -348,7 +348,7 @@ const rows: Row[] = [
     'Disclosure',
     'B',
     ['Disclosure', 'DisclosureGroup', 'DisclosurePanel'],
-    ['Root', 'Trigger', 'Panel', 'Group'],
+    ['Root', 'Heading', 'Trigger', 'Actions', 'Panel', 'Group'],
     { size: false, variant: false, tone: false },
   ],
   [

@@ -17,15 +17,18 @@
   }
 
   .rdk-disclosure__heading {
+    display: flex;
+    align-items: center;
     margin: 0;
   }
 
   .rdk-disclosure__trigger {
     display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
     align-items: center;
     justify-content: space-between;
     gap: var(--rdk-space-200);
-    inline-size: 100%;
     padding: var(--rdk-disclosure-pad-block) var(--rdk-disclosure-pad-inline);
     border: 0;
     background: transparent;
@@ -35,6 +38,15 @@
     font-weight: var(--rdk-font-weight-label-lg);
     text-align: start;
     cursor: pointer;
+  }
+
+  /* Header actions are siblings of the trigger, so they keep their own tab stop and never toggle. */
+  .rdk-disclosure__actions {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--rdk-space-100);
+    padding-inline-end: var(--rdk-disclosure-pad-inline);
   }
 
   .rdk-disclosure__chevron {
@@ -57,7 +69,13 @@
     transition: background-color var(--rdk-motion-duration) var(--rdk-motion-ease);
   }
 
-  /* Filled header: the row sits on a quiet grey, the way our tracks and table heads do. */
+  /* Filled header: the row sits on a quiet grey, the way our tracks and table heads do. The heading
+     carries the surface so a header action sits on the same grey as the trigger beside it. */
+  .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__heading {
+    background: var(--rdk-color-bg-sunken);
+    border-radius: var(--rdk-disclosure-radius, 0);
+  }
+
   .rdk-disclosure-group[data-variant='filled'] .rdk-disclosure__trigger {
     background: var(--rdk-color-bg-sunken);
   }
