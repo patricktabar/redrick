@@ -422,6 +422,25 @@
       ]
     },
     {
+      "id": "command-menu",
+      "name": "CommandMenu",
+      "tier": "B",
+      "parts": [
+        "Root",
+        "Editor",
+        "Popover",
+        "List",
+        "Empty"
+      ],
+      "axes": {
+        "size": false,
+        "variant": false,
+        "tone": false
+      },
+      "status": "tested",
+      "vars": []
+    },
+    {
       "id": "comment",
       "name": "Comment",
       "tier": "C",

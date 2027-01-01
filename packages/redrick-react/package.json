@@ -155,6 +155,11 @@
       "import": "./dist/components/combo-box/index.js"
     },
     "./combo-box/styles.css": "./dist/components/combo-box/combo-box.css",
+    "./command-menu": {
+      "types": "./dist/components/command-menu/index.d.ts",
+      "import": "./dist/components/command-menu/index.js"
+    },
+    "./command-menu/styles.css": "./dist/components/command-menu/command-menu.css",
     "./comment": {
       "types": "./dist/components/comment/index.d.ts",
       "import": "./dist/components/comment/index.js"

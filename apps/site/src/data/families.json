@@ -168,6 +168,12 @@
     "nextOnly": false
   },
   {
+    "name": "CommandMenu",
+    "section": "Forms",
+    "id": "command-menu",
+    "nextOnly": true
+  },
+  {
     "name": "Comment",
     "section": "Content",
     "id": "comment",
