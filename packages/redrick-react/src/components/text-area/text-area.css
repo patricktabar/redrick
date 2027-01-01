@@ -8,6 +8,25 @@
     padding-inline: var(--rdk-space-control-x);
     line-height: var(--rdk-line-height-body-md);
     resize: vertical;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rdk-scrollbar-thumb) var(--rdk-scrollbar-track);
+  }
+
+  /* WebKit has no scrollbar-color: the same transparent track and a pill thumb inside the field's curve. */
+  .rdk-field__control--multiline::-webkit-scrollbar {
+    inline-size: var(--rdk-scrollbar-size, calc(8px * var(--rdk-scale-space)));
+  }
+
+  .rdk-field__control--multiline::-webkit-scrollbar-track,
+  .rdk-field__control--multiline::-webkit-scrollbar-corner {
+    background: var(--rdk-scrollbar-track);
+  }
+
+  .rdk-field__control--multiline::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--rdk-radius-pill);
+    background-clip: content-box;
+    background-color: var(--rdk-scrollbar-thumb);
   }
 
   .rdk-field--textarea[data-resize='none'] .rdk-field__control--multiline {

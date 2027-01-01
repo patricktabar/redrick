@@ -591,4 +591,12 @@ describe('the message avatar hangs on the name line', () => {
     const sheet = readFileSync(join(__dirname, '..', 'src', 'components', 'typography', 'typography.css'), 'utf8');
     expect(sheet).toMatch(/\.rdk-text\[data-tone='support'\]\s*\{\s*color:\s*var\(--rdk-color-fg-label\);/);
   });
+
+  it('gives the multiline field a transparent scrollbar track so the rounded border is not cut', () => {
+    const sheet = readFileSync(join(__dirname, '..', 'src', 'components', 'text-area', 'text-area.css'), 'utf8');
+    expect(sheet).toContain('scrollbar-color: var(--rdk-scrollbar-thumb) var(--rdk-scrollbar-track);');
+    expect(sheet).toMatch(/::-webkit-scrollbar-track[\s\S]*?background: var\(--rdk-scrollbar-track\);/);
+    const base = readFileSync(join(__dirname, '..', 'src', 'styles', 'base.css'), 'utf8');
+    expect(base).toContain('--rdk-scrollbar-track: rgb(0 0 0 / 0);');
+  });
 });
