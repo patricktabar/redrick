@@ -355,6 +355,11 @@
       "import": "./dist/components/prompt-input/index.js"
     },
     "./prompt-input/styles.css": "./dist/components/prompt-input/prompt-input.css",
+    "./property-grid": {
+      "types": "./dist/components/property-grid/index.d.ts",
+      "import": "./dist/components/property-grid/index.js"
+    },
+    "./property-grid/styles.css": "./dist/components/property-grid/property-grid.css",
     "./qr-code": {
       "types": "./dist/components/qr-code/index.d.ts",
       "import": "./dist/components/qr-code/index.js"

@@ -414,6 +414,12 @@
     "nextOnly": false
   },
   {
+    "name": "PropertyGrid",
+    "section": "Content",
+    "id": "property-grid",
+    "nextOnly": true
+  },
+  {
     "name": "QRCode",
     "section": "Content",
     "id": "qr-code",
