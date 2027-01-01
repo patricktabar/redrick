@@ -1,4 +1,5 @@
 import { Disclosure } from '@patricktabar/redrick-react/disclosure';
+import { Button } from '@patricktabar/redrick-react/button';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRealCopy } from './real-copy.tsx';
 
@@ -12,6 +13,38 @@ export const Playground: Story = {
       <Disclosure.Root>
         <Disclosure.Heading>
           <Disclosure.Trigger>How is shipping calculated?</Disclosure.Trigger>
+        </Disclosure.Heading>
+        <Disclosure.Panel>We charge a flat rate per order below 50 units, then by weight.</Disclosure.Panel>
+      </Disclosure.Root>
+    </div>
+  ),
+};
+
+/** Header actions sit beside the trigger: they keep their own tab stop and never toggle the panel. */
+export const HeaderActions: Story = {
+  render: () => (
+    <div style={{ maxWidth: 520 }}>
+      <Disclosure.Root>
+        <Disclosure.Heading>
+          <Disclosure.Trigger>Shipping details</Disclosure.Trigger>
+          <Disclosure.Actions>
+            <Button
+              size='sm'
+              emphasis='ghost'
+              tone='neutral'
+              onPress={() => undefined}
+            >
+              Copy
+            </Button>
+            <Button
+              size='sm'
+              emphasis='ghost'
+              tone='neutral'
+              onPress={() => undefined}
+            >
+              Reset
+            </Button>
+          </Disclosure.Actions>
         </Disclosure.Heading>
         <Disclosure.Panel>We charge a flat rate per order below 50 units, then by weight.</Disclosure.Panel>
       </Disclosure.Root>

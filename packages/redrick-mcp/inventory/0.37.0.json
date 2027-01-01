@@ -646,7 +646,9 @@
       "tier": "B",
       "parts": [
         "Root",
+        "Heading",
         "Trigger",
+        "Actions",
         "Panel",
         "Group"
       ],
