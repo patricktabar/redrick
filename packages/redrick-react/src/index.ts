@@ -81,7 +81,12 @@ export { Disclosure } from './components/disclosure/index.ts';
 export { Toolbar } from './components/toolbar/index.ts';
 export { Breadcrumbs } from './components/breadcrumbs/index.ts';
 export { Separator, type RedrickSeparatorProps } from './components/separator/index.ts';
-export { ProgressBar, type ProgressBarProps, type ProgressTone } from './components/progress-bar/index.ts';
+export {
+  ProgressBar,
+  type ProgressBarProps,
+  type ProgressShape,
+  type ProgressTone,
+} from './components/progress-bar/index.ts';
 export { Meter, type MeterProps } from './components/meter/index.ts';
 export {
   Pagination,
