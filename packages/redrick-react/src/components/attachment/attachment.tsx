@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.ts';
 import { markedName, part } from '../../lib/part.ts';
-import { IconAlert, IconCheck, IconFile, IconX } from '../../lib/icons.tsx';
+import { IconAlert, IconCheck, IconFile, IconRefresh, IconX } from '../../lib/icons.tsx';
 import { Spinner } from '../spinner/spinner.tsx';
 import './attachment.css';
 
@@ -21,6 +21,11 @@ export interface AttachmentProps extends HTMLAttributes<HTMLDivElement> {
   onRemove?: () => void;
   /** While uploading, the action cancels instead of removing. */
   onCancel?: () => void;
+  /**
+   * Retry a failed upload. Rendered only in `error`, named `Retry <file>`, and it becomes the cancel
+   * action while the retry is uploading so keyboard focus stays on the same button.
+   */
+  onRetry?: () => void;
 }
 
 const STATE_LABEL: Record<AttachmentState, string> = {
@@ -47,6 +52,7 @@ export function Attachment({
   icon,
   onRemove,
   onCancel,
+  onRetry,
   className,
   ...props
 }: AttachmentProps) {
@@ -92,13 +98,38 @@ export function Attachment({
         <span {...part('rdk-attachment__name')}>{name}</span>
         <span {...part('rdk-attachment__meta')}>{meta ?? STATE_LABEL[state]}</span>
       </div>
-      {onRemove || onCancel ? (
+      {busy && onCancel ? (
+        <button
+          key='primary'
+          type='button'
+          {...part('rdk-attachment__action')}
+          data-rdk-focus='control'
+          aria-label={`Cancel uploading ${name}`}
+          onClick={onCancel}
+        >
+          <IconX />
+        </button>
+      ) : state === 'error' && onRetry ? (
+        /* The retry button takes the primary slot in `error`, so when the retry starts uploading the same
+           DOM node turns into Cancel and keeps keyboard focus instead of dropping it to the document. */
+        <button
+          key='primary'
+          type='button'
+          {...part('rdk-attachment__retry')}
+          data-rdk-focus='control'
+          aria-label={`Retry ${name}`}
+          onClick={onRetry}
+        >
+          <IconRefresh />
+        </button>
+      ) : null}
+      {!busy && onRemove ? (
         <button
           type='button'
           {...part('rdk-attachment__action')}
           data-rdk-focus='control'
-          aria-label={busy ? `Cancel uploading ${name}` : `Remove ${name}`}
-          onClick={busy ? onCancel : onRemove}
+          aria-label={`Remove ${name}`}
+          onClick={onRemove}
         >
           <IconX />
         </button>
