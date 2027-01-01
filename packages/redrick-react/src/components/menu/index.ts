@@ -1,1 +1,1 @@
-export { Menu, type MenuTriggerProps } from './menu.tsx';
+export { Menu, type MenuContextTriggerProps, type MenuTriggerProps } from './menu.tsx';

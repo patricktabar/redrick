@@ -6,6 +6,16 @@
     border-radius: var(--rdk-menu-radius);
   }
 
+  /* The target a context menu attaches to is a focus stop of its own, so Shift+F10 / ContextMenu have somewhere to land. */
+  .rdk-menu__context-trigger {
+    outline: none;
+  }
+
+  .rdk-menu__context-trigger:focus-visible {
+    outline: 2px solid var(--rdk-color-focus-ring);
+    outline-offset: 2px;
+  }
+
   .rdk-menu {
     padding: var(--rdk-space-100);
     outline: none;

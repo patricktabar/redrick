@@ -49,6 +49,59 @@ export const Playground: Story = {
   ),
 };
 
+/** Right-click or Shift+F10 opens the same menu on the target at the pointer. */
+export const ContextMenu: Story = {
+  render: () => (
+    <Menu.ContextTrigger aria-label='Project Atlas'>
+      <div
+        style={{
+          display: 'grid',
+          gap: 'var(--rdk-space-100)',
+          padding: 'var(--rdk-space-400)',
+          border: '1px dashed var(--rdk-color-border-default)',
+          borderRadius: 'var(--rdk-radius-surface)',
+          maxWidth: '20rem',
+        }}
+      >
+        <strong>Project Atlas</strong>
+        <span style={{ color: 'var(--rdk-color-fg-muted)' }}>
+          Right-click here, or focus it and press Shift+F10.
+        </span>
+      </div>
+      <Menu.Popover>
+        <Menu.Root>
+          <Menu.Section>
+            <Menu.SectionHeader>Project</Menu.SectionHeader>
+            <Menu.Item
+              id='open'
+              icon={<IconSearch />}
+            >
+              Open
+            </Menu.Item>
+            <Menu.Item
+              id='duplicate'
+              icon={<IconCopy />}
+              shortcut='⌘D'
+            >
+              Duplicate
+            </Menu.Item>
+          </Menu.Section>
+          <Menu.Separator />
+          <Menu.Section aria-label='Destructive'>
+            <Menu.Item
+              id='delete'
+              icon={<IconX />}
+              emphasis='danger'
+            >
+              Delete…
+            </Menu.Item>
+          </Menu.Section>
+        </Menu.Root>
+      </Menu.Popover>
+    </Menu.ContextTrigger>
+  ),
+};
+
 /** Checkboxes for independent toggles, radios for one-of-many, both at the trailing edge. */
 export const Selection: Story = {
   render: () => (
