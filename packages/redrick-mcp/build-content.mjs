@@ -31,6 +31,7 @@ const copies = [
     (file) => file.endsWith('.md'),
   ],
   [join(root, 'content', 'docs', 'guides'), join(content, 'docs', 'guides'), (file) => file.endsWith('.md')],
+  [join(root, 'content', 'docs', 'patterns'), join(content, 'docs', 'patterns'), (file) => file.endsWith('.md')],
   // No `content/stories`: after the split those files are four-line wrappers whose only job is to import the
   // prose four directories up. Shipping them cost the corpus about a quarter of its weight to answer nothing —
   // the loaders read `content/docs` first, and a checkout still has `apps/docs/stories` next to the packages.

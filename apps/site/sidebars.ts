@@ -104,7 +104,7 @@ const PROSE_ORDER: Record<string, string[]> = {
     'Support',
   ],
   foundations: ['Brand', 'Color', 'Typography', 'Spacing & Radius', 'Elevation & Motion', 'Iconography', 'Z-index', 'DOM contract'],
-  patterns: ['Context', 'Stack trace'],
+  patterns: ['Context', 'Stack trace', 'Operational dashboard', 'Search and results'],
 };
 
 function proseGroup(dir: string): Array<{ id: string; title: string }> {
