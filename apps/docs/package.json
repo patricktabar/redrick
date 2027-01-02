@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
+    "@patricktabar/redrick-compositions": "workspace:^",
     "@patricktabar/redrick-data-table": "workspace:^",
     "@patricktabar/redrick-fonts": "workspace:^",
     "@patricktabar/redrick-react": "workspace:*",

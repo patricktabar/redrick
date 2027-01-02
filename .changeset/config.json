@@ -21,6 +21,7 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "docs",
+    "@patricktabar/redrick-compositions",
     "@patricktabar/redrick-theme-studio"
   ]
 }
