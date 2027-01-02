@@ -102,3 +102,50 @@ What it guarantees, and why each one is there:
 - **Focus is visible.** The area draws the focus ring through `:focus-visible` on the input, because the input itself is clipped to a pixel.
 - **A drop is a pick.** Dropped files are assigned to `input.files`, so the rest of the form cannot tell the difference.
 - **The area is the label.** Clicking it opens the picker without a second button, and the accessible name comes from `label`.
+
+## Upload queue recipe
+
+`DropZone` and `FileTrigger` pick or accept files; [`Attachment`](/docs/components/attachment) draws each
+row. The queue itself is composition — an array in app state, one `Attachment` per file, with its `state`,
+progress text and `onRetry` / `onCancel` / `onRemove` callbacks:
+
+```tsx
+const [items, setItems] = useState<QueueItem[]>([]);
+
+<DropZone.Root
+  onDrop={async (event) => {
+    const files = await Promise.all(event.items.filter((item) => item.kind === 'file').map((item) => item.getFile()));
+    add(files);
+  }}
+>
+  <DropZone.Label>Drop files to upload</DropZone.Label>
+  <FileTrigger
+    allowsMultiple
+    onSelect={add}
+  >
+    <Button
+      emphasis='outline'
+      size='sm'
+    >
+      Browse files
+    </Button>
+  </FileTrigger>
+</DropZone.Root>;
+
+{
+  items.map((item) => (
+    <Attachment
+      key={item.id}
+      name={item.name}
+      state={item.state}
+      meta={item.state === 'uploading' ? `Uploading · ${item.progress}%` : undefined}
+      onRetry={() => restart(item.id)}
+      onCancel={() => cancel(item.id)}
+      onRemove={() => remove(item.id)}
+    />
+  ));
+}
+```
+
+The full recipe, with mixed states, progress, retry and removal, lives on the
+[Attachment page](/docs/components/attachment).

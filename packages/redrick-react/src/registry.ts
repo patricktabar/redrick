@@ -649,6 +649,7 @@ const testedFamilies = new Set<string>([
   'action-overlay',
   'icon',
   'action-button',
+  'attachment',
   'app-shell',
   'avatar',
   'badge',
