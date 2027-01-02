@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><base href="/redrick/storybook/">
+    <meta charset="utf-8" />
+
+    <title>storybook - Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    
+    <style>
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-regular.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-italic.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold-italic.woff2') format('woff2');
+      }
+    </style>
+
+    <link href="./sb-manager/runtime.js" rel="modulepreload" />
+
+    
+    <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/docs-1/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/a11y-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-3/manager-bundle.js" rel="modulepreload" />
+      <style>
+  /*
+   * Inter and JetBrains Mono. The manager renders before the preview's stylesheet loads, so both families
+   * are declared here — served from `static/fonts/`, the same directory the mark comes from.
+   */
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('./fonts/jetbrains-mono-latin-wght.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Inter';
+    src: url('./fonts/inter-latin-wght.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  /*
+   * The manager's brand image is a 2.2:1 engraving, and Storybook renders it at its natural width —
+   * 150px tall enough to eat the sidebar header. Cap it: 36px tall is where the line work still reads
+   * and the word beside it can breathe.
+   */
+  .sidebar-header a[title] img {
+    block-size: 36px;
+    inline-size: auto;
+    max-inline-size: 120px;
+  }
+
+  /*
+   * The word next to the mark. Storybook prints `brandImage` *instead* of `brandTitle`, so the name is
+   * injected (see the script below) — the anchor keeps `title="Redrick"`, which is the hook, and
+   * `brandTitle` stays set for the document title and the a11y label.
+   *
+   * Two tones need two elements: a pseudo-element can only hold one `color`, and `Red`/`rick` are two.
+   */
+  .sidebar-header a[title] {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rdk-brand-word {
+    font: 600 17px/1 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .rdk-brand-word .rdk-brand-red {
+    color: #b3232d;
+  }
+
+  .rdk-brand-word .rdk-brand-dark {
+    color: #7f1620;
+  }
+</style>
+
+<script>
+  /*
+   * Injected, because the split needs two spans and Storybook gives no hook to change the brand markup.
+   * A MutationObserver rather than a one-shot: the header is mounted by React after this script runs, and
+   * re-mounted when the manager reloads. The guard makes it idempotent.
+   */
+  (function injectBrandWord() {
+    const make = () => {
+      const anchor = document.querySelector('.sidebar-header a[title]');
+      if (!anchor || anchor.querySelector('.rdk-brand-word')) return;
+      const word = document.createElement('span');
+      word.className = 'rdk-brand-word';
+      const red = document.createElement('span');
+      red.className = 'rdk-brand-red';
+      red.textContent = 'Red';
+      const dark = document.createElement('span');
+      dark.className = 'rdk-brand-dark';
+      dark.textContent = 'rick';
+      word.append(red, dark);
+      anchor.append(word);
+    };
+    new MutationObserver(make).observe(document.documentElement, { childList: true, subtree: true });
+    make();
+  })();
+</script>
+ 
+
+    <style>
+      #storybook-root[hidden] {
+        display: none !important;
+      }
+    </style>
+
+    
+  </head>
+  <body>
+    <div id="root"></div>
+
+    
+    <script>
+      
+        
+          window['FEATURES'] = {
+  "actions": true,
+  "argTypeTargetsV7": true,
+  "babelRemoveBugfixes": false,
+  "backgrounds": true,
+  "changeDetection": true,
+  "componentsManifest": false,
+  "controls": true,
+  "disallowImplicitActionsInRenderV8": true,
+  "highlight": true,
+  "interactions": true,
+  "legacyDecoratorFileOrder": false,
+  "measure": true,
+  "outline": true,
+  "menuOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": true,
+  "viewport": true
+};
+        
+      
+        
+          window['REFS'] = {};
+        
+      
+        
+          window['LOGLEVEL'] = "info";
+        
+      
+        
+          window['DOCS_OPTIONS'] = {
+  "defaultName": "Docs"
+};
+        
+      
+        
+          window['CONFIG_TYPE'] = "PRODUCTION";
+        
+      
+        
+          window['DOCGEN_STORY_PREPARED'] = false;
+        
+      
+        
+      
+        
+      
+        
+          window['TAGS_OPTIONS'] = {};
+        
+      
+        
+          window['STORYBOOK_BUILDER'] = "rsbuild";
+        
+      
+        
+          window['STORYBOOK_FRAMEWORK'] = "react-rsbuild";
+        
+      
+        
+          window['STORYBOOK_RENDERER'] = "react";
+        
+      
+        
+      
+    </script>
+    
+
+    <script type="module">
+      import './sb-manager/globals-runtime.js';
+
+      
+        import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
+      
+        import './sb-addons/docs-1/manager-bundle.js';
+      
+        import './sb-addons/a11y-2/manager-bundle.js';
+      
+        import './sb-addons/storybook-3/manager-bundle.js';
+      
+
+      import './sb-manager/runtime.js';
+    </script>
+  </body>
+</html>

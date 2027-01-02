@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["jh"],{Vg(e,a,t){t.r(a);var s=t("T");let h={name:"fish-symbol",size:24,node:[["path",{d:"M2 16s9-15 20-4C11 23 2 8 2 8",key:"h4oh4o"}]]};h.node;let i=(0,s.A)(h);t.d(a,{},{__iconData:h,default:i})}}]);

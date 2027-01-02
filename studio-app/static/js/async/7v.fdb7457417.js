@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["7v"],{x7Q(a,e,t){t.r(e);var d=t("T");let s={name:"zodiac-pisces",size:24,node:[["path",{d:"M19 21a15 15 0 0 1 0-18",key:"br2vug"}],["path",{d:"M20 12H4",key:"1mtusc"}],["path",{d:"M5 3a15 15 0 0 1 0 18",key:"1w7hae"}]]};s.node;let i=(0,d.A)(s);t.d(e,{},{__iconData:s,default:i})}}]);

@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["sb2"],{mN(a,e,t){t.r(e);var h=t("T");let i={name:"philippine-peso",size:24,node:[["path",{d:"M4 12h16",key:"1lakjw"}],["path",{d:"M4 8h16",key:"y22wk4"}],["path",{d:"M6 20V5a1 1 0 011-1h5a6 6 0 010 12H6",key:"1szfpi"}]]};i.node;let p=(0,h.A)(i);t.d(e,{},{__iconData:i,default:p})}}]);

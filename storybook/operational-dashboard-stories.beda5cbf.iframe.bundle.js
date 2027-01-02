@@ -1,0 +1,21 @@
+"use strict";(globalThis.rspackChunkdocs||=[]).push([["s7z"],{"./stories/operational-dashboard.stories.tsx"(e,r,a){a.r(r);var s=a("../../node_modules/.pnpm/react@19.3.1/node_modules/react/jsx-runtime.js"),o=a("../../packages/redrick-compositions/dist/index.js");r.default={title:"Patterns/Operational dashboard",parameters:{layout:"fullscreen"}};let t={render:()=>(0,s.jsx)(o.R,{}),parameters:{docs:{source:{code:`<AppShell.Root>
+  <Sidebar.Root label='Primary'>…</Sidebar.Root>
+  <AppShell.Header>…</AppShell.Header>
+  <AppShell.Content>
+    <Page.Root width='wide'>
+      <Page.Header title='Deployments' metadata={<Status tone='warning'>3 builds failing</Status>} />
+      <Page.Content>
+        <Banner tone='warning' title='Queue depth is above the 1,000-job threshold'>…</Banner>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--rdk-space-300)' }}>
+          <MetricsCard label='Error rate' value='0.42' unit='%' comparison='vs. 7 days ago' />
+          <MetricsCard label='p95 latency' value='248' unit='ms' comparison='vs. 7 days ago' />
+        </div>
+        <DataTable label='Builds needing attention' data={builds} columns={buildColumns} />
+        <section style={{ background: 'var(--rdk-color-bg-raised)', boxShadow: 'var(--rdk-shadow-surface)' }}>
+          <Tabs.Root defaultSelectedKey='errors'>…</Tabs.Root>
+        </section>
+      </Page.Content>
+    </Page.Root>
+  </AppShell.Content>
+</AppShell.Root>`}}}},d={render:()=>(0,s.jsx)(o.R,{state:"healthy"})},n={render:()=>(0,s.jsx)(o.R,{state:"loading"})},i={render:()=>(0,s.jsx)(o.R,{state:"empty"})},c={render:()=>(0,s.jsx)(o.R,{state:"error"})},l={render:()=>(0,s.jsx)("div",{style:{display:"flex",justifyContent:"center",padding:"var(--rdk-space-400)",background:"var(--rdk-color-bg-canvas)"},children:(0,s.jsx)("div",{style:{inlineSize:"calc(620px * var(--rdk-scale-space))",blockSize:"calc(720px * var(--rdk-scale-space))",overflow:"hidden",border:"1px solid var(--rdk-color-border-default)",borderRadius:"var(--rdk-radius-surface)"},children:(0,s.jsx)(o.R,{height:"100%"})})})};t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:"{\n  render: () => <DashboardComposition />,\n  parameters: {\n    docs: {\n      source: {\n        code: dashboardSource\n      }\n    }\n  }\n}",...t.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:"{\n  render: () => <DashboardComposition state='healthy' />\n}",...d.parameters?.docs?.source}}},n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:"{\n  render: () => <DashboardComposition state='loading' />\n}",...n.parameters?.docs?.source}}},i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:"{\n  render: () => <DashboardComposition state='empty' />\n}",...i.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:"{\n  render: () => <DashboardComposition state='error' />\n}",...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:"{\n  render: () => <div style={{\n    display: 'flex',\n    justifyContent: 'center',\n    padding: 'var(--rdk-space-400)',\n    background: 'var(--rdk-color-bg-canvas)'\n  }}>\n      <div style={{\n      inlineSize: 'calc(620px * var(--rdk-scale-space))',\n      blockSize: 'calc(720px * var(--rdk-scale-space))',\n      overflow: 'hidden',\n      border: '1px solid var(--rdk-color-border-default)',\n      borderRadius: 'var(--rdk-radius-surface)'\n    }}>\n        <DashboardComposition height='100%' />\n      </div>\n    </div>\n}",...l.parameters?.docs?.source},description:{story:"The shell at 620px: the rail becomes a sheet and the KPI strip wraps without changing type.",...l.parameters?.docs?.description}}},a.d(r,{},{Empty:i,Error:c,Healthy:d,Loading:n,Narrow:l,OperationalDashboard:t,__namedExportsOrder:["OperationalDashboard","Healthy","Loading","Empty","Error","Narrow"]})}}]);
+//# sourceMappingURL=operational-dashboard-stories.beda5cbf.iframe.bundle.js.map

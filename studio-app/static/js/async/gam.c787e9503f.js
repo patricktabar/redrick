@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["gam"],{SP(e,t,a){a.r(t);var r=a("T");let i={name:"rectangle-vertical",size:24,node:[["rect",{width:"14",height:"20",x:"5",y:"2",rx:"2",key:"1uq1d7"}]]};i.node;let c=(0,r.A)(i);a.d(t,{},{__iconData:i,default:c})}}]);

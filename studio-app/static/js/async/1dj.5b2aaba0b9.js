@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["1dj"],{TMY(a,e,t){t.r(e);var d=t("T");let s={name:"kanban",size:24,node:[["path",{d:"M5 3v14",key:"9nsxs2"}],["path",{d:"M12 3v8",key:"1h2ygw"}],["path",{d:"M19 3v18",key:"1sk56x"}]]};s.node;let k=(0,d.A)(s);t.d(e,{},{__iconData:s,default:k})}}]);

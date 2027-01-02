@@ -1,0 +1,2 @@
+.rdk-story-grid{gap:var(--rdk-space-600);display:grid}.rdk-story-grid__row{grid-template-columns:var(--rdk-story-caption-width,var(--rdk-space-1600)) 1fr;align-items:center;column-gap:var(--rdk-space-400);display:grid}.rdk-story-grid__caption{font-size:var(--rdk-font-size-body-sm);color:var(--rdk-color-fg-muted)}.rdk-story-grid__samples{align-items:center;gap:var(--rdk-space-600);display:flex}
+/*# sourceMappingURL=spinner-stories.70e2689d9a.css.map*/

@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["s1"],{Ga(a,e,t){t.r(e);var i=t("T");let s={name:"chart-line",size:24,node:[["path",{d:"M3 3v16a2 2 0 0 0 2 2h16",key:"c24i48"}],["path",{d:"m19 9-5 5-4-4-3 3",key:"2osh9i"}]],aliases:["line-chart"]};s.node;let h=(0,i.A)(s);t.d(e,{},{__iconData:s,default:h})}}]);

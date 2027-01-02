@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redrick — review sheet</title>
+    <style>
+      :root { --ink:#101014; --muted:#55555b; --line:#d8d8de; }
+      * { box-sizing: border-box; }
+      body { margin:0; padding:20px 22px 28px; background:#f2f2f5; color:var(--ink); font:13px/1.4 system-ui, sans-serif; }
+      header { margin-bottom:14px; }
+      h1 { font-size:17px; margin:0 0 2px; font-weight:600; }
+      header p { margin:0; color:var(--muted); font-size:12.5px; }
+      section { margin-bottom:16px; }
+      section h2 { font-size:12px; margin:0 0 6px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+      .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      figure { margin:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
+      figcaption { font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:5px 8px; border-bottom:1px solid var(--line); background:#fafafc; }
+      iframe { display:block; width:100%; border:0; background:#fff; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Review sheet</h1>
+      <p id="hint"></p>
+    </header>
+    <div id="rows"></div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const ids = (params.get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const height = Number(params.get('h') || 420);
+      document.getElementById('title').textContent = params.get('title') || 'Review sheet';
+      document.getElementById('hint').textContent =
+        params.get('hint') || 'Each row: the same story in light and dark, rendered by Storybook.';
+
+      const rows = document.getElementById('rows');
+      for (const id of ids) {
+        const section = document.createElement('section');
+        const label = id.split('--').pop().replace(/-/g, ' ');
+        section.innerHTML = `
+          <h2>${id.split('--')[0].replace('components-', '')} · ${label}</h2>
+          <div class="pair">
+            <figure><figcaption>light</figcaption>
+              <iframe title="light ${id}" src="iframe.html?id=${id}&viewMode=story&globals=theme:redrick-light" height="${height}"></iframe>
+            </figure>
+            <figure><figcaption>dark</figcaption>
+              <iframe title="dark ${id}" src="iframe.html?id=${id}&viewMode=story&globals=theme:redrick-dark" height="${height}"></iframe>
+            </figure>
+          </div>`;
+        rows.appendChild(section);
+      }
+
+      /** Trim each frame to its story, so the sheet has no dead space. */
+      window.fitFrames = () => {
+        let n = 0;
+        for (const frame of document.querySelectorAll('iframe')) {
+          const doc = frame.contentDocument;
+          if (!doc) continue;
+          frame.height = String(doc.documentElement.scrollHeight + 4);
+          n += 1;
+        }
+        return n;
+      };
+
+      /** Overlay stories render a closed trigger; open every one so the sheet shows the surface. */
+      window.openOverlays = () => {
+        let clicked = 0;
+        for (const frame of document.querySelectorAll('iframe')) {
+          const doc = frame.contentDocument;
+          if (!doc) continue;
+          for (const button of doc.querySelectorAll('button')) {
+            if (/^(open|show|invite|delete|filter|choose|select|add)\b/i.test(button.textContent.trim())) {
+              button.click();
+              clicked += 1;
+            }
+          }
+        }
+        return clicked;
+      };
+    </script>
+  </body>
+</html>

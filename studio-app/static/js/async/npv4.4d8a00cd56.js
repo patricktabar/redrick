@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["npv4"],{Z6(e,a,t){t.r(a);var c=t("T");let r={name:"clock-1",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 6v6l2-4",key:"miptyd"}]]};r.node;let i=(0,c.A)(r);t.d(a,{},{__iconData:r,default:i})}}]);

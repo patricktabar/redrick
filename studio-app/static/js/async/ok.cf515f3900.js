@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["ok"],{WC(a,e,t){t.r(e);var i=t("T");let r={name:"azerbaijani-manat",size:24,node:[["path",{d:"M12 4v16",key:"1654pz"}],["path",{d:"M18 20v-8a6 6 0 00-12 0v8",key:"1ekwy4"}]]};r.node;let d=(0,i.A)(r);t.d(e,{},{__iconData:r,default:d})}}]);

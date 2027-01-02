@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["sxi"],{Gw(e,t,a){a.r(t);var i=a("T");let r={name:"bluetooth",size:24,node:[["path",{d:"m7 7 10 10-5 5V2l5 5L7 17",key:"1q5490"}]]};r.node;let s=(0,i.A)(r);a.d(t,{},{__iconData:r,default:s})}}]);

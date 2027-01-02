@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["nsj"],{NAhi(e,t,a){a.r(t);var i=a("T");let n={name:"line-dot-left-horizontal",size:24,node:[["path",{d:"M9 12h12",key:"nafxnq"}],["circle",{cx:"6",cy:"12",r:"3",key:"w7nqdw"}]]};n.node;let r=(0,i.A)(n);a.d(t,{},{__iconData:n,default:r})}}]);

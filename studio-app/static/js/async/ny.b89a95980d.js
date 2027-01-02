@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["ny"],{hE(e,t,a){a.r(t);var h=a("T");let r={name:"smartphone-charging",size:24,node:[["path",{d:"M12.667 8 10 12h4l-2.667 4",key:"h9lk2d"}],["rect",{x:"6",y:"2",width:"12",height:"20",rx:"2",ry:"2",key:"681lq1"}]]};r.node;let i=(0,h.A)(r);a.d(t,{},{__iconData:r,default:i})}}]);

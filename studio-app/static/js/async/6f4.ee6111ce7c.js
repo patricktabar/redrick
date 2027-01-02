@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunk_patricktabar_redrick_theme_studio||=[]).push([["6f4"],{sCs(a,e,t){t.r(e);var r=t("T");let s={name:"flag-triangle-left",size:24,node:[["path",{d:"M18 22V2.8a.8.8 0 0 0-1.17-.71L5.45 7.78a.8.8 0 0 0 0 1.44L18 15.5",key:"rbbtmw"}]]};s.node;let i=(0,r.A)(s);t.d(e,{},{__iconData:s,default:i})}}]);
