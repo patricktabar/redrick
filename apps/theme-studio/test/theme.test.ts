@@ -57,6 +57,20 @@ describe('theme studio', () => {
     }
   });
 
+  /* Every preset is offered in light and dark, so both schemes have to clear the same contrast gate. */
+  it('keeps every preset legible in both schemes', () => {
+    for (const preset of PRESETS) {
+      for (const scheme of ['light', 'dark'] as const) {
+        const theme = buildTheme({ ...initialState, ...preset.state, scheme });
+        expect(
+          theme.audit.ok,
+          `${preset.id} · ${scheme}: ${theme.audit.failures.map((pair) => pair.label).join(', ')}`,
+        ).toBe(true);
+        expect(theme.ok).toBe(true);
+      }
+    }
+  });
+
   /* A curated pairing is only a promise if every family in it is one the package ships. */
   it('names only shipped families in the curated pairings', () => {
     for (const pairing of TYPE_PAIRINGS) {

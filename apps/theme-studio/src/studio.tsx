@@ -7,7 +7,7 @@ import { Select } from '@patricktabar/redrick-react/select';
 import { Slider } from '@patricktabar/redrick-react/slider';
 import { ColorPicker } from '@patricktabar/redrick-react/color-picker';
 import { I18nProvider, type Key } from 'react-aria-components';
-import { Toast, showPromiseToast } from '@patricktabar/redrick-react/toast';
+import { Toast } from '@patricktabar/redrick-react/toast';
 import { Text } from '@patricktabar/redrick-react/typography';
 import wordmark from '../../../brand/wordmark/redrick-wordmark.svg';
 import {
@@ -25,37 +25,25 @@ import {
   type StudioState,
 } from './theme.ts';
 import { byTokenOrder } from './token-order';
-import { DashboardPage } from './pages/dashboard.tsx';
-import { SettingsPage } from './pages/settings.tsx';
 import { IconsTab } from './icons-tab.tsx';
 import { GalleryTab } from './gallery.tsx';
-import { PagePreview, TypeSpecimen } from './preview.tsx';
+import { TypeSpecimen } from './preview.tsx';
+import { ScreenPreview, SCREENS, SCREEN_STATES, type Screen, type ScreenState } from './screens.tsx';
 import { decodeState, encodeState } from './share.ts';
 import { studioToasts } from './toasts.ts';
 import './studio.css';
 
-type Tab = 'page' | 'components' | 'icons' | 'type' | 'tokens' | 'css';
+type Tab = 'screens' | 'components' | 'icons' | 'type' | 'tokens' | 'css';
 type Viewport = 'full' | 'tablet' | 'mobile';
-type DemoPage = 'console' | 'dashboard' | 'settings';
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'page', label: 'Page' },
+  { id: 'screens', label: 'Screens' },
   { id: 'components', label: 'Components' },
   { id: 'icons', label: 'Icons' },
   { id: 'type', label: 'Type' },
   { id: 'tokens', label: 'Tokens' },
   { id: 'css', label: 'CSS' },
 ];
-
-/** The three screens a consumer actually builds, so a token is judged on a product page. */
-const PAGES: { id: DemoPage; label: string }[] = [
-  { id: 'console', label: 'Console' },
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'settings', label: 'Settings' },
-];
-
-/** Long enough to see the skeleton breathe, short enough not to be a joke. */
-const LOADING_MS = 1600;
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -273,38 +261,13 @@ export function ThemeStudio() {
     future: [],
   }));
   const state = history.present;
-  const [tab, setTab] = useState<Tab>('page');
-  const [page, setPage] = useState<DemoPage>('console');
+  const [tab, setTab] = useState<Tab>('screens');
+  const [screen, setScreen] = useState<Screen>('dashboard');
+  const [screenState, setScreenState] = useState<ScreenState>('ready');
   const [viewport, setViewport] = useState<Viewport>('full');
   const [panel, setPanel] = useState(false);
   const [shared, setShared] = useState<'idle' | 'copied'>('idle');
-  const [loading, setLoading] = useState(false);
   const theme = useMemo(() => buildTheme(state), [state]);
-
-  /*
-   * The loading demo is one timer and one promise: the pages draw skeletons for a realistic interval, the
-   * toast says the work is in flight, and both resolve together. It lives here rather than in a page so
-   * switching pages mid-load does not leave a pending toast nobody will ever close.
-   */
-  useEffect(() => {
-    if (!loading) return;
-    let settle!: () => void;
-    const promise = new Promise<void>((resolve) => {
-      settle = resolve;
-    });
-    const timer = window.setTimeout(() => {
-      setLoading(false);
-      settle();
-    }, LOADING_MS);
-
-    void showPromiseToast(studioToasts, promise, {
-      loading: { title: 'Refreshing the project', description: 'Deploys, metrics and activity' },
-      success: () => ({ title: 'Project refreshed', description: '4 deploys · 3 queued', tone: 'success' }),
-      error: () => ({ title: 'Refresh failed', tone: 'danger' }),
-    });
-
-    return () => window.clearTimeout(timer);
-  }, [loading]);
 
   const set =
     <K extends keyof StudioState>(key: K) =>
@@ -395,8 +358,8 @@ export function ThemeStudio() {
               </span>
             </Text>
             <p className='topbar__sub'>
-              Change a seed in More settings — every ramp re-derives in OKLCH and the audit re-runs live. Export only
-              when AA holds.
+              Change a seed in More settings — every ramp re-derives in OKLCH and the audit re-runs live. Screens
+              renders the shared composition archetypes with your theme, density and scheme.
             </p>
           </div>
         </div>
@@ -882,7 +845,7 @@ export function ThemeStudio() {
         <main className='stage'>
           <div className='stage__bar'>
             <div className='stage__bar-row'>
-              {/* One row, one component: the views and the demo pages are the same kind of choice, so
+              {/* One row, one component: the views and the preview screens are the same kind of choice, so
                 * they are the same control, separated by a rule rather than by a second bar. */}
               <SegmentedControl.Root
                 aria-label='Studio views'
@@ -904,18 +867,18 @@ export function ThemeStudio() {
                 ))}
               </SegmentedControl.Root>
 
-              {tab === 'page' ? (
+              {tab === 'screens' ? (
                 <SegmentedControl.Root
-                  aria-label='Demo page'
+                  aria-label='Preview screen'
                   selectionMode='single'
                   disallowEmptySelection
-                  selectedKeys={[page]}
+                  selectedKeys={[screen]}
                   onSelectionChange={(keys) => {
                     const [next] = [...keys];
-                    if (next) setPage(next as DemoPage);
+                    if (next) setScreen(next as Screen);
                   }}
                 >
-                  {PAGES.map((entry) => (
+                  {SCREENS.map((entry) => (
                     <SegmentedControl.Item
                       key={entry.id}
                       id={entry.id}
@@ -927,16 +890,26 @@ export function ThemeStudio() {
               ) : null}
 
               <div className='stage__controls'>
-                {tab === 'page' ? (
-                  <Button
-                    emphasis='outline'
-                    tone='neutral'
-                    size='sm'
-                    isPending={loading}
-                    onPress={() => setLoading(true)}
+                {tab === 'screens' ? (
+                  <SegmentedControl.Root
+                    aria-label='Preview state'
+                    selectionMode='single'
+                    disallowEmptySelection
+                    selectedKeys={[screenState]}
+                    onSelectionChange={(keys) => {
+                      const [next] = [...keys];
+                      if (next) setScreenState(next as ScreenState);
+                    }}
                   >
-                    Replay loading
-                  </Button>
+                    {SCREEN_STATES.map((entry) => (
+                      <SegmentedControl.Item
+                        key={entry.id}
+                        id={entry.id}
+                      >
+                        {entry.label}
+                      </SegmentedControl.Item>
+                    ))}
+                  </SegmentedControl.Root>
                 ) : null}
 
                 <SegmentedControl.Root
@@ -998,16 +971,14 @@ export function ThemeStudio() {
             >
               <div className='canvas__inner'>
                 <I18nProvider locale='it-IT'>
-                {tab === 'page' && page === 'console' ? <PagePreview loading={loading} /> : null}
-                {tab === 'page' && page === 'dashboard' ? (
-                  <DashboardPage
-                    loading={loading}
-                    accent={state.accent}
-                    tokens={theme.tokens}
-                    onAccent={set('accent')}
-                  />
+                {tab === 'screens' ? (
+                  <I18nProvider locale='en-US'>
+                    <ScreenPreview
+                      screen={screen}
+                      state={screenState}
+                    />
+                  </I18nProvider>
                 ) : null}
-                {tab === 'page' && page === 'settings' ? <SettingsPage loading={loading} /> : null}
                 {tab === 'components' ? <GalleryTab /> : null}
                 {tab === 'icons' ? <IconsTab /> : null}
                 {tab === 'type' ? (
