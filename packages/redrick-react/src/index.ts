@@ -187,6 +187,13 @@ export { Calendar } from './components/calendar/index.ts';
 export { DatePicker } from './components/date-picker/index.ts';
 export { RangeCalendar } from './components/range-calendar/index.ts';
 export { DateRangePicker } from './components/date-range-picker/index.ts';
+export {
+  DateTimePicker,
+  type DateTimePickerGranularity,
+  type DateTimePickerRangeProps,
+  type DateTimePickerRootProps,
+  type DateTimePickerSingleProps,
+} from './components/datetime-picker/index.ts';
 export { FileTrigger, DropZone, type RedrickFileTriggerProps } from './components/file-trigger/index.ts';
 export { TokenField } from './components/token-field/index.ts';
 export { NavigationTree } from './components/navigation-tree/index.ts';

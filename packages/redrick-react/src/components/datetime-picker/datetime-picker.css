@@ -1,0 +1,40 @@
+/**
+ * DateTimePicker reuses the DateField, DatePicker and DateRangePicker parts (rdk-date__*,
+ * rdk-datepicker__*), so this sheet imports theirs and adds only the combined-field layout and
+ * the size ladder keyed off the datetime root.
+ */
+@import '../date-field/date-field.css';
+@import '../date-picker/date-picker.css';
+@import '../date-range-picker/date-range-picker.css';
+
+@layer rdk.components {
+  .rdk-datetime {
+    display: grid;
+    gap: var(--rdk-space-100);
+    font-family: var(--rdk-font-family-body-md);
+  }
+
+  /* The group owns the ring for both modes; restated here so this family's sheet carries the focus contract. */
+  .rdk-datetime .rdk-date__group[data-focus-within],
+  .rdk-datetime .rdk-date__group:focus-within {
+    border-color: var(--rdk-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--rdk-color-focus-ring);
+  }
+
+  .rdk-datetime__separator {
+    color: var(--rdk-color-fg-muted);
+  }
+
+  .rdk-datetime[data-invalid] .rdk-date__hint {
+    color: var(--rdk-color-fg-danger);
+  }
+
+  /* Same ladder as every other control: 28 / 32 / 40. */
+  .rdk-datetime[data-size='sm'] .rdk-date__group {
+    block-size: var(--rdk-space-control-height-sm);
+  }
+
+  .rdk-datetime[data-size='lg'] .rdk-date__group {
+    block-size: var(--rdk-space-control-height-lg);
+  }
+}
