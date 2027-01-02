@@ -98,6 +98,8 @@ export interface PropertyGridProps extends Omit<HTMLAttributes<HTMLDListElement>
   children?: ReactNode;
   /** Accessible name for the whole grid. */
   label?: string;
+  /** Chrome words for the date editor; English defaults, override for another language. */
+  labels?: { openCalendar?: string; previousMonth?: string; nextMonth?: string };
   size?: ControlSize;
   readOnly?: boolean;
   isDisabled?: boolean;
@@ -107,12 +109,20 @@ interface PropertyGridContextValue {
   size: ControlSize;
   readOnly: boolean;
   isDisabled: boolean;
+  labels: Required<NonNullable<PropertyGridProps['labels']>>;
 }
+
+const DEFAULT_LABELS: Required<NonNullable<PropertyGridProps['labels']>> = {
+  openCalendar: 'Open calendar',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+};
 
 const PropertyGridContext = createContext<PropertyGridContextValue>({
   size: 'md',
   readOnly: false,
   isDisabled: false,
+  labels: DEFAULT_LABELS,
 });
 
 const usePropertyGrid = () => useContext(PropertyGridContext);
@@ -746,19 +756,19 @@ const DateRow = forwardRef<HTMLDivElement, PropertyGridDateRowProps>(function Da
         >
           <DatePicker.Group>
             <DatePicker.Input>{(segment) => <DatePicker.Segment segment={segment} />}</DatePicker.Input>
-            <DatePicker.Button aria-label='Open calendar' />
+            <DatePicker.Button aria-label={context.labels.openCalendar} />
           </DatePicker.Group>
           <DatePicker.Popover>
             <Calendar.Root>
               <Calendar.Header>
                 <Calendar.NavButton
                   direction='previous'
-                  aria-label='Previous month'
+                  aria-label={context.labels.previousMonth}
                 />
                 <Calendar.Heading />
                 <Calendar.NavButton
                   direction='next'
-                  aria-label='Next month'
+                  aria-label={context.labels.nextMonth}
                 />
               </Calendar.Header>
               <Calendar.Grid>
@@ -823,12 +833,12 @@ const PropertyGridRow = forwardRef<HTMLDivElement, PropertyGridRowProps>(functio
 });
 
 const PropertyGridRoot = forwardRef<HTMLDListElement, PropertyGridProps>(function PropertyGridRoot(
-  { children, label, size = 'md', readOnly = false, isDisabled = false, className, ...props },
+  { children, label, labels, size = 'md', readOnly = false, isDisabled = false, className, ...props },
   ref,
 ) {
   const { 'aria-label': ariaLabel, ...rest } = props;
   return (
-    <PropertyGridContext.Provider value={{ size, readOnly, isDisabled }}>
+    <PropertyGridContext.Provider value={{ size, readOnly, isDisabled, labels: { ...DEFAULT_LABELS, ...labels } }}>
       <DescriptionList.Root
         ref={ref}
         layout='inline'
