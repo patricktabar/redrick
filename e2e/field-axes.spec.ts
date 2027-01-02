@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
  * engine so a rule that stops matching cannot hide behind a passing unit test.
  */
 
-const computed = (selector: string, properties: string[]) => (element: Element) => {
+const readComputed = (element: Element, properties: string[]) => {
   const style = getComputedStyle(element);
   return Object.fromEntries(properties.map((property) => [property, style.getPropertyValue(property)]));
 };
@@ -20,15 +20,13 @@ test('SearchField pill + glass computes a glass capsule with sheen and a visible
   await expect(root).toHaveAttribute('data-surface', 'glass');
 
   const group = page.locator('.rdk-search__group').first();
-  const styles = await group.evaluate(
-    computed('.rdk-search__group', [
-      'border-radius',
-      'background-image',
-      'backdrop-filter',
-      'box-shadow',
-      'background-color',
-    ]),
-  );
+  const styles = await group.evaluate(readComputed, [
+    'border-radius',
+    'background-image',
+    'backdrop-filter',
+    'box-shadow',
+    'background-color',
+  ]);
   expect(styles['border-radius']).not.toBe('0px');
   expect(parseFloat(styles['border-radius'])).toBeGreaterThanOrEqual(999);
   expect(styles['background-image']).toContain('linear-gradient');
@@ -36,11 +34,11 @@ test('SearchField pill + glass computes a glass capsule with sheen and a visible
   expect(styles['background-color']).not.toBe('rgba(0, 0, 0, 0)');
 
   const input = page.locator('.rdk-search__input').first();
-  const ink = await input.evaluate(computed('.rdk-search__input', ['color']));
+  const ink = await input.evaluate(readComputed, ['color']);
   expect(ink.color).not.toContain('rgba(0, 0, 0, 0)');
 
   await input.focus();
-  const focused = await group.evaluate(computed('.rdk-search__group', ['box-shadow', 'border-color']));
+  const focused = await group.evaluate(readComputed, ['box-shadow', 'border-color']);
   expect(focused['box-shadow']).toContain('1px');
   expect(focused['box-shadow']).not.toBe(styles['box-shadow']);
 
@@ -58,17 +56,12 @@ test('TextField pill + glass rounds group, clear and addon but keeps one sheen',
   await expect(field).toHaveAttribute('data-surface', 'glass');
 
   const group = field.locator('.rdk-field__group').first();
-  const groupStyles = await group.evaluate(
-    computed('.rdk-field__group', ['border-radius', 'background-image', 'backdrop-filter']),
-  );
+  const groupStyles = await group.evaluate(readComputed, ['border-radius', 'background-image', 'backdrop-filter']);
   expect(parseFloat(groupStyles['border-radius'])).toBeGreaterThanOrEqual(999);
   expect(groupStyles['background-image']).toContain('linear-gradient');
   expect(groupStyles['backdrop-filter']).toContain('blur');
 
-  const inputStyles = await field
-    .locator('.rdk-field__control')
-    .first()
-    .evaluate(computed('.rdk-field__control', ['background-image']));
+  const inputStyles = await field.locator('.rdk-field__control').first().evaluate(readComputed, ['background-image']);
   expect(inputStyles['background-image']).toBe('none');
 
   const clear = field.locator('.rdk-field__clear');
@@ -87,9 +80,11 @@ test('Select and ComboBox triggers take pill and glass', async ({ page }) => {
   await page.goto('/iframe.html?id=forms-select--shape-and-surface&viewMode=story');
   const selectTrigger = page.locator('.rdk-select[data-shape="pill"] .rdk-select__trigger').first();
   await expect(selectTrigger).toBeVisible();
-  const selectStyles = await selectTrigger.evaluate(
-    computed('.rdk-select__trigger', ['border-radius', 'background-image', 'backdrop-filter']),
-  );
+  const selectStyles = await selectTrigger.evaluate(readComputed, [
+    'border-radius',
+    'background-image',
+    'backdrop-filter',
+  ]);
   expect(parseFloat(selectStyles['border-radius'])).toBeGreaterThanOrEqual(999);
   expect(selectStyles['background-image']).toContain('linear-gradient');
   expect(selectStyles['backdrop-filter']).toContain('blur');
@@ -97,9 +92,7 @@ test('Select and ComboBox triggers take pill and glass', async ({ page }) => {
   await page.goto('/iframe.html?id=forms-combobox--shape-and-surface&viewMode=story');
   const comboGroup = page.locator('.rdk-combobox[data-shape="pill"] .rdk-combobox__group').first();
   await expect(comboGroup).toBeVisible();
-  const comboStyles = await comboGroup.evaluate(
-    computed('.rdk-combobox__group', ['border-radius', 'background-image', 'backdrop-filter']),
-  );
+  const comboStyles = await comboGroup.evaluate(readComputed, ['border-radius', 'background-image', 'backdrop-filter']);
   expect(parseFloat(comboStyles['border-radius'])).toBeGreaterThanOrEqual(999);
   expect(comboStyles['background-image']).toContain('linear-gradient');
   expect(comboStyles['backdrop-filter']).toContain('blur');
